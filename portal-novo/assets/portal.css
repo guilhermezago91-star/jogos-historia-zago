@@ -95,7 +95,7 @@ a:hover { color: var(--anil-escuro); text-decoration-thickness: 2px; }
     repeating-linear-gradient(to bottom, transparent 0, transparent 37px, var(--pauta) 37px, var(--pauta) 38px);
 }
 .abertura .faixa {
-  display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(32px, 6vw, 96px);
+  display: grid; grid-template-columns: minmax(0, 1fr);
   padding-top: clamp(56px, 9vw, 124px); padding-bottom: clamp(48px, 7vw, 96px);
 }
 .abertura .texto { padding-left: 60px; }
