@@ -1,10 +1,11 @@
 // Painel da missão, aviso de interação ("Enter — Falar com o avô"), ajuda e indicador de desempenho.
 import { $ } from '../util.js';
 
-export function mostrarMissao(cabecalho, titulo, desc) {
+// caminho: mostra o botão "Mostrar o caminho" (a etapa tem destino)
+export function mostrarMissao(cabecalho, titulo, desc, caminho) {
   const el = $('missao');
   if (!titulo) { el.hidden = true; return; }
-  $('mCab').textContent = cabecalho; $('mTit').textContent = titulo; $('mDesc').textContent = desc; el.hidden = false;
+  $('mCab').textContent = cabecalho; $('mTit').textContent = titulo; $('mDesc').textContent = desc; $('btCaminho').hidden = !caminho; el.hidden = false;
 }
 export function esconderMissao(sim) { $('missao').classList.toggle('oculto', !!sim); }
 

@@ -2,6 +2,7 @@
 import { BAIXO } from '../config.js';
 
 export let renderer, scene, camera;
+export const luzes = { hemi: null, sol: null };
 
 export function criarCena(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !BAIXO });
@@ -10,8 +11,8 @@ export function criarCena(canvas) {
   scene.background = new THREE.Color(0xbcd8ee);
   scene.fog = new THREE.Fog(0xbcd8ee, 320, 1500);
   camera = new THREE.PerspectiveCamera(60, 1, 0.2, 3000);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8267, 0.82));
-  const sun = new THREE.DirectionalLight(0xfff0d2, 0.65); sun.position.set(-220, 320, 140); scene.add(sun);
+  luzes.hemi = new THREE.HemisphereLight(0xffffff, 0x8d8267, 0.82); scene.add(luzes.hemi);
+  luzes.sol = new THREE.DirectionalLight(0xfff0d2, 0.65); luzes.sol.position.set(-220, 320, 140); scene.add(luzes.sol);
   redimensionar();
   window.addEventListener('resize', redimensionar);
 }

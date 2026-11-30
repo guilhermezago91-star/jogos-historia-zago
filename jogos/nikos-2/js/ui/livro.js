@@ -1,0 +1,43 @@
+// Painel do Livro dos Deuses (do Nikos original): 15 lugares; os deuses descobertos abrem uma página com
+// mito, lugar, recompensa e uma pergunta para relembrar. Abre no botão 📖 ou na tecla B; fecha com Esc ou B.
+import { $, shuffle } from '../util.js';
+
+let deuses = [], descobertos = () => [];
+export function ligarLivro(lista, fnDescobertos) { deuses = lista; descobertos = fnDescobertos; }
+export function livroAberto() { return !$('livro').hidden; }
+export function fecharLivro() { $('livro').hidden = true; $('c').focus(); }
+export function alternarLivro() { if (livroAberto()) fecharLivro(); else abrirLivro(); }
+
+export function abrirLivro(sel) {
+  const got = new Set(descobertos()), el = $('livro');
+  el.innerHTML = '<div class="caixa panel"><div class="meander"></div><h3>Livro dos Deuses</h3><p>Descobertos: <b>' + got.size + ' de ' + deuses.length + '</b>. Escolha um deus que você já encontrou para relembrar.</p><div class="grade">' +
+    deuses.map(g => got.has(g.id)
+      ? '<button class="g on" data-g="' + g.id + '"><span class="s">' + g.sym + '</span>' + g.n + '</button>'
+      : '<div class="g off" title="' + (g.p || '') + '"><span class="s">' + g.sym + '</span>???</div>').join('') +
+    '</div><div id="lvCarta"></div><button id="lvFechar">Fechar o livro ✕</button></div>';
+  el.hidden = false;
+  el.querySelectorAll('.g.on').forEach(b => { b.onclick = () => pagina(b.dataset.g); });
+  $('lvFechar').onclick = fecharLivro;
+  if (sel) pagina(sel);
+  else { const prox = deuses.find(g => !got.has(g.id)); $('lvCarta').innerHTML = prox ? '<div class="carta"><b>Próxima pista:</b> ' + (prox.p || 'Siga a missão.') + '</div>' : ''; }
+  (el.querySelector('.g.on') || $('lvFechar')).focus({ preventScroll: true });
+}
+
+function pagina(id) {
+  const g = deuses.find(x => x.id === id), i = deuses.indexOf(g) + 1, R = g.r;
+  $('lvCarta').innerHTML = '<div class="carta"><h4><span class="sym">' + g.sym + '</span> ' + g.n.toUpperCase() + ' · descoberta ' + i + ' de ' + deuses.length + '</h4><p>' + g.d + '</p><p><b>Mito:</b> ' + g.m + '</p><p><b>Onde Nikos encontrou:</b> ' + g.l + '</p><p><b>Recompensa:</b> ' + g.rw + '</p><p><b>Relembre:</b> ' + R.q + '</p><div class="btns" id="lvOpcoes"></div><div id="lvResp"></div></div>';
+  shuffle(R.o.map((t, k) => ({ t, ok: k === R.c }))).forEach((o, n) => {
+    const b = document.createElement('button'); b.className = 'ghost'; b.textContent = (n + 1) + '. ' + o.t;
+    b.onclick = () => { $('lvResp').innerHTML = '<div class="fb ' + (o.ok ? 'ok' : 'no') + '"><b>' + (o.ok ? 'Isso mesmo!' : 'Ainda não. Tente outra.') + '</b> ' + (o.ok ? R.e : '') + '</div>'; };
+    $('lvOpcoes').appendChild(b);
+  });
+  $('lvCarta').scrollIntoView({ block: 'nearest' });
+}
+
+// fora do painel fecha; Esc fecha; 1, 2, 3 respondem a pergunta da página
+window.addEventListener('keydown', e => {
+  if (!livroAberto() || e.repeat) return;
+  if (e.key === 'Escape') { e.preventDefault(); fecharLivro(); }
+  else if (/^[1-3]$/.test(e.key)) { const b = document.querySelectorAll('#lvOpcoes button')[+e.key - 1]; if (b) { e.preventDefault(); b.click(); } }
+});
+document.addEventListener('click', e => { if (e.target && e.target.id === 'livro') fecharLivro(); });

@@ -11,7 +11,7 @@ export const RURAL_COLORS = { olive: [0.52, 0.58, 0.30], vine: [0.55, 0.52, 0.28
 export const STYLE = {
   house: { h: 5, c: 0xc79f78 }, hephaestus: { h: 7.5, c: 0xe2dccb, plinth: 1.0 }, bouleuterion: { h: 6, c: 0xd3c29a },
   royal_stoa: { h: 5, c: 0xd8cfb4 }, painted_stoa: { h: 5.5, c: 0xd8cfb4 }, zeus_stoa: { h: 5, c: 0xd8cfb4 }, south_stoa: { h: 4.5, c: 0xd0c6a8 },
-  altar: { h: 1.3, c: 0xbdb7a8 }, eponymous: { h: 2.4, c: 0xa9a79f }, tyrannicides: { h: 2.6, c: 0xa9a79f }, fountain: { h: 3, c: 0xa8c1c9 }, herms: { h: 2.2, c: 0xb9b6ac },
+  altar: { h: 1.3, c: 0xbdb7a8 }, eponymous: { h: 2.4, c: 0xa9a79f }, tyrannicides: { h: 2.6, c: 0xa9a79f }, fountain: { h: 3, c: 0xa8c1c9 }, herms: { h: .25, c: 0xb9b6ac } /* base baixa; os pilares estão em hermas.js */,
   propylaea: { h: 7, c: 0xe8e2d2, plinth: 0.8, unfinished: true }, parthenon: { h: 13, c: 0xf0ead9, plinth: 1.4 }, erechtheion: { h: 3.6, c: 0xd9a85a, plinth: 0.8, unfinished: true },
   nike: { h: 3.4, c: 0xe8e2d2, plinth: 0.5 }, promachos: { h: 9, c: 0x9a8a5a }, prytaneion: { h: 6, c: 0xcbbd98 }, olympieion: { h: 1.2, c: 0xcfc7b0, unfinished: true },
   dionysus: { h: 4, c: 0xd9d0b8 }, academy: { h: 6, c: 0xcfb88f }, lyceum: { h: 6, c: 0xcfb88f }, theatre: { h: 0, c: 0xd9d0b8 },

@@ -40,13 +40,14 @@ export function construirRotulos(scene) {
 
 export function alternarRotulos() { visiveis = !visiveis; return visiveis; }
 
-export function atualizarRotulos(camera) {
+// dentro: nomes escondidos (ex.: Nikos dentro do Partenon, onde os nomes de fora atravessariam as paredes)
+export function atualizarRotulos(camera, dentro) {
   const H = window.innerHeight, W = window.innerWidth, k = 2 * Math.tan(camera.fov * Math.PI / 360) / H * 0.55, cp = camera.position;
   if (!ORDEM) ORDEM = LABELS.slice().sort((a, b) => b.prio - a.prio);
   camera.updateMatrixWorld();
   const acc = [];
   for (const L of ORDEM) {
-    let vis = visiveis && Math.hypot(L.x - cp.x, L.z - cp.z) < L.range;
+    let vis = visiveis && !dentro && Math.hypot(L.x - cp.x, L.z - cp.z) < L.range;
     if (vis) {
       _v.copy(L.sp.position).project(camera);
       if (_v.z > 1 || _v.z < -1) vis = false;

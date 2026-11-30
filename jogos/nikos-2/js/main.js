@@ -1,4 +1,4 @@
-// Inicialização e loop principal do protótipo modular (Casa de Nikos + missão de Héstia na Planta C).
+// Inicialização e loop principal do protótipo modular (capítulo 1 do Livro dos Deuses na Planta C).
 import { DATA_URL, TESTE } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
@@ -6,17 +6,23 @@ import { criarCena, renderer, scene, camera } from './motor/cena.js';
 import { carregarPlanta, Hg } from './mundo/planta.js';
 import { construirCidade } from './mundo/cidade.js';
 import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
+import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/acropole.js';
+import { construirMercado } from './mundo/mercado.js';
+import { construirHermas } from './mundo/hermas.js';
 import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
 import * as colisao from './mundo/colisao.js';
 import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
 import { CAM, ligarMouse, atualizarCamera, alternarPrimeiraPessoa, reiniciarCamera, camFree } from './jogador/camera.js';
 import { criarNikos, atualizarNikos } from './jogador/nikos.js';
+import { atualizarNpcs } from './personagens/npcs.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro } from './ui/hud.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa } from './ui/minimapa.js';
+import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
-import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa } from './missao/missao.js';
-import { etapasHestia } from './missao/hestia.js';
+import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
+import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
+import { DEUSES } from './missao/deuses.js';
 
 let last = 0, perfLog = null;
 
@@ -29,11 +35,15 @@ function posicionarNoPortao() {
 
 // lógica de um quadro (separada do desenho para poder ser simulada nos testes)
 function atualizar(dt, t) {
+  const livro = livroAberto();
+  if (livro) limparEntrada();   // com o livro aberto, Nikos fica parado
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
+  atualizarNpcs(dt);
+  atualizarAcropole(dt, t);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
-  atualizarInteracao(P.locked || dialogoAberto() || !$('inicio').hidden);
+  atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
   return alvo;
 }
 function quadro(now) {
@@ -41,7 +51,7 @@ function quadro(now) {
   const dtRaw = (now - last) / 1000; last = now;
   if (perfLog) perfLog.push(dtRaw * 1000);
   const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
-  atualizarRotulos(camera);
+  atualizarRotulos(camera, interiorVisivel());
   renderer.render(scene, camera);
   medirQuadro(dtRaw, renderer.info.render);
   desenharMinimapa(alvo);
@@ -50,15 +60,18 @@ function quadro(now) {
 function telaInicial() {
   P.locked = true;   // nada se move atrás da tela inicial
   $('btContinuar').hidden = !temSalvo();
-  const fechar = () => { $('inicio').hidden = true; P.locked = false; $('c').focus(); };
+  const fechar = () => { $('inicio').hidden = true; $('btLivro').hidden = false; P.locked = false; $('c').focus(); };
   $('btComecar').onclick = () => { fechar(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
   $('btContinuar').onclick = () => { fechar(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
   ($('btContinuar').hidden ? $('btComecar') : $('btContinuar')).focus();
 }
 
 function atalhos() {
-  atalho('enter', () => interagir());
-  atalho(' ', () => interagir());
+  const jogando = () => $('inicio').hidden && !livroAberto();
+  atalho('enter', () => jogando() && interagir());
+  atalho(' ', () => jogando() && interagir());
+  atalho('b', () => { if ($('inicio').hidden && !P.locked) alternarLivro(); });
+  atalho('c', () => { if (jogando()) levarPerto(); });
   atalho('v', () => { if (!P.locked) alternarPrimeiraPessoa(); });
   atalho('m', alternarMapa);
   atalho('l', alternarRotulos);
@@ -74,12 +87,18 @@ async function iniciar() {
   criarCena($('c'));
   construirCidade(scene);
   construirCasa(scene);
+  construirAcropole(scene);
+  construirMercado(scene);
+  construirHermas(scene);
   construirRotulos(scene);
   criarNikos(scene);
   construirMinimapa();
   ligarMouse($('c'));
   atalhos();
-  iniciarMotor(scene, etapasHestia(), 'MISSÃO DE HÉSTIA');
+  iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
+  ligarLivro(DEUSES, () => MIS.got);
+  $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
+  $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
   $('carregando').hidden = true;
   telaInicial();
@@ -90,11 +109,11 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    P, CAM, MIS, CASA, etapa, teclas, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    P, CAM, MIS, CASA, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar() { atualizarRotulos(camera); renderer.render(scene, camera); },
+    desenhar() { atualizarRotulos(camera, interiorVisivel()); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {

@@ -1,7 +1,9 @@
 // Teste de fumaça do protótipo modular. Roda dentro da página aberta com #teste:
 //   const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); await t.rodar();
 // Simula as teclas seguradas (W/A/D) quadro a quadro com __nikos2.simular (funciona mesmo com a aba oculta).
-// Não teletransporta Nikos: ele anda da rua até a casa, recolhe os objetos e vai à cozinha.
+// Na casa, Nikos anda de verdade da rua até a cozinha. Depois de Héstia, o teste usa "Mostrar o caminho" (C)
+// para chegar perto de cada destino e anda os últimos metros: Atena (Acrópole, Partenon, olival), Hermes (hermas,
+// mercado) e a volta ao avô.
 
 const N = () => window.__nikos2;
 const $ = id => document.getElementById(id);
@@ -33,6 +35,9 @@ function vigiarCamera(cam, dAntes) {
   if (salto > cam.maiorSalto) { cam.maiorSalto = salto; cam.onde = { P: [N().P.x - N().CASA.x, N().P.z - N().CASA.z].map(v => +v.toFixed(2)), de: +dAntes.toFixed(2), para: +N().CAM.dcur.toFixed(2), livre: +N().CAM.allowed.toFixed(2), foco: !!N().CAM.foco }; }
 }
 const principal = () => { const b = $('dBtns').querySelector('[data-main]') || $('dBtns').firstChild; b.click(); };
+const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.textContent.includes(txt));
+// clica a alternativa certa e depois Continuar
+const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
 export async function rodar() {
   const R = { erros: [], passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
@@ -120,8 +125,73 @@ export async function rodar() {
   ok('Placar conta só a 1ª tentativa', N().MIS.right === 2 && N().MIS.total === 3, [N().MIS.right, N().MIS.total]);
   ok('Página do livro: Héstia', /Héstia/.test($('dTxt').textContent) && N().MIS.got.join() === 'hestia');
   principal();
-  ok('Missão concluída', N().MIS.s === 3 && !P.locked && /concluída/.test($('mTit').textContent), $('mTit').textContent);
+  ok('Héstia concluída → Atena', N().MIS.s === 3 && !P.locked && /Atena/.test($('mTit').textContent) && /MISSÃO 2 DE 3/i.test($('mCab').textContent), $('mCab').textContent + ' / ' + $('mTit').textContent);
   ok('Recompensa uma vez só', N().MIS.got.length === 1);
+
+  // "Mostrar o caminho" + últimos metros a pé + Enter no ponto da etapa
+  const chegar = (nome, re) => {
+    const s0 = N().MIS.s; N().levarPerto(); N().simular(1);   // o salto é um corte de propósito: não entra na conta de saltos
+    const a = N().etapa().alvo(), longe = Math.hypot(P.x - a[0], P.z - a[1]);
+    const rr = andarAte(a[0], a[1], 1.2, cam, 900); N().simular(2);
+    const txt = $('acao').textContent;
+    ok(nome, longe < 9 && re.test(txt), { longe: +longe.toFixed(1), rr, txt });   // o ponto pode ficar na própria pessoa (colisor): basta o aviso aparecer
+    N().interagir(); return N().MIS.s === s0 && P.locked;
+  };
+
+  // ---------- Atena ----------
+  chegar('Acrópole: aviso da sacerdotisa', /sacerdotisa/);
+  principal(); principal(); principal();
+  responder('Uma oliveira');
+  principal(); ok('Sacerdotisa → Partenon', N().MIS.s === 4 && !P.locked, N().MIS.s);
+  chegar('Porta leste do Partenon', /Partenon/);
+  ok('Dentro do Partenon: interior e câmera parada', N().CAM.fixo && N().interiorVisivel(), !!N().CAM.fixo);
+  principal();
+  responder('Uma pequena Nike'); responder('Um grande escudo'); responder('Uma serpente');
+  ok('Guarda manda ao olival', /olivais/.test($('dTxt').textContent));
+  principal();
+  ok('Sai do Partenon: tudo de volta', !N().CAM.fixo && !N().interiorVisivel() && !P.locked && N().MIS.s === 5 && C.canStand(P.x, P.z));
+  chegar('Olival: aviso do agricultor', /agricultor/);
+  principal();
+  for (let i = 0; i < 4; i++) { N().tempoAtivo().pos = 0.5; principal(); }
+  ok('Colheita: 4 batidas → ordem do azeite', /ordem certa/.test($('dTxt').textContent));
+  botao('Pôr a massa').click(); ok('Etapa fora de ordem não conta', /Ainda não/.test($('ordInfo').textContent));
+  for (const e of ['Amassar', 'Pôr a massa', 'Esperar o azeite', 'Guardar o azeite']) botao(e).click();
+  principal();
+  responder('Para cozinhar, acender'); responder('A Nike, a Vitória');
+  ok('Página do livro: Atena', /Atena/.test($('dTxt').textContent) && N().MIS.got.join() === 'hestia,atena');
+  principal(); ok('Atena concluída → Hermes', N().MIS.s === 6 && /Hermes/.test($('mTit').textContent), $('mTit').textContent);
+
+  // ---------- Hermes ----------
+  chegar('Hermas: aviso do contador', /contador/);
+  ok('Fala da mutilação das hermas (regra da Planta C)', /quebradas/.test($('dTxt').textContent));
+  principal(); principal(); principal(); principal();
+  for (let n = 1; n <= 3; n++) { chegar('Recado ' + n + ' de 3', /recado/); principal(); }
+  ok('Três recados → pagamento', N().MIS.s === 10, N().MIS.s);
+  chegar('De volta ao contador', /contador/); principal();
+  chegar('Barraca de figos', /jantar/);
+  botao('queijo').click(); botao('Pagar').click();
+  ok('Compra errada é recusada', /Falta|não pediu/.test($('dTxt').textContent));
+  botao('queijo').click(); botao('azeitonas').click(); botao('figos').click(); botao('Pagar').click();
+  responder('3 óbolos'); responder('Atena');
+  responder('Porque ele protegia os caminhos'); responder('A primeira lira');
+  ok('Página do livro: Hermes', /Hermes/.test($('dTxt').textContent) && N().MIS.got.join() === 'hestia,atena,hermes');
+  principal(); ok('Hermes concluído → volta ao avô', N().MIS.s === 12, N().MIS.s);
+
+  // ---------- fim do capítulo ----------
+  chegar('Casa: mostrar o livro ao avô', /livro/);
+  principal();
+  for (let i = 0; i < 3; i++) responder(['Nas hermas e no mercado', 'Uma fonte de água salgada', 'Porque ela protege o fogo e a casa'].find(t => botao(t)));
+  ok('Capítulo 1 concluído', /Capítulo 1 concluído/.test($('dRole').textContent) && /3 de 15/.test($('dTxt').textContent));
+  botao('Abrir o livro').click();
+  ok('Livro abre com 3 deuses descobertos', N().livroAberto() && document.querySelectorAll('#livro .g.on').length === 3 && document.querySelectorAll('#livro .g.off').length === 12);
+  document.querySelector('#livro .g.on[data-g="hermes"]').click();
+  ok('Página de Hermes no livro', /HERMES/.test($('lvCarta').textContent));
+  [...document.querySelectorAll('#lvOpcoes button')].find(b => b.textContent.includes('Viajantes')).click();
+  ok('Pergunta do livro responde', /Isso mesmo/.test($('lvResp').textContent));
+  $('lvFechar').click();
+  ok('Passeio livre depois do capítulo', !N().livroAberto() && N().MIS.s === 13 && !P.locked && /Passeie/.test($('mTit').textContent));
+  const salvo = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1'));
+  ok('Salvamento no fim', salvo.s === 13 && salvo.got.length === 3, salvo);
 
   // isolamento do armazenamento
   const chaves = Object.keys(localStorage).filter(k => /nikos/i.test(k));

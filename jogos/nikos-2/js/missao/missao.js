@@ -3,16 +3,17 @@
 import { KEY_MISSAO } from '../config.js';
 import { P } from '../estado.js';
 import { groundY, canStand } from '../mundo/colisao.js';
-import { focar, soltarFoco } from '../jogador/camera.js';
-import { fecharDialogo, dialogoAberto } from '../ui/dialogo.js';
+import { focar, soltarFoco, reiniciarCamera } from '../jogador/camera.js';
+import { fecharDialogo, dialogoAberto, aviso } from '../ui/dialogo.js';
 import { mostrarMissao } from '../ui/hud.js';
 import { registrarFonte } from '../sistemas/interacao.js';
 
 export const MIS = { on: false, s: 0, got: [], right: 0, total: 0, itens: [] }; // itens: ids já recolhidos na etapa atual
-let ETAPAS = [], cabecalho = '', beacon, arrow;
+let ETAPAS = [], cabecalho = '', NOMES = {}, beacon, arrow;
 
-export function iniciarMotor(scene, etapas, titulo) {
-  ETAPAS = etapas; cabecalho = titulo;
+// titulo: cabeçalho do painel ("CAPÍTULO 1"); nomes: m da etapa → nome curto ("Missão 1 de 3")
+export function iniciarMotor(scene, etapas, titulo, nomes = {}) {
+  ETAPAS = etapas; cabecalho = titulo; NOMES = nomes;
   beacon = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, 26, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: .22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
   beacon.visible = false; scene.add(beacon);
   arrow = new THREE.Group();
@@ -53,7 +54,21 @@ export function soltar() { fecharDialogo(); P.locked = false; soltarFoco(); rend
 function render() {
   const st = etapa();
   if (!MIS.on || !st || P.locked) { mostrarMissao(null); return; }
-  mostrarMissao(cabecalho + ' · LIVRO: ' + MIS.got.length + ' DE 15', st.titulo, st.desc ? st.desc() : '');
+  mostrarMissao([cabecalho, NOMES[st.m], 'LIVRO: ' + MIS.got.length + ' DE 15'].filter(Boolean).join(' · '), st.titulo, st.desc ? st.desc() : '', !!st.alvo);
+}
+
+/* ---------- "Mostrar o caminho": leva Nikos para perto do destino (como no original) ---------- */
+export function levarPerto() {
+  const st = etapa(); if (!MIS.on || !st || !st.alvo || P.locked || dialogoAberto()) return;
+  const t = st.alvo(); if (!t) return;
+  const d = Math.hypot(P.x - t[0], P.z - t[1]);
+  if (d < 12) { aviso('Você já está pertinho. Siga a luz dourada!'); return; }
+  const a0 = Math.atan2(P.x - t[0], P.z - t[1]);
+  for (const r of [5, 4, 6, 3, 7]) for (const da of [0, .4, -.4, .8, -.8, 1.4, -1.4, 2.2, -2.2, Math.PI]) {
+    const x = t[0] + Math.sin(a0 + da) * r, z = t[1] + Math.cos(a0 + da) * r;
+    if (!canStand(x, z)) continue;
+    P.x = x; P.z = z; P.y = groundY(x, z); P.face = Math.atan2(t[0] - x, t[1] - z); reiniciarCamera(); return;
+  }
 }
 
 /* ---------- a cada quadro ---------- */

@@ -15,7 +15,8 @@ const MIN_OK = 3.2, MAXYAW = 0.35, PULL_MAX = 50, PEN_MAX = 2.0;
 export const CAM = {
   yaw: 0, pitch: DEFAULT_PITCH, dist: 9, first: false, freeLook: false,
   snap: true, cy: 0, cp: DEFAULT_PITCH, dcur: 9, oy: 0, op: 0, toy: 0, top: 0, allowed: 9, auto: false, acd: 0, fade: 1,
-  foco: null // {x,y,z}: em conversa, a câmera mira esse ponto
+  foco: null, // {x,y,z}: em conversa, a câmera mira esse ponto
+  fixo: null  // {pos, alvo} (THREE.Vector3): câmera parada num lugar, como dentro do Partenon
 };
 let drag = null, distAntesDoFoco = 9;
 const ray = new THREE.Raycaster(), _co = new THREE.Vector3(), _cd = new THREE.Vector3();
@@ -39,6 +40,10 @@ export function arrastando() { return !!drag; }
 /* ---------- conversa ---------- */
 export function focar(x, y, z) { if (!CAM.foco) distAntesDoFoco = CAM.dist; CAM.foco = { x, y, z }; CAM.freeLook = false; drag = null; }
 export function soltarFoco() { if (CAM.foco) CAM.dist = distAntesDoFoco; CAM.foco = null; }
+// câmera parada (interior do Partenon): desliza até pos olhando para alvo; corte=true pula direto
+export function fixar(pos, alvo, corte) { CAM.fixo = { pos: pos.clone(), alvo: alvo.clone(), corte: !!corte }; drag = null; }
+export function soltarFixo() { CAM.fixo = null; CAM.snap = true; }
+const _fl = new THREE.Vector3(), _fa = new THREE.Vector3();
 
 /* ---------- câmera livre de obstáculos ---------- */
 function occVisible() { return OCLUSORES.filter(o => o.visible && o.parent && o.parent.visible); }
@@ -100,6 +105,12 @@ export function retomarAcompanhamento() { if (!drag) CAM.freeLook = false; }
 
 /* ---------- atualização por quadro ---------- */
 export function atualizarCamera(camera, dt) {
+  if (CAM.fixo) {
+    const F = CAM.fixo, k = F.corte ? 1 : 1 - Math.exp(-dt * 3);
+    if (F.corte) { _fl.copy(F.alvo); camera.position.copy(F.pos); F.corte = false; }
+    camera.position.lerp(F.pos, k); _fa.copy(F.alvo); _fl.lerp(_fa, k); camera.lookAt(_fl);
+    CAM.fade = 0; return;
+  }
   direcaoPedida();
   const snap = CAM.snap; CAM.snap = false;
   const first = CAM.first && !CAM.foco;

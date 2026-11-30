@@ -1,14 +1,11 @@
-// Missão-piloto: Héstia, o fogo do lar (Livro dos Deuses, capítulo 1). Textos do Nikos original (index.html, etapas 0 a 2).
+// Missão de Héstia, o fogo do lar (Livro dos Deuses, capítulo 1), na Casa de Nikos. Textos do Nikos original (index.html, etapas 0 a 2).
 import { $ } from '../util.js';
 import { P } from '../estado.js';
 import { CASA, pontoCasa } from '../mundo/casa-nikos.js';
 import { virarPara } from '../jogador/nikos.js';
 import { dlg, sequencia, proxima, perguntas, aviso, htmlTempo, iniciarTempo, acertouTempo, pararTempo, facilitarTempo } from '../ui/dialogo.js';
-import { MIS, avancar, placar, ganhar, recolher, prender, soltar } from './missao.js';
-
-export const HESTIA = {
-  id: 'hestia', n: 'Héstia', sym: '🔥', rw: 'Chama de Héstia', d: 'Deusa do <b>fogo do lar</b>. Irmã mais velha de Zeus.'
-};
+import { MIS, avancar, placar, recolher, prender, soltar } from './missao.js';
+import { recompensa } from './deuses.js';
 
 const PERGUNTAS = [
   { q: 'Quem era <b>Héstia</b>?', o: ['A deusa do fogo do lar e da casa', 'A deusa da caça', 'O deus do mar'], c: 0, h: 'Lembre do lugar onde o avô contou a história.', e: 'Héstia protegia o <b>fogo</b> que ficava no centro de cada casa.' },
@@ -28,7 +25,7 @@ export function etapasHestia() {
       m: 'intro', titulo: 'O presente do avô', desc: () => 'Fale com o avô, no pátio de casa.', alvo: () => AVO,
       pontos: () => [falarComAvo('Falar com o avô', () => { conversa(); sequencia([
         () => dlg('Em casa, no Cerâmico', 'O avô de Nikos', '<p>De manhã cedo, o avô chama Nikos no pátio. Ele segura um livro feito de folhas de <b>papiro</b>, ainda em branco.</p><p>"Nikos, você conhece <b>todos</b> os nossos deuses? Explore Atenas, descubra as histórias deles e complete este livro."</p>'),
-        () => dlg('O Livro dos Deuses', 'Como funciona', '<p>Em cada missão, siga a <b>luz dourada</b> e a <b>seta</b> sobre a cabeça de Nikos. O painel mostra o que fazer agora.</p><p>Ao terminar uma missão, uma página do <b>Livro dos Deuses</b> fica pronta.</p><p class="hoje">Os gregos não tinham um livro assim: ele é uma ideia do jogo para guardar o que você aprende.</p>'),
+        () => dlg('O Livro dos Deuses', 'Como funciona', '<p>Em cada missão, siga a <b>luz dourada</b> e a <b>seta</b> sobre a cabeça de Nikos. O painel mostra o que fazer agora.</p><p>Ao terminar uma missão, uma página do <b>Livro dos Deuses</b> fica pronta. Abra o livro no botão 📖 para relembrar.</p><p class="hoje">Os gregos não tinham um livro assim: ele é uma ideia do jogo para guardar o que você aprende.</p>'),
         () => dlg('O avô de Nikos', 'A primeira pista', '<p>"Comece por quem cuida da nossa própria casa. Procure o lugar onde a família <b>prepara a comida</b>... Mas antes, traga o que falta: a <b>lenha</b>, a <b>água</b> e a <b>panela</b>."</p>',
           [{ t: 'Procurar ▸', main: true, f: () => { avo.gesture = 0; soltar(); avancar(); } }])
       ]); })]
@@ -68,14 +65,10 @@ export function etapasHestia() {
           () => { avo.gesture = 1; dlg('O fogo pegou!', 'O avô conta uma história', '<p>"Muito bem. Agora escute. <b>Héstia</b> é a filha mais velha de Cronos e Reia, irmã de Zeus. Ela pediu a Zeus para <b>nunca se casar</b> e ficar cuidando do fogo."</p><p>"Por isso, em toda casa, o fogo do centro é dela. E ela recebe a <b>primeira oferenda</b>: antes de comer, damos um pouco a Héstia."</p>'); },
           () => dlg('O avô de Nikos', 'O fogo da família', '<p>O avô joga um pedaço de pão e algumas gotas de vinho no fogo.</p><p>"Quando um bebê nasce, alguns dias depois nós o levamos <b>em volta do fogo</b>. É assim que ele passa a fazer parte da família."</p><p>"A cidade também tem um fogo comum, que nunca se apaga. Quem parte para fundar uma cidade nova leva uma chama dele."</p>'),
           () => perguntas('Missão de Héstia', PERGUNTAS, placar, () => {
-            avo.gesture = 0; ganhar(HESTIA.id);
-            dlg('Página do livro', 'Descoberta ' + MIS.got.length + ' de 15', '<section><span class="mis-reward">' + HESTIA.sym + '</span><span class="mgp">Você encontrou <b>' + HESTIA.n + '</b> e recebeu: <b>' + HESTIA.rw + '</b>.</span><span class="mgp">' + HESTIA.d + '</span><span class="mgp">Acertos de primeira: <b>' + MIS.right + ' de ' + MIS.total + '</b>.</span></section>',
-              [{ t: 'Continuar ▸', main: true, f: () => { soltar(); avancar(); } }]);
+            avo.gesture = 0; recompensa('hestia');
           })
         ]);
       } }]
-    },
-    // ---------- 3. missão concluída (fim do protótipo) ----------
-    { m: 'fim', titulo: 'Missão de Héstia concluída', desc: () => 'Explore Atenas à vontade. As missões de Atena e Hermes ainda serão migradas para esta versão.' }
+    }
   ];
 }
