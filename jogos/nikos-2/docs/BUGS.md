@@ -1,0 +1,31 @@
+# Nikos 2.0 — registro de problemas
+
+Nesta fase (Fase 2) **nenhum problema foi corrigido**, de propósito. Números de linha referem-se ao `index.html` do commit `e50a94a` em `jogos/nikos/` (na cópia `jogos/nikos-2/` as linhas depois da 313 ficam deslocadas em +2).
+
+Situação possível: **Aberto** (confirmado no código, sem reprodução em partida) · **Reproduzido** (visto em execução) · **Refutado** (a leitura do código mostrou que a hipótese não procede).
+
+## Problemas da auditoria da Fase 1
+
+| ID | Prioridade | Situação | Verificação na Fase 2 |
+|---|---|---|---|
+| NIK-001 | Crítica | Aberto | Linha 3119: a condição que dispara `startAssembly()` perto da Pnyx testa `S.assembly`, `S.inAssembly` e `GUIDE_MODE&&GUIDE.active`, mas não `MIS.on`. A linha 3120 (encerramento "casa de Nikos") tem a mesma lacuna. Interferência durante o Modo Missão **não foi reproduzida** (exigiria jogar a missão até a Pnyx). |
+| NIK-002 | Crítica | Aberto | `MSAVE` (linhas 5443–5451) grava `{v:1, s, got, right, total, …}`. Coleta parcial dentro de uma etapa, estado interno dos minijogos e identificadores das perguntas já respondidas não aparecem na gravação. Não testado recarregando a página no meio de uma etapa. |
+| NIK-003 | Alta | **Refutado como "arquivo ausente"** | `modelos/prensa_azeite.glb` e `modelos/anfora_decorada.glb` (linha 1058) **não existem como arquivos**, mas estão **embutidos em base64** em `window.ATENAS_ASSETS` (linhas 315–872), e `assetURL()` devolve o dado embutido antes de tentar a rede. O mesmo vale para `sons/agora.ogg`, `sons/casa.ogg`, `sons/pnyx.ogg`, `texturas/calcada.png` e `texturas/tecido.png`. Não há requisição que falhe. O que sobra do item é de higiene: cerca de 300 KB de base64 dentro do HTML (linhas 314–872, ~36% dos 822 KB do arquivo) e um caminho que parece quebrado a quem lê só a árvore de arquivos. |
+| NIK-004 | Alta | Aberto | Linha 3102: `P.locked` é liberado sozinho depois de 1,2 s se `#dlg` está oculto e não há assembleia. Isso é uma rede de segurança que também pode destravar o jogador no meio de uma atividade que ainda deveria prendê-lo. Não reproduzido. |
+| NIK-005 | Alta | Aberto | Linhas 3136–3146: cada NPC (`walkers`) anda em linha reta até `tx,tz`, sem consultar `colliders`. O jogador passa por `collide()`. Confirmado no código; efeito visível (NPC atravessando parede) não foi procurado em partida. |
+| NIK-006 | Alta | Aberto | Linhas 3406–3414: as barracas ocultam os produtos procedurais (`goods.forEach(m=>m.visible=false)`) **antes** de `softPut()` confirmar que o GLB substituto carregou. `softPut` só emite `console.warn`. Se um GLB falhar, a barraca fica sem mercadoria. Nos testes desta fase todos os GLBs carregaram (HTTP 200), então o caminho de falha não foi exercitado. |
+| NIK-007 | Alta | Aberto | Linha 3386: `glb(path)` guarda a Promise em `GLB[path]` e nunca a remove quando é rejeitada. Uma falha de rede passageira vira falha permanente até recarregar a página. Confirmado no código. |
+
+## Achados novos da Fase 2
+
+| ID | Prioridade | Situação | Descrição |
+|---|---|---|---|
+| NIK-008 | Média | Aberto | A medição de FPS no navegador embutido do Claude não é confiável quando o painel está oculto (o navegador reduz o `requestAnimationFrame` para ~1 quadro/s). Os números de FPS reais precisam ser coletados numa aba visível, em equipamento escolar. Ver [TESTES.md](TESTES.md). |
+| NIK-009 | Baixa | Aberto | Quase 1,7 milhão de triângulos e ~1.000 chamadas de desenho por quadro numa vista da ágora (medido, ver TESTES.md). É o principal candidato a gargalo em notebook escolar. |
+| NIK-010 | Baixa | Aberto | Aviso `THREE.GLTFLoader: Custom UV sets in "KHR_texture_transform" extension not yet supported` no console. Vem de um GLB (provavelmente de pacote de terceiros). Não impede a execução. |
+| NIK-011 | Baixa | Aberto | `jogos/Atenas_Nikos_Guiado_3D.html` redireciona para `nikos/`; não existe equivalente para `nikos-2/` (e não deve existir nesta fase). |
+| NIK-012 | Informativa | Aberto | A página depende de CDNs externas (cdnjs/jsdelivr para Three.js r128, GLTFLoader e SkeletonUtils; Google Fonts). Sem internet o jogo não inicia. Mantido igual ao original por exigência da fase. |
+
+## Fora de escopo nesta fase
+
+Corrigir qualquer item acima, modularizar, atualizar o Three.js e mexer na câmera ficam para a Fase 3 em diante (veja [ROADMAP.md](ROADMAP.md)).

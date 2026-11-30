@@ -1,0 +1,33 @@
+# Nikos 2.0 — decisões
+
+Formato: contexto → decisão → consequência.
+
+## D-001 — Pasta irmã em vez de substituir (29/11/2026)
+A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
+
+## D-002 — Branch `nikos-2-development` a partir de `origin/main` (29/11/2026)
+A branch parte do commit `e50a94a`, o mesmo da auditoria. O `main` local do computador estava um commit atrás do GitHub (`cde7c09`), então a branch foi criada diretamente de `origin/main`, sem mexer no `main` local.
+
+## D-003 — Primeiro commit é cópia idêntica (29/11/2026)
+`index.html` foi copiado sem alterações (verificado com `cmp`) e commitado sozinho; as adaptações vêm num segundo commit, para o `git diff` entre os dois mostrar exatamente o que mudou.
+
+## D-004 — Assets compartilhados por caminho relativo `../nikos/` (29/11/2026)
+Evita duplicar ~54 MB de GLBs (48 arquivos). Alternativas descartadas: copiar os GLBs (duplica o repositório); `<base href>` (mudaria também links como `./?modo=guiado`). Ver [ASSETS.md](ASSETS.md).
+
+## D-005 — Chaves de `localStorage` com prefixo `nikos2` (29/11/2026)
+As duas versões ficam na mesma origem (`profzago.com.br`), então compartilhariam o `localStorage`. Renomeadas as quatro chaves existentes; **nenhuma migração** do progresso da versão estável (a versão 2.0 começa vazia). Tabela em [README.md](../README.md).
+
+## D-006 — Sem mudanças visuais nem de lógica (29/11/2026)
+Só foram tocadas as linhas necessárias para isolamento: assets, armazenamento, título e `noindex`. O texto do jogo e a interface não mudaram. Não há marca visual de "experimental" dentro do jogo, só o título da aba.
+
+## D-007 — `noindex` na versão experimental (29/11/2026)
+Para o buscador não indexar duas cópias do jogo. Não impede acesso por link.
+
+## D-008 — Three.js continua r128 por CDN (29/11/2026)
+Exigência da fase. Atualização de versão fica para depois de existir teste de regressão visual.
+
+## D-009 — Nenhuma correção de bug nesta fase (29/11/2026)
+NIK-001 a NIK-007 só foram registrados e verificados no código ([BUGS.md](BUGS.md)). Corrigir antes de ter linha de base de testes misturaria regressão com correção.
+
+## D-010 — Publicação só com autorização expressa (29/11/2026)
+O `CLAUDE.md` da raiz do repositório proíbe `git push` sem "pode subir" do professor. A publicação no GitHub Pages foi tratada como etapa a confirmar, não automática. Ver [TESTES.md](TESTES.md) e [CHANGELOG.md](CHANGELOG.md).

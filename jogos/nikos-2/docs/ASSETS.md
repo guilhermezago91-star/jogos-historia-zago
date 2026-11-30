@@ -1,0 +1,37 @@
+# Nikos 2.0 — assets: onde ficam e como são carregados
+
+## Regra desta fase
+
+`jogos/nikos-2/` **não contém** modelos, imagens, texturas ou sons próprios. Os arquivos de `jogos/nikos/` são usados como **recursos compartilhados somente para leitura**. Nenhum GLB foi copiado, movido, convertido ou editado, e nenhum asset novo foi importado (inclusive do 0 A.D.).
+
+## Como os caminhos são resolvidos
+
+| Tipo | Origem no código | Caminho final (a partir de `jogos/nikos-2/`) |
+|---|---|---|
+| GLBs externos | `glb('pasta/arquivo.glb')` → `LOADER.load(NIKOS2_ASSETS+'modelos/'+path)` (GLTFLoader do Three.js r128) | `../nikos/modelos/<pasta>/<arquivo>.glb` |
+| Imagens dos mapas | `<img src="../nikos/imagens/mapa-grecia.svg">` e `mapa-sicilia.jpg`, dentro de strings JS | `../nikos/imagens/` |
+| Texturas dos GLBs | embutidas nos GLB, exceto `Textures/colormap.png` da pasta `comida/` (resolvida pelo GLTFLoader relativa ao GLB) | `../nikos/modelos/comida/Textures/colormap.png` |
+| Ativos embutidos (base64) | `window.ATENAS_ASSETS` + `assetURL(path)` | dentro do `index.html`, sem requisição |
+| Three.js, GLTFLoader, SkeletonUtils, fontes | CDN (cdnjs, jsdelivr, Google Fonts) | externo, igual ao original |
+
+`NIKOS2_ASSETS` é definida no `<head>` como `"../nikos/"`. Para mudar a origem dos assets (por exemplo, na Fase 3, se os GLBs forem reorganizados) basta alterar essa constante e as duas imagens.
+
+`readGLB()` (leitor mínimo usado só para os dois GLBs embutidos) passa por `assetURL()`: encontra o dado embutido e nunca chega à rede. Se a chave não existisse, o fallback agora seria `../nikos/<chave>`.
+
+## Ativos embutidos em `window.ATENAS_ASSETS`
+
+`modelos/prensa_azeite.glb`, `modelos/anfora_decorada.glb`, `sons/agora.ogg`, `sons/casa.ogg`, `sons/pnyx.ogg`, `texturas/calcada.png`, `texturas/tecido.png`. Isso explica por que esses caminhos "não existem" na árvore de arquivos (veja NIK-003 em [BUGS.md](BUGS.md)).
+
+## Arquivos GLB usados (48 no repositório)
+
+Os 48 GLBs de `jogos/nikos/modelos/` ficam como na auditoria ([AUDITORIA-FASE-01.md](AUDITORIA-FASE-01.md), seção 6): 0 A.D. (22), Kenney (12), Shuriken Studio (5), reodesuxz (6), Quaternius (2), Scan-the-World (1). Na carga inicial de teste, o servidor local registrou **45 requisições** a `/jogos/nikos/modelos/...`, todas com resposta 200 e **nenhuma** a `/jogos/nikos-2/modelos/...`. Os arquivos carregados sob demanda não foram todos exercitados (ex.: `UAL1_Standard.glb`).
+
+## Licenças
+
+Preservadas onde estão: `jogos/nikos/modelos/0ad/LICENCA-0AD.txt`, `comida/LICENCA-Kenney.txt`, `estatuas/LICENCA-athena-varvakeion.txt`, `gregos/LICENCA-Shuriken.txt`, `lowpoly/LICENCA-reodesuxz.txt`, `pessoas/LICENCA-Quaternius.txt`. Os créditos continuam em `jogos/nikos/LEIA-ME.md` e no `README.md` desta pasta.
+
+Pendências de licença apontadas na auditoria, **não resolvidas** aqui: os pacotes Shuriken e reodesuxz não permitem redistribuir os modelos soltos (o repositório é público); a Atena Varvakeion é CC BY-NC-SA 4.0 (uso não comercial).
+
+## Dependência entre as duas pastas
+
+Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as duas** versões. Qualquer reorganização de assets precisa atualizar `NIKOS2_ASSETS` e o `index.html` de `jogos/nikos/` no mesmo passo.
