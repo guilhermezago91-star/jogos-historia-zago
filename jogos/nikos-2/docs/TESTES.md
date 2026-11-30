@@ -193,3 +193,25 @@ Testes no Chromium com Playwright, teclado e mouse automatizados e renderizaçã
 - Olival. Arrastar a câmera cerca de 90° enquanto W estava pressionado manteve x em −195. Ao soltar o botão e manter W, a câmera voltou suavemente para trás do personagem.
 - Ponte da Rua Sagrada. O parapeito bloqueou a tentativa de sair pelo lado. Foi possível percorrer o tabuleiro nos dois sentidos.
 - A alternância entre primeira pessoa, terceira pessoa e vista aérea completou sem erros de execução.
+
+
+## Verificação só com teclado e correções finais (D-017) — 30/11/2026
+Pacote testado primeiro como recebido (`nikos2-map-lab-camera-automatica.zip`; `map-lab.html` conferido por conteúdo e SHA-256 2e7cdddb…), depois o mesmo código com as correções. Teclas simuladas no navegador (quadros por temporizador; painel oculto, sem FPS).
+
+**Falhas achadas no pacote D-016**
+| # | Local | Teclas | Observado | Gravidade |
+|---|---|---|---|---|
+| 1 | Agora→Teatro, canto noroeste da fonte (-4,4; 18) | só W | preso (0,1 u em 2 s); só saía com um toque em D | média |
+| 2 | Curva da Panatenaica, (-55,5; -77,5), junto ao rio | só W, indo a leste | preso no mesmo mecanismo | média |
+| 3 | Casa→Ágora, perto de (-79; -42) | W/A/D | corte de câmera 9→2,1 em um quadro | baixa |
+| 4 | Qualquer ponto, após arrastar o mouse | Tab, Tab | câmera continuava de lado (-1,25 rad) | baixa |
+| 5 | 1ª pessoa | D | andava de lado e girava o corpo ~144° ao voltar para 3ª | baixa |
+Não eram falhas: Nikos some em 1ª pessoa (esperado); no teste da curva, segurar D 0,9 s gira 1,77 rad (90° exige ~0,87 s).
+
+**Depois das correções (mesma bateria)**
+- Curva W→D→W: sai para o sul (z -64,8); W+D juntos: sai (z -60,9); S recua 6,2 u sem mudar a orientação. Câmera: erro máximo 0,09 rad, Nikos nunca oculto nem fora da tela.
+- Olival: com W e arrasto, a face não muda (0,000 rad); a visão chegou a 1,47 rad; soltando o mouse com W a câmera volta atrás de Nikos em ~0,45 s (0,8 → 0,24 → 0,01).
+- Ponte da Sagrada: atravessa pelo centro; sair pelo lado é bloqueado nos dois lados (1,15 u, ainda no tabuleiro). V, V e Tab, Tab voltam a acompanhar Nikos, também depois de arrastar (erro 0, distância 9, Nikos visível).
+- 1ª pessoa só com teclado: D gira o corpo e não anda de lado; W anda alinhado ao olhar; volta à 3ª atrás do corpo.
+- Percursos dirigidos só com W/A/D (controle de aluno simulado, sem mouse): Casa→Ágora 16,7 s, Ágora→Propileus 24,2 s, Propileus→Erecteion 6,1 s, Dípilo→Academia 18,3 s, Ágora→Pnyx 23,0 s, Ágora→Olival 36,0 s, Ágora→Teatro 40,1 s, Ágora→Liceu 49,9 s: **todos chegaram, nenhum travou, Nikos nunca ocluído nem fora da tela**; saltos de câmera > 1 u: 0 (Liceu: 2 de até 2,2 u).
+- Regressão: tempos simulados idênticos aos anteriores; 4 pontes atravessadas nos dois sentidos; varredura da câmera (268 posições × 8 direções): 0 obstruídas, 0 giros automáticos, menor distância 2,2; parede reta continua parando; canto da fonte avança.

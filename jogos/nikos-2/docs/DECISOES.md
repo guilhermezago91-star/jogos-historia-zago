@@ -57,3 +57,11 @@ Só no `map-lab.html`; planta, assets, missões e viagem rápida intocados.
 ## D-016 — Acompanhamento direcional em terceira pessoa (30/11/2026)
 
 A direção do corpo passou a comandar a caminhada e o ângulo padrão da câmera. W/S e as setas verticais avançam e recuam. A/D, as setas horizontais e Q/E viram Nikos. O arrasto muda apenas a visão. Ao soltar e voltar a andar ou virar, a câmera retoma o acompanhamento atrás do personagem com velocidade de rotação limitada. O ajuste de visão por obstáculos da D-015 continua atuando sobre a posição da câmera.
+
+## D-017 — Rodada final de câmera e movimentação, só teclado (30/11/2026)
+Base: pacote D-016 (commit "incorpora o pacote experimental D-016"). Correções pontuais no `map-lab.html`, comprovadas em teste de teclado:
+1. **Preso de frente em quina** (ex.: canto noroeste da fonte, curva da Panatenaica junto ao rio): o deslize por eixo "andava" ~1e-17 e retornava sucesso, então o desvio nunca ocorria. Agora o deslize por eixo exige componente real (>20% do passo) e, se falhar, Nikos desvia ±20° e ±40°. Parede reta continua parando.
+2. **Corte brusco da câmera** (9 → 2,1 em um quadro, perto de x -79, z -42): a câmera agora também verifica o obstáculo na direção final da rotação e começa a se aproximar antes.
+3. **Tab** limpa o olhar livre como o V (antes a câmera voltava de lado depois de arrastar o mouse).
+4. **1ª pessoa com os mesmos controles da 3ª** (A/D viram Nikos, W/S andam, Q/E viram): antes A/D andavam de lado e giravam o corpo ~140°. Inclinação padrão em 1ª pessoa 0,12 (3ª: 0,42).
+Não alterado: planta, assets, rótulos, pontes, nenhum outro sistema. O relatório do "GPT Work" não estava disponível nesta sessão; as correções vêm dos testes descritos em TESTES.md.

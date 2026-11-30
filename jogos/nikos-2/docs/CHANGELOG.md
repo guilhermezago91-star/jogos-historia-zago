@@ -27,3 +27,5 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - 30/11/2026 (branch `nikos-2-map-lab`): correções da auditoria (D-015): câmera sem giro involuntário e com busca mais leve, colisores nos parapeitos das pontes, limpeza de teclas/mouse ao perder o foco, teclas de alternância sem repetição, rótulos sem sobreposição.
 
 - 30/11/2026 (pacote experimental baseado em `ab311d0`): câmera de terceira pessoa acompanha a direção de Nikos, com arrasto opcional para observação e retorno suave ao seguir pelo teclado. Ver D-016.
+
+- 30/11/2026 (branch `nikos-2-map-lab`): rodada final de câmera/movimentação só com teclado (D-017): desvio em quinas, antecipação do corte da câmera, Tab recentra, 1ª pessoa com os mesmos controles.
