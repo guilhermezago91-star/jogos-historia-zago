@@ -9,6 +9,7 @@ import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
 import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/acropole.js';
 import { construirMercado } from './mundo/mercado.js';
 import { construirHermas } from './mundo/hermas.js';
+import { construirCeramico, atualizarCeramico } from './mundo/ceramico.js';
 import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
 import * as colisao from './mundo/colisao.js';
 import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
@@ -24,6 +25,7 @@ import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
+import { ligarOficina } from './missao/oficina.js';
 import { DEUSES } from './missao/deuses.js';
 
 let last = 0, perfLog = null;
@@ -42,6 +44,7 @@ function atualizar(dt, t) {
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
+  atualizarCeramico();
   atualizarAcropole(dt, t);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
@@ -99,6 +102,7 @@ async function iniciar() {
   construirAcropole(scene);
   construirMercado(scene);
   construirHermas(scene);
+  construirCeramico(scene);
   construirRotulos(scene);
   criarNikos(scene);
   construirMinimapa();
@@ -106,6 +110,7 @@ async function iniciar() {
   atalhos();
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
+  ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
   ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;

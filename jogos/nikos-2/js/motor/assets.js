@@ -23,3 +23,84 @@ export function colocarGLB(path, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0 }
     parent.add(o); return o;
   }).catch(e => { console.warn('GLB não carregado:', path, e && e.message); return null; });
 }
+
+// ---------- peças e kits (portado do original: fixMaterials, putModel, kitFrom, placeKit) ----------
+// Sem textura, a cor do GLB vem em espaço linear: converte uma vez (a marca userData.fixed evita converter de novo).
+function corrigirMateriais(raiz) {
+  raiz.traverse(o => {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
+      if (!m || m.userData.fixed) return; m.userData.fixed = 1;
+      if (m.map) { m.map.encoding = THREE.LinearEncoding; m.needsUpdate = true; } else if (m.color) m.color.convertLinearToSRGB();
+    });
+  });
+  return raiz;
+}
+
+// Coloca UMA peça (nó pelo nome) de um GLB com a base no chão e o centro em (x,z) de parent. Falha: devolve null, sem quebrar.
+export function colocarPeca(path, node, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0 } = {}) {
+  return carregarGLB(path).then(g => {
+    const src = node ? g.scene.getObjectByName(node) : g.scene; if (!src) throw new Error('peça ' + node + ' não encontrada');
+    const inner = src.clone(true); inner.position.set(0, 0, 0);
+    const w = new THREE.Group(); w.add(inner); inner.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(inner), c = b.getCenter(new THREE.Vector3());
+    inner.position.set(-c.x, -b.min.y, -c.z);
+    const h = new THREE.Group(); h.add(w); h.scale.setScalar(s); h.position.set(x, y, z); h.rotation.y = rot;
+    parent.add(h); corrigirMateriais(h); return h;
+  }).catch(e => { console.warn('Peça não carregada:', path, node, e && e.message); return null; });
+}
+
+// Kit: as partes de um nó, já em torno da origem (base em y=0; soChao: o y=0 original do 0 A.D. vira o chão), para instanciar.
+export function criarKit(gltf, nome, soChao = false) {
+  const node = gltf.scene.getObjectByName(nome); if (!node) throw new Error('peça ' + nome + ' ausente');
+  corrigirMateriais(node); gltf.scene.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(node.matrixWorld).invert(), parts = [], b = new THREE.Box3();
+  node.traverse(o => {
+    if (!o.isMesh) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+    b.union(o.geometry.boundingBox.clone().applyMatrix4(m));
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(mt => { mt.side = THREE.DoubleSide; });
+    parts.push({ geo: o.geometry, mat: o.material, m });
+  });
+  const c = b.getCenter(new THREE.Vector3()), size = b.getSize(new THREE.Vector3());
+  const norm = new THREE.Matrix4().makeTranslation(-c.x, soChao ? 0 : -b.min.y, -c.z); parts.forEach(p => p.m.premultiply(norm));
+  if (soChao) size.y = b.max.y;
+  return { parts, size };
+}
+// mats: Matrix4[] (uma por cópia). Um InstancedMesh por parte do modelo: poucas chamadas de desenho, mesmo com muitas cópias.
+export function instanciarKit(kit, mats, parent) {
+  const out = [], t = new THREE.Matrix4();
+  for (const p of kit.parts) {
+    const im = new THREE.InstancedMesh(p.geo, p.mat, mats.length);
+    mats.forEach((M, i) => { t.multiplyMatrices(M, p.m); im.setMatrixAt(i, t); });
+    im.receiveShadow = true; im.frustumCulled = false; parent.add(im); out.push(im);
+  }
+  return out;
+}
+export const matriz = (x, y, z, ry, sx, sy, sz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(sx, sy, sz));
+
+// Funde todas as malhas estáticas de um grupo (ex.: vários vasos) em uma malha por material: de ~50 chamadas de desenho para ~6.
+// Só para peças que não mexem. Usa só os atributos que todas têm (posição, normal, uv).
+export function fundirMalhas(grupo) {
+  grupo.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(grupo.matrixWorld).invert(), porMat = new Map(), velhas = [];
+  grupo.traverse(o => {
+    if (!o.isMesh || o.isSkinnedMesh) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
+    g.applyMatrix4(m); velhas.push(o);
+    if (!porMat.has(o.material)) porMat.set(o.material, []); porMat.get(o.material).push(g);
+  });
+  velhas.forEach(o => { o.parent.remove(o); });
+  grupo.children.filter(c => !c.isMesh).forEach(c => grupo.remove(c));   // sobram os suportes vazios de cada peça
+  for (const [mat, lista] of porMat) {
+    const nomes = ['position', 'normal', 'uv'].filter(n => lista.every(g => g.attributes[n])), out = new THREE.BufferGeometry();
+    nomes.forEach(n => {
+      const size = lista[0].attributes[n].itemSize, total = lista.reduce((s, g) => s + g.attributes[n].count, 0), arr = new Float32Array(total * size);
+      let k = 0; lista.forEach(g => { arr.set(g.attributes[n].array, k); k += g.attributes[n].array.length; });
+      out.setAttribute(n, new THREE.BufferAttribute(arr, size));
+    });
+    const mesh = new THREE.Mesh(out, mat); mesh.receiveShadow = true; grupo.add(mesh);
+  }
+  return grupo;
+}

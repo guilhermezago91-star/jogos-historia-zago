@@ -39,3 +39,7 @@ Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as
 ## Pessoas animadas
 
 `modelos/pessoas/UAL1_leve.glb` (Universal Animation Library, Quaternius; licença em `modelos/pessoas/LICENCA-Quaternius.txt`) é lido da versão estável, sem cópia, por `js/personagens/animado.js`. O `UAL1_Standard.glb` (versão pesada) não é usado pelo Nikos 2.0. Nenhum asset novo.
+
+## Cerâmico (Fase 6.2)
+
+Sem arquivo novo, lidos de `../nikos/modelos/` sem cópia: `gregos/classical-pottery-set.glb` (vasos da oficina; mesmo arquivo do original), `0ad/muralha.glb` (nó `gate`, portão do Dípilo) e `0ad/casas.glb` (nós `houseA` a `houseD`, casas das fachadas da praça das Oficinas).

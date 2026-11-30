@@ -83,6 +83,63 @@ export async function rodar() {
   { const L = (lx, lz) => C.canStand(...local(lx, lz));
     ok('Colisões da família: mãe, tear, avó, menino, mó e cozinheira bloqueiam', !L(-5.75, .95) && !L(-5.75, 1.6) && !L(-7, -2.6) && !L(2.8, -2.4) && !L(4.6, 5) && !L(5.4, -5.2)); }
 
+  // ---------- Cerâmico: oficina de cerâmica, portão do Dípilo e casas das fachadas ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const { CERAMICO } = await import('../js/mundo/ceramico.js'), { D } = await import('../js/mundo/planta.js'), { pointInPoly } = await import('../js/util.js');
+    const zona = D.zones.find(z => z.id === 'kerameikos'), loc = D.locations.find(l => l.id === 'workshops'), gate = D.gates.find(g => g.id === 'dipylon');
+    ok('Cerâmico: oficina dentro da zona da Planta C e perto de "Oficinas"', pointInPoly(CERAMICO.x, CERAMICO.z, zona.polygon) && Math.hypot(CERAMICO.x - loc.x, CERAMICO.z - loc.z) < 12, [CERAMICO.x, CERAMICO.z]);
+    ok('Cerâmico: telheiro e forno bloqueiam; a frente e a rua das Oficinas ficam livres', !C.canStand(CERAMICO.x, CERAMICO.z) && !C.canStand(CERAMICO.x + 0.6, CERAMICO.z + 4.8) && C.canStand(...CERAMICO.frente) && [[-145, -57], [-145, -50], [-145, -44]].every(p => C.canStand(...p)), CERAMICO.frente);
+    // circulação: do lado de fora do Dípilo até a frente da oficina, andando por onde dá (grade de 1 m)
+    const caminho = (de, para) => {
+      const X0 = -200, Z0 = -150, W = 110, H = 130, d = new Float32Array(W * H).fill(-1), q = [[Math.round(de[0] - X0), Math.round(de[1] - Z0)]]; d[q[0][1] * W + q[0][0]] = 0;
+      for (let i = 0; i < q.length; i++) {
+        const [a, b] = q[i], dd = d[b * W + a];
+        if (Math.hypot(X0 + a - para[0], Z0 + b - para[1]) < 2) return dd;
+        for (const [da, db] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const na = a + da, nb = b + db; if (na < 0 || nb < 0 || na >= W || nb >= H || d[nb * W + na] >= 0 || !C.canStand(X0 + na, Z0 + nb)) continue; d[nb * W + na] = dd + 1; q.push([na, nb]); }
+      }
+      return -1;
+    };
+    const km = caminho([gate.x, gate.z - 8], CERAMICO.frente);
+    ok('Cerâmico: do lado de fora do Dípilo dá para chegar andando à oficina', km > 0 && km < 250, km);
+    ok('Cerâmico: vão do Dípilo livre (10 u) com as torres dos lados bloqueadas', C.canStand(gate.x, gate.z) && C.canStand(gate.x, gate.z - 3) && C.canStand(gate.x, gate.z + 3), [gate.x, gate.z]);
+    // modelos: o portão e as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
+    for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
+    const inst = []; N().scene.traverse(o => { if (o.isInstancedMesh && o.count <= 4) { const m = new THREE.Matrix4(); o.getMatrixAt(0, m); inst.push(new THREE.Vector3().setFromMatrixPosition(m)); } });
+    const perto = (x, z, r) => inst.some(v => Math.hypot(v.x - x, v.z - z) < r);
+    ok('Cerâmico: modelo do portão do Dípilo carregado', perto(gate.x, gate.z, 1.5), inst.length);
+    ok('Cerâmico: as 4 casas das fachadas carregadas', [[-129.65, -46], [-130.25, -39.5], [-160.15, -46], [-159.15, -39.5]].every(([x, z]) => perto(x, z, 2.5)));
+    const vasos = CERAMICO.vasos;
+    ok('Cerâmico: vasos da prateleira fundidos em poucas malhas (8 peças, de ~55 para no máximo 8 chamadas)', vasos.children.length >= 1 && vasos.children.length <= 8 && vasos.children.every(m => m.isMesh), vasos.children.length);
+    ok('Cerâmico: mestre e menino com corpo animado, sentados', [CERAMICO.mestre, CERAMICO.pintor].every(f => f.man && /Sitting/.test(f.cur)), [CERAMICO.mestre.cur, CERAMICO.pintor.cur]);
+    const y0 = CERAMICO.roda.rotation.y, e0 = CERAMICO.fogo.scale.x; P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().simular(30);
+    ok('Cerâmico: o torno gira e o fogo do forno tremula', CERAMICO.roda.rotation.y !== y0 && CERAMICO.fogo.scale.x !== e0);
+    ok('Cerâmico: oficina some e para longe (> 90 u)', (() => { const px = P.x; P.x = CERAMICO.x + 150; N().simular(3); const sumiu = !CERAMICO.mestre.g.visible; P.x = px; N().simular(3); return sumiu && CERAMICO.mestre.g.visible; })());
+
+    // andar de verdade pela rua das Oficinas até a frente da oficina (câmera vigiada, como no resto do roteiro)
+    P.x = -145; P.z = -62; P.face = 0; N().CAM.snap = true; N().simular(5);
+    { const r1 = andarAte(-145, -50, 0.8, cam), r2 = andarAte(CERAMICO.frente[0], CERAMICO.frente[1], 1.2, cam);
+      ok('Cerâmico: a pé pela rua das Oficinas até a frente da oficina (câmera sem entrar em parede)', r1.ok && r2.ok, [r1, r2]); }
+
+    // a atividade do vaso, só pelo teclado/botões: Enter na frente da oficina, cinco passos, pagamento
+    P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().simular(3);
+    ok('Cerâmico: aviso "Fazer um vaso com o mestre" perto da oficina', /vaso/.test($('acao').textContent), $('acao').textContent);
+    N().interagir(); await sleep(20);
+    ok('Cerâmico: atividade abre o quadro e prende Nikos (1 de 5, amassar)', !$('dlg').hidden && P.locked && /1 de 5/.test($('dRole').textContent));
+    for (let i = 0; i < 8; i++) principal();
+    ok('Cerâmico: 8 amassadas → torno (2 de 5)', /2 de 5/.test($('dRole').textContent) && !!N().tempoAtivo(), $('dRole').textContent);
+    N().tempoAtivo().pos = 0; principal(); ok('Cerâmico: marcador fora da faixa não passa', /2 de 5/.test($('dRole').textContent));
+    N().tempoAtivo().pos = .5; principal(); ok('Cerâmico: marcador na faixa passa → forma (3 de 5)', /3 de 5/.test($('dRole').textContent) && !N().tempoAtivo(), $('dRole').textContent);
+    ok('Cerâmico: escolhas numeradas para o teclado (1, 2, 3)', [...$('dBtns').querySelectorAll('button')].every((b, i) => b.textContent.startsWith((i + 1) + '. ')));
+    botao('Hídria').click(); botao('Figuras vermelhas').click();
+    ok('Cerâmico: pintura → explicação das figuras vermelhas', /figuras vermelhas/i.test($('dTxt').textContent) && /4 de 5/.test($('dRole').textContent)); principal();
+    ok('Cerâmico: pergunta do forno (5 de 5)', /5 de 5/.test($('dRole').textContent) && /Queimar/.test($('dWho').textContent));
+    botao('Usa dois fornos').click(); ok('Cerâmico: resposta errada mostra a resposta certa', /Fecha a entrada de ar/.test($('dTxt').textContent) && /Não foi assim/.test($('dTxt').textContent)); principal();
+    ok('Cerâmico: o mestre paga 3 óbolos', /3 óbolos/.test($('dTxt').textContent)); principal();
+    ok('Cerâmico: terminou: Nikos solto, vaso no torno, nova mensagem de interação', !P.locked && $('dlg').hidden && !CERAMICO.argila.visible && (N().simular(3), /Ver o seu vaso/.test($('acao').textContent)), $('acao').textContent);
+    Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // NIK-013: de frente contra a bacia redonda do pátio, Nikos desliza e passa (nas 4 direções); a parede reta continua parando
   {
     const bx = CASA.x + 0.5, bz = CASA.z + 0.1, falhas = [];

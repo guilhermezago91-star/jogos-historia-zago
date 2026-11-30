@@ -70,3 +70,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/ui/voz.js`: leitura em voz alta dos quadros de texto (voz do navegador), botão "Vozes" e tecla O; corta a leitura anterior a cada fala.
 - `js/ui/dialogo.js` para a voz ao fechar o quadro; `js/main.js`, `jogo.html` e `css/jogo.css` ganham o botão e a tecla.
 - Testes: `tests/fumaca.js` de 81 para 90 verificações (voz). Documentação: D-031, ARQUITETURA, ROADMAP, TESTES.
+
+## 2.0-modular — Fase 6.2: Cerâmico (30/11/2026, branch `nikos-2-modular`)
+
+- `js/mundo/ceramico.js`: oficina de cerâmica (torno, forno, prateleira de vasos, mestre e menino pintor animados), portão do Dípilo (modelo 0 A.D.) e quatro casas nas fachadas da praça das Oficinas.
+- `js/missao/oficina.js`: atividade "Fazer um vaso com o mestre" (5 passos do original), pelo teclado.
+- `js/motor/assets.js`: `colocarPeca`, `criarKit`, `instanciarKit`, `fundirMalhas`. `main.js` e `css/jogo.css` ligam o bairro.
+- Testes: `tests/fumaca.js` de 90 para 112 verificações; `tests/custo.js` ganhou 3 poses do Cerâmico.
+- Documentação: D-032, ARQUITETURA, ROADMAP, TESTES, ASSETS.

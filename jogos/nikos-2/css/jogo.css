@@ -54,6 +54,7 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .fb{margin-top:8px;padding:10px 14px;border-radius:4px;font-size:22px}
 .fb.ok{background:rgba(159,174,92,.22);border-left:4px solid var(--olive)}
 .fb.no{background:rgba(184,50,42,.22);border-left:4px solid var(--blood)}
+.tapcount{display:block;font:800 30px var(--f-body);color:var(--clay-lt);text-align:center;margin:6px 0}
 .mgp{display:block;margin:0 0 8px}
 .mis-reward{display:block;text-align:center;font-size:64px;margin:4px 0;font-family:"Segoe UI Emoji","Noto Color Emoji",sans-serif}
 /* minijogo de tempo */

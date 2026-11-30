@@ -332,3 +332,25 @@ Ambiente: painel de navegador do Claude, 1366 × 768. As leituras dos testes usa
 - **Roteiro automático `tests/fumaca.js`: 90 de 90 passaram** (81 de antes + 9 de voz): começam desligadas; a tecla O liga, lê o quadro aberto sem HTML, em pt-BR, e guarda `nikos2Voz`; o avô sai com tom grave e lento; ao avançar a fala, `cancel` vem antes de `speak`; fechar o quadro para a leitura; O desliga e para; no capítulo inteiro, com as vozes ligadas, nenhuma leitura começou sem cortar a anterior; pergunta, dica do erro e explicação do acerto são lidas uma de cada vez.
 - Zero erros de JavaScript; câmera sem entrar em parede nem no chão.
 - **Não testado:** som real, celular, navegador sem `speechSynthesis`, GitHub Pages.
+
+## Fase 6.2: Cerâmico (30/11/2026)
+
+Ambiente: painel de navegador do Claude, 1366 × 768, devicePixelRatio 1, UHD 620; `python -m http.server 8765`.
+
+- **Roteiro automático `tests/fumaca.js`: 112 de 112 passaram** (90 de antes + 22 do Cerâmico): oficina dentro da zona `kerameikos` e perto de "Oficinas"; telheiro e forno bloqueiam, frente e rua livres; do lado de fora do Dípilo dá para chegar andando à oficina (busca em grade de 1 m); vão do Dípilo livre; modelo do portão e as 4 casas carregados; vasos fundidos (6 malhas); mestre e menino animados e sentados; torno gira e fogo tremula; oficina some e para a mais de 90 u; caminhada de verdade pela rua das Oficinas com a câmera vigiada; a atividade inteira pelos botões e numerais (aviso de interação, 8 amassadas, marcador fora e dentro da faixa, forma, pintura, pergunta do forno errada mostrando a certa, pagamento, Nikos solto, novo aviso "Ver o seu vaso no torno"). O capítulo 1 inteiro (Héstia, Atena, Hermes, desafio final) rodou depois, sem mudança. Zero erros de JavaScript; câmera 2.210 quadros, 0 dentro de parede, 0 abaixo do chão. Observação: a atividade só roda uma vez por página; para repetir o roteiro, recarregue.
+- **Conferido em tela (1366 × 768):** a oficina vista da praça (telheiro, forno aceso, mestre no torno, menino, vasos nas prateleiras, argila e lenha), o aviso "Fazer um vaso com o mestre", uma casa de fachada ao lado da praça.
+- **Custo de desenho** (NÃO é FPS real; `tests/custo.js`, mediana de 30 renders, 3 rodadas, mesma janela e poses), antes do Cerâmico × depois:
+
+| Pose | antes (ms · chamadas) | depois (ms · chamadas) |
+|---|---|---|
+| casa, tear (oeste) | 5,9 · 94 | 4,7 a 7,2 · 99 |
+| casa, pátio (leste) | 5,7 · 111 | 5,6 a 7,0 · 116 |
+| acrópole | 5,7 · 77 | 5,4 a 6,1 · 78 |
+| hermas | 4,4 · 68 | 4,8 · 69 |
+| cerâmico, praça das Oficinas (de frente para a oficina) | 7,6 · 145 | 5,1 a 6,2 · 188 |
+| cerâmico, portão do Dípilo | 5,9 · 57 | 4,2 a 4,8 · 62 |
+| cerâmico, ruas das casas | 6,9 · 154 | 5,1 a 8,6 · 195 |
+
+  O ruído entre rodadas (até 3 ms) é maior que qualquer diferença: o custo de desenho **não mudou de forma mensurável**. As chamadas só sobem onde o Cerâmico aparece: +43 na praça (oficina 19 e casas 24), +5 no Dípilo, +41 nas ruas; longe dele, +0 a +5 (as duas pessoas animadas da oficina). Sem a fusão dos vasos e sem ocultar as casas de longe, a oficina custaria +55 e as casas +24 em todo lugar (medido numa versão anterior). Todas as poses ficam abaixo da meta de 300 chamadas.
+- **FPS real: não medido** (`requestAnimationFrame` a menos de 1 quadro por segundo neste painel, NIK-008).
+- **Não testado:** teclado físico, notebook escolar, celular, GitHub Pages, falha real dos GLBs (cada peça cai em silêncio e o bairro continua; a falha não foi provocada).

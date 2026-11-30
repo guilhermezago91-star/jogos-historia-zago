@@ -13,7 +13,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/util.js` | matemática e `$` | — |
 | `js/estado.js` | `P` (posição, direção, `locked`) | — |
 | `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar, `ajustarVista` (sobe a imagem com o quadro de texto aberto) | config |
-| `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa) | config |
+| `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas) | config |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand`, `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
@@ -22,6 +22,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/familia.js` | família e trabalhadoras da casa (mãe, avó, filha, crianças, menino, moleira, cozinheira), teares, mó, roca | colisao, geometria, figura, npcs | planta, cidade, colisao, assets, figura |
 | `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição (somem dentro do Partenon) | planta, cidade, colisao |
 | `js/mundo/acropole.js` | oliveira sagrada cercada; interior do Partenon com a Atena Pártenos (GLB escaneado sob demanda), luz de lamparinas | planta, cidade, colisao, geometria, assets, cena, figura |
+| `js/mundo/ceramico.js` | Cerâmico: oficina de cerâmica (torno, forno, vasos, mestre e menino), portão do Dípilo, casas das fachadas da praça das Oficinas | planta, colisao, geometria, assets, figura, npcs, estado |
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
 | `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
@@ -41,9 +42,10 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |
 | `js/missao/atena.js` | Atena (oliveira sagrada, Partenon, olival) | acropole, npcs, camera, dialogo, missao, deuses |
 | `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
+| `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (90 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (112 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -56,6 +58,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
 | algo da cidade (cor, altura, muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.2.json` |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
+| oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`); atividade do vaso em `missao/oficina.js` |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |
 | textos ou etapas de uma missão | `missao/hestia.js`, `missao/atena.js`, `missao/hermes.js`; fim do capítulo em `missao/capitulo1.js` |
 | onde fica uma pessoa da missão | no topo de `etapasAtena`/`etapasHermes` (coordenadas a partir dos lugares da Planta C) |

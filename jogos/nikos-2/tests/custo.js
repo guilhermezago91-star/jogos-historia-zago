@@ -13,7 +13,10 @@ export async function medir(rodadas = 3) {
     'casa, olhando o tear (oeste)': [CASA.x - 1, CASA.z + 0.5, -Math.PI / 2],
     'casa, pátio e cozinha (leste)': [CASA.x + 3, CASA.z + 0.8, Math.PI * 0.9],
     'acrópole, sacerdotisa': [sac[0], sac[1] + 3, Math.PI],
-    'hermas, contador': [cont[0], cont[1] + 3, Math.PI]
+    'hermas, contador': [cont[0], cont[1] + 3, Math.PI],
+    'cerâmico, oficinas (praça)': [-147.5, -41, 2.4],
+    'cerâmico, portão do Dípilo': [-155, -118, Math.PI],
+    'cerâmico, ruas das casas': [-145, -62, Math.PI / 2]
   };
   const salvo = { x: P.x, z: P.z, face: P.face, locked: P.locked };
   const R = {};
