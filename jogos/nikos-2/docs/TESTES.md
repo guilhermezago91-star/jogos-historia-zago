@@ -158,3 +158,29 @@ Problema relatado: perto da Casa de Nikos (x≈-129, z≈-108) a câmera entrava
 - **Suavidade** (caminhada Casa→Ágora, 1 045 quadros a 60 q/s, câmera girando com Nikos): deslocamento da câmera por quadro 0,10 mediano, 0,21 máximo (Nikos anda 0,10 por quadro); sem saltos.
 - **Transição 1ª↔3ª**: distância 7,8 → 0 em ~0,7 s e 0,5 → 9 em ~2 s, contínua.
 - **Limites**: medido por cálculo, não por sensação de jogo nem em FPS (painel do navegador oculto); em vielas muito estreitas a câmera chega a ~1,6 unidade e Nikos ocupa boa parte da tela. Árvores não bloqueiam a câmera. As coordenadas exatas do relato (-129,3; -108,1) caem na faixa do rio junto à ponte da Panatenaica e não são caminháveis aqui; a região foi testada ao redor.
+
+
+## Regressão após as correções da auditoria — 30/11/2026 (`map-lab.html`)
+Mesmos testes das seções anteriores, refeitos depois das alterações (D-015). Sem FPS válido (painel oculto); tudo por cálculo ou por quadros simulados por temporizador.
+
+**Percursos e geometria (sem mudança)**
+- Os 9 marcadores continuam alcançáveis a partir da Casa; 24 ruas caminháveis, salvo o fim de `longas` (barreira intencional) e **1 célula isolada** (de 111) em `sagrada`, na curva da ponte, ao lado do fim de um parapeito. O trajeto real pela ponte funciona (ver abaixo).
+- Muralha: 0 vazamentos em 1 197 amostras; Dípilo, Porta Sagrada, Acessos norte e leste atravessáveis; saída sudoeste bloqueada. Rio: 0 vazamentos em 81 amostras.
+- Tempos de caminhada idênticos aos anteriores: Casa→Ágora 16,8 s, Ágora→Propileus 23,7 s, →Pnyx 23,0 s, Dípilo→Academia 18,5 s, →olival 36,1 s, →Liceu 49,8 s, →Teatro 39,5 s.
+
+**Pontes e parapeitos**
+- Cada ponte tem 2 colisores de parapeito. Seguindo o eixo da via com o controle real, as 4 pontes são atravessadas nos dois sentidos (53,8 / 36,2 / 18,2 / 30,8 s a 6 u/s) sem travar. Tentar sair pelo lado do tabuleiro é bloqueado nas 4 (antes só o rio bloqueava depois do parapeito visual).
+
+**Câmera (3ª pessoa, distância 9)**
+| Varredura | Posições × direções | Obstruídas | Ajustadas | Com giro automático | Distância < 2,6 | Mínima | Avaliações por busca (média / máx.) |
+|---|---|---|---|---|---|---|---|
+| Geral (passo 30) | 268 × 8 = 2 144 | 0 | 132 | 0 | 3 | 2,2 | 3,5 / 6 |
+| Cidade densa (passo 9) | 879 × 5 = 4 395 | 0 | 596 | 6 (0,14%) | 23 | 1,9 | 3,9 / 18 |
+Antes da correção (sem busca enxuta), na cidade densa: 606 ajustadas, 20 < 2,6, mínimo 1,6, até 49 avaliações. A eficácia (0 obstruídas, Nikos nunca abaixo de 0,6) foi preservada.
+- **Giro involuntário**: com desvio automático forçado de 0,35 rad, apertar W levou Nikos exatamente ao rumo pedido (0 rad e 1,0 rad nos dois testes), não ao rumo da câmera ajustada.
+
+**Entrada**: `blur` zera `d` e `Shift` pressionados e o arrasto; soltar o mouse fora da janela encerra o arrasto (mousemove sem botão); V e Tab com `repeat` não alternam (1 troca em 1 + 5 eventos).
+
+**Rótulos (vista aérea)**: com todos visíveis haveria 179 pares sobrepostos (zoom longe) e 41 (zoom perto); após a limpeza, 11 e 28 rótulos aparecem com **0 sobreposições**.
+
+**Observação do método**: o teste de movimento por teclado usou quadros simulados por temporizador (o painel do navegador oculto não executa animação); o código da página não foi alterado para isso.

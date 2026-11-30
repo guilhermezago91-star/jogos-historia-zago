@@ -43,3 +43,13 @@ Cumpre a decisão 19 da planta. Único recurso de teste: `#inicio=<marcador>` na
 
 ## D-014 — Câmera do laboratório: colisão, ajuste automático e silhueta (30/11/2026)
 Aproveitado do Nikos original: raycast do olho até a câmera desejada, recuando com folga e suavizando (`jogos/nikos/index.html`, loop do jogo). Acrescentado só no `map-lab.html`: 5 raios (centro, lados, cima, baixo) contra as malhas simples e teste de altura contra o terreno; em lugar apertado a câmera primeiro sobe (até ~1,35 rad) e gira no máximo ~50° até achar visão livre; aproxima rápido e afasta devagar; Nikos ganha uma silhueta dourada que só aparece quando algo está na frente; a transição 1ª↔3ª pessoa é a mesma câmera com distância indo a zero (sem corte). Q/E giram a câmera. Não mexe na planta cartográfica nem no `index.html`.
+
+## D-015 — Correções após a auditoria independente do map-lab (30/11/2026)
+Só no `map-lab.html`; planta, assets, missões e viagem rápida intocados.
+1. **Rotação automática desacoplada**: andar (W/A/S/D) usa sempre o giro pedido pelo jogador (`CAM.cy`); o ajuste automático (`CAM.oy`) só muda o que se vê, nunca o rumo de Nikos.
+2. **Prioridade da câmera apertada**: primeiro aproximar (camFree), depois só subir; giro automático só em último caso (limite caiu de ~52° para ~20°).
+3. **Busca enxuta**: etapa A (subir, até 6 avaliações) e etapa B (giro pequeno, até 12); antes eram até 49. Resultado reaproveitado se Nikos e a câmera quase não se moveram.
+4. **Parapeitos das 4 pontes** ganharam colisor (2 por ponte).
+5. **Foco**: ao perder o foco da janela, esconder a aba ou soltar o mouse fora da página, teclas e arrasto são zerados.
+6. **Repetição de tecla**: V, Tab, M, L, H e Z só atuam na primeira pressão; andar e girar continuam contínuos.
+7. **Rótulos na vista aérea**: antes de desenhar, rótulos que cobririam outro mais importante (marcadores > portões > rurais/colinas > monumentos > pontes) são ocultados.
