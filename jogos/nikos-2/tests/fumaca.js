@@ -115,6 +115,24 @@ export async function rodar() {
     };
     const km = caminho([gate.x, gate.z - 8], CERAMICO.frente);
     ok('Cerâmico: do lado de fora do Dípilo dá para chegar andando à oficina', km > 0 && km < 250, km);
+    // muralha do Cerâmico (D-037): sem furos fora dos portões; a Porta Sagrada atravessável; o Erídano passa sob um arco
+    {
+      const { riverDist, RIVER } = await import('../js/mundo/planta.js'), { OCLUSORES } = await import('../js/mundo/colisao.js');
+      const furos = [];
+      for (let i = 0; i < D.wall.length - 1; i++) { const a = D.wall[i], b = D.wall[i + 1], Lw = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        for (let s = 0; s <= Lw; s += .5) { const x = a[0] + (b[0] - a[0]) * s / Lw, z = a[1] + (b[1] - a[1]) * s / Lw;
+          if (D.gates.some(g => Math.hypot(g.x - x, g.z - z) < g.width / 2 + .6)) continue; if (!C.solidHit(x, z, .55)) furos.push([+x.toFixed(1), +z.toFixed(1)]); } }
+      ok('Muralha: nenhum ponto da linha da muralha deixa Nikos passar fora dos portões (inclusive onde o rio cruza)', furos.length === 0, furos.slice(0, 5));
+      const sg = D.gates.find(g => g.id === 'sacred_gate'), ts = [.172, -.985], ns = [.985, .172];
+      ok('Muralha: Porta Sagrada atravessável (fora, vão e dentro)', [-4, 0, 4].every(h => C.canStand(sg.x + ns[0] * h, sg.z + ns[1] * h)) && !C.solidHit(sg.x + ts[0] * 2, sg.z + ts[1] * 2, .55) && C.solidHit(sg.x + ts[0] * 6, sg.z + ts[1] * 6, .01));
+      // cruzamento do Erídano com a muralha a oeste: raio horizontal ao longo do rio, a 1 u do chão, passa; a 4 u, bate na verga
+      const rc = new THREE.Raycaster(), alvo = OCLUSORES.filter(o => o.visible);
+      const ri = RIVER.findIndex(p => p[0] === -177 && p[1] === -116), [p0, p1] = [RIVER[ri], RIVER[ri + 1]], [w0, w1] = [D.wall[0], D.wall[1]];
+      const ux = w1[0] - w0[0], uz = w1[1] - w0[1], dx = p1[0] - p0[0], dz = p1[1] - p0[1], den = ux * dz - uz * dx, tc = ((p0[0] - w0[0]) * dz - (p0[1] - w0[1]) * dx) / den;
+      const cruz = [w0[0] + ux * tc, w0[1] + uz * tc], dirR = new THREE.Vector3(dx, 0, dz).normalize();   // rio de dentro para fora
+      const bate = y => { rc.set(new THREE.Vector3(cruz[0] - dirR.x * 4, y, cruz[1] - dirR.z * 4), dirR); rc.far = 8; return rc.intersectObjects(alvo, false).length > 0; };
+      ok('Muralha: o Erídano passa sob um arco (vão livre embaixo, verga em cima) e a colisão continua', !bate(N().Hg(...cruz) + 1) && bate(N().Hg(...cruz) + 4) && C.solidHit(cruz[0], cruz[1], .55) && riverDist(...cruz) < 1.5, [bate(N().Hg(...cruz) + 1), bate(N().Hg(...cruz) + 4)]);
+    }
     // Dípilo como portão de pátio (D-033): d = ao longo da muralha, h = para dentro da cidade
     {
       const { DIPILO } = await import('../js/mundo/ceramico.js'), { riverDist } = await import('../js/mundo/planta.js'), K = DIPILO.c;

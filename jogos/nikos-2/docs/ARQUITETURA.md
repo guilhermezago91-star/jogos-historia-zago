@@ -45,7 +45,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (125 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (128 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -56,7 +56,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
-| algo da cidade (cor, altura, muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.3.json` (o map-lab usa a v1.2) |
+| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.3.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |

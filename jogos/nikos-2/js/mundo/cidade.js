@@ -6,6 +6,7 @@ import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './col
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 
 const WALL_H = 6.5, WALL_T = 3;
+const RIO_VAO = 4, RIO_ARCO = 1.8;   // passagem do Erídano sob a muralha: largura perpendicular ao rio e altura livre sobre o chão
 export const STRUCT = Object.create(null); // pegadas construídas {x,z,w,d}
 export const RURAL_COLORS = { olive: [0.52, 0.58, 0.30], vine: [0.55, 0.52, 0.28], grain: [0.78, 0.68, 0.33], farm: [0.66, 0.58, 0.36], cemetery: [0.64, 0.62, 0.56], grove: [0.40, 0.52, 0.28] };
 export const STYLE = {
@@ -176,6 +177,20 @@ function buildWallAndGates(scene) {
       const gx = g.x - a[0], gz = g.z - a[1], t = gx * ux + gz * uz, perp = Math.abs(-gx * uz + gz * ux);
       if (perp < 2 && t > -g.width / 2 - 0.1 && t < L + g.width / 2 + 0.1) cuts.push([t - g.width / 2, t + g.width / 2]);
     });
+    // onde o Erídano cruza a muralha, a água passa por baixo de um arco (antes, entrava na pedra maciça):
+    // vão só visual, com verga por cima; a colisão da muralha continua inteira ali
+    for (let r = 0; r < RIVER.length - 1; r++) {
+      const p = RIVER[r], q = RIVER[r + 1], dx = q[0] - p[0], dz = q[1] - p[1], den = ux * dz - uz * dx;
+      if (Math.abs(den) < 1e-6) continue;
+      const wx = p[0] - a[0], wz = p[1] - a[1], t = (wx * dz - wz * dx) / den, s = (wx * uz - wz * ux) / den;
+      if (t < 0 || t > L || s < 0 || s > 1) continue;
+      const vao = RIO_VAO / Math.max(.35, Math.abs(den) / Math.hypot(dx, dz));   // cruzamento oblíquo: vão mais largo ao longo da muralha
+      cuts.push([t - vao / 2, t + vao / 2]);
+      const cx = a[0] + ux * t, cz = a[1] + uz * t, lo = Hg(cx, cz) - 1.2, hi = Math.max(Hg(cx - ux * vao / 2, cz - uz * vao / 2), Hg(cx + ux * vao / 2, cz + uz * vao / 2), Hg(cx, cz));
+      bt.box(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.35, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, WALL_T, -ang, 0xd0c19c);   // verga sobre a água
+      bt.box(cx, lo, cz, vao + 0.35, 1.2 - 0.5, WALL_T, -ang, 0xb8a984);                                               // soleira sob a água
+      addOBB(cx, cz, (vao + 0.35) / 2, WALL_T / 2, ang, 'wall');
+    }
     cuts.sort((p, q) => p[0] - q[0]);
     const solid = []; let cur = 0;
     cuts.forEach(c => { if (c[0] > cur) solid.push([cur, Math.min(c[0], L)]); cur = Math.max(cur, c[1]); });

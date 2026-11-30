@@ -126,7 +126,7 @@ const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t
 
 ## 7. Bugs e pendências conhecidas
 
-> **Atualização (30/11/2026):** a família da casa e os corpos animados (Quaternius) foram migrados: ver D-030. Vozes: D-031 (tecla O). Cerâmico: D-032. Dípilo com pátio e Planta C v1.3: D-033. Colisão da oficina por objeto: D-034. Casas nos lotes: D-035. Custo da oficina: D-036. O teste agora dá 125 de 125 (janela de 1366 × 768).
+> **Atualização (30/11/2026):** a família da casa e os corpos animados (Quaternius) foram migrados: ver D-030. Vozes: D-031 (tecla O). Cerâmico: D-032. Dípilo com pátio e Planta C v1.3: D-033. Colisão da oficina por objeto: D-034. Casas nos lotes: D-035. Custo da oficina: D-036. Rio sob a muralha: D-037. O teste agora dá 128 de 128 (janela de 1366 × 768).
 
 > **Atualização (30/11/2026):** NIK-013, NIK-014 e NIK-016 foram corrigidos e NIK-017 foi avaliado (tecla C + distância no painel). Ver `docs/BUGS.md` e D-029. O teste agora dá 73 de 73.
 

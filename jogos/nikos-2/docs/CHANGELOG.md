@@ -105,3 +105,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/ceramico.js`: detalhes da oficina somem a mais de 30 u, a oficina inteira a mais de 90 u; corpos animados da oficina cortados fora da tela.
 - Testes: `tests/fumaca.js` de 123 para 125.
 - Documentação: D-036, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
+
+## 2.0-modular — Revisão do Cerâmico: rio sob a muralha (30/11/2026, branch `nikos-2-modular`)
+
+- `js/mundo/cidade.js`: onde o Erídano cruza a muralha, vão com verga por cima da água (antes a água entrava na pedra); colisão inalterada.
+- Testes: `tests/fumaca.js` de 125 para 128 (muralha sem furos fora dos portões; Porta Sagrada atravessável; rio sob o arco com a colisão contínua).
+- Documentação: D-037, TESTES, ARQUITETURA, HANDOFF-CERAMICO, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.

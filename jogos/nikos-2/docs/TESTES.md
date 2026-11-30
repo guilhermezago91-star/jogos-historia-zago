@@ -381,3 +381,13 @@ Ambiente: painel de navegador do Claude, devicePixelRatio 1; servidor local na p
 - **Roteiro automático `tests/fumaca.js`: 125 de 125 em 1366 × 768** (zero erros de JavaScript; câmera 4.241 quadros, 0 dentro de parede, 0 abaixo do chão). Novos ou mudados: vasos em 3 malhas, uma com a cor por vértice; tudo visível perto, só os detalhes somem a 40 u, a oficina some inteira a 100 u; corpos animados do mestre e do menino cortados fora da tela.
 - **Custo de desenho da oficina** (mesma cena com e sem a oficina): rua da casa de Nikos (34 u) 20 → 12; rua norte, oficina fora da tela, 4 → 0; praça 20 → 17; Acrópole olhando para oeste (210 u) → 0. `tests/custo.js` (antes → depois): casa, tear 99 → 95; casa, cozinha 115 → 111; praça 194 → 192; pátio do Dípilo 197 → 190; ruas das casas 186 → 181. Tempos: sem conclusão. FPS real: não medido.
 - **Conferido em tela:** vasos da prateleira antes (materiais originais) e depois (3 malhas), lado a lado: iguais.
+
+## Revisão do Cerâmico: muralha, portões e percursos (30/11/2026)
+
+Ambiente: painel de navegador do Claude, 1366 × 768, devicePixelRatio 1.
+
+- **Automação (código, sem olhar a tela):** linha da muralha inteira amostrada a cada 0,25 u (5.065 pontos): nenhum furo por onde Nikos passe fora dos portões; nenhuma travessia curta de fora para dentro fora dos portões ao longo do Cerâmico; Porta Sagrada e Dípilo atravessáveis nos dois sentidos. Percursos a pé com a câmera vigiada: (a) 14 trechos casa de Nikos ↔ Dípilo ↔ Academia ↔ necrópole ↔ Porta Sagrada ↔ oficina ↔ casas ↔ Ágora (11.619 quadros); (b) casa de Nikos → ponte → as duas portas do Dípilo → fora e volta (1.752 quadros); (c) depois da correção do rio, 14 trechos pela Porta Sagrada, margem do rio fora e dentro, Dípilo, oficina e casa, com Nikos andando por eventos de teclado W/A/D (6.042 quadros). Em todos: 0 travamentos, câmera 0 dentro de parede, 0 abaixo do chão, giro máximo da câmera 0,03 rad por quadro.
+- **Roteiro `tests/fumaca.js`: 128 de 128** (zero erros de JavaScript; câmera 4.241 quadros 0/0). Novos: muralha sem furos fora dos portões; Porta Sagrada atravessável; o Erídano passa sob um arco (raio horizontal a 1 u do chão atravessa o vão, a 4 u bate na verga) e a colisão continua.
+- **Inspeção visual (capturas renderizadas no painel):** Porta Sagrada de fora e de dentro; quina (-190; -115); muralha entre a Porta Sagrada e o Dípilo; torre externa e muro do pátio do Dípilo de cima; cruzamento do Erídano com a muralha a oeste (antes: água entrando na pedra; depois: arco) e a leste.
+- **Custo de desenho (`tests/custo.js`):** igual ao da D-036 em todas as poses (a muralha é uma malha só).
+- **Não testado:** teclado físico de verdade nos percursos (os eventos foram gerados pelo teste), celular, FPS real.
