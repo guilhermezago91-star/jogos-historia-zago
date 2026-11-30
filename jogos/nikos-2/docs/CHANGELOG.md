@@ -78,3 +78,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/motor/assets.js`: `colocarPeca`, `criarKit`, `instanciarKit`, `fundirMalhas`. `main.js` e `css/jogo.css` ligam o bairro.
 - Testes: `tests/fumaca.js` de 90 para 112 verificações; `tests/custo.js` ganhou 3 poses do Cerâmico.
 - Documentação: D-032, ARQUITETURA, ROADMAP, TESTES, ASSETS.
+
+## 2.0-modular — Dípilo com pátio e Planta C v1.3 (30/11/2026, branch `nikos-2-modular`)
+
+- `data/planta-c-v1.3.json` (nova; a v1.2 fica para o map-lab): vão do Dípilo de 10 para 11 com o campo `court`, `block_009` removido, dois pontos novos na `panatenaica`. `js/config.js` aponta para a v1.3.
+- `js/mundo/ceramico.js`: o Dípilo vira portão de pátio (muros, torres internas, duas passagens com pilar, portas abertas), com colisão e oclusão de câmera; o modelo `gate` do 0 A.D. saiu.
+- Testes: `tests/fumaca.js` de 112 para 117 (saem 2 testes do portão antigo, entram 7 do pátio); `tests/custo.js`: a pose do Dípilo passa para dentro do pátio.
+- Documentação: D-033, ARQUITETURA, ASSETS, ROADMAP, TESTES, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.

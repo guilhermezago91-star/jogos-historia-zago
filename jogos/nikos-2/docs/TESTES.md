@@ -354,3 +354,12 @@ Ambiente: painel de navegador do Claude, 1366 × 768, devicePixelRatio 1, UHD 62
   O ruído entre rodadas (até 3 ms) é maior que qualquer diferença: o custo de desenho **não mudou de forma mensurável**. As chamadas só sobem onde o Cerâmico aparece: +43 na praça (oficina 19 e casas 24), +5 no Dípilo, +41 nas ruas; longe dele, +0 a +5 (as duas pessoas animadas da oficina). Sem a fusão dos vasos e sem ocultar as casas de longe, a oficina custaria +55 e as casas +24 em todo lugar (medido numa versão anterior). Todas as poses ficam abaixo da meta de 300 chamadas.
 - **FPS real: não medido** (`requestAnimationFrame` a menos de 1 quadro por segundo neste painel, NIK-008).
 - **Não testado:** teclado físico, notebook escolar, celular, GitHub Pages, falha real dos GLBs (cada peça cai em silêncio e o bairro continua; a falha não foi provocada).
+
+## Dípilo com pátio e Planta C v1.3 (30/11/2026)
+
+Ambiente: painel de navegador do Claude, devicePixelRatio 1; servidor local na porta 8765.
+
+- **Roteiro automático `tests/fumaca.js`: 117 de 117 em 1366 × 768** (zero erros de JavaScript; câmera 3.289 quadros, 0 dentro de parede, 0 abaixo do chão). Em janela de 634 × 525 deu 116 de 117: só o NIK-014 falha, por 7 px, como já acontecia antes desta mudança. Os 7 testes novos: pátio montado a partir da Planta C v1.3; toda pedra visível bloqueia (grade de 0,5 u em muros, torres, pilar e nas torres externas); boca e pátio livres; as duas passagens atravessáveis; muros e torres a pelo menos 1 u da margem do Erídano (a torre oeste fica a 2,38 u do centro do rio, 1,03 u além da margem); nenhum quarteirão sobre o pátio; a pé de fora para dentro e de volta pelas duas passagens, com a câmera vigiada. O capítulo 1 inteiro rodou depois, sem mudança.
+- **Conferido em tela:** de fora (torres externas, boca, porta dupla ao fundo), de dentro do pátio, do lado da cidade (portas abertas, rio à esquerda, rua até a ponte) e de cima.
+- **Custo de desenho** (mesma cena com e sem o pátio, 1366 × 768): o pátio custa **1 chamada** (144 triângulos) onde aparece — dentro do pátio 181 contra 180, fora do portão 173 contra 172, praça das Oficinas 186 contra 185 — e substitui o modelo do portão, que também custava 1. `tests/custo.js`: a pose "pátio do Dípilo" (olhando para dentro da cidade) deu 195 chamadas e não se compara com a pose antiga "portão do Dípilo" (62, olhando para fora). Os tempos por desenho (medianas de 5 a 13 ms) variaram mais entre as medições do que entre "com" e "sem": nenhuma conclusão sobre tempo.
+- **FPS real: não medido.**

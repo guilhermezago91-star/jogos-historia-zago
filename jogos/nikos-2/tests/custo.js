@@ -15,7 +15,7 @@ export async function medir(rodadas = 3) {
     'acrópole, sacerdotisa': [sac[0], sac[1] + 3, Math.PI],
     'hermas, contador': [cont[0], cont[1] + 3, Math.PI],
     'cerâmico, oficinas (praça)': [-147.5, -41, 2.4],
-    'cerâmico, portão do Dípilo': [-155, -118, Math.PI],
+    'cerâmico, pátio do Dípilo': [-153.0, -125.4, 0.4],
     'cerâmico, ruas das casas': [-145, -62, Math.PI / 2]
   };
   const salvo = { x: P.x, z: P.z, face: P.face, locked: P.locked };

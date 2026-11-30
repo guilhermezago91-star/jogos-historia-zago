@@ -19,13 +19,13 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 3. **Armazenamento isolado**: toda chave nova do `localStorage` começa com `atenas-nikos2-` ou `nikos2`. Nunca ler nem gravar as chaves da versão estável (`atenas-nikos-*`, `atenas-qualidade`, `nikosVoz`).
 4. **Three.js fica na r128 (CDN)**. Sem build, npm, React, TypeScript, Vite ou dependência nova sem autorização.
 5. **Mudanças pequenas e identificáveis**: um assunto por commit. `index.html` usa CRLF.
-6. Planta C (`data/planta-c-v1.2.json`) é a referência cartográfica: não redesenhar Atenas.
+6. Planta C é a referência cartográfica: não redesenhar Atenas. O protótipo usa `data/planta-c-v1.3.json` (= v1.2 + Dípilo com pátio, D-033); o `map-lab.html` continua na v1.2. Ajuste local só com decisão do professor registrada.
 7. Não corrigir NIK-001 a NIK-007 no `index.html` "de passagem": ver `docs/BUGS.md`.
 
 ## Como testar o protótipo
 
 `python -m http.server 8765` na raiz do repositório → `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste`. No console:
-`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 112 de 112; rode numa página recém-aberta: a atividade da oficina só roda uma vez por página). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
+`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 117 de 117 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a atividade da oficina só roda uma vez por página). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
 
 ## Mapa rápido do `index.html` (linhas aproximadas, versão auditada + 2)
 

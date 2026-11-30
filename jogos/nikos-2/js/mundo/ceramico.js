@@ -3,12 +3,12 @@
 // Peças e proporções do original (index.html, "OFICINA DE CERÂMICA DE NIKOS"); posição e orientação adaptadas à Planta C:
 // a praça aberta entre os quarteirões 042 e 043 (x -155 a -134, z -54 a -33), com a rua "oficinas" passando a oeste.
 import { D, LOC } from './planta.js';
-import { groundY, addOBB, addCirc } from './colisao.js';
+import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLB, colocarPeca, criarKit, instanciarKit, matriz, fundirMalhas } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
-import { segNearest } from '../util.js';
+import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
 
 const MADEIRA = 0x9c7a58, TELHA = 0x9a6c5a, ARGILA = 0xb4643c;
@@ -112,17 +112,46 @@ async function construirFachadas(scene) {
   } catch (e) { console.warn('Casas do Cerâmico não carregadas:', e && e.message); }
 }
 
-// Dípilo: o portão do original (kit "gate" da muralha 0 A.D.), no vão de 10 u da muralha da Planta C. Só visual: o vão segue livre.
-async function construirDipilo(scene) {
-  const gate = D.gates.find(x => x.id === 'dipylon'); if (!gate) return;
-  let dir = null;
-  for (let i = 0; i < D.wall.length - 1 && !dir; i++) {
+// Dípilo como portão de pátio (D-033, Planta C v1.3, campo gates.dipylon.court): o vão da muralha é a boca do pátio, com as
+// duas torres externas que a muralha já põe (cidade.js); o pátio fica recuado para dentro da cidade, cercado por dois muros
+// laterais e, no fundo, um muro com DUAS passagens lado a lado (pilar no meio) entre duas torres internas.
+// Medidas em DIPILO.pecas: d = ao longo da muralha, h = para dentro da cidade, a partir do centro do vão.
+const COR_MURO = 0xd0c19c, COR_TORRE = 0xbfae84, COR_PORTA = 0x6e4a2e, ALTURA_MURO = 6.5;
+export const DIPILO = { x: 0, z: 0, t: [1, 0], n: [0, 1], c: null, pecas: [], passagens: [] };
+function construirDipilo(scene) {
+  const gate = D.gates.find(x => x.id === 'dipylon'), C = gate && gate.court; if (!C) return;
+  let t = null;
+  for (let i = 0; i < D.wall.length - 1 && !t; i++) {
     const a = D.wall[i], b = D.wall[i + 1];
-    if (segNearest(gate.x, gate.z, a[0], a[1], b[0], b[1]).d < 2) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); dir = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; }
+    if (segNearest(gate.x, gate.z, a[0], a[1], b[0], b[1]).d < 2) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; }
   }
-  if (!dir) return;
-  try {
-    const kit = criarKit(await carregarGLB('0ad/muralha.glb'), 'gate'), k = gate.width / kit.size.x;
-    instanciarKit(kit, [matriz(gate.x, groundY(gate.x, gate.z) - .6, gate.z, Math.atan2(-dir[1], dir[0]), k, k, k)], scene);
-  } catch (e) { console.warn('Portão do Dípilo não carregado:', e && e.message); }
+  if (!t) return;
+  let n = [-t[1], t[0]];
+  if (!pointInPoly(gate.x + n[0] * 3, gate.z + n[1] * 3, D.wall)) n = [-n[0], -n[1]];   // n aponta para dentro da cidade
+  Object.assign(DIPILO, { x: gate.x, z: gate.z, t, n, c: C });
+  const W = (d, h) => [gate.x + t[0] * d + n[0] * h, gate.z + t[1] * d + n[1] * h];
+  const ang = Math.atan2(t[1], t[0]), B = new Batch();
+  // peça retangular: centro (d, h), comprimento ao longo da muralha (cd) e para dentro (ch)
+  const peca = (d, h, cd, ch, alt, cor, tag) => {
+    const [x, z] = W(d, h), y0 = groundY(x, z) - 1.2;
+    B.box(x, y0, z, cd, alt + 1.2, ch, -ang, cor);
+    if (tag) { addOBB(x, z, cd / 2, ch / 2, ang, tag); DIPILO.pecas.push({ d, h, cd, ch, tag }); }
+  };
+  const L = C.largura_interna / 2, P = C.profundidade, ml = C.muro_lateral, mf = C.muro_fundo, pa = C.passagem, pi = C.pilar, ti = C.torre_interna;
+  const hFundo = P + mf / 2, borda = pi / 2 + pa;   // centro do muro do fundo; d onde acaba cada passagem
+  for (const s of [-1, 1]) {
+    peca(s * (L + ml / 2), (2 + P) / 2, ml, P - 2, ALTURA_MURO, COR_MURO, 'dipilo-lateral');                         // muro lateral (começa atrás da torre externa)
+    peca(s * (borda + (L + ml - borda) / 2), hFundo, L + ml - borda, mf, ALTURA_MURO, COR_MURO, 'dipilo-fundo');      // muro do fundo, entre passagem e torre
+    peca(s * (L + ml / 2), P + ti / 2, ti, ti, 11, COR_TORRE, 'dipilo-torre');                                      // torre interna
+    DIPILO.passagens.push(W(s * (pi / 2 + pa / 2), hFundo));
+    // portas de duas folhas, abertas a 90° para o lado da cidade, presas nos batentes (com colisão fina)
+    for (const dd of [pi / 2 + .08, borda - .08]) {
+      const [px, pz] = W(s * dd, P + mf + pa / 4);
+      B.box(px, groundY(px, pz), pz, .12, 3.9, pa / 2, -ang, COR_PORTA); addOBB(px, pz, .06, pa / 4, ang, 'dipilo-porta');
+    }
+  }
+  peca(0, hFundo, pi, mf, ALTURA_MURO, COR_MURO, 'dipilo-pilar');                                                     // pilar entre as passagens
+  // verga sobre as duas passagens (só visual: fica acima da cabeça)
+  { const [x, z] = W(0, hFundo); B.box(x, groundY(x, z) + 4.3, z, 2 * borda, ALTURA_MURO - 4.3, mf, -ang, COR_MURO); }
+  const m = B.mesh(); scene.add(m); OCLUSORES.push(m);
 }

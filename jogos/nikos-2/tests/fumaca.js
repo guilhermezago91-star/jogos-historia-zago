@@ -102,12 +102,38 @@ export async function rodar() {
     };
     const km = caminho([gate.x, gate.z - 8], CERAMICO.frente);
     ok('Cerâmico: do lado de fora do Dípilo dá para chegar andando à oficina', km > 0 && km < 250, km);
-    ok('Cerâmico: vão do Dípilo livre (10 u) com as torres dos lados bloqueadas', C.canStand(gate.x, gate.z) && C.canStand(gate.x, gate.z - 3) && C.canStand(gate.x, gate.z + 3), [gate.x, gate.z]);
-    // modelos: o portão e as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
+    // Dípilo como portão de pátio (D-033): d = ao longo da muralha, h = para dentro da cidade
+    {
+      const { DIPILO } = await import('../js/mundo/ceramico.js'), { riverDist } = await import('../js/mundo/planta.js'), K = DIPILO.c;
+      const Wd = (d, h) => [DIPILO.x + DIPILO.t[0] * d + DIPILO.n[0] * h, DIPILO.z + DIPILO.t[1] * d + DIPILO.n[1] * h];
+      const L = K.largura_interna / 2, mp = K.pilar / 2 + K.passagem / 2, fundo = K.profundidade + K.muro_fundo / 2;
+      ok('Dípilo: pátio da Planta C v1.3 montado (7 peças sólidas, 2 passagens)', !!K && D.version === '1.3' && DIPILO.pecas.length === 7 && DIPILO.passagens.length === 2, [D.version, DIPILO.pecas.length]);
+      // toda pedra visível bloqueia: grade de 0,5 u dentro de cada muro, torre e pilar, e nas torres externas da muralha
+      const furos = [];
+      for (const p of DIPILO.pecas) for (let a = -p.cd / 2 + .1; a <= p.cd / 2 - .1; a += .5) for (let b = -p.ch / 2 + .1; b <= p.ch / 2 - .1; b += .5) { const q = Wd(p.d + a, p.h + b); if (!C.solidHit(q[0], q[1], .01)) furos.push(p.tag); }
+      for (const s of [-1, 1]) for (let a = -2; a <= 2; a += .5) for (let b = -2; b <= 2; b += .5) { const q = Wd(s * (L + 2.2) + a, b); if (!C.solidHit(q[0], q[1], .01)) furos.push('torre externa'); }
+      ok('Dípilo: toda pedra visível bloqueia (muros, torres, pilar; grade de 0,5 u)', furos.length === 0, furos.slice(0, 5));
+      const livres = [];   // .8 de folga = raio de Nikos + a ponta da muralha no vão
+      for (let d = -L + .8; d <= L - .8 + 1e-6; d += (2 * L - 1.6) / 6) for (let h = -1; h <= K.profundidade - .6; h += 1) if (!C.canStand(...Wd(d, h))) livres.push([d, h]);
+      ok('Dípilo: boca e pátio livres para andar', livres.length === 0, livres.slice(0, 5));
+      ok('Dípilo: as duas passagens do fundo atravessáveis', [-1, 1].every(s => [K.profundidade - .5, fundo, K.profundidade + K.muro_fundo + .5].every(h => C.canStand(...Wd(s * mp, h)))));
+      const rio = Math.min(...DIPILO.pecas.flatMap(p => [[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => riverDist(...Wd(p.d + a * p.cd / 2, p.h + b * p.ch / 2)))));
+      ok('Dípilo: muros e torres a pelo menos 1 u da margem do Erídano', rio - 1.35 >= 1, +rio.toFixed(2));
+      const noPatio = []; for (let d = -L - 3; d <= L + 3; d += 1) for (let h = 0; h <= K.profundidade + K.muro_fundo + 2; h += 1) { const q = Wd(d, h); D.urban_blocks.forEach(b => { if (pointInPoly(q[0], q[1], b.polygon)) noPatio.push(b.id); }); }
+      ok('Dípilo: nenhum quarteirão sobre o pátio (block_009 removido)', noPatio.length === 0 && !D.urban_blocks.some(b => b.id === 'block_009'), [...new Set(noPatio)]);
+      // a pé, nos dois sentidos, por cada passagem, com a câmera vigiada
+      const rotas = [];
+      for (const s of [-1, 1]) {
+        const ida = [Wd(0, -6), Wd(s * mp, 4), Wd(s * mp, K.profundidade + K.muro_fundo + 3)], volta = ida.slice().reverse();
+        P.x = ida[0][0]; P.z = ida[0][1]; N().CAM.snap = true; N().simular(5);
+        for (const [x, z] of ida.slice(1).concat(volta.slice(1))) rotas.push(andarAte(x, z, .8, cam).ok);
+      }
+      ok('Dípilo: a pé de fora para dentro e de volta, pelas duas passagens (câmera vigiada)', rotas.every(Boolean), rotas);
+    }
+    // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
     const inst = []; N().scene.traverse(o => { if (o.isInstancedMesh && o.count <= 4) { const m = new THREE.Matrix4(); o.getMatrixAt(0, m); inst.push(new THREE.Vector3().setFromMatrixPosition(m)); } });
     const perto = (x, z, r) => inst.some(v => Math.hypot(v.x - x, v.z - z) < r);
-    ok('Cerâmico: modelo do portão do Dípilo carregado', perto(gate.x, gate.z, 1.5), inst.length);
     ok('Cerâmico: as 4 casas das fachadas carregadas', [[-129.65, -46], [-130.25, -39.5], [-160.15, -46], [-159.15, -39.5]].every(([x, z]) => perto(x, z, 2.5)));
     const vasos = CERAMICO.vasos;
     ok('Cerâmico: vasos da prateleira fundidos em poucas malhas (8 peças, de ~55 para no máximo 8 chamadas)', vasos.children.length >= 1 && vasos.children.length <= 8 && vasos.children.every(m => m.isMesh), vasos.children.length);

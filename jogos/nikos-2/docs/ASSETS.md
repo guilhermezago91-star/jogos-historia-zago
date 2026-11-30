@@ -42,4 +42,4 @@ Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as
 
 ## Cerâmico (Fase 6.2)
 
-Sem arquivo novo, lidos de `../nikos/modelos/` sem cópia: `gregos/classical-pottery-set.glb` (vasos da oficina; mesmo arquivo do original), `0ad/muralha.glb` (nó `gate`, portão do Dípilo) e `0ad/casas.glb` (nós `houseA` a `houseD`, casas das fachadas da praça das Oficinas).
+Sem arquivo novo, lidos de `../nikos/modelos/` sem cópia: `gregos/classical-pottery-set.glb` (vasos da oficina; mesmo arquivo do original), `0ad/casas.glb` (ver abaixo; o nó `gate` de `0ad/muralha.glb` foi usado no Dípilo até a D-033 e saiu: o pátio é procedural) e `0ad/casas.glb` (nós `houseA` a `houseD`, casas das fachadas da praça das Oficinas).
