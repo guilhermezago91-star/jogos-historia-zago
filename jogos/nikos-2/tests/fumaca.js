@@ -89,7 +89,20 @@ export async function rodar() {
     const { CERAMICO } = await import('../js/mundo/ceramico.js'), { D } = await import('../js/mundo/planta.js'), { pointInPoly } = await import('../js/util.js');
     const zona = D.zones.find(z => z.id === 'kerameikos'), loc = D.locations.find(l => l.id === 'workshops'), gate = D.gates.find(g => g.id === 'dipylon');
     ok('Cerâmico: oficina dentro da zona da Planta C e perto de "Oficinas"', pointInPoly(CERAMICO.x, CERAMICO.z, zona.polygon) && Math.hypot(CERAMICO.x - loc.x, CERAMICO.z - loc.z) < 12, [CERAMICO.x, CERAMICO.z]);
-    ok('Cerâmico: telheiro e forno bloqueiam; a frente e a rua das Oficinas ficam livres', !C.canStand(CERAMICO.x, CERAMICO.z) && !C.canStand(CERAMICO.x + 0.6, CERAMICO.z + 4.8) && C.canStand(...CERAMICO.frente) && [[-145, -57], [-145, -50], [-145, -44]].every(p => C.canStand(...p)), CERAMICO.frente);
+    // colisão por objeto (D-034); coordenadas locais da oficina (x ao longo do telheiro, z para a frente aberta)
+    const Lo = (lx, lz) => [CERAMICO.x - lz, CERAMICO.z + lx];   // a oficina está girada de -90°
+    const objetos = { postes: [[-3, -2], [3, -2], [-3, 2], [3, 2]], torno: [[-1.2, .4]], mestre: [[-1.2, 1]], menino: [[1.4, .6]], anfora: [[.85, .6]], argila: [[2, 1.6]], prateleira: [[-1.3, -2.1], [0, -2.1], [1.3, -2.1]], lenha: [[5.35, 1.1], [5.35, 2.1]], forno: [[4.8, -.6], [4.8, .7]] };
+    const furosOf = Object.entries(objetos).filter(([, ps]) => !ps.every(p => C.solidHit(...Lo(...p), .01))).map(([k]) => k);
+    ok('Oficina: cada objeto no chão bloqueia (postes, torno, mestre, menino, ânfora, argila, prateleira, lenha, forno)', furosOf.length === 0, furosOf);
+    const abertos = [[0, -.8], [-2.4, -.8], [1.6, -1], [-.4, 2.2], [0, 0]];
+    ok('Oficina: sob o telheiro, entre os objetos, dá para andar; a frente e a rua das Oficinas ficam livres', abertos.every(p => C.canStand(...Lo(...p))) && C.canStand(...CERAMICO.frente) && [[-145, -57], [-145, -50], [-145, -44]].every(p => C.canStand(...p)), abertos.filter(p => !C.canStand(...Lo(...p))));
+    {
+      P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().CAM.snap = true; N().simular(5);
+      const rota = [Lo(-.4, 2.2), Lo(-2.4, -.8), Lo(1.6, -1), Lo(-.4, 2.2), CERAMICO.frente].map(([x, z]) => andarAte(x, z, .5, cam).ok);
+      P.x = Lo(0, -.8)[0]; P.z = Lo(0, -.8)[1]; N().simular(20); const dentro = CERAMICO.telhado.material.opacity;
+      P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().simular(20); const fora = CERAMICO.telhado.material.opacity;
+      ok('Oficina: a pé por baixo do telheiro e de volta (câmera vigiada); telhado translúcido só com Nikos embaixo', rota.every(Boolean) && dentro < .5 && fora === 1, [rota, dentro, fora]);
+    }
     // circulação: do lado de fora do Dípilo até a frente da oficina, andando por onde dá (grade de 1 m)
     const caminho = (de, para) => {
       const X0 = -200, Z0 = -150, W = 110, H = 130, d = new Float32Array(W * H).fill(-1), q = [[Math.round(de[0] - X0), Math.round(de[1] - Z0)]]; d[q[0][1] * W + q[0][0]] = 0;

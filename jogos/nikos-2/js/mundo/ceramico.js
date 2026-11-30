@@ -17,7 +17,7 @@ const PECA = 'gregos/classical-pottery-set.glb';
 const POS = { dx: 5, dz: -4 };   // deslocamento a partir do lugar "workshops" (-145, -44) → centro em (-140, -48)
 const ROT = -Math.PI / 2;        // local +x → mundo +z; local +z → mundo -x
 
-export const CERAMICO = { x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null };
+export const CERAMICO = { x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null, telhado: null };
 
 // mundo ← local da oficina
 const mundo = (lx, lz) => {
@@ -25,10 +25,22 @@ const mundo = (lx, lz) => {
   return [CERAMICO.x + lx * c + lz * s, CERAMICO.z - lx * s + lz * c];
 };
 
-// as casas só são desenhadas perto de Nikos (a praça das Oficinas)
+// local da oficina ← mundo (inversa de mundo)
+const local = (x, z) => {
+  const c = Math.cos(ROT), s = Math.sin(ROT), dx = x - CERAMICO.x, dz = z - CERAMICO.z;
+  return [dx * c - dz * s, dx * s + dz * c];
+};
+
+// as casas só são desenhadas perto de Nikos (a praça das Oficinas); o telhado da oficina fica translúcido com Nikos embaixo
 export function atualizarCeramico() {
   const perto = Math.hypot(P.x + 145, P.z + 43) < 38;
   for (const m of CASAS) if (m.visible !== perto) m.visible = perto;
+  const t = CERAMICO.telhado; if (!t) return;
+  const [lx, lz] = local(P.x, P.z), embaixo = Math.abs(lx) < 3.6 && Math.abs(lz) < 2.6;
+  const mt = t.material, alvo = embaixo ? .25 : 1;
+  if (mt.opacity === alvo) return;
+  mt.opacity += Math.sign(alvo - mt.opacity) * Math.min(.08, Math.abs(alvo - mt.opacity));   // ~0,2 s
+  const transp = mt.opacity < 1; if (mt.transparent !== transp) { mt.transparent = transp; mt.depthWrite = !transp; mt.needsUpdate = true; }
 }
 
 export function construirCeramico(scene) {
@@ -41,7 +53,8 @@ export function construirCeramico(scene) {
 
   // telheiro de madeira e telhas
   for (const [x, z] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) B.box(x, 0, z, .2, 2.6, .2, 0, MADEIRA);
-  B.box(0, 2.58, 0, 6.8, .16, 4.8, 0, TELHA);
+  const BT = new Batch(); BT.box(0, 2.58, 0, 6.8, .16, 4.8, 0, TELHA);   // telhado à parte: fica translúcido com Nikos embaixo
+  const telhado = BT.mesh(); g.add(telhado); CERAMICO.telhado = telhado;
   // base do torno de oleiro
   B.box(-1.2, 0, .4, .5, .55, .5, 0, MADEIRA);
   // forno (kámino): cúpula de barro com boca de fogo, a leste do telheiro
@@ -67,9 +80,18 @@ export function construirCeramico(scene) {
     colocarPeca(PECA, 'Amphora_Tall', vasos, { x: .85, y: 0, z: .6, s: .13 })
   ]).then(() => fundirMalhas(vasos));
 
-  // colisões: o telheiro inteiro (como no original) e o forno
-  addOBB(CERAMICO.x, CERAMICO.z, 3.2, 2.3, -ROT, 'oficina');
-  const [kx, kz] = mundo(4.8, -.6); addCirc(kx, kz, 1.5, 'forno');
+  // colisões por objeto (D-034): só o que está no chão bloqueia; entre os postes, Nikos anda sob o telheiro
+  const circ = (lx, lz, r, tag) => addCirc(...mundo(lx, lz), r, tag);
+  const caixa = (lx, lz, hx, hz, tag) => addOBB(...mundo(lx, lz), hx, hz, -ROT, tag);   // hx ao longo do x local
+  for (const [x, z] of [[-3, -2], [3, -2], [-3, 2], [3, 2]]) circ(x, z, .14, 'oficina-poste');
+  circ(-1.2, .4, .45, 'oficina-torno');          // base e disco do torno
+  circ(-1.2, 1.0, .42, 'oficina-mestre');        // mestre sentado de frente para o torno
+  circ(1.4, .6, .36, 'oficina-menino');          // menino pintor sentado
+  circ(.85, .6, .22, 'oficina-anfora');          // ânfora no chão
+  circ(2, 1.6, .6, 'oficina-argila');            // monte de argila
+  caixa(0, -2.1, 1.5, .25, 'oficina-prateleira');
+  caixa(5.35, 1.6, .26, .66, 'oficina-lenha');
+  circ(4.8, -.6, 1.5, 'forno');
 
   // o mestre oleiro no torno e o menino pintor ao lado (corpo animado vem de personagens/animado.js)
   const sentado = (f, lx, y, lz, rot, esc) => {

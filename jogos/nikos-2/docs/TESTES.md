@@ -363,3 +363,9 @@ Ambiente: painel de navegador do Claude, devicePixelRatio 1; servidor local na p
 - **Conferido em tela:** de fora (torres externas, boca, porta dupla ao fundo), de dentro do pátio, do lado da cidade (portas abertas, rio à esquerda, rua até a ponte) e de cima.
 - **Custo de desenho** (mesma cena com e sem o pátio, 1366 × 768): o pátio custa **1 chamada** (144 triângulos) onde aparece — dentro do pátio 181 contra 180, fora do portão 173 contra 172, praça das Oficinas 186 contra 185 — e substitui o modelo do portão, que também custava 1. `tests/custo.js`: a pose "pátio do Dípilo" (olhando para dentro da cidade) deu 195 chamadas e não se compara com a pose antiga "portão do Dípilo" (62, olhando para fora). Os tempos por desenho (medianas de 5 a 13 ms) variaram mais entre as medições do que entre "com" e "sem": nenhuma conclusão sobre tempo.
 - **FPS real: não medido.**
+
+## Colisão da oficina por objeto (30/11/2026)
+
+- **Roteiro automático `tests/fumaca.js`: 119 de 119 em 1366 × 768** (zero erros de JavaScript; câmera 3.687 quadros, 0 dentro de parede, 0 abaixo do chão). Em 634 × 356 deu 118 de 119: só o NIK-014, pela janela pequena. Novos: cada objeto no chão bloqueia (postes, torno, mestre, menino, ânfora, argila, prateleira, lenha, forno); sob o telheiro, entre os objetos, dá para andar, e a frente e a rua seguem livres; caminhada da frente até o fundo do telheiro e de volta com a câmera vigiada; telhado com opacidade 0,25 com Nikos embaixo e 1 fora.
+- **Conferido em tela:** mapa de colisão em grade de 0,4 u sob o telheiro; Nikos entre a prateleira e o torno, com a câmera do jogo e o telhado translúcido.
+- **Não testado:** teclado de verdade sob o telheiro (só a caminhada automática); FPS real.

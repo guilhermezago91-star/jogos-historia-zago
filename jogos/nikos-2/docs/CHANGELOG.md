@@ -85,3 +85,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/ceramico.js`: o Dípilo vira portão de pátio (muros, torres internas, duas passagens com pilar, portas abertas), com colisão e oclusão de câmera; o modelo `gate` do 0 A.D. saiu.
 - Testes: `tests/fumaca.js` de 112 para 117 (saem 2 testes do portão antigo, entram 7 do pátio); `tests/custo.js`: a pose do Dípilo passa para dentro do pátio.
 - Documentação: D-033, ARQUITETURA, ASSETS, ROADMAP, TESTES, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
+
+## 2.0-modular — Colisão da oficina por objeto (30/11/2026, branch `nikos-2-modular`)
+
+- `js/mundo/ceramico.js`: colisão por objeto no lugar do telheiro inteiro (postes, torno, mestre, menino, ânfora, argila, prateleira, lenha, forno); telhado à parte, translúcido com Nikos embaixo.
+- Testes: `tests/fumaca.js` de 117 para 119 (o teste antigo do telheiro vira 3: objetos bloqueiam; áreas abertas livres; caminhada sob o telheiro com câmera vigiada e telhado translúcido).
+- Documentação: D-034, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
