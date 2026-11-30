@@ -229,11 +229,11 @@ function tryMove(p,mx,mz){
   // deslizar por um eixo só vale se esse eixo tem componente real (senão "anda" 1e-17 e fica preso de frente)
   if(Math.abs(mx)>0.2*ml&&canStand(nx,p.z)){p.x=nx;return true;}
   if(Math.abs(mz)>0.2*ml&&canStand(p.x,nz)){p.z=nz;return true;}
-  // preso de frente numa quina: tenta desviar ±20° e ±40° (parede reta continua parando)
-  var ds=[0.35,-0.35,0.7,-0.7];
+  // preso de frente numa quina: tenta desviar ±20°, ±40° e ±63° (parede reta continua parando)
+  var ds=[0.35,-0.35,0.7,-0.7,1.1,-1.1];
   for(var i=0;i<ds.length;i++){
     var c=Math.cos(ds[i]),sn=Math.sin(ds[i]),rx=(mx*c-mz*sn)*0.9,rz=(mx*sn+mz*c)*0.9;
-    if(canStand(p.x+rx,p.z+rz)){p.x+=rx;p.z+=rz;return true;}
+    if(canStand(p.x+rx*0.5,p.z+rz*0.5)&&canStand(p.x+rx,p.z+rz)){p.x+=rx;p.z+=rz;return true;} // meio e fim livres
   }
   return false;
 }
@@ -269,6 +269,28 @@ Batch.prototype.mesh=function(){
   g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));
   return new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true}));
 };
+
+// Divide uma malha grande em ladrilhos de TILE unidades (por centróide do triângulo): o visual não muda, mas o raycast da
+// câmera só testa os ladrilhos cujo volume o raio atravessa (antes: todos os triângulos da cidade em cada raio).
+function tileMesh(mesh,tile){
+  var g=mesh.geometry,P=g.attributes.position,N=g.attributes.normal,Cc=g.attributes.color,n=P.count/3,B={},t,k,j;
+  for(t=0;t<n;t++){
+    var cx=(P.getX(3*t)+P.getX(3*t+1)+P.getX(3*t+2))/3,cz=(P.getZ(3*t)+P.getZ(3*t+1)+P.getZ(3*t+2))/3,key=Math.floor(cx/tile)+','+Math.floor(cz/tile);
+    (B[key]||(B[key]=[])).push(t);
+  }
+  var grp=new THREE.Group();
+  for(k in B){
+    var L=B[k],pos=new Float32Array(L.length*9),nor=new Float32Array(L.length*9),col=new Float32Array(L.length*9);
+    for(var a=0;a<L.length;a++)for(j=0;j<3;j++){
+      var v=3*L[a]+j,o=a*9+j*3;
+      pos[o]=P.getX(v);pos[o+1]=P.getY(v);pos[o+2]=P.getZ(v);nor[o]=N.getX(v);nor[o+1]=N.getY(v);nor[o+2]=N.getZ(v);col[o]=Cc.getX(v);col[o+1]=Cc.getY(v);col[o+2]=Cc.getZ(v);
+    }
+    var gg=new THREE.BufferGeometry();
+    gg.setAttribute('position',new THREE.BufferAttribute(pos,3));gg.setAttribute('normal',new THREE.BufferAttribute(nor,3));gg.setAttribute('color',new THREE.BufferAttribute(col,3));
+    grp.add(new THREE.Mesh(gg,mesh.material));
+  }
+  g.dispose();return grp;
+}
 
 /* ====================================================================
    CENA
@@ -420,7 +442,7 @@ function buildRiverAndBridges(){
       addOBB(b.x+ox,b.z+oz,hl,0.15,ang,'parapeito:'+b.id);                    // ...e seu colisor
     });
   });
-  var bm=bt.mesh();scene.add(bm);world.bridges=bm;OCC.push(bm);
+  var bm=tileMesh(bt.mesh(),80);scene.add(bm);world.bridges=bm;OCC.push.apply(OCC,bm.children);
 }
 
 /* ---------- ruas ---------- */
@@ -489,7 +511,7 @@ function buildStructures(){
   [[-12,-10,12,8,4.6],[10,-10,10,6,3.2],[-10,10,8,6,3.4]].forEach(function(o,n){
     var x=fz.x+o[0],z=fz.z+o[1];bt.box(x,Hg(x,z)-0.1,z,o[2],o[4],o[3],0,0xb59a74);addOBB(x,z,o[2]/2,o[3]/2,0,'farm'+n);
   });
-  var m=bt.mesh();scene.add(m);world.structures=m;OCC.push(m);
+  var m=tileMesh(bt.mesh(),80);scene.add(m);world.structures=m;OCC.push.apply(OCC,m.children);
 }
 function buildPropylaea(bt,cx,cz,w,d,b,st){
   // duas alas com passagem central de 4,4 de largura no eixo leste-oeste (rota da Acrópole)
@@ -558,7 +580,7 @@ function buildWallAndGates(){
       bt.box(g.x,gy+1.4,g.z,g.width+1.5,0.35,0.55,-ang,0xf0e6d0);
     }
   });
-  var m=bt.mesh();scene.add(m);world.wall=m;OCC.push(m);
+  var m=tileMesh(bt.mesh(),80);scene.add(m);world.wall=m;OCC.push.apply(OCC,m.children);
 }
 
 /* ---------- quarteirões (envelopes) ---------- */
@@ -579,7 +601,7 @@ function buildBlocks(){
     bt.geom(g,col.getHex());g.dispose();
     addPoly(poly,'block:'+b.id);
   });
-  var m=bt.mesh();scene.add(m);world.blocks=m;LAYERS.blocks=m;OCC.push(m);
+  var m=tileMesh(bt.mesh(),80);scene.add(m);world.blocks=m;LAYERS.blocks=m;OCC.push.apply(OCC,m.children);
 }
 
 /* ---------- arredores: árvores e pomares (instanciados) ---------- */
@@ -761,9 +783,9 @@ window.addEventListener('keydown',function(e){
   if(e.repeat){if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k)>=0)e.preventDefault();return;} // repetição automática só vale para andar/girar
   if(k==='v'){
     CAM.first=!CAM.first;
-    CAM.freeLook=false;
+    CAM.freeLook=false;drag=null;
   }
-  else if(k==='tab'){CAM.aerial=!CAM.aerial;CAM.freeLook=false;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}else CAM.snap=true;}
+  else if(k==='tab'){CAM.aerial=!CAM.aerial;CAM.freeLook=false;drag=null;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}else CAM.snap=true;}
   else if(k==='m'){toggleBig();}
   else if(k==='l'){showLabels=!showLabels;document.getElementById('lyLabels').checked=showLabels;}
   else if(k==='h'){var h=document.getElementById('help');h.style.display=h.style.display==='none'?'block':'none';}
@@ -835,8 +857,9 @@ function updateLabels(){
    só se enfiar no Nikos; se mesmo assim algo ficar na frente, uma silhueta dourada o mantém visível. */
 var camRay=new THREE.Raycaster(),_co=new THREE.Vector3(),_cd=new THREE.Vector3();
 var CAM_OFFS=[[0,0],[0.6,0],[-0.6,0],[0,0.5],[0,-0.4]];
+var CAM_FAN=[0.1,-0.1,0.2,-0.2,0.3,-0.3,0.4,-0.4], CAM_FAN_MAX=0.5; // raios 'macios' em ângulo: um obstáculo que se aproxima da linha da câmera limita a distância aos poucos
 var CAM_MARGIN=0.45, CAM_COMFORT=5, AUTO_MAXPITCH=1.35;
-function occVisible(){var a=[];for(var i=0;i<OCC.length;i++)if(OCC[i].visible)a.push(OCC[i]);return a;}
+function occVisible(){var a=[];for(var i=0;i<OCC.length;i++)if(OCC[i].visible&&OCC[i].parent.visible)a.push(OCC[i]);return a;}
 // distância livre (0..dist) a partir do alvo T na direção (yaw,pitch)
 function camFree(tx,ty,tz,yaw,pitch,dist,full){
   var cp=Math.cos(pitch),dx=Math.sin(yaw)*cp,dy=Math.sin(pitch),dz=Math.cos(yaw)*cp,allowed=dist,i,N=14;
@@ -849,13 +872,21 @@ function camFree(tx,ty,tz,yaw,pitch,dist,full){
     var hit=camRay.intersectObjects(occ,false)[0];
     if(hit){var a=hit.distance/len*dist-CAM_MARGIN;if(a<allowed)allowed=a;}
   }
+  if(full&&allowed>0.05){ // leque horizontal macio: o limite sobe de (obstáculo−folga) no eixo até a distância total a CAM_FAN_MAX rad (peso quadrático)
+    for(i=0;i<CAM_FAN.length;i++){
+      var ph=CAM_FAN[i],cph=Math.cos(yaw+ph),sph=Math.sin(yaw+ph);
+      _cd.set(sph*cp,dy,cph*cp);camRay.set(_co,_cd);camRay.far=dist;
+      var h2=camRay.intersectObjects(occ,false)[0];
+      if(h2){var b2=h2.distance-CAM_MARGIN,w2=Math.min(1,Math.abs(ph)/CAM_FAN_MAX);w2*=w2;var a2=b2+(dist-b2)*w2;if(a2<allowed)allowed=a2;}
+    }
+  }
   return Math.max(0,allowed);
 }
 // Procura visão livre em etapas, da correção mais discreta à mais forte:
 //  A) só SUBIR a câmera (e, antes disso, já houve a aproximação de camFree) — sem girar;
 //  B) só se ainda estiver apertado (< CAM_MIN_OK), giro pequeno (até ~20°) combinado com subida.
 // No máximo 6 + 12 = 18 avaliações (antes: até 49); normalmente 1 a 4.
-var CAM_MIN_OK=3.2, CAM_MAXYAW=0.35;
+var CAM_MIN_OK=3.2, CAM_MAXYAW=0.35, CAM_PULL_MAX=50, CAM_PEN_MAX=2.0;
 function camSearch(tx,ty,tz,yaw,pitch,dist){
   var want=Math.min(dist,CAM_COMFORT),good=want*0.9,best={oy:0,op:0,a:-1},evals=0,i,j;
   function tryC(oy,p){evals++;var a=camFree(tx,ty,tz,yaw+oy,p,dist,false);if(a>best.a+0.05)best={oy:oy,op:p-pitch,a:a};return a;}
@@ -904,11 +935,17 @@ function camUpdate(dt,snap){
   CAM.allowed=al;
   // antecipa o obstáculo na direção FINAL da câmera (ela gira com atraso): a aproximação começa antes do corte
   var alT=CAM.first?CAM.dist:camFree(tx,ty,tz,CAM.yaw+CAM.toy,clamp(CAM.pitch+CAM.top,-0.6,1.4),CAM.dist,false);
-  var tgt=CAM.first?0:Math.min(CAM.dist,al,alT);
+  // antecipa também o CAMINHO da rotação (~0,1 s e ~0,25 s à frente): a câmera começa a se aproximar antes de varrer a quina
+  var dyaw=angDiff(CAM.yaw+CAM.toy-yaw);
+  var alL=CAM.first?CAM.dist:Math.min(camFree(tx,ty,tz,yaw+clamp(dyaw,-0.36,0.36),pitch,CAM.dist,false),camFree(tx,ty,tz,yaw+clamp(dyaw,-0.9,0.9),pitch,CAM.dist,false));
+  var tgt=CAM.first?0:Math.min(CAM.dist,al,alT,alL);
   if(snap)CAM.dcur=tgt;
-  else if(tgt<CAM.dcur)CAM.dcur+=(tgt-CAM.dcur)*(CAM.first?1-Math.exp(-dt*9):1-Math.exp(-dt*28)); // aproxima rápido
+  else if(tgt<CAM.dcur){ // aproxima rápido, mas no máximo CAM_PULL_MAX u/s (um obstáculo que surge não "corta" a câmera em um quadro)
+    var stp=(CAM.dcur-tgt)*(CAM.first?1-Math.exp(-dt*9):1-Math.exp(-dt*28));
+    CAM.dcur-=CAM.first?stp:Math.min(stp,CAM_PULL_MAX*dt);
+  }
   else CAM.dcur+=(tgt-CAM.dcur)*(1-Math.exp(-dt*3.5));                                              // afasta devagar
-  if(!CAM.first&&CAM.dcur>al+0.3)CAM.dcur=al+0.3; // nunca fundo dentro da folga
+  if(!CAM.first&&CAM.dcur>al+CAM_PEN_MAX)CAM.dcur=al+CAM_PEN_MAX; // limite duro: no máximo CAM_PEN_MAX além do ponto livre (poucos quadros)
   var cp=Math.cos(pitch);_dirv.set(Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp);
   var px=tx+_dirv.x*CAM.dcur,py=ty+_dirv.y*CAM.dcur,pz=tz+_dirv.z*CAM.dcur;
   var gmin=Hv(px,pz)+0.5;if(py<gmin)py=gmin;
@@ -1092,7 +1129,7 @@ function simulate(path,speed){
 window.__lab={
   get D(){return D;},P:P,CAM:CAM,MARKERS:MARKERS,GATES:GATES,BRIDGES:BRIDGES,COLLIDERS:COLLIDERS,
   Hg:Hg,Hv:Hv,slopeAt:slopeAt,canStand:canStand,riverDist:riverDist,inBridge:inBridge,solidHit:solidHit,
-  astar:astar,pull:pull,clearInput:clearInput,get keys(){return keys;},get drag(){return drag;},LABELS:LABELS,updateLabels:updateLabels,camFree:camFree,camSearch:camSearch,camUpdate:camUpdate,OCC:OCC,occVisible:occVisible,simulate:simulate,segWalkable:segWalkable,
+  astar:astar,pull:pull,tryMove:tryMove,clearInput:clearInput,get keys(){return keys;},get drag(){return drag;},LABELS:LABELS,updateLabels:updateLabels,camFree:camFree,camSearch:camSearch,camUpdate:camUpdate,OCC:OCC,occVisible:occVisible,simulate:simulate,segWalkable:segWalkable,
   get renderer(){return renderer;},get scene(){return scene;},get camera(){return camera;},world:world,
   WALK_SPEED:WALK_SPEED,RUN_SPEED:RUN_SPEED,
   route:function(from,to,speed){
