@@ -5,7 +5,7 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 29/11/2026
 | Fase | Trabalho | Situação |
 |---|---|---|
 | 1 | Auditoria, inventários e riscos | Concluída (relatório em `AUDITORIA-FASE-01.md`) |
-| 2 | Branch, réplica isolada, documentação, testes de referência | **Concluída nesta entrega** (publicação depende de autorização, ver D-010) |
+| 2 | Branch, réplica isolada, documentação, testes de referência | **Concluída e publicada** em jogos/nikos-2/ |
 | 3 | Extrair CSS, dados, textos e configurações; catálogo de assets; estado, controles, câmera, loop e colisões centralizados | Não iniciada |
 | 4 | Modularizar Casa de Nikos e validar a missão de Héstia (ambiente-piloto) | Não iniciada |
 | 5 | Separar motor de missões, diálogos e salvamento | Não iniciada |

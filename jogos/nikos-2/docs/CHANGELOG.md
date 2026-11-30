@@ -13,4 +13,4 @@
 Lógica do jogo, visual, textos, Three.js (r128 por CDN), modelos, licenças, `jogos/nikos/` e qualquer outro jogo do repositório.
 
 ### Publicação
-Não publicada até esta entrada. Ver D-010 em [DECISOES.md](DECISOES.md).
+Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-development` enviada e `main` avançado de `e50a94a` para `476aa33` (só arquivos de `jogos/nikos-2/`). Endereço: https://profzago.com.br/jogos/nikos-2/ (responde 200; jogo não aberto no Pages). Ver D-010 em [DECISOES.md](DECISOES.md).

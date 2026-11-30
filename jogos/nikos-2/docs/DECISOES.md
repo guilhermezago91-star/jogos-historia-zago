@@ -29,5 +29,5 @@ Exigência da fase. Atualização de versão fica para depois de existir teste d
 ## D-009 — Nenhuma correção de bug nesta fase (29/11/2026)
 NIK-001 a NIK-007 só foram registrados e verificados no código ([BUGS.md](BUGS.md)). Corrigir antes de ter linha de base de testes misturaria regressão com correção.
 
-## D-010 — Publicação só com autorização expressa (29/11/2026)
+## D-010 — Publicação só com autorização expressa (29/11/2026; autorizada e feita no mesmo dia)
 O `CLAUDE.md` da raiz do repositório proíbe `git push` sem "pode subir" do professor. A publicação no GitHub Pages foi tratada como etapa a confirmar, não automática. Ver [TESTES.md](TESTES.md) e [CHANGELOG.md](CHANGELOG.md).
