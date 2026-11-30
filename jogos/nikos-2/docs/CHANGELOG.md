@@ -7,7 +7,7 @@
   - `localStorage`: `atenas-nikos-progresso-v1` → `atenas-nikos2-progresso-v1`; `atenas-nikos-missao-v1` → `atenas-nikos2-missao-v1`; `atenas-qualidade` → `atenas-nikos2-qualidade`; `nikosVoz` → `nikos2Voz`.
   - Assets: `var NIKOS2_ASSETS="../nikos/"`; `glb()` e o fallback de `assetURL()` usam essa raiz; as duas imagens de mapa apontam para `../nikos/imagens/`.
   - `<title>` com "Nikos 2.0 (experimental)"; `<meta name="robots" content="noindex">`.
-- Documentação: `README.md`, `CLAUDE.md`, `AGENTS.md` e `docs/` (auditoria, roadmap, bugs, changelog, decisões, testes, assets).
+- Documentação: `README.md`, `CLAUDE.md`, `AGENTS.md` e `docs/` (auditoria, roadmap, bugs, changelog, decisões, testes, assets), incluindo os testes de referência (`docs/TESTES.md`).
 
 ### Não mudou
 Lógica do jogo, visual, textos, Three.js (r128 por CDN), modelos, licenças, `jogos/nikos/` e qualquer outro jogo do repositório.

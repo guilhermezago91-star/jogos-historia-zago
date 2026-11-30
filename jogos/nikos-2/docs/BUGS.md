@@ -21,7 +21,7 @@ Situação possível: **Aberto** (confirmado no código, sem reprodução em par
 | ID | Prioridade | Situação | Descrição |
 |---|---|---|---|
 | NIK-008 | Média | Aberto | A medição de FPS no navegador embutido do Claude não é confiável quando o painel está oculto (o navegador reduz o `requestAnimationFrame` para ~1 quadro/s). Os números de FPS reais precisam ser coletados numa aba visível, em equipamento escolar. Ver [TESTES.md](TESTES.md). |
-| NIK-009 | Baixa | Aberto | Quase 1,7 milhão de triângulos e ~1.000 chamadas de desenho por quadro numa vista da ágora (medido, ver TESTES.md). É o principal candidato a gargalo em notebook escolar. |
+| NIK-009 | Baixa | Aberto | De 1,2 a 1,9 milhão de triângulos e de 206 a 3.414 chamadas de desenho por quadro nas 28 regiões medidas; render de 26 a 62 ms por quadro na UHD 620 (ver TESTES.md; metas da auditoria: 33,3 ms). É o principal candidato a gargalo em notebook escolar. |
 | NIK-010 | Baixa | Aberto | Aviso `THREE.GLTFLoader: Custom UV sets in "KHR_texture_transform" extension not yet supported` no console. Vem de um GLB (provavelmente de pacote de terceiros). Não impede a execução. |
 | NIK-011 | Baixa | Aberto | `jogos/Atenas_Nikos_Guiado_3D.html` redireciona para `nikos/`; não existe equivalente para `nikos-2/` (e não deve existir nesta fase). |
 | NIK-012 | Informativa | Aberto | A página depende de CDNs externas (cdnjs/jsdelivr para Three.js r128, GLTFLoader e SkeletonUtils; Google Fonts). Sem internet o jogo não inicia. Mantido igual ao original por exigência da fase. |
