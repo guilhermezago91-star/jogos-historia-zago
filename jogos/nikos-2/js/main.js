@@ -1,0 +1,109 @@
+// Inicialização e loop principal do protótipo modular (Casa de Nikos + missão de Héstia na Planta C).
+import { DATA_URL, TESTE } from './config.js';
+import { $ } from './util.js';
+import { P } from './estado.js';
+import { criarCena, renderer, scene, camera } from './motor/cena.js';
+import { carregarPlanta, Hg } from './mundo/planta.js';
+import { construirCidade } from './mundo/cidade.js';
+import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
+import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
+import * as colisao from './mundo/colisao.js';
+import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
+import { CAM, ligarMouse, atualizarCamera, alternarPrimeiraPessoa, reiniciarCamera, camFree } from './jogador/camera.js';
+import { criarNikos, atualizarNikos } from './jogador/nikos.js';
+import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
+import { alternarAjuda, medirQuadro } from './ui/hud.js';
+import { construirMinimapa, desenharMinimapa, alternarMapa } from './ui/minimapa.js';
+import { atualizarInteracao, interagir } from './sistemas/interacao.js';
+import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa } from './missao/missao.js';
+import { etapasHestia } from './missao/hestia.js';
+
+let last = 0, perfLog = null;
+
+function posicionarNoPortao() {
+  [P.x, P.z] = pontoCasa(12, 0);     // na rua, diante do portão leste
+  P.face = -Math.PI / 2;             // de frente para a casa (oeste)
+  P.y = colisao.groundY(P.x, P.z);
+  reiniciarCamera();
+}
+
+// lógica de um quadro (separada do desenho para poder ser simulada nos testes)
+function atualizar(dt, t) {
+  atualizarNikos(dt);
+  CASA.avo.anim(dt, 0);
+  atualizarCamera(camera, dt);
+  const alvo = atualizarMissao(t);
+  atualizarInteracao(P.locked || dialogoAberto() || !$('inicio').hidden);
+  return alvo;
+}
+function quadro(now) {
+  requestAnimationFrame(quadro);
+  const dtRaw = (now - last) / 1000; last = now;
+  if (perfLog) perfLog.push(dtRaw * 1000);
+  const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
+  atualizarRotulos(camera);
+  renderer.render(scene, camera);
+  medirQuadro(dtRaw, renderer.info.render);
+  desenharMinimapa(alvo);
+}
+
+function telaInicial() {
+  P.locked = true;   // nada se move atrás da tela inicial
+  $('btContinuar').hidden = !temSalvo();
+  const fechar = () => { $('inicio').hidden = true; P.locked = false; $('c').focus(); };
+  $('btComecar').onclick = () => { fechar(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
+  $('btContinuar').onclick = () => { fechar(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
+  ($('btContinuar').hidden ? $('btComecar') : $('btContinuar')).focus();
+}
+
+function atalhos() {
+  atalho('enter', () => interagir());
+  atalho(' ', () => interagir());
+  atalho('v', () => { if (!P.locked) alternarPrimeiraPessoa(); });
+  atalho('m', alternarMapa);
+  atalho('l', alternarRotulos);
+  atalho('h', alternarAjuda);
+}
+
+async function iniciar() {
+  try { await carregarPlanta(DATA_URL); }
+  catch (err) {
+    $('carregando').innerHTML = 'Não foi possível carregar a Planta C (' + err.message + ').<br>Abra por um servidor local, por exemplo <code>python -m http.server 8765</code> na raiz do repositório.';
+    console.error(err); return;
+  }
+  criarCena($('c'));
+  construirCidade(scene);
+  construirCasa(scene);
+  construirRotulos(scene);
+  criarNikos(scene);
+  construirMinimapa();
+  ligarMouse($('c'));
+  atalhos();
+  iniciarMotor(scene, etapasHestia(), 'MISSÃO DE HÉSTIA');
+  posicionarNoPortao();
+  $('carregando').hidden = true;
+  telaInicial();
+  requestAnimationFrame(t => { last = t; quadro(t); });
+  if (TESTE) expor();
+}
+
+// gancho de teste (só com #teste no endereço)
+function expor() {
+  window.__nikos2 = {
+    P, CAM, MIS, CASA, etapa, teclas, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
+    // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
+    simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
+    desenhar() { atualizarRotulos(camera); renderer.render(scene, camera); },
+    perf(ms = 3000) {
+      perfLog = [];
+      return new Promise(res => setTimeout(() => {
+        const a = perfLog; perfLog = null;
+        const s = a.reduce((x, y) => x + y, 0) / a.length, srt = a.slice().sort((x, y) => x - y), inf = renderer.info;
+        res({ frames: a.length, avgMs: s, fps: 1000 / s, p95Ms: srt[Math.floor(srt.length * 0.95)], calls: inf.render.calls, triangles: inf.render.triangles, geometries: inf.memory.geometries, textures: inf.memory.textures });
+      }, ms));
+    }
+  };
+}
+
+iniciar();

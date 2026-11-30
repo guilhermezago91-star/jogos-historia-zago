@@ -1,0 +1,139 @@
+// Teste de fumaça do protótipo modular. Roda dentro da página aberta com #teste:
+//   const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); await t.rodar();
+// Simula as teclas seguradas (W/A/D) quadro a quadro com __nikos2.simular (funciona mesmo com a aba oculta).
+// Não teletransporta Nikos: ele anda da rua até a casa, recolhe os objetos e vai à cozinha.
+
+const N = () => window.__nikos2;
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const local = (lx, lz) => [N().CASA.x + lx, N().CASA.z + lz];
+
+function soltarTeclas() { const k = N().teclas; ['w', 'a', 'd', 's', 'shift'].forEach(x => { k[x] = false; }); }
+function ang(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+
+// anda até (x,z) só com W e A/D; registra problemas de câmera a cada quadro
+function andarAte(x, z, raio, cam, maxQ = 1200) {
+  const { P, teclas } = N();
+  for (let q = 0; q < maxQ; q++) {
+    const d = Math.hypot(x - P.x, z - P.z); if (d < raio) { soltarTeclas(); return { ok: true, q }; }
+    const quer = Math.atan2(x - P.x, z - P.z), dif = ang(quer - P.face);
+    teclas.a = dif > 0.08; teclas.d = dif < -0.08; teclas.w = Math.abs(dif) < 0.6;
+    const antes = N().CAM.dcur;
+    N().simular(1);
+    vigiarCamera(cam, antes);
+  }
+  soltarTeclas(); return { ok: false, P: [P.x, P.z] };
+}
+function vigiarCamera(cam, dAntes) {
+  const c = N().camera.position, C = N().colisao;
+  cam.quadros++;
+  if (C.solidHit(c.x, c.z, 0.05) && c.y < N().P.y + 3.2) cam.dentroDeParede++;     // câmera dentro de parede (abaixo do topo das paredes)
+  if (c.y < N().Hg(c.x, c.z) + 0.45) cam.abaixoDoChao++;
+  const salto = dAntes - N().CAM.dcur; // aproximação num quadro
+  if (salto > cam.maiorSalto) { cam.maiorSalto = salto; cam.onde = { P: [N().P.x - N().CASA.x, N().P.z - N().CASA.z].map(v => +v.toFixed(2)), de: +dAntes.toFixed(2), para: +N().CAM.dcur.toFixed(2), livre: +N().CAM.allowed.toFixed(2), foco: !!N().CAM.foco }; }
+}
+const principal = () => { const b = $('dBtns').querySelector('[data-main]') || $('dBtns').firstChild; b.click(); };
+
+export async function rodar() {
+  const R = { erros: [], passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
+  const errosJS = []; const onErr = e => errosJS.push(String(e.message || e.reason || e)); window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
+  const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
+  const { P, CASA, colisao: C } = N();
+
+  ok('Three.js r128', THREE.REVISION === '128', THREE.REVISION);
+  // assets: só de ../nikos/modelos/, nenhum de nikos-2
+  const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
+  const glbs = res.filter(e => /\.glb/.test(e.u));
+  ok('GLBs vêm de jogos/nikos/modelos', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
+  ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
+
+  // colisões da casa: paredes bloqueiam, cômodos livres, portão aberto
+  const livre = (lx, lz) => C.canStand(...local(lx, lz));
+  ok('Paredes externas bloqueiam', !livre(0, -8) && !livre(0, 8) && !livre(-9, 0) && !livre(9, -5) && !livre(9, 5));
+  ok('Portão, pátio, cozinha e quartos livres', livre(9, 0) && livre(3, 1) && livre(2.6, -5.4) && livre(-6.5, -2) && livre(-6, 6));
+  ok('Mesa, fogareiro, colunas e pithos bloqueiam', !livre(4.5, -1.55) && !livre(5.4, -6.2) && !livre(-2.5, 2.9) && !livre(7.7, 4.2));
+
+  // começar do zero
+  localStorage.removeItem('atenas-nikos2-modular-missao-v1');
+  $('btComecar').click(); await sleep(50);
+  ok('Missão começa na etapa 0', N().MIS.on && N().MIS.s === 0 && !P.locked);
+  const ini = [P.x, P.z];
+
+  // andar de frente contra a parede leste (ao lado do portão): Nikos para, não atravessa
+  let r = andarAte(...local(11.5, 6), 0.4, cam);
+  andarAte(...local(11.4, 6), 0.05, cam, 60);                       // só para virar
+  for (let i = 0; i < 90 && Math.abs(ang(-Math.PI / 2 - P.face)) > 0.05; i++) { N().teclas.a = ang(-Math.PI / 2 - P.face) > 0; N().teclas.d = !N().teclas.a; N().simular(1); }
+  soltarTeclas(); N().teclas.w = true; N().simular(150); soltarTeclas();
+  ok('Parede externa segura Nikos', P.x - CASA.x > 9.7, [P.x - CASA.x, P.z - CASA.z]);
+  // entrar pelo portão e ir até o avô
+  r = andarAte(...local(11, 0), 0.6, cam); ok('Chega diante do portão', r.ok, r);
+  r = andarAte(...local(7, 0), 0.6, cam); ok('Entra pelo portão', r.ok, r);
+  r = andarAte(...local(4.5, 0), 0.5, cam); ok('Chega perto do avô', r.ok, r);
+  N().simular(2);
+  ok('Aviso de interação com o avô', !$('acao').hidden && /avô/.test($('acao').textContent), $('acao').textContent);
+  N().interagir(); await sleep(20);
+  ok('Diálogo abre e prende Nikos', !$('dlg').hidden && P.locked);
+  const p0 = [P.x, P.z]; N().teclas.w = true; N().simular(60); N().teclas.w = false;
+  ok('Teclado não move Nikos no diálogo', Math.hypot(P.x - p0[0], P.z - p0[1]) < 1e-6);
+  ok('Câmera em modo conversa', !!N().CAM.foco);
+  for (let i = 0; i < 3; i++) { principal(); await sleep(10); }
+  ok('Etapa 1 (coleta) liberada', N().MIS.s === 1 && !P.locked && $('dlg').hidden, N().MIS.s);
+  ok('Câmera volta a seguir Nikos', !N().CAM.foco);
+
+  // recolher os três objetos andando
+  const ordem = [['lenha', 7.0, -2.7], ['hidria', 1.7, 2.7], ['panela', -1.7, -2.4]];
+  for (const [id, lx, lz] of ordem) {
+    if (id === 'panela') andarAte(...local(-1.3, 0.6), 0.4, cam); // contorna a bacia do pátio
+    r = andarAte(...local(lx, lz), 1.2, cam);
+    N().simular(2);
+    const txt = $('acao').textContent;
+    ok('Perto de ' + id, r.ok && /Pegar/.test(txt), { r, txt });
+    N().interagir(); await sleep(10);
+    if (id === 'hidria') { // recarga no meio da coleta: o salvo guarda os itens já recolhidos
+      const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1'));
+      ok('Salvamento guarda coleta parcial', s.s === 1 && s.itens.includes('lenha') && s.itens.includes('hidria'), s.itens);
+    }
+  }
+  ok('Coleta completa → etapa 2', N().MIS.s === 2, N().MIS.s);
+
+  // ir à cozinha pela abertura do corredor
+  r = andarAte(...local(2.2, -2.8), 0.5, cam); ok('Atravessa o pátio', r.ok, r);
+  r = andarAte(...local(2.6, -5.0), 0.6, cam); ok('Chega à cozinha', r.ok, r);
+  N().simular(2);
+  ok('Aviso "Acender o fogo"', /fogo/.test($('acao').textContent), $('acao').textContent);
+  N().interagir(); await sleep(10);
+  // minijogo: um sopro fora da faixa e três na faixa
+  const T = N().tempoAtivo(); ok('Minijogo do fogo ativo', !!T);
+  T.pos = 0; principal(); ok('Sopro fora da faixa não conta', /0 de 3/.test($('fireN').textContent));
+  for (let i = 0; i < 3; i++) { N().tempoAtivo().pos = 0.5; principal(); }
+  ok('Fogo aceso → história do avô', /fogo pegou/i.test($('dRole').textContent), $('dRole').textContent);
+  principal(); principal(); // duas falas do avô
+  // perguntas: na 1ª, errar uma vez e depois acertar; nas outras, acertar de primeira
+  const certas = ['A deusa do fogo do lar e da casa', 'Servia para cozinhar e aquecer, e era o centro da casa', 'Dava um pouco de comida ou vinho a Héstia, no fogo'];
+  for (let i = 0; i < 3; i++) {
+    const btns = [...$('dBtns').querySelectorAll('button')];
+    if (i === 0) { btns.find(b => !b.textContent.includes(certas[i])).click(); ok('Erro dá dica e nova tentativa', /Dica/.test($('dTxt').textContent)); principal(); }
+    [...$('dBtns').querySelectorAll('button')].find(b => b.textContent.includes(certas[i])).click();
+    principal();
+  }
+  ok('Placar conta só a 1ª tentativa', N().MIS.right === 2 && N().MIS.total === 3, [N().MIS.right, N().MIS.total]);
+  ok('Página do livro: Héstia', /Héstia/.test($('dTxt').textContent) && N().MIS.got.join() === 'hestia');
+  principal();
+  ok('Missão concluída', N().MIS.s === 3 && !P.locked && /concluída/.test($('mTit').textContent), $('mTit').textContent);
+  ok('Recompensa uma vez só', N().MIS.got.length === 1);
+
+  // isolamento do armazenamento
+  const chaves = Object.keys(localStorage).filter(k => /nikos/i.test(k));
+  ok('Só chaves atenas-nikos2-*', chaves.every(k => /^atenas-nikos2-|^nikos2/.test(k)), chaves);
+
+  ok('Câmera nunca dentro de parede', cam.dentroDeParede === 0, cam);
+  ok('Câmera nunca abaixo do chão', cam.abaixoDoChao === 0, cam);
+  ok('Sem salto de câmera > 1,5 por quadro', cam.maiorSalto <= 1.5, cam.maiorSalto);
+  ok('Sem erro de JavaScript', errosJS.length === 0, errosJS);
+  window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
+  R.falhas = R.passos.filter(p => !p.ok);
+  R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';
+  R.camera = cam; R.inicio = ini;
+  return R;
+}

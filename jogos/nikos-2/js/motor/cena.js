@@ -1,0 +1,22 @@
+// Renderizador, cena, câmera do Three.js e iluminação básica.
+import { BAIXO } from '../config.js';
+
+export let renderer, scene, camera;
+
+export function criarCena(canvas) {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !BAIXO });
+  renderer.setPixelRatio(BAIXO ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xbcd8ee);
+  scene.fog = new THREE.Fog(0xbcd8ee, 320, 1500);
+  camera = new THREE.PerspectiveCamera(60, 1, 0.2, 3000);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8267, 0.82));
+  const sun = new THREE.DirectionalLight(0xfff0d2, 0.65); sun.position.set(-220, 320, 140); scene.add(sun);
+  redimensionar();
+  window.addEventListener('resize', redimensionar);
+}
+
+function redimensionar() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}

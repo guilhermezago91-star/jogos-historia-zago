@@ -1,0 +1,76 @@
+/* Nikos 2.0 — protótipo modular. Cores e tipografia do Nikos original (index.html). */
+:root{
+  --ink:#1b130e; --ink-2:#2a1d15; --clay:#c8693a; --clay-lt:#eaa36a; --bone:#f4e7d3; --olive:#9fae5c; --blood:#b8322a; --water:#6fa8c9;
+  --f-display:"Marcellus", Georgia, serif;
+  --f-body:"Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:19px;line-height:1.4}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+b,strong{color:var(--clay-lt)}
+.dim{color:#cbbfa9;opacity:.85}
+kbd{font:700 14px var(--f-body);background:var(--ink-2);border:1px solid var(--clay);border-radius:3px;padding:0 5px;color:var(--bone)}
+.panel{background:rgba(27,19,14,.9);border:2px solid var(--clay);border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.meander{height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cpath d='M0 9h18V1H6v5h7V4H9' fill='none' stroke='%23c8693a' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;margin:-2px -2px 8px;opacity:.9}
+button{font:700 20px var(--f-body);color:var(--ink);background:var(--clay-lt);border:0;border-radius:4px;padding:10px 16px;cursor:pointer;min-height:46px}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+button.ghost{background:transparent;color:var(--bone);border:2px solid var(--clay)}
+
+#carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;z-index:20;background:var(--ink)}
+
+/* painel da missão */
+#missao{position:fixed;left:12px;top:12px;width:min(420px,calc(100vw - 220px));padding:10px 14px;z-index:3}
+#missao .lbl{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-lt);font-weight:700}
+#mTit{font:24px var(--f-display);color:var(--bone);margin:2px 0}
+#mDesc{font-size:18px}
+
+/* ação disponível (Enter) */
+#acao{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;font-size:22px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+#acao kbd{background:var(--ink);color:var(--bone);margin-right:6px}
+
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:8;background:rgba(27,19,14,.92);border:2px solid var(--olive);border-radius:6px;padding:8px 14px;font-weight:700;color:var(--bone)}
+
+#mini{position:fixed;right:12px;top:12px;width:216px;height:180px;border:2px solid var(--clay);border-radius:6px;cursor:pointer;z-index:3}
+#mapaGrande{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:96vw;max-height:90vh;border:2px solid var(--clay-lt);border-radius:6px;z-index:9;cursor:pointer}
+
+#ajuda{position:fixed;left:12px;bottom:12px;max-width:min(640px,calc(100vw - 24px));padding:8px 12px;font-size:15px;line-height:1.5;z-index:2}
+#perf{font-size:13px;margin-top:2px}
+
+/* diálogo */
+#dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(980px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:0 20px 16px;z-index:6}
+#dlg .role{font-size:15px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+#dlg .who{font-family:var(--f-display);font-size:32px;color:var(--clay-lt)}
+#dlg .txt{font-size:23px;line-height:1.35;margin:8px 0 12px}
+#dlg .txt p{margin:0 0 8px}
+#dlg .btns{display:flex;flex-wrap:wrap;gap:10px}
+#dlg .btns button{flex:1 1 240px;font-size:21px;min-height:52px}
+.src{font-size:17px;opacity:.8}
+.hoje{background:rgba(111,168,201,.16);border-left:6px solid var(--water);padding:8px 12px;border-radius:4px}
+.hoje::before{content:"E hoje? ";font-weight:800;color:var(--water)}
+.fb{margin-top:8px;padding:10px 14px;border-radius:4px;font-size:22px}
+.fb.ok{background:rgba(159,174,92,.22);border-left:4px solid var(--olive)}
+.fb.no{background:rgba(184,50,42,.22);border-left:4px solid var(--blood)}
+.mgp{display:block;margin:0 0 8px}
+.mis-reward{display:block;text-align:center;font-size:64px;margin:4px 0;font-family:"Segoe UI Emoji","Noto Color Emoji",sans-serif}
+/* minijogo de tempo */
+.tbar{display:block;position:relative;height:34px;margin:10px 0 6px;border:2px solid var(--clay);border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden}
+.tbar .tz{display:block;position:absolute;top:0;bottom:0;background:rgba(159,174,92,.55);border-left:2px solid var(--olive);border-right:2px solid var(--olive)}
+.tbar .tm{display:block;position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--bone);box-shadow:0 0 8px #fff}
+
+/* tela inicial */
+#inicio{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,14,10,.72);z-index:10;padding:16px}
+#inicio .caixa{width:min(640px,100%);padding:0 22px 18px}
+#inicio .eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-lt);font-weight:700}
+#inicio h1{font:48px var(--f-display);margin:4px 0 8px}
+#inicio h1 span{color:var(--clay)}
+#inicio .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#inicio .btns button{flex:1 1 220px}
+
+@media (max-width:600px){
+  #mini{width:120px;height:100px}
+  #missao{width:calc(100vw - 150px)} #mTit{font-size:19px} #mDesc{font-size:15px}
+  #dlg .txt{font-size:17px} #dlg .who{font-size:24px} #dlg .btns button{font-size:17px;min-height:46px}
+  #ajuda{display:none}
+}
