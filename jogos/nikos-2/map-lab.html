@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1b1b;font-family:sy
 <div id="toast" class="box"></div>
 <div id="help" class="box" style="display:none">
 <b>Laboratório do mapa-base</b> — só volumes simples, sem detalhe gráfico.<br>
-<b>3ª pessoa</b> · <kbd>W</kbd>/<kbd>S</kbd> avançam/recuam · <kbd>A</kbd>/<kbd>D</kbd> ou <kbd>Q</kbd>/<kbd>E</kbd> viram Nikos · setas também funcionam · <kbd>Shift</kbd> corre<br>
+<b>Só teclado</b> · <kbd>W</kbd>/<kbd>S</kbd> avançam/recuam · <kbd>A</kbd>/<kbd>D</kbd> ou <kbd>Q</kbd>/<kbd>E</kbd> viram Nikos · setas também funcionam · <kbd>Shift</kbd> corre<br>
 A câmera acompanha Nikos · arraste para olhar ao redor · roda do mouse aproxima<br>
 <kbd>V</kbd> 1ª/3ª pessoa · <kbd>Tab</kbd> vista aérea (depuração) · <kbd>M</kbd> mapa grande · <kbd>L</kbd> rótulos · <kbd>Z</kbd> zera cronômetro · <kbd>H</kbd> esconde esta ajuda
 </div>
@@ -225,8 +225,16 @@ function groundY(x,z){
 function tryMove(p,mx,mz){
   var nx=p.x+mx,nz=p.z+mz;
   if(canStand(nx,nz)){p.x=nx;p.z=nz;return true;}
-  if(mx!==0&&canStand(nx,p.z)){p.x=nx;return true;}
-  if(mz!==0&&canStand(p.x,nz)){p.z=nz;return true;}
+  var ml=Math.hypot(mx,mz);
+  // deslizar por um eixo só vale se esse eixo tem componente real (senão "anda" 1e-17 e fica preso de frente)
+  if(Math.abs(mx)>0.2*ml&&canStand(nx,p.z)){p.x=nx;return true;}
+  if(Math.abs(mz)>0.2*ml&&canStand(p.x,nz)){p.z=nz;return true;}
+  // preso de frente numa quina: tenta desviar ±20° e ±40° (parede reta continua parando)
+  var ds=[0.35,-0.35,0.7,-0.7];
+  for(var i=0;i<ds.length;i++){
+    var c=Math.cos(ds[i]),sn=Math.sin(ds[i]),rx=(mx*c-mz*sn)*0.9,rz=(mx*sn+mz*c)*0.9;
+    if(canStand(p.x+rx,p.z+rz)){p.x+=rx;p.z+=rz;return true;}
+  }
   return false;
 }
 
@@ -269,7 +277,7 @@ var canvas=document.getElementById('c');
 var renderer,scene,camera,world={};
 var LAYERS={labels:[],blocks:null,markers:[],limits:null};
 var P={x:0,z:0,y:0,face:0,dist:0}; // jogador
-var CAM_DEFAULT_PITCH=0.42, CAM_FOLLOW_SPEED=3.6;
+var CAM_DEFAULT_PITCH=0.42, CAM_FIRST_PITCH=0.12, CAM_FOLLOW_SPEED=3.6;
 var CAM={yaw:0,pitch:CAM_DEFAULT_PITCH,dist:9,first:false,freeLook:false,aerial:false,ax:0,az:0,adist:420,apitch:1.15,ayaw:0,
   // câmera de 3ª/1ª pessoa: valores suavizados e ajuste automático (apertos)
   snap:true,cy:0,cp:CAM_DEFAULT_PITCH,dcur:9,oy:0,op:0,toy:0,top:0,allowed:9,auto:false,acd:0,fade:1};
@@ -753,10 +761,9 @@ window.addEventListener('keydown',function(e){
   if(e.repeat){if(['arrowup','arrowdown','arrowleft','arrowright',' '].indexOf(k)>=0)e.preventDefault();return;} // repetição automática só vale para andar/girar
   if(k==='v'){
     CAM.first=!CAM.first;
-    if(CAM.first&&CAM.freeLook){CAM.yaw=P.face-Math.PI;CAM.pitch=CAM_DEFAULT_PITCH;}
     CAM.freeLook=false;
   }
-  else if(k==='tab'){CAM.aerial=!CAM.aerial;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}else CAM.snap=true;}
+  else if(k==='tab'){CAM.aerial=!CAM.aerial;CAM.freeLook=false;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}else CAM.snap=true;}
   else if(k==='m'){toggleBig();}
   else if(k==='l'){showLabels=!showLabels;document.getElementById('lyLabels').checked=showLabels;}
   else if(k==='h'){var h=document.getElementById('help');h.style.display=h.style.display==='none'?'block':'none';}
@@ -773,7 +780,7 @@ window.addEventListener('mousemove',function(e){
   if(CAM.aerial){CAM.ayaw-=dx*0.005;CAM.apitch=clamp(CAM.apitch+dy*0.004,0.25,1.55);}
   else{
     CAM.yaw-=dx*0.005;CAM.pitch=clamp(CAM.pitch+dy*0.004,-0.5,1.3);
-    if(!CAM.first)CAM.freeLook=true;
+    CAM.freeLook=true;
   }
 });
 canvas.addEventListener('wheel',function(e){
@@ -895,7 +902,9 @@ function camUpdate(dt,snap){
   var yaw=CAM.cy+CAM.oy,pitch=clamp(CAM.cp+CAM.op,-0.6,1.4);
   var al=CAM.first?0:camFree(tx,ty,tz,yaw,pitch,CAM.dist,true);
   CAM.allowed=al;
-  var tgt=CAM.first?0:Math.min(CAM.dist,al);
+  // antecipa o obstáculo na direção FINAL da câmera (ela gira com atraso): a aproximação começa antes do corte
+  var alT=CAM.first?CAM.dist:camFree(tx,ty,tz,CAM.yaw+CAM.toy,clamp(CAM.pitch+CAM.top,-0.6,1.4),CAM.dist,false);
+  var tgt=CAM.first?0:Math.min(CAM.dist,al,alT);
   if(snap)CAM.dcur=tgt;
   else if(tgt<CAM.dcur)CAM.dcur+=(tgt-CAM.dcur)*(CAM.first?1-Math.exp(-dt*9):1-Math.exp(-dt*28)); // aproxima rápido
   else CAM.dcur+=(tgt-CAM.dcur)*(1-Math.exp(-dt*3.5));                                              // afasta devagar
@@ -933,29 +942,20 @@ function frame(now){
     var fx=-Math.sin(CAM.ayaw),fz=-Math.cos(CAM.ayaw),rx=Math.cos(CAM.ayaw),rz=-Math.sin(CAM.ayaw);
     CAM.ax=clamp(CAM.ax+(fx*f+rx*r)*sp,-320,320);CAM.az=clamp(CAM.az+(fz*f+rz*r)*sp,-270,270);
   }else{
-    if(!CAM.first){
-      var turn=(right||keys['e']?1:0)-(left||keys['q']?1:0);
-      P.face-=turn*TURN_SPEED*dt;
-      if(!drag&&(f||turn))CAM.freeLook=false;
-      if(!CAM.freeLook){
-        // A câmera fica atrás do corpo. Arrasto e obstáculos só mudam a visão.
-        CAM.yaw=P.face-Math.PI;
-        CAM.pitch=CAM_DEFAULT_PITCH;
-      }
+    var turn=(right||keys['e']?1:0)-(left||keys['q']?1:0);
+    P.face-=turn*TURN_SPEED*dt;
+    if(!drag&&(f||turn))CAM.freeLook=false;
+    if(!CAM.freeLook){
+      // A câmera (ou a visão, em 1ª pessoa) fica alinhada ao corpo. Arrasto e obstáculos só mudam a visão.
+      CAM.yaw=P.face-Math.PI;
+      CAM.pitch=CAM.first?CAM_FIRST_PITCH:CAM_DEFAULT_PITCH;
     }
-    if(f||(CAM.first&&r)){
+    if(f){
       var mx=Math.sin(P.face)*f,mz=Math.cos(P.face)*f;
-      if(CAM.first){
-        var sin=Math.sin(CAM.cy),cos=Math.cos(CAM.cy),l=Math.hypot(f,r);
-        mx=(-sin*f+cos*r)/l;
-        mz=(-cos*f-sin*r)/l;
-      }
       var spd=(keys['shift']?RUN_SPEED:WALK_SPEED)*dt,steps=Math.ceil(spd/0.3);
       for(var s=0;s<steps;s++){var ox=P.x,oz=P.z;tryMove(P,mx*spd/steps,mz*spd/steps);walked+=Math.hypot(P.x-ox,P.z-oz);}
-      if(CAM.first)P.face+=angDiff(Math.atan2(mx,mz)-P.face)*Math.min(1,dt*14);
       if(startT===null)startT=now;
     }
-    if(CAM.first)CAM.yaw+=((keys['q']?1:0)-(keys['e']?1:0))*TURN_SPEED*dt;
   }
   var gy=groundY(P.x,P.z);P.y+=(gy-P.y)*Math.min(1,dt*14);
   avatar.position.set(P.x,P.y,P.z);avatar.rotation.y=P.face;
