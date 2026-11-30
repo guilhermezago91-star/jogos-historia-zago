@@ -1124,6 +1124,11 @@ window.ATENAS_ASSETS={
 
 </script>
 <script>
+/* ===== aviso repetido do GLTFLoader (29/11/2026) =====
+   Os modelos de comida (Kenney) trazem KHR_texture_transform com texCoord: 0, o canal padrão.
+   O three.js r128 aplica a transformação certa, mas avisa a cada modelo; aqui o aviso aparece só uma vez. */
+{ const w=console.warn.bind(console);let seen=false;
+  console.warn=(...a)=>{if(typeof a[0]==='string'&&a[0].includes('KHR_texture_transform')){if(seen)return;seen=true;}w(...a);}; }
 (()=>{
 const $=id=>document.getElementById(id);
 let GUIDE_MODE=new URLSearchParams(location.search).get('modo')==='guiado';
@@ -1194,12 +1199,14 @@ const inAgora=(x,z)=>x>-27&&x<27&&z>-26&&z<46;
     const x=p.getX(i),z=p.getZ(i),y=H(x,z);p.setY(i,y);
     const sl=Math.hypot(H(x+1,z)-y,H(x,z+1)-y);
     const n=(Math.sin(x*.9)*Math.cos(z*.7)+Math.sin(x*.23+z*.31))*.03;
+    // manchas do chão com transição suave e bordas onduladas (antes: cortes secos em faixas retas) — 29/11/2026
+    const sm=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t);},mix=(A,B,t)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t];
     let k=[.58+n,.53+n,.38+n];
-    if(Math.sin(x*.11+z*.07)+Math.cos(z*.13-x*.05)>1.2)k=[.47+n,.49+n,.33+n];
-    if(Math.sin(x*.031-z*.047)>.7)k=[.62+n,.55+n,.42+n];
-    if(sl>.55)k=[.5+n,.46+n,.38+n];
+    k=mix(k,[.47+n,.49+n,.33+n],sm(.95,1.45,Math.sin(x*.11+z*.07)+Math.cos(z*.13-x*.05)));
+    k=mix(k,[.62+n,.55+n,.42+n],sm(.5,.95,Math.sin(x*.031-z*.047+Math.sin(z*.019+x*.011)*1.7+Math.sin(x*.047-z*.023)*.6)));
+    k=mix(k,[.5+n,.46+n,.38+n],sm(.45,.7,sl));
     if(inAgora(x,z))k=[.6+n,.53+n,.41+n];
-    if(roadD(x,z)<2.4)k=[.68,.62,.52];
+    k=mix(k,[.68,.62,.52],sm(3.4,2.2,roadD(x,z)));
     col.set(k,i*3);
   }
   g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();
@@ -2737,12 +2744,20 @@ function prayAthena(){S.athena=true;duskT=1;renderTasks();
 
 // ---------- controles ----------
 const keys={};
-addEventListener('keydown',e=>{keys[e.code]=true;
+/* ===== janelas abertas bloqueiam o cenário (pedido do professor, 29/11/2026) =====
+   Uma regra só: com Caderno, Lugares, Professor, Mapa da Grécia ou Livro dos Deuses abertos,
+   Nikos não anda, não gira e não aciona nada. Ao abrir ou fechar, as teclas e o círculo são soltos. */
+const MODALS=['infoOverlay','greeceMap','godBook'];
+function uiBlocked(){for(const id of MODALS){const e=$(id);if(e&&!e.hidden)return true;}return false;}
+function releaseInput(){for(const k in keys)keys[k]=false;joy.id=null;joy.x=joy.y=0;$('knob').style.transform='';CAMCTL.drag=0;CAMCTL.dragA=0;}
+addEventListener('keydown',e=>{e.__modal=uiBlocked();},true);  // antes de qualquer janela se fechar com Esc
+addEventListener('keydown',e=>{if(uiBlocked()){keys[e.code]=false;return;}keys[e.code]=true;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&document.activeElement.tagName!=='BUTTON')e.preventDefault();
   if(e.code==='KeyE'&&!e.repeat&&$('dlg').hidden&&!$('card').hidden){const b=$('cardBtns').querySelector('button');if(b)b.click();}
   if((e.code==='Enter'||e.code==='Space')&&!$('dlg').hidden&&document.activeElement.tagName!=='BUTTON'){const b=$('dBtns').querySelector('button[data-main]');if(b){e.preventDefault();b.click();}}});
 addEventListener('keyup',e=>{keys[e.code]=false;});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;joy.id=null;joy.x=joy.y=0;$('knob').style.transform='';});
+addEventListener('blur',releaseInput);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInput();});
 const joy={x:0,y:0,id:null};
 {const J=$('joy'),K=$('knob');
  const set=(e)=>{const r=J.getBoundingClientRect();let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const m=Math.hypot(dx,dy),R=r.width/2-20;if(m>R){dx*=R/m;dy*=R/m;}joy.x=dx/R;joy.y=dy/R;K.style.transform=`translate(${dx}px,${dy}px)`;};
@@ -2753,21 +2768,61 @@ const joy={x:0,y:0,id:null};
 
 // ---------- mapa ----------
 const map=$('map'),mc=map.getContext('2d');
-const MX=x=>(x+95)/200*340, MZ=z=>(z+115)/200*340;
 let chosenDestination=null;
 function target(){if(chosenDestination)return chosenDestination.at;
   if(GUIDE_MODE&&GUIDE.active){const step=GUIDE_STOPS[GUIDE.step];return step&&step.at?step.at:null;}
   return null;}
 
+/* ===== minimapa da região atual (pedido do professor, 29/11/2026) =====
+   No centro (Ágora, Pnyx, Acrópole) o mapa é o mesmo de antes. Longe dele (Pireu, campos, Academia,
+   Olímpia), o mapa acompanha Nikos: mostra o relevo, o mar, as muralhas, os campos, os lugares por perto,
+   o destino (ou uma seta na borda, se estiver longe) e uma seta para Atenas. */
+const MAPV={cx:5,cz:-15,span:200,local:false};
+let MX=x=>(x-MAPV.cx+MAPV.span/2)/MAPV.span*340, MZ=z=>(z-MAPV.cz+MAPV.span/2)/MAPV.span*340;
+const mapBg=document.createElement('canvas');mapBg.width=mapBg.height=480;const BGV={cx:1e9,cz:1e9,span:0};
+function mapRegion(){if(P.x<-182&&P.z>-112)return'Olímpia';if(Math.hypot(P.x-PIR.x,P.z-PIR.z)<75)return'Porto do Pireu';
+  if(Math.hypot(P.x/150,(P.z+40)/125)>1)return'Campos da Ática';return'Atenas';}
+function drawLocalBg(){   // relevo em volta de Nikos, refeito só quando ele anda bastante
+  if(Math.hypot(MAPV.cx-BGV.cx,MAPV.cz-BGV.cz)>18||BGV.span!==MAPV.span){
+    BGV.cx=MAPV.cx;BGV.cz=MAPV.cz;BGV.span=MAPV.span;const S2=MAPV.span*480/340,bx=x=>(x-BGV.cx+S2/2)/S2*480,bz=z=>(z-BGV.cz+S2/2)/S2*480,sc=480/S2;
+    const c=mapBg.getContext('2d'),n=40,cs=480/n;c.clearRect(0,0,480,480);
+    for(let i=0;i<n;i++)for(let k=0;k<n;k++){const x=BGV.cx-S2/2+(i+.5)*S2/n,z=BGV.cz-S2/2+(k+.5)*S2/n,h=H(x,z);
+      c.fillStyle=h<SEA_Y+.2?'rgba(63,120,149,.85)':h>18?'rgba(140,120,84,.55)':h>8?'rgba(128,110,76,.42)':'rgba(112,104,70,.3)';c.fillRect(i*cs,k*cs,cs+.6,cs+.6);}
+    c.strokeStyle='rgba(234,214,170,.55)';c.lineWidth=4;c.beginPath();c.ellipse(bx(CW.cx),bz(CW.cz),CW.rx*sc,CW.rz*sc,0,0,7);c.stroke();
+    c.lineWidth=3;for(const o of[-9,9]){c.beginPath();c.moveTo(bx(-146+o),bz(-95-o*.8));c.lineTo(bx(-312+o),bz(-322-o*.8));c.stroke();}   // Muralhas Longas
+    const FC={olival:'rgba(111,125,74,.8)',trigo:'rgba(214,180,92,.8)',vinha:'rgba(122,70,96,.8)'};
+    for(const f of FIELDS){c.save();c.translate(bx(f.x),bz(f.z));c.rotate(-f.rot);c.fillStyle=FC[f.kind]||'rgba(120,120,80,.7)';c.fillRect(-f.w*sc/2,-f.d*sc/2,f.w*sc,f.d*sc);c.restore();}}
+  const k=340/MAPV.span,S2=MAPV.span*480/340;mc.drawImage(mapBg,MX(BGV.cx-S2/2),MZ(BGV.cz-S2/2),S2*k,S2*k);}
+function edgeArrow(x,z,col,txt){const cx=170,cy=170,dx=MX(x)-cx,dy=MZ(z)-cy,a=Math.atan2(dy,dx),r=150;
+  const ex=cx+Math.cos(a)*r,ey=cy+Math.sin(a)*r;mc.save();mc.translate(ex,ey);mc.rotate(a);mc.fillStyle=col;mc.strokeStyle='#1b130e';mc.lineWidth=3;
+  mc.beginPath();mc.moveTo(14,0);mc.lineTo(-8,-10);mc.lineTo(-8,10);mc.closePath();mc.stroke();mc.fill();mc.restore();
+  if(txt){mc.font='bold 19px Alegreya Sans, sans-serif';mc.textAlign='center';mc.lineWidth=4;mc.strokeStyle='#1b130e';mc.fillStyle=col;
+    const tx=cx+Math.cos(a)*(r-28),ty=cy+Math.sin(a)*(r-28)+6;mc.strokeText(txt,tx,ty);mc.fillText(txt,tx,ty);}}
+const inMapView=(x,z)=>{const u=MX(x),v=MZ(z);return u>8&&u<332&&v>8&&v<332;};
 function drawMap(){
-  mc.clearRect(0,0,340,340);mc.fillStyle='rgba(120,104,70,.35)';
-  for(const[x,z,r]of[[ACRO.x,ACRO.z,28],[PNYX.x,PNYX.z,30],[24,-36,10],[-54,6,14]]){mc.beginPath();mc.arc(MX(x),MZ(z),r*1.7,0,7);mc.fill();}
+  const central=P.x>-103&&P.x<113&&P.z>-123&&P.z<93;
+  if(central){MAPV.cx=5;MAPV.cz=-15;MAPV.span=200;MAPV.local=false;}
+  else{MAPV.span=170;MAPV.local=true;MAPV.cx=P.x;MAPV.cz=P.z;}
+  mc.clearRect(0,0,340,340);
+  if(MAPV.local)drawLocalBg();
+  else{mc.fillStyle='rgba(120,104,70,.35)';
+    for(const[x,z,r]of[[ACRO.x,ACRO.z,28],[PNYX.x,PNYX.z,30],[24,-36,10],[-54,6,14]]){mc.beginPath();mc.arc(MX(x),MZ(z),r*1.7,0,7);mc.fill();}}
   mc.strokeStyle='rgba(234,200,150,.6)';mc.lineWidth=5;for(const r of ROADS){mc.beginPath();mc.moveTo(MX(r[0][0]),MZ(r[0][1]));mc.lineTo(MX(r[1][0]),MZ(r[1][1]));mc.stroke();}
-  mc.fillStyle='rgba(234,163,106,.16)';mc.fillRect(MX(-27),MZ(-26),54*1.7,72*1.7);
   mc.font='bold 22px Alegreya Sans, sans-serif';mc.textAlign='center';mc.fillStyle='#f4e7d3';
-  mc.fillText('Ágora',MX(0),MZ(36));mc.fillText('Acrópole',MX(ACRO.x),MZ(ACRO.z)+8);mc.fillText('Pnyx',MX(PNYX.x),MZ(PNYX.z)+8);
-  for(const p of PLACES){if(!placeShown(p))continue;mc.fillStyle=p.seen?'#9fae5c':'#eaa36a';mc.beginPath();mc.arc(MX(p.x),MZ(p.z),5,0,7);mc.fill();}
-  const t=target();if(t){mc.strokeStyle='#fff';mc.lineWidth=3;mc.beginPath();mc.arc(MX(t[0]),MZ(t[1]),16+Math.sin(performance.now()/300)*4,0,7);mc.stroke();}
+  if(!MAPV.local){mc.fillStyle='rgba(234,163,106,.16)';mc.fillRect(MX(-27),MZ(-26),54*1.7,72*1.7);mc.fillStyle='#f4e7d3';
+    mc.fillText('Ágora',MX(0),MZ(36));mc.fillText('Acrópole',MX(ACRO.x),MZ(ACRO.z)+8);mc.fillText('Pnyx',MX(PNYX.x),MZ(PNYX.z)+8);}
+  // lugares: pontos pequenos; o mais perto ganha destaque e nome (menos bolinhas iguais)
+  let near=null,nd=1e9;
+  for(const p of PLACES){if(!(p.ring?p.ring.visible:placeShown(p))||!inMapView(p.x,p.z))continue;const d=Math.hypot(P.x-p.x,P.z-p.z);if(d<nd){nd=d;near=p;}
+    mc.fillStyle=p.seen?'rgba(159,174,92,.85)':'#eaa36a';mc.beginPath();mc.arc(MX(p.x),MZ(p.z),p.seen?3.5:4.5,0,7);mc.fill();}
+  if(near&&nd<30){mc.strokeStyle='#fff';mc.lineWidth=2.5;mc.beginPath();mc.arc(MX(near.x),MZ(near.z),8,0,7);mc.stroke();}
+  const t=target();
+  if(t){if(inMapView(t[0],t[1])){mc.strokeStyle='#fff';mc.lineWidth=3;mc.beginPath();mc.arc(MX(t[0]),MZ(t[1]),16+Math.sin(performance.now()/300)*4,0,7);mc.stroke();}
+    else edgeArrow(t[0],t[1],'#ffe08a',chosenDestination?'Destino':'');}
+  if(MAPV.local){const reg=mapRegion();
+    if(reg!=='Atenas'&&reg!=='Olímpia')edgeArrow(5,-20,'#f4e7d3','Atenas');
+    if(reg==='Porto do Pireu'||Math.hypot(P.x-PIR.x,P.z-PIR.z)<120){if(inMapView(PIR.x,PIR.z)){mc.lineWidth=4;mc.strokeStyle='#1b130e';mc.fillStyle='#f4e7d3';mc.strokeText('Pireu',MX(PIR.x)+30,MZ(PIR.z)-18);mc.fillText('Pireu',MX(PIR.x)+30,MZ(PIR.z)-18);}}
+    mc.font='bold 20px Alegreya Sans, sans-serif';mc.lineWidth=4;mc.strokeStyle='#1b130e';mc.fillStyle='#eaa36a';mc.strokeText(reg,170,28);mc.fillText(reg,170,28);}
   mc.save();mc.translate(MX(P.x),MZ(P.z));mc.rotate(-P.a+Math.PI);mc.fillStyle='#fff';mc.strokeStyle='#1b130e';mc.lineWidth=3;
   mc.beginPath();mc.moveTo(0,-14);mc.lineTo(10,10);mc.lineTo(0,5);mc.lineTo(-10,10);mc.closePath();mc.stroke();mc.fill();mc.restore();
 }
@@ -3045,10 +3100,11 @@ function step(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;t0+=dt;
   let speed=0;
   if(P.locked&&$('dlg').hidden&&!S.inAssembly){lockT+=dt;if(lockT>1.2){P.locked=false;$('joy').hidden=false;lockT=0;}}else lockT=0;
-  if(started&&!P.locked){
+  const uiBlock=uiBlocked();if(uiBlock){CAMCTL.drag=0;CAMCTL.dragA=0;}
+  if(started&&!P.locked&&!uiBlock){
     let fwd=0,turn=0,side=0;
     if(keys.KeyW||keys.ArrowUp)fwd+=1;if(keys.KeyS||keys.ArrowDown)fwd-=1;
-    if(keys.ArrowLeft||keys.KeyQ)turn+=1;if(keys.ArrowRight||keys.KeyE)turn-=1;
+    if(keys.ArrowLeft)turn+=1;if(keys.ArrowRight)turn-=1;   // E é só para agir; girar: setas ou mouse
     if(keys.KeyA)side-=1;if(keys.KeyD)side+=1;
     turn+=CAMCTL.drag;CAMCTL.drag=0;
     if(joy.id!==null){fwd+=-joy.y;turn+=-joy.x;}
@@ -3112,7 +3168,7 @@ function step(now){
   if(started&&!S.inTheatre&&!S.inRow&&!S.inDinner){const eye=new THREE.Vector3(P.x,py+1.8,P.z),dir=want.clone().sub(eye),dl=dir.length();dir.normalize();
     camRay.set(eye,dir);camRay.far=dl;const hit=camRay.intersectObjects(occluders.filter(o=>o.visible),false)[0];
     if(hit){want.copy(eye).addScaledVector(dir,Math.max(1.2,hit.distance-.6));want.y+=.6;}}
-  const k=started?Math.min(1,dt*4):1;camPos.lerp(want,k);camLook.lerp(look,k);
+  const k=(started&&!snapCam)?Math.min(1,dt*4):1;snapCam=false;camPos.lerp(want,k);camLook.lerp(look,k);
   camera.position.copy(camPos);camera.lookAt(camLook);
   if(started)clearFoliage(new THREE.Vector3(P.x,py+1.65,P.z),camera.position,dt);
   applyTOD(dusk,py);
@@ -3160,13 +3216,13 @@ const JUMPS=[
  {t:'Quadro de avisos (10 heróis)',at:[-13.8,1],look:[-20,1]},
  {t:'Bulé: prédio do Conselho',at:[-28.5,0],look:[-37,0]},
  {t:'Prédio redondo (prítanes)',at:[-26.2,-17],look:[-33,-17]},
- {t:'Tribunal (Heliaia)',at:[-4.5,-15],look:[-8,-29]},
+ {t:'Tribunal (Heliaia)',at:[-7.5,-15.2],look:[-8,-29]},
  {t:'Julgamento (dentro do tribunal)',at:[-8,-21.6],look:[-8,-34]},
  {t:'Altar de Zeus',at:[-19.8,18],look:[-25,18]},
  {t:'Assembleia (Pnyx)',assembly:true},
- {t:'Acrópole: estátua de Atena',at:[45.5,-59.5],look:[51,-62]},
+ {t:'Acrópole: estátua de Atena',at:[50.5,-49.5],look:[51.3,-62],pitch:.28},   // fora das colunas dos Propileus (29/11/2026)
  {t:'Casa de Nikos (Cerâmico)',at:[-26,63],look:[-35,80]},
- {t:'Teatro de Dioniso',at:[62,-7.5],look:[62,-20]},
+ {t:'Teatro de Dioniso',at:[70.5,-13.8],look:[60,-20],pitch:.15},   // pela lateral do palco, vendo a plateia (29/11/2026)
  {t:'Casa da Moeda',at:[12,-25],look:[12,-30]},
  {t:'Prisão',at:[-37,-36],look:[-44,-36]},
 ];
@@ -3174,10 +3230,18 @@ function jumpTo(j){
   if(P.locked||S.inAssembly){jumpMsg('Termine a cena que está na tela antes de usar um atalho.');return;}
   $('jump').hidden=true;$('jumpBtn').setAttribute('aria-expanded','false');
   if(j.assembly){if(!S.assembly){startAssembly();return;}j={at:[-46,-58],look:[PNYX.x,PNYX.z]};}
-  P.x=j.at[0];P.z=j.at[1];P.a=Math.atan2(j.look[0]-P.x,j.look[1]-P.z);collide();
-  const y=H(P.x,P.z);camPos.set(P.x-Math.sin(P.a)*7.5,y+3.6,P.z-Math.cos(P.a)*7.5);camLook.set(P.x,y+1.7,P.z);
+  P.x=j.at[0];P.z=j.at[1];collide();P.a=Math.atan2(j.look[0]-P.x,j.look[1]-P.z);   // vira depois da colisão, que pode deslocar Nikos
+  const y=H(P.x,P.z);camPos.set(P.x-Math.sin(P.a)*7.5,y+3.6,P.z-Math.cos(P.a)*7.5);camLook.set(P.x,y+1.7,P.z);snapCam=true;
+  // chegada: inclinação própria para lugares altos (estátua, templos); volta ao normal quando Nikos anda
+  if(arrivePitch){if(Math.abs((CAMCTL.pitch||0)-arrivePitch.set)<.01)CAMCTL.pitch=arrivePitch.prev;arrivePitch=null;}
+  if(j.pitch!=null){arrivePitch={prev:CAMCTL.pitch||0,set:j.pitch,x:P.x,z:P.z};CAMCTL.pitch=j.pitch;}
   nearPlace=null;$('card').hidden=true;canvas.focus();
 }
+let arrivePitch=null,snapCam=false;
+EXTRA_TICKS.push(dt=>{const a=arrivePitch;if(!a)return;
+  if(Math.abs((CAMCTL.pitch||0)-a.set)>.01){arrivePitch=null;return;}            // o jogador mexeu na câmera: respeita
+  if(Math.hypot(P.x-a.x,P.z-a.z)<3)return;
+  const n=a.set+(a.prev-a.set)*Math.min(1,dt*1.5);CAMCTL.pitch=a.set=n;if(Math.abs(n-a.prev)<.01){CAMCTL.pitch=a.prev;arrivePitch=null;}});
 function jumpMsg(m){let e=$('jump').querySelector('.jmsg');if(!e){e=document.createElement('div');e.className='jmsg';$('jump').prepend(e);}e.textContent=m;}
 JUMPS.forEach(j=>{const b=document.createElement('button');b.className='ghost';b.textContent=j.t;b.onclick=()=>jumpTo(j);$('jump').appendChild(b);});
 $('jumpBtn').onclick=()=>{const h=!$('jump').hidden;if(!h){$('card').hidden=true;nearPlace=null;}$('jump').hidden=h;$('jumpBtn').setAttribute('aria-expanded',String(!h));const m=$('jump').querySelector('.jmsg');if(m)m.remove();};
@@ -3382,7 +3446,7 @@ function cityProps(){
   softPut('gregos/classical-racing-chariot.glb',{x:BIGA.x,z:BIGA.z,rot:BIGA.rot,s:.25});
   addCollider(BIGA.x,BIGA.z,1.9,4.2,BIGA.rot);
   // oliveiras detalhadas pelo caminho
-  [[-14,57,'OliveTree_A'],[-39,66,'OliveTree_B'],[-6,47,'OliveTree_B'],[-35,43,'OliveTree_A'],[52,-11,'OliveTree_A'],[73,-10,'OliveTree_B']]
+  [[-14,57,'OliveTree_A'],[-39,66,'OliveTree_B'],[-6,47,'OliveTree_B'],[-35,43,'OliveTree_A'],[48.5,-7,'OliveTree_A'],[77,-6.5,'OliveTree_B']]   // afastadas da entrada do teatro (29/11/2026)
     .forEach(([x,z,n],i)=>softPut('gregos/olive-grove-set.glb',{node:n,x,z,s:.3,rot:i*1.3,collide:.5}));
   // bancos de mármore na frente do Pórtico Pintado
   for(const x of[3.5,16.5]){softPut('lowpoly/marble_bench.glb',{x,z:34.6,s:1,rot:0});colliders.push({x,z:34.6,hw:1,hd:.35});}
@@ -3396,7 +3460,7 @@ function cityProps(){
   softPut('comida/cheese.glb',{parent:hg,x:4.3,z:-1.95,y:1.11,s:.32});
   for(let i=0;i<2;i++)softPut('comida/onion.glb',{parent:hg,x:5.35+i*.18,z:-1.95,y:1.11,s:.28});
   // loureiros e mato seco perto do teatro e da Pnyx
-  [[54,-13.5],[70,-13.5],[-28,26],[-28,9],[56,-4],[68,-4]].forEach(([x,z],i)=>softPut('lowpoly/laurel_bush.glb',{x,z,s:1.1,rot:i}));
+  [[52.5,-16.5],[71.5,-16.5],[-28,26],[-28,9],[56,-4],[68,-4]].forEach(([x,z],i)=>softPut('lowpoly/laurel_bush.glb',{x,z,s:1.1,rot:i}));
   [[-40,-60],[-36,-50],[-58,-57],[-63,-70],[-30,-64],[-68,-82]].forEach(([x,z],i)=>softPut('lowpoly/dry_grass_rock.glb',{x,z,s:1,rot:i*2}));
 }
 const BIGA={x:-20.5,z:-10.5,rot:Math.PI/2};
@@ -3528,13 +3592,13 @@ setTimeout(startUpgrades,300);
 { let drag=null;
   canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={id:e.pointerId,x:e.clientX};});
   addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;drag.x=e.clientX;
-    if(started&&!P.locked)CAMCTL.dragA-=dx*(e.pointerType==='mouse'?.006:.009);});
+    if(started&&!P.locked&&!uiBlocked())CAMCTL.dragA-=dx*(e.pointerType==='mouse'?.006:.009);});
   addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)drag=null;});
   addEventListener('pointercancel',()=>{drag=null;});
   const names=['perto','média','longe'];
   const setDist=i=>{i=Math.max(0,Math.min(2,i));CAMCTL.i=i;CAMCTL.dist=CAMCTL.DISTS[i];$('btnCam').textContent='🎥 Câmera: '+names[i];};
   CAMCTL.i=1;
-  canvas.addEventListener('wheel',e=>{e.preventDefault();setDist(CAMCTL.i+(e.deltaY>0?1:-1));},{passive:false});
+  canvas.addEventListener('wheel',e=>{e.preventDefault();if(uiBlocked())return;setDist(CAMCTL.i+(e.deltaY>0?1:-1));},{passive:false});
   $('btnCam').onclick=()=>setDist((CAMCTL.i+1)%3);
 }
 
@@ -4021,7 +4085,7 @@ const NIKE={x:35.5,z:-47.5};
 addPlace({id:'nike',x:NIKE.x+4.6,z:NIKE.z-3.2,t:'Templo de Atena Nice',sub:'A deusa que traz a vitória',
   txt:'<p>Este templo pequeno, todo de mármore, foi terminado há poucos anos. Ele fica num <b>bastião</b>, uma antiga muralha avançada na entrada da Acrópole.</p><p><b>Nice</b> quer dizer <b>vitória</b> em grego. Aqui Atena é honrada como a deusa que dá a vitória na guerra. As colunas são do estilo <b>jônico</b>, com volutas em espiral. O friso mostra deuses e <b>batalhas</b>, inclusive a de Maratona contra os persas.</p><p>Muito tempo depois, um viajante grego contou que a estátua de madeira daqui não tinha asas: assim, a vitória <b>nunca iria embora</b> de Atenas.</p><p class="hoje">A palavra <b>Nike</b> virou nome de uma marca de tênis e de muitos prêmios esportivos.</p>'});
 DISCOVERY_ITEMS.push({id:'nike',ico:'🏛️',title:'Atena Nice',text:'Templo jônico da deusa da vitória, na entrada da Acrópole.'});
-{ const j={t:'Templo de Atena Nice',at:[NIKE.x+8,NIKE.z-7],look:[NIKE.x,NIKE.z]};JUMPS.push(j);const b=document.createElement('button');b.className='ghost';b.textContent=j.t;b.onclick=()=>jumpTo(j);$('jump').appendChild(b);}
+{ const j={t:'Templo de Atena Nice',at:[NIKE.x-16.5,NIKE.z+12.5],look:[NIKE.x,NIKE.z-1.5],pitch:.4};/* ao pé do bastião (antes caía dentro dos Propileus) */JUMPS.push(j);const b=document.createElement('button');b.className='ghost';b.textContent=j.t;b.onclick=()=>jumpTo(j);$('jump').appendChild(b);}
 
 // ---------- AMANHECER, DIA, ENTARDECER E NOITE ----------
 const cDawn={sun:new THREE.Color(0xffb08a),top:new THREE.Color(0x8c9fd0),bot:new THREE.Color(0xf6c3a8),fog:new THREE.Color(0xe7c9b8)};
@@ -4424,12 +4488,12 @@ CAMCTL.pitch=0;
 { let drag=null;
   canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={id:e.pointerId,y:e.clientY};});
   addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dy=e.clientY-drag.y;drag.y=e.clientY;
-    if(started&&!P.locked)CAMCTL.pitch=Math.max(-.45,Math.min(1.3,CAMCTL.pitch-dy*(e.pointerType==='mouse'?.004:.006)));});
+    if(started&&!P.locked&&!uiBlocked())CAMCTL.pitch=Math.max(-.45,Math.min(1.3,CAMCTL.pitch-dy*(e.pointerType==='mouse'?.004:.006)));});
   addEventListener('pointerup',e=>{if(drag&&e.pointerId===drag.id)drag=null;});
   const b=document.createElement('button');b.id='btnLook';b.title='Olhar para cima, para ver prédios altos';
   const lbl=()=>{b.textContent=CAMCTL.pitch>.3?'🔭 Olhar reto':'🔭 Olhar para cima';};
   b.onclick=()=>{CAMCTL.pitch=CAMCTL.pitch>.3?0:.95;lbl();};$('btnCam').after(b);lbl();
-  EXTRA_TICKS.push(dt=>{if(!started||P.locked)return;const k=(keys.KeyR||keys.PageUp?1:0)-(keys.KeyF||keys.PageDown?1:0);
+  EXTRA_TICKS.push(dt=>{if(!started||P.locked||uiBlocked())return;const k=(keys.KeyR||keys.PageUp?1:0)-(keys.KeyF||keys.PageDown?1:0);
     if(k){CAMCTL.pitch=Math.max(-.45,Math.min(1.3,CAMCTL.pitch+k*dt*1.1));}lbl();});
 }
 
@@ -4823,7 +4887,11 @@ placeFields('vinha',Math.round(5*nF),26,18);
 // solo arado de cada campo, seguindo o relevo
 function soil(f,col){const g=new THREE.PlaneGeometry(f.w,f.d,8,6);g.rotateX(-Math.PI/2);g.rotateY(f.rot);const p=g.attributes.position;
   for(let k=0;k<p.count;k++){const x=p.getX(k)+f.x,z=p.getZ(k)+f.z;p.setY(k,H(x,z)+.06);p.setX(k,x);p.setZ(k,z);}g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:col,roughness:1}));m.receiveShadow=true;scene.add(m);}
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:col,roughness:1,alphaMap:SOIL_EDGE,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.receiveShadow=true;m.renderOrder=-1;scene.add(m);}
+// borda do solo arado que se mistura com o chão (antes era um corte reto) — 29/11/2026
+const SOIL_EDGE=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),im=c.createImageData(64,64);
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++){const e=Math.min(x,y,63-x,63-y)/63,n=Math.sin(x*.9+y*.4)*.03+Math.sin(y*1.3-x*.5)*.03;const a=Math.max(0,Math.min(1,(e+n-.015)/.12));const v=a*255|0,i=(y*64+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255;}
+  c.putImageData(im,0,0);return new THREE.CanvasTexture(cv);})();
 const SOIL={olival:canvasTex(128,128,c=>{c.fillStyle='#a88f62';c.fillRect(0,0,128,128);for(let i=0;i<500;i++){c.fillStyle=`rgba(${80+Math.random()*60|0},${70+Math.random()*40|0},40,.35)`;c.fillRect(Math.random()*128,Math.random()*128,3,2);}}),
   trigo:canvasTex(128,128,c=>{c.fillStyle='#7f8a46';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=8){c.fillStyle='rgba(70,60,30,.45)';c.fillRect(0,y,128,3);}}),
   vinha:canvasTex(128,128,c=>{c.fillStyle='#9b7c55';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=16){c.fillStyle='rgba(90,64,40,.5)';c.fillRect(0,y,128,5);}})};
@@ -4832,16 +4900,25 @@ for(const f of FIELDS)soil(f,SOIL[f.kind]);
 function rows(f,dx,dz,cb){const c=Math.cos(f.rot),s=Math.sin(f.rot);
   for(let lx=-f.w/2+dx/2;lx<f.w/2;lx+=dx)for(let lz=-f.d/2+dz/2;lz<f.d/2;lz+=dz){const x=f.x+lx*c+lz*s,z=f.z-lx*s+lz*c;cb(x,z,lx,lz);}}
 // olivais: oliveiras em fileiras, com muretas de pedra
-{ const pts=[];for(const f of FIELDS)if(f.kind==='olival')rows(f,6.5,6.5,(x,z)=>pts.push([x+(rnd()-.5)*.8,z+(rnd()-.5)*.8]));
+{ const pts=[];for(const f of FIELDS)if(f.kind==='olival')rows(f,6.5,6.5,(x,z)=>{if(rnd()<.1)return;pts.push([x+(rnd()-.5)*2.2,z+(rnd()-.5)*2.2]);});   // fileiras menos perfeitas, com falhas
   const tm=new THREE.InstancedMesh(OLIVE_TRUNK,new THREE.MeshStandardMaterial({color:0x5b4a3a,roughness:1}),pts.length),cm=new THREE.InstancedMesh(OLIVE_CROWN,new THREE.MeshStandardMaterial({color:0x7a8455,roughness:.95}),pts.length);
-  const c=new THREE.Color();pts.forEach(([x,z],i)=>{const s=.8+rnd()*.45,M=trs(x,H(x,z)-.1,z,rnd()*6,s,s*(.85+rnd()*.3),s);tm.setMatrixAt(i,M);cm.setMatrixAt(i,M);c.setHSL(.2+rnd()*.03,.22,.38+rnd()*.06);cm.setColorAt(i,c);colliders.push({x,z,r:.45});});
+  const c=new THREE.Color();pts.forEach(([x,z],i)=>{const s=.68+rnd()*.62,r=rnd()*6.28,y=H(x,z)-.1;   // idades diferentes: copas mais largas, mais altas ou mais baixas
+    const sy=s*(.82+rnd()*.36),tk=.9+rnd()*.25;tm.setMatrixAt(i,trs(x,y,z,r,s*tk,sy,s*tk));cm.setMatrixAt(i,trs(x,y,z,r,s*(.85+rnd()*.35),sy,s*(.85+rnd()*.35)));   // mesma altura no tronco e na copa: a copa não flutua
+    c.setHSL(.19+rnd()*.05,.18+rnd()*.1,.34+rnd()*.1);cm.setColorAt(i,c);colliders.push({x,z,r:.45});});
   tm.castShadow=cm.castShadow=window.__atenasQuality==='alto';cm.receiveShadow=true;scene.add(tm,cm);}
 // muretas de pedra seca em volta dos campos
 { const segs=[];for(const f of FIELDS){const c=Math.cos(f.rot),s=Math.sin(f.rot);
     for(const [lx,lz,len,r] of [[0,-f.d/2,f.w,0],[0,f.d/2,f.w,0],[-f.w/2,0,f.d,Math.PI/2],[f.w/2,0,f.d,Math.PI/2]]){
       const x=f.x+lx*c+lz*s,z=f.z-lx*s+lz*c;if(lz>0&&f.kind!=='olival'){/* entrada aberta */segs.push([x+c*(len*.3),z-s*(len*.3),f.rot+r,len*.4]);segs.push([x-c*(len*.3),z+s*(len*.3),f.rot+r,len*.4]);continue;}
       segs.push([x,z,f.rot+r,len]);}}
-  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.7,.55),M.stone,segs.length);segs.forEach(([x,z,r,len],i)=>im.setMatrixAt(i,trs(x,H(x,z)+.25,z,r,len,1,1)));im.receiveShadow=true;scene.add(im);}
+  // cada mureta vira trechos de pedra de alturas diferentes, que seguem o relevo (antes: uma barra reta)
+  const parts=[];for(const [x,z,r,len] of segs){const n=Math.max(1,Math.round(len/3.2)),L=len/n,c=Math.cos(r),s=Math.sin(r);
+    for(let k=0;k<n;k++){if(n>3&&rnd()<.06)continue;const o=-len/2+L*(k+.5),px=x+c*o,pz=z-s*o;parts.push([px,pz,r+(rnd()-.5)*.08,L*(1.02+rnd()*.06),.75+rnd()*.35]);}}
+  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.7,.55),M.stone,parts.length);parts.forEach(([x,z,r,len,hy],i)=>im.setMatrixAt(i,trs(x,H(x,z)+.25*hy,z,r,len,hy,1)));im.receiveShadow=true;scene.add(im);}
+// poucos tufos de mato seco junto às muretas do olival, para o campo não parecer recortado do chão (29/11/2026)
+if(window.__atenasQuality!=='leve')for(const f of FIELDS){if(f.kind!=='olival')continue;const c=Math.cos(f.rot),s=Math.sin(f.rot);
+  for(const [lx,lz] of [[-.42*f.w,f.d/2+1.6],[.3*f.w,-f.d/2-1.6],[f.w/2+1.6,.18*f.d]]){const x=f.x+lx*c+lz*s,z=f.z-lx*s+lz*c;
+    if(roadD(x,z)>4)softPut('lowpoly/dry_grass_rock.glb',{x,z,s:.75+rnd()*.3,rot:rnd()*6});}}
 // trigais (em março o trigo ainda está verde e alto, quase espigando)
 { const pts=[];for(const f of FIELDS)if(f.kind==='trigo')rows(f,.62,.62,(x,z)=>pts.push([x+(rnd()-.5)*.4,z+(rnd()-.5)*.4]));
   const g=new THREE.ConeGeometry(.15,1.05,4,1,true);g.translate(0,.52,0);
@@ -4973,7 +5050,7 @@ const parthExit=document.createElement('button');
 parthExit.id='parthExit';parthExit.textContent='Sair do Partenon';parthExit.hidden=true;
 parthExit.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:10000;padding:12px 18px;max-width:90vw;background:#f5dfad;color:#302012;border:2px solid #9e612d;border-radius:8px;font-weight:bold;cursor:pointer';
 parthExit.onclick=()=>{if(leaveParthenon)leaveParthenon();};document.body.appendChild(parthExit);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&S.inParth&&leaveParthenon){e.preventDefault();leaveParthenon();}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.__modal&&S.inParth&&leaveParthenon){e.preventDefault();leaveParthenon();}});
 const lostOutsideParthenon=$('btnLost').onclick;
 $('btnLost').onclick=()=>{if(S.inParth&&leaveParthenon)leaveParthenon();else lostOutsideParthenon();};
 EXTRA_TICKS.push(()=>{if(!S.inParth)return;const k=1+Math.sin(t0*9)*.05+Math.sin(t0*23)*.03;PIN.L1.intensity=3.2*k;PIN.L2.intensity=2.2*k;PIN.lamps.forEach((l,i)=>l.scale.y=1+Math.sin(t0*11+i)*.2);});
@@ -5007,7 +5084,7 @@ addPlace({id:'dentro_partenon',x:PARTH.x+15.2,z:PARTH.z+1.6,t:'A porta do Parten
   txt:'<p>A entrada principal do Partenon fica do lado <b>leste</b>, de frente para o nascer do sol. Lá dentro está a estátua mais famosa da cidade.</p>',
   act:()=>({l:EXTRA.partenon?'Ver Atena de novo no Partenon':'Entrar e ver a estátua de Atena ▸',f:()=>enterParthenon()})});
 DISCOVERY_ITEMS.push({id:'dentro_partenon',ico:'🏛️',title:'Atena Pártenos',text:'A estátua de ouro e marfim de Fídias, dentro do Partenon.'});
-{ const j={t:'Porta do Partenon',at:[PARTH.x+19,PARTH.z+2],look:[PARTH.x,PARTH.z]};JUMPS.push(j);const b=document.createElement('button');b.className='ghost';b.textContent=j.t;b.onclick=()=>jumpTo(j);$('jump').appendChild(b);}
+{ const j={t:'Porta do Partenon',at:[PARTH.x+13.7,PARTH.z-1.5],look:[PARTH.x+12.5,PARTH.z+4],pitch:.2};/* dentro da muralha, diante da fachada leste */JUMPS.push(j);const b=document.createElement('button');b.className='ghost';b.textContent=j.t;b.onclick=()=>jumpTo(j);$('jump').appendChild(b);}
 
 // =====================================================================
 // O MENSAGEIRO (hemeródromo) que corre até Esparta
@@ -5520,6 +5597,64 @@ begin=(orig=>function(skip){orig(skip);
 })(begin);
 // a cada instante: contador dos momentos e círculos só perto de Nikos
 { let acc=0;EXTRA_TICKS.push(dt=>{acc+=dt;if(acc<.3)return;acc=0;renderMomBtn();for(const p of PLACES)if(p.ring)p.ring.visible=placeShown(p);}); }
+/* ===== interface compacta e menos sinais ao mesmo tempo (pedido do professor, 29/11/2026) =====
+   1) O painel da esquerda começa recolhido; os botões da direita ficam num "☰ Mais" em qualquer tela
+      (Caderno/Livro e "Estou perdido" continuam sempre à vista).
+   2) O cartão do lugar, quando minimizado, vira uma faixa curta com o título e o botão de agir.
+   3) Placas, balões e círculos: só perto de Nikos; placas não crescem nem cortam perto da câmera. */
+{ const st=document.createElement('style');st.textContent=`
+#hud.min{padding:6px 50px 6px 10px;max-width:min(330px,calc(100vw - 160px))}
+#hud.min .lbl{font-size:13px;letter-spacing:.08em}
+#hud.min #momBtn{display:block;width:100%;min-height:34px;font-size:15px;padding:4px 8px;margin:4px 0 0}
+#hud.min #purse{display:block;font-size:15px;margin-top:4px;padding-top:4px}
+#hud.min .minbtn{top:5px;right:5px;width:36px;height:36px;font-size:21px}
+#toolsBar #toolsToggle{display:block;min-height:36px;font-weight:700}
+#toolsBar:not(.fold){z-index:8}
+#toolsBar.fold>button:not(#toolsToggle):not(#btnLost):not(#btnNotebook):not(#btnBook){display:none}
+@media (min-width:701px) and (min-height:521px){#card{width:min(780px,calc(100vw - 32px));max-height:48vh}
+  #card h3{font-size:28px;margin:2px 0 0}
+  #card p{font-size:22px}}
+#card.min{width:auto;min-width:260px;max-width:min(600px,calc(100vw - 32px));max-height:none;overflow:hidden;padding:0 12px 8px}
+#card.min .meander,#card.min .sub,#card.min .pg{display:none}
+#card.min h3{font-size:20px;margin:8px 46px 0 0;padding-right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#card.min #cardBtns{margin-top:6px;gap:6px;position:static}
+#card.min #cardBtns button{min-height:38px;font-size:16px;padding:4px 10px}
+#card.min #cardBtns button.spk{display:none}
+#card.min .minbtn{top:6px;right:6px;width:36px;height:36px;font-size:21px}
+@media (min-width:1000px) and (min-height:521px){#card{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none;width:min(540px,42vw);max-height:calc(100vh - 290px)}
+  #card.min{max-width:min(540px,42vw)}}
+@media (min-width:1000px) and (max-width:1350px) and (min-height:521px) and (pointer:fine){body:has(#card:not([hidden])) #guideDock{display:block;left:12px;transform:none;width:min(400px,calc(100vw - 600px))}}
+@media (min-width:701px) and (min-height:521px){#toast{max-width:min(540px,calc(100vw - 720px));min-width:260px}}
+`;document.head.appendChild(st);}
+$('toolsBar').addEventListener('click',e=>{if(e.target!==toolsToggle&&e.target.tagName==='BUTTON'&&!isSmall()&&!$('toolsBar').classList.contains('fold')){
+  $('toolsBar').classList.add('fold');toolsToggle.textContent='☰ Mais';toolsToggle.setAttribute('aria-expanded','false');}});
+begin=(orig=>function(skip){orig(skip);setMin('hud',true);$('toolsBar').classList.add('fold');toolsToggle.textContent='☰ Mais';toolsToggle.setAttribute('aria-expanded','false');})(begin);
+{ // placas do mundo: somem bem perto da câmera e não ficam gigantes
+  const LBL=new Set();let acc=1,scan=99;const v=new THREE.Vector3();
+  const isLabel=o=>o.isSprite&&o.material&&o.material.map&&o.material.map.image&&o.material.map.image.width===640&&o.material.map.image.height===128;
+  EXTRA_TICKS.push(dt=>{
+    // círculos (a cada quadro, para não piscar): os de perto; o alvo escolhido e o mais próximo ganham destaque
+    const tg=target();let best=null,bd=1e9;
+    for(const p of PLACES){if(!p.ring)continue;const d=Math.hypot(P.x-p.x,P.z-p.z);const isT=tg&&Math.hypot(tg[0]-p.x,tg[1]-p.z)<3;
+      p.ring.visible=placeShown(p)&&(d<18||isT||(MOM_PLACES.has(p.id)&&!MIS.on&&d<70));
+      if(p.ring.visible&&d<bd){bd=d;best=p;}p.ring.scale.setScalar(isT?1.25:.82);}
+    if(best&&bd<14)best.ring.scale.setScalar(1.15);
+    acc+=dt;scan+=dt;if(acc<.12)return;acc=0;
+    if(scan>2){scan=0;for(const o of scene.children)if(!LBL.has(o)&&isLabel(o)){o.userData.baseW=o.scale.x;o.material.transparent=true;LBL.add(o);}}
+    const cp=camera.position;
+    for(const o of LBL){if(!o.parent){LBL.delete(o);continue;}const d=o.getWorldPosition(v).distanceTo(cp),W=o.userData.baseW;
+      const w=Math.min(W,Math.max(1.6,d*.26));o.scale.set(w,w/5,1);   // no máximo ~1/6 da largura da tela
+      o.material.opacity=Math.max(0,Math.min(1,(d-6)/8))*(d>150?Math.max(0,1-(d-150)/40):1);o.visible=o.material.opacity>.02;}
+    // balões das conversas: só perto; os já feitos (✓) só bem perto
+    for(const t of [...TALKS,...QUESTS]){if(!t.mark)continue;const d=Math.hypot(P.x-t.x,P.z-t.z),done=t.mark.material.map===Q_DONE;
+      t.mark.visible=done?d<9:d<30;}
+  });
+}
+/* ===== janelas: soltar teclas e círculo ao abrir e ao fechar (pedido do professor, 29/11/2026) ===== */
+{ const mo=new MutationObserver(()=>releaseInput());
+  for(const id of [...MODALS,'dlg']){const e=$(id);if(e)mo.observe(e,{attributes:true,attributeFilter:['hidden']});} }
+/* ===== acesso de teste: só com #teste no endereço (pedido do professor, 29/11/2026) ===== */
+if(location.hash.includes('teste'))window.__nikos={P,S,keys,joy,JUMPS,jumpTo:j=>jumpTo(j),begin:s=>begin(s),camera,camPos,CAMCTL,H,occluders,PLACES,renderer,scene,THREE,get MIS(){return MIS;},get nearPlace(){return nearPlace;}};
 })();
 </script>
 

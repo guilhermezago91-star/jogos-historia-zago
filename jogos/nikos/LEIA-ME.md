@@ -32,9 +32,11 @@ Uma luz dourada e uma seta mostram o caminho, e o painel diz o que fazer. Se a e
 ## Controles
 - `W` e `S`: andar para a frente e para trás
 - `A` e `D`: andar de lado
-- Setas, `Q`/`E` ou arrastar o mouse: virar
+- Setas ou arrastar o mouse: virar
+- `R`/`F` (ou `PageUp`/`PageDown`): olhar para cima ou para baixo
 - Rodinha do mouse ou botão 🎥: aproximar ou afastar a câmera
-- `Shift`: correr; `E`: agir
+- `Shift`: correr; `E`: agir (o `E` não gira a câmera)
+- Com o Caderno, os Lugares, o Mapa da Grécia, o Livro dos Deuses ou o painel do professor abertos, Nikos fica parado; ao fechar a janela, os controles voltam
 - Botão de hora (☀️ Dia): troca entre amanhecer, dia, entardecer e noite
 - No celular: círculo para andar e arrastar a tela para virar
 
