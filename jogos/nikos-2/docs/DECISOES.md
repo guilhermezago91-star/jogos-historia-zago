@@ -65,3 +65,12 @@ Base: pacote D-016 (commit "incorpora o pacote experimental D-016"). Correções
 3. **Tab** limpa o olhar livre como o V (antes a câmera voltava de lado depois de arrastar o mouse).
 4. **1ª pessoa com os mesmos controles da 3ª** (A/D viram Nikos, W/S andam, Q/E viram): antes A/D andavam de lado e giravam o corpo ~140°. Inclinação padrão em 1ª pessoa 0,12 (3ª: 0,42).
 Não alterado: planta, assets, rótulos, pontes, nenhum outro sistema. O relatório do "GPT Work" não estava disponível nesta sessão; as correções vêm dos testes descritos em TESTES.md.
+
+## D-018 — Correção pontual da D-017: salto de câmera, quina e arrasto (30/11/2026)
+Apenas câmera e movimentação em `map-lab.html`, a partir de três achados da auditoria independente:
+1. **Salto residual de câmera.** Causa: um obstáculo próximo de Nikos entrava de repente no raio da câmera (9 → 2 unidades) e o limite `al + 0,3` encolhia a distância em um quadro só. Mudanças: (a) leque horizontal "macio" de 8 raios (±0,1 a ±0,4 rad) em que o limite sobe continuamente do obstáculo até a distância total em 0,5 rad (peso quadrático), então a câmera começa a se aproximar antes de o raio central tocar a quina; (b) antecipação do caminho da rotação (~0,1 s e ~0,25 s à frente), além do destino final que já existia; (c) aproximação limitada a 50 u/s e limite duro de 2,0 unidades de penetração (antes 0,3), para diluir um corte grande em poucos quadros sem perder a proteção.
+2. **Penetração intermediária em quina.** O desvio de `tryMove` só conferia o ponto final; agora o ponto médio do passo também precisa estar livre. Acrescentado desvio de ±63° (além de ±20° e ±40°) para não perder a saída de quinas depois do rigor extra.
+3. **Arrasto persistia ao trocar de modo.** V e Tab agora encerram o arrasto (`drag=null`); o botão ainda pressionado só volta a girar a visão em um novo clique.
+Também exposto `tryMove` em `window.__lab` (apenas para teste). Não alterado: planta, assets, pontes, rótulos, demais sistemas.
+
+Acréscimo à D-018: as malhas que bloqueiam a câmera (estruturas, muralha, pontes, quarteirões) foram divididas em ladrilhos de 80 unidades (`tileMesh`). O visual é o mesmo, mas o raycast da câmera só testa os ladrilhos que o raio atravessa: o custo de `camUpdate` na cidade caiu de ~4,5–5,4 ms (com o leque novo) e ~2,8–3,1 ms (D-017) para ~0,5 ms. Efeito colateral: mais chamadas de desenho (aérea total 110, a pé na cidade ~48; antes ~82 e ~23–60), ainda abaixo da meta de 300.

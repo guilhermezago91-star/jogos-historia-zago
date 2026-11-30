@@ -215,3 +215,32 @@ Não eram falhas: Nikos some em 1ª pessoa (esperado); no teste da curva, segura
 - 1ª pessoa só com teclado: D gira o corpo e não anda de lado; W anda alinhado ao olhar; volta à 3ª atrás do corpo.
 - Percursos dirigidos só com W/A/D (controle de aluno simulado, sem mouse): Casa→Ágora 16,7 s, Ágora→Propileus 24,2 s, Propileus→Erecteion 6,1 s, Dípilo→Academia 18,3 s, Ágora→Pnyx 23,0 s, Ágora→Olival 36,0 s, Ágora→Teatro 40,1 s, Ágora→Liceu 49,9 s: **todos chegaram, nenhum travou, Nikos nunca ocluído nem fora da tela**; saltos de câmera > 1 u: 0 (Liceu: 2 de até 2,2 u).
 - Regressão: tempos simulados idênticos aos anteriores; 4 pontes atravessadas nos dois sentidos; varredura da câmera (268 posições × 8 direções): 0 obstruídas, 0 giros automáticos, menor distância 2,2; parede reta continua parando; canto da fonte avança.
+
+
+## D-018 — salto de câmera, quina e arrasto — 30/11/2026
+**Legenda.** *Simulado* = código real do `map-lab.html` com Three.js r128 e os dados reais, em quadros a 60 Hz calculados sem desenhar (determinístico). *Tempo real, tela oculta* = teclas/mouse simulados no navegador do app, quadros por temporizador (~9 FPS, por causa do painel oculto; distâncias por quadro ficam maiores que a 60 FPS). *Visual* = capturas de tela estáticas; **nenhuma avaliação visual em movimento foi feita** (pendente, como na auditoria).
+
+**Achado 1 — salto de câmera (simulado, mesmos 39 casos aleatórios de cidade, Nikos andando e virando).**
+| Versão | Casos com salto > 1,0 u/quadro | Maior salto | Quadros com a câmera atrás de obstáculo | Menor distância |
+|---|---|---|---|---|
+| D-017 | 10 de 39 | 3,48 | 0 | 2,09 |
+| D-018 | 0 de 39 | 0,98 | 0 | 2,00 |
+Com 300 casos (sementes 777 e 12345): 1 caso acima de 1,0 (1,11), nenhum com a câmera atrás de obstáculo. Varredura de câmera (268 posições × 8 direções; cidade densa 879 × 5): 0 obstruídas; menor distância 2,2 e 1,31; ocultação do Nikos (< 0,6): 0. Giro automático: 0 e 6 casos.
+Diagnóstico: o salto de 9→2 vinha de uma quina próxima de Nikos entrar no raio da câmera de um quadro para o outro e do limite `al + 0,3`; os raios laterais só se afastavam ~0,14 u perto de Nikos. Na região relatada (x 19–26; z −32) a câmera agora recua ao longo de ~2 quadros.
+Em tempo real (tela oculta, ~9 FPS) os maiores deslocamentos por quadro chegam a 2,4 u porque o limite é em unidades por segundo (50 u/s × 0,05 s do quadro). A 60 FPS o teto é 0,83 u/quadro.
+
+**Achado 2 — quina do Partenon (x 52,695725; z 78,033147; face −0,099338; passo 0,30).**
+D-017: moveu para (52,502; 78,221) com 17 de 41 pontos do trecho dentro do colisor `parthenon`. D-018: o desvio é recusado (meio do passo invalida) e Nikos fica; só com W, depois do desvio extra de ±63°, ele desliza para (51,7; 84,9). Varredura de 2 689 passos aleatórios: 0 trechos inválidos (antes também 0 nesse conjunto; o caso do Partenon era isolado). Quinas (188 casos "andar de frente para a quina", 90 passos): presos de frente 42 → 21; vibração 2 → 2. Parede reta continua parando (z −168,5 na muralha). Cantos da fonte e do rio da Panatenaica saem só com W (z 28,6; x −44,3).
+
+**Achado 3 — arrasto ao trocar de modo (tempo real, tela oculta).** Botão pressionado, arrastar, Tab duas vezes e continuar movendo com `buttons=1`: `freeLook` permanece falso e a câmera fica atrás de Nikos (erro 0). Mesmo resultado com V. Um novo clique volta a permitir olhar ao redor.
+
+**Repetição dos testes (tempo real, tela oculta; só teclas).**
+- Sete percursos com W/A/D (mais Propileus→Erecteion): todos chegaram, nenhum travou, Nikos nunca oculto nem fora da tela, erro de câmera ≤ 0,08 rad: Casa→Ágora 24,4 s, Ágora→Propileus 32,3 s, Propileus→Erecteion 7,8 s, Dípilo→Academia 23,5 s, Ágora→Pnyx 28,3 s, Ágora→Olival 49,8 s, Ágora→Teatro 48,9 s, Ágora→Liceu 65,8 s. Os tempos são maiores que os simulados (16,8 / 23,7 / – / 18,5 / 23 / 36 / 39,5 / 49,8 s) porque o painel oculto roda a ~9 FPS.
+- Curva da Panatenaica (x −55; z −77): W→D→W sai para o sul; W+D juntos sai; S recua 5,3 u sem mudar a orientação; câmera sempre atrás, Nikos visível.
+- Olival: W + arrasto; a face não muda; a visão chega a 1,48 rad; soltando o mouse a câmera volta em ~0,45 s.
+- Ponte da Rua Sagrada: atravessa pelo centro; sair pelo lado é bloqueado (1,13 u, ainda no tabuleiro); V, V e Tab, Tab voltam atrás de Nikos.
+- Primeira pessoa só com teclado: D gira o corpo (−0,91 rad), não anda de lado; W anda alinhado; volta à 3ª pessoa atrás do corpo.
+- Custo da câmera (ms por `camUpdate`, aberto / cidade / viela): D-017 0,54 / 2,82 / 3,06; leque novo sem ladrilhos 1,17 / 4,46 / 5,42; D-018 final 0,16 / 0,47 / 0,49. Desenho: 110 chamadas na vista aérea total, ~48 a pé na cidade, ~162 mil triângulos (metas 300 / 600 mil).
+- Visual: uma captura estática após o ladrilhamento mostra Nikos, prédios, rótulos e minimapa corretos.
+
+**Pendências.** Avaliação visual em movimento num navegador visível; FPS real; vielas estreitas ainda aproximam a câmera a ~1,3–2 u de Nikos.
