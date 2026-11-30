@@ -244,3 +244,27 @@ D-017: moveu para (52,502; 78,221) com 17 de 41 pontos do trecho dentro do colis
 - Visual: uma captura estática após o ladrilhamento mostra Nikos, prédios, rótulos e minimapa corretos.
 
 **Pendências.** Avaliação visual em movimento num navegador visível; FPS real; vielas estreitas ainda aproximam a câmera a ~1,3–2 u de Nikos.
+
+## Fase 3 — protótipo modular (`jogo.html`) — 30/11/2026
+
+Mesmo ambiente (painel do Claude, Chromium, 1024×768, UHD 620, **painel oculto**: FPS por `requestAnimationFrame` continua inválido, NIK-008). A lógica foi testada com `__nikos2.simular(n)` (quadros de 1/60 s), que independe do `requestAnimationFrame`. As teclas de andar foram simuladas no mesmo mapa `teclas` que o teclado preenche; Enter, Espaço, 1/2/3, V e o arrasto do mouse foram testados com **eventos reais** do navegador. Playwright não está instalado (instalar seria dependência nova, não autorizada).
+
+**Roteiro automático `tests/fumaca.js`: 39 de 39 passaram** (última execução, depois de todas as correções). Cobre: Three r128; GLBs só de `jogos/nikos/modelos/`, todos HTTP 200; colisões da casa (paredes, mesa, fogareiro, colunas e pithos bloqueiam; portão, pátio, cozinha e quartos livres); parede segura Nikos andando de frente; entrar pelo portão e chegar ao avô sem teletransporte; aviso de interação; diálogo prende Nikos (o teclado não o move); câmera em modo conversa e de volta; coleta dos 3 objetos andando; salvamento da coleta parcial; cozinha; minijogo do fogo (sopro fora da faixa não conta); erro na pergunta dá dica e nova tentativa; placar só da 1ª tentativa (2 de 3); recompensa uma vez só; missão concluída; só chaves `atenas-nikos2-*` no `localStorage`; câmera nunca dentro de parede nem abaixo do chão (739 quadros); maior aproximação da câmera num quadro 1,08 (limite do teste 1,5); zero erros de JavaScript.
+
+**Teclado real (sem simulação):** Enter começa; Enter fala com o avô; Enter e Espaço passam as falas; Enter pega e acende; Enter, Espaço, Enter sopram o fogo (3 de 3, com o marcador fixado na faixa pelo teste); 2 (errada) → dica → Enter → 3 (certa); 1; 1; Enter fecha a página do livro → "Missão de Héstia concluída". V alterna a 1ª pessoa (olho a 1,55, distância 0) e volta. O arrasto do mouse ativa o olhar livre; virar com D devolve a câmera para trás de Nikos (diferença 0,000 rad). "Continuar a missão" retomou a etapa 2 na posição salva, com os objetos já recolhidos ocultos.
+
+**Mundo igual ao laboratório:** `canStand` numa grade de 2 em 2 unidades no mapa inteiro (74.352 pontos fora do lote da casa) deu exatamente o mesmo resultado no protótipo e no `map-lab.html` (55.498 livres, mesmo hash). Caminhada de ~100 u correndo pelas ruas em volta da casa: câmera nunca dentro de parede nem abaixo do chão, maior aproximação 0,52 por quadro.
+
+**Desempenho** (custo de desenho: 40 × `renderer.render` + `gl.finish`, 3 rodadas, 1024×768, pr 1; mesmas poses de câmera nas duas páginas):
+
+| Vista | Protótipo `jogo.html` | Laboratório `map-lab.html` |
+|---|---|---|
+| Casa (de fora, olhando o portão) | 2,2–3,0 ms · 74 chamadas · 167 mil tri. | 0,9–1,1 ms · 21 · 160 mil |
+| Rua perto da ágora | 1,0–2,0 ms · 34 · 161 mil | 0,9–1,5 ms · 39 · 161 mil |
+| Vista alta da cidade | 0,9–1,9 ms · 50 · 162 mil | 1,5–2,1 ms · 62 · 163 mil |
+
+A casa custa mais que o volume simples do laboratório (móveis, 3 GLBs, Nikos e avô), bem abaixo da meta de 33,3 ms. Referência do jogo completo (`index.html`), na casa dele, mesmo método: **28,8–30,2 ms · 567 chamadas · 1,29 milhão de triângulos · 44 GLBs**; o protótipo pede **3 GLBs**. A comparação não é de igual para igual (o `index.html` tem a cidade inteira detalhada) e não é FPS real.
+
+**Problemas encontrados e corrigidos durante a fase:** (1) salto de câmera de 4,6 u ao passar sob a verga do portão → verga e móveis deixaram de bloquear a câmera (só paredes); (2) um Enter abria a conversa e já pulava a primeira fala → botões novos só aceitam o teclado depois que a tecla é solta; (3) Espaço era ignorado no quadro quando o foco não estava no botão → sinal próprio de "tecla usada" (`teclaUsada`); (4) enquadramento da cozinha fechado no fogareiro → câmera de conversa mais alta e escolhendo o lado com mais espaço.
+
+**Não testado:** FPS real com aba visível; notebook escolar e celular; toque (o protótipo não tem joystick); rede lenta ou falha de GLB; leitor de tela; comparação visual lado a lado com o `index.html`; GitHub Pages.

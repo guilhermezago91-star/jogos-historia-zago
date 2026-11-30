@@ -16,6 +16,7 @@ Regras para qualquer conversa ou IA que mexer neste repositório. Ler antes de c
 - `jogos/arte/arte_*.js`: desenhos de cada época. O jogo usa os pacotes `arte/pac_*.js`, gerados a partir deles (ver `jogos/ferramentas/LEIA-ME.md`).
 - `jogos/estilo-visual.js`: regras de desenho (medidas, cores, proibições).
 - Outros jogos: Nikos (Atenas), O Príncipe Chegou (Rio 1808), São Vicente 1548. Não mexer neles quando o trabalho é o Piratininga.
+- Nikos 2.0 (versão nova, modular, em `jogos/nikos-2/`): regras próprias em `jogos/nikos-2/CLAUDE.md`; mapa dos módulos em `jogos/nikos-2/docs/ARQUITETURA.md`.
 
 ## Regra número 1: nada sobe sem o ok dele
 

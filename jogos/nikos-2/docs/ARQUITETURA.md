@@ -1,0 +1,70 @@
+# Nikos 2.0 — arquitetura modular (Fase 3)
+
+Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm), Three.js r128 e GLTFLoader como globais por CDN. Precisa de servidor HTTP (não abre por `file://`).
+
+`index.html` (réplica completa do jogo) e `map-lab.html` (laboratório da Planta C) continuam como **referência funcional** até a migração terminar. Não editar os dois para mudar o protótipo.
+
+## Módulos
+
+| Arquivo | Responsabilidade | Depende de |
+|---|---|---|
+| `js/main.js` | inicialização, loop (`atualizar` + desenho), tela inicial, atalhos, gancho `#teste` | todos abaixo |
+| `js/config.js` | caminhos (`ASSETS`, `DATA_URL`), chave de salvamento, flags `#teste`/`?baixo`, velocidades de Nikos | — |
+| `js/util.js` | matemática e `$` | — |
+| `js/estado.js` | `P` (posição, direção, `locked`) | — |
+| `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar | config |
+| `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa) | config |
+| `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
+| `js/mundo/colisao.js` | colisores em grade, `canStand`, `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
+| `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
+| `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
+| `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) | planta, cidade, colisao, assets, figura |
+| `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição | planta, cidade, colisao |
+| `js/personagens/figura.js` | figura humana procedural do Nikos original + animação | — |
+| `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco | — |
+| `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`) | estado, planta, colisao, entrada |
+| `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta | estado, colisao, figura, entrada, camera |
+| `js/sistemas/interacao.js` | ponto de interação mais próximo → Enter/Espaço ou botão na tela | estado, hud |
+| `js/ui/dialogo.js` | quadro de diálogo, sequência de falas, perguntas, minijogo de tempo, avisos | entrada |
+| `js/ui/hud.js` | painel da missão, botão de ação, ajuda, FPS | — |
+| `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
+| `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar` | estado, colisao, camera, dialogo, hud, interacao |
+| `js/missao/hestia.js` | etapas e textos da missão de Héstia | casa-nikos, nikos, dialogo, missao |
+| `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
+| `tests/fumaca.js` | teste que joga a missão inteira | gancho `__nikos2` |
+
+Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
+
+## Onde mexer
+
+| Quero mudar… | Arquivo |
+|---|---|
+| velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
+| comportamento da câmera | `jogador/camera.js` (constantes no topo) |
+| teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
+| algo da cidade (cor, altura, muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.2.json` |
+| móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |
+| textos ou etapas da missão | `missao/hestia.js` |
+| nova missão | novo arquivo em `missao/` no formato de `hestia.js`, passado a `iniciarMotor` |
+| visual dos quadros | `css/jogo.css` |
+
+Formato de etapa: `{m, titulo, desc(), alvo() → [x,z], pontos() → [{id,x,z,r,texto,f}], entrar()}`.
+
+## Executar e testar
+
+```powershell
+python -m http.server 8765   # na raiz do repositório
+```
+Abrir `http://127.0.0.1:8765/jogos/nikos-2/jogo.html` (com `#teste` para o gancho `window.__nikos2`).
+
+Teste automático, no console da página aberta com `#teste`:
+```js
+const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo
+```
+Usa `__nikos2.simular(n)` (lógica quadro a quadro), então funciona mesmo com a aba oculta. Custo de desenho: `__nikos2.renderer.render(...)` repetido com `gl.finish()` (ver TESTES.md).
+
+## Migração
+
+Migrado: estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, missão de Héstia.
+
+Falta migrar (do `index.html`): missões de Atena e Hermes e o fim do capítulo; Livro dos Deuses (painel 📖); família dentro da casa (mãe, avó, crianças); NPCs e animações GLB (Quaternius); vozes; demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.

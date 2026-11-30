@@ -22,10 +22,27 @@ Situação possível: **Aberto** (confirmado no código, sem reprodução em par
 |---|---|---|---|
 | NIK-008 | Média | Aberto | A medição de FPS no navegador embutido do Claude não é confiável quando o painel está oculto (o navegador reduz o `requestAnimationFrame` para ~1 quadro/s). Os números de FPS reais precisam ser coletados numa aba visível, em equipamento escolar. Ver [TESTES.md](TESTES.md). |
 | NIK-009 | Baixa | Aberto | De 1,2 a 1,9 milhão de triângulos e de 206 a 3.414 chamadas de desenho por quadro nas 28 regiões medidas; render de 26 a 62 ms por quadro na UHD 620 (ver TESTES.md; metas da auditoria: 33,3 ms). É o principal candidato a gargalo em notebook escolar. |
-| NIK-010 | Baixa | Aberto | Aviso `THREE.GLTFLoader: Custom UV sets in "KHR_texture_transform" extension not yet supported` no console. Vem de um GLB (provavelmente de pacote de terceiros). Não impede a execução. |
+| NIK-010 | Baixa | Aberto | Aviso `THREE.GLTFLoader: Custom UV sets in "KHR_texture_transform" extension not yet supported` no console. Vem de um GLB (provavelmente de pacote de terceiros). Não impede a execução. **Fase 3:** sai de `comida/cheese.glb` e `comida/onion.glb` (Kenney), um aviso por arquivo; `lowpoly/pithos_jar.glb` não avisa. |
 | NIK-011 | Baixa | Aberto | `jogos/Atenas_Nikos_Guiado_3D.html` redireciona para `nikos/`; não existe equivalente para `nikos-2/` (e não deve existir nesta fase). |
 | NIK-012 | Informativa | Aberto | A página depende de CDNs externas (cdnjs/jsdelivr para Three.js r128, GLTFLoader e SkeletonUtils; Google Fonts). Sem internet o jogo não inicia. Mantido igual ao original por exigência da fase. |
 
 ## Fora de escopo nesta fase
 
 Corrigir qualquer item acima, modularizar, atualizar o Three.js e mexer na câmera ficam para a Fase 3 em diante (veja [ROADMAP.md](ROADMAP.md)).
+
+## Fase 3 (protótipo modular)
+
+Nenhum NIK-001 a NIK-012 foi corrigido no `index.html`. No protótipo, alguns não se aplicam porque o código foi reescrito em módulos:
+
+| Item | No protótipo `jogo.html` |
+|---|---|
+| NIK-002 | o salvamento novo guarda os objetos já recolhidos (`itens`); o placar conta só a 1ª tentativa de cada pergunta (testado). O estado interno de minijogo não é salvo: ao recarregar no meio do fogo, a etapa recomeça. |
+| NIK-004 | não há destravamento automático; só `soltar()` libera Nikos. |
+| NIK-007 | `carregarGLB` apaga do cache a promessa que falhou. |
+| NIK-008 | continua: com a aba oculta, medir com `__nikos2.simular` e `gl.finish`. |
+| NIK-010 | continua (queijo e cebola da Kenney). |
+
+| ID | Prioridade | Situação | Descrição |
+|---|---|---|---|
+| NIK-013 | Baixa | Aberto | Na Casa de Nikos, andar em linha reta contra a bacia redonda do pátio prende Nikos de frente (o desvio de quina da D-017 não contorna objetos redondos grandes). O jogador contorna virando; visto só no roteiro de teste automático. |
+| NIK-014 | Baixa | Aberto | Na cozinha (corredor de 4 u), o quadro de diálogo cobre Nikos; o fogareiro e a cozinha ficam visíveis. |

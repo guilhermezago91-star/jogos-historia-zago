@@ -1,20 +1,24 @@
 # AGENTS.md — Nikos 2.0 (para Codex e outros agentes)
 
-Projeto: versão experimental do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em `jogos/nikos-2/`. Réplica funcional de `jogos/nikos/`, preparada para modularização futura. Leia `README.md` e `docs/AUDITORIA-FASE-01.md` antes de mexer.
+Projeto: versão nova do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em `jogos/nikos-2/`.
+
+- `jogo.html` + `js/` + `css/`: **protótipo modular** (Fase 3) — Planta C, Casa de Nikos e missão de Héstia. Trabalho novo é aqui. Comece por `docs/ARQUITETURA.md` e abra só os módulos da tarefa.
+- `index.html`: réplica do jogo estável, só leitura; fonte do que falta migrar.
+- `map-lab.html`: laboratório da Planta C e da câmera, só referência.
 
 ## Limites
 
 - Não modificar `jogos/nikos/` nem outros jogos do repositório.
-- Não duplicar nem alterar os GLBs: use `../nikos/modelos/` e `../nikos/imagens/` (somente leitura). Não importar modelos do 0 A.D. ou de outra origem sem decisão em `docs/DECISOES.md`.
-- Chaves do `localStorage` próprias: `atenas-nikos2-progresso-v1`, `atenas-nikos2-missao-v1`, `atenas-nikos2-qualidade`, `nikos2Voz`.
-- Three.js r128 via CDN. Não atualizar sem decisão registrada.
+- Não duplicar nem alterar os GLBs: use `../nikos/modelos/` e `../nikos/imagens/` (somente leitura; caminho em `js/config.js`). Não importar modelos novos sem decisão em `docs/DECISOES.md`.
+- Chaves do `localStorage` próprias: protótipo `atenas-nikos2-modular-missao-v1`; réplica `atenas-nikos2-progresso-v1`, `atenas-nikos2-missao-v1`, `atenas-nikos2-qualidade`, `nikos2Voz`.
+- Three.js r128 via CDN, módulos ES nativos, sem build. Sem dependências novas sem autorização.
 - Não fazer `git push`, `--force`, merge em `main` ou publicar sem autorização expressa do professor (regra do `CLAUDE.md` da raiz). Hospedagem: somente GitHub Pages.
-- Não corrigir os problemas NIK-001 a NIK-007 fora de uma fase que os trate (ver `docs/ROADMAP.md`).
+- Não corrigir NIK-001 a NIK-007 no `index.html` fora de uma fase que os trate (ver `docs/ROADMAP.md`).
 
 ## Convenções
 
-- Idioma: português do Brasil em documentação, comentários novos e mensagens de commit.
-- `index.html` usa quebra de linha CRLF; preserve.
+- Português do Brasil em documentação, comentários e commits.
+- Um módulo = uma responsabilidade; `mundo/` não importa `jogador/`, `ui/` nem `missao/`. Sem dependência circular.
 - Commits pequenos, um assunto cada. Atualize `docs/CHANGELOG.md` e, se houver decisão nova, `docs/DECISOES.md`.
 - Não inventar resultados de teste: registre em `docs/TESTES.md` o que foi executado e o que não foi.
 
@@ -22,7 +26,7 @@ Projeto: versão experimental do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em 
 
 ```powershell
 python -m http.server 8765
-# abrir http://127.0.0.1:8765/jogos/nikos-2/#teste
+# abrir http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste
 ```
 
-`window.__nikos` (só com `#teste`) expõe o estado interno para testes. O roteiro de testes de referência e as limitações conhecidas estão em `docs/TESTES.md`.
+No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "39 de 39 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.

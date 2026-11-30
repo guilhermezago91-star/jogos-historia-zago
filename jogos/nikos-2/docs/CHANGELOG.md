@@ -31,3 +31,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - 30/11/2026 (branch `nikos-2-map-lab`): rodada final de câmera/movimentação só com teclado (D-017): desvio em quinas, antecipação do corte da câmera, Tab recentra, 1ª pessoa com os mesmos controles.
 
 - 30/11/2026 (branch `nikos-2-map-lab`): D-018 — câmera sem saltos grandes (leque macio, antecipação, aproximação limitada), desvio de quina sem atravessar o colisor, V/Tab encerram o arrasto.
+
+## 2.0-fase3 — 30/11/2026 (branch `nikos-2-modular`, a partir de `nikos-2-map-lab`)
+
+- Novo protótipo modular: `jogo.html`, `css/jogo.css`, 22 módulos em `js/` (ver [ARQUITETURA.md](ARQUITETURA.md)) e `tests/fumaca.js`.
+- Jogável: tela inicial → Nikos no portão de casa → falar com o avô → recolher lenha, água e panela → acender o fogo → história → 3 perguntas → página do livro (Héstia) → exploração livre da Planta C.
+- Câmera e movimento do map-lab (D-014 a D-018) preservados; casa e textos do `index.html` (D-020, D-024).
+- Decisões D-019 a D-024; testes na seção "Fase 3" de TESTES.md; NIK-013 e NIK-014 em BUGS.md.
+- Não mudou: `index.html`, `map-lab.html`, `data/planta-c-v1.2.json`, `jogos/nikos/`, assets. Nada publicado.

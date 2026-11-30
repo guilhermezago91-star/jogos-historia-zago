@@ -74,3 +74,21 @@ Apenas câmera e movimentação em `map-lab.html`, a partir de três achados da 
 Também exposto `tryMove` em `window.__lab` (apenas para teste). Não alterado: planta, assets, pontes, rótulos, demais sistemas.
 
 Acréscimo à D-018: as malhas que bloqueiam a câmera (estruturas, muralha, pontes, quarteirões) foram divididas em ladrilhos de 80 unidades (`tileMesh`). O visual é o mesmo, mas o raycast da câmera só testa os ladrilhos que o raio atravessa: o custo de `camUpdate` na cidade caiu de ~4,5–5,4 ms (com o leque novo) e ~2,8–3,1 ms (D-017) para ~0,5 ms. Efeito colateral: mais chamadas de desenho (aérea total 110, a pé na cidade ~48; antes ~82 e ~23–60), ainda abaixo da meta de 300.
+
+## D-019 — Protótipo modular em `jogo.html` + `js/` (30/11/2026)
+Fase 3. Módulos ES nativos, sem build e sem npm; Three.js r128 e GLTFLoader por CDN, como no jogo. Branch `nikos-2-modular` (a partir de `nikos-2-map-lab`). `index.html` (réplica completa) e `map-lab.html` ficam intocados como referência funcional até a migração terminar; quando o protótipo cobrir o jogo, `jogo.html` passa a ser o `index.html` (decisão futura). Mapa dos módulos em [ARQUITETURA.md](ARQUITETURA.md). Só foram criados módulos com uso imediato.
+
+## D-020 — Mundo da Planta C e Casa de Nikos no lote `house` (30/11/2026)
+`mundo/cidade.js` é o código do map-lab em módulos, sem mudar a cartografia (verificado: caminhabilidade idêntica em 74.352 pontos). A pegada `house` deixou de ser uma caixa: `mundo/casa-nikos.js` monta a planta da casa do Nikos original (18 × 16, pátio, portão a leste), que cabe no recorte que a Planta C deixa entre os quarteirões 020 e 032. Piso próprio (`addPiso`). Só as paredes bloqueiam a câmera; verga e móveis não (a verga causava corte de 4,6 u). Móveis em cores simples, sem as texturas de canvas e a luz pontual do original (custo). Fogareiro e bacia ganharam colisor. GLBs reaproveitados de `../nikos/modelos/`: `lowpoly/pithos_jar.glb`, `comida/cheese.glb`, `comida/onion.glb`.
+
+## D-021 — Interação por Enter/Espaço (30/11/2026)
+`E` já vira Nikos (D-016), então interagir é Enter ou Espaço, com botão na tela para mouse e toque. Nos quadros: Enter/Espaço = botão principal, 1/2/3 = alternativas. Um botão que acabou de aparecer só aceita o teclado depois que a tecla for solta (evita pular falas). Coleta e gatilhos da missão deixaram de ser por simples proximidade: o aluno chega e confirma.
+
+## D-022 — Salvamento próprio do protótipo (30/11/2026)
+Chave `atenas-nikos2-modular-missao-v1`, separada da chave da réplica (`atenas-nikos2-missao-v1`), porque o formato e as etapas diferem. Guarda etapa, deuses, placar, objetos recolhidos e posição.
+
+## D-023 — Câmera de conversa = câmera de 3ª pessoa com foco (30/11/2026)
+Em vez da `talkCam` do original, a mesma câmera da D-014/D-018 mira o ponto entre Nikos e quem fala, mais alta (inclinação 0,62, distância 6; a casa não tem telhado) e, ao abrir, escolhe o lado por cima do ombro com mais espaço livre. Herda o desvio de paredes e a aproximação sem saltos.
+
+## D-024 — Protótipo termina em Héstia; textos preservados (30/11/2026)
+Textos de Héstia copiados do `index.html`. Única mudança: a fala "Como funciona" não cita o botão 📖, porque o painel do Livro dos Deuses ainda não foi migrado. Atena, Hermes e o fim do capítulo não foram migrados (o ROADMAP manda validar a base antes).

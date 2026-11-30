@@ -1,13 +1,13 @@
 # Nikos 2.0 — roteiro
 
-Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 29/11/2026.
+Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026.
 
 | Fase | Trabalho | Situação |
 |---|---|---|
 | 1 | Auditoria, inventários e riscos | Concluída (relatório em `AUDITORIA-FASE-01.md`) |
 | 2 | Branch, réplica isolada, documentação, testes de referência | **Concluída e publicada** em jogos/nikos-2/ |
-| 3 | Extrair CSS, dados, textos e configurações; catálogo de assets; estado, controles, câmera, loop e colisões centralizados | Não iniciada |
-| 4 | Modularizar Casa de Nikos e validar a missão de Héstia (ambiente-piloto) | Não iniciada |
+| 3 | Modularização: estado, controles, câmera, loop, colisões, Planta C, interação, diálogos, motor de missão (`jogo.html` + `js/`) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada (ver [ARQUITETURA.md](ARQUITETURA.md)) |
+| 4 | Casa de Nikos e missão de Héstia como ambiente-piloto | **Concluída junto com a Fase 3** (missão jogável do começo ao fim; testes em TESTES.md) |
 | 5 | Separar motor de missões, diálogos e salvamento | Não iniciada |
 | 6 | Migrar as demais regiões, uma por vez | Não iniciada |
 | 7 | Otimizar assets; importações seletivas do 0 A.D. (candidatos na seção 7 da auditoria) | Não iniciada |
@@ -16,12 +16,16 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 29/11/2026
 
 (A numeração da auditoria tem 10 etapas e inclui a Fase 1 e a 2 como "auditoria" e "branch/baseline"; aqui as etapas 3 e 4 dela foram unidas na Fase 3.)
 
-## Ordem sugerida para a Fase 3 (não iniciada)
+## O que a Fase 3 fez (30/11/2026)
 
-1. Infraestrutura de teste repetível (roteiro de cliques automatizado ou, no mínimo, script de console reutilizável) — hoje os testes de [TESTES.md](TESTES.md) são manuais e incompletos.
-2. Extrair o CSS (linhas 1–309) e os dados/textos (314–872, incluindo os ~300 KB de base64) para arquivos próprios, sem mudar comportamento. Risco baixo segundo a auditoria.
-3. Catálogo `assets/catalog.json` dos 48 GLBs (ID, origem, licença, triângulos, região).
-4. Só então: estado compartilhado (`P`, `S`, `MIS`, `EXTRA`), `CameraController` e colisões.
+Em vez de fatiar o `index.html` de 5.664 linhas, o protótipo modular foi montado sobre a Planta C e a câmera do map-lab, trazendo do `index.html` só o necessário para a Casa de Nikos e Héstia (D-019 a D-024). `index.html` e `map-lab.html` ficam como referência. Teste repetível: `tests/fumaca.js`. O catálogo `assets/catalog.json` não foi criado: o protótipo usa 3 GLBs, e o catálogo só se paga quando as regiões forem migradas.
+
+## Próxima etapa (Fase 5)
+
+1. Validar o protótipo com o professor em aba visível (FPS real, notebook escolar).
+2. Migrar Atena e Hermes e o fim do capítulo para `missao/`, usando o mesmo motor; painel do Livro dos Deuses em `ui/`.
+3. Família dentro da casa e NPCs com GLB (Quaternius), um sistema por vez.
+4. Depois, Fase 6: regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 
 ## Condições para qualquer correção de bug (NIK-001 a NIK-007)
 
