@@ -184,3 +184,12 @@ Antes da correção (sem busca enxuta), na cidade densa: 606 ajustadas, 20 < 2,6
 **Rótulos (vista aérea)**: com todos visíveis haveria 179 pares sobrepostos (zoom longe) e 41 (zoom perto); após a limpeza, 11 e 28 rótulos aparecem com **0 sobreposições**.
 
 **Observação do método**: o teste de movimento por teclado usou quadros simulados por temporizador (o painel do navegador oculto não executa animação); o código da página não foi alterado para isso.
+
+## Acompanhamento direcional em terceira pessoa (D-016)
+
+Testes no Chromium com Playwright, teclado e mouse automatizados e renderização WebGL por software. O posicionamento inicial foi preparado pelo gancho de teste nos casos da rua e da ponte.
+
+- Panatenaica, perto de x −54 / z −77. Com W → D → W, Nikos virou 89,4° e percorreu 5,8 unidades no novo rumo. A câmera acompanhou a curva e o personagem permaneceu visível. S recuou mantendo o corpo e a câmera no mesmo ângulo. A seta esquerda virou Nikos no lugar.
+- Olival. Arrastar a câmera cerca de 90° enquanto W estava pressionado manteve x em −195. Ao soltar o botão e manter W, a câmera voltou suavemente para trás do personagem.
+- Ponte da Rua Sagrada. O parapeito bloqueou a tentativa de sair pelo lado. Foi possível percorrer o tabuleiro nos dois sentidos.
+- A alternância entre primeira pessoa, terceira pessoa e vista aérea completou sem erros de execução.

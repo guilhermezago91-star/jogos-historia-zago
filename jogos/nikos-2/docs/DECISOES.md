@@ -53,3 +53,7 @@ Só no `map-lab.html`; planta, assets, missões e viagem rápida intocados.
 5. **Foco**: ao perder o foco da janela, esconder a aba ou soltar o mouse fora da página, teclas e arrasto são zerados.
 6. **Repetição de tecla**: V, Tab, M, L, H e Z só atuam na primeira pressão; andar e girar continuam contínuos.
 7. **Rótulos na vista aérea**: antes de desenhar, rótulos que cobririam outro mais importante (marcadores > portões > rurais/colinas > monumentos > pontes) são ocultados.
+
+## D-016 — Acompanhamento direcional em terceira pessoa (30/11/2026)
+
+A direção do corpo passou a comandar a caminhada e o ângulo padrão da câmera. W/S e as setas verticais avançam e recuam. A/D, as setas horizontais e Q/E viram Nikos. O arrasto muda apenas a visão. Ao soltar e voltar a andar ou virar, a câmera retoma o acompanhamento atrás do personagem com velocidade de rotação limitada. O ajuste de visão por obstáculos da D-015 continua atuando sobre a posição da câmera.
