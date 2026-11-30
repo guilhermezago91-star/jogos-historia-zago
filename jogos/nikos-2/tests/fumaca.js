@@ -169,11 +169,22 @@ export async function rodar() {
       ok('Casas: a pé pela frente das quatro casas (câmera vigiada)', rota.every(Boolean), rota);
     }
     const vasos = CERAMICO.vasos;
-    ok('Cerâmico: vasos da prateleira fundidos em poucas malhas (8 peças, de ~55 para no máximo 8 chamadas)', vasos.children.length >= 1 && vasos.children.length <= 8 && vasos.children.every(m => m.isMesh), vasos.children.length);
+    ok('Cerâmico: vasos fundidos em 3 malhas (cores lisas numa só, com a cor por vértice; dourado e fogo à parte)', vasos.children.length === 3 && vasos.children.every(m => m.isMesh) && vasos.children.filter(m => m.material.vertexColors && m.geometry.attributes.color).length === 1, vasos.children.map(m => m.material.name || 'cores'));
     ok('Cerâmico: mestre e menino com corpo animado, sentados', [CERAMICO.mestre, CERAMICO.pintor].every(f => f.man && /Sitting/.test(f.cur)), [CERAMICO.mestre.cur, CERAMICO.pintor.cur]);
     const y0 = CERAMICO.roda.rotation.y, e0 = CERAMICO.fogo.scale.x; P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().simular(30);
     ok('Cerâmico: o torno gira e o fogo do forno tremula', CERAMICO.roda.rotation.y !== y0 && CERAMICO.fogo.scale.x !== e0);
     ok('Cerâmico: oficina some e para longe (> 90 u)', (() => { const px = P.x; P.x = CERAMICO.x + 150; N().simular(3); const sumiu = !CERAMICO.mestre.g.visible; P.x = px; N().simular(3); return sumiu && CERAMICO.mestre.g.visible; })());
+    // D-036: a oficina inteira some a mais de 90 u; vasos, torno e argila somem a mais de 30 u; corpos animados cortados fora da tela
+    {
+      const px = P.x, pz = P.z, vis = () => [CERAMICO.g.visible, ...CERAMICO.detalhes.map(o => o.visible)];
+      P.x = CERAMICO.x; P.z = CERAMICO.z + 5; N().simular(2); const perto = vis();
+      P.z = CERAMICO.z + 40; N().simular(2); const meio = vis();
+      P.z = CERAMICO.z + 100; N().simular(2); const longe = vis();
+      P.x = px; P.z = pz; N().simular(2);
+      ok('Oficina: tudo perto; a 40 u só os detalhes somem; a 100 u ela some inteira', perto.every(Boolean) && meio[0] && meio.slice(1).every(v => !v) && !longe[0], { perto, meio, longe });
+      const corpos = []; [CERAMICO.mestre, CERAMICO.pintor].forEach(f => f.g.traverse(o => { if (o.isSkinnedMesh) corpos.push(o.frustumCulled); }));
+      ok('Oficina: corpos animados do mestre e do menino não são desenhados fora da tela', corpos.length > 0 && corpos.every(Boolean), corpos);
+    }
 
     // andar de verdade pela rua das Oficinas até a frente da oficina (câmera vigiada, como no resto do roteiro)
     P.x = -145; P.z = -62; P.face = 0; N().CAM.snap = true; N().simular(5);

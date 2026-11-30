@@ -13,7 +13,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/util.js` | matemática e `$` | — |
 | `js/estado.js` | `P` (posição, direção, `locked`) | — |
 | `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar, `ajustarVista` (sobe a imagem com o quadro de texto aberto) | config |
-| `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas) | config |
+| `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas; cores lisas numa malha só, com a cor por vértice) | config |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand`, `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
@@ -45,7 +45,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (123 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (125 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 

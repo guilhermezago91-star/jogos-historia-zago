@@ -98,3 +98,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/ceramico.js`: casas inteiras nos lotes, porta virada para a praça, colisão e caixa da câmera por casa, blocos simples no lugar quando longe (35 u).
 - Testes: `tests/fumaca.js` de 119 para 123 (o teste antigo das casas vira 5).
 - Documentação: D-035, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
+
+## 2.0-modular — Custo da oficina por distância (30/11/2026, branch `nikos-2-modular`)
+
+- `js/motor/assets.js`: `fundirMalhas` junta os materiais de cor lisa numa malha só (cor por vértice); vasos de 6 para 3 chamadas.
+- `js/mundo/ceramico.js`: detalhes da oficina somem a mais de 30 u, a oficina inteira a mais de 90 u; corpos animados da oficina cortados fora da tela.
+- Testes: `tests/fumaca.js` de 123 para 125.
+- Documentação: D-036, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.

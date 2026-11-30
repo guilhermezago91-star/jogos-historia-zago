@@ -80,21 +80,35 @@ export function instanciarKit(kit, mats, parent) {
 }
 export const matriz = (x, y, z, ry, sx, sy, sz) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(sx, sy, sz));
 
-// Funde todas as malhas estáticas de um grupo (ex.: vários vasos) em uma malha por material: de ~50 chamadas de desenho para ~6.
-// Só para peças que não mexem. Usa só os atributos que todas têm (posição, normal, uv).
+// Funde todas as malhas estáticas de um grupo (ex.: vários vasos) em poucas malhas: de ~50 chamadas de desenho para ~3.
+// Materiais de cor lisa (sem textura, sem brilho próprio, não metálicos) viram UM material, com a cor gravada em cada vértice;
+// os outros (com textura, metálicos ou que brilham) ficam uma malha por material. Só para peças que não mexem.
+// Usa só os atributos que todas têm (posição, normal, uv e, nas de cor lisa, a cor).
+const corLisa = m => m && !Array.isArray(m) && m.isMeshStandardMaterial && !m.map && !m.metalness && !(m.emissive && m.emissive.getHex()) && !m.transparent;
 export function fundirMalhas(grupo) {
   grupo.updateMatrixWorld(true);
-  const inv = new THREE.Matrix4().copy(grupo.matrixWorld).invert(), porMat = new Map(), velhas = [];
+  const inv = new THREE.Matrix4().copy(grupo.matrixWorld).invert(), porMat = new Map(), velhas = [], lisas = [];
+  let rough = 0;
   grupo.traverse(o => {
     if (!o.isMesh || o.isSkinnedMesh) return;
     const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     g.applyMatrix4(m); velhas.push(o);
+    if (corLisa(o.material)) {
+      const c = o.material.color, n = g.attributes.position.count, cor = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { cor[3 * i] = c.r; cor[3 * i + 1] = c.g; cor[3 * i + 2] = c.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(cor, 3)); lisas.push(g); rough += o.material.roughness * n;
+      return;
+    }
     if (!porMat.has(o.material)) porMat.set(o.material, []); porMat.get(o.material).push(g);
   });
+  if (lisas.length) {
+    const n = lisas.reduce((s, g) => s + g.attributes.position.count, 0);
+    porMat.set(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: rough / n, metalness: 0, side: THREE.DoubleSide }), lisas);
+  }
   velhas.forEach(o => { o.parent.remove(o); });
   grupo.children.filter(c => !c.isMesh).forEach(c => grupo.remove(c));   // sobram os suportes vazios de cada peça
   for (const [mat, lista] of porMat) {
-    const nomes = ['position', 'normal', 'uv'].filter(n => lista.every(g => g.attributes[n])), out = new THREE.BufferGeometry();
+    const nomes = ['position', 'normal', 'uv', 'color'].filter(n => lista.every(g => g.attributes[n])), out = new THREE.BufferGeometry();
     nomes.forEach(n => {
       const size = lista[0].attributes[n].itemSize, total = lista.reduce((s, g) => s + g.attributes[n].count, 0), arr = new Float32Array(total * size);
       let k = 0; lista.forEach(g => { arr.set(g.attributes[n].array, k); k += g.attributes[n].array.length; });

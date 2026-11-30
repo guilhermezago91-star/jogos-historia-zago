@@ -17,7 +17,8 @@ const PECA = 'gregos/classical-pottery-set.glb';
 const POS = { dx: 5, dz: -4 };   // deslocamento a partir do lugar "workshops" (-145, -44) → centro em (-140, -48)
 const ROT = -Math.PI / 2;        // local +x → mundo +z; local +z → mundo -x
 
-export const CERAMICO = { x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null, telhado: null };
+export const CERAMICO = { x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null, telhado: null, detalhes: [] };
+const OFICINA_LONGE = 90, OFICINA_DETALHE = 30;   // u: a oficina some inteira / somem vasos, torno e argila (de lá, poucos pixels)
 
 // mundo ← local da oficina
 const mundo = (lx, lz) => {
@@ -36,6 +37,21 @@ export function atualizarCeramico() {
   const perto = CASAS.length > 0 && Math.hypot(P.x + 145, P.z + 43) < PERTO_CASAS;
   for (const m of CASAS) if (m.visible !== perto) m.visible = perto;
   if (LOTES.blocos && LOTES.blocos.visible === perto) LOTES.blocos.visible = !perto;
+  // custo da oficina por distância (D-036): longe, some inteira; a meia distância, somem os detalhes pequenos
+  const d = Math.hypot(P.x - CERAMICO.x, P.z - CERAMICO.z), g = CERAMICO.g;
+  if (g && g.visible !== (d < OFICINA_LONGE)) g.visible = d < OFICINA_LONGE;
+  const det = d < OFICINA_DETALHE;
+  for (const o of CERAMICO.detalhes) if (o.visible !== det) o.visible = det;
+  // corpos animados vêm com frustumCulled = false (seriam desenhados mesmo fora da tela): na oficina, com uma esfera folgada, podem ser cortados
+  for (const f of [CERAMICO.mestre, CERAMICO.pintor]) if (f && f.man && !f.cortavel) {
+    f.g.traverse(o => {
+      if (!o.isSkinnedMesh) return;
+      const geo = o.geometry;   // pode ser a mesma de outros corpos: a folga é aplicada uma vez só (quem não corta não é afetado)
+      if (!geo.userData.esferaFolgada) { if (!geo.boundingSphere) geo.computeBoundingSphere(); geo.boundingSphere.radius *= 1.6; geo.userData.esferaFolgada = true; }
+      o.frustumCulled = true;
+    });
+    f.cortavel = true;
+  }
   const t = CERAMICO.telhado; if (!t) return;
   const [lx, lz] = local(P.x, P.z), embaixo = Math.abs(lx) < 3.6 && Math.abs(lz) < 2.6;
   const mt = t.material, alvo = embaixo ? .25 : 1;
@@ -71,10 +87,10 @@ export function construirCeramico(scene) {
   const roda = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .07, 24), lam(MADEIRA)); roda.position.set(-1.2, .6, .4); g.add(roda);
   const argila = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, .3, 18), lam(ARGILA)); argila.position.set(-1.2, .79, .4); g.add(argila);
   const fogo = new THREE.Mesh(new THREE.SphereGeometry(.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a2a })); fogo.position.set(4.8, .32, -.6 + 1.32); g.add(fogo);
-  Object.assign(CERAMICO, { roda, argila, fogo });
+  Object.assign(CERAMICO, { roda, argila, fogo }); CERAMICO.detalhes.push(roda, argila);
 
   // vasos do conjunto cerâmico do original (mesmo GLB do mercado e da casa), nas prateleiras e no chão
-  const vasos = new THREE.Group(); g.add(vasos); CERAMICO.vasos = vasos;   // parados: depois de carregados, viram poucas malhas (fundirMalhas)
+  const vasos = new THREE.Group(); g.add(vasos); CERAMICO.vasos = vasos; CERAMICO.detalhes.push(vasos);   // parados: depois de carregados, viram poucas malhas (fundirMalhas)
   Promise.all([
     ...[['Amphora_Tall', -1.1, .64], ['Vase_Wide', -.35, .64], ['Bowl_1', .4, .64], ['Amphora_Lidded', 1.1, .64], ['Oil_Lamp', -1, 1.24], ['Vase_Wide', -.2, 1.24], ['Bowl_1', .7, 1.24]]
       .map(([n, x, y]) => colocarPeca(PECA, n, vasos, { x, y, z: -2.1, s: .11 })),
