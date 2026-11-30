@@ -2,6 +2,7 @@
 // Teclado: Enter ou Espaço = botão principal; 1, 2, 3 = alternativas (Enter nunca responde uma pergunta). Mouse e toque também funcionam.
 import { $, shuffle } from '../util.js';
 import { teclaUsada } from '../jogador/entrada.js';
+import { pararVoz } from './voz.js';
 
 let seq = [], si = 0, toastT = 0;
 // Uma mesma pressão de Enter/Espaço não pode abrir o quadro E clicar o botão que acabou de aparecer:
@@ -32,7 +33,7 @@ export function setBtns(list) {
   const m = B.querySelector('[data-main]');
   if (m) m.focus({ preventScroll: true }); else if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
 }
-export function fecharDialogo() { $('dlg').hidden = true; pararTempo(); }
+export function fecharDialogo() { $('dlg').hidden = true; pararTempo(); pararVoz(); }
 
 export function sequencia(passos) { seq = passos; si = 0; seq[0](); }
 export function proxima() { si++; if (seq[si]) seq[si](); }

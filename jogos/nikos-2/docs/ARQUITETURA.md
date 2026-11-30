@@ -32,6 +32,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta | estado, colisao, figura, entrada, camera |
 | `js/sistemas/interacao.js` | ponto de interação mais próximo → Enter/Espaço ou botão na tela | estado, hud |
 | `js/ui/dialogo.js` | quadro de diálogo, sequência de falas, perguntas, pôr em ordem, minijogo de tempo, avisos | entrada |
+| `js/ui/voz.js` | vozes: leitura em voz alta dos quadros (speechSynthesis do navegador), botão e tecla O, corta a leitura anterior | util |
 | `js/ui/livro.js` | painel do Livro dos Deuses (B / 📖) | — |
 | `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
@@ -42,7 +43,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (81 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (90 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -63,6 +64,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | barracas do mercado | `mundo/mercado.js` |
 | nova missão | novo arquivo em `missao/` no formato de `atena.js`, somado à lista de `capitulo1.js` (ou de um novo capítulo) |
 | visual dos quadros | `css/jogo.css` |
+| perfis de voz (tom e velocidade por falante) | `ui/voz.js` (`PERFIL`, `tipoDe`) |
 
 Formato de etapa: `{m, titulo, desc(), alvo() → [x,z], pontos() → [{id,x,z,r,texto,f}], entrar()}`.
 
@@ -83,4 +85,4 @@ Usa `__nikos2.simular(n)` (lógica quadro a quadro), então funciona mesmo com a
 
 Migrado: estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, **capítulo 1 inteiro** (Héstia, Atena com o interior do Partenon e o olival, Hermes com hermas e mercado, desafio final), Livro dos Deuses, "Mostrar o caminho".
 
-Falta migrar (do `index.html`): vozes; demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.
+Falta migrar (do `index.html`): demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.

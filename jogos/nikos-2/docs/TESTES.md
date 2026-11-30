@@ -324,3 +324,11 @@ Ambiente: painel de navegador do Claude, janela emulada 1366 × 768, devicePixel
 - **FPS real: não medido** (o `requestAnimationFrame` deste painel roda a menos de 1 quadro por segundo, NIK-008). Pelo mesmo motivo, a troca dos corpos usa `setTimeout` em vez de `requestAnimationFrame`.
 - **Conferido em tela:** família na casa (pátio, crianças agachadas, moleira sentada, avô e menino) e a sacerdotisa com corpo animado e véu preso à cabeça durante a conversa.
 - **Não testado:** teclado físico, notebook escolar, celular, GitHub Pages, falha real do GLB (o código cai nas figuras procedurais, mas a falha não foi provocada).
+
+## Vozes (30/11/2026)
+
+Ambiente: painel de navegador do Claude, 1366 × 768. As leituras dos testes usam um gravador no lugar de `speechSynthesis.speak/cancel` (nada toca de verdade); fora disso, conferi no navegador real que a chamada funciona (`speechSynthesis.speaking` = verdadeiro, 2 vozes do sistema no painel). **Não ouvi o som**: a qualidade das vozes em computador e celular de alunos não foi avaliada.
+
+- **Roteiro automático `tests/fumaca.js`: 90 de 90 passaram** (81 de antes + 9 de voz): começam desligadas; a tecla O liga, lê o quadro aberto sem HTML, em pt-BR, e guarda `nikos2Voz`; o avô sai com tom grave e lento; ao avançar a fala, `cancel` vem antes de `speak`; fechar o quadro para a leitura; O desliga e para; no capítulo inteiro, com as vozes ligadas, nenhuma leitura começou sem cortar a anterior; pergunta, dica do erro e explicação do acerto são lidas uma de cada vez.
+- Zero erros de JavaScript; câmera sem entrar em parede nem no chão.
+- **Não testado:** som real, celular, navegador sem `speechSynthesis`, GitHub Pages.

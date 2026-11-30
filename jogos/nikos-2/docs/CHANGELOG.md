@@ -64,3 +64,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `figura.js` guarda as peças de cada figura (`FIGURAS`); `npcs.js` ganhou `registrarNpc` e `f.tarefa`; `casa-nikos.js` chama a família.
 - Testes: `tests/fumaca.js` de 73 para 81; novo `tests/custo.js` (custo de desenho antes e depois).
 - Documentação: D-030, ARQUITETURA, ROADMAP, TESTES, ASSETS.
+
+## 2.0-modular — vozes (30/11/2026, branch `nikos-2-modular`)
+
+- `js/ui/voz.js`: leitura em voz alta dos quadros de texto (voz do navegador), botão "Vozes" e tecla O; corta a leitura anterior a cada fala.
+- `js/ui/dialogo.js` para a voz ao fechar o quadro; `js/main.js`, `jogo.html` e `css/jogo.css` ganham o botão e a tecla.
+- Testes: `tests/fumaca.js` de 81 para 90 verificações (voz). Documentação: D-031, ARQUITETURA, ROADMAP, TESTES.

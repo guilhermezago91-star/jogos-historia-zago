@@ -27,7 +27,7 @@ O capítulo 1 inteiro joga no protótipo: Héstia, Atena (Acrópole, interior do
 ## Próxima etapa
 
 1. Validar o capítulo 1 com o professor em aba visível (FPS real, notebook escolar), inclusive a nota nova sobre as hermas (D-027) e o "Mostrar o caminho" (NIK-017).
-2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030).
+2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031).
 3. Controle por toque para celular.
 4. Depois, Fase 6: regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 

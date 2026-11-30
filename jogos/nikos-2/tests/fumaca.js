@@ -118,7 +118,24 @@ export async function rodar() {
   N().desenhar();
   { const v = N().camera.view, h = $('dlg').offsetHeight + 16;
     ok('NIK-014/016: quadro de texto aberto sobe a imagem', v && v.enabled && Math.abs(v.offsetY - Math.min(h, innerHeight * 0.6) / 2) < 1, v && v.offsetY); }
-  for (let i = 0; i < 3; i++) { principal(); await sleep(10); }
+  // ---------- vozes: leitura em voz alta (speechSynthesis trocado por um gravador; nada toca de verdade) ----------
+  const VZ = (await import('../js/ui/voz.js')).VOZ, ss = window.speechSynthesis, vozGuardada = localStorage.getItem('nikos2Voz');
+  const log = [], orig = { speak: ss.speak, cancel: ss.cancel };
+  ss.speak = u => { log.push({ op: 'speak', t: u.text, pitch: u.pitch, rate: u.rate, lang: u.lang }); };
+  ss.cancel = () => { log.push({ op: 'cancel' }); };
+  const tecla = k => window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })), vozLog = () => log.filter(x => x.op === 'speak');
+  ok('Vozes: começam desligadas e nada é lido', VZ.disponivel && !VZ.ligada && vozLog().length === 0 && /desligadas/.test($('btVoz').textContent), $('btVoz').textContent);
+  tecla('o'); await sleep(30);
+  ok('Vozes: tecla O liga, lê o quadro aberto e guarda a escolha', VZ.ligada && /ligadas/.test($('btVoz').textContent) && vozLog().length === 1 && /papiro/.test(vozLog()[0].t) && !/</.test(vozLog()[0].t) && vozLog()[0].lang === 'pt-BR' && localStorage.getItem('nikos2Voz') === '1', vozLog()[0]);
+  ok('Vozes: o avô fala grave e devagar (perfil de velho)', vozLog()[0].pitch < 0.8 && vozLog()[0].rate < 0.85, vozLog()[0]);
+  principal(); await sleep(30);
+  ok('Vozes: ao avançar a fala, a anterior é cortada antes da nova (sem sobreposição)', vozLog().length === 2 && /Livro dos Deuses/.test(vozLog()[1].t) && log.slice(-2).map(x => x.op).join() === 'cancel,speak', log.slice(-3).map(x => x.op + (x.t || '').slice(0, 20)));
+  for (let i = 0; i < 2; i++) { principal(); await sleep(30); }
+  ok('Vozes: ao fechar o quadro, a leitura para', log[log.length - 1].op === 'cancel' && $('dlg').hidden, log.slice(-2).map(x => x.op));
+  { const nSpeak = vozLog().length; tecla('o'); await sleep(10);
+    ok('Vozes: tecla O desliga e para', !VZ.ligada && log[log.length - 1].op === 'cancel' && localStorage.getItem('nikos2Voz') === '0' && /desligadas/.test($('btVoz').textContent) && vozLog().length === nSpeak); }
+  tecla('o'); await sleep(10);   // volta a ligar: o resto do roteiro roda com as vozes ligadas
+  ok('Vozes: ligar sem quadro aberto fala o aviso', VZ.ligada && /Vozes ligadas/.test(vozLog()[vozLog().length - 1].t));
   ok('Etapa 1 (coleta) liberada', N().MIS.s === 1 && !P.locked && $('dlg').hidden, N().MIS.s);
   ok('Câmera volta a seguir Nikos', !N().CAM.foco);
 
@@ -234,6 +251,22 @@ export async function rodar() {
   ok('Passeio livre depois do capítulo', !N().livroAberto() && N().MIS.s === 13 && !P.locked && /Passeie/.test($('mTit').textContent));
   const salvo = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1'));
   ok('Salvamento no fim', salvo.s === 13 && salvo.got.length === 3, salvo);
+
+  // vozes: o roteiro inteiro rodou com elas ligadas; cada fala nova cortou a anterior
+  { let sobrepos = 0; log.forEach((x, i) => { if (x.op === 'speak' && i > 0 && log[i - 1].op !== 'cancel') sobrepos++; });
+    ok('Vozes: no capítulo inteiro nenhuma leitura começou sem cortar a anterior', vozLog().length >= 5 && sobrepos === 0, { falas: vozLog().length, sobrepos }); }
+  { // pergunta: o enunciado, a dica do erro e a explicação do acerto são lidos, um de cada vez
+    const { perguntas, fecharDialogo } = await import('../js/ui/dialogo.js'), antes = vozLog().length;
+    perguntas('Teste', [{ who: 'Quem pergunta', q: 'Quem era <b>Héstia</b>?', o: ['Alternativa certa', 'Alternativa errada', 'Outra errada'], c: 0, h: 'dica de teste', e: 'explicação de teste' }], () => { }, () => { });
+    await sleep(30); const l1 = vozLog().length;
+    botao('Alternativa errada').click(); await sleep(30); const l2 = vozLog().length;
+    principal(); await sleep(30);
+    botao('Alternativa certa').click(); await sleep(30);
+    const t = vozLog().slice(antes).map(x => x.t);
+    ok('Vozes: enunciado, dica e explicação são lidos, cada um cortando o anterior', l1 === antes + 1 && /Quem era Héstia/.test(t[0]) && l2 === antes + 2 && /dica de teste/.test(t[1]) && /explicação de teste/.test(t[t.length - 1]) && log.every((x, i) => x.op !== 'speak' || log[i - 1].op === 'cancel'), t);
+    fecharDialogo(); }
+  VZ.ligada = false; ss.speak = orig.speak; ss.cancel = orig.cancel;
+  if (vozGuardada === null) localStorage.removeItem('nikos2Voz'); else localStorage.setItem('nikos2Voz', vozGuardada);
 
   // isolamento do armazenamento
   const chaves = Object.keys(localStorage).filter(k => /nikos/i.test(k));

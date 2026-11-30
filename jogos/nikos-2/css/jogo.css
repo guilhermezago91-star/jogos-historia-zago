@@ -72,6 +72,7 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 
 /* Livro dos Deuses (do Nikos original) */
 #btLivro{position:fixed;right:12px;top:200px;z-index:3;font-size:18px;min-height:42px;padding:6px 12px}
+#btVoz{position:fixed;right:12px;top:248px;z-index:3;font-size:16px;min-height:38px;padding:4px 10px}
 #btCaminho{margin-top:8px;font-size:16px;min-height:38px;padding:4px 10px}
 #livro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(20,14,10,.82);padding:12px}
 #livro[hidden]{display:none}

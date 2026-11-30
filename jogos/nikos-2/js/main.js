@@ -20,6 +20,7 @@ import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro } from './ui/hud.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
+import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
@@ -67,7 +68,7 @@ function quadro(now) {
 function telaInicial() {
   P.locked = true;   // nada se move atrás da tela inicial
   $('btContinuar').hidden = !temSalvo();
-  const fechar = () => { $('inicio').hidden = true; $('btLivro').hidden = false; P.locked = false; $('c').focus(); };
+  const fechar = () => { $('inicio').hidden = true; $('btLivro').hidden = false; $('btVoz').hidden = false; P.locked = false; $('c').focus(); };
   $('btComecar').onclick = () => { fechar(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
   $('btContinuar').onclick = () => { fechar(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
   ($('btContinuar').hidden ? $('btComecar') : $('btContinuar')).focus();
@@ -83,6 +84,7 @@ function atalhos() {
   atalho('m', alternarMapa);
   atalho('l', alternarRotulos);
   atalho('h', alternarAjuda);
+  atalho('o', () => { if ($('inicio').hidden) alternarVoz(); });   // O: liga/desliga as vozes
 }
 
 async function iniciar() {
@@ -104,6 +106,7 @@ async function iniciar() {
   atalhos();
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
+  ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
