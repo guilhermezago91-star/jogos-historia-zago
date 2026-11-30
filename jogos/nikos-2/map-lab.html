@@ -33,7 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#1b1b1b;font-family:sy
 <div id="help" class="box" style="display:none">
 <b>Laboratório do mapa-base</b> — só volumes simples, sem detalhe gráfico.<br>
 <kbd>W A S D</kbd>/setas andar · <kbd>Shift</kbd> correr · arrastar o mouse gira a câmera · roda do mouse aproxima<br>
-<kbd>V</kbd> 1ª/3ª pessoa · <kbd>Tab</kbd> vista aérea (depuração) · <kbd>M</kbd> mapa grande · <kbd>L</kbd> rótulos · <kbd>Z</kbd> zera cronômetro · <kbd>H</kbd> esconde esta ajuda
+<kbd>Q</kbd>/<kbd>E</kbd> giram a câmera · <kbd>V</kbd> 1ª/3ª pessoa · <kbd>Tab</kbd> vista aérea (depuração) · <kbd>M</kbd> mapa grande · <kbd>L</kbd> rótulos · <kbd>Z</kbd> zera cronômetro · <kbd>H</kbd> esconde esta ajuda
 </div>
 <div id="side" class="box" style="display:none">
 <canvas id="mini" width="432" height="360"></canvas>
@@ -267,7 +267,11 @@ var canvas=document.getElementById('c');
 var renderer,scene,camera,world={};
 var LAYERS={labels:[],blocks:null,markers:[],limits:null};
 var P={x:0,z:0,y:0,face:0,dist:0}; // jogador
-var CAM={yaw:0.0,pitch:0.42,dist:9,first:false,aerial:false,ax:0,az:0,adist:420,apitch:1.15,ayaw:0};
+var CAM={yaw:0.0,pitch:0.42,dist:9,first:false,aerial:false,ax:0,az:0,adist:420,apitch:1.15,ayaw:0,
+  // câmera de 3ª/1ª pessoa: valores suavizados e ajuste automático (apertos)
+  snap:true,cy:0,cp:0.42,dcur:9,oy:0,op:0,toy:0,top:0,allowed:9,auto:false,acd:0,fade:1};
+var CAM_EYE=1.55;                 // altura do alvo da câmera acima dos pés
+var OCC=[];                       // malhas que bloqueiam a câmera (raycast); terreno é testado por altura
 var MARKERS=[];
 var showLabels=true;
 
@@ -404,7 +408,7 @@ function buildRiverAndBridges(){
       bt.box(b.x+ox,deckY,b.z+oz,hl*2,0.9,0.3,-ang,0x9c8f74);                 // parapeito
     });
   });
-  var bm=bt.mesh();scene.add(bm);world.bridges=bm;
+  var bm=bt.mesh();scene.add(bm);world.bridges=bm;OCC.push(bm);
 }
 
 /* ---------- ruas ---------- */
@@ -448,7 +452,7 @@ function buildStructures(){
       var by=b.hi;
       var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.7,2.4,8),new THREE.MeshLambertMaterial({color:0x6e5a3a}));trunk.position.set(cx,by+1.2,cz);
       var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),new THREE.MeshLambertMaterial({color:0x8aa05c}));crown.position.set(cx,by+4.2,cz);
-      scene.add(trunk,crown);addCirc(cx,cz,2.2,'sacred_olive');return;
+      scene.add(trunk,crown);OCC.push(trunk,crown);addCirc(cx,cz,2.2,'sacred_olive');return;
     }
     var y0=b.lo-0.25,h=(b.hi-b.lo)+st.h+0.25;
     if(st.plinth){bt.box(cx,y0,cz,w+1.6,(b.hi-b.lo)+0.25+st.plinth,d+1.6,0,0xbfb7a3);y0+=st.plinth;h=(b.hi-b.lo)+st.h+0.25-st.plinth;}
@@ -461,7 +465,7 @@ function buildStructures(){
   // Tholos (cilindro)
   var th=LOC.tholos,tb=footprintBase(th.x,th.z,12,12);
   var tm=new THREE.Mesh(new THREE.CylinderGeometry(6,6,(tb.hi-tb.lo)+6,16),new THREE.MeshLambertMaterial({color:0xcfa36f}));
-  tm.position.set(th.x,tb.lo+((tb.hi-tb.lo)+6)/2,th.z);scene.add(tm);
+  tm.position.set(th.x,tb.lo+((tb.hi-tb.lo)+6)/2,th.z);scene.add(tm);OCC.push(tm);
   var tr=new THREE.Mesh(new THREE.ConeGeometry(6.6,2.6,16),new THREE.MeshLambertMaterial({color:0xa8704a}));
   tr.position.set(th.x,tb.hi+7.3,th.z);scene.add(tr);
   addCirc(th.x,th.z,6,'tholos');STRUCT.tholos={x:th.x,z:th.z,w:12,d:12};
@@ -473,7 +477,7 @@ function buildStructures(){
   [[-12,-10,12,8,4.6],[10,-10,10,6,3.2],[-10,10,8,6,3.4]].forEach(function(o,n){
     var x=fz.x+o[0],z=fz.z+o[1];bt.box(x,Hg(x,z)-0.1,z,o[2],o[4],o[3],0,0xb59a74);addOBB(x,z,o[2]/2,o[3]/2,0,'farm'+n);
   });
-  var m=bt.mesh();scene.add(m);world.structures=m;
+  var m=bt.mesh();scene.add(m);world.structures=m;OCC.push(m);
 }
 function buildPropylaea(bt,cx,cz,w,d,b,st){
   // duas alas com passagem central de 4,4 de largura no eixo leste-oeste (rota da Acrópole)
@@ -542,7 +546,7 @@ function buildWallAndGates(){
       bt.box(g.x,gy+1.4,g.z,g.width+1.5,0.35,0.55,-ang,0xf0e6d0);
     }
   });
-  var m=bt.mesh();scene.add(m);world.wall=m;
+  var m=bt.mesh();scene.add(m);world.wall=m;OCC.push(m);
 }
 
 /* ---------- quarteirões (envelopes) ---------- */
@@ -563,7 +567,7 @@ function buildBlocks(){
     bt.geom(g,col.getHex());g.dispose();
     addPoly(poly,'block:'+b.id);
   });
-  var m=bt.mesh();scene.add(m);world.blocks=m;LAYERS.blocks=m;
+  var m=bt.mesh();scene.add(m);world.blocks=m;LAYERS.blocks=m;OCC.push(m);
 }
 
 /* ---------- arredores: árvores e pomares (instanciados) ---------- */
@@ -659,13 +663,26 @@ function buildLabels(){
 }
 
 /* ---------- jogador ---------- */
-var avatar;
+var avatar,avatarMats=[],ghostMats=[];
 function buildPlayer(){
   avatar=new THREE.Group();
-  var body=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.48,1.15,10),new THREE.MeshLambertMaterial({color:0x2f5aa6}));body.position.y=0.62;
-  var head=new THREE.Mesh(new THREE.SphereGeometry(0.28,10,8),new THREE.MeshLambertMaterial({color:0xe3b48f}));head.position.y=1.5;
-  var nose=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.4,6),new THREE.MeshLambertMaterial({color:0xffd24a}));nose.rotation.x=Math.PI/2;nose.position.set(0,1.0,0.5);
-  avatar.add(body,head,nose);scene.add(avatar);
+  var parts=[
+    [new THREE.CylinderGeometry(0.4,0.48,1.15,10),0x2f5aa6,[0,0.62,0],null],
+    [new THREE.SphereGeometry(0.28,10,8),0xe3b48f,[0,1.5,0],null],
+    [new THREE.ConeGeometry(0.12,0.4,6),0xffd24a,[0,1.0,0.5],Math.PI/2]
+  ];
+  parts.forEach(function(p){
+    var m=new THREE.MeshLambertMaterial({color:p[1],transparent:true,opacity:1});avatarMats.push(m);
+    var a=new THREE.Mesh(p[0],m);a.position.set(p[2][0],p[2][1],p[2][2]);if(p[3])a.rotation.x=p[3];avatar.add(a);
+    // silhueta: só aparece onde algo está na frente do Nikos (câmera nunca "perde" o personagem)
+    var gm=new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:0.55,depthFunc:THREE.GreaterDepth,depthWrite:false,fog:false});ghostMats.push(gm);
+    var g=new THREE.Mesh(p[0],gm);g.position.copy(a.position);g.rotation.copy(a.rotation);g.renderOrder=50;avatar.add(g);
+  });
+  scene.add(avatar);
+}
+function setAvatarFade(o){
+  for(var i=0;i<avatarMats.length;i++){avatarMats[i].opacity=o;ghostMats[i].opacity=0.55*o;}
+  avatar.visible=o>0.03;
 }
 function buildLimits(){
   var pts=[[WALK_LIM.x0,WALK_LIM.z0],[WALK_LIM.x1,WALK_LIM.z0],[WALK_LIM.x1,WALK_LIM.z1],[WALK_LIM.x0,WALK_LIM.z1],[WALK_LIM.x0,WALK_LIM.z0]];
@@ -726,7 +743,7 @@ var keys={},drag=null,startT=null,logged=[],lastArr=null,walked=0,walkedAtLast=0
 window.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();keys[k]=true;
   if(k==='v'){CAM.first=!CAM.first;}
-  else if(k==='tab'){e.preventDefault();CAM.aerial=!CAM.aerial;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}}
+  else if(k==='tab'){e.preventDefault();CAM.aerial=!CAM.aerial;if(CAM.aerial){CAM.ax=P.x;CAM.az=P.z;}else CAM.snap=true;}
   else if(k==='m'){toggleBig();}
   else if(k==='l'){showLabels=!showLabels;document.getElementById('lyLabels').checked=showLabels;}
   else if(k==='h'){var h=document.getElementById('help');h.style.display=h.style.display==='none'?'block':'none';}
@@ -772,6 +789,75 @@ function updateLabels(){
   }
 }
 
+/* ---------- câmera de 3ª pessoa: colisão, aproximação e ajuste automático ----------
+   Ideia aproveitada do Nikos original (raycast do olho até a câmera desejada, recuando com folga e
+   suavizando), com três acréscimos: (1) obstáculos = malhas simples deste laboratório e a altura do
+   terreno; (2) 5 raios (centro, lados, cima, baixo) para a câmera não encostar na quina de paredes;
+   (3) em lugar apertado a câmera primeiro SOBE e/ou gira um pouco até achar ângulo livre, em vez de
+   só se enfiar no Nikos; se mesmo assim algo ficar na frente, uma silhueta dourada o mantém visível. */
+var camRay=new THREE.Raycaster(),_co=new THREE.Vector3(),_cd=new THREE.Vector3();
+var CAM_OFFS=[[0,0],[0.6,0],[-0.6,0],[0,0.5],[0,-0.4]];
+var CAM_MARGIN=0.45, CAM_COMFORT=5, AUTO_MAXYAW=0.9, AUTO_MAXPITCH=1.35;
+function occVisible(){var a=[];for(var i=0;i<OCC.length;i++)if(OCC[i].visible)a.push(OCC[i]);return a;}
+// distância livre (0..dist) a partir do alvo T na direção (yaw,pitch)
+function camFree(tx,ty,tz,yaw,pitch,dist,full){
+  var cp=Math.cos(pitch),dx=Math.sin(yaw)*cp,dy=Math.sin(pitch),dz=Math.cos(yaw)*cp,allowed=dist,i,N=14;
+  for(i=1;i<=N;i++){var s=dist*i/N;if(ty+dy*s<Hv(tx+dx*s,tz+dz*s)+0.45){allowed=dist*(i-1)/N;break;}}
+  var occ=occVisible(),n=full?CAM_OFFS.length:1,rx=Math.cos(yaw),rz=-Math.sin(yaw);
+  _co.set(tx,ty,tz);
+  for(i=0;i<n&&allowed>0.05;i++){
+    _cd.set(dx*dist+rx*CAM_OFFS[i][0],dy*dist+CAM_OFFS[i][1],dz*dist+rz*CAM_OFFS[i][0]);
+    var len=_cd.length();_cd.divideScalar(len);camRay.set(_co,_cd);camRay.far=len;
+    var hit=camRay.intersectObjects(occ,false)[0];
+    if(hit){var a=hit.distance/len*dist-CAM_MARGIN;if(a<allowed)allowed=a;}
+  }
+  return Math.max(0,allowed);
+}
+// procura o ângulo mais próximo do pedido que dê visão livre (pouca rotação, subir de preferência)
+function camSearch(tx,ty,tz,yaw,pitch,dist){
+  var want=Math.min(dist,CAM_COMFORT),dps=[0,0.2,0.4,0.6,0.8,1.0,1.2],dys=[0,0.3,-0.3,0.6,-0.6,0.9,-0.9],best={oy:0,op:0,score:-1e9,a:0};
+  for(var pi=0;pi<dps.length;pi++){
+    var p=Math.min(AUTO_MAXPITCH,pitch+dps[pi]),op=p-pitch;
+    for(var yi=0;yi<dys.length;yi++){
+      var a=camFree(tx,ty,tz,yaw+dys[yi],p,dist,false);
+      var sc=Math.min(a,want)*3-Math.abs(dys[yi])*1.5-op*1.2;
+      if(sc>best.score){best={oy:dys[yi],op:op,score:sc,a:a};}
+    }
+  }
+  return best;
+}
+function angDiff(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a;}
+// atualiza a câmera de 3ª/1ª pessoa; devolve {x,y,z,dir}
+var _dirv=new THREE.Vector3();
+function camUpdate(dt,snap){
+  var kA=snap?1:1-Math.exp(-dt*16);
+  CAM.cy+=angDiff(CAM.yaw-CAM.cy)*kA;CAM.cp+=(CAM.pitch-CAM.cp)*kA;
+  var tx=P.x,ty=P.y+CAM_EYE,tz=P.z;
+  CAM.acd-=dt;
+  if(CAM.first){CAM.toy=0;CAM.top=0;CAM.auto=false;}
+  else if(CAM.acd<=0||snap){
+    CAM.acd=0.12;
+    var a0=camFree(tx,ty,tz,CAM.cy,CAM.cp,CAM.dist,true);
+    if(a0>=Math.min(CAM.dist,CAM_COMFORT)*0.88){CAM.toy=0;CAM.top=0;CAM.auto=false;}
+    else{var b=camSearch(tx,ty,tz,CAM.cy,CAM.cp,CAM.dist);CAM.toy=b.oy;CAM.top=b.op;CAM.auto=(b.oy!==0||b.op!==0);}
+  }
+  var kO=snap?1:1-Math.exp(-dt*5);
+  CAM.oy+=(CAM.toy-CAM.oy)*kO;CAM.op+=(CAM.top-CAM.op)*kO;
+  var yaw=CAM.cy+CAM.oy,pitch=clamp(CAM.cp+CAM.op,-0.6,1.4);
+  var al=CAM.first?0:camFree(tx,ty,tz,yaw,pitch,CAM.dist,true);
+  CAM.allowed=al;
+  var tgt=CAM.first?0:Math.min(CAM.dist,al);
+  if(snap)CAM.dcur=tgt;
+  else if(tgt<CAM.dcur)CAM.dcur+=(tgt-CAM.dcur)*(CAM.first?1-Math.exp(-dt*9):1-Math.exp(-dt*28)); // aproxima rápido
+  else CAM.dcur+=(tgt-CAM.dcur)*(1-Math.exp(-dt*3.5));                                              // afasta devagar
+  if(!CAM.first&&CAM.dcur>al+0.3)CAM.dcur=al+0.3; // nunca fundo dentro da folga
+  var cp=Math.cos(pitch);_dirv.set(Math.sin(yaw)*cp,Math.sin(pitch),Math.cos(yaw)*cp);
+  var px=tx+_dirv.x*CAM.dcur,py=ty+_dirv.y*CAM.dcur,pz=tz+_dirv.z*CAM.dcur;
+  var gmin=Hv(px,pz)+0.5;if(py<gmin)py=gmin;
+  CAM.fade=clamp((CAM.dcur-0.6)/1.0,0,1);
+  return {x:px,y:py,z:pz,yaw:yaw,pitch:pitch};
+}
+
 var fpsAcc=0,fpsN=0,fpsShown=0,msShown=0,last=performance.now(),perfLog=null;
 var hud=document.getElementById('hud');
 function nearestLoc(){
@@ -797,7 +883,8 @@ function frame(now){
     var fx=-Math.sin(CAM.ayaw),fz=-Math.cos(CAM.ayaw),rx=Math.cos(CAM.ayaw),rz=-Math.sin(CAM.ayaw);
     CAM.ax=clamp(CAM.ax+(fx*f+rx*r)*sp,-320,320);CAM.az=clamp(CAM.az+(fz*f+rz*r)*sp,-270,270);
   }else if(f||r){
-    var fx2=-Math.sin(CAM.yaw),fz2=-Math.cos(CAM.yaw),rx2=Math.cos(CAM.yaw),rz2=-Math.sin(CAM.yaw);
+    var vy=CAM.cy+CAM.oy; // anda conforme o que se vê na tela
+    var fx2=-Math.sin(vy),fz2=-Math.cos(vy),rx2=Math.cos(vy),rz2=-Math.sin(vy);
     var mx=fx2*f+rx2*r,mz=fz2*f+rz2*r,l=Math.hypot(mx,mz);mx/=l;mz/=l;
     var spd=(keys['shift']?RUN_SPEED:WALK_SPEED)*dt,steps=Math.ceil(spd/0.3);
     for(var s=0;s<steps;s++){var ox=P.x,oz=P.z;tryMove(P,mx*spd/steps,mz*spd/steps);walked+=Math.hypot(P.x-ox,P.z-oz);}
@@ -806,7 +893,8 @@ function frame(now){
     if(startT===null)startT=now;
   }
   var gy=groundY(P.x,P.z);P.y+=(gy-P.y)*Math.min(1,dt*14);
-  avatar.position.set(P.x,P.y,P.z);avatar.rotation.y=P.face;avatar.visible=!(CAM.first&&!CAM.aerial);
+  avatar.position.set(P.x,P.y,P.z);avatar.rotation.y=P.face;
+  if(!CAM.aerial&&((keys['q']?1:0)-(keys['e']?1:0)))CAM.yaw+=((keys['q']?1:0)-(keys['e']?1:0))*1.8*dt;
 
   // câmera
   if(CAM.aerial){
@@ -816,16 +904,14 @@ function frame(now){
     camera.lookAt(CAM.ax,0,CAM.az);
   }else{
     scene.fog.near=320;scene.fog.far=1500;
-    if(CAM.first){
-      camera.position.set(P.x,P.y+1.65,P.z);
-      camera.lookAt(P.x-Math.sin(CAM.yaw)*Math.cos(CAM.pitch*0.6),P.y+1.65-Math.sin(CAM.pitch*0.6)*0.9+0.4,P.z-Math.cos(CAM.yaw)*Math.cos(CAM.pitch*0.6));
-    }else{
-      var hd=CAM.dist*Math.cos(CAM.pitch),vd=CAM.dist*Math.sin(CAM.pitch);
-      var cx=P.x+Math.sin(CAM.yaw)*hd,cz=P.z+Math.cos(CAM.yaw)*hd;
-      var cyy=Math.max(P.y+1.6+vd,Hv(cx,cz)+0.8);
-      camera.position.set(cx,cyy,cz);camera.lookAt(P.x,P.y+1.4,P.z);
-    }
+    var cs=camUpdate(dt,CAM.snap);CAM.snap=false;
+    camera.position.set(cs.x,cs.y,cs.z);
+    // olha ao longo de -direção: igual a olhar para o alvo em 3ª pessoa e contínuo até a 1ª pessoa
+    var cpp=Math.cos(cs.pitch);
+    camera.lookAt(cs.x-Math.sin(cs.yaw)*cpp,cs.y-Math.sin(cs.pitch),cs.z-Math.cos(cs.yaw)*cpp);
+    setAvatarFade(CAM.fade);
   }
+  if(CAM.aerial)setAvatarFade(1);
   updateLabels();
 
   // marcadores
@@ -849,7 +935,7 @@ function frame(now){
   var inf=renderer.info.render;
   var el2=startT===null?0:(now-startT)/1000;
   hud.innerHTML='<b>Mapa-base · Planta C v1.2</b><br>x '+P.x.toFixed(1)+' · z '+P.z.toFixed(1)+' · y '+P.y.toFixed(1)+'<br>Perto de: '+nearestLoc()+
-    '<br>Terreno: inclinação '+(slopeAt(P.x,P.z)*100).toFixed(0)+'% · '+(CAM.aerial?'vista aérea':(CAM.first?'1ª pessoa':'3ª pessoa'))+
+    '<br>Terreno: inclinação '+(slopeAt(P.x,P.z)*100).toFixed(0)+'% · '+(CAM.aerial?'vista aérea':(CAM.first?'1ª pessoa':('3ª pessoa'+(CAM.auto?' (câmera ajustada)':(CAM.allowed<CAM.dist-0.3?' (câmera aproximada)':'')))))+
     '<br>Cronômetro '+fmtT(el2)+' · andou '+walked.toFixed(0)+' u<br><span class="dim">'+fpsShown.toFixed(0)+' FPS · '+msShown.toFixed(1)+' ms · '+inf.calls+' chamadas · '+(inf.triangles/1000).toFixed(0)+' mil tri.</span>';
   drawMini();
 }
@@ -869,7 +955,7 @@ function spawn(){
   var m=MARKERS.filter(function(k){return k.id===id;})[0];
   var pt=m?[m.x,m.z]:[-119,-70];
   P.x=pt[0];P.z=pt[1];P.y=Hg(P.x,P.z);
-  P.face=Math.PI;CAM.yaw=0; // câmera olha para o norte (-z); avatar de frente para o norte
+  P.face=Math.PI;CAM.yaw=0;CAM.cy=0;CAM.cp=CAM.pitch;CAM.snap=true; // câmera olha para o norte (-z); avatar de frente para o norte
 }
 
 fetch(DATA_URL).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(function(d){
@@ -942,7 +1028,7 @@ function simulate(path,speed){
 window.__lab={
   get D(){return D;},P:P,CAM:CAM,MARKERS:MARKERS,GATES:GATES,BRIDGES:BRIDGES,COLLIDERS:COLLIDERS,
   Hg:Hg,Hv:Hv,slopeAt:slopeAt,canStand:canStand,riverDist:riverDist,inBridge:inBridge,solidHit:solidHit,
-  astar:astar,pull:pull,simulate:simulate,segWalkable:segWalkable,
+  astar:astar,pull:pull,camFree:camFree,camSearch:camSearch,camUpdate:camUpdate,OCC:OCC,occVisible:occVisible,simulate:simulate,segWalkable:segWalkable,
   get renderer(){return renderer;},get scene(){return scene;},get camera(){return camera;},world:world,
   WALK_SPEED:WALK_SPEED,RUN_SPEED:RUN_SPEED,
   route:function(from,to,speed){
