@@ -148,3 +148,13 @@ Servidor: `python -m http.server 8765` na raiz do repositório; página `http://
 
 ## Pendências
 Câmera em 3ª pessoa não colide com prédios (use `V` para 1ª pessoa); distribuição de árvores e quarteirões é decorativa; viagem rápida adiada; remapeamento do conteúdo (seção 4 da planta) não iniciado.
+
+
+## Câmera de 3ª pessoa — testes de 30/11/2026 (`map-lab.html`)
+Problema relatado: perto da Casa de Nikos (x≈-129, z≈-108) a câmera entrava nas construções e cobria a tela.
+- **Antes (câmera antiga, distância 9, inclinação padrão)**: em 268 posições caminháveis × 8 direções, a linha de visão até a câmera era cortada por obstáculo em 177 de 2 144 casos (8%), 67 deles graves (obstáculo a menos de 3 unidades). Na cidade densa (879 posições × 5 direções): 868 de 4 395 (20%), 321 graves.
+- **Depois**: os mesmos testes dão **0 casos obstruídos**. A câmera se ajustou automaticamente em 6% (amostra geral) e 14% (cidade densa) dos casos; distância menor que 2,6 em 20 de 4 395 (0,5%), mínimo 1,6 — Nikos nunca some (nenhum caso abaixo de 0,6, o limite em que ele esvanece).
+- **Pontos de risco** (12 direções cada): passagem dos Propileus, rampa, pontes, Dípilo, acessos norte e leste, teatro, Pnyx, olival, Academia — 0 obstruídos.
+- **Suavidade** (caminhada Casa→Ágora, 1 045 quadros a 60 q/s, câmera girando com Nikos): deslocamento da câmera por quadro 0,10 mediano, 0,21 máximo (Nikos anda 0,10 por quadro); sem saltos.
+- **Transição 1ª↔3ª**: distância 7,8 → 0 em ~0,7 s e 0,5 → 9 em ~2 s, contínua.
+- **Limites**: medido por cálculo, não por sensação de jogo nem em FPS (painel do navegador oculto); em vielas muito estreitas a câmera chega a ~1,6 unidade e Nikos ocupa boa parte da tela. Árvores não bloqueiam a câmera. As coordenadas exatas do relato (-129,3; -108,1) caem na faixa do rio junto à ponte da Panatenaica e não são caminháveis aqui; a região foi testada ao redor.

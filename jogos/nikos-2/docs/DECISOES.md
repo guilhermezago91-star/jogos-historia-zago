@@ -40,3 +40,6 @@ Em `data/planta-c-v1.2.json`, campo `lab_revisions`: LAB-001 (rua `teatro` passa
 
 ## D-013 — Sem viagem rápida nem teletransporte (30/11/2026)
 Cumpre a decisão 19 da planta. Único recurso de teste: `#inicio=<marcador>` na URL define o ponto de partida (ex.: `#inicio=agora`). A vista aérea (Tab) só move a câmera.
+
+## D-014 — Câmera do laboratório: colisão, ajuste automático e silhueta (30/11/2026)
+Aproveitado do Nikos original: raycast do olho até a câmera desejada, recuando com folga e suavizando (`jogos/nikos/index.html`, loop do jogo). Acrescentado só no `map-lab.html`: 5 raios (centro, lados, cima, baixo) contra as malhas simples e teste de altura contra o terreno; em lugar apertado a câmera primeiro sobe (até ~1,35 rad) e gira no máximo ~50° até achar visão livre; aproxima rápido e afasta devagar; Nikos ganha uma silhueta dourada que só aparece quando algo está na frente; a transição 1ª↔3ª pessoa é a mesma câmera com distância indo a zero (sem corte). Q/E giram a câmera. Não mexe na planta cartográfica nem no `index.html`.
