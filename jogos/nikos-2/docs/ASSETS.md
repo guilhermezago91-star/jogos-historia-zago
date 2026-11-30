@@ -35,3 +35,7 @@ Pendências de licença apontadas na auditoria, **não resolvidas** aqui: os pac
 ## Dependência entre as duas pastas
 
 Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as duas** versões. Qualquer reorganização de assets precisa atualizar `NIKOS2_ASSETS` e o `index.html` de `jogos/nikos/` no mesmo passo.
+
+## Pessoas animadas
+
+`modelos/pessoas/UAL1_leve.glb` (Universal Animation Library, Quaternius; licença em `modelos/pessoas/LICENCA-Quaternius.txt`) é lido da versão estável, sem cópia, por `js/personagens/animado.js`. O `UAL1_Standard.glb` (versão pesada) não é usado pelo Nikos 2.0. Nenhum asset novo.

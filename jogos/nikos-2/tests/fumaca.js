@@ -56,7 +56,7 @@ export async function rodar() {
   // colisões da casa: paredes bloqueiam, cômodos livres, portão aberto
   const livre = (lx, lz) => C.canStand(...local(lx, lz));
   ok('Paredes externas bloqueiam', !livre(0, -8) && !livre(0, 8) && !livre(-9, 0) && !livre(9, -5) && !livre(9, 5));
-  ok('Portão, pátio, cozinha e quartos livres', livre(9, 0) && livre(3, 1) && livre(2.6, -5.4) && livre(-6.5, -2) && livre(-6, 6));
+  ok('Portão, pátio, cozinha e quartos livres', livre(9, 0) && livre(3, 1) && livre(2.6, -5.4) && livre(-5.2, -1.5) && livre(-6, 6));
   ok('Mesa, fogareiro, colunas e pithos bloqueiam', !livre(4.5, -1.55) && !livre(5.4, -6.2) && !livre(-2.5, 2.9) && !livre(7.7, 4.2));
 
   // começar do zero
@@ -64,11 +64,30 @@ export async function rodar() {
   $('btComecar').click(); await sleep(50);
   ok('Missão começa na etapa 0', N().MIS.on && N().MIS.s === 0 && !P.locked);
 
+  // ---------- pessoas: família da casa e corpo animado (Quaternius) ----------
+  for (let i = 0; i < 400 && !N().PESSOAS.pronto; i++) await sleep(50);   // o GLB carrega em segundo plano
+  const PS = N().PESSOAS, { FAMILIA } = await import('../js/mundo/familia.js');
+  ok('Pessoas animadas: GLB carregou, sem erro', PS.pronto && !PS.erro && PS.animadas === PS.total && PS.total >= 17, PS);
+  ok('Família da casa: 8 pessoas (mãe, avó, filha, 2 crianças, menino, escravizada, cozinheira)', FAMILIA.length === 8 && ['mae', 'avo-fiando', 'filha', 'crianca', 'menino', 'escravizada', 'cozinheira'].every(id => FAMILIA.some(x => x.id === id)), FAMILIA.map(x => x.id));
+  if (!FAMILIA.every(x => x.f.man)) throw new Error('Pessoas animadas não ficaram prontas: ' + JSON.stringify(PS));
+  N().simular(2);
+  const pes = FAMILIA.map(({ id, f }) => { f.g.updateMatrixWorld(true); const bx = new THREE.Box3(); f.man.traverse(o => { if (o.isSkinnedMesh) { o.geometry.computeBoundingBox(); bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); return { id, pe: +(bx.min.y - CASA.y).toFixed(2), alt: +(bx.max.y - bx.min.y).toFixed(2), anim: f.cur }; });
+  ok('Família: pés no piso da casa e altura plausível', pes.every(x => x.pe >= .15 && x.pe <= .3 && x.alt > 1 && x.alt < 2.2), pes);
+  ok('Família: animações certas (sentada, agachada, em pé)', FAMILIA.every(({ id, f }) => f.cur === (/avo-fiando|escravizada/.test(id) ? 'Sitting_Idle_Loop' : id === 'crianca' ? 'Crouch_Idle_Loop' : 'Idle_Loop')), FAMILIA.map(x => x.f.cur));
+  { const mae = FAMILIA[0].f, q0 = mae.armBones[0][0].quaternion.clone(), t0 = mae.mixer.time; N().simular(40);
+    ok('Animação roda: mixer avança e a mãe mexe os braços tecendo', mae.mixer.time > t0 && q0.angleTo(mae.armBones[0][0].quaternion) > .01, [mae.mixer.time - t0, q0.angleTo(mae.armBones[0][0].quaternion)]); }
+  { const px = P.x, pz = P.z; P.x = CASA.x + 130; N().simular(3);   // longe de Nikos: a pessoa some e a animação para (sem custo)
+    const mae = FAMILIA[0].f, t0 = mae.mixer.time; N().simular(30);
+    ok('Pessoas longe (> 90 u) ficam ocultas e paradas', !mae.g.visible && mae.mixer.time === t0);
+    P.x = px; P.z = pz; N().simular(3); ok('Pessoas voltam ao chegar perto', mae.g.visible); }
+  { const L = (lx, lz) => C.canStand(...local(lx, lz));
+    ok('Colisões da família: mãe, tear, avó, menino, mó e cozinheira bloqueiam', !L(-5.75, .95) && !L(-5.75, 1.6) && !L(-7, -2.6) && !L(2.8, -2.4) && !L(4.6, 5) && !L(5.4, -5.2)); }
+
   // NIK-013: de frente contra a bacia redonda do pátio, Nikos desliza e passa (nas 4 direções); a parede reta continua parando
   {
     const bx = CASA.x + 0.5, bz = CASA.z + 0.1, falhas = [];
     for (const h of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
-      const q = { x: bx - Math.sin(h) * 3, z: bz - Math.cos(h) * 3 };
+      const q = { x: bx - Math.sin(h) * 1.8, z: bz - Math.cos(h) * 1.8 };   // perto da bacia: a família ocupa o pátio mais longe
       for (let i = 0; i < 100; i++) C.tryMove(q, Math.sin(h) * 0.1, Math.cos(h) * 0.1);
       const alem = (q.x - bx) * Math.sin(h) + (q.z - bz) * Math.cos(h);   // posição ao longo do rumo, a partir da bacia
       if (alem < 2) falhas.push({ h, alem: +alem.toFixed(2) });

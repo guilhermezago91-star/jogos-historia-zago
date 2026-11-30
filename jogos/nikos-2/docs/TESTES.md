@@ -305,3 +305,22 @@ Ambiente: painel de navegador do Claude, janela emulada **1366 × 768**, deviceP
 - **Custo de desenho** na casa, 1366 × 768, 30 × `render` + `gl.finish`: mediana 3,2 ms, p95 8 ms.
 - **FPS real: não medido.** Neste painel o `requestAnimationFrame` roda a ~0,3 por segundo mesmo com a aba "visível" (NIK-008), então qualquer número de FPS seria inválido. Precisa de uma aba de navegador comum, em equipamento da escola.
 - **Não testado:** teclado físico nesta rodada (as teclas foram simuladas pelo gancho `__nikos2`), notebook escolar, celular, GitHub Pages.
+
+## Família e personagens animados (30/11/2026)
+
+Ambiente: painel de navegador do Claude, janela emulada 1366 × 768, devicePixelRatio 1, UHD 620; `python -m http.server 8765`.
+
+- **Roteiro automático `tests/fumaca.js`: 81 de 81 passaram** (os 73 de antes + 8 novos: GLB carregou sem erro, 8 pessoas da família, pés no piso e altura, animações certas, mixer avança e a mãe mexe os braços, pessoas a mais de 90 u ocultas e paradas, colisões da família). Zero erros de JavaScript; câmera 2.080 quadros, 0 dentro de parede, 0 abaixo do chão. Dois testes antigos mudaram só o ponto de teste (a família agora ocupa o quarto oeste e o pátio sul); as posições da família são as do original.
+- **Custo de desenho** (NÃO é FPS real): `tests/custo.js`, mediana de 30 × `render` + `gl.finish`, 3 rodadas, mesma janela e mesmas poses, antes (só procedurais, sem família) e depois (família + 17 pessoas animadas):
+
+| Pose | antes (ms · chamadas) | depois (ms · chamadas) |
+|---|---|---|
+| casa, olhando o tear (oeste) | 2,2 · 54 | 5,0 · 93 |
+| casa, pátio e cozinha (leste) | 4,1 · 79 | 5,9 · 111 |
+| acrópole, sacerdotisa | 3,6 · 76 | 4,4 · 76 |
+| hermas, contador | 3,0 · 69 | 3,6 · 67 |
+
+  A subida na casa vem sobretudo do **conteúdo novo** (8 pessoas, 2 teares, mó: +39 e +32 chamadas); fora da casa a troca do corpo quase não muda as chamadas (acrópole 76 para 76; hermas 69 para 67) e custa 0,6 a 0,8 ms. Pior caso medido: 5,9 ms de desenho. Lógica por quadro (animações, câmera, colisão) na casa: 1,9 ms; mais longe, 0,8 ms. Nada que exija mudança. A medição tem ruído de cerca de 1 ms entre rodadas.
+- **FPS real: não medido** (o `requestAnimationFrame` deste painel roda a menos de 1 quadro por segundo, NIK-008). Pelo mesmo motivo, a troca dos corpos usa `setTimeout` em vez de `requestAnimationFrame`.
+- **Conferido em tela:** família na casa (pátio, crianças agachadas, moleira sentada, avô e menino) e a sacerdotisa com corpo animado e véu preso à cabeça durante a conversa.
+- **Não testado:** teclado físico, notebook escolar, celular, GitHub Pages, falha real do GLB (o código cai nas figuras procedurais, mas a falha não foi provocada).

@@ -17,6 +17,13 @@ export function criarNpc(scene, o, x, z, olhar) {
   return f;
 }
 
+// pessoa já criada (a família da casa): segue a mesma regra de distância; f.tarefa(t) mexe nos braços (tecer, fiar...)
+export function registrarNpc(f) { NPCS.push(f); }
+
 export function atualizarNpcs(dt) {
-  for (const f of NPCS) { f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < LONGE; if (f.g.visible) f.anim(dt, 0); }
+  const t = performance.now() / 1000;
+  for (const f of NPCS) {
+    f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < LONGE;
+    if (f.g.visible) { f.anim(dt, 0); if (f.tarefa) f.tarefa(t); }   // a tarefa vem depois: o corpo procedural zeraria os braços
+  }
 }

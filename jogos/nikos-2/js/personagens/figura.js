@@ -51,27 +51,30 @@ function geos() {
   return FG;
 }
 
+export const FIGURAS = [];   // pessoas (menos Nikos), para animado.js trocar o corpo
+
 export function criarFigura(o = {}) {
   const F = geos(), P = o.proprio, g = new THREE.Group();
-  const skin = fm(o.skin ?? SKIN[Math.floor(Math.random() * SKIN.length)], 'skin', P);
+  const skinHex = o.skin ?? SKIN[Math.floor(Math.random() * SKIN.length)], skin = fm(skinHex, 'skin', P);
+  const oldBody = [], bodyItems = [], headItems = [];   // peças que a versão animada (animado.js) troca ou prende aos ossos
   const tun = fm(o.tunic ?? 0xe9e1cf, 'cloth', P);
   const hairM = fm(o.hair ?? 0x2e2018, 'hair', P);
   const part = (geo, mat, x, y, z, par = g) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); par.add(m); return m; };
-  const legs = [-.095, .095].map(x => { const l = new THREE.Group(); l.position.set(x, .92, 0); g.add(l); part(F.leg, skin, 0, 0, 0, l); return l; });
-  part(o.dress ? F.dress : o.short ? F.short : F.tunic, tun, 0, 0, 0);
-  part(F.head, skin, 0, 0, 0);
-  part(F.hair, hairM, 0, 1.725, -.012).scale.set(.96, 1.08, 1.08);
+  const legs = [-.095, .095].map(x => { const l = new THREE.Group(); l.position.set(x, .92, 0); g.add(l); oldBody.push(part(F.leg, skin, 0, 0, 0, l)); return l; });
+  bodyItems.push(part(o.dress ? F.dress : o.short ? F.short : F.tunic, tun, 0, 0, 0));
+  oldBody.push(part(F.head, skin, 0, 0, 0));
+  const hair = part(F.hair, hairM, 0, 1.725, -.012); hair.scale.set(.96, 1.08, 1.08); headItems.push(hair);
   const armMat = o.veil ? fm(o.veil, 'cloth', P) : skin;
-  const arms = [-.205, .205].map(x => { const a = new THREE.Group(); a.position.set(x, 1.46, 0); a.rotation.z = x < 0 ? -.07 : .07; g.add(a); part(F.arm, armMat, 0, 0, 0, a); return a; });
+  const arms = [-.205, .205].map(x => { const a = new THREE.Group(); a.position.set(x, 1.46, 0); a.rotation.z = x < 0 ? -.07 : .07; g.add(a); oldBody.push(part(F.arm, armMat, 0, 0, 0, a)); return a; });
   if (o.himation) {
     const hm = fm(o.himation, 'ds', P);
-    part(F.mantle, hm, 0, 0, 0).rotation.z = -.05;
-    part(F.sash, hm, -.06, 1.27, .15).rotation.z = -.62;
+    const mt = part(F.mantle, hm, 0, 0, 0); mt.rotation.z = -.05;
+    const sh = part(F.sash, hm, -.06, 1.27, .15); sh.rotation.z = -.62; bodyItems.push(mt, sh);
   }
-  if (o.veil) { const vm = fm(o.veil, 'ds', P); part(F.hood, vm, 0, 1.71, -.018).scale.set(1, 1.17, 1.12); part(F.veil, vm, 0, 0, 0); }
-  if (o.beard) part(F.beard, hairM, 0, 1.625, .05).scale.set(1.15, 1.25, .95);
+  if (o.veil) { const vm = fm(o.veil, 'ds', P); const hd = part(F.hood, vm, 0, 1.71, -.018); hd.scale.set(1, 1.17, 1.12); headItems.push(hd); bodyItems.push(part(F.veil, vm, 0, 0, 0)); }
+  if (o.beard) { const b = part(F.beard, hairM, 0, 1.625, .05); b.scale.set(1.15, 1.25, .95); headItems.push(b); }
   if (o.dress) legs.forEach(l => { l.visible = false; });
-  const f = { g, legs, arms, phase: 0, gesture: 0 };
+  const f = { g, legs, arms, phase: 0, gesture: 0, raise: 0, raiseT: 0, skinHex, oldBody, bodyItems, headItems, proprio: !!P };
   // speed em unidades/s; parado (0) volta os braços e as pernas aos poucos
   f.anim = (dt, speed) => {
     f.phase += dt * speed * 2.2;
@@ -80,5 +83,6 @@ export function criarFigura(o = {}) {
     const gest = f.gesture ? (-1.0 + Math.sin(performance.now() / 300 + f.gesture) * .3) : 0;
     arms[1].rotation.x = sw * .6 + gest;
   };
+  if (!P) FIGURAS.push(f);
   return f;
 }

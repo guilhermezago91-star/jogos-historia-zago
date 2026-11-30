@@ -56,3 +56,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - NIK-017: painel mostra a distância até o destino e lembra da tecla C quando longe (`js/ui/hud.js`, `js/missao/missao.js`, `jogo.html`).
 - `tests/fumaca.js`: de 68 para 73 verificações (bacia, parede reta, quadro de texto na casa, na cozinha e no Partenon).
 - Documentação: BUGS, DECISOES (D-029), ARQUITETURA, TESTES, CLAUDE.md e AGENTS.md.
+
+## 2.0-modular — família e personagens animados (30/11/2026, branch `nikos-2-modular`)
+
+- Família da Casa de Nikos (`js/mundo/familia.js`): mãe, avó, filha, duas crianças, menino, moleira e cozinheira, com teares, roca, mó e astrágalos.
+- Corpos animados Quaternius (`js/personagens/animado.js`) em 17 pessoas; `SkeletonUtils.js` incluído em `jogo.html`.
+- `figura.js` guarda as peças de cada figura (`FIGURAS`); `npcs.js` ganhou `registrarNpc` e `f.tarefa`; `casa-nikos.js` chama a família.
+- Testes: `tests/fumaca.js` de 73 para 81; novo `tests/custo.js` (custo de desenho antes e depois).
+- Documentação: D-030, ARQUITETURA, ROADMAP, TESTES, ASSETS.

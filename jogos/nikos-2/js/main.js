@@ -15,6 +15,7 @@ import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
 import { CAM, ligarMouse, atualizarCamera, alternarPrimeiraPessoa, reiniciarCamera, camFree } from './jogador/camera.js';
 import { criarNikos, atualizarNikos } from './jogador/nikos.js';
 import { atualizarNpcs } from './personagens/npcs.js';
+import { animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro } from './ui/hud.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa } from './ui/minimapa.js';
@@ -108,6 +109,7 @@ async function iniciar() {
   posicionarNoPortao();
   $('carregando').hidden = true;
   telaInicial();
+  animarPessoas();   // troca o corpo das pessoas por esqueletos animados, aos poucos; sem o GLB, ficam procedurais
   requestAnimationFrame(t => { last = t; quadro(t); });
   if (TESTE) expor();
 }
@@ -115,7 +117,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    P, CAM, MIS, CASA, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
