@@ -145,9 +145,29 @@ export async function rodar() {
     }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
-    const inst = []; N().scene.traverse(o => { if (o.isInstancedMesh && o.count <= 4) { const m = new THREE.Matrix4(); o.getMatrixAt(0, m); inst.push(new THREE.Vector3().setFromMatrixPosition(m)); } });
-    const perto = (x, z, r) => inst.some(v => Math.hypot(v.x - x, v.z - z) < r);
-    ok('Cerâmico: as 4 casas das fachadas carregadas', [[-129.65, -46], [-130.25, -39.5], [-160.15, -46], [-159.15, -39.5]].every(([x, z]) => perto(x, z, 2.5)));
+    // casas do 0 A.D. nos lotes recortados (D-035)
+    {
+      const { LOTES, CASAS } = await import('../js/mundo/ceramico.js');
+      for (let i = 0; i < 200 && LOTES.casas.length < 4; i++) await sleep(50);
+      const dentro = []; LOTES.casas.forEach(c => { for (let a = -.98; a <= .98; a += .245) for (let b = -.98; b <= .98; b += .245) D.urban_blocks.forEach(bl => { if (pointInPoly(c.x + a * c.hx, c.z + b * c.hz, bl.polygon)) dentro.push(c.k + '/' + bl.id); }); });
+      ok('Casas: as 4 casas inteiras, fora dos quarteirões (lotes recortados na Planta C v1.3)', LOTES.casas.length === 4 && dentro.length === 0, [LOTES.casas.length, [...new Set(dentro)]]);
+      // a porta do modelo (eixo local) girada pela casa tem de apontar para a praça; na frente da casa dá para andar
+      const portaPraca = LOTES.casas.every(c => { const a = Math.atan2(c.porta[0], c.porta[1]) + c.ry; return Math.sin(a) * c.f[0] + Math.cos(a) * c.f[1] > .99; });
+      const frenteLivre = LOTES.casas.every(c => C.canStand(c.x + c.f[0] * (c.hx + 1), c.z));   // as frentes olham para leste ou oeste
+      ok('Casas: porta virada para a praça e frente livre para andar', portaPraca && frenteLivre, [portaPraca, frenteLivre]);
+      ok('Casas: cada casa bloqueia por inteiro (colisão do tamanho da casa)', LOTES.casas.every(c => [[0, 0], [.9, .9], [-.9, .9], [.9, -.9], [-.9, -.9]].every(([a, b]) => C.solidHit(c.x + a * c.hx, c.z + b * c.hz, .01))));
+      const salvoP = [P.x, P.z];
+      P.x = -145; P.z = -43; N().simular(2); const pertoOk = CASAS.length > 0 && CASAS.every(m => m.visible) && !LOTES.blocos.visible;
+      P.x = -145; P.z = -110; N().simular(2); const longeOk = CASAS.every(m => !m.visible) && LOTES.blocos.visible;
+      P.x = salvoP[0]; P.z = salvoP[1]; N().simular(2);
+      ok('Casas: perto aparecem as casas; longe, blocos simples no lugar (sem buraco no quarteirão)', pertoOk && longeOk, [pertoOk, longeOk]);
+      // a pé pela frente das quatro casas, com a câmera vigiada
+      const pf = c => [c.x + c.f[0] * (c.hx + 1.2), c.z];
+      const [cA, cC, cB, cD] = ['houseA', 'houseC', 'houseB', 'houseD'].map(k => LOTES.casas.find(c => c.k === k));
+      P.x = pf(cA)[0]; P.z = pf(cA)[1]; N().CAM.snap = true; N().simular(5);
+      const rota = [pf(cC), [-145, -37], pf(cD), pf(cB), [-145, -50]].map(([x, z]) => andarAte(x, z, .8, cam).ok);
+      ok('Casas: a pé pela frente das quatro casas (câmera vigiada)', rota.every(Boolean), rota);
+    }
     const vasos = CERAMICO.vasos;
     ok('Cerâmico: vasos da prateleira fundidos em poucas malhas (8 peças, de ~55 para no máximo 8 chamadas)', vasos.children.length >= 1 && vasos.children.length <= 8 && vasos.children.every(m => m.isMesh), vasos.children.length);
     ok('Cerâmico: mestre e menino com corpo animado, sentados', [CERAMICO.mestre, CERAMICO.pintor].every(f => f.man && /Sitting/.test(f.cur)), [CERAMICO.mestre.cur, CERAMICO.pintor.cur]);

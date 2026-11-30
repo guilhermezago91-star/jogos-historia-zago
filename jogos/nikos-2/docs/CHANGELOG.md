@@ -91,3 +91,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/ceramico.js`: colisão por objeto no lugar do telheiro inteiro (postes, torno, mestre, menino, ânfora, argila, prateleira, lenha, forno); telhado à parte, translúcido com Nikos embaixo.
 - Testes: `tests/fumaca.js` de 117 para 119 (o teste antigo do telheiro vira 3: objetos bloqueiam; áreas abertas livres; caminhada sob o telheiro com câmera vigiada e telhado translúcido).
 - Documentação: D-034, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
+
+## 2.0-modular — Casas do Cerâmico em lotes (30/11/2026, branch `nikos-2-modular`)
+
+- `data/planta-c-v1.3.json`: dois lotes de 7 × 7 recortados em `block_042` e em `block_043`, de frente para a praça das Oficinas.
+- `js/mundo/ceramico.js`: casas inteiras nos lotes, porta virada para a praça, colisão e caixa da câmera por casa, blocos simples no lugar quando longe (35 u).
+- Testes: `tests/fumaca.js` de 119 para 123 (o teste antigo das casas vira 5).
+- Documentação: D-035, TESTES, ARQUITETURA, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.

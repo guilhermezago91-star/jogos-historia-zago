@@ -33,8 +33,9 @@ const local = (x, z) => {
 
 // as casas só são desenhadas perto de Nikos (a praça das Oficinas); o telhado da oficina fica translúcido com Nikos embaixo
 export function atualizarCeramico() {
-  const perto = Math.hypot(P.x + 145, P.z + 43) < 38;
+  const perto = CASAS.length > 0 && Math.hypot(P.x + 145, P.z + 43) < PERTO_CASAS;
   for (const m of CASAS) if (m.visible !== perto) m.visible = perto;
+  if (LOTES.blocos && LOTES.blocos.visible === perto) LOTES.blocos.visible = !perto;
   const t = CERAMICO.telhado; if (!t) return;
   const [lx, lz] = local(P.x, P.z), embaixo = Math.abs(lx) < 3.6 && Math.abs(lz) < 2.6;
   const mt = t.material, alvo = embaixo ? .25 : 1;
@@ -116,22 +117,42 @@ export function construirCeramico(scene) {
   return CERAMICO;
 }
 
-// Casas do 0 A.D. (o mesmo kit do original, "casas.glb") nas fachadas dos dois quarteirões que dão para a praça das Oficinas.
-// Os quarteirões da Planta C continuam sendo os envelopes (colisão e volume); a casa fica encostada na rua, com o fundo dentro do
-// envelope, só como fachada: não há interior. {x, z} = ponto da fachada; [fx, fz] = para onde a porta olha.
+// Casas do 0 A.D. (o mesmo kit do original, "casas.glb") em quatro lotes de 7 × 7 recortados nos quarteirões 042 e 043, de frente
+// para a praça das Oficinas (D-035, Planta C v1.3). Só fachada: não há interior. {x, z} = meio da fachada; f = para onde a frente
+// olha (a praça); porta = lado do modelo onde fica a porta (eixo local, conferido numa prancha das 4 casas pelos 4 lados).
+// Longe de Nikos, cada casa troca por um bloco simples do tamanho do lote (todos numa malha só): sem buraco no quarteirão.
+const LOTE = 7, FUNDO = 6.6, PERTO_CASAS = 35, COR_LOTE = 0xbf9b77;   // 35 u: da porta da casa de Nikos (41 u) ficam os blocos
 const FACHADAS = [
-  { x: -133.2, z: -46.0, f: [-1, 0], k: 'houseA' }, { x: -133.8, z: -39.5, f: [-1, 0], k: 'houseC' },
-  { x: -156.6, z: -46.0, f: [1, 0], k: 'houseB' }, { x: -155.6, z: -39.5, f: [1, 0], k: 'houseD' }
+  { x: -133.6, z: -46.5, f: [-1, 0], k: 'houseA', porta: [-1, 0] }, { x: -133.6, z: -39.5, f: [-1, 0], k: 'houseC', porta: [0, 1] },
+  { x: -155.8, z: -46.5, f: [1, 0], k: 'houseB', porta: [0, -1] }, { x: -155.8, z: -39.5, f: [1, 0], k: 'houseD', porta: [-1, 0] }
 ];
-const CASAS = [];   // malhas instanciadas das casas (ficam ocultas longe: cada uma é uma chamada de desenho)
-async function construirFachadas(scene) {
-  try {
-    const g = await carregarGLB('0ad/casas.glb'), LADO = 7.5;
+export const CASAS = [];         // malhas instanciadas das casas (só perto: cada uma é uma chamada de desenho)
+export const LOTES = { blocos: null, casas: [] };   // blocos de longe; {x, z, hx, hz, ry} de cada casa colocada
+function construirFachadas(scene) {
+  const B = new Batch();
+  for (const c of FACHADAS) { const x = c.x - c.f[0] * FUNDO / 2, z = c.z - c.f[1] * FUNDO / 2; B.box(x, groundY(x, z) - .3, z, Math.abs(c.f[0]) ? FUNDO : LOTE - .4, 4.5, Math.abs(c.f[0]) ? LOTE - .4 : FUNDO, 0, COR_LOTE); }
+  LOTES.blocos = B.mesh(); scene.add(LOTES.blocos);
+  const solido = (x, z, hx, hz) => addOBB(x, z, hx, hz, 0, 'casa');
+  carregarGLB('0ad/casas.glb').then(g => {
+    const occ = new Batch();
     for (const k of [...new Set(FACHADAS.map(c => c.k))]) {
-      const kit = criarKit(g, k, true), sc = LADO / Math.max(kit.size.x, kit.size.z);
-      CASAS.push(...instanciarKit(kit, FACHADAS.filter(c => c.k === k).map(c => matriz(c.x - c.f[0] * (LADO / 2 - .2), groundY(c.x, c.z), c.z - c.f[1] * (LADO / 2 - .2), Math.atan2(c.f[0], c.f[1]), sc, sc, sc)), scene));
+      const kit = criarKit(g, k, true), sc = FUNDO / Math.max(kit.size.x, kit.size.z), mats = [];
+      for (const c of FACHADAS.filter(c => c.k === k)) {
+        const ry = Math.atan2(c.f[0], c.f[1]) - Math.atan2(c.porta[0], c.porta[1]);
+        const portaEmX = Math.abs(c.porta[0]) > 0, fundo = (portaEmX ? kit.size.x : kit.size.z) * sc, largura = (portaEmX ? kit.size.z : kit.size.x) * sc;
+        const x = c.x - c.f[0] * fundo / 2, z = c.z - c.f[1] * fundo / 2, y = groundY(x, z);
+        const hx = (Math.abs(c.f[0]) ? fundo : largura) / 2, hz = (Math.abs(c.f[0]) ? largura : fundo) / 2;
+        mats.push(matriz(x, y, z, ry, sc, sc, sc)); solido(x, z, hx, hz); LOTES.casas.push({ x, z, hx, hz, ry, k, f: c.f, porta: c.porta });
+        occ.box(x, y, z, hx * 2 + .1, kit.size.y * sc * .9, hz * 2 + .1, 0, 0);   // um pouco maior que a colisão: a câmera não para na folga
+      }
+      CASAS.push(...instanciarKit(kit, mats, scene));
     }
-  } catch (e) { console.warn('Casas do Cerâmico não carregadas:', e && e.message); }
+    const m = occ.mesh(); m.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(m); OCLUSORES.push(m);   // a câmera não entra nas casas
+    CASAS.forEach(im => { im.visible = false; });
+  }).catch(e => {   // sem o modelo, os blocos simples ficam para sempre, com colisão do lote
+    console.warn('Casas do Cerâmico não carregadas:', e && e.message);
+    for (const c of FACHADAS) solido(c.x - c.f[0] * FUNDO / 2, c.z - c.f[1] * FUNDO / 2, (Math.abs(c.f[0]) ? FUNDO : LOTE - .4) / 2, (Math.abs(c.f[0]) ? LOTE - .4 : FUNDO) / 2);
+  });
 }
 
 // Dípilo como portão de pátio (D-033, Planta C v1.3, campo gates.dipylon.court): o vão da muralha é a boca do pátio, com as
