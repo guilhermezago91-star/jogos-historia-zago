@@ -33,4 +33,4 @@ Interface e CSS 1–311 · dados/base64 embutidos 316–874 · melhorias gráfic
 
 ## Documentos
 
-`docs/ARQUITETURA.md` (comece aqui) · `README.md` · `AGENTS.md` · `docs/` (ROADMAP, DECISOES, TESTES, BUGS, CHANGELOG, ASSETS, AUDITORIA-FASE-01, HANDOFF-FASE-03).
+`docs/ARQUITETURA.md` (comece aqui) · `README.md` · `AGENTS.md` · `docs/` (ROADMAP, DECISOES, TESTES, BUGS, CHANGELOG, ASSETS, AUDITORIA-FASE-01, HANDOFF-FASE-03, HANDOFF-CERAMICO).

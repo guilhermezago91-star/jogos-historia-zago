@@ -1,0 +1,71 @@
+# Passagem: auditoria e correções do Cerâmico (Nikos 2.0)
+
+Autor e data: Claude Code (Opus 5.5), 2026-11-30
+Destinatário: próximo agente que trabalhar no Nikos 2.0 (protótipo modular)
+Tarefa: retomar o Nikos 2.0 depois da auditoria do Cerâmico; próximos passos na seção 6
+Autorização: pedidos do professor nesta conversa (30/11/2026): auditar o commit ae18d4a; aprovar a proposta do Dípilo; "pode implementar"; corrigir a colisão da oficina, as casas e o custo da oficina; "deixar como está" sobre as pessoas da oficina. **Nada foi enviado ao GitHub: push só com "pode subir" do professor.**
+Status: concluída (as 4 correções); conteúdo pendente listado na seção 6
+
+## 1. Onde está
+
+- Repositório `jogos-historia-zago`, branch **`nikos-2-modular`**, só commits locais (sem push).
+- Protótipo: `jogos/nikos-2/jogo.html` + `js/`. Versão estável `jogos/nikos/` intocada (`git diff --stat e50a94a -- jogos/nikos` vazio).
+- Teste: servidor na raiz (`python -m http.server 8765`), abrir `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste` **numa página recém-carregada** e, no console, `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → **125 de 125** em janela de 1366 × 768. Em janela pequena, o NIK-014 falha por poucos pixels (antigo, não é do Cerâmico).
+- Cuidados com o teste: navegar para a mesma URL com `#teste` **não recarrega** a página (a atividade do vaso já feita quebra o roteiro); o navegador pode guardar os módulos `.js` antigos em cache: forçar com `fetch(arquivo, {cache: 'reload'})` antes de recarregar.
+
+## 2. Commits desta passagem (em ordem)
+
+| Commit | Assunto | Decisão |
+|---|---|---|
+| `21a0b0e` | Dípilo como portão de pátio; Planta C v1.3 | D-033 |
+| `6e93ac9` | Colisão da oficina por objeto; telhado translúcido com Nikos embaixo | D-034 |
+| `23a4183` | Casas do Cerâmico inteiras em lotes, porta para a praça | D-035 |
+| `0d8a01a` | Custo da oficina por distância | D-036 |
+| `c278fe3` | D-036: professor decidiu manter o mestre e o menino visíveis até 90 u | D-036 |
+
+Base: `ae18d4a` (Fase 6.2, Cerâmico, feita por outra conversa e auditada aqui).
+
+## 3. O que mudou, por assunto
+
+**Planta C v1.3** (`data/planta-c-v1.3.json`; `js/config.js` aponta para ela; o `map-lab.html` continua na v1.2, intacta). Mudanças locais, registradas em `lab_revisions` (PC-1.3 e PC-1.3b):
+- `gates.dipylon.width` 10 → 11 e campo novo `court` (medidas do pátio);
+- `block_009` removido (ocupava o pátio);
+- `roads.panatenaica` com dois pontos novos, (-149,9; -118,1) e (-136; -114,4): a ponte sobre o Erídano não mudou;
+- `block_042` e `block_043` com recorte de dois lotes de 7 × 7 cada, de frente para a praça das Oficinas (z de -50 a -36).
+
+**Dípilo** (`js/mundo/ceramico.js`, `construirDipilo`, export `DIPILO`): pátio de 11 × 9,5 recuado para dentro da muralha, muros laterais, muro do fundo com duas passagens de 3 u e pilar de 1,2, verga, duas torres internas, portas de duas folhas abertas para a cidade. Uma malha só (1 chamada de desenho), colisão em cada peça, na lista de oclusores da câmera. O modelo `gate` do 0 A.D. saiu (deixava Nikos entrar nas torres de pedra). As torres externas são as que `cidade.js` já põe no vão.
+
+**Oficina, colisão** (`ceramico.js`): no lugar do bloco do telheiro inteiro, colisão em postes, torno, mestre, menino, ânfora, argila, prateleira, lenha (antes atravessável) e forno. Nikos anda sob o telheiro. O telhado virou malha à parte (`CERAMICO.telhado`) que fica translúcida (0,25) com Nikos embaixo.
+
+**Casas** (`ceramico.js`, `FACHADAS`, exports `CASAS` e `LOTES`): quatro casas do `0ad/casas.glb` inteiras nos lotes, com 6,6 u no lado maior. O lado da porta de cada modelo foi conferido numa prancha (A e D: lado −x do modelo; B: −z; C: +z) e a casa é girada para a porta olhar para a praça. Colisão por casa e caixa invisível um pouco maior para a câmera. Perto (menos de 35 u do centro da praça) aparecem as casas (24 chamadas); longe, blocos simples do tamanho dos lotes (1 chamada), para não ficar buraco. Se o GLB falhar, ficam os blocos com colisão.
+
+**Custo da oficina** (`motor/assets.js` e `ceramico.js`): `fundirMalhas` junta materiais de cor lisa numa malha com a cor por vértice (vasos 6 → 3 chamadas; dourado e fogo à parte; aparência igual em comparação lado a lado). A mais de 30 u somem vasos, torno e argila; a mais de 90 u some a oficina inteira. Os corpos animados do mestre e do menino passam a ser cortados fora da tela (esfera de corte 1,6 vez maior, marcada em `geometry.userData.esferaFolgada`; os outros corpos animados do jogo não mudaram).
+
+**Testes** (`tests/fumaca.js`): de 112 para 125. Saíram os testes que só olhavam pontos livres ou posições de instâncias; entraram testes de: toda pedra do Dípilo bloqueia (grade de 0,5 u), passagens e pátio livres, distância ao rio, nenhum quarteirão sobre o pátio, caminhada pelas duas portas; cada objeto da oficina bloqueia, áreas abertas livres, caminhada sob o telheiro, telhado translúcido; casas fora dos quarteirões, porta para a praça, colisão inteira, troca perto/longe, caminhada pela frente das casas; vasos em 3 malhas; oficina por distância; corpos cortados fora da tela. `tests/custo.js`: a pose do Dípilo foi para dentro do pátio (não se compara com a pose antiga).
+
+## 4. Números (1366 × 768, painel do Claude; tempos sem conclusão, FPS real não medido)
+
+- `tests/fumaca.js`: 125 de 125; zero erros de JavaScript; câmera 4.241 quadros, 0 dentro de parede, 0 abaixo do chão.
+- Custo da oficina (mesma cena com e sem ela): rua da casa de Nikos 20 → 12; fora da tela 4 → 0; praça 20 → 17; Acrópole → 0.
+- `tests/custo.js` final: casa/tear 95; casa/cozinha 111; acrópole 76; hermas 67; praça das Oficinas 192; pátio do Dípilo 190; ruas das casas 181 chamadas.
+- A meta da auditoria para a oficina vista da casa (no máximo +5) **não foi atingida** (+12: são as duas pessoas). O professor decidiu manter assim (D-036).
+
+## 5. História do Dípilo (para textos futuros)
+
+- **Evidência:** portão de pátio já na fase de Temístocles (478 a.C.), quatro torres escavadas; muro externo de proteção diante da torre oeste na 2ª metade do séc. V; reconstrução toda em pedra 307–304 a.C. (Theocharaki 2011, *Hesperia* 80: https://www.ascsa.edu.gr/uploads/media/hesperia/hesp.80.1.0071.pdf). Banho diante do Dípilo no fim do séc. V (Stroszeck, DAI eForschungsberichte 2014: https://publications.dainst.org/journals/efb/article/view/1749).
+- **Fonte secundária, a conferir** (https://en.wikipedia.org/wiki/Dipylon, citando Knigge 1988): pátio recuado para dentro, portas no lado da cidade, lado a lado; c. 1.800 m²; pátio de cerca de 22 × 41 m; nome "Dípilo" só no séc. III a.C., antes "Portas Triásias".
+- **Hipótese no jogo:** pilar entre as passagens em 415 a.C.; torres internas ao lado das portas; medidas comprimidas (adaptação de escala).
+- **O original (`index.html`) está errado para 415 a.C.:** dois portões um atrás do outro com o pátio para fora é a forma do fim do período helenístico; o texto do lugar repete isso.
+
+## 6. Próximos passos (nenhum começado)
+
+1. **Decisão do professor:** nome e texto do lugar do Dípilo (Portas Triásias × Dípilo; o texto do original descreve a forma tardia).
+2. **Teste humano:** FPS real em notebook da escola; andar sob o telheiro e pelo pátio com o teclado de verdade; sensação do minijogo do torno.
+3. **Conteúdo da oficina** (achados da auditoria, não corrigidos): o mestre "põe na prateleira", mas o vaso aparece no torno e o aviso diz "secando no torno"; "Agora Nikos tem mais dinheiro" afirma um dinheiro que o jogo não guarda (pagamento só narrado); os modelos usados para hídria (`Amphora_Lidded`) e kílix (`Bowl_1`) não têm essas formas; prateleiras sem pés, mestre e menino sentados no ar, vaso feito não gira com o torno.
+4. **Teste:** o roteiro ainda quebra se rodar duas vezes na mesma página (atividade do vaso já feita); dar um jeito de rearmar ou pular.
+5. **Risco latente:** `corrigirMateriais` (`assets.js`) muda materiais do GLB guardado em cache; se outro módulo usar `colocarGLB` no `classical-pottery-set.glb`, a cor vai depender da ordem de carga (hoje ninguém mais usa).
+6. **Escopo pendente:** casas e oficinas nos outros quarteirões do Cerâmico; muro externo de proteção e fosso do Dípilo; jantar da família; a Ágora (Fase 6.1) continua sem migração.
+
+## 7. Documentos atualizados
+
+`docs/DECISOES.md` (D-033 a D-036), `docs/CHANGELOG.md`, `docs/TESTES.md`, `docs/ARQUITETURA.md`, `docs/ASSETS.md`, `docs/ROADMAP.md`, `docs/HANDOFF-FASE-05.md`, `CLAUDE.md` e `AGENTS.md` desta pasta (contagem de testes e Planta C v1.3).
