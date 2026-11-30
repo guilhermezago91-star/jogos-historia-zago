@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Atenas, 415 a.C.</title>
+<meta name="robots" content="noindex">
+<title>Atenas, 415 a.C. — Nikos 2.0 (experimental)</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Marcellus&display=swap">
@@ -307,6 +308,7 @@ body:has(#clock:not([hidden])) #toolsBar,body:has(#tally:not([hidden])) #toolsBa
 
 <div id="start"><div class="box panel"><div class="meander"></div><div id="intro"></div></div></div>
 
+<script>/* Nikos 2.0: raiz dos assets compartilhados (somente leitura) da versao estavel */var NIKOS2_ASSETS="../nikos/";</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -878,7 +880,7 @@ window.ATENAS_ASSETS={
 (function(){
  'use strict';
  const QUALITY_LABEL={auto:'Automático',leve:'Leve',equilibrado:'Equilibrado',alto:'Alto'};
- const assetURL=path=>(window.ATENAS_ASSETS&&window.ATENAS_ASSETS[path])||path;
+ const assetURL=path=>(window.ATENAS_ASSETS&&window.ATENAS_ASSETS[path])||(NIKOS2_ASSETS+path);
  function init(ctx){
   const {THREE:T,scene,renderer,sun,hemi,H,HOUSE,PNYX,BEMA,makeFigure,statics,addCollider,P,toast}=ctx;
   const $=id=>document.getElementById(id);
@@ -1075,7 +1077,7 @@ window.ATENAS_ASSETS={
    else if(soundOn)audioNames.forEach(n=>audio[n].play().catch(()=>{}));
   });
 
-  let requested='auto';try{const q=localStorage.getItem('atenas-qualidade');if(QUALITY_LABEL[q])requested=q;}catch(_e){}
+  let requested='auto';try{const q=localStorage.getItem('atenas-nikos2-qualidade');if(QUALITY_LABEL[q])requested=q;}catch(_e){}
   function effective(){
    if(requested!=='auto')return requested;
    const touch=matchMedia('(pointer:coarse)').matches,mem=navigator.deviceMemory||4;
@@ -1092,7 +1094,7 @@ window.ATENAS_ASSETS={
   }
   const qualityButton=$('qualityBtn');if(qualityButton)qualityButton.onclick=()=>{
    const arr=['auto','leve','equilibrado','alto'];requested=arr[(arr.indexOf(requested)+1)%arr.length];
-   try{localStorage.setItem('atenas-qualidade',requested);}catch(_e){}
+   try{localStorage.setItem('atenas-nikos2-qualidade',requested);}catch(_e){}
    apply();if(toast)toast('Qualidade gráfica: '+QUALITY_LABEL[effective()]+'.');
   };
   apply();
@@ -2864,8 +2866,8 @@ function hideDlg(){$('dlg').hidden=true;stopSay();if(GUIDE_MODE&&GUIDE.active)re
 function spkBtn(getHtml,who){const e=document.createElement('button');e.className='ghost spk';e.textContent='🔊';e.title='Ouvir este texto';e.setAttribute('aria-label','Ouvir este texto');e.onclick=()=>say(getHtml(),who,true);return e;}
 $('voiceBtn').onclick=()=>{VOICE.on=!VOICE.on;const b=$('voiceBtn');b.textContent=VOICE.on?'🔊 Vozes: ligadas':'🔊 Vozes: desligadas';b.setAttribute('aria-pressed',String(VOICE.on));
   if(!VOICE.on)stopSay();else if(!('speechSynthesis' in window)){b.textContent='🔊 Vozes: não disponíveis neste navegador';VOICE.on=false;}
-  else say('Vozes ligadas. Agora os quadros e as pessoas falam.','narrador',true);try{localStorage.setItem('nikosVoz',VOICE.on?'1':'0');}catch(e){}};
-try{if(localStorage.getItem('nikosVoz')==='1'&&'speechSynthesis' in window){VOICE.on=true;$('voiceBtn').textContent='🔊 Vozes: ligadas';$('voiceBtn').setAttribute('aria-pressed','true');}}catch(e){}
+  else say('Vozes ligadas. Agora os quadros e as pessoas falam.','narrador',true);try{localStorage.setItem('nikos2Voz',VOICE.on?'1':'0');}catch(e){}};
+try{if(localStorage.getItem('nikos2Voz')==='1'&&'speechSynthesis' in window){VOICE.on=true;$('voiceBtn').textContent='🔊 Vozes: ligadas';$('voiceBtn').setAttribute('aria-pressed','true');}}catch(e){}
 let seq=[],si=0;
 function runSeq(steps){seq=steps;si=0;seq[0]();}
 function next(){si++;if(seq[si])seq[si]();}
@@ -2890,7 +2892,7 @@ const ASSEMBLY=[
  ()=>{setSpeaker('Arauto',0x7a3b2b);dlg('Fala o arauto','A ordem do dia',
    '<p>Os prítanes convocaram a assembleia para uma questão séria:</p><p><b>Atenas deve mandar uma frota de guerra à ilha da Sicília para ajudar a cidade de Egeste?</b></p><p>Egeste está em guerra com cidades vizinhas, ajudadas pela poderosa Siracusa. Egeste pede ajuda a Atenas e promete pagar pela guerra.</p>');},
  ()=>{setSpeaker('Arauto',0x7a3b2b);dlg('O arauto mostra o caminho','Onde fica a Sicília?',
-   '<section><img src="imagens/mapa-sicilia.jpg" alt="Mapa do mar Mediterrâneo com o caminho da frota: sai de Atenas, contorna o Peloponeso, passa por Corcira e atravessa o mar Jônico até a Sicília, onde ficam Egeste, Catânia e Siracusa." style="display:block;max-width:100%;max-height:34vh;width:auto;margin:0 auto 8px;border-radius:6px;border:2px solid var(--clay)"><span style="display:block">A linha marrom mostra o caminho da frota: sai de <b>Atenas</b>, contorna o Peloponeso, para em <b>Corcira</b> e atravessa o <b>mar Jônico</b> até a <b>Sicília</b>. Lá ficam <b>Egeste</b> (no mapa, <i>Segesta</i>), que pediu ajuda, e <b>Siracusa</b>, a cidade mais forte da ilha.</span><span style="display:block;margin-top:8px">São mais de <b>1.000 km</b> de mar. Seriam semanas de viagem, longe de casa.</span></section>');},
+   '<section><img src="../nikos/imagens/mapa-sicilia.jpg" alt="Mapa do mar Mediterrâneo com o caminho da frota: sai de Atenas, contorna o Peloponeso, passa por Corcira e atravessa o mar Jônico até a Sicília, onde ficam Egeste, Catânia e Siracusa." style="display:block;max-width:100%;max-height:34vh;width:auto;margin:0 auto 8px;border-radius:6px;border:2px solid var(--clay)"><span style="display:block">A linha marrom mostra o caminho da frota: sai de <b>Atenas</b>, contorna o Peloponeso, para em <b>Corcira</b> e atravessa o <b>mar Jônico</b> até a <b>Sicília</b>. Lá ficam <b>Egeste</b> (no mapa, <i>Segesta</i>), que pediu ajuda, e <b>Siracusa</b>, a cidade mais forte da ilha.</span><span style="display:block;margin-top:8px">São mais de <b>1.000 km</b> de mar. Seriam semanas de viagem, longe de casa.</span></section>');},
  ()=>dlg('O que Nikos pensa','Um remador, não um hoplita',
    '<p>Nikos está preocupado. Se Atenas entrar em guerra, <b>ele vai lutar</b>.</p><p>Os <b>hoplitas</b>, soldados a pé com escudo, capacete e lança, compram as próprias armas. Nikos vem de uma <b>família pobre</b> e não tem dinheiro para isso. Então ele provavelmente será <b>remador</b> numa <b>trirreme</b>, um navio de guerra com três fileiras de remos e cerca de 170 remadores.</p>'),
  ()=>{dlg('Como funciona o debate','O relógio de água',
@@ -3383,7 +3385,7 @@ $('mapBtn').onclick=()=>{mapOff=!mapOff;$('map').hidden=mapOff;const b=$('mapBtn
 // =====================================================================
 const LOADER=THREE.GLTFLoader?new THREE.GLTFLoader():null;
 const GLB={};
-function glb(path){return GLB[path]||(GLB[path]=new Promise((res,rej)=>{if(!LOADER)return rej(new Error('GLTFLoader ausente'));LOADER.load('modelos/'+path,res,undefined,rej);}));}
+function glb(path){return GLB[path]||(GLB[path]=new Promise((res,rej)=>{if(!LOADER)return rej(new Error('GLTFLoader ausente'));LOADER.load(NIKOS2_ASSETS+'modelos/'+path,res,undefined,rej);}));}
 // o jogo usa cores "lineares"; convertemos as cores dos modelos uma vez para não ficarem escuras
 function fixMaterials(root,shadow=true){root.traverse(o=>{if(!o.isMesh)return;o.castShadow=shadow;o.receiveShadow=true;
   (Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(!m||m.userData.fixed)return;m.userData.fixed=1;
@@ -3604,7 +3606,7 @@ setTimeout(startUpgrades,300);
 
 // ---------- salvamento automático ----------
 const EXTRA={};   // progresso das novidades (vaso, remo, etc.)
-const SAVE={KEY:'atenas-nikos-progresso-v1',
+const SAVE={KEY:'atenas-nikos2-progresso-v1',
   has(){try{return !!localStorage.getItem(this.KEY);}catch(e){return false;}},
   wipe(){try{localStorage.removeItem(this.KEY);}catch(e){}},
   save(){if(!started||P.locked||S.inAssembly||S.inTheatre||!$('dlg').hidden)return;
@@ -4861,7 +4863,7 @@ function olympicGames(){
 #greeceMap img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;border-radius:6px;border:2px solid var(--clay);background:#bcdcec}
 #greeceMap p{font-size:19px;margin:8px 0 10px}`;document.head.appendChild(st);
   const ov=document.createElement('div');ov.id='greeceMap';ov.hidden=true;
-  ov.innerHTML='<div class="box panel"><div class="meander"></div><h3 style="font-size:28px;color:var(--clay-lt);margin:2px 0 8px">O mundo de Nikos</h3><img src="imagens/mapa-grecia.svg" alt="Mapa da Grécia antiga com Atenas, Esparta, Olímpia, as ilhas do mar Egeu e o caminho da frota para a Sicília"><p><b>Atenas</b> fica na <b>Ática</b>. O porto do <b>Pireu</b> está ao lado. <b>Esparta</b>, a grande rival, fica no <b>Peloponeso</b>, como <b>Olímpia</b>. A linha tracejada mostra o caminho da frota para a <b>Sicília</b>. Nas minas de prata de <b>Laurion</b> trabalhavam pessoas escravizadas.</p><button id="gmClose">Fechar o mapa ✕</button></div>';
+  ov.innerHTML='<div class="box panel"><div class="meander"></div><h3 style="font-size:28px;color:var(--clay-lt);margin:2px 0 8px">O mundo de Nikos</h3><img src="../nikos/imagens/mapa-grecia.svg" alt="Mapa da Grécia antiga com Atenas, Esparta, Olímpia, as ilhas do mar Egeu e o caminho da frota para a Sicília"><p><b>Atenas</b> fica na <b>Ática</b>. O porto do <b>Pireu</b> está ao lado. <b>Esparta</b>, a grande rival, fica no <b>Peloponeso</b>, como <b>Olímpia</b>. A linha tracejada mostra o caminho da frota para a <b>Sicília</b>. Nas minas de prata de <b>Laurion</b> trabalhavam pessoas escravizadas.</p><button id="gmClose">Fechar o mapa ✕</button></div>';
   document.body.appendChild(ov);
   const b=document.createElement('button');b.id='btnGreece';b.title='Ver o mapa da Grécia';b.textContent='🗺️ Mapa da Grécia';$('btnLost').before(b);
   const open=v=>{ov.hidden=!v;};b.onclick=()=>open(true);$('gmClose').onclick=()=>open(false);ov.onclick=e=>{if(e.target===ov)open(false);};
@@ -5162,7 +5164,7 @@ function knucklebones(){
 // =====================================================================
 // MODO MISSÃO · Capítulo 1 "Minha cidade": o Livro dos Deuses (Héstia, Atena, Hermes)
 // =====================================================================
-const MIS={on:false,s:0,got:[],right:0,total:0,items:{},KEY:'atenas-nikos-missao-v1'};
+const MIS={on:false,s:0,got:[],right:0,total:0,items:{},KEY:'atenas-nikos2-missao-v1'};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const GODS=[
  {id:'hestia',n:'Héstia',sym:'🔥',rw:'Chama de Héstia',d:'Deusa do <b>fogo do lar</b>. Irmã mais velha de Zeus.',
