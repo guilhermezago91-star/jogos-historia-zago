@@ -125,3 +125,26 @@ Memória da GPU (`renderer.info.memory`, após visitar as regiões): ≈ 2.515 g
 8. Interface em celular (retrato/paisagem), contraste, foco por teclado, voz.
 9. Comparação visual lado a lado entre `nikos/` e `nikos-2/` (capturas nas mesmas posições).
 10. Teste no GitHub Pages real, depois da publicação autorizada.
+
+
+---
+
+# Mapa-base 3D (`map-lab.html`) — testes de 30/11/2026
+
+Servidor: `python -m http.server 8765` na raiz do repositório; página `http://127.0.0.1:8765/jogos/nikos-2/map-lab.html`. Navegador: painel do app Claude (Chromium 156), GPU Intel UHD 620. Testes de geometria e rotas rodam no código da própria página (`window.__lab`), com o mesmo controle de colisão do jogador.
+
+## Resultados
+- Console: sem erros nem avisos; sem asset ausente (nenhum arquivo externo além do JSON e do Three.js).
+- **Conectividade** (busca na grade de 1 unidade a partir da Casa): os 9 marcadores (Casa, Ágora, Propileus, Erecteion/oliveira, Pnyx, Teatro, Academia, Liceu, olivais) são alcançáveis; todas as 24 ruas são caminháveis de ponta a ponta, exceto o último trecho de `longas` (9 de 142 amostras), que termina na barreira da saída sudoeste, de propósito. Nenhuma estrutura ficou sem acesso externo.
+- **Muralha**: 1 197 amostras ao longo do muro (fora dos vãos); 0 vazamentos. Dípilo, Porta Sagrada, Acesso norte e Acesso leste atravessáveis; saída sudoeste bloqueada.
+- **Rio e pontes**: 81 amostras de travessia fora das pontes, 0 vazamentos; as 4 pontes atravessáveis.
+- **Rampa** (medida no relevo real ao longo do eixo): 23,3° / 23,7° / 21,8°, dentro do alvo de 25°. Escarpas da Acrópole e Licabeto inacessíveis (bloqueio por inclinação > 38° e zona do Licabeto).
+- **Tempos de caminhada** (simulação com o controle do jogo, 6 u/s; correndo, 11 u/s): Casa→Ágora 16,8 s (101 u; correndo 9,1 s) · Ágora→Propileus 23,7 s (142 u) · Ágora→Pnyx 23,0 s (138 u) · Dípilo→Academia 18,5 s (111 u) · Ágora→olival 36,1 s (216 u) · Ágora→Liceu 49,8 s (299 u) · Ágora→Teatro 39,5 s (237 u) · Propileus→Erecteion 6,2 s (38 u). Velocidade é escolha do laboratório; os tempos devem ser sentidos pelo professor.
+- **Correções feitas pelos testes**: LAB-001 e LAB-002 (ver D-012); Propileus com passagem de 6 unidades (a de 4,4 raspava no caminho).
+
+## Desempenho (limites)
+- Contagem lida em `renderer.info`: ~82 chamadas de desenho e ~165 mil triângulos na vista aérea total; ~23 chamadas e ~164 mil triângulos a pé (a contagem de triângulos inclui o terreno inteiro, sem LOD). Dentro das metas iniciais (≤300 chamadas; ≤600 mil triângulos).
+- **FPS não foi medido de forma válida**: o painel do navegador ficou oculto durante o teste (a animação não roda). Valores como 10 FPS vistos antes não valem. `__lab.perf(ms)` mede em janela visível; o HUD da página mostra FPS, ms, chamadas e triângulos. Meta de 30 FPS em notebook escolar: **não verificada**.
+
+## Pendências
+Câmera em 3ª pessoa não colide com prédios (use `V` para 1ª pessoa); distribuição de árvores e quarteirões é decorativa; viagem rápida adiada; remapeamento do conteúdo (seção 4 da planta) não iniciado.

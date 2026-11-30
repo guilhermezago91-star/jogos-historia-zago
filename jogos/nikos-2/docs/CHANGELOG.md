@@ -14,3 +14,10 @@ Lógica do jogo, visual, textos, Three.js (r128 por CDN), modelos, licenças, `j
 
 ### Publicação
 Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-development` enviada e `main` avançado de `e50a94a` para `476aa33` (só arquivos de `jogos/nikos-2/`). Endereço: https://profzago.com.br/jogos/nikos-2/ (responde 200; jogo não aberto no Pages). Ver D-010 em [DECISOES.md](DECISOES.md).
+
+## 2.0-mapa-base — 30/11/2026 (branch `nikos-2-map-lab`, a partir de `nikos-2-development`)
+
+- Novo: `jogos/nikos-2/map-lab.html` (laboratório 3D, Three.js r128) e `jogos/nikos-2/data/planta-c-v1.2.json`.
+- Terreno 600×500 com 7 colinas, rampa oeste da Acrópole (3 segmentos), Erídano com canal e 4 pontes, 24 ruas, muralha fechada com 5 vãos (saída sudoeste bloqueada), 27 volumes simples (28 pegadas), 108 quarteirões como envelopes, olivais/bosques/vinhas/trigais/fazenda/necrópole/Demosion Sema, marcadores de destino, rótulos, minimapa com norte correto, vista aérea de depuração, cronômetro de chegadas.
+- Ajustes ao mapa: ver D-012 e `lab_revisions` no JSON.
+- Não mudou: `index.html` do Nikos 2.0, `jogos/nikos/`, outros jogos, assets. Nada publicado.

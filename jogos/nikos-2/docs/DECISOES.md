@@ -31,3 +31,12 @@ NIK-001 a NIK-007 só foram registrados e verificados no código ([BUGS.md](BUGS
 
 ## D-010 — Publicação só com autorização expressa (29/11/2026; autorizada e feita no mesmo dia)
 O `CLAUDE.md` da raiz do repositório proíbe `git push` sem "pode subir" do professor. A publicação no GitHub Pages foi tratada como etapa a confirmar, não automática. Ver [TESTES.md](TESTES.md) e [CHANGELOG.md](CHANGELOG.md).
+
+## D-011 — Laboratório do mapa-base isolado: `map-lab.html` (30/11/2026)
+A Planta C v1.2 (aprovada) foi implementada como página separada, `jogos/nikos-2/map-lab.html`, com o JSON em `data/planta-c-v1.2.json` (cópia da `NIKOS-PLANTA-C-v1.2.json` da Memória Central). `index.html` e `jogos/nikos/` não foram tocados. Só volumes simples, sem GLB, NPC ou missão; Pireu e Olímpia fora. Three.js r128 por CDN, como no jogo.
+
+## D-012 — Ajustes locais ao mapa, registrados no JSON (30/11/2026)
+Em `data/planta-c-v1.2.json`, campo `lab_revisions`: LAB-001 (rua `teatro` passa a sair de (2,50), pois o ramal em (5,66) ficava no talude da rampa), LAB-002 (rua `campos` ganhou um ponto para não raspar na torre do Acesso norte), LAB-003 (relevo: platô da Acrópole em superelipse; Propileus com passagem central), LAB-004 (parâmetros do laboratório). O original da Memória Central não foi alterado.
+
+## D-013 — Sem viagem rápida nem teletransporte (30/11/2026)
+Cumpre a decisão 19 da planta. Único recurso de teste: `#inicio=<marcador>` na URL define o ponto de partida (ex.: `#inicio=agora`). A vista aérea (Tab) só move a câmera.
