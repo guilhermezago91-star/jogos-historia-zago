@@ -46,3 +46,11 @@ Nenhum NIK-001 a NIK-012 foi corrigido no `index.html`. No protótipo, alguns n�
 |---|---|---|---|
 | NIK-013 | Baixa | Aberto | Na Casa de Nikos, andar em linha reta contra a bacia redonda do pátio prende Nikos de frente (o desvio de quina da D-017 não contorna objetos redondos grandes). O jogador contorna virando; visto só no roteiro de teste automático. |
 | NIK-014 | Baixa | Aberto | Na cozinha (corredor de 4 u), o quadro de diálogo cobre Nikos; o fogareiro e a cozinha ficam visíveis. |
+
+## Fase 5 (capítulo 1 no protótipo)
+
+| ID | Prioridade | Situação | Descrição |
+|---|---|---|---|
+| NIK-015 | Média | **Corrigido** (Fase 5) | No protótipo, Enter numa pergunta escolhia a 1ª alternativa (o foco ia para ela) e contava no placar. Agora Enter só aperta o botão principal. |
+| NIK-016 | Baixa | Aberto | Dentro do Partenon, o quadro de texto cobre a metade de baixo da tela; nas perguntas do escudo e da serpente, parte do que se procura pode ficar atrás do quadro em telas baixas. Os enquadramentos são os do original, que tem o mesmo limite. |
+| NIK-017 | Baixa | Aberto | Ir a pé da casa ao olival é longo (uns 380 u, ~35 s correndo). "Mostrar o caminho" (C) resolve, como no original; falta decidir com o professor se fica assim. |

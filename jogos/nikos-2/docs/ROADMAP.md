@@ -1,6 +1,6 @@
 # Nikos 2.0 — roteiro
 
-Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026.
+Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026 (depois da Fase 5).
 
 | Fase | Trabalho | Situação |
 |---|---|---|
@@ -8,7 +8,7 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026
 | 2 | Branch, réplica isolada, documentação, testes de referência | **Concluída e publicada** em jogos/nikos-2/ |
 | 3 | Modularização: estado, controles, câmera, loop, colisões, Planta C, interação, diálogos, motor de missão (`jogo.html` + `js/`) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada (ver [ARQUITETURA.md](ARQUITETURA.md)) |
 | 4 | Casa de Nikos e missão de Héstia como ambiente-piloto | **Concluída junto com a Fase 3** (missão jogável do começo ao fim; testes em TESTES.md) |
-| 5 | Separar motor de missões, diálogos e salvamento | Não iniciada |
+| 5 | Capítulo 1 completo no protótipo: Atena, Hermes, fim do capítulo, Livro dos Deuses (motor de missões, diálogos e salvamento já separados na Fase 3) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada |
 | 6 | Migrar as demais regiões, uma por vez | Não iniciada |
 | 7 | Otimizar assets; importações seletivas do 0 A.D. (candidatos na seção 7 da auditoria) | Não iniciada |
 | 8 | Testes reais em celular e notebook escolar, FPS, memória | Não iniciada |
@@ -20,11 +20,15 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026
 
 Em vez de fatiar o `index.html` de 5.664 linhas, o protótipo modular foi montado sobre a Planta C e a câmera do map-lab, trazendo do `index.html` só o necessário para a Casa de Nikos e Héstia (D-019 a D-024). `index.html` e `map-lab.html` ficam como referência. Teste repetível: `tests/fumaca.js`. O catálogo `assets/catalog.json` não foi criado: o protótipo usa 3 GLBs, e o catálogo só se paga quando as regiões forem migradas.
 
-## Próxima etapa (Fase 5)
+## O que a Fase 5 fez (30/11/2026)
 
-1. Validar o protótipo com o professor em aba visível (FPS real, notebook escolar).
-2. Migrar Atena e Hermes e o fim do capítulo para `missao/`, usando o mesmo motor; painel do Livro dos Deuses em `ui/`.
-3. Família dentro da casa e NPCs com GLB (Quaternius), um sistema por vez.
+O capítulo 1 inteiro joga no protótipo: Héstia, Atena (Acrópole, interior do Partenon, olival), Hermes (hermas e mercado), o desafio final com o avô e o painel do Livro dos Deuses (D-025 a D-028). Teste: `tests/fumaca.js`, 68 verificações.
+
+## Próxima etapa
+
+1. Validar o capítulo 1 com o professor em aba visível (FPS real, notebook escolar), inclusive a nota nova sobre as hermas (D-027) e o "Mostrar o caminho" (NIK-017).
+2. Família dentro da casa e NPCs com GLB (Quaternius), um sistema por vez.
+3. Controle por toque para celular.
 4. Depois, Fase 6: regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 
 ## Condições para qualquer correção de bug (NIK-001 a NIK-007)

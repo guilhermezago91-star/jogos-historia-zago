@@ -6,7 +6,7 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 
 | Página | O que é | Pode editar? |
 |---|---|---|
-| `jogo.html` + `js/` + `css/` | **protótipo modular** (Fase 3): Planta C, Casa de Nikos, missão de Héstia. É aqui que o trabalho novo acontece. | sim |
+| `jogo.html` + `js/` + `css/` | **protótipo modular** (Fases 3 e 5): Planta C e o capítulo 1 inteiro (Héstia, Atena, Hermes, Livro dos Deuses). É aqui que o trabalho novo acontece. | sim |
 | `index.html` | réplica completa do jogo estável; fonte do que ainda falta migrar | não (só leitura) |
 | `map-lab.html` | laboratório da Planta C, câmera e movimento (D-011 a D-018) | não (referência) |
 
@@ -25,7 +25,7 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 ## Como testar o protótipo
 
 `python -m http.server 8765` na raiz do repositório → `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste`. No console:
-`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 39 de 39). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
+`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 68 de 68). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
 
 ## Mapa rápido do `index.html` (linhas aproximadas, versão auditada + 2)
 

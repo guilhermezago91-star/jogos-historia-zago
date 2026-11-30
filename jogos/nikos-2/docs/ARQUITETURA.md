@@ -1,4 +1,4 @@
-# Nikos 2.0 — arquitetura modular (Fase 3)
+# Nikos 2.0 — arquitetura modular (Fases 3 e 5)
 
 Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm), Three.js r128 e GLTFLoader como globais por CDN. Precisa de servidor HTTP (não abre por `file://`).
 
@@ -19,19 +19,28 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
 | `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
 | `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) | planta, cidade, colisao, assets, figura |
-| `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição | planta, cidade, colisao |
+| `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição (somem dentro do Partenon) | planta, cidade, colisao |
+| `js/mundo/acropole.js` | oliveira sagrada cercada; interior do Partenon com a Atena Pártenos (GLB escaneado sob demanda), luz de lamparinas | planta, cidade, colisao, geometria, assets, cena, figura |
+| `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
+| `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação | — |
+| `js/personagens/npcs.js` | pessoas paradas (criarNpc), colisor, escondidas a mais de 90 u | estado, colisao, figura |
 | `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco | — |
-| `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`) | estado, planta, colisao, entrada |
+| `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`), câmera parada (`fixar`) | estado, planta, colisao, entrada |
 | `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta | estado, colisao, figura, entrada, camera |
 | `js/sistemas/interacao.js` | ponto de interação mais próximo → Enter/Espaço ou botão na tela | estado, hud |
-| `js/ui/dialogo.js` | quadro de diálogo, sequência de falas, perguntas, minijogo de tempo, avisos | entrada |
+| `js/ui/dialogo.js` | quadro de diálogo, sequência de falas, perguntas, pôr em ordem, minijogo de tempo, avisos | entrada |
+| `js/ui/livro.js` | painel do Livro dos Deuses (B / 📖) | — |
 | `js/ui/hud.js` | painel da missão, botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
-| `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar` | estado, colisao, camera, dialogo, hud, interacao |
-| `js/missao/hestia.js` | etapas e textos da missão de Héstia | casa-nikos, nikos, dialogo, missao |
+| `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
+| `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
+| `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |
+| `js/missao/atena.js` | Atena (oliveira sagrada, Partenon, olival) | acropole, npcs, camera, dialogo, missao, deuses |
+| `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
+| `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga a missão inteira | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (68 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -44,8 +53,12 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
 | algo da cidade (cor, altura, muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.2.json` |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |
-| textos ou etapas da missão | `missao/hestia.js` |
-| nova missão | novo arquivo em `missao/` no formato de `hestia.js`, passado a `iniciarMotor` |
+| textos ou etapas de uma missão | `missao/hestia.js`, `missao/atena.js`, `missao/hermes.js`; fim do capítulo em `missao/capitulo1.js` |
+| onde fica uma pessoa da missão | no topo de `etapasAtena`/`etapasHermes` (coordenadas a partir dos lugares da Planta C) |
+| deuses do livro | `missao/deuses.js` |
+| interior do Partenon, oliveira sagrada | `mundo/acropole.js` |
+| barracas do mercado | `mundo/mercado.js` |
+| nova missão | novo arquivo em `missao/` no formato de `atena.js`, somado à lista de `capitulo1.js` (ou de um novo capítulo) |
 | visual dos quadros | `css/jogo.css` |
 
 Formato de etapa: `{m, titulo, desc(), alvo() → [x,z], pontos() → [{id,x,z,r,texto,f}], entrar()}`.
@@ -65,6 +78,6 @@ Usa `__nikos2.simular(n)` (lógica quadro a quadro), então funciona mesmo com a
 
 ## Migração
 
-Migrado: estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, missão de Héstia.
+Migrado: estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, **capítulo 1 inteiro** (Héstia, Atena com o interior do Partenon e o olival, Hermes com hermas e mercado, desafio final), Livro dos Deuses, "Mostrar o caminho".
 
-Falta migrar (do `index.html`): missões de Atena e Hermes e o fim do capítulo; Livro dos Deuses (painel 📖); família dentro da casa (mãe, avó, crianças); NPCs e animações GLB (Quaternius); vozes; demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.
+Falta migrar (do `index.html`): família dentro da casa (mãe, avó, crianças); NPCs e animações GLB (Quaternius); vozes; demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.

@@ -92,3 +92,15 @@ Em vez da `talkCam` do original, a mesma câmera da D-014/D-018 mira o ponto ent
 
 ## D-024 — Protótipo termina em Héstia; textos preservados (30/11/2026)
 Textos de Héstia copiados do `index.html`. Única mudança: a fala "Como funciona" não cita o botão 📖, porque o painel do Livro dos Deuses ainda não foi migrado. Atena, Hermes e o fim do capítulo não foram migrados (o ROADMAP manda validar a base antes).
+
+## D-025 — Capítulo 1 inteiro no protótipo, nos lugares da Planta C (30/11/2026)
+Fase 5. Atena, Hermes, o fim do capítulo e o Livro dos Deuses foram migrados com os textos do `index.html`, usando os `mission_targets` da Planta C: a sacerdotisa fica junto da oliveira sagrada (`sacred_olive`, Pandroseion; só se observa, como pede `mission_rules.athena`), o guarda dentro do Partenon (porta leste), o agricultor na borda norte do olival (`olives`), o contador de histórias nas hermas (`herms`) e os vendedores em quatro barracas novas no lado leste do `market` (a praça central fica livre). Pessoas paradas não aparecem a mais de 90 u de Nikos (custo de desenho). Os passos da missão continuam numerados: um salvo antigo da Fase 3 que parou em "Héstia concluída" (etapa 3) continua direto em Atena.
+
+## D-026 — Interior do Partenon dentro do volume da Planta C, com câmera parada (30/11/2026)
+O interior do original (cela, colunata, espelho d'água, lamparinas, guarda e Atena Pártenos) foi montado dentro da caixa do Partenon da Planta C; de dentro, as faces da caixa não aparecem, então não foi preciso mexer na cidade. Ao entrar, a luz do dia baixa e as lamparinas acendem; os nomes dos lugares somem. A câmera fica parada em cada enquadramento do original (`fixar`/`soltarFixo` em `jogador/camera.js`). A Atena escaneada (`estatuas/athena-varvakeion.glb`, 733 KB, Scan-the-World, CC BY-NC-SA 4.0, já usada no jogo estável) só é baixada quando a missão chega ao Partenon; sem ela fica a estátua simples.
+
+## D-027 — Hermas com pilares e nota sobre a mutilação de 415 a.C. (30/11/2026)
+O lote `herms` da Planta C era uma caixa cinza de 2,2 m; o contador fala de "pilares com a cabeça de Hermes". A caixa virou uma base baixa (só a altura em `STYLE`; o colisor e a planta não mudaram) e ganhou três hermas do original (`mundo/hermas.js`). Atendendo a `mission_rules.herms` da Planta C, a primeira fala do contador ganhou uma nota curta, marcada como fonte (Tucídides): neste ano muitas hermas "seriam" quebradas numa noite. O verbo no futuro não fixa o dia nem mostra o ataque. **Texto novo: o professor pode pedir para tirar ou mudar.**
+
+## D-028 — "Mostrar o caminho", tecla B e Enter que não responde (30/11/2026)
+Na Planta C os destinos ficam longe (casa → olival: uns 380 u). O botão "Mostrar o caminho" do original voltou (tecla C): leva Nikos para uns 5 u do destino, num ponto livre, e ele faz o resto a pé. O Livro dos Deuses abre no botão 📖 ou na tecla B e fecha com B ou Esc (L continua sendo nomes). Nos quadros, Enter e Espaço só apertam o botão principal: numa pergunta, que não tem principal, Enter não faz nada, e a resposta é com 1, 2, 3 ou clique. Antes, Enter escolhia a 1ª alternativa e isso contava no placar.

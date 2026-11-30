@@ -39,3 +39,12 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Câmera e movimento do map-lab (D-014 a D-018) preservados; casa e textos do `index.html` (D-020, D-024).
 - Decisões D-019 a D-024; testes na seção "Fase 3" de TESTES.md; NIK-013 e NIK-014 em BUGS.md.
 - Não mudou: `index.html`, `map-lab.html`, `data/planta-c-v1.2.json`, `jogos/nikos/`, assets. Nada publicado.
+
+## 2.0-fase5 — 30/11/2026 (branch `nikos-2-modular`)
+
+- Capítulo 1 completo no protótipo `jogo.html`: Héstia → Atena (sacerdotisa na oliveira sagrada, sinais da deusa dentro do Partenon, colheita e azeite no olival) → Hermes (contador nas hermas, três recados, pagamento, compras com troco) → de volta ao avô (desafio do capítulo) → passeio livre.
+- Livro dos Deuses: painel com os 15 deuses, página de cada deus descoberto com pergunta para relembrar (📖 ou B).
+- Novos módulos: `missao/atena.js`, `missao/hermes.js`, `missao/capitulo1.js`, `missao/deuses.js`, `mundo/acropole.js`, `mundo/mercado.js`, `mundo/hermas.js`, `personagens/npcs.js`, `ui/livro.js`.
+- "Mostrar o caminho" (C); Enter não responde mais perguntas; nomes dos lugares escondidos dentro do Partenon.
+- Decisões D-025 a D-028; teste `tests/fumaca.js` com 68 verificações (TESTES.md, seção "Fase 5").
+- Não mudou: `index.html`, `map-lab.html`, `data/planta-c-v1.2.json`, `jogos/nikos/`, arquivos de assets. Nada publicado.

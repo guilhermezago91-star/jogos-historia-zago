@@ -268,3 +268,28 @@ A casa custa mais que o volume simples do laboratório (móveis, 3 GLBs, Nikos e
 **Problemas encontrados e corrigidos durante a fase:** (1) salto de câmera de 4,6 u ao passar sob a verga do portão → verga e móveis deixaram de bloquear a câmera (só paredes); (2) um Enter abria a conversa e já pulava a primeira fala → botões novos só aceitam o teclado depois que a tecla é solta; (3) Espaço era ignorado no quadro quando o foco não estava no botão → sinal próprio de "tecla usada" (`teclaUsada`); (4) enquadramento da cozinha fechado no fogareiro → câmera de conversa mais alta e escolhendo o lado com mais espaço.
 
 **Não testado:** FPS real com aba visível; notebook escolar e celular; toque (o protótipo não tem joystick); rede lenta ou falha de GLB; leitor de tela; comparação visual lado a lado com o `index.html`; GitHub Pages.
+
+## Fase 5 — capítulo 1 completo no protótipo — 30/11/2026
+
+Mesmo ambiente da Fase 3 (painel oculto; lógica por `__nikos2.simular`; FPS real inválido, NIK-008).
+
+**Roteiro automático `tests/fumaca.js`: 68 de 68 passaram** (várias execuções, a última depois de todas as correções). Além dos 39 itens da Fase 3, cobre o capítulo inteiro: depois de Héstia, o painel diz "Missão 2 de 3"; para cada destino o teste usa "Mostrar o caminho" (chega a 5 u, sempre num ponto livre) e anda o resto; sacerdotisa e pergunta da oliveira; dentro do Partenon (interior visível, câmera parada) os três sinais da estátua; a saída devolve tudo (interior escondido, câmera normal, Nikos livre na porta); colheita (4 batidas); etapa do azeite fora de ordem não conta, ordem certa; página de Atena; nota da mutilação das hermas presente; três recados; pagamento; compra errada recusada, compra certa, troco; página de Hermes; desafio final com perguntas embaralhadas; "Capítulo 1 concluído · 3 de 15"; livro abre com 3 deuses descobertos e 12 escondidos; página de Hermes e a pergunta dela; passeio livre; salvamento no fim (etapa 13, 3 deuses). Câmera: 2.072 quadros sem entrar em parede nem no chão; maior aproximação num quadro 0,45 (limite 1,5). Zero erros de JavaScript.
+
+**Teclado real (sem simulação):** com o salvo na porta do Partenon: Enter entra; Enter passa a fala do guarda; **Enter numa pergunta não responde** (placar inalterado); 3, Enter, 2, Enter, 1, Enter respondem os três sinais; Enter em "Sair do templo" volta à rua, livre, na etapa do olival. Na barraca de figos: Espaço abre a compra; 1 e 2 põem azeitonas e figos; Enter paga e abre a pergunta do troco. B abre o Livro dos Deuses (3 de 15), Esc fecha.
+
+**Visual (prints do painel):** interior do Partenon com a Atena escaneada carregada, sem nomes de lugares atravessando as paredes; sacerdotisa ao lado da oliveira cercada; quatro barracas com toldos coloridos; três hermas com rosto; agricultor entre duas fileiras de oliveiras (na 1ª tentativa ele estava dentro da copa de uma árvore e foi movido).
+
+**Desempenho** (custo de desenho, mesmo método da Fase 3, 30 × `render` + `gl.finish`):
+
+| Vista | ms | chamadas | triângulos |
+|---|---|---|---|
+| Interior do Partenon (estátua escaneada) | 3,0 | 203 | 238 mil |
+| Acrópole, junto da oliveira | 2,9–3,4 | 119 (eram 209 antes de juntar oliveira e hermas numa malha só e esconder pessoas longe) | 175 mil |
+| Mercado | 1,6–2,9 | 82 | 168 mil |
+| Hermas | 2,8–3,3 | 47 (eram 73) | 167 mil |
+| Olival | 2,4–2,8 | 36 | 162 mil |
+| Casa (de fora) | 2,8 | 73 | 166 mil |
+
+**Problemas encontrados e corrigidos:** (1) Enter numa pergunta escolhia a 1ª alternativa e contava no placar (vinha da Fase 3) → foco só no botão principal; (2) nomes dos lugares atravessavam as paredes do Partenon → escondidos lá dentro; (3) agricultor dentro da copa de uma oliveira → movido para o vão entre fileiras; (4) lote das hermas era uma caixa cinza → base baixa e três hermas; (5) muitas chamadas de desenho na Acrópole → oliveira e hermas numa malha só, pessoas longe escondidas. Observação de ferramenta: o navegador do painel guardou uma cópia antiga de `cidade.js`; depois de forçar a atualização (`fetch(..., {cache: 'reload'})`) todos os testes foram repetidos.
+
+**Não testado:** FPS real com aba visível; notebook escolar e celular; toque; falha real do GLB da Atena (o código cai na estátua simples, mas a falha não foi provocada); comparação lado a lado com o `index.html`; GitHub Pages.

@@ -2,7 +2,7 @@
 
 Projeto: versão nova do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em `jogos/nikos-2/`.
 
-- `jogo.html` + `js/` + `css/`: **protótipo modular** (Fase 3) — Planta C, Casa de Nikos e missão de Héstia. Trabalho novo é aqui. Comece por `docs/ARQUITETURA.md` e abra só os módulos da tarefa.
+- `jogo.html` + `js/` + `css/`: **protótipo modular** (Fases 3 e 5) — Planta C e o capítulo 1 inteiro (Héstia, Atena, Hermes, Livro dos Deuses). Trabalho novo é aqui. Comece por `docs/ARQUITETURA.md` e abra só os módulos da tarefa.
 - `index.html`: réplica do jogo estável, só leitura; fonte do que falta migrar.
 - `map-lab.html`: laboratório da Planta C e da câmera, só referência.
 
@@ -29,4 +29,4 @@ python -m http.server 8765
 # abrir http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste
 ```
 
-No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "39 de 39 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.
+No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "68 de 68 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.
