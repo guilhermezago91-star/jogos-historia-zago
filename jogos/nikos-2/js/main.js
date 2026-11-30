@@ -2,7 +2,7 @@
 import { DATA_URL, TESTE } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
-import { criarCena, renderer, scene, camera } from './motor/cena.js';
+import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
 import { carregarPlanta, Hg } from './mundo/planta.js';
 import { construirCidade } from './mundo/cidade.js';
 import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
@@ -45,6 +45,12 @@ function atualizar(dt, t) {
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
   return alvo;
+}
+// altura do quadro de texto aberto (0 se fechado) → sobe a imagem
+function vista() {
+  const aberto = dialogoAberto();
+  document.body.classList.toggle('dlg-aberto', aberto);   // a ajuda do rodapé some, para não aparecer atrás do quadro
+  ajustarVista(aberto ? $('dlg').offsetHeight + 16 : 0);
 }
 function quadro(now) {
   requestAnimationFrame(quadro);
@@ -113,7 +119,7 @@ function expor() {
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar() { atualizarRotulos(camera, interiorVisivel()); renderer.render(scene, camera); },
+    desenhar() { vista(); atualizarRotulos(camera, interiorVisivel()); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {

@@ -90,5 +90,15 @@ export function tryMove(p, mx, mz) {
     const c = Math.cos(ds[i]), sn = Math.sin(ds[i]), rx = (mx * c - mz * sn) * 0.9, rz = (mx * sn + mz * c) * 0.9;
     if (canStand(p.x + rx * 0.5, p.z + rz * 0.5) && canStand(p.x + rx, p.z + rz)) { p.x += rx; p.z += rz; return true; }
   }
+  // NIK-013: de frente contra um obstáculo redondo (bacia, jarro, pessoa) desliza pela tangente, sem atravessar.
+  // Andar pela tangente nunca entra no círculo; paredes retas continuam parando.
+  const c = solidHit(nx, nz, MOV.RAIO);
+  if (c && c.t === 'c') {
+    const rx = p.x - c.cx, rz = p.z - c.cz, rl = Math.hypot(rx, rz) || 1;
+    let tx = -rz / rl, tz = rx / rl;
+    if (tx * mx + tz * mz < 0) { tx = -tx; tz = -tz; }
+    const sx = tx * ml * 0.8, sz = tz * ml * 0.8;
+    if (canStand(p.x + sx, p.z + sz)) { p.x += sx; p.z += sz; return true; }
+  }
   return false;
 }

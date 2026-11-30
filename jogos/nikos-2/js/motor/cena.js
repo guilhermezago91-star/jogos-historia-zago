@@ -17,6 +17,14 @@ export function criarCena(canvas) {
   window.addEventListener('resize', redimensionar);
 }
 
+// Com o quadro de texto aberto, sobe a imagem pela metade da altura do quadro: o que estava no centro da tela
+// (Nikos, a estátua) fica na parte livre acima do quadro. NIK-014 e NIK-016.
+export function ajustarVista(alturaQuadro) {
+  const w = window.innerWidth, h = window.innerHeight, dy = Math.min(alturaQuadro, h * 0.6) / 2;
+  if (dy < 1) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); return; }
+  camera.setViewOffset(w, h, 0, dy, w, h);
+}
+
 function redimensionar() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();

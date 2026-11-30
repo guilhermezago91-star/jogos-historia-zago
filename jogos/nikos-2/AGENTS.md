@@ -29,4 +29,4 @@ python -m http.server 8765
 # abrir http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste
 ```
 
-No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "68 de 68 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.
+No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "73 de 73 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.

@@ -126,6 +126,8 @@ const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t
 
 ## 7. Bugs e pendências conhecidas
 
+> **Atualização (30/11/2026):** NIK-013, NIK-014 e NIK-016 foram corrigidos e NIK-017 foi avaliado (tecla C + distância no painel). Ver `docs/BUGS.md` e D-029. O teste agora dá 73 de 73.
+
 - **NIK-013** (baixa): andar reto contra a bacia redonda do pátio prende Nikos de frente.
 - **NIK-014** (baixa): na cozinha, o quadro de texto cobre Nikos.
 - **NIK-016** (baixa): dentro do Partenon, o quadro de texto pode cobrir parte da estátua em telas baixas. O original tem o mesmo limite.

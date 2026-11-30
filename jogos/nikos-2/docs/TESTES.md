@@ -293,3 +293,15 @@ Mesmo ambiente da Fase 3 (painel oculto; lógica por `__nikos2.simular`; FPS rea
 **Problemas encontrados e corrigidos:** (1) Enter numa pergunta escolhia a 1ª alternativa e contava no placar (vinha da Fase 3) → foco só no botão principal; (2) nomes dos lugares atravessavam as paredes do Partenon → escondidos lá dentro; (3) agricultor dentro da copa de uma oliveira → movido para o vão entre fileiras; (4) lote das hermas era uma caixa cinza → base baixa e três hermas; (5) muitas chamadas de desenho na Acrópole → oliveira e hermas numa malha só, pessoas longe escondidas. Observação de ferramenta: o navegador do painel guardou uma cópia antiga de `cidade.js`; depois de forçar a atualização (`fetch(..., {cache: 'reload'})`) todos os testes foram repetidos.
 
 **Não testado:** FPS real com aba visível; notebook escolar e celular; toque; falha real do GLB da Atena (o código cai na estátua simples, mas a falha não foi provocada); comparação lado a lado com o `index.html`; GitHub Pages.
+
+## Rodada de correções após a avaliação do capítulo 1 (30/11/2026)
+
+Ambiente: painel de navegador do Claude, janela emulada **1366 × 768**, devicePixelRatio 1, aba visível; servidor `python -m http.server 8765`.
+
+- **Roteiro automático `tests/fumaca.js`: 73 de 73 passaram** (os 68 de antes + 5 novos: bacia nas 4 direções, parede reta continua parando, imagem sobe com o quadro aberto, Nikos acima do quadro na cozinha, alvo da câmera acima do quadro no Partenon). Zero erros de JavaScript; câmera: 2.072 quadros, 0 dentro de parede, 0 abaixo do chão, maior aproximação 1,08 por quadro. As três missões (Héstia, Atena, Hermes) e o desafio final rodam inteiras nesse roteiro.
+- **NIK-013 reproduzido antes da correção:** Nikos parava a 1,56 u do centro da bacia nas 4 direções; depois, passa por ela nas 4.
+- **Conferido em tela (1366 × 768):** cozinha (Nikos acima do quadro) e as três perguntas do Partenon (Nike, escudo, serpente visíveis acima do quadro).
+- **Distâncias por caminho real** (Dijkstra em grade de 1 m sobre `canStand`): Partenon → olival 442 m; casa → olival 116 m; casa → sacerdotisa 276 m; olival → hermas 239 m. A 6 u/s (andar) e 11 u/s (correr).
+- **Custo de desenho** na casa, 1366 × 768, 30 × `render` + `gl.finish`: mediana 3,2 ms, p95 8 ms.
+- **FPS real: não medido.** Neste painel o `requestAnimationFrame` roda a ~0,3 por segundo mesmo com a aba "visível" (NIK-008), então qualquer número de FPS seria inválido. Precisa de uma aba de navegador comum, em equipamento da escola.
+- **Não testado:** teclado físico nesta rodada (as teclas foram simuladas pelo gancho `__nikos2`), notebook escolar, celular, GitHub Pages.

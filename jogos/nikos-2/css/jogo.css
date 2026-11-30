@@ -37,6 +37,8 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 
 #ajuda{position:fixed;left:12px;bottom:12px;max-width:min(640px,calc(100vw - 24px));padding:8px 12px;font-size:15px;line-height:1.5;z-index:2}
 #perf{font-size:13px;margin-top:2px}
+.dlg-aberto #ajuda{display:none}
+#mDist{font-size:16px;margin-top:2px}
 
 /* diálogo */
 #dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(980px,calc(100vw - 32px));max-height:70vh;overflow:auto;padding:0 20px 16px;z-index:6}

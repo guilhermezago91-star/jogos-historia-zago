@@ -63,6 +63,20 @@ export async function rodar() {
   localStorage.removeItem('atenas-nikos2-modular-missao-v1');
   $('btComecar').click(); await sleep(50);
   ok('Missão começa na etapa 0', N().MIS.on && N().MIS.s === 0 && !P.locked);
+
+  // NIK-013: de frente contra a bacia redonda do pátio, Nikos desliza e passa (nas 4 direções); a parede reta continua parando
+  {
+    const bx = CASA.x + 0.5, bz = CASA.z + 0.1, falhas = [];
+    for (const h of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      const q = { x: bx - Math.sin(h) * 3, z: bz - Math.cos(h) * 3 };
+      for (let i = 0; i < 100; i++) C.tryMove(q, Math.sin(h) * 0.1, Math.cos(h) * 0.1);
+      const alem = (q.x - bx) * Math.sin(h) + (q.z - bz) * Math.cos(h);   // posição ao longo do rumo, a partir da bacia
+      if (alem < 2) falhas.push({ h, alem: +alem.toFixed(2) });
+    }
+    ok('NIK-013: bacia do pátio não prende Nikos de frente', falhas.length === 0, falhas);
+    const w = { x: CASA.x + 8.4, z: CASA.z - 4 }; for (let i = 0; i < 40; i++) C.tryMove(w, 0.1, 0);
+    ok('Parede reta continua parando de frente', w.x - CASA.x < 9.7, w.x - CASA.x);
+  }
   const ini = [P.x, P.z];
 
   // andar de frente contra a parede leste (ao lado do portão): Nikos para, não atravessa
@@ -82,6 +96,9 @@ export async function rodar() {
   const p0 = [P.x, P.z]; N().teclas.w = true; N().simular(60); N().teclas.w = false;
   ok('Teclado não move Nikos no diálogo', Math.hypot(P.x - p0[0], P.z - p0[1]) < 1e-6);
   ok('Câmera em modo conversa', !!N().CAM.foco);
+  N().desenhar();
+  { const v = N().camera.view, h = $('dlg').offsetHeight + 16;
+    ok('NIK-014/016: quadro de texto aberto sobe a imagem', v && v.enabled && Math.abs(v.offsetY - Math.min(h, innerHeight * 0.6) / 2) < 1, v && v.offsetY); }
   for (let i = 0; i < 3; i++) { principal(); await sleep(10); }
   ok('Etapa 1 (coleta) liberada', N().MIS.s === 1 && !P.locked && $('dlg').hidden, N().MIS.s);
   ok('Câmera volta a seguir Nikos', !N().CAM.foco);
@@ -110,6 +127,9 @@ export async function rodar() {
   N().interagir(); await sleep(10);
   // minijogo: um sopro fora da faixa e três na faixa
   const T = N().tempoAtivo(); ok('Minijogo do fogo ativo', !!T);
+  { N().simular(30); N().desenhar();   // NIK-014: na cozinha, Nikos fica acima do quadro de texto
+    const c = N().camera, v = new THREE.Vector3(P.x, P.y + 1.0, P.z).project(c), yTela = (1 - v.y) / 2 * innerHeight, topo = $('dlg').getBoundingClientRect().top;
+    ok('NIK-014: cozinha, Nikos fica acima do quadro de texto', yTela > 0 && yTela < topo - 10, { yTela: Math.round(yTela), topo: Math.round(topo) }); }
   T.pos = 0; principal(); ok('Sopro fora da faixa não conta', /0 de 3/.test($('fireN').textContent));
   for (let i = 0; i < 3; i++) { N().tempoAtivo().pos = 0.5; principal(); }
   ok('Fogo aceso → história do avô', /fogo pegou/i.test($('dRole').textContent), $('dRole').textContent);
@@ -146,6 +166,9 @@ export async function rodar() {
   chegar('Porta leste do Partenon', /Partenon/);
   ok('Dentro do Partenon: interior e câmera parada', N().CAM.fixo && N().interiorVisivel(), !!N().CAM.fixo);
   principal();
+  N().simular(120); N().desenhar();   // NIK-016: com a pergunta aberta, a estátua (alvo da câmera) fica acima do quadro
+  { const F = N().CAM.fixo, v = F.alvo.clone().project(N().camera), yTela = (1 - v.y) / 2 * innerHeight, topo = $('dlg').getBoundingClientRect().top;
+    ok('NIK-016: Partenon, alvo da câmera acima do quadro de texto', yTela > 0 && yTela < topo - 10, { yTela: Math.round(yTela), topo: Math.round(topo) }); }
   responder('Uma pequena Nike'); responder('Um grande escudo'); responder('Uma serpente');
   ok('Guarda manda ao olival', /olivais/.test($('dTxt').textContent));
   principal();

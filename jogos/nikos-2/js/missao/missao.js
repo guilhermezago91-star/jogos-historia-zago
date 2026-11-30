@@ -5,7 +5,7 @@ import { P } from '../estado.js';
 import { groundY, canStand } from '../mundo/colisao.js';
 import { focar, soltarFoco, reiniciarCamera } from '../jogador/camera.js';
 import { fecharDialogo, dialogoAberto, aviso } from '../ui/dialogo.js';
-import { mostrarMissao } from '../ui/hud.js';
+import { mostrarMissao, mostrarDistancia } from '../ui/hud.js';
 import { registrarFonte } from '../sistemas/interacao.js';
 
 export const MIS = { on: false, s: 0, got: [], right: 0, total: 0, itens: [] }; // itens: ids já recolhidos na etapa atual
@@ -75,8 +75,8 @@ export function levarPerto() {
 export function atualizarMissao(t) {
   const st = etapa(), ocupado = P.locked || dialogoAberto();
   const alvo = MIS.on && st && !ocupado && st.alvo ? st.alvo() : null;
-  if (!alvo) { beacon.visible = arrow.visible = false; return null; }
-  const d = Math.hypot(P.x - alvo[0], P.z - alvo[1]);
+  if (!alvo) { beacon.visible = arrow.visible = false; mostrarDistancia(null); return null; }
+  const d = Math.hypot(P.x - alvo[0], P.z - alvo[1]); mostrarDistancia(d);
   beacon.visible = d > 2.5; beacon.position.set(alvo[0], groundY(alvo[0], alvo[1]) + 13, alvo[1]); beacon.material.opacity = .16 + Math.sin(t * 3) * .06;
   arrow.visible = d > 7; arrow.position.set(P.x, P.y + 2.75 + Math.sin(t * 4) * .06, P.z); arrow.rotation.y = Math.atan2(alvo[0] - P.x, alvo[1] - P.z);
   return alvo;

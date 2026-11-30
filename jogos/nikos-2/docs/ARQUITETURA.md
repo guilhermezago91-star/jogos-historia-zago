@@ -12,7 +12,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/config.js` | caminhos (`ASSETS`, `DATA_URL`), chave de salvamento, flags `#teste`/`?baixo`, velocidades de Nikos | — |
 | `js/util.js` | matemática e `$` | — |
 | `js/estado.js` | `P` (posição, direção, `locked`) | — |
-| `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar | config |
+| `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar, `ajustarVista` (sobe a imagem com o quadro de texto aberto) | config |
 | `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa) | config |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand`, `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
@@ -31,7 +31,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/sistemas/interacao.js` | ponto de interação mais próximo → Enter/Espaço ou botão na tela | estado, hud |
 | `js/ui/dialogo.js` | quadro de diálogo, sequência de falas, perguntas, pôr em ordem, minijogo de tempo, avisos | entrada |
 | `js/ui/livro.js` | painel do Livro dos Deuses (B / 📖) | — |
-| `js/ui/hud.js` | painel da missão, botão de ação, ajuda, FPS | — |
+| `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
 | `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
@@ -40,7 +40,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (68 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (73 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 

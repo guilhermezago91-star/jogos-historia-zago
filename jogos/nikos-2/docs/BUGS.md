@@ -54,3 +54,14 @@ Nenhum NIK-001 a NIK-012 foi corrigido no `index.html`. No protótipo, alguns n�
 | NIK-015 | Média | **Corrigido** (Fase 5) | No protótipo, Enter numa pergunta escolhia a 1ª alternativa (o foco ia para ela) e contava no placar. Agora Enter só aperta o botão principal. |
 | NIK-016 | Baixa | Aberto | Dentro do Partenon, o quadro de texto cobre a metade de baixo da tela; nas perguntas do escudo e da serpente, parte do que se procura pode ficar atrás do quadro em telas baixas. Os enquadramentos são os do original, que tem o mesmo limite. |
 | NIK-017 | Baixa | Aberto | Ir a pé da casa ao olival é longo (uns 380 u, ~35 s correndo). "Mostrar o caminho" (C) resolve, como no original; falta decidir com o professor se fica assim. |
+
+## Rodada de correções após a avaliação do capítulo 1 (30/11/2026)
+
+O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no protótipo (`jogo.html`); decisão D-029.
+
+| ID | Situação | O que foi feito |
+|---|---|---|
+| NIK-013 | **Corrigido** | `tryMove` (`mundo/colisao.js`): de frente contra um obstáculo **redondo** (bacia, jarro, pessoa), Nikos desliza pela tangente. Parede reta continua parando. Teste de regressão nas 4 direções. Antes da correção, Nikos ficava parado a 1,56 u do centro da bacia nas 4 direções (reproduzido). |
+| NIK-014 | **Corrigido** | Com o quadro de texto aberto, a imagem sobe pela metade da altura do quadro (`ajustarVista`): Nikos fica na parte livre da tela. A ajuda do rodapé também some enquanto o quadro está aberto. |
+| NIK-016 | **Corrigido** | Mesma regra: em 1366 × 768, a Nike, o escudo e a serpente ficam acima do quadro (conferido nas três perguntas, em tela). |
+| NIK-017 | **Avaliado; orientação melhorada** | Distância medida por caminho real (grade de 1 m sobre `canStand`): **Partenon → olival = 442 m** (≈ 40 s correndo, ≈ 74 s andando); casa → olival = 116 m; casa → sacerdotisa = 276 m; olival → hermas = 239 m. O trecho longo é a saída do Partenon, não a casa (o "380 u" da D-028 era uma estimativa). Planta C e lugares intocados. A tecla C (e o botão "Mostrar o caminho") já existiam e bastam para pular o trecho; o painel agora mostra **"Destino a cerca de N metros"** e, acima de 100 m, lembra: "Longe? Aperte C". |

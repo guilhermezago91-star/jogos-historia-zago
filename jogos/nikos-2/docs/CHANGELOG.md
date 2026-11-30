@@ -48,3 +48,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - "Mostrar o caminho" (C); Enter não responde mais perguntas; nomes dos lugares escondidos dentro do Partenon.
 - Decisões D-025 a D-028; teste `tests/fumaca.js` com 68 verificações (TESTES.md, seção "Fase 5").
 - Não mudou: `index.html`, `map-lab.html`, `data/planta-c-v1.2.json`, `jogos/nikos/`, arquivos de assets. Nada publicado.
+
+## 2.0-modular — correções após a avaliação do capítulo 1 (30/11/2026, branch `nikos-2-modular`)
+
+- NIK-013: bacia do pátio não prende mais Nikos de frente (`js/mundo/colisao.js`).
+- NIK-014 e NIK-016: imagem sobe com o quadro de texto aberto (`js/motor/cena.js`, `js/main.js`); ajuda do rodapé some com o quadro aberto (`css/jogo.css`).
+- NIK-017: painel mostra a distância até o destino e lembra da tecla C quando longe (`js/ui/hud.js`, `js/missao/missao.js`, `jogo.html`).
+- `tests/fumaca.js`: de 68 para 73 verificações (bacia, parede reta, quadro de texto na casa, na cozinha e no Partenon).
+- Documentação: BUGS, DECISOES (D-029), ARQUITETURA, TESTES, CLAUDE.md e AGENTS.md.
