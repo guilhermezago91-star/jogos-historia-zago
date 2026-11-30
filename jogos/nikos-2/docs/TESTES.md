@@ -1,0 +1,127 @@
+# Nikos 2.0 — testes de referência (Fase 2)
+
+Data: 29/11/2026. Versão testada: `jogos/nikos-2/` no commit da branch `nikos-2-development` (base `e50a94a`), servida por `python -m http.server` em `http://127.0.0.1:8765/`.
+
+## Ambiente e limites (leia primeiro)
+
+- Navegador: o painel de navegador do aplicativo Claude (Chromium 156), janela 1024×768, devicePixelRatio 1, GPU **Intel UHD Graphics 620** (ANGLE/Direct3D11), 8 núcleos, 16 GB. É uma GPU integrada parecida com a de notebooks escolares, mas **não é um notebook escolar real**.
+- **Quase todo o tempo o painel ficou oculto**, e o navegador então reduz o `requestAnimationFrame` a ~0–1 quadro/s. **Por isso os números de FPS e de tempo de quadro medidos por `requestAnimationFrame` são inválidos e não são reportados** (as tentativas deram ~1 FPS). Só houve **uma janela curta com o painel visível**, que rendeu uma amostra válida (abaixo).
+- Os testes foram feitos **por script no console** usando o gancho `#teste` (`window.__nikos`), sem teclado, mouse ou toque reais.
+- Servidor local: tempos de carregamento não representam a internet real nem o GitHub Pages.
+- Nada foi comparado lado a lado com a versão estável em execução; a equivalência vem de o `index.html` ser idêntico, exceto pelas linhas listadas em [CHANGELOG.md](CHANGELOG.md).
+
+## Resultados
+
+Legenda: ✅ passou · ⚠️ parcial · ❌ falhou · ⛔ não testado.
+
+| Área | Resultado | Evidência / observação |
+|---|---|---|
+| Inicialização | ✅ | Página abre, `window.__nikos` existe, `THREE.REVISION` = 128, título "Atenas, 415 a.C. — Nikos 2.0 (experimental)". Carga do DOM em ~1,9 s (local). |
+| Erros de JavaScript | ✅ | Zero `error`/`unhandledrejection` capturados em: início, 28 atalhos de região, Modo Missão (etapas 0–12), roteiro guiado. Observação: o coletor foi instalado após o carregamento inicial; o console do navegador mostrou só o aviso abaixo. |
+| Avisos de console | ⚠️ | 1 aviso: `THREE.GLTFLoader: Custom UV sets in "KHR_texture_transform" extension not yet supported` (NIK-010). |
+| Carregamento dos GLB | ✅ | 61 recursos na primeira carga, 44 GLBs (45,9 MB), **0 respostas ≥ 400**, **0 requisições a `jogos/nikos-2/modelos/`** (tudo vem de `../nikos/modelos/`). 4 dos 48 GLBs não são pedidos na carga inicial (não testado se algum é pedido depois). Imagens dos mapas: `mapa-grecia.svg` carregou de `../nikos/imagens/`; `mapa-sicilia.jpg` **não foi aberto** (⛔). |
+| Movimentação | ⚠️ | Só por teletransporte (`P.x/P.z` e `jumpTo`). Teclado (WASD, setas, Shift, E), mouse, toque e joystick: ⛔. |
+| Câmera | ⛔ | Não avaliada visualmente nem nos modos especiais (diálogo, Partenon, teatro, assembleia). O painel oculto impede captura de tela confiável. |
+| Colisões | ⛔ | Apenas o `collide()` que `jumpTo` já aplica; nenhum teste de atravessar parede, porta ou NPC. |
+| Interações | ⚠️ | Diálogo do avô, coleta, quiz, compras e atividades do roteiro guiado responderam (ver abaixo). Painéis do Caderno, Lugares, Mapa da Grécia: ⛔. |
+| Exploração livre | ⚠️ | Início e 28 atalhos de região sem erro. Atividades da exploração livre (assembleia, julgamento, teatro, cerâmica, remo, Olímpia, etc.): ⛔. |
+| Roteiro guiado (`?modo=guiado`) | ⚠️ | Abriu, percorreu 3 descobertas (ânfora, moeda, planta da casa), 3 perguntas e a muralha, sem erro. Percurso completo: ⛔. |
+| Modo Missão — mecânica | ✅ | Etapas 0 a 12 percorridas até "De volta para casa". Os 3 deuses entraram no livro (`got: hestia, atena, hermes`, "Descoberta 3 de 15"). |
+| Héstia | ✅ | Recolher 3 objetos, minijogo do fogo e perguntas concluídos. |
+| Atena | ✅ | Etapas 3–5 concluídas. |
+| Hermes | ✅ | Recados, pagamento, compras e perguntas concluídos. Na compra, "Pagar" sem itens deu a mensagem "Ainda não. Falta alguma coisa da lista do avô."; com Azeitonas + Figos, seguiu para o troco. |
+| Etapa final / resultado do capítulo | ⛔ | Chegou à etapa 12, mas a tela de resultado e a recompensa final não foram vistas. |
+| Minijogos | ⚠️ | Fogo (Héstia), compras/troco (Hermes) e perguntas: ✅ pelo script. Remo, cerâmica, assembleia, julgamento, Olimpíadas: ⛔. |
+| Salvamento da missão | ✅ | Chave `atenas-nikos2-missao-v1` gravada a cada etapa. Recarregar a página e usar "⟳ Continuar a missão" restaurou `s`, `got`, `right`, `total` e a posição. **Não** testado recarregar no meio de uma coleta ou de um minijogo (NIK-002). |
+| Salvamento da exploração | ⚠️ | `atenas-nikos2-progresso-v1` foi criada sozinha e o botão "Continuar de onde parei" apareceu. Conteúdo não inspecionado. |
+| Isolamento | ✅ | Ver seção própria. |
+| Interface | ⚠️ | Textos de abertura e diálogos lidos pelo DOM. Layout em celular (retrato/paisagem), tablet e contraste: ⛔. |
+| Acessibilidade | ⛔ | Foco por teclado, leitores de tela e botão de voz não avaliados. |
+| Desempenho | ⚠️ | Ver seção própria. |
+
+### Observação a investigar (possível NIK-002)
+
+Depois de retomar a missão na etapa 11 e responder às perguntas de Hermes com tentativas erradas, `MIS.total` passou de 9 para 13 enquanto `MIS.right` ficou em 1. Isso sugere que `total` conta tentativas (ou perguntas repetidas após a retomada), não perguntas distintas. Não foi investigado a fundo; fica para a Fase 3 junto com NIK-002.
+
+## Isolamento (resultado)
+
+Antes da missão foram gravados valores-sentinela nas quatro chaves da versão estável e a versão 2.0 foi jogada (início, missão completa até a etapa 12, recarga, retomada):
+
+| Chave da versão estável | Valor depois do teste |
+|---|---|
+| `atenas-nikos-progresso-v1` | `SENTINELA-ESTAVEL-1` (intacto) |
+| `atenas-nikos-missao-v1` | `SENTINELA-ESTAVEL-2` (intacto) |
+| `atenas-qualidade` | `SENTINELA-3` (intacto) |
+| `nikosVoz` | `SENTINELA-4` (intacto) |
+
+A versão 2.0 criou apenas `atenas-nikos2-progresso-v1` e `atenas-nikos2-missao-v1` (as chaves `atenas-nikos2-qualidade` e `nikos2Voz` só são gravadas quando o jogador muda a qualidade gráfica ou liga a voz, o que não foi feito). Os sentinelas foram gravados no armazenamento local de `127.0.0.1:8765` e **não** afetam o site publicado; ficam apenas neste navegador de teste.
+
+Caminhos: nenhuma requisição foi feita a `jogos/nikos-2/modelos/`, e o `git diff --stat e50a94a -- jogos/nikos` fica vazio (ver "Preservação" na entrega). Bibliotecas: Three.js r128, GLTFLoader e SkeletonUtils vêm de CDN e são compartilhadas por URL com a versão estável (não há cópia local).
+
+## Desempenho
+
+### Carregamento (local, uma carga a frio)
+
+| Indicador | Valor |
+|---|---|
+| HTML | 816.660 bytes |
+| DOMContentLoaded / load | 1.864 ms / 1.974 ms |
+| GLBs na carga inicial | 44 arquivos, 45.878.800 bytes (≈ 45,9 MB) |
+| Primeiro GLB pedido → último GLB recebido | 911 ms → 3.282 ms (servidor local) |
+| Meta da auditoria (transferência inicial) | até 10 MB → **não atingida** (≈ 4,6× acima) |
+
+### FPS real (única amostra válida)
+
+Com o painel visível por alguns segundos, na ágora (posição x≈17, z≈2), em Modo Missão, 35 quadros em 3 s ≈ **11,7 FPS** (≈ 85 ms por quadro, incluindo a lógica do jogo). É uma única amostra, em condições não controladas. **Não há FPS confiável por região.**
+
+### Custo de renderização por região (indicativo)
+
+Medido chamando `renderer.render()` 15 vezes seguidas com `gl.finish()` e tomando a mediana, em 1024×768, qualidade "auto". **Não inclui a lógica do jogo (`step()`)**. Feito com o painel oculto, então trate como ordem de grandeza. Orçamento a 30 FPS = 33,3 ms.
+
+| Região (atalho) | Render (ms, mediana) | Chamadas de desenho | Triângulos |
+|---|---:|---:|---:|
+| Mercado | 45,6 | 825 | 1.521.931 |
+| Cambista | 49,1 | 934 | 1.538.954 |
+| Casa ateniense | 53,2 | 900 | 1.815.016 |
+| Fonte das mulheres | 60,3 | 692 | 1.800.685 |
+| Sócrates | 56,9 | 1.621 | 1.920.100 |
+| Quadro de avisos | 51,3 | 1.225 | 1.857.106 |
+| Bulé | 58,0 | 952 | 1.834.539 |
+| Prédio redondo (prítanes) | 57,3 | 934 | 1.829.081 |
+| Tribunal (Heliaia) | 49,0 | 845 | 1.799.851 |
+| Dentro do tribunal | 43,4 | 790 | 1.797.365 |
+| Altar de Zeus | 61,8 | 1.000 | 1.814.527 |
+| Acrópole: estátua de Atena | 45,4 | 829 | 1.784.010 |
+| Casa de Nikos (Cerâmico) | 52,1 | 641 | 1.791.215 |
+| Teatro de Dioniso | 51,0 | 1.577 | 1.531.479 |
+| Casa da Moeda | 39,7 | 397 | 1.419.512 |
+| Prisão | 41,7 | 354 | 1.419.228 |
+| Porto do Pireu | 36,4 | 603 | 1.330.966 |
+| Palestra (Academia) | 60,3 | 3.262 | 1.436.477 |
+| Oficina de cerâmica | 25,6 | 206 | 1.220.049 |
+| Templo de Atena Nice | 36,0 | 857 | 1.247.106 |
+| Portão do Dípilo | 33,1 | 213 | 1.225.384 |
+| Oficina do armeiro | 37,2 | 670 | 1.338.789 |
+| Portal para Olímpia | 50,9 | 821 | 1.432.797 |
+| Olival (fora dos muros) | 29,4 | 786 | 1.450.724 |
+| Campo de cereais | 27,8 | 328 | 1.379.607 |
+| Vinha | 61,3 | 3.414 | 1.527.958 |
+| Porta do Partenon | 47,2 | 1.890 | 1.510.488 |
+| Taverna do bairro | 38,0 | 821 | 1.417.062 |
+
+Resumo: render de **25,6 a 61,8 ms** (só 4 de 28 regiões abaixo de 33,3 ms), **206 a 3.414** chamadas de desenho, **1,22 a 1,92 milhão** de triângulos por quadro. Palestra e Vinha têm muitas chamadas (3.262 e 3.414). Com 1,2–1,9 milhão de triângulos em toda parte, a geometria (e não só os objetos novos) parece ser o gargalo. Isso é uma hipótese a confirmar com medição em equipamento real (NIK-009).
+
+Memória da GPU (`renderer.info.memory`, após visitar as regiões): ≈ 2.515 geometrias e ≈ 600 texturas. Memória do navegador (heap): não medida.
+
+## Testes pendentes
+
+1. FPS, tempo de quadro e jank por região **com a aba visível**, em notebook escolar real e em celular (Android/iOS), nos modos de qualidade da tela inicial.
+2. Teclado, mouse e toque reais; joystick; liberação de teclas ao perder o foco; tecla E; painéis abertos bloqueando movimento.
+3. Câmera em todos os modos especiais e regressão de "giros involuntários".
+4. Colisões (paredes, portas, NPCs, limites do mundo, subida da Acrópole, entrada/saída da casa e do Partenon).
+5. Todas as atividades da exploração livre, Olímpia, teatro, assembleia, julgamento, remo, cerâmica, ginásio.
+6. Roteiro guiado completo; tela de resultado do Modo Missão e recompensa única; recarga no meio de coleta/minijogo (NIK-002); interferência da assembleia na missão (NIK-001).
+7. Falha de rede em GLBs (NIK-006, NIK-007) e sem internet (CDNs).
+8. Interface em celular (retrato/paisagem), contraste, foco por teclado, voz.
+9. Comparação visual lado a lado entre `nikos/` e `nikos-2/` (capturas nas mesmas posições).
+10. Teste no GitHub Pages real, depois da publicação autorizada.
