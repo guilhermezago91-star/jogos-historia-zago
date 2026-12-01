@@ -131,3 +131,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Lotes 1 a 5 (D-047 a D-051) e fechamento (D-052): cartões e vida cotidiana do bairro; 11 casas do 0 A.D. (Planta C v1.4); correções da oficina; fosso seco e muro de proteção do Dípilo (Planta C v1.5); 3 oficinas do 0 A.D., trabalhadores e passantes; o portão passa a se chamar Portas Triásias (Dípilo), como em 415 a.C.
 - Planta C v1.5 (`data/planta-c-v1.5.json`) é a que o protótipo usa; v1.2 (map-lab), v1.3 e v1.4 ficam intactas.
 - Testes: 188 de 188. Nada enviado ao GitHub.
+
+## Pnyx I — 01/12/2026 (branch `nikos-2-paridade`)
+
+- Lotes 1 a 5 (D-053): Planta C v1.6 (campo `pnyx_i`), relevo trabalhado, terraço, muro de contenção, bema, banco dos prítanes; multidão de 254 cidadãos, oradores, prítanes e escriba; assembleia da Sicília jogável; debates do trigo e da ponte (simulações); relato do jantar com o voto de Nikos; oferenda a Zeus depois da assembleia.
+- Planta C v1.6 (`data/planta-c-v1.6.json`) é a que o protótipo usa; v1.2 (map-lab) a v1.5 ficam intactas.
+- Testes: 229 de 229. Push na branch `nikos-2-paridade`; nada na `main`.

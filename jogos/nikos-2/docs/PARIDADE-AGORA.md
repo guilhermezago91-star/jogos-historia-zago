@@ -61,7 +61,7 @@ Legenda: **igual** = recuperado como no original · **adaptado** = recuperado co
 | Descobertas (toasts) de Governo, Fonte, Azeite, Vinho, Moedas, Armeiro, Mistério | igual |
 
 ## Depende de outra região (registrado)
-Assembleia, bema e a votação da guerra (Pnyx); teatro, ator e Propileus a Partenon (Acrópole); portais para Olímpia e o Pireu; oficina de cerâmica e jantar da família (Cerâmico).
+Assembleia, bema e a votação da guerra (Pnyx: **feito na Pnyx I, D-053**); teatro, ator e Propileus a Partenon (Acrópole); portais para Olímpia e o Pireu; oficina de cerâmica e jantar da família (Cerâmico: feitos, D-049 e D-053).
 
 ## Diferenças aceitas (existem no original e não foram recuperadas)
 - **Chão e vegetação:** o original tem lajes e hexágonos de pedra no chão, oliveiras, loureiros e capim ao redor da ágora (modelos `olive-grove-set`, `laurel_bush`, `dry_grass_rock`). A Ágora modular tem chão liso com pedrinhas e a vegetação própria da Planta C. Não recuperei por não haver posições equivalentes na Planta C.

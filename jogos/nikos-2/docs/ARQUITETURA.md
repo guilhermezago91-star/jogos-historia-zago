@@ -24,6 +24,11 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/acropole.js` | oliveira sagrada cercada; interior do Partenon com a Atena Pártenos (GLB escaneado sob demanda), luz de lamparinas | planta, cidade, colisao, geometria, assets, cena, figura |
 | `js/mundo/ceramico.js` | Cerâmico: oficina de cerâmica (torno, forno, vasos, mestre e menino), Dípilo como portão de pátio (`DIPILO`, medidas em `gates.dipylon.court`), casas do 0 A.D. nos lotes recortados (praça das Oficinas e frentes de rua; lotes em `kerameikos_lots` da Planta C v1.4; perto = casa, longe = bloco) | planta, colisao, geometria, assets, figura, npcs, estado |
 | `js/mundo/ceramico-gente.js` | Cerâmico: 3 oficinas do 0 A.D. fora do Dípilo (`OFICINAS`), 6 trabalhadores e 10 passantes que vão e voltam por trechos de estrada (`GENTE`) | planta, colisao, geometria, assets, figura, npcs, estado |
+| `js/mundo/pnyx.js` | Pnyx I: muro de contenção (com a abertura do acesso oriental), bema, banco dos prítanes, pavimento (`PNYX`); o relevo trabalhado fica em `planta.js` (`PNYX_I`, `pnyxMasc`) | planta, colisao, geometria |
+| `js/mundo/pnyx-povo.js` | Pnyx I: multidão instanciada com braços que levantam, 6 oradores que se revezam, 6 prítanes sentados, escriba (`POVO`, `falar`, `levantarMaos`) | pnyx, planta, colisao, figura, npcs |
+| `js/missao/pnyx-assembleia.js` | motor da assembleia: UMA mecânica para três debates (vaga na multidão, oradores, voto por mãos, placar, resultado, saída) | pnyx-povo, camera, nikos, dialogo, missao, descobertas |
+| `js/missao/pnyx-sicilia.js`, `pnyx-debates.js` | conteúdo dos debates: Sicília (histórico), trigo e ponte (simulações) | — |
+| `js/missao/pnyx-atividades.js`, `pnyx-textos.js` | cartões da Pnyx (colina, bema, prítanes) e a ação "Assistir à assembleia" | pnyx, agora-lugares, agora-atividades |
 | `js/mundo/agora.js` | Ágora: 4 estoas (0 A.D., instanciadas), Hefesteion, Tholos, Bouleutério, Heliaia, fonte, altares, Epônimos, Tiranicidas, marco, ostracismo; pessoas dos prédios por distância e pela tela (`AGORA`, `atualizarAgora`) | planta, cidade, colisao, geometria, assets, figura, npcs, cena, estado |
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
 | `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
@@ -52,7 +57,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (188 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (229 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -63,7 +68,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
-| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.5.json` (o map-lab usa a v1.2) |
+| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.6.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |

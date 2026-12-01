@@ -23,13 +23,13 @@ Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da rai
 3. **Armazenamento isolado**: toda chave nova do `localStorage` começa com `atenas-nikos2-` ou `nikos2`. Nunca ler nem gravar as chaves da versão estável (`atenas-nikos-*`, `atenas-qualidade`, `nikosVoz`).
 4. **Three.js fica na r128 (CDN)**. Sem build, npm, React, TypeScript, Vite ou dependência nova sem autorização.
 5. **Mudanças pequenas e identificáveis**: um assunto por commit. `index.html` usa CRLF.
-6. Planta C é a referência cartográfica: não redesenhar Atenas. O protótipo usa `data/planta-c-v1.5.json` (= v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o `map-lab.html` continua na v1.2. Ajuste local só com decisão do professor registrada.
+6. Planta C é a referência cartográfica: não redesenhar Atenas. O protótipo usa `data/planta-c-v1.6.json` (= v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o `map-lab.html` continua na v1.2. Ajuste local só com decisão do professor registrada.
 7. Não corrigir NIK-001 a NIK-007 no `index.html` "de passagem": ver `docs/BUGS.md`.
 
 ## Como testar o protótipo
 
 `python -m http.server 8765` na raiz do repositório → `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste`. No console:
-`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 188 de 188 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a ânfora da Ágora e a escolha de vozes só rodam uma vez por página; a oficina pode repetir). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
+`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 229 de 229 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a ânfora da Ágora e a escolha de vozes só rodam uma vez por página; a oficina pode repetir). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
 
 ## Mapa rápido do `index.html` (linhas aproximadas, versão auditada + 2)
 
@@ -37,4 +37,4 @@ Interface e CSS 1–311 · dados/base64 embutidos 316–874 · melhorias gráfic
 
 ## Documentos
 
-`docs/ARQUITETURA.md` (comece aqui) · `README.md` · `AGENTS.md` · `docs/` (ROADMAP, DECISOES, TESTES, BUGS, CHANGELOG, ASSETS, AUDITORIA-FASE-01, HANDOFF-FASE-03, HANDOFF-CERAMICO, HANDOFF-AGORA, INVENTARIO-AGORA).
+`docs/ARQUITETURA.md` (comece aqui) · `README.md` · `AGENTS.md` · `docs/` (ROADMAP, DECISOES, TESTES, BUGS, CHANGELOG, ASSETS, AUDITORIA-FASE-01, HANDOFF-FASE-03, HANDOFF-CERAMICO, HANDOFF-AGORA, INVENTARIO-AGORA, HANDOFF-PNYX).
