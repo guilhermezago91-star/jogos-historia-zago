@@ -16,9 +16,10 @@ import { CARTOES_TXT, CENAS } from './agora-textos.js';
 import { PONTOS_POVO, HOPLITA } from './agora-povo.js';
 import { ACOES, PONTOS_ATIV } from './agora-atividades.js';
 import { PONTOS_CER } from './ceramico-atividades.js';
+import { PONTOS_PNYX } from './pnyx-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
-const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas', armeiro: '🛡️ Descoberta: O armeiro', hermas_misterio: '🔍 Descoberta: Mistério das hermas', casa: '🏠 Descoberta: Casa ateniense', tear: '🧶 Descoberta: Fiar e tecer', oficina: '🏺 Descoberta: Oficina de cerâmica', jantar: '🍲 Descoberta: Jantar em família', dipilo: '🏰 Descoberta: Dípilo', mensageiro: '🏃 Descoberta: Hemeródromo', taverna: '🎲 Descoberta: Taverna' };
+const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas', armeiro: '🛡️ Descoberta: O armeiro', hermas_misterio: '🔍 Descoberta: Mistério das hermas', casa: '🏠 Descoberta: Casa ateniense', pnyx: '🙋 Descoberta: A Pnyx', bema: '🗣️ Descoberta: A bema', prytanes: '🏛 Descoberta: Os prítanes', tear: '🧶 Descoberta: Fiar e tecer', oficina: '🏺 Descoberta: Oficina de cerâmica', jantar: '🍲 Descoberta: Jantar em família', dipilo: '🏰 Descoberta: Dípilo', mensageiro: '🏃 Descoberta: Hemeródromo', taverna: '🎲 Descoberta: Taverna' };
 const R = 2.8;   // alcance padrão de um cartão (u)
 
 // ponto [x, z] de cada cartão e o que a câmera enquadra (foco [x, z, altura]); calculado depois que a ágora existe
@@ -28,6 +29,7 @@ function pontos() {
   const ps = p.painted_stoa, b = p.bouleuterio, h = p.heliaia, a = p.altar, z = p.zeus_altar, t = p.tyrannicides, c = LOC.agora;
   const tir = Math.atan2(c.x - t.x, c.z - t.z), [ox, oz] = e.ostraka;
   return {
+    ...PONTOS_PNYX,   // colina, bema e prítanes (pnyx-atividades.js)
     ...PONTOS_CER,    // casa, tear, oficina, Dípilo, mensageiro, taverna, jantar (ceramico-atividades.js)
     ...PONTOS_ATIV,   // direitos, sorteio e ânfora (agora-atividades.js)
     ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)

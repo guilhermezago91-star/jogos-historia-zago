@@ -322,7 +322,7 @@ export async function rodar() {
     ok('Pnyx I: relevo visual (Hv) = caminhável (Hg) e nenhum declive acima de 38° na área trabalhada', amostras > 1000 && dif.length === 0 && ingr.length === 0, { amostras, dif: dif.length, ingr: ingr.slice(0, 4) });
     // área de reunião caminhável: tudo livre exceto bema, banco e muro
     const presos = []; let n = 0;
-    for (let x = -140; x <= -70; x += 1.5) for (let z = 45; z <= 110; z += 1.5) { const [u, v] = PL.pnyxUV(x, z), A = cfg.area; if (Math.hypot((u - A.u0) / A.a, v / A.b) > .7 || u < -4.5) continue; n++; if (!C.canStand(x, z)) { const o = C.solidHit(x, z, .6); if (!o || !/^pnyx-/.test(o.tag || '')) presos.push([x, z, o && o.tag]); } }
+    for (let x = -140; x <= -70; x += 1.5) for (let z = 45; z <= 110; z += 1.5) { const [u, v] = PL.pnyxUV(x, z), A = cfg.area; if (Math.hypot((u - A.u0) / A.a, v / A.b) > .7 || u < -4.5) continue; n++; if (!C.canStand(x, z)) { const o = C.solidHit(x, z, .6); if (!o || !/^(pnyx-|npc)/.test(o.tag || '')) presos.push([x, z, o && o.tag]); } }
     ok('Pnyx I: área de reunião inteira caminhável, salvo bema, banco e muro (sem pontos presos)', n > 150 && presos.length === 0, { n, presos: presos.slice(0, 4) });
     // muro de contenção bloqueia por inteiro; a abertura do acesso oriental está livre e a estrada passa por ela
     const muroOk = PNYX.muro.every(m => C.solidHit(m.x, m.z, .01)), [ax, az] = PNYX.loc(cfg.terraco.profundidade * -1 - .9, cfg.acesso.v);
@@ -340,6 +340,25 @@ export async function rodar() {
     const andou = rota.slice(1).map(([x, z]) => andarAte(x, z, 1.1, cam, 2500).ok);
     ok('Pnyx I: a pé da Ágora até a bema, ao alto da área e à saída das Muralhas Longas, e de volta (câmera vigiada)', andou.every(Boolean), andou);
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
+  // ---------- Pnyx I (D-053, lote 2): multidão, oradores, prítanes, escriba e cartões ----------
+  {
+    const { POVO, falar } = await import('../js/mundo/pnyx-povo.js'), { PNYX } = await import('../js/mundo/pnyx.js'), PL = await import('../js/mundo/planta.js'), { segNearest } = await import('../js/util.js');
+    const cs = POVO.cidadaos, dEstrada = (x, z) => Math.min(...['pnyx', 'longas'].flatMap(id => { const rd = PL.D.roads.find(q => q.id === id); return rd.points.slice(0, -1).map((a2, i) => segNearest(x, z, a2[0], a2[1], rd.points[i + 1][0], rd.points[i + 1][1]).d); }));
+    ok('Pnyx I: multidão de cidadãos instanciada (pelo menos 250, como no original com ~300), sem colocar ninguém em lugar proibido nem nos corredores das estradas', cs.length >= 250 && cs.every(p => C.canStand(p.x, p.z) && dEstrada(p.x, p.z) >= 2.4), [cs.length]);
+    ok('Pnyx I: todos de frente para a bema; a vaga de Nikos na multidão é livre', cs.every(p => { const a2 = Math.atan2(PNYX.bema.x - p.x, PNYX.bema.z - p.z); return Math.abs(Math.atan2(Math.sin(a2 - p.rot), Math.cos(a2 - p.rot))) < 1e-6; }) && C.canStand(...POVO.vaga), [POVO.vaga]);
+    // mãos: levantar uma lista, braços sobem; baixar, descem
+    { const m = POVO.bracos; const { levantarMaos, atualizarBracos } = await import('../js/mundo/pnyx-povo.js'); levantarMaos(cs.map((_, i) => i % 2 === 0)); for (let i = 0; i < 60; i++) atualizarBracos(.05);
+      const subiu = cs.filter(p => p.raise > .95).length; levantarMaos(null); for (let i = 0; i < 80; i++) atualizarBracos(.05); const desceu = cs.every(p => p.raise < .02);
+      ok('Pnyx I: levantar e baixar as mãos (metade da multidão, depois todos baixam)', Math.abs(subiu - Math.ceil(cs.length / 2)) <= 1 && desceu && !POVO.sujo, [subiu, cs.length]); }
+    // oradores: um de cada vez, no alto da bema; prítanes sentados no banco; escriba perto
+    const orad = Object.entries(POVO.oradores), T = PNYX.tribuna;
+    ok('Pnyx I: 6 oradores no lugar certo da bema (só o geral aparece sem debate); falar(id) troca de orador', orad.length === 6 && orad.every(([, f]) => Math.hypot(f.g.position.x - T.x, f.g.position.z - T.z) < .01 && Math.abs(f.g.position.y - T.y) < .01) && (falar('nicias'), POVO.ativo === 'nicias' && POVO.oradores.nicias.g.visible && !POVO.oradores.geral.g.visible) && (falar(null), POVO.oradores.geral.g.visible && POVO.ativo === 'geral'), orad.map(o => o[0]));
+    ok('Pnyx I: seis prítanes sentados no banco de pedra, voltados para a encosta, e o escriba ao lado com a tábua', POVO.prytanes.length === 6 && POVO.prytanes.every(f => Math.abs(f.g.position.y + .72 - PNYX.banco.y) < .01 && f.seated) && !!POVO.escriba && Math.hypot(POVO.escriba.x - PNYX.bema.x, POVO.escriba.z - PNYX.bema.z) < 12, [POVO.prytanes.length]);
+    // cartões: três, no mapa, com a região "Pnyx", todos livres e alcançáveis (o teste da Ágora os abre e fecha)
+    { const { CARTOES } = await import('../js/missao/agora-lugares.js'), cp = CARTOES.filter(c => c.regiao === 'Pnyx');
+      ok('Pnyx I: três cartões (colina, bema, prítanes) com a região "Pnyx", em chão livre, sem alcance sobreposto', cp.length === 3 && cp.every(c => C.canStand(c.x, c.z)) && cp.every((c, i) => cp.every((d, j) => i === j || Math.hypot(c.x - d.x, c.z - d.z) > c.r + d.r)), cp.map(c => c.id)); }
   }
 
   // ---------- Ágora (Fase 6.1): prédios, monumentos, pessoas, circulação ----------
@@ -448,7 +467,7 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 43 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 43 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 46 cartões (43 + 3 da Pnyx), 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 46 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .5, X0 = -200, Z0 = -150, W = 600, H = 520, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
@@ -494,7 +513,7 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 45 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 48 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
