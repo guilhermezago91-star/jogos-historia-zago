@@ -113,7 +113,10 @@ async function garante(e){const need=P.filter(p=>!p.d&&(p.m&bit(e))&&!PAC.boot[p
 let trocando=false;
 function troca(e,extra){if(trocando)return;trocando=true;const dados=Object.assign({era:e},extra||{});let ok=false;
  try{sessionStorage.setItem('pira_boot',JSON.stringify(dados));ok=sessionStorage.getItem('pira_boot')!==null;}catch(_){}
- mostra(e);garante(e).then(()=>{if(ok)location.reload();else location.replace(location.pathname+'?pb='+encodeURIComponent(JSON.stringify(dados))+location.hash);});}
+ mostra(e);
+  const recarrega=()=>{if(ok)location.reload();else location.replace(location.pathname+'?pb='+encodeURIComponent(JSON.stringify(dados))+location.hash);};
+  if(e===3){recarrega();return;}
+  garante(e).then(recarrega);}
 PAC.troca=troca;
 /* ---------- 1) botões de começar ---------- */
 const BT={btnStart:1,btn1830:2,btn1888:3,btn1922:4};
@@ -128,7 +131,12 @@ startEra2=portal(2,o2);startEra3=portal(3,o3);startEra4=portal(4,o4);
 const ss=setScene;
 setScene=function(n){const r=ss.apply(this,arguments);try{const e=eraOf(n);if(pronto&&!trocando&&!retomando&&!naBoot(e)){mostra(e);setTimeout(()=>{try{save();}catch(_){}troca(e,{cont:1});},60);}}catch(_){}return r;};
 /* ---------- depois de recarregar: continua de onde a pessoa estava ---------- */
-const pend=PAC.pend;if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
+const pend=PAC.pend;
+if(pend?.era===3&&PAC.falhou.length){
+  try{sessionStorage.setItem('pira_boot',JSON.stringify(pend));}catch(_){}
+  return;
+}
+if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
 function entra(){const sp=document.getElementById('btnSplash');if(sp)sp.click();}
 function retoma(){const sv=loadSave();if(sv){applySave(sv);}ovStart.hidden=true;started=true;try{updQuest();checkZone();reveal(player.x,player.y);}catch(_){}}
 let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplash');if(sp&&sp.disabled&&n<300)return;clearInterval(iv);pronto=true;
@@ -138,8 +146,8 @@ let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplas
   else some();}catch(e){some();console.warn('abertura rapida',e);}
  /* o resto da arte chega por trás: primeiro o que ficou "para depois", depois as outras épocas */
  let semFundo=false;try{semFundo=!!localStorage.getItem('pira_teste_semfundo');}catch(_){}
- if(!PAC.tudo&&!semFundo)setTimeout(async()=>{const fila=P.filter(p=>p.d).concat(P.filter(p=>!p.d).sort((a,b)=>{const pa=(a.m&bit(Math.min(4,PAC.era+1)))?0:1,pb=(b.m&bit(Math.min(4,PAC.era+1)))?0:1;return pa-pb;}));
-  for(const p of fila){for(let t=0;t<4;t++){try{await carrega(p);break;}catch(_){await new Promise(r=>setTimeout(r,5000*(t+1)));}}}},1500);
+ if(!PAC.tudo&&!semFundo)setTimeout(async()=>{const fila=P.filter(p=>p.d).concat(P.filter(p=>!p.d&&(PAC.era!==3||p.m!==bit(4))).sort((a,b)=>{const pa=(a.m&bit(Math.min(4,PAC.era+1)))?0:1,pb=(b.m&bit(Math.min(4,PAC.era+1)))?0:1;return pa-pb;}));
+  for(const p of fila){if(trocando)break;if(!p.d&&!started)continue;for(let t=0;t<4;t++){try{await carrega(p);break;}catch(_){await new Promise(r=>setTimeout(r,5000*(t+1)));}}}},1500);
 },200);
 })();/*FIM_ABERTURA_RAPIDA*/'''
 

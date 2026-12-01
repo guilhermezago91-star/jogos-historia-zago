@@ -3270,6 +3270,11 @@ Object.assign(LABELS_XS,LABELS_V22);
 
 /*__S22_END__*/
 /* ---------- ÉPOCAS ---------- */
+/* ===== v290 — ADIA A MONTAGEM DE BAIRROS DE 1922 NA ABERTURA DE 1888 (pedido do professor, 01/12/2026) ===== */
+function agendaBairros22(fn,ms){
+  if(window.__PAC?.era===3&&!window.__PAC.tudo)return;
+  setTimeout(fn,ms);
+}
 const eraOf=sc=>(sc==='sp22'||String(sc).startsWith('m_'))?4:(sc==='sp88'||sc==='faz'||sc==='santos'||String(sc).startsWith('k_'))?3:(sc==='sp'||sc==='arr'||String(sc).startsWith('i_'))?2:1;
 let era=1,quizDone2=false;
 const npcsE=()=>npcs.filter(n=>eraOf(n.scene||'pira')===era);
@@ -4031,7 +4036,7 @@ const quiz3=[
   {q:"Como eram os bondes de São Paulo em 1888?",o:["Andavam sobre trilhos, puxados por burros","Eram elétricos","Eram ônibus a diesel"],a:0,e:"Os bondes a burro começaram em 1872. Os elétricos só vieram em 1900."},
   {q:"Onde moravam muitos imigrantes pobres e libertos?",o:["Em cortiços","Em palacetes nos Campos Elíseos","Em mosteiros"],a:0,e:"Os cortiços eram quartos apertados que várias famílias dividiam, enquanto os barões do café moravam em palacetes."},
 ];
-function INTRO3(first){const n=npcs.filter(n=>eraOf(n.scene||'pira')===3).length;return [first,"Hoje é domingo, 13 de maio de 1888. No Rio de Janeiro, a princesa Isabel vai assinar a lei que acaba com a escravidão. A notícia chega pelo telégrafo.","É a mesma colina de 1554 e de 1830, mas a cidade cresceu com o café: ferrovia, imigrantes italianos, bondes puxados por burros e lampiões a gás.","Você está no Largo da Sé. Procure as missões (ponto de exclamação amarelo) e entre nos prédios: Estação da Luz, Hospedaria dos Imigrantes, jornal, palacete, cortiço...","A cidade ficou enorme: Bom Retiro, Campos Elíseos, Santa Cecília, Brás, Pari, Liberdade, Bexiga... Use o bonde (placas verdes com a letra B) e o Mapa, que também mostra a planta de verdade de 1890. E repare: tem café por todo lado!",/* v229 — META DO PORTAL NA ABERTURA DE 1888 */`Para o portal do Largo do Palácio abrir: converse com ${Math.min(10,n)} pessoas e encontre ${(()=>{try{return needItemsE();}catch(_){return 8;}})()} objetos desta época. Os contadores lá em cima mostram quanto falta.`];}
+function INTRO3(first){const n=npcs.filter(n=>eraOf(n.scene||'pira')===3).length;return [first,"Hoje é domingo, 13 de maio de 1888. No Rio de Janeiro, a princesa Isabel vai assinar a lei que acaba com a escravidão. A notícia chega pelo telégrafo.","É a mesma colina de 1554 e de 1830, mas a cidade cresceu com o café: ferrovia, imigrantes italianos, bondes puxados por burros e lampiões a gás.","Você está no Largo da Sé. Procure as missões (ponto de exclamação amarelo) e entre nos prédios: Estação da Luz, Hospedaria dos Imigrantes, jornal, palacete, cortiço...","A cidade ficou enorme: Bom Retiro, Campos Elíseos, Santa Cecília, Brás, Pari, Liberdade, Bexiga... Use o bonde (placas verdes com a letra B) e o Mapa, que também mostra a planta de verdade de 1890. E repare: tem café por todo lado!",/* v229 — META DO PORTAL NA ABERTURA DE 1888 */window.__MMligado?.()?"No Modo Missão, siga os objetivos da caixa de missões. Para avançar pelo portal, conclua as missões de 1888 e passe na prova da última tela.":`Para o portal do Largo do Palácio abrir: converse com ${Math.min(10,n)} pessoas e encontre ${(()=>{try{return needItemsE();}catch(_){return 8;}})()} objetos desta época. Os contadores lá em cima mostram quanto falta.`];}
 function startEra3(){
   ovQuiz.hidden=true;portal=null;reis=Math.max(reis,0);gmin=9*60;gday=0;
   goScene('sp88',41+O88[0],45+O88[1],'up',()=>{say('São Paulo, 1888',INTRO3("O portal levou você 58 anos para a frente: São Paulo, 1888!"),()=>recall(3),'player');});
@@ -7205,7 +7210,7 @@ function comFome(){if(era<2)return false;const h=hourNow();if(refeicoes.dia!==gd
   document.getElementById('btnSplash').addEventListener('click',()=>{sp.hidden=true;});
   sp.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const P=document.getElementById(b.dataset.p);P.hidden=false;P.scrollTop=0;}));
   sp.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{b.closest('.spanel').hidden=true;}));
-  addEventListener('keydown',e=>{if(!sp.hidden&&e.key==='Enter'&&[...sp.querySelectorAll('.spanel')].every(p=>p.hidden)){e.preventDefault();sp.hidden=true;}},true);}}
+  addEventListener('keydown',e=>{if(!sp.hidden&&e.key==='Enter'&&!e.target.closest?.('#pacAviso')&&[...sp.querySelectorAll('.spanel')].every(p=>p.hidden)){e.preventDefault();sp.hidden=true;}},true);}}
 /* =========================================================
    CONTROLES: só A e B no celular. Tocar = ir até o lugar; segurar o dedo = andar na direção do dedo.
    ========================================================= */
@@ -29081,7 +29086,7 @@ window.__DOCS22={
     nomeia(S);mudaHospedaria(S);
     try{if(cur===CENA){buildStatic();buildOcc();}}catch(_){}
     S.ok=1;if(cur===CENA)naCena();}catch(e){console.warn('leste22_bras',e);}};
-  setTimeout(monta,12400);setTimeout(monta,16500);
+  agendaBairros22(monta,12400);agendaBairros22(monta,16500);
   /* quem ficou preso: confere de novo ao entrar na Leste */
   try{const ss=setScene;setScene=function(to){const r=ss.apply(this,arguments);try{if(to===CENA&&window.__bras22&&window.__bras22.ok)setTimeout(()=>{try{naCena();}catch(_){}},400);}catch(_){}return r;};}catch(_){}
 })();
@@ -29382,7 +29387,7 @@ window.__DOCS22={
     try{if(cur===CENA){buildStatic();buildOcc();}}catch(_){}
     S.ok=1;if(cur===CENA)naCena();}catch(e){console.warn('leste22_bras2',e);}};
   const naCena=()=>{const S=window.__bras2;if(!S||!S.ligar)return;try{buildOcc();}catch(_){}for(const [id,room] of S.ligar){const o=objects.find(q=>q.scene===CENA&&q.id===id);if(o&&o.room!==room){const old=o.room,oe=o.enter;o.room=null;liga(o,room,S);if(o.room!==room){o.room=old;o.enter=oe;}}}};
-  setTimeout(monta,13200);setTimeout(monta,17500);
+  agendaBairros22(monta,13200);agendaBairros22(monta,17500);
   try{const ss=setScene;setScene=function(to){const r=ss.apply(this,arguments);try{if(to===CENA&&window.__bras2&&window.__bras2.ok)setTimeout(()=>{try{naCena();}catch(_){}},450);}catch(_){}return r;};}catch(_){}
 })();
 /*__LESTE22_BRAS2_END__*/
@@ -29473,7 +29478,7 @@ window.__DOCS22={
     piano:(x,y,w,h,b)=>{sh(x+1,b-1,w-2);R(x+1,b-22,w-2,22,K);R(x+2,b-21,w-4,20,'#3a2418');R(x+3,b-12,w-6,3,'#f4f0e4');for(let i=x+4;i<x+w-4;i+=3)R(i,b-12,1,2,'#2a2a2e');}};}};
   window.__salaExtra.m_romanato22={tema:{p:'liso',a:'#efe2c4',barra:'#5a4a2a',ch:'tabua'},parede:[]};
   const naCena=()=>{const L=[['cinemaModerno','m_cinema22'],['romanato22','m_romanato22']];for(const [id,room] of L){const o=objects.find(q=>q.scene===CENA&&q.id===id);if(o&&!o.room&&SCN[room]){o.room=room;o.enter=room.slice(2);}}};
-  setTimeout(monta,14200);setTimeout(monta,18500);
+  agendaBairros22(monta,14200);agendaBairros22(monta,18500);
   try{const ss=setScene;setScene=function(to){const r=ss.apply(this,arguments);try{if(to===CENA&&window.__mooca22&&window.__mooca22.ok)naCena();}catch(_){}return r;};}catch(_){}
 })();
 /*__LESTE22_MOOCA_END__*/
@@ -29540,7 +29545,7 @@ window.__DOCS22={
     S.casas=nc;
     try{if(cur===CENA){buildStatic();buildOcc();}}catch(_){}
     S.ok=1;}catch(e){console.warn('zo22 bairros',e);window.__zo22b={erro:String(e)};}};
-  setTimeout(monta,9000);setTimeout(monta,15000);
+  agendaBairros22(monta,9000);agendaBairros22(monta,15000);
 })();
 /*__OESTE22_BAIRROS_END__*/
 /*__ZL22_RUAS_START__*/
@@ -29728,7 +29733,7 @@ window.__DOCS22={
       window.__zlVida.periodo=pr;}catch(e){console.warn('zl tempo',e);}};
   setInterval(tempoGente,2000);
   const roda=()=>{try{fachadas();}catch(e){console.warn('zl fach',e);}try{if(window.__MUROS_L22)enche();}catch(e){console.warn('zl enche',e);}try{trilhos();ponto2();}catch(e){console.warn('zl trilhos',e);}try{bichos();}catch(e){console.warn('zl bichos',e);}};
-  setTimeout(roda,13500);setTimeout(roda,17000);
+  agendaBairros22(roda,13500);agendaBairros22(roda,17000);
 })();
 /*__ZL22_VIDA_END__*/
 Promise.all([loadImages(),window.__paulista82Ready||Promise.resolve()]).then(()=>{buildStatic();buildOcc();updHUD();$('loading').hidden=true;requestAnimationFrame(loop);});
@@ -30681,7 +30686,9 @@ Promise.all([loadImages(),window.__paulista82Ready||Promise.resolve()]).then(()=
     b.appendChild(el('p',null,`Nesta tela há ${T.ms.length} missões. Elas aparecem uma de cada vez na caixa lá em cima. A seta amarela mostra o caminho. A última é a prova: 10 perguntas, sem errar, com cronômetro.`));
     const ol=el('ol','mmL');T.ms.forEach((m,j)=>{const li=el('li',j===MM.j?'ag':j<MM.j?'ok':'');li.append(el('b',null,j<MM.j?'✓':String(m.num)),el('span',null,m.tit+(m.t==='prova'?' (abre no fim)':'')));ol.appendChild(li);});b.appendChild(ol);
     b.appendChild(el('p',null,'Código desta tela:'));b.appendChild(el('div','cod',T.code));
-    const row=el('div','row');row.appendChild(botao('Vamos lá!',fecha));b.appendChild(row);}
+    /* ===== v290 — FOCO NO BOTÃO DA ABERTURA DO MODO MISSÃO EM 1888 (pedido do professor, 01/12/2026) ===== */
+     const row=el('div','row'),continuar=botao('Vamos lá!',fecha);row.appendChild(continuar);b.appendChild(row);
+     if(T.e===3)continuar.focus({preventScroll:true});}
 
   /* ---------- diploma ---------- */
   function desenhaDip(cv,nome){const g=cv.getContext('2d');const W=cv.width,H=cv.height;
@@ -31122,7 +31129,7 @@ setTimeout(function(){try{
   function tudo(){try{tiraMuros();}catch(e){console.warn('arte23 muros',e);}try{tiraChamines();}catch(e){}try{igreja();}catch(e){}try{hipodromo();}catch(e){console.warn('arte23 hipo',e);}
     try{patios();}catch(e){console.warn('arte23 patio',e);}try{fabricas();}catch(e){}try{perus();}catch(e){}
     try{if(cur===L||cur==='m_perus'||cur==='sp22'){buildStatic();buildOcc();}}catch(_){}}
-  setTimeout(tudo,19000);setTimeout(()=>{try{fabricas();tiraChamines();igreja();}catch(_){}},26000);
+  agendaBairros22(tudo,19000);agendaBairros22(()=>{try{fabricas();tiraChamines();igreja();}catch(_){}},26000);
 }catch(e){console.warn('v275 arte',e);}})();
 /* ===== v275 — 1922 FORA DO CENTRO: CONSERTOS SEGUROS DA AUDITORIA (gente presa embaixo de casa, portas tapadas, casa que abria a Santa Casa, textos "a conferir" que apareciam para o aluno, galpões da Antarctica, missões sem personagem, área descoberta dos mapas novos no salvar, aviso quando não salva) (pedido do professor, 23/11/2026) ===== */
 (function(){try{
@@ -31187,7 +31194,7 @@ setTimeout(function(){try{
 
   function passa(sc){try{soltaGente(sc);arrumaPortas(sc);}catch(e){console.warn('audit23',sc,e);}}
   function tudo(){try{liberaTeatro();}catch(e){console.warn('teatro',e);}for(const sc of CENAS)passa(sc);limpaTextos();}
-  setTimeout(tudo,2500);setTimeout(tudo,16000);setTimeout(()=>{tudo();missoesSemGente();},26000);
+  agendaBairros22(tudo,2500);agendaBairros22(tudo,16000);agendaBairros22(()=>{tudo();missoesSemGente();},26000);
   const ss=setScene;setScene=function(to){const r=ss.apply(this,arguments);try{if(CENAS.includes(to)){passa(to);limpaTextos();}}catch(_){}return r;};
 
   /* 3) a casa de operário que abria a sala da Santa Casa abre uma sala de casa (sem mexer em nada do mapa) */
@@ -31512,6 +31519,7 @@ setTimeout(function(){try{
     }catch(e){console.warn('v285 mochila',e);}return r;};}
   hud();
 }catch(e){console.warn('v285 missões dos jesuítas',e);}})();
+/* ===== v290 — ABERTURA DE 1888 SEM CARREGAR A ARTE DUAS VEZES (pedido do professor, 01/12/2026) ===== */
 /*ABERTURA_RAPIDA_FIM*/;(function(){
 if(!window.__PAC)return;const PAC=window.__PAC,P=PAC.lista,ANO={1:1554,2:1830,3:1888,4:1922};
 const bit=e=>1<<(e-1);
@@ -31540,7 +31548,10 @@ async function garante(e){const need=P.filter(p=>!p.d&&(p.m&bit(e))&&!PAC.boot[p
 let trocando=false;
 function troca(e,extra){if(trocando)return;trocando=true;const dados=Object.assign({era:e},extra||{});let ok=false;
  try{sessionStorage.setItem('pira_boot',JSON.stringify(dados));ok=sessionStorage.getItem('pira_boot')!==null;}catch(_){}
- mostra(e);garante(e).then(()=>{if(ok)location.reload();else location.replace(location.pathname+'?pb='+encodeURIComponent(JSON.stringify(dados))+location.hash);});}
+ mostra(e);
+  const recarrega=()=>{if(ok)location.reload();else location.replace(location.pathname+'?pb='+encodeURIComponent(JSON.stringify(dados))+location.hash);};
+  if(e===3){recarrega();return;}
+  garante(e).then(recarrega);}
 PAC.troca=troca;
 /* ---------- 1) botões de começar ---------- */
 const BT={btnStart:1,btn1830:2,btn1888:3,btn1922:4};
@@ -31555,7 +31566,12 @@ startEra2=portal(2,o2);startEra3=portal(3,o3);startEra4=portal(4,o4);
 const ss=setScene;
 setScene=function(n){const r=ss.apply(this,arguments);try{const e=eraOf(n);if(pronto&&!trocando&&!retomando&&!naBoot(e)){mostra(e);setTimeout(()=>{try{save();}catch(_){}troca(e,{cont:1});},60);}}catch(_){}return r;};
 /* ---------- depois de recarregar: continua de onde a pessoa estava ---------- */
-const pend=PAC.pend;if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
+const pend=PAC.pend;
+if(pend?.era===3&&PAC.falhou.length){
+  try{sessionStorage.setItem('pira_boot',JSON.stringify(pend));}catch(_){}
+  return;
+}
+if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
 function entra(){const sp=document.getElementById('btnSplash');if(sp)sp.click();}
 function retoma(){const sv=loadSave();if(sv){applySave(sv);}ovStart.hidden=true;started=true;try{updQuest();checkZone();reveal(player.x,player.y);}catch(_){}}
 let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplash');if(sp&&sp.disabled&&n<300)return;clearInterval(iv);pronto=true;
@@ -31565,8 +31581,8 @@ let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplas
   else some();}catch(e){some();console.warn('abertura rapida',e);}
  /* o resto da arte chega por trás: primeiro o que ficou "para depois", depois as outras épocas */
  let semFundo=false;try{semFundo=!!localStorage.getItem('pira_teste_semfundo');}catch(_){}
- if(!PAC.tudo&&!semFundo)setTimeout(async()=>{const fila=P.filter(p=>p.d).concat(P.filter(p=>!p.d).sort((a,b)=>{const pa=(a.m&bit(Math.min(4,PAC.era+1)))?0:1,pb=(b.m&bit(Math.min(4,PAC.era+1)))?0:1;return pa-pb;}));
-  for(const p of fila){for(let t=0;t<4;t++){try{await carrega(p);break;}catch(_){await new Promise(r=>setTimeout(r,5000*(t+1)));}}}},1500);
+ if(!PAC.tudo&&!semFundo)setTimeout(async()=>{const fila=P.filter(p=>p.d).concat(P.filter(p=>!p.d&&(PAC.era!==3||p.m!==bit(4))).sort((a,b)=>{const pa=(a.m&bit(Math.min(4,PAC.era+1)))?0:1,pb=(b.m&bit(Math.min(4,PAC.era+1)))?0:1;return pa-pb;}));
+  for(const p of fila){if(trocando)break;if(!p.d&&!started)continue;for(let t=0;t<4;t++){try{await carrega(p);break;}catch(_){await new Promise(r=>setTimeout(r,5000*(t+1)));}}}},1500);
 },200);
 })();/*FIM_ABERTURA_RAPIDA*/
 })();
