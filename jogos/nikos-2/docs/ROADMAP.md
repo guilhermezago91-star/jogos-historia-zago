@@ -27,7 +27,7 @@ O capítulo 1 inteiro joga no protótipo: Héstia, Atena (Acrópole, interior do
 ## Próxima etapa
 
 1. Validar o capítulo 1 com o professor em aba visível (FPS real, notebook escolar), inclusive a nota nova sobre as hermas (D-027) e o "Mostrar o caminho" (NIK-017).
-2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); **Fase 6.1, Ágora — feita (D-038, D-039; passagem em [HANDOFF-AGORA.md](HANDOFF-AGORA.md)).** Pendente da Ágora: cartões dos lugares, conversas, atividades e minijogos (seção 4 do HANDOFF-AGORA).
+2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); **Fase 6.1, Ágora — feita (D-038, D-039; passagem em [HANDOFF-AGORA.md](HANDOFF-AGORA.md)).** Cartões e conversas da Ágora (Fase 6.3) — feitos (D-040; [INVENTARIO-AGORA.md](INVENTARIO-AGORA.md)). Pendente da Ágora: atividades e minijogos, compras, passantes, pintura de Maratona, Casa da Moeda e prisão (seção 4 do HANDOFF-AGORA).
 3. Controle por toque para celular.
 4. Depois, Fase 6: regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 

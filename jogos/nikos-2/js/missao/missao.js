@@ -7,6 +7,7 @@ import { focar, soltarFoco, reiniciarCamera } from '../jogador/camera.js';
 import { fecharDialogo, dialogoAberto, aviso } from '../ui/dialogo.js';
 import { mostrarMissao, mostrarDistancia } from '../ui/hud.js';
 import { registrarFonte } from '../sistemas/interacao.js';
+import { exportarDescobertas, importarDescobertas, aoDescobrir } from '../sistemas/descobertas.js';
 
 export const MIS = { on: false, s: 0, got: [], right: 0, total: 0, itens: [] }; // itens: ids já recolhidos na etapa atual
 let ETAPAS = [], cabecalho = '', NOMES = {}, beacon, arrow;
@@ -19,9 +20,10 @@ export function iniciarMotor(scene, etapas, titulo, nomes = {}) {
   arrow = new THREE.Group();
   const a = new THREE.Mesh(new THREE.ConeGeometry(.28, .75, 4).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd27a })); a.scale.y = .35; arrow.add(a);
   arrow.visible = false; scene.add(arrow);
-  registrarFonte(() => { const st = etapa(); return MIS.on && st && st.pontos ? st.pontos() : []; });
+  registrarFonte(() => { const st = etapa(); return MIS.on && st && st.pontos ? st.pontos() : []; }, { prio: 2 });   // a missão ganha dos cartões e das conversas
 }
 
+aoDescobrir(salvar);   // cartão lido, conversa ou pergunta: grava junto com a missão
 export const etapa = () => ETAPAS[MIS.s] || null;
 function entrar() { const st = etapa(); if (st && st.entrar) st.entrar(); salvar(); render(); }
 export function avancar() { MIS.s++; MIS.itens = []; entrar(); }
@@ -35,10 +37,11 @@ function ler() { try { return JSON.parse(localStorage.getItem(KEY_MISSAO)); } ca
 export function apagarSalvo() { try { localStorage.removeItem(KEY_MISSAO); } catch (e) { } }
 export function salvar() {
   if (!MIS.on) return;
-  try { localStorage.setItem(KEY_MISSAO, JSON.stringify({ v: 1, s: MIS.s, got: MIS.got, right: MIS.right, total: MIS.total, itens: MIS.itens, P: { x: P.x, z: P.z, face: P.face } })); } catch (e) { }
+  try { localStorage.setItem(KEY_MISSAO, JSON.stringify({ v: 1, s: MIS.s, got: MIS.got, right: MIS.right, total: MIS.total, itens: MIS.itens, desc: exportarDescobertas(), P: { x: P.x, z: P.z, face: P.face } })); } catch (e) { }
 }
 export function comecar(continuar) {
   const d = continuar ? ler() : null;
+  importarDescobertas(d && d.v === 1 ? d.desc : null);   // começar de novo apaga também os cartões lidos e as conversas
   Object.assign(MIS, { on: true, s: 0, got: [], right: 0, total: 0, itens: [] });
   if (d && d.v === 1) {
     Object.assign(MIS, { s: Math.min(d.s | 0, ETAPAS.length - 1), got: d.got || [], right: d.right | 0, total: d.total | 0, itens: d.itens || [] });

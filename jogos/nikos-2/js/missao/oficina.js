@@ -19,7 +19,7 @@ export function ligarOficina() {
     id: 'oficina', x: CERAMICO.frente[0], z: CERAMICO.frente[1], r: 3.2,
     texto: feito ? 'Ver o seu vaso no torno' : 'Fazer um vaso com o mestre',
     f: () => { if (feito) aviso('O seu vaso está secando no torno. Bom trabalho!'); else fazerVaso(); }
-  }]);
+  }], { prio: 1 });
 }
 
 function fazerVaso() {

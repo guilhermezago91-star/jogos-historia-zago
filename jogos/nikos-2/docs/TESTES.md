@@ -427,3 +427,25 @@ Ambiente: **Chrome sem janela controlado por script** (protocolo de depuração,
   As poses fora da ágora que subiram (acrópole, hermas, cerâmico: +17 a +22) enxergam a ágora ao longe (estoas, prédios, estátuas). A primeira versão do módulo custava 353 e 370 chamadas diante do Bouleutério e no Tholos (D-039). `tests/custo.js` agora mede 8 poses na ágora.
 - **Inspeção visual (capturas renderizadas em `docs/img/agora/`):** vista aérea e de cima; a praça pelos quatro lados; Hefesteion na colina; Bouleutério, Tholos e Heliaia por dentro (terceira pessoa) e o Bouleutério em primeira pessoa; fonte; Epônimos, Tiranicidas, altar e estoa Pintada; barracas do mercado. Conferido por prancha: o lado da colunata do modelo da estoa (+z) e a orientação de cada estoa para a praça.
 - **Não testado:** teclado físico (os eventos foram gerados pelo teste), celular, FPS real em notebook da escola, noite.
+
+## Cartões e conversas da Ágora (Fase 6.3) (30/11/2026)
+
+Ambiente: painel do navegador do Claude (Chromium), oculto, com a janela emulada em 1366 × 768; página recém-carregada. Contagens de chamadas comparáveis com as anteriores (a referência `1d979e8` foi medida de novo no mesmo painel e deu os mesmos números da tabela da Ágora); milissegundos e FPS não valem (painel oculto).
+
+- **Roteiro `tests/fumaca.js`: 160 de 160** (zero erros de JavaScript; câmera: 6.138 quadros, 0 dentro de parede, 0 abaixo do chão, maior salto 1,10). Os 148 anteriores (capítulo 1, Cerâmico e Ágora) continuam passando; 12 novos:
+  - 16 cartões, 7 conversas e 6 perguntas com ponto; todo ponto em chão caminhável; todos alcançáveis a pé do centro da praça (busca em grade de 0,7 u);
+  - nenhum alcance encosta em outro, nem no contador de histórias de Hermes;
+  - cada cartão, conversa, pergunta e cena (31 ao todo) abre pelo aviso de Enter, avança até o fim e devolve Nikos ao passeio;
+  - lidos, ouvidas e respondidas registrados; o aviso muda para "Reler" e "de novo";
+  - pergunta do meteco errada mostra a resposta certa e a explicação do original, com um botão só;
+  - pergunta pelo teclado: Enter não escolhe alternativa; 1 escolhe a primeira;
+  - na barraca, o recado de Hermes ganha do cartão; fora da etapa, o cartão volta;
+  - linha de visada bloqueada pela parede da Heliaia, livre pela porta;
+  - descobertas no salvamento (18 lugares contando as 2 cenas, 7 conversas, 6 perguntas), apagar e recuperar;
+  - anéis numa malha instanciada; 13 selos, escondidos longe.
+- **Salvamento de verdade:** depois do roteiro, a página foi recarregada: "Continuar" recuperou 18 lugares e 6 perguntas (aviso "Reler: A fonte pública"); "Começar" zerou as descobertas e o salvo.
+- **Inspeção visual (capturas no painel):** arauto com bastão e selo depois da conversa; quadro da fonte (tela 2 de 3, com a hídria) e o aviso "Descoberta: Fonte pública"; pergunta do escravizado com a ânfora no ombro.
+- **Custo de desenho:** tabela na seção 8 do `HANDOFF-AGORA.md`. Pior pose: Tholos 245 → 255; vista geral da ágora 139 → 195 (16 pessoas novas). Corpos novos cortados fora da tela; população não reduzida.
+- **Achado durante o teste:** simular Enter sem soltar a tecla deixa o quadro esperando a tecla subir (proteção da D-021) e os cliques seguintes são ignorados; o teste novo solta a tecla. Uma execução interrompida do roteiro deixa o salvo gravado: rode sempre numa página recém-aberta.
+- **Não testado:** teclado físico, celular, FPS real, leitura em voz alta dos quadros novos (a regra de voz é a mesma de todos os quadros).
+

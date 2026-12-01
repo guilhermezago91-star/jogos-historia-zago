@@ -118,3 +118,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/personagens/npcs.js`: `permitirCorte` (corte fora da tela dos corpos animados), tirado do Cerâmico; `js/mundo/ceramico.js` passa a usá-lo (mesmo efeito).
 - Testes: `tests/fumaca.js` de 128 para 148 (20 da Ágora); `tests/custo.js` ganha 8 poses na ágora.
 - Documentação: D-038, D-039, TESTES, ARQUITETURA, ASSETS, ROADMAP, CLAUDE.md, AGENTS.md, HANDOFF-AGORA; capturas em `docs/img/agora/`.
+
+## 2.0-modular — Cartões e conversas da Ágora (Fase 6.3) (30/11/2026, branch `nikos-2-modular`)
+
+- Novos: `js/missao/agora-lugares.js` (16 cartões de lugar e as cenas do Conselho e da Tólos), `js/missao/agora-conversas.js` (7 conversas e 6 perguntas de moradores), `js/missao/agora-textos.js` (textos do `index.html`, sem alteração), `js/sistemas/descobertas.js` (lidos, ouvidas, respondidas; no salvamento), `js/sistemas/marcadores.js` (anéis no chão e selos).
+- `js/sistemas/interacao.js`: prioridade por fonte e linha de visada; `js/mundo/colisao.js`: `linhaLivre`; `js/missao/missao.js`: prioridade da missão e descobertas no salvamento; `js/missao/oficina.js`: prioridade 1; `js/mundo/agora.js`: `AGORA.rodas`; `js/ui/minimapa.js`: pontos dos cartões; `js/main.js`.
+- Testes: `tests/fumaca.js` de 148 para 160.
+- Documentação: D-040, INVENTARIO-AGORA (novo), HANDOFF-AGORA (seções 4 e 8), TESTES, ARQUITETURA, ROADMAP, CLAUDE.md, AGENTS.md.
+

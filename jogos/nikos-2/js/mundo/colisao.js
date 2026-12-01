@@ -53,6 +53,18 @@ export function solidHit(x, z, r) {
   }
   return null;
 }
+// Linha de visada no chão entre dois pontos: falso se uma parede (colisor retangular ou polígono) estiver no meio.
+// Colisores redondos (pessoas, colunas, jarros) não contam: dá para falar entre colunas. As pontas (0,35 u) ficam de fora,
+// porque o alvo pode estar encostado no próprio objeto.
+export function linhaLivre(x0, z0, x1, z1) {
+  const d = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(d / .3);
+  for (let i = 1; i < n; i++) {
+    const t = i / n; if (t * d < .35 || (1 - t) * d < .35) continue;
+    const x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, L = GRID[gkey(Math.floor(x / CELL), Math.floor(z / CELL))];
+    if (L) for (const c of L) if (c.t !== 'c' && x >= c.x0 && x <= c.x1 && z >= c.z0 && z <= c.z1 && hitCollider(c, x, z, .02)) return false;
+  }
+  return true;
+}
 export function inBridge(x, z) {
   for (let i = 0; i < BRIDGES.length; i++) {
     const b = BRIDGES[i], dx = x - b.x, dz = z - b.z, u = dx * b.c + dz * b.s, v = -dx * b.s + dz * b.c;

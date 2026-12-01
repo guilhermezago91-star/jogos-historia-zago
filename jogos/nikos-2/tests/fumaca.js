@@ -326,6 +326,71 @@ export async function rodar() {
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
+  // ---------- Ágora: cartões dos lugares, conversas e perguntas de moradores (Fase 6.3) ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const { CARTOES, CONVERSAS } = N(), Dsc = await import('../js/sistemas/descobertas.js'), { AGORA } = await import('../js/mundo/agora.js');
+    const { MERCADO } = await import('../js/mundo/mercado.js'), { LOC } = await import('../js/mundo/planta.js');
+    const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
+    const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
+      ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
+    ok('Ágora: 16 cartões, 7 conversas e 6 perguntas com ponto de interação', CARTOES.length === 16 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 7 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
+    // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
+    { const S = .7, X0 = -110, Z0 = -95, W = 210, H = 200, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
+      let q = [[Math.round((LOC.agora.x - X0) / S), Math.round((LOC.agora.z - Z0) / S)]]; st[I(...q[0])] = 1;
+      while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; st[I(u, v)] = C.canStand(X0 + u * S, Z0 + v * S) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; }
+      const chega = (x, z) => { const i = Math.round((x - X0) / S), j = Math.round((z - Z0) / S); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (st[I(i + a, j + b)] === 1) return true; return false; };
+      ok('Ágora: dá para chegar andando a todo cartão, conversa e pergunta', pontos.every(p => chega(p[1], p[2])), pontos.filter(p => !chega(p[1], p[2])).map(p => p[0])); }
+    // nenhum alcance encosta em outro (prioridade nunca precisa decidir entre dois alvos novos), nem no contador de histórias de Hermes
+    { const H0 = LOC.herms, outros = [...pontos, ['hermes:contador', H0.x + 2.6, H0.z + 5.4, 2.6]], juntos = [];
+      for (let i = 0; i < outros.length; i++) for (let j = i + 1; j < outros.length; j++) if (Math.hypot(outros[i][1] - outros[j][1], outros[i][2] - outros[j][2]) < outros[i][3] + outros[j][3]) juntos.push([outros[i][0], outros[j][0]]);
+      ok('Ágora: alcances dos cartões e conversas não se sobrepõem (nem ao contador de Hermes)', juntos.length === 0, juntos); }
+    // abrir, avançar e fechar cada um, pelo teclado (Enter = botão principal); Nikos fica preso só durante o quadro
+    { const falhas = [];
+      for (const [id, x, z] of pontos) {
+        const txt = em(x, z); if (!txt) { falhas.push([id, 'sem aviso']); continue; }
+        N().interagir(); await sleep(5);
+        if ($('dlg').hidden || !P.locked) { falhas.push([id, 'não abriu']); continue; }
+        let telas = 0;
+        for (; telas < 12 && !$('dlg').hidden; telas++) { const bs = [...$('dBtns').querySelectorAll('button')]; (bs.find(b => b.dataset.main) || bs[0]).click(); await sleep(3); }
+        if (!$('dlg').hidden || P.locked) falhas.push([id, 'não fechou', telas]);
+      }
+      ok('Ágora: cada cartão, conversa, pergunta e cena abre, avança e devolve Nikos ao passeio', falhas.length === 0, falhas); }
+    ok('Ágora: lidos, ouvidas e respondidas registrados (anel verde, ✓, "Reler"/"de novo")', CARTOES.every(c => Dsc.lido(c.id)) && CONVERSAS.every(c => c.tipo === 'conversa' ? Dsc.ouvida(c.id) : Dsc.respondida(c.id)) && /^Enter Reler/.test(em(CARTOES[0].x, CARTOES[0].z)) && /de novo/.test(em(...CONVERSAS[0].ponto)));
+    // pergunta: só uma resposta; a certa aparece mesmo quando Nikos erra, com a explicação do original
+    { const q = CONVERSAS.find(c => c.id === 'q_meteco'); em(...q.ponto); N().interagir(); await sleep(5);
+      const errada = [...$('dBtns').querySelectorAll('button')].find(b => /Pode, se pagar/.test(b.textContent)); errada.click(); await sleep(5);
+      const t = $('dTxt').innerHTML, so1 = $('dBtns').querySelectorAll('button').length;
+      principal(); await sleep(5);
+      ok('Ágora: pergunta do meteco mostra a resposta certa e a explicação, com um botão só para voltar', /Não é bem assim/.test(t) && /os metecos, não votam/.test(t) && /Péricles/.test(t) && so1 === 1 && $('dlg').hidden && !P.locked, so1); }
+    // teclado: 1, 2, 3 respondem (Enter não escolhe alternativa)
+    { const q = CONVERSAS.find(c => c.id === 'q_mulher'); em(...q.ponto); N().interagir(); await sleep(5);
+      const aperta = k => { window.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true })); window.dispatchEvent(new KeyboardEvent('keyup', { key: k, bubbles: true })); };   // soltar: senão o quadro espera a tecla subir (D-021)
+      aperta('Enter'); await sleep(5); const aindaPergunta = /Ajude Nikos/.test($('dTxt').innerHTML);
+      aperta('1'); await sleep(5); const respondeu = /Isso mesmo/.test($('dTxt').innerHTML) && /1932/.test($('dTxt').innerHTML);
+      principal(); await sleep(5);
+      ok('Ágora: pergunta pelo teclado (Enter não responde; 1 escolhe a primeira alternativa)', aindaPergunta && respondeu && $('dlg').hidden, [aindaPergunta, respondeu]); }
+    // prioridade: no recado da missão de Hermes, a barraca mostra a missão, não o cartão
+    { const s0 = N().MIS.s; let hs = -1; for (let s = 0; s < 20; s++) { N().MIS.s = s; const e = N().etapa(); if (e && /recado 1/.test(e.titulo)) { hs = s; break; } }
+      const naMissao = em(...N().etapa().alvo()); N().MIS.s = s0; const fora = em(...MERCADO.oleiro.frente);
+      ok('Ágora: na barraca, o recado de Hermes tem prioridade sobre o cartão; fora da missão, o cartão volta', hs >= 0 && /Dar o recado/.test(naMissao) && /Vendedor de vasos/.test(fora), [naMissao, fora]); }
+    // parede no meio: sem interação através dela (linha de visada)
+    { const H = AGORA.entradas.heliaia, j = CARTOES.find(c => c.id === 'julgamento');
+      ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
+    // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
+    { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
+      const gravou = d && d.lugares.length === 18 && d.conversas.length === 7 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
+      Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
+      ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
+    // custo: anéis numa malha só; selos só perto
+    { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos.map(e => e.s);
+      P.x = LOC.parthenon.x; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(o => o.visible).length;
+      ok('Ágora: anéis dos cartões numa malha instanciada; 13 selos, escondidos longe', aneis.length === 1 && selos.length === 13 && longe === 0, [aneis.length, selos.length, longe]); }
+    Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // NIK-013: de frente contra a bacia redonda do pátio, Nikos desliza e passa (nas 4 direções); a parede reta continua parando
   {
     const bx = CASA.x + 0.5, bz = CASA.z + 0.1, falhas = [];

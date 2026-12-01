@@ -20,13 +20,17 @@ import { atualizarNpcs } from './personagens/npcs.js';
 import { animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro } from './ui/hud.js';
-import { construirMinimapa, desenharMinimapa, alternarMapa } from './ui/minimapa.js';
+import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
 import { ligarOficina } from './missao/oficina.js';
+import { ligarCartoesAgora, CARTOES, abrirCartao } from './missao/agora-lugares.js';
+import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
+import { atualizarMarcadores } from './sistemas/marcadores.js';
+import { exportarDescobertas, lido } from './sistemas/descobertas.js';
 import { DEUSES } from './missao/deuses.js';
 
 let last = 0, perfLog = null;
@@ -48,6 +52,8 @@ function atualizar(dt, t) {
   atualizarCeramico();
   atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
+  atualizarMarcadores();
+  atualizarConversasAgora();
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
@@ -114,6 +120,9 @@ async function iniciar() {
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
+  ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
+  ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
+  definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));
   ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;
@@ -128,7 +137,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

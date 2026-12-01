@@ -29,6 +29,7 @@ export const AGORA = {
   detalhes: [],        // estátuas e objetos pequenos, escondidos de longe
   entradas: {},        // por prédio: {fora, dentro, ...} em coordenadas do mundo (para o teste de circulação)
   predios: {},         // id → {x, z, w, d} do volume sólido
+  rodas: [],           // rodas de conversa da praça {x, z, pontos, figs}
   pessoas: 0,
   estoasGLB: false
 };
@@ -357,18 +358,23 @@ function estoas(B, scene) {
 }
 
 /* ---------- gente da praça: grupos conversando junto das estoas e do altar (figura parada, como as outras pessoas da cidade) ---------- */
+// A primeira roda são os "dois cidadãos" que falam de Olímpia (TALKS do original, roupas de lá); a conversa é de missao/agora-conversas.js.
+const RODAS = [   // cada roda: pessoas [x, z] de frente uma para a outra; roupa opcional (senão, a da lista TUN)
+  [[-58, -56], [-56.6, -55.4], [{ tunic: 0xe4dac4, himation: 0x58627a, beard: true }, { tunic: 0xb99a68, beard: true }]],
+  [[-8, -57], [-6.6, -56.2]], [[-45, 2], [-43.8, 1.2]]
+];
 function pessoasDaPraca(scene) {
-  const c = LOC.agora, rodas = [   // cada roda: pessoas [x, z] de frente umas para as outras (ou para o centro da ágora, se uma só)
-    [[-58, -56], [-56.6, -55.4]], [[-8, -57], [-6.6, -56.2]], [[-45, 2], [-43.8, 1.2]]
-  ];
   let k = 0;
-  for (const roda of rodas) {
-    const mx = (roda[0][0] + roda[1][0]) / 2, mz = (roda[0][1] + roda[1][1]) / 2, G = grupoDePessoas(scene, mx, mz, PERTO_PESSOAS, 5);
-    roda.forEach(([x, z], j) => {
-      const o = roda[1 - j], f = poe(G, pessoaEmPe({ tunic: TUN[k % TUN.length], himation: k % 2 ? TUN[(k + 3) % TUN.length] : null, beard: k % 3 !== 0 }, x, groundY(x, z), z, Math.atan2(o[0] - x, o[1] - z)));
+  AGORA.rodas = RODAS.map(([a, b, roupas]) => {
+    const roda = [a, b], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, G = grupoDePessoas(scene, mx, mz, PERTO_PESSOAS, 5);
+    const figs = roda.map(([x, z], j) => {
+      const o = roda[1 - j], roupa = roupas ? roupas[j] : { tunic: TUN[k % TUN.length], himation: k % 2 ? TUN[(k + 3) % TUN.length] : null, beard: k % 3 !== 0 };
+      const f = poe(G, pessoaEmPe(roupa, x, groundY(x, z), z, Math.atan2(o[0] - x, o[1] - z)));
       if (j === 0) f.gesture = k + 1; addCirc(x, z, .4, 'npc'); k++;
+      return f;
     });
-  }
+    return { x: mx, z: mz, pontos: roda, figs };
+  });
 }
 
 /* ---------- por quadro: telhados translúcidos com Nikos dentro; pessoas e estátuas por distância ---------- */

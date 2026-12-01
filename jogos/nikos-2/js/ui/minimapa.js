@@ -4,7 +4,9 @@ import { RURAL_COLORS } from '../mundo/cidade.js';
 import { P } from '../estado.js';
 import { $ } from '../util.js';
 
-let base = null, ctxP, ctxG, grande = false;
+let base = null, ctxP, ctxG, grande = false, pontosMapa = () => [];
+// cartões de lugar no mapa (como no original): laranja = ainda não lido, verde = lido. fn() → [[x, z, lido]]
+export function definirPontosMapa(fn) { pontosMapa = fn; }
 
 function desenharBase(ctx, W, H) {
   const sx = W / 600, sz = H / 500, X = x => (x + 300) * sx, Z = z => (z + 250) * sz;
@@ -36,6 +38,7 @@ export function alternarMapa() { grande = !grande; $('mapaGrande').hidden = !gra
 
 function marcas(ctx, W, H, alvo) {
   const sx = W / 600, sz = H / 500;
+  for (const [x, z, ok] of pontosMapa()) { ctx.beginPath(); ctx.arc((x + 300) * sx, (z + 250) * sz, Math.max(2, (ok ? 2.4 : 3) * sx), 0, 7); ctx.fillStyle = ok ? 'rgba(159,174,92,.9)' : '#eaa36a'; ctx.fill(); }
   if (alvo) { ctx.beginPath(); ctx.arc((alvo[0] + 300) * sx, (alvo[1] + 250) * sz, Math.max(4, 5 * sx), 0, 7); ctx.fillStyle = '#ffd24a'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke(); }
   const px = (P.x + 300) * sx, pz = (P.z + 250) * sz, r = Math.max(7, 8 * sx);
   ctx.save(); ctx.translate(px, pz); ctx.rotate(Math.atan2(Math.cos(P.face), Math.sin(P.face)));
