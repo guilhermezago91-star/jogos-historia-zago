@@ -1,7 +1,7 @@
 // Atividades da Ágora do Nikos 1.0 (Fase 7.3): compras no mercado com a bolsa de óbolos, sorteio no klerotério, o julgamento da oliveira
 // sagrada com relógio de água e voto, a oferenda a Zeus, a ânfora para segurar, os cartões "Sorteio de cidadãos" e "Quem pode entrar na assembleia?".
 // Tudo entra como AÇÃO do cartão do lugar (o botão principal da última tela), como no original (act de PLACES). Textos copiados do original.
-// Dependência de outra região: a oferenda a Zeus só aparece depois da assembleia, que é na Pnyx (ainda não existe no protótipo):
+// Dependência de outra região: a oferenda a Zeus só aparece depois da assembleia, que é na Pnyx (pnyx-assembleia.js, D-053):
 // feito('assembleia') é o gancho. Ostracismo: o original só tem o cartão informativo, sem votação (nada a migrar).
 import { AGORA } from '../mundo/agora.js';
 import { LOC } from '../mundo/planta.js';

@@ -433,6 +433,33 @@ export async function rodar() {
     ASSEMBLEIA.ms = 1; Dsc.importarDescobertas(null); Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
+  // ---------- Pnyx I (D-053, lote 5): integração com o jantar da família e com a oferenda a Zeus ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const Dsc = await import('../js/sistemas/descobertas.js'), { ASSEMBLEIA } = await import('../js/missao/pnyx-assembleia.js'), { CARTOES } = await import('../js/missao/agora-lugares.js'), { ACOES } = await import('../js/missao/agora-atividades.js'), { JANTAR } = await import('../js/mundo/casa-detalhes.js');
+    Dsc.importarDescobertas(null); ASSEMBLEIA.ms = .002;
+    const ate = async (f, ms = 8000) => { for (let t = 0; t < ms && !f(); t += 10) await sleep(10); return f(); };
+    const botoes = () => [...$('dBtns').querySelectorAll('button')], bt = txt => botoes().find(b => b.textContent.includes(txt));
+    const noCartao = async id => { const c = CARTOES.find(q => q.id === id); P.x = c.x; P.z = c.z; P.y = C.groundY(P.x, P.z); N().simular(3); N().interagir(); await sleep(10); return c; };
+    const jogar = async (nome, voto) => { await noCartao('bema'); for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); } bt('Assistir à assembleia').click(); await sleep(15); bt(nome).click(); await sleep(15);
+      let g = 0; while (botoes().length < 2 && g++ < 14) { principal(); await sleep(5); } bt(voto).click(); await ate(() => /Resultado/.test($('dRole').textContent));
+      for (let i = 0; i < 4 && !bt('Voltar à colina'); i++) { principal(); await sleep(5); } bt('Voltar à colina').click(); await sleep(20); };
+    const jantar = async () => { await noCartao('jantar'); for (let i = 0; i < 6 && !bt('Jantar com a família'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); } bt('Jantar com a família').click(); await sleep(15);
+      let relato = '', g = 0; while (g++ < 40 && !bt('Boa noite')) { if (/Como foi na Pnyx/.test($('dWho').textContent)) relato = $('dTxt').textContent; if (botoes().length > 1) botoes()[0].click(); else principal(); await sleep(8); if (/Como foi na Pnyx/.test($('dWho').textContent) && !relato) relato = $('dTxt').textContent; }
+      if (bt('Boa noite')) bt('Boa noite').click(); await sleep(20); return relato; };
+    // 1) Nikos não foi à Pnyx: a mãe pergunta se ele foi, e ele diz que não
+    const r1 = await jantar();
+    ok('Jantar: sem ter ido à Pnyx, Nikos diz à mãe que ainda não foi (e o jogo segue coerente)', /Você foi à Pnyx hoje/.test(r1) && /Não fui, mãe/.test(r1) && !/levantou a mão/.test(r1) && !P.locked && Dsc.feito('jantar'), r1.slice(0, 80));
+    // 2) votou contra a guerra na Sicília: o relato traz o voto
+    Dsc.importarDescobertas(null); await jogar('A expedição à Sicília', 'Contra a guerra'); const r2 = await jantar();
+    ok('Jantar: depois de votar contra a guerra, o relato da mãe traz o voto de Nikos (com os poucos que queriam ficar)', /contra a guerra/.test(r2) && /poucos que queriam ficar/.test(r2) && /Nícias falou contra/.test(r2) && !P.locked, r2.slice(0, 120));
+    // 3) revisitou e votou a favor, e ainda acompanhou o debate do trigo: o último voto vale e a outra reunião aparece
+    await jogar('O trigo para o pão', 'Incentivar os comerciantes'); await jogar('A expedição à Sicília', 'Pela guerra'); const r3 = await jantar();
+    ok('Jantar: com o último voto (pela guerra) e a menção à reunião sobre o preço do pão, a história continua coerente', /pela guerra/.test(r3) && !/contra a guerra/.test(r3) && /preço do pão/.test(r3) && !P.locked && $('dlg').hidden, r3.slice(0, 120));
+    ok('Zeus: depois da assembleia histórica, a oferenda a Zeus fica disponível; as outras atividades da Ágora seguem intactas', !!ACOES.zeus() && ACOES.zeus().l === 'Fazer a oferenda a Zeus' && !!ACOES.casa, ACOES.zeus && ACOES.zeus() && ACOES.zeus().l);
+    ASSEMBLEIA.ms = 1; Dsc.importarDescobertas(null); void JANTAR; Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // ---------- Ágora (Fase 6.1): prédios, monumentos, pessoas, circulação ----------
   {
     const origP = { x: P.x, z: P.z, face: P.face, y: P.y };

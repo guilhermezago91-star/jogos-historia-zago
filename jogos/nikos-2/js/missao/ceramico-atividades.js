@@ -1,7 +1,7 @@
 // Cartões e atividades do Cerâmico do Nikos 1.0 (Fase 8.1): a casa (planta, tear, crianças, pátio, cozinha, despensa, fuso, pano), a oficina,
 // o Dípilo, o mensageiro, a taverna (com o jogo de astrágalos) e o jantar da família. Mesma mecânica da Ágora: cada atividade é a AÇÃO do
 // cartão do lugar (ACOES, de agora-atividades.js). Textos copiados do original (ceramico-textos.js); a exceção é o cartão do Dípilo (ver abaixo).
-// Dependências: o jantar do original vem depois da assembleia na Pnyx ("Como foi na Pnyx?"); aqui, até a Pnyx existir, a mãe ouve o relato
+// Dependências: o jantar do original vem depois da assembleia na Pnyx ("Como foi na Pnyx?"); aqui, até a Pnyx existir (D-053: agora o relato da mãe vem do voto de Nikos), a mãe ouve o relato
 // genérico que o próprio original já tinha (voteTxt sem voto). Dia e noite: o jantar não escurece o céu (sistema global ainda não migrado).
 import { canStand } from '../mundo/colisao.js';
 import { CASA } from '../mundo/casa-nikos.js';
@@ -9,7 +9,7 @@ import { CERAMICO, DIPILO } from '../mundo/ceramico.js';
 import { JANTAR, ligarJantar } from '../mundo/casa-detalhes.js';
 import { TAVERNA, MENSAGEIRO } from '../mundo/ceramico-povo.js';
 import { dlg, setBtns, sequencia, proxima } from '../ui/dialogo.js';
-import { marcarFeito } from '../sistemas/descobertas.js';
+import { marcarFeito, feito } from '../sistemas/descobertas.js';
 import { prender, soltar } from './missao.js';
 import { virarPara } from '../jogador/nikos.js';
 import { CARTOES_TXT } from './agora-textos.js';
@@ -44,6 +44,16 @@ function perto(x, z, daCasa = false) {
   return [x, z];
 }
 const noMundo = (lx, lz) => [CASA.x + lx, CASA.z + lz];
+
+// o relato da mãe depende do que Nikos fez na Pnyx: votou pela guerra, votou contra, ou ainda nem foi (as outras reuniões também entram)
+function relatoDaPnyx() {
+  const viu = feito('assembleia'), guerra = feito('voto_sicilia_guerra');
+  const outras = [feito('assembleia_trigo') && 'o preço do pão', feito('assembleia_ponte') && 'a ponte do Erídano'].filter(Boolean);
+  const extra = outras.length ? '<p>Ele conta também que acompanhou outra reunião, sobre ' + outras.join(' e sobre ') + '.</p>' : '';
+  const fim = '<p>A mãe fica em silêncio por um momento. "Se a frota partir, vão precisar de <b>remadores</b>..."</p>';
+  if (!viu) return '<p>"Então, meu filho? Você foi à Pnyx hoje?"</p><p>Nikos ainda não assistiu à assembleia da Sicília. "Não fui, mãe. Mas na ágora só se fala disso: se a frota vai ou não vai."</p>' + extra + fim;
+  return '<p>"Então, meu filho? A cidade decidiu ir à guerra na Sicília?"</p><p>Nikos conta como foi a assembleia: Nícias falou contra, Alcibíades falou a favor, e a grande maioria levantou a mão pela frota. ' + (guerra ? 'Ele mesmo levantou a mão <b>pela guerra</b>, com a maioria.' : 'Ele levantou a mão <b>contra a guerra</b>, com os poucos que queriam ficar, mas perdeu: agora a decisão vale para todos.') + '</p>' + extra + fim;
+}
 
 export function ligarCeramico() {
   Object.assign(CARTOES_TXT, CERAMICO_TXT);
@@ -129,7 +139,7 @@ function jantar() {
       () => dlg('Em casa, à noite', 'O jantar da família', '<p>Já é noite. Em casa, a mãe de Nikos acendeu a <b>lamparina de azeite</b>. A família se senta em volta da mesa baixa, no pátio: a mãe, a irmã mais nova e o avô.</p><p>No jantar tem <b>pão de cevada</b>, <b>lentilhas</b>, <b>azeitonas</b>, <b>figos secos</b>, <b>queijo</b> e <b>cebola</b>. Para beber, vinho bem misturado com <b>água</b> num vaso grande, o <b>krater</b>.</p>'),
       quiz('Pergunta rápida', 'O que não poderia estar nesta mesa?', { q: 'Qual destes alimentos uma família de Atenas <b>nunca</b> poderia comer em 415 a.C.?', o: ['Pão de cevada', 'Lentilhas', 'Batata e tomate', 'Azeitonas e figos'], c: 2,
         e: 'A batata e o tomate são plantas da <b>América</b>. Eles só chegaram à Europa depois de 1492, quase dois mil anos depois desta noite.' }),
-      () => { fala(F.mae); dlg('A mãe pergunta', 'Como foi na Pnyx?', '<p>"Então, meu filho? A cidade decidiu ir à guerra na Sicília?"</p><p>Nikos conta como foi a assembleia e a grande discussão sobre a Sicília.</p><p>A mãe fica em silêncio por um momento. "Se a frota partir, vão precisar de <b>remadores</b>..."</p>', continuar); },
+      () => { fala(F.mae); dlg('A mãe pergunta', 'Como foi na Pnyx?', relatoDaPnyx(), continuar); },
       quiz('A mãe pergunta', '"Você vai remar?"', { q: 'O que Nikos responde?', o: ['"Vou: pagam uma dracma por dia, e a cidade precisa de mim."', '"Prefiro ficar na oficina e cuidar da família."'],
         fb: ['A mãe segura a mão dele. "Uma dracma por dia é muito dinheiro para nós. Mas a Sicília é longe, do outro lado do mar." Muitas famílias pobres de Atenas pensavam assim: a frota dava <b>salário</b>, mas também levava os filhos para longe.',
           'O avô concorda com a cabeça: "Alguém precisa fazer os vasos." Mas, se a cidade convocar, Nikos não poderá escolher: os cidadãos tinham o <b>dever</b> de servir.'] }, F.mae),
