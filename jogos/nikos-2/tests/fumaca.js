@@ -163,28 +163,47 @@ export async function rodar() {
     }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
-    // casas do 0 A.D. nos lotes recortados (D-035)
+    // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho
     {
       const { LOTES, CASAS } = await import('../js/mundo/ceramico.js');
-      for (let i = 0; i < 200 && LOTES.casas.length < 4; i++) await sleep(50);
-      const dentro = []; LOTES.casas.forEach(c => { for (let a = -.98; a <= .98; a += .245) for (let b = -.98; b <= .98; b += .245) D.urban_blocks.forEach(bl => { if (pointInPoly(c.x + a * c.hx, c.z + b * c.hz, bl.polygon)) dentro.push(c.k + '/' + bl.id); }); });
-      ok('Casas: as 4 casas inteiras, fora dos quarteirões (lotes recortados na Planta C v1.3)', LOTES.casas.length === 4 && dentro.length === 0, [LOTES.casas.length, [...new Set(dentro)]]);
-      // a porta do modelo (eixo local) girada pela casa tem de apontar para a praça; na frente da casa dá para andar
-      const portaPraca = LOTES.casas.every(c => { const a = Math.atan2(c.porta[0], c.porta[1]) + c.ry; return Math.sin(a) * c.f[0] + Math.cos(a) * c.f[1] > .99; });
-      const frenteLivre = LOTES.casas.every(c => C.canStand(c.x + c.f[0] * (c.hx + 1), c.z));   // as frentes olham para leste ou oeste
-      ok('Casas: porta virada para a praça e frente livre para andar', portaPraca && frenteLivre, [portaPraca, frenteLivre]);
-      ok('Casas: cada casa bloqueia por inteiro (colisão do tamanho da casa)', LOTES.casas.every(c => [[0, 0], [.9, .9], [-.9, .9], [.9, -.9], [-.9, -.9]].every(([a, b]) => C.solidHit(c.x + a * c.hx, c.z + b * c.hz, .01))));
+      const NCASAS = 11, PERTO = 50;
+      for (let i = 0; i < 200 && LOTES.casas.length < NCASAS; i++) await sleep(50);
+      // ponto do lote no eixo do modelo (a casa gira por ry): a = -1..1 ao longo de hx, b = -1..1 ao longo de hz
+      const pt = (c, a, b) => [c.x + a * c.hx * Math.cos(c.ry) + b * c.hz * Math.sin(c.ry), c.z - a * c.hx * Math.sin(c.ry) + b * c.hz * Math.cos(c.ry)];
+      const dentro = []; LOTES.casas.forEach(c => { for (let a = -.98; a <= .98; a += .245) for (let b = -.98; b <= .98; b += .245) { const [x, z] = pt(c, a, b); D.urban_blocks.forEach(bl => { if (pointInPoly(x, z, bl.polygon)) dentro.push(c.k + '/' + bl.id); }); } });
+      ok('Casas: as 11 casas inteiras (4 na praça, 7 nas ruas), fora dos quarteirões (lotes recortados na Planta C v1.4)', LOTES.casas.length === NCASAS && D.kerameikos_lots.length === 7 && dentro.length === 0, [LOTES.casas.length, [...new Set(dentro)]]);
+      // a porta do modelo (eixo local) girada pela casa tem de apontar para a rua ou a praça; na frente da casa dá para andar
+      const frente = (c, d) => [c.x + c.f[0] * (c.fundo / 2 + d), c.z + c.f[1] * (c.fundo / 2 + d)];
+      const portaRua = LOTES.casas.every(c => { const a = Math.atan2(c.porta[0], c.porta[1]) + c.ry; return Math.sin(a) * c.f[0] + Math.cos(a) * c.f[1] > .99; });
+      const semFrente = LOTES.casas.filter(c => !C.canStand(...frente(c, 1.2))).map(c => c.bloco || c.k);
+      ok('Casas: porta virada para a rua ou a praça e frente livre para andar', portaRua && semFrente.length === 0, [portaRua, semFrente]);
+      ok('Casas: cada casa bloqueia por inteiro (colisão do tamanho da casa, girada com ela)', LOTES.casas.every(c => [[0, 0], [.9, .9], [-.9, .9], [.9, -.9], [-.9, -.9]].every(([a, b]) => C.solidHit(...pt(c, a, b), .01))));
+      // cada casa nova encosta no quarteirão de onde saiu o lote (o recorte é 7 u de fundo na frente de rua), sem invadir a rua
+      const naRua = LOTES.casas.filter(c => c.bloco).filter(c => { const bl = D.urban_blocks.find(b => b.id === c.bloco); return !bl || !pointInPoly(c.x - c.f[0] * 7.3, c.z - c.f[1] * 7.3, bl.polygon); }).map(c => c.bloco);
+      ok('Casas: o fundo de cada casa nova toca o quarteirão do lote', naRua.length === 0, naRua);
+      // perto aparecem as casas; longe, blocos simples no lugar (sem buraco no quarteirão); cada casa decide pela distância
       const salvoP = [P.x, P.z];
-      P.x = -145; P.z = -43; N().simular(2); const pertoOk = CASAS.length > 0 && CASAS.every(m => m.visible) && !LOTES.blocos.visible;
-      P.x = -145; P.z = -110; N().simular(2); const longeOk = CASAS.every(m => !m.visible) && LOTES.blocos.visible;
+      P.x = -145; P.z = -43; N().simular(2); const nPerto = LOTES.casas.filter(c => c.perto).length, certoP = LOTES.casas.every(c => c.perto === (Math.hypot(P.x - c.x, P.z - c.z) < PERTO));
+      const pertoOk = nPerto >= 4 && certoP && CASAS.some(m => m.visible) && LOTES.longe === NCASAS - nPerto;
+      P.x = -20; P.z = 40; N().simular(2); const longeOk = LOTES.casas.every(c => !c.perto) && CASAS.every(m => !m.visible) && LOTES.longe === NCASAS && LOTES.blocos.visible;
+      P.x = -125; P.z = -100; N().simular(2); const nRua = LOTES.casas.filter(c => c.perto).length, meioOk = nRua > 0 && nRua < NCASAS && LOTES.longe === NCASAS - nRua && CASAS.some(m => m.visible);
+      const drawCasas = CASAS.filter(m => m.visible).length;
       P.x = salvoP[0]; P.z = salvoP[1]; N().simular(2);
-      ok('Casas: perto aparecem as casas; longe, blocos simples no lugar (sem buraco no quarteirão)', pertoOk && longeOk, [pertoOk, longeOk]);
-      // a pé pela frente das quatro casas, com a câmera vigiada
-      const pf = c => [c.x + c.f[0] * (c.hx + 1.2), c.z];
-      const [cA, cC, cB, cD] = ['houseA', 'houseC', 'houseB', 'houseD'].map(k => LOTES.casas.find(c => c.k === k));
+      ok('Casas: perto aparecem as casas, longe os blocos simples; cada casa troca pela própria distância; no máximo 24 malhas', pertoOk && longeOk && meioOk && drawCasas <= 24 && CASAS.length <= 24, [pertoOk, longeOk, meioOk, nRua, drawCasas, CASAS.length]);
+      // a pé pela frente das casas da praça (câmera vigiada)
+      const pf = c => frente(c, 1.2);
+      const [cA, cC, cB, cD] = ['houseA', 'houseC', 'houseB', 'houseD'].map(k => LOTES.casas.find(c => c.k === k && !c.bloco));
       P.x = pf(cA)[0]; P.z = pf(cA)[1]; N().CAM.snap = true; N().simular(5);
       const rota = [pf(cC), [-145, -37], pf(cD), pf(cB), [-145, -50]].map(([x, z]) => andarAte(x, z, .8, cam).ok);
-      ok('Casas: a pé pela frente das quatro casas (câmera vigiada)', rota.every(Boolean), rota);
+      ok('Casas: a pé pela frente das quatro casas da praça (câmera vigiada)', rota.every(Boolean), rota);
+      // a pé pela frente das 7 casas das ruas, de uma em uma, a partir da frente da casa anterior mais próxima (a 4 u o teste só anda no trecho livre)
+      { const novas = LOTES.casas.filter(c => c.bloco), falhas = [];
+        for (const c of novas) {
+          const [fx, fz] = frente(c, 1.6), [gx, gz] = frente(c, 3.2);
+          P.x = gx; P.z = gz; N().CAM.snap = true; N().simular(3);
+          const r1 = andarAte(fx, fz, .8, cam, 200).ok; if (!r1) falhas.push([c.bloco, c.k]);
+        }
+        ok('Casas das ruas: de 3 u da frente, Nikos anda até a porta de cada uma (câmera vigiada)', falhas.length === 0 && novas.length === 7, falhas); }
     }
     const vasos = CERAMICO.vasos;
     ok('Cerâmico: vasos fundidos em 3 malhas (cores lisas numa só, com a cor por vértice; dourado e fogo à parte)', vasos.children.length === 3 && vasos.children.every(m => m.isMesh) && vasos.children.filter(m => m.material.vertexColors && m.geometry.attributes.color).length === 1, vasos.children.map(m => m.material.name || 'cores'));
