@@ -1,5 +1,21 @@
 # Passagem: auditoria e correções do Cerâmico (Nikos 2.0)
 
+## Fechamento do Cerâmico (01/12/2026) — leia primeiro
+
+**Estado:** Cerâmico **fechado** (D-032 a D-052), branch `nikos-2-paridade`, commits locais, **nada enviado ao GitHub** (push só com "pode subir" do professor). `tests/fumaca.js`: **188 de 188** (1366 × 768, página recém-aberta; limpe o `localStorage` antes). Planta C: `data/planta-c-v1.5.json`.
+**O que o bairro tem:** oficina de cerâmica com a atividade do vaso (vaso na prateleira, 3 óbolos na bolsa, uma vez por jogo salvo); Portas Triásias (Dípilo) com pátio, torres, fosso seco e muro de proteção; 11 casas do 0 A.D. (4 na praça das Oficinas e 7 nas frentes de rua); 3 oficinas do 0 A.D. fora das portas, com 6 trabalhadores; 10 passantes; taverna com astrágalos, mensageiro, jantar da família; 13 cartões de lugar. Detalhes por decisão: D-032 a D-037 (bairro, pátio, casas, custo, rio), D-047 (cartões e vida cotidiana), D-048 (casas e Planta C v1.4), D-049 (oficina), D-050 (fosso e muro, v1.5), D-051 (oficinas e gente), D-052 (nome e rio).
+**Fica para depois (não impede o fechamento):**
+1. **Avaliação de desempenho** de todo o Cerâmico (FPS real em notebook da escola, chamadas de desenho, memória), por decisão do professor só **depois** de o bairro estar completo: **é o próximo passo**. Nenhum lote do Cerâmico foi medido.
+2. **Teste humano** com teclado físico e celular (a automação usou eventos gerados); sensação do minijogo do torno.
+3. **Texto histórico a conferir:** o nome "Portas Triásias" e a data do nome "Dípilo" vêm de fonte secundária (Wikipedia/Knigge); conferir na bibliografia. As **medidas** do fosso e do muro de proteção são estimativas do jogo (D-050).
+4. **Itens de conteúdo opcionais:** luz de ponto do forno; salvar o vaso feito no jogo salvo; armazéns e santuários do original (da cidade inteira); casas nos demais quarteirões (o professor aprovou **11** como quantidade final, D-048).
+5. **Limites do teste:** o roteiro inteiro ainda não repete na mesma página (ânfora da Ágora e escolha de vozes só rodam uma vez); a oficina repete.
+6. **Diferença aceita:** o Erídano cruza a muralha 12 u ao sul da Porta Sagrada, não por ela (D-052).
+
+---
+
+## (Passagem anterior, 30/11/2026: auditoria e correções do Cerâmico)
+
 Autor e data: Claude Code (Opus 5.5), 2026-11-30
 Destinatário: próximo agente que trabalhar no Nikos 2.0 (protótipo modular)
 Tarefa: retomar o Nikos 2.0 depois da auditoria e da revisão do Cerâmico; estado verificado na seção 0; próximos passos na seção 6

@@ -459,3 +459,8 @@ Ambiente: painel do navegador do Claude (Chromium), oculto, com a janela emulada
 
 ## Fase 6.3B — riqueza gráfica (30/11/2026)
 Bateria `fumaca.js`: **160 de 160 passaram** com o código novo (página recém-aberta). Circulação (Node, grade de 0,5 u): porta do Partenon, passagem dos Propileus, pátio, Pandroseion e área ritual continuam alcançáveis. Sem erros no console. Capturas e custos: D-042. **FPS não medido.** Não repeti o percurso jogado inteiro (as colisões não mudaram).
+
+## Fechamento do Cerâmico (01/12/2026)
+- **Roteiro `tests/fumaca.js`: 188 de 188** (página recém-aberta, 1366 × 768, `localStorage` limpo). Do lote 1 ao 5 entraram 28 verificações novas: cartão do pátio e cartões do Cerâmico; 11 casas giradas (fundo, porta, colisão, perto/longe, andar pela frente); oficina (óbolos na bolsa, vaso na prateleira, rearmar); fosso seco (profundidade, ninguém entra, estradas atravessam, andar pela estrada da Academia); muro de proteção (bloqueia, corredor livre); 3 oficinas do 0 A.D. (bloqueio, frente para a estrada, chegar a pé do portão); passantes (andam e nunca pisam em lugar proibido).
+- **Percursos com câmera vigiada:** salto máximo 1,5 u por quadro; 0 quadros dentro de parede. Os testes novos devolvem Nikos ao ponto de partida (senão o teste seguinte pareceria um salto de câmera).
+- **Não testado:** FPS real com aba visível, **custo de desenho do Cerâmico (não medido em nenhum lote, por decisão do professor)**, notebook escolar, celular, teclado físico, falha real de GLB, GitHub Pages.

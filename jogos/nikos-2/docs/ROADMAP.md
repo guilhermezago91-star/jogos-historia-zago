@@ -9,7 +9,7 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026
 | 3 | Modularização: estado, controles, câmera, loop, colisões, Planta C, interação, diálogos, motor de missão (`jogo.html` + `js/`) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada (ver [ARQUITETURA.md](ARQUITETURA.md)) |
 | 4 | Casa de Nikos e missão de Héstia como ambiente-piloto | **Concluída junto com a Fase 3** (missão jogável do começo ao fim; testes em TESTES.md) |
 | 5 | Capítulo 1 completo no protótipo: Atena, Hermes, fim do capítulo, Livro dos Deuses (motor de missões, diálogos e salvamento já separados na Fase 3) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada |
-| 6 | Migrar as demais regiões, uma por vez | **Em andamento:** 6.2 Cerâmico (D-032 a D-037) e 6.1 Ágora (D-038, D-039) migrados, não publicados; as demais regiões esperam o "pode" do professor |
+| 6 | Migrar as demais regiões, uma por vez | **Em andamento:** 6.2 Cerâmico **fechado** em 01/12/2026 (D-032 a D-052, [HANDOFF-CERAMICO.md](HANDOFF-CERAMICO.md)) e 6.1 Ágora (D-038, D-039) migrados, não publicados; as demais regiões esperam o "pode" do professor |
 | 7 | Otimizar assets; importações seletivas do 0 A.D. (candidatos na seção 7 da auditoria) | Não iniciada |
 | 8 | Testes reais em celular e notebook escolar, FPS, memória | Não iniciada |
 | 9 | Publicar a 2.0 preservando a estável | Não iniciada |

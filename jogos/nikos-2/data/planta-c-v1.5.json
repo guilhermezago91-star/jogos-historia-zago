@@ -34,7 +34,7 @@
     },
     {
       "id": "dipylon",
-      "name": "Dípilo",
+      "name": "Portas Triásias (Dípilo)",
       "x": -155,
       "z": -130,
       "type": "gate"
@@ -5760,7 +5760,7 @@
       "id": "PC-1.5",
       "data": "2026-12-01",
       "alvo": "gates.dipylon.outworks",
-      "motivo": "D-050 (lote 4 do Cerâmico, pedido do professor): fosso seco e muro de proteção (proteichisma) do Dípilo. Só campo novo; nenhum polígono muda. A v1.4 fica intacta."
+      "motivo": "D-050 e D-052 (Cerâmico): fosso seco e muro de proteção (proteichisma) do Dípilo; o rótulo da porta passa a ser Portas Triásias (Dípilo), o nome de 415 a.C. Só campo novo; nenhum polígono muda. A v1.4 fica intacta."
     }
   ],
   "kerameikos_lots": [
