@@ -334,7 +334,7 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 25 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 25 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 28 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 28 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .7, X0 = -110, Z0 = -95, W = 210, H = 200, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
@@ -353,7 +353,7 @@ export async function rodar() {
         N().interagir(); await sleep(5);
         if ($('dlg').hidden || !P.locked) { falhas.push([id, 'não abriu']); continue; }
         let telas = 0;
-        for (; telas < 12 && !$('dlg').hidden; telas++) { const bs = [...$('dBtns').querySelectorAll('button')]; (bs.find(b => b.dataset.main) || bs[0]).click(); await sleep(3); }
+        for (; telas < 12 && !$('dlg').hidden; telas++) { const bs = [...$('dBtns').querySelectorAll('button')]; (bs.find(b => b.dataset.main && /^(Mais|Continuar|Voltar)/.test(b.textContent)) || bs.find(b => /^Voltar/.test(b.textContent)) || bs.find(b => b.dataset.main) || bs[0]).click(); await sleep(3); }
         if (!$('dlg').hidden || P.locked) falhas.push([id, 'não fechou', telas]);
       }
       ok('Ágora: cada cartão, conversa, pergunta e cena abre, avança e devolve Nikos ao passeio', falhas.length === 0, falhas); }
@@ -380,7 +380,7 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 27 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 30 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
@@ -388,6 +388,57 @@ export async function rodar() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos.map(e => e.s);
       P.x = LOC.parthenon.x; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(o => o.visible).length;
       ok('Ágora: anéis dos cartões numa malha instanciada; 15 selos, escondidos longe', aneis.length === 1 && selos.length === 15 && longe === 0, [aneis.length, selos.length, longe]); }
+    // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
+    { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
+      const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
+      const abre = async id => { const c = CARTOES.find(x => x.id === id); em(c.x, c.z); N().interagir(); await sleep(5);
+        for (let i = 0; i < 12 && !$('dlg').hidden; i++) { if (botoes().some(b => /^(Comprar|Colocar|Assistir|Sortear|Fazer a oferenda|Pegar|Examinar|Comparar)/.test(b.textContent))) break; if (!clica(/^Mais/)) break; await sleep(3); } return botoes().map(b => b.textContent); };
+      const fecha = async () => { for (let i = 0; i < 12 && !$('dlg').hidden; i++) { if (!clica(/^Voltar/)) { const b = botoes()[0]; if (b) b.click(); } await sleep(3); } $('toast').hidden = true; };
+      const espera = async (f, ms = 30000) => { for (let t = 0; t < ms && !f(); t += 100) await sleep(100); return f(); };
+      const ob = () => Dsc.exportarDescobertas().obolos;
+      // compras: 12 óbolos; vaso 4, azeite 3, pão 1, peixe 2; cada produto uma vez; sem moeda, não compra
+      Dsc.importarDescobertas(null);
+      const b1 = await abre('oleiro'); clica(/Comprar um vaso \(4 óbolos\)/); await sleep(5);
+      const apos = ob(), bolsaTxt = $('bolsa').textContent; await fecha();
+      const b2 = await abre('oleiro'); await fecha();
+      await abre('azeite'); clica(/Comprar azeite \(3 óbolos\)/); await fecha(); await abre('pao'); clica(/Comprar pão \(1 óbolo\)/); await fecha(); await abre('peixe'); clica(/Comprar peixe \(2 óbolos\)/); await fecha();
+      const sobra = ob(), fim = $('bolsa').textContent;
+      Dsc.importarDescobertas({ obolos: 1 }); await abre('oleiro'); clica(/Comprar um vaso/); await sleep(5); const toast = $('toast').textContent, semMoeda = ob(); await fecha();
+      ok('Ágora: compras com a bolsa (vaso 4, azeite 3, pão 1, peixe 2 de 12 óbolos), uma vez cada; sem moedas, avisa e não compra',
+        b1.some(t => /Comprar um vaso/.test(t)) && apos === 8 && /1 dracma e 2 óbolos/.test(bolsaTxt) && !b2.some(t => /Comprar/.test(t)) && sobra === 2 && /2 óbolos/.test(fim) && /Comprou: vaso, azeite, pão, peixe/.test(fim) && /insuficientes/.test(toast) && semMoeda === 1,
+        [b1, apos, bolsaTxt, b2, sobra, fim, toast, semMoeda]);
+      // klerotério: o sorteio acende as plaquinhas e termina com a fileira de Nikos; o cartão do sorteio livre sorteia de novo
+      Dsc.importarDescobertas(null);
+      await abre('heliaia'); const temSorteio = clica(/Colocar minha plaquinha/); const feitoSorteio = await espera(() => /foi sorteada/.test($('dWho').textContent)); await fecha();
+      const sem = await abre('heliaia'); await fecha();
+      await abre('sorteio_tocar'); clica(/Sortear uma plaquinha/); const livre = await espera(() => /Você experimentou um sorteio/.test($('dWho').textContent)); const txtLivre = $('dTxt').textContent; await fecha();
+      ok('Ágora: sorteio no klerotério (plaquinha de Nikos sorteada, uma vez) e cartão "Sorteio de cidadãos" sorteia de novo',
+        temSorteio && feitoSorteio && Dsc.feito('jurado') && !sem.some(t => /Colocar minha plaquinha/.test(t)) && livre && /plaquinha \d saiu/.test(txtLivre), [temSorteio, feitoSorteio, sem, livre, txtLivre]);
+      // julgamento da oliveira sagrada: relógio de água nas falas, voto e explicação final
+      await abre('julgamento'); clica(/Assistir ao julgamento/); await sleep(5); const caso = $('dWho').textContent;
+      clica(/Continuar/); await sleep(5); const relLigado = !$('relogio').hidden, fala1 = $('dRole').textContent;
+      clica(/Continuar/); await sleep(5); clica(/Continuar/); await sleep(5); const relDesligado = $('relogio').hidden, urnas = botoes().map(b => b.textContent);
+      clica(/^Inocente/); await sleep(5); const apuracao = $('dTxt').textContent; clica(/Continuar/); await sleep(5); const fimJ = $('dWho').textContent; await fecha();
+      ok('Ágora: julgamento (caso, relógio de água ligado nas falas, voto Culpado/Inocente, apuração 312 × 189, fecha o relógio)',
+        /O caso de hoje/.test(caso) && relLigado && /acusador/.test(fala1) && relDesligado && urnas.join() === 'Culpado,Inocente' && /312 inocente, 189 culpado/.test(apuracao) && /Justiça feita/.test(fimJ) && $('relogio').hidden && Dsc.feito('julgamento'), [caso, relLigado, fala1, relDesligado, urnas, fimJ]);
+      // oferenda a Zeus: só depois da assembleia (Pnyx, ainda ausente); depois, fogo, fumaça e bolo no altar
+      Dsc.importarDescobertas(null);
+      const antes = await abre('zeus'); await fecha(); Dsc.marcarFeito('assembleia');
+      const depois = await abre('zeus'); const altar = N().scene.children.find(g => g.isGroup && g.children.length === 3 && g.children[0].material && g.children[0].material.color && g.children[0].material.color.getHex() === 0xffa040), apagado = altar && !altar.visible;
+      clica(/Fazer a oferenda a Zeus/); await sleep(5); const txtZ = $('dTxt').textContent; await fecha();
+      const deNovo = await abre('zeus'); await fecha();
+      ok('Ágora: oferenda a Zeus só depois da assembleia (Pnyx); acende fogo, fumaça e bolo; some a ação depois',
+        !antes.some(t => /oferenda/.test(t)) && depois.some(t => /Fazer a oferenda a Zeus/.test(t)) && apagado && /bolo de mel/.test(txtZ) && Dsc.feito('zeus') && altar.visible && !deNovo.some(t => /oferenda/.test(t)), [antes, depois, apagado, deNovo]);
+      // ânfora para segurar e direitos políticos
+      const a1 = await abre('anfora_tocar'); clica(/Pegar a ânfora/); await sleep(5); const pegou = $('dWho').textContent; await fecha(); const a2 = await abre('anfora_tocar'); await fecha();
+      await abre('direitos'); clica(/Comparar quatro pessoas/); await sleep(5); clica(/Mulher ateniense/); const nao = $('dTxt').textContent; clica(/Homem adulto/); const sim = $('dTxt').textContent; await fecha();
+      ok('Ágora: ânfora para pegar e examinar; "Quem pode entrar na assembleia?" compara quatro pessoas',
+        a1.some(t => /Pegar a ânfora/.test(t)) && /pegou a ânfora/.test(pegou) && a2.some(t => /Examinar a ânfora novamente/.test(t)) && /NÃO PODIA/.test(nao) && /PODIA/.test(sim) && !/NÃO PODIA/.test(sim), [a1, pegou, a2]);
+      // a bolsa e as atividades vão no salvamento
+      Dsc.importarDescobertas(null); Dsc.comprar('vaso', 4); Dsc.marcarFeito('jurado'); const ex = Dsc.exportarDescobertas(); Dsc.importarDescobertas(null); Dsc.importarDescobertas(ex);
+      ok('Ágora: bolsa, produtos comprados e atividades feitas são gravados e recuperados', Dsc.obolos() === 8 && Dsc.comprou('vaso') && Dsc.feito('jurado'), [Dsc.obolos()]);
+      Dsc.importarDescobertas(null);
+    }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 

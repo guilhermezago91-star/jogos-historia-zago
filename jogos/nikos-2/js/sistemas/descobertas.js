@@ -1,7 +1,8 @@
 // Descobertas do passeio: cartões de lugar já lidos, conversas já ouvidas e perguntas de moradores já respondidas.
 // Fica fora da missão (vale em qualquer etapa) e é gravado junto com ela, no mesmo salvamento (campo "desc", D-040).
 // Começar a missão de novo apaga as descobertas; continuar as recupera.
-const DESC = { lugares: new Set(), conversas: new Set(), perguntas: {} };   // perguntas: id → true (acertou) / false (errou)
+const OBOLOS = 12;   // a bolsa de Nikos no começo do passeio (2 dracmas, como no original)
+const DESC = { lugares: new Set(), conversas: new Set(), perguntas: {}, feitos: new Set(), obolos: OBOLOS, comprado: {} };   // feitos: atividades já feitas (sorteio, julgamento, oferenda...); obolos/comprado: a bolsa   // perguntas: id → true (acertou) / false (errou)
 let aoMudar = () => { };
 const ouvintes = [];
 
@@ -18,10 +19,25 @@ export function marcarOuvida(id) { if (ouvida(id)) return false; DESC.conversas.
 // vale a primeira resposta (como o placar das missões); responder de novo não muda o registro
 export function marcarRespondida(id, acertou) { if (respondida(id)) return false; DESC.perguntas[id] = !!acertou; mudou(); return true; }
 
-export function exportarDescobertas() { return { lugares: [...DESC.lugares], conversas: [...DESC.conversas], perguntas: { ...DESC.perguntas } }; }
+// atividades da ágora (agora-atividades.js): feito('jurado'), feito('zeus'), feito('assembleia' — a assembleia é na Pnyx, ainda não existe)...
+export const feito = id => DESC.feitos.has(id);
+export function marcarFeito(id) { if (feito(id)) return false; DESC.feitos.add(id); mudou(); return true; }
+// bolsa: óbolos (6 óbolos = 1 dracma) e produtos comprados; cada produto só uma vez, como no original
+export const obolos = () => DESC.obolos;
+export const comprou = item => !!DESC.comprado[item];
+export function comprar(item, preco) {
+  if (comprou(item)) return 'ja'; if (DESC.obolos < preco) return 'falta';
+  DESC.obolos -= preco; DESC.comprado[item] = true; mudou(); return 'ok';
+}
+export const produtos = () => Object.keys(DESC.comprado);
+
+export function exportarDescobertas() { return { lugares: [...DESC.lugares], conversas: [...DESC.conversas], perguntas: { ...DESC.perguntas }, feitos: [...DESC.feitos], obolos: DESC.obolos, comprado: { ...DESC.comprado } }; }
 export function importarDescobertas(d) {
   DESC.lugares = new Set(d && Array.isArray(d.lugares) ? d.lugares : []);
   DESC.conversas = new Set(d && Array.isArray(d.conversas) ? d.conversas : []);
   DESC.perguntas = d && d.perguntas && typeof d.perguntas === 'object' ? { ...d.perguntas } : {};
+  DESC.feitos = new Set(d && Array.isArray(d.feitos) ? d.feitos : []);
+  DESC.obolos = d && Number.isFinite(d.obolos) ? d.obolos : OBOLOS;
+  DESC.comprado = d && d.comprado && typeof d.comprado === 'object' ? { ...d.comprado } : {};
   ouvintes.forEach(f => f());
 }

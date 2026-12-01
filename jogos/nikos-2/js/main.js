@@ -29,6 +29,8 @@ import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
 import { ligarOficina } from './missao/oficina.js';
 import { ligarCartoesAgora, CARTOES, abrirCartao } from './missao/agora-lugares.js';
 import { construirPovoAgora } from './missao/agora-povo.js';
+import { ligarAtividadesAgora } from './missao/agora-atividades.js';
+import { ligarBolsa } from './ui/bolsa.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
 import { atualizarMarcadores } from './sistemas/marcadores.js';
@@ -125,6 +127,8 @@ async function iniciar() {
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
   construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2)
+  ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
+  ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
   definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));

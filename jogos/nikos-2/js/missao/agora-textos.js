@@ -82,6 +82,15 @@ export const CARTOES_TXT = {
   // index.html, linha 2552
   zeus: { t: 'Altar de Zeus', sub: 'Pórtico de Zeus Libertador',
     txt: '<p>Os gregos acreditavam em muitos deuses. <b>Zeus</b> era o rei dos deuses. A estátua dele, aqui ao lado, segura um raio. Veja as <b>oferendas</b> que outros atenienses já deixaram hoje no altar: <b>bolos de mel</b>, <b>figos</b>, um <b>jarro de vinho</b>, uma <b>guirlanda de flores</b> e um <b>incensário</b>. Em dias de festa, sacrificavam-se animais, e a carne era dividida entre o povo.</p><p class="hoje">O altar seria o <b>templo</b> ou a <b>igreja</b> do bairro: lugar de levar uma oferenda e pedir proteção.</p>' },
+  // index.html, linha 2583
+  anfora_tocar: { t: 'Uma ânfora para carregar', sub: 'Azeite e vinho no mercado',
+    txt: '<p>A <b>ânfora</b> é um jarro de barro para guardar e transportar produtos como <b>azeite</b> e <b>vinho</b>. Nikos pode segurar uma!</p>' },
+  // index.html, linha 2649
+  direitos: { t: 'Quem pode entrar na assembleia?', sub: 'Cidadão e democracia',
+    txt: '<p>Na democracia ateniense, nem todos os habitantes tinham direitos políticos. <b>Toque nos personagens</b> para comparar quem podia votar.</p>' },
+  // index.html, linha 2653
+  sorteio_tocar: { t: 'Sorteio de cidadãos', sub: 'Como se escolhiam algumas funções',
+    txt: '<p>O <b>klerotério</b> ajudava a sortear cidadãos para determinadas funções públicas. <b>Sorteio</b> é escolher ao acaso.</p>' },
 };
 
 // index.html, linhas 2293–2346

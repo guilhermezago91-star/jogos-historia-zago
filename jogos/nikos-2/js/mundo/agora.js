@@ -237,7 +237,7 @@ function heliaia(B, scene) {
   // klerotério (máquina de sorteio dos jurados): lajota de mármore com fileiras de plaquinhas de bronze, fora da porta
   const KX = 5.2, KZ = hz + 2.2, kb = ref(B, ...T.W(KX, KZ), ry + .25, y0);
   kb.box(0, 0, 0, 1.4, 2.2, .35, COR.marmore);
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 5; c++) kb.box(-.5 + c * .25, .4 + r * .22, .2, .2, .12, .06, COR.bronze);
+  AGORA.kleroterio = kb;   // as 40 plaquinhas de bronze são desenhadas por missao/agora-atividades.js (uma malha instanciada, para o sorteio acender uma de cada vez)
   kb.col(.6, 0, .22, .06, .06, 2, COR.bronze, 6); kb.solid(0, 0, .75, .3, 'kleroterion');
   // jurados nos bancos (de costas para a porta, de frente para os juízes), acusador, acusado e magistrado
   const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS - 8, 10);

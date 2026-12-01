@@ -14,9 +14,10 @@ import { criarAneis } from '../sistemas/marcadores.js';
 import { prender, soltar } from './missao.js';
 import { CARTOES_TXT, CENAS } from './agora-textos.js';
 import { PONTOS_POVO, HOPLITA } from './agora-povo.js';
+import { ACOES, PONTOS_ATIV } from './agora-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
-const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública' };
+const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas' };
 const R = 2.8;   // alcance padrão de um cartão (u)
 
 // ponto [x, z] de cada cartão e o que a câmera enquadra (foco [x, z, altura]); calculado depois que a ágora existe
@@ -26,6 +27,7 @@ function pontos() {
   const ps = p.painted_stoa, b = p.bouleuterio, h = p.heliaia, a = p.altar, z = p.zeus_altar, t = p.tyrannicides, c = LOC.agora;
   const tir = Math.atan2(c.x - t.x, c.z - t.z), [ox, oz] = e.ostraka;
   return {
+    ...PONTOS_ATIV,   // direitos, sorteio e ânfora (agora-atividades.js)
     ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)
     poikile: { p: [ps.x, ps.z + ps.d / 2 + 2.2], foco: [ps.x, ps.z, 3] },                        // diante da colunata (sul)
     herois: { p: [p.eponymous.x + p.eponymous.w / 2 + 2, p.eponymous.z], foco: [p.eponymous.x, p.eponymous.z, 2] },   // diante das estátuas (leste)
@@ -64,9 +66,13 @@ export function abrirCartao(C) {
   prender(C.foco[0], C.foco[1], C.foco[2]); virarPara(C.foco[0], C.foco[1]);
   if (marcarLido(C.id) && DESCOBERTA[C.id]) aviso(DESCOBERTA[C.id]);
   const pgs = paginas(C.txt);
-  sequencia(pgs.map((h, k) => () => dlg('Ágora · ' + C.sub + (pgs.length > 1 ? ' · ' + (k + 1) + ' de ' + pgs.length : ''), C.t, h,
-    k < pgs.length - 1 ? [{ t: 'Mais ▸', main: true, f: proxima }, { t: 'Voltar a passear', ghost: true, f: soltar }]
-                       : [{ t: 'Voltar a passear ▸', main: true, f: soltar }])));
+  // última tela: se o cartão tem uma ação (comprar, sortear, assistir...), ela vira o botão principal (ACOES, agora-atividades.js)
+  sequencia(pgs.map((h, k) => () => {
+    const A = k === pgs.length - 1 && ACOES[C.id] ? ACOES[C.id](C) : null;
+    dlg('Ágora · ' + C.sub + (pgs.length > 1 ? ' · ' + (k + 1) + ' de ' + pgs.length : ''), C.t, h,
+      k < pgs.length - 1 ? [{ t: 'Mais ▸', main: true, f: proxima }, { t: 'Voltar a passear', ghost: true, f: soltar }]
+        : A ? [{ t: A.l, main: true, f: A.f }, { t: 'Voltar a passear', ghost: true, f: soltar }] : [{ t: 'Voltar a passear ▸', main: true, f: soltar }]);
+  }));
 }
 
 // cena dentro de um prédio do governo: falas em sequência, a última devolve Nikos ao passeio

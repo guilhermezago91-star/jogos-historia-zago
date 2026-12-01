@@ -27,6 +27,7 @@ function setFade(o) {
   fig.g.visible = o > 0.03;
 }
 
+export const figuraNikos = () => fig;   // para objetos na mão (a ânfora)
 export function virarPara(x, z) { P.face = Math.atan2(x - P.x, z - P.z); }
 
 export function atualizarNikos(dt) {
