@@ -42,14 +42,14 @@ function coluna(B, x, y0, z, h, r, hex = MARMORE, topo = .8, aneis = false) {   
   }
 }
 // acrotério dourado (palmeta): do Nikos 1.0, em formas simples; lado = ±1 (a palmeta fica no plano do frontão, que olha para ±x)
-function acroterio(B, x, y, z, s) {
+export function acroterio(B, x, y, z, s) {
   B.parte(new THREE.SphereGeometry(.22, 8, 6), OURO, x, y + .28 * s, z, { sx: .35 * s, sy: 1.4 * s, sz: s });
   for (const k of [-1, 1]) B.parte(new THREE.SphereGeometry(.12, 6, 5), OURO, x, y + .16 * s, z + k * .2 * s, { sx: .35 * s, sy: 1.6 * s, sz: s, rx: -k * .6 });
   B.parte(new THREE.CylinderGeometry(.08 * s, .12 * s, .14 * s, 8), OURO, x, y, z);
 }
 // estátuas coloridas no frontão (Nikos 1.0, pedimentStatues): nove figuras que descem de altura para as pontas; Atena (elmo e lança dourados) ao centro.
 // Só este conjunto: o Nikos 1.0 tinha também as estátuas cinzentas de addPediment, por cima destas (duplicadas, descartadas aqui).
-function estatuasFrontao(B, xFace, base, cz, w, hMax) {
+export function estatuasFrontao(B, xFace, base, cz, w, hMax) {
   const mantos = [VERMELHO, AZUL, VERDE, OCRE, VERMELHO, AZUL, VERDE, OCRE, AZUL];
   for (let i = 0; i < 9; i++) {
     const u = -1 + 2 * (i + .5) / 9, hAv = hMax * (1 - Math.abs(u)) - .08, z = cz + u * (w / 2 - .9);

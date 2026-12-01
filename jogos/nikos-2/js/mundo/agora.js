@@ -15,6 +15,8 @@ import { criarFigura } from '../personagens/figura.js';
 import { permitirCorte } from '../personagens/npcs.js';
 import { camera } from '../motor/cena.js';
 import { P } from '../estado.js';
+import { ornamentarAgora } from './agora-ornatos.js';
+import { construirPredios } from './agora-predios.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -87,6 +89,8 @@ export function construirAgora(scene) {
   const m = B.mesh(); m.material.side = THREE.DoubleSide;   // o muro do Tholos é uma casca aberta: visível por dentro
   const t = tileMesh(m, 40); scene.add(t); OCLUSORES.push(...t.children);
   pessoasDaPraca(scene);
+  ornamentarAgora(scene);   // friso, frontões e acrotérios do Hefesteion, guirlandas, pintura de Maratona (Fase 7.1)
+  construirPredios(scene, { ref, telhado, rect, COR, AGORA });   // Casa da Moeda, prisão, cambista, barracas de azeite e vinho, braseiros (Fase 7.1)
   return AGORA;
 }
 
