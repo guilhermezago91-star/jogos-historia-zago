@@ -1062,7 +1062,7 @@ function hash(x,y,s){let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Mat
 
 /* ---------- IMAGENS ---------- */
 /* Só as imagens do motor são abertas na largada. As dos pacotes (figurinos, retratos, fábricas, documentos) abrem quando são usadas. */
-const IMG_REAL={};const PREGUICA=/^(N30_|N88_|N22_|N54_|R_|MD_|AL_|IND_|INDR_|IPI_|FZ_|ANH_|FV_|CI_|F30_|IG_|TR_|ARC_|AUD_|GL_|GL2_|REC_)/;
+const IMG_REAL={};const PREGUICA=/^(N30_|N88_|N22_|N54_|R_|MD_|AL_|IND_|INDR_|IPI_|FZ_|ANH_|FV_|CI_|F30_|IG_|TR_|ARC_|AUD_|GL_|GL2_|REC_|ABOL_)/;
 const IMG=new Proxy(IMG_REAL,{get(t,k){if(typeof k==='string'&&!(k in t)&&typeof A[k]==='string'&&A[k].indexOf('data:image')===0){const im=new Image();im.src=A[k];t[k]=im;}return t[k];}});
 const __LAZY={};
 function __lazyArt(pre){const P=new Proxy({},{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)&&typeof A[pre+k]==='string'){const i=new Image();i.src=A[pre+k];t[k]=i;}return t[k];},has(t,k){return typeof A[pre+k]==='string';},ownKeys(){return Object.keys(A).filter(k=>k.indexOf(pre)===0).map(k=>k.slice(pre.length));},getOwnPropertyDescriptor(t,k){return typeof A[pre+k]==='string'?{enumerable:true,configurable:true,writable:true,value:undefined}:undefined;}});__LAZY[pre]=P;return P;}
@@ -3563,7 +3563,15 @@ function tickClock(dt){
 }
 let lastClockTxt='';
 function updClockHUD(){const el=$('cHora');if(!el)return;if(era<2){el.hidden=true;const r0=$('cReis');if(r0)r0.hidden=true;return;}el.hidden=false;const t2=clockTxt();if(t2!==lastClockTxt){el.innerHTML=`${DOW[dateNow().getDay()].slice(0,3)} <b>${t2}</b>`;el.title=dateTxt();lastClockTxt=t2;}
-  const r=$('cReis');if(r){r.hidden=era<2;r.innerHTML=`Réis <b>${reis}</b>`;}}
+  const r=$('cReis');if(r){
+    r.hidden=era<2;
+    /* ===== v289 — ATUALIZA O SALDO APENAS QUANDO MUDA EM 1830 E 1888 (pedido do professor, 01/12/2026) ===== */
+    if(era===2||(era===3&&!EP89)){
+      const saldo=r.firstElementChild,valor=String(reis);
+      if(saldo.textContent!==valor)saldo.textContent=valor;
+    }else r.innerHTML=`Réis <b>${reis}</b>`;
+  }
+}
 function waitUntil(h,msg){
   const f=$('fade');f.style.background='#141b1b';f.style.opacity='1';f.hidden=false;
   setTimeout(()=>{if(hourNow()>h)gday++;gmin=h*60;updClockHUD();f.style.opacity='0';setTimeout(()=>{f.hidden=true;f.style.background='#fff';},400);toast(msg||`Agora são ${clockTxt()}.`);},500);
@@ -11067,8 +11075,8 @@ setTimeout(function(){
   };
   const SKs=[SK[0],SK[1],SK[2]];
   /* v80: ilustrações incorporadas, sem downloads externos */
-  const ABOL_SRC={};["leis_02", "leis_03", "leis_04", "leis_05", "leis_06", "leis_07", "leis_08", "leis_09", "leis_10", "leis_11", "mov_02", "mov_03", "mov_04", "mov_05", "mov_06", "mov_07", "mov_08", "mov_09", "mov_10"].forEach(k=>{ABOL_SRC[k]=A['ABOL_'+k];});
-  const ABOL_IMG={}; Object.keys(ABOL_SRC).forEach(key=>{const im=new Image();im.src=ABOL_SRC[key];ABOL_IMG[key]=im;});
+   /* ===== v289 — CARREGAMENTO DA ARTE DA ABOLIÇÃO SOB DEMANDA (pedido do professor, 01/12/2026) ===== */
+   const ABOL_IMG=__lazyArt('ABOL_');
    /* v81: cutscenes em camadas. Coordenadas na imagem de 512 × 288.
       Recortes com máscara suave recebem movimento local; não são sprites articulados. */
    const REDUCE=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -11176,7 +11184,7 @@ setTimeout(function(){
    bAuto.onclick=()=>{automatic=!automatic;if(automatic&&elapsed>=duration)elapsed=duration-.25;updateButtons();};
    bPause.onclick=()=>{paused=!paused;last=0;updateButtons();};bText.onclick=()=>{fullText=true;renderScene();updateButtons();};bReplay.onclick=()=>go(i);
    ov.addEventListener('keydown',e=>{if(!run)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();if(e.key==='ArrowRight')bN.click();else bV.click();}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();bPause.click();}});
-   function play(list,cb){if(run)cancelAnimationFrame(raf);L=list;onEnd=cb;run=true;paused=false;automatic=false;priorFocus=document.activeElement;ov.hidden=false;go(0);raf=requestAnimationFrame(frame);setTimeout(()=>{if(run)try{bN.focus();}catch(_){}},30);}
+   function play(list,cb){if(run)cancelAnimationFrame(raf);for(const scene of list)if(scene.art)void ABOL_IMG[scene.art];L=list;onEnd=cb;run=true;paused=false;automatic=false;priorFocus=document.activeElement;ov.hidden=false;go(0);raf=requestAnimationFrame(frame);setTimeout(()=>{if(run)try{bN.focus();}catch(_){}},30);}
   window.__abol={play,LEIS,MOV,images:ABOL_IMG};
   /* ---------- perguntas no fim ---------- */
   function quiz(qs,cb){let j=0;const nx=()=>{if(j>=qs.length){if(cb)cb();return;}const q=qs[j++];const opts=q[2].map((v,k)=>({v,k}));for(let z=opts.length-1;z>0;z--){const j=Math.floor(Math.random()*(z+1));[opts[z],opts[j]]=[opts[j],opts[z]];}askMC(q[0],q[1],opts.map(o=>o.v),opts.findIndex(o=>o.k===q[3]),q[4],nx);};nx();}
@@ -21415,19 +21423,42 @@ function pick(i){
 /* ---------- ENTRADA ---------- */
 const KEYMAP={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right',W:'up',S:'down',A:'left',D:'right'};
 let keyStack=[],padDir=null,correrFixo=false,virarUm=false,virarBloq=null;/* v280: correrFixo = botão Correr ligado; virarUm = próxima seta só vira o boneco */
+/* ===== v289 — TECLAS DE DIREÇÃO INDEPENDENTES EM 1554–1888 (pedido do professor, 01/12/2026) ===== */
+const teclasDirecao=new Map();
+const tecladoAte1888=()=>era<=3&&!EP89;
 addEventListener('keydown',e=>{
   if(e.key==='Shift')running=true;
   if(isPaused()){if(e.key==='Escape'||e.key==='m'||e.key==='M'){closeDiario();closeMapa();}return;}
   const k=KEYMAP[e.key];
-  if(k){e.preventDefault();if(!keyStack.includes(k))keyStack.push(k);return;}
+  if(k){
+    e.preventDefault();
+    if(!keyStack.includes(k)){
+      keyStack.push(k);
+      teclasDirecao.delete(k);
+    }
+    if(tecladoAte1888()){
+      if(!teclasDirecao.has(k))teclasDirecao.set(k,new Set());
+      teclasDirecao.get(k).add(e.key.toLowerCase());
+    }
+    return;
+  }
   if(e.key===' '||e.key==='Enter'||e.key==='z'||e.key==='Z'||e.key==='e'||e.key==='E'){e.preventDefault();const ae=document.activeElement;if(ae&&ae!==document.body&&typeof ae.blur==='function')ae.blur();if(!e.repeat)action();return;}
   if((e.key==='j'||e.key==='J')&&!dialog)openDiario();
   if((e.key==='m'||e.key==='M')&&!dialog)openMapa();
   if((e.key==='f'||e.key==='F')&&!dialog){const bt=$('btnTela');if(bt&&!bt.hidden)bt.click();}
   if((e.key==='v'||e.key==='V')&&!dialog&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){virarUm=!virarUm;virarBloq=null;try{window.__atalhosAtualiza&&window.__atalhosAtualiza();}catch(_){}}
 });
-addEventListener('keyup',e=>{if(e.key==='Shift')running=correrFixo;const k=KEYMAP[e.key];if(k)keyStack=keyStack.filter(v=>v!==k);});
-addEventListener('blur',()=>{keyStack=[];padDir=null;running=correrFixo;virarUm=false;virarBloq=null;try{window.__atalhosAtualiza&&window.__atalhosAtualiza();}catch(_){}});
+addEventListener('keyup',e=>{
+  if(e.key==='Shift')running=correrFixo;
+  const k=KEYMAP[e.key];
+  if(!k)return;
+  const teclas=teclasDirecao.get(k);
+  if(teclas)teclas.delete(e.key.toLowerCase());
+  if(tecladoAte1888()&&teclas?.size)return;
+  teclasDirecao.delete(k);
+  keyStack=keyStack.filter(v=>v!==k);
+});
+addEventListener('blur',()=>{keyStack=[];teclasDirecao.clear();padDir=null;running=correrFixo;virarUm=false;virarBloq=null;try{window.__atalhosAtualiza&&window.__atalhosAtualiza();}catch(_){}});
 const dp=$('dpad');
 function padFrom(e){const r=dp.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<10)return null;return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');}
 dp.addEventListener('pointerdown',e=>{e.preventDefault();try{dp.setPointerCapture(e.pointerId);}catch(_){}padDir=padFrom(e);dp.dataset.dir=padDir||'';});
@@ -30970,10 +31001,28 @@ setTimeout(function(){try{
       if(!melhor)break;objects.splice(objects.indexOf(melhor),1);R.moveis++;mudou=true;occ=ocup(k);agora=mv;}
     return mudou;}
 
+  /* ===== v289 — ACESSO A TRÊS PERSONAGENS E AO ROSÁRIO EM 1830 (pedido do professor, 01/12/2026) ===== */
+  function desimpede1830(){
+    for(const id of ['mina30','doceiraDivino30','debret30']){
+      const n=npcs.find(n=>n.scene==='sp'&&n.id===id);
+      if(!n||Object.values(DIRS).some(([dx,dy])=>freeAt('sp',n.x+dx,n.y+dy)))continue;
+      const p=findFree('sp',n.x,n.y,4);
+      if(p){[n.x,n.y]=p;if(n.home)n.home=p;if(n.px!==undefined){n.px=n.x*T;n.py=n.y*T;}}
+    }
+    const item=ITEMS.find(i=>i.scene==='sp'&&i.id==='i30_rosario'&&!i.got);
+    if(!item)return;
+    const {x,y}=item;
+    if(SOLID.includes(SCN.sp.map[y][x])||__objEm('sp',x,y)||npcs.some(n=>n.scene==='sp'&&n.x===x&&n.y===y)){
+      const p=findFree('sp',x,y,4);
+      if(p)[item.x,item.y]=p;
+    }
+  }
+
   function conserta(k){if(!ERA_OK(k))return;let m1=false,m2=false;
     try{m1=chao(k);}catch(e){console.warn('v274 chao',e);}
     try{if(!SALA(k))m1=abreCaminho(k)||m1;}catch(e){console.warn('abreCaminho',e);}
     try{if(SALA(k))m2=sala(k)||m2;else{m2=portaTampada(k)||m2;m2=sobrepostos(k)||m2;m2=gentePorta(k)||m2;}}catch(e){console.warn('v274',k,e);}
+    if(k==='sp')desimpede1830();
     if(cur===k){try{if(m1){buildStatic();mmDirty=true;}if(m1||m2)buildOcc();}catch(_){}}}
   window.__v274conserta=conserta;
 
