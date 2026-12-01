@@ -2,7 +2,7 @@
 // Lógica de tryMove/canStand idêntica ao map-lab.html (D-017, D-018).
 import { clamp, pointInPoly, polyDist } from '../util.js';
 import { MOV } from '../config.js';
-import { Hg, slopeAt, riverDist, LIC } from './planta.js';
+import { Hg, slopeAt, riverDist, emFosso, LIC } from './planta.js';
 
 const WALK_LIM = { x0: -294, x1: 294, z0: -244, z1: 244 }; // limite caminhável
 export const RIVER_BLOCK = 1.5;                           // distância ao eixo do rio que bloqueia fora de ponte
@@ -81,6 +81,7 @@ export function canStand(x, z) {
   if (LIC) { const a = (x - LIC.x) / LIC.rx, b = (z - LIC.z) / LIC.rz; if (a * a + b * b < 1.0) return false; }
   if (!piso(x, z) && slopeAt(x, z) > MOV.INCLINACAO_MAX) return false;
   if (riverDist(x, z) < RIVER_BLOCK && !inBridge(x, z)) return false;
+  if (emFosso(x, z)) return false;                  // fosso seco do Dípilo (D-050); só se cruza pelas passagens de terra
   if (solidHit(x, z, MOV.RAIO)) return false;
   return true;
 }

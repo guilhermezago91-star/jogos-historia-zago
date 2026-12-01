@@ -161,6 +161,38 @@ export async function rodar() {
       }
       ok('Dípilo: a pé de fora para dentro e de volta, pelas duas passagens (câmera vigiada)', rotas.every(Boolean), rotas);
     }
+    // fosso seco e muro de proteção do Dípilo (D-050, Planta C v1.5): o = distância para fora da muralha, d = ao longo dela
+    {
+      const { DIPILO, PROTEICHISMA } = await import('../js/mundo/ceramico.js'), { FOSSO, Hv, Hg: Hgg, emFosso } = await import('../js/mundo/planta.js'), OW = DIPILO.c && D.gates.find(g => g.id === 'dipylon').outworks;
+      const Wo = (d, o) => [DIPILO.x + DIPILO.t[0] * d - DIPILO.n[0] * o, DIPILO.z + DIPILO.t[1] * d - DIPILO.n[1] * o];   // fora = -n
+      const F = OW.fosso, nt = FOSSO.trechos.length;
+      ok('Fosso: seco, com trechos e passagens de terra nas estradas (Planta C v1.5)', !!OW && F.seco === true && nt >= 2 && FOSSO.passagens.length >= 1 && D.lab_revisions.some(r => r.id === 'PC-1.5'), [nt, FOSSO.passagens.map(p => p.map(v => +v.toFixed(1)))]);
+      // fundo: a terra é cavada no relevo visual (Hv) em cada trecho, sem mexer na altura de jogo (Hg)
+      const fundos = FOSSO.trechos.map(([a, b]) => { const [x, z] = Wo((a + b) / 2, F.distancia); return +(Hgg(x, z) - Hv(x, z)).toFixed(2); });
+      ok('Fosso: cavado no relevo visual até a profundidade da Planta C', fundos.every(f => Math.abs(f - F.profundidade) < .05), fundos);
+      // Nikos não entra: grade de 0,5 u dentro de cada trecho; fora dos trechos, nas passagens, anda
+      const entra = []; let amostras = 0;
+      for (const [a, b] of FOSSO.trechos) for (let d = a + .5; d <= b - .5; d += 1) for (let o = F.distancia - F.largura / 2 + .6; o <= F.distancia + F.largura / 2 - .6; o += .8) { amostras++; const q = Wo(d, o); if (C.canStand(...q)) entra.push([+d.toFixed(1), +o.toFixed(1)]); }
+      ok('Fosso: Nikos não consegue entrar em nenhum ponto do fosso (grade)', entra.length === 0 && amostras > 40, [amostras, entra.slice(0, 4)]);
+      // passagens de terra: toda estrada que cruza a faixa do fosso é atravessável por inteiro (amostra a cada 0,5 u ao longo do eixo da estrada)
+      const preso = [];
+      for (const r of D.roads) for (let i = 0; i < r.points.length - 1; i++) {
+        const A = r.points[i], B = r.points[i + 1], nn = Math.max(2, Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / .5));
+        for (let k = 0; k <= nn; k++) { const x = A[0] + (B[0] - A[0]) * k / nn, z = A[1] + (B[1] - A[1]) * k / nn, dx = x - DIPILO.x, dz = z - DIPILO.z, o = -(dx * DIPILO.n[0] + dz * DIPILO.n[1]), d = dx * DIPILO.t[0] + dz * DIPILO.t[1];
+          if (Math.abs(o - F.distancia) < F.largura / 2 + .3 && d > F.d_de - 8 && d < F.d_ate + 8 && emFosso(x, z)) preso.push([r.id, +x.toFixed(1), +z.toFixed(1)]); } }
+      ok('Fosso: nenhuma estrada passa por dentro do fosso (as passagens de terra cobrem o cruzamento)', preso.length === 0, preso.slice(0, 4));
+      // a pé, de dentro do Dípilo para fora, pela estrada da Academia, atravessando a faixa do fosso (câmera vigiada)
+      { const ac = D.roads.find(r => r.id === 'academia');
+        const pa = ac.points[0], pb = ac.points[1], rota = [];
+        P.x = Wo(0, 6)[0]; P.z = Wo(0, 6)[1]; N().CAM.snap = true; N().simular(5);
+        for (const f of [.2, .4, .6, .8]) rota.push(andarAte(pa[0] + (pb[0] - pa[0]) * f, pa[1] + (pb[1] - pa[1]) * f, 1.2, cam, 1500).ok);
+        ok('Fosso: a pé pela estrada da Academia, atravessando a passagem de terra (câmera vigiada)', rota.every(Boolean), rota); }
+      // muro de proteção: bloqueia por inteiro, a poucos passos da muralha, e o corredor entre os dois (estrada de ronda) fica livre
+      const pr = PROTEICHISMA, cx = Math.cos(pr.ang), sx = Math.sin(pr.ang), onde = (a, b) => [pr.x + a * pr.hx * cx - b * pr.hz * sx, pr.z + a * pr.hx * sx + b * pr.hz * cx];
+      ok('Proteichisma: bloqueia por inteiro e fica diante da torre oeste, a 6 u da face da muralha', pr.hx > 5 && [[0, 0], [.9, 0], [-.9, 0], [.9, .9], [-.9, -.9]].every(([a, b]) => C.solidHit(...onde(a, b), .01)) && Math.abs((OW.proteichisma.distancia - OW.proteichisma.espessura / 2) - 1.5 - 6) < .5 && OW.proteichisma.d_ate < -(DIPILO.c.largura_interna / 2 + DIPILO.c.muro_lateral + 1), [pr.hx, pr.alt]);
+      const corredor = []; for (let d = OW.proteichisma.d_de + 1; d <= OW.proteichisma.d_ate - 1; d += 2) for (const o of [4, 5, 6]) if (!C.canStand(...Wo(d, o))) corredor.push([d, o]);
+      ok('Proteichisma: o corredor entre o muro e a muralha é livre para andar', corredor.length === 0, corredor.slice(0, 4));
+    }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
     // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho

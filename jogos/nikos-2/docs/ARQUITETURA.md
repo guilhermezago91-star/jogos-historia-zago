@@ -15,7 +15,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar, `ajustarVista` (sobe a imagem com o quadro de texto aberto) | config |
 | `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas; cores lisas numa malha só, com a cor por vértice) | config |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
-| `js/mundo/colisao.js` | colisores em grade, `canStand`, `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
+| `js/mundo/colisao.js` | colisores em grade, `canStand` (também bloqueia o fosso do Dípilo, `emFosso`), `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
 | `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
 | `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) |
@@ -51,7 +51,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (176 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (183 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -62,7 +62,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
-| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.4.json` (o map-lab usa a v1.2) |
+| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.5.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |

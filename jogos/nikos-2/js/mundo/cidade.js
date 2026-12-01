@@ -1,7 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt } from './planta.js';
+import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 
@@ -45,6 +45,7 @@ function groundColor(x, z, h) {
   for (const r of D.rural_plots) if (Math.abs(x - r.x) <= r.w / 2 && Math.abs(z - r.z) <= r.h / 2) { c = RURAL_COLORS[r.kind].slice(); break; }
   if (h > 0.6) { const k = Math.min(h / 22, 1) * 0.55; c = [c[0] + (0.62 - c[0]) * k, c[1] + (0.58 - c[1]) * k, c[2] + (0.50 - c[2]) * k]; }
   const n = (hash2(Math.floor(x / 3), Math.floor(z / 3)) - 0.5) * 0.06;
+  const f = fossoProf(x, z); if (f > .05) { const k = Math.min(f / 1.2, 1) * .45; c = [c[0] + (.50 - c[0]) * k, c[1] + (.40 - c[1]) * k, c[2] + (.28 - c[2]) * k]; }   // fundo do fosso: terra escura
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n, 0, 1)];
 }
 function buildTerrain(scene) {

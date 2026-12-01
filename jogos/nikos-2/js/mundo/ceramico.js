@@ -237,4 +237,19 @@ function construirDipilo(scene) {
   // verga sobre as duas passagens (só visual: fica acima da cabeça)
   { const [x, z] = W(0, hFundo); B.box(x, groundY(x, z) + 4.3, z, 2 * borda, ALTURA_MURO - 4.3, mf, -ang, COR_MURO); }
   const m = B.mesh(); scene.add(m); OCLUSORES.push(m);
+  construirProteichisma(scene, gate, t, n);
+}
+
+// Muro de proteção (proteichisma) diante da torre oeste do Dípilo, a poucos passos da muralha, com o corredor da estrada de ronda entre os dois
+// (Theocharaki 2011: a evidência mais antiga está na frente da torre oeste, 2ª metade do séc. V). Só esse trecho; o fosso fica mais para fora (planta.js).
+export const PROTEICHISMA = { x: 0, z: 0, hx: 0, hz: 0, ang: 0, alt: 0 };
+function construirProteichisma(scene, gate, t, n) {
+  const O = gate.outworks && gate.outworks.proteichisma; if (!O) return;
+  const out = [-n[0], -n[1]], dc = (O.d_de + O.d_ate) / 2, len = O.d_ate - O.d_de, ang = Math.atan2(t[1], t[0]);
+  const x = gate.x + t[0] * dc + out[0] * O.distancia, z = gate.z + t[1] * dc + out[1] * O.distancia, B = new Batch(), y0 = groundY(x, z) - 1.2;
+  B.box(x, y0, z, len, O.altura + 1.2, O.espessura, -ang, COR_MURO);
+  B.box(x, y0 + O.altura + 1.2, z, len + .3, .22, O.espessura + .3, -ang, COR_TORRE);   // capa de pedra por cima
+  addOBB(x, z, len / 2, O.espessura / 2, ang, 'proteichisma');
+  Object.assign(PROTEICHISMA, { x, z, hx: len / 2, hz: O.espessura / 2, ang, alt: O.altura });
+  const m = B.mesh(); scene.add(m); OCLUSORES.push(m);
 }

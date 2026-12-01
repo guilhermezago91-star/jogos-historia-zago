@@ -1,7 +1,7 @@
 // Configurações compartilhadas por vários módulos. Constantes de um sistema só ficam no próprio módulo.
 
 export const ASSETS = '../nikos/';                       // D-004: assets da versão estável, somente leitura
-export const DATA_URL = 'data/planta-c-v1.4.json';       // Planta C v1.4 (= v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
+export const DATA_URL = 'data/planta-c-v1.5.json';       // Planta C v1.5 (= v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2
