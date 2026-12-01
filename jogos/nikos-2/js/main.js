@@ -34,6 +34,7 @@ import { ligarBolsa } from './ui/bolsa.js';
 import { ornamentosExtras, atualizarExtrasAgora } from './mundo/agora-extras.js';
 import { construirCeramicoPovo, atualizarCeramicoPovo } from './mundo/ceramico-povo.js';
 import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico-gente.js';
+import { construirPnyx } from './mundo/pnyx.js';
 import { atualizarJantar } from './mundo/casa-detalhes.js';
 import { ligarCeramico } from './missao/ceramico-atividades.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
@@ -137,6 +138,7 @@ async function iniciar() {
   construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
   ornamentosExtras(scene);      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
   construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
+  construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
   construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2)
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)

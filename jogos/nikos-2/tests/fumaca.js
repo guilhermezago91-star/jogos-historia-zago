@@ -311,6 +311,37 @@ export async function rodar() {
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
+  // ---------- Pnyx I (D-053, lote 1): relevo, muro de contenção, bema, banco dos prítanes e acessos ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const PL = await import('../js/mundo/planta.js'), { PNYX } = await import('../js/mundo/pnyx.js'), PI = PL.PNYX_I, cfg = PI.cfg;
+    ok('Pnyx I: Planta C v1.6 (PC-1.6), colina da Pnyx intacta (centro -110; 80, raios 33 × 46, altura 14) e arquitetura montada', !!cfg && PNYX.ok && PL.D.lab_revisions.some(r => r.id === 'PC-1.6') && (h => h && h.x === -110 && h.z === 80 && h.rx === 33 && h.rz === 46 && h.height === 14)(PL.D.terrain_hills.find(h => h.id === 'pnyx')), [PNYX.ok, PNYX.muro.length]);
+    // relevo visual = relevo caminhável (sem rio nem fosso aqui) e nenhum degrau intransponível na área trabalhada, fora do próprio muro
+    const dif = [], ingr = []; let amostras = 0;
+    for (let x = -145; x <= -65; x += 1) for (let z = 40; z <= 120; z += 1) { if (PL.pnyxMasc(x, z) <= .02) continue; amostras++; if (Math.abs(PL.Hv(x, z) - PL.Hg(x, z)) > 1e-9) dif.push([x, z]); if (PL.slopeAt(x, z) > .78) ingr.push([x, z]); }
+    ok('Pnyx I: relevo visual (Hv) = caminhável (Hg) e nenhum declive acima de 38° na área trabalhada', amostras > 1000 && dif.length === 0 && ingr.length === 0, { amostras, dif: dif.length, ingr: ingr.slice(0, 4) });
+    // área de reunião caminhável: tudo livre exceto bema, banco e muro
+    const presos = []; let n = 0;
+    for (let x = -140; x <= -70; x += 1.5) for (let z = 45; z <= 110; z += 1.5) { const [u, v] = PL.pnyxUV(x, z), A = cfg.area; if (Math.hypot((u - A.u0) / A.a, v / A.b) > .7 || u < -4.5) continue; n++; if (!C.canStand(x, z)) { const o = C.solidHit(x, z, .6); if (!o || !/^pnyx-/.test(o.tag || '')) presos.push([x, z, o && o.tag]); } }
+    ok('Pnyx I: área de reunião inteira caminhável, salvo bema, banco e muro (sem pontos presos)', n > 150 && presos.length === 0, { n, presos: presos.slice(0, 4) });
+    // muro de contenção bloqueia por inteiro; a abertura do acesso oriental está livre e a estrada passa por ela
+    const muroOk = PNYX.muro.every(m => C.solidHit(m.x, m.z, .01)), [ax, az] = PNYX.loc(cfg.terraco.profundidade * -1 - .9, cfg.acesso.v);
+    ok('Pnyx I: muro de contenção (14 trechos) bloqueia e deixa a abertura do acesso livre', PNYX.muro.length === 14 && muroOk && C.canStand(ax, az) && !C.solidHit(ax, az, 1.2), [PNYX.muro.length, muroOk, C.canStand(ax, az)]);
+    // bema e banco dos prítanes: sólidos; o orador pisa no topo da bema
+    const bm = PNYX.bema, bc = PNYX.banco;
+    ok('Pnyx I: bema e banco dos prítanes bloqueiam; a tribuna fica 1,8 u acima do terraço', !!bm && !!bc && C.solidHit(bm.x, bm.z, .01) && C.solidHit(bc.x, bc.z, .01) && Math.abs(PNYX.tribuna.y - bm.y - 1.8) < .01, [bm && bm.y, PNYX.tribuna && PNYX.tribuna.y]);
+    // estradas: a da Ágora (acesso oriental) e a das Muralhas Longas continuam atravessáveis; nenhum bloqueio novo (os da v1.5 ficam a oeste de x -170)
+    const bloq = id => { const r = PL.D.roads.find(q => q.id === id), out = []; for (let i = 0; i < r.points.length - 1; i++) { const a2 = r.points[i], b2 = r.points[i + 1], nn = Math.ceil(Math.hypot(b2[0] - a2[0], b2[1] - a2[1]) / .5); for (let k = 0; k <= nn; k++) { const x = a2[0] + (b2[0] - a2[0]) * k / nn, z = a2[1] + (b2[1] - a2[1]) * k / nn; if (!C.canStand(x, z)) out.push([x, z]); } } return out; };
+    const bP = bloq('pnyx'), bL = bloq('longas').filter(q => q[0] > -170);
+    ok('Pnyx I: estrada Ágora–Pnyx inteira livre; estrada das Muralhas Longas sem bloqueio novo (antes de x = -170)', bP.length === 0 && bL.length === 0, [bP.slice(0, 3), bL.slice(0, 3)]);
+    // a pé: da Ágora até a frente da bema, pelo acesso oriental, e de lá até o alto da área e à saída para as Muralhas Longas (câmera vigiada)
+    const r0 = PL.D.roads.find(q => q.id === 'pnyx').points, rota = [[-55, 28], [-90, 45], PNYX.loc(-12, -8), PNYX.loc(2, -5), PNYX.bema.L(0, 5.5), PNYX.loc(14, -2), [-110, 80], [-121, 77], PNYX.loc(14, -2), PNYX.loc(2, -5), [-90, 45]];
+    P.x = r0[0][0]; P.z = r0[0][1]; N().CAM.snap = true; N().simular(5);
+    const andou = rota.slice(1).map(([x, z]) => andarAte(x, z, 1.1, cam, 2500).ok);
+    ok('Pnyx I: a pé da Ágora até a bema, ao alto da área e à saída das Muralhas Longas, e de volta (câmera vigiada)', andou.every(Boolean), andou);
+    Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // ---------- Ágora (Fase 6.1): prédios, monumentos, pessoas, circulação ----------
   {
     const origP = { x: P.x, z: P.z, face: P.face, y: P.y };

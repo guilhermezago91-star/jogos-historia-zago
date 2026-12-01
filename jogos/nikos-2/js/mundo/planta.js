@@ -20,6 +20,7 @@ export async function carregarPlanta(url) {
   RIVER = D.rivers[0].points;
   LIC = D.terrain_hills.find(h => h.id === 'licabeto');
   montarFosso();
+  montarPnyx();
   return D;
 }
 
@@ -91,6 +92,28 @@ function rampNearest(x, z) {
   }
   return best;
 }
+// Pnyx I (D-053, Planta C v1.6, campo pnyx_i): a encosta da colina da Pnyx é trabalhada só dentro de uma elipse local. u = distância da bema
+// para cima (sudoeste), v = para o lado. Atrás do terraço o terreno volta ao natural num degrau curto (o muro de contenção esconde o degrau),
+// menos no acesso oriental, onde a subida é uma rampa comprida. Valores do JSON são estimativas do jogo, não planta arqueológica.
+export const PNYX_I = { cfg: null };
+function montarPnyx() {
+  const c = D.pnyx_i; if (!c) return;
+  const [bx, bz] = c.bema, [ux, uz] = c.subida, A = c.area;
+  Object.assign(PNYX_I, { cfg: c, bx, bz, ux, uz, vx: uz, vz: -ux, uw: -c.terraco.profundidade, R2: Math.pow(Math.hypot(A.u0 + A.a * 1.2, A.b * 1.2) + 2, 2) });
+}
+export function pnyxUV(x, z) { const P = PNYX_I, dx = x - P.bx, dz = z - P.bz; return [dx * P.ux + dz * P.uz, dx * P.vx + dz * P.vz]; }
+// 0..1: quanto o relevo da Pnyx manda naquele ponto (1 = dentro da área trabalhada)
+export function pnyxMasc(x, z) {
+  const P = PNYX_I; if (!P.cfg) return 0;
+  const dx = x - P.bx, dz = z - P.bz; if (dx * dx + dz * dz > P.R2) return 0;
+  const [u, v] = pnyxUV(x, z), A = P.cfg.area, ac = P.cfg.acesso, m = 1 - smooth(0.7, 1.2, Math.hypot((u - A.u0) / A.a, v / A.b)); if (m <= 0) return 0;
+  const g = 1 - smooth(ac.largura / 2, ac.largura / 2 + 1.6, Math.abs(v - ac.v)), w = 2 + (ac.rampa - 2) * g;
+  return m * smooth(P.uw - w, P.uw, u);
+}
+function pnyxAlt(u, v) {   // altura de projeto: terraço plano, depois a encosta sobe e achata; as laterais sobem (superfície côncava)
+  const c = PNYX_I.cfg, s = Math.min(Math.max(u, 0), 26);
+  return c.nivel + c.declive * s + c.curvatura * s * s + c.concavidade * v * v * smooth(0, 8, u);
+}
 // altura de jogo (sem o canal do rio)
 export function Hg(x, z) {
   let h = 0;
@@ -98,6 +121,7 @@ export function Hg(x, z) {
   for (let i = 0; i < H.length; i++) { const v = hillH(H[i], x, z); if (v > h) h = v; }
   const r = rampNearest(x, z);
   if (r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
+  if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }
   return h;
 }
 export function riverDist(x, z) {
