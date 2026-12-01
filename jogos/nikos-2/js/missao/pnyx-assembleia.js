@@ -11,9 +11,10 @@ import { dlg, sequencia, aviso, fecharDialogo } from '../ui/dialogo.js';
 import { prender, soltar } from './missao.js';
 import { feito, marcarFeito, desmarcarFeito } from '../sistemas/descobertas.js';
 import { SICILIA } from './pnyx-sicilia.js';
+import { TRIGO, PONTE } from './pnyx-debates.js';
 
 export const ASSEMBLEIA = { ms: 1, ativa: false, debate: null, contagem: null, escolha: null };   // ms: fator de tempo (os testes aceleram)
-export const DEBATES = [SICILIA];                  // os debates de abastecimento e de obras públicas entram em pnyx-debates.js
+export const DEBATES = [SICILIA, TRIGO, PONTE];   // a Sicília é a narrativa principal; trigo e ponte são simulações (pnyx-debates.js)
 let salvo = null, semente = 415;
 const rnd = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
 const esperar = ms => new Promise(r => setTimeout(r, ms * ASSEMBLEIA.ms));
@@ -26,7 +27,7 @@ export function abrirMenu() {
   if (ASSEMBLEIA.ativa) return;
   if (DEBATES.length === 1) return entrar(DEBATES[0]);
   prender(PNYX.bema.x, PNYX.bema.z, 1.8);
-  dlg('Pnyx · assembleia', 'Qual reunião Nikos vai acompanhar?', '<p>A assembleia se reúne muitas vezes por ano, e cada dia tem um assunto. Escolha uma reunião. Pode voltar depois e acompanhar outra.</p>',
+  dlg('Pnyx · assembleia', 'Qual reunião Nikos vai acompanhar?', '<p>A assembleia se reúne muitas vezes por ano, e cada dia tem um assunto. Escolha uma reunião. Pode voltar depois e acompanhar outra.</p>' + DEBATES.map(d => '<p><b>' + (d.principal ? '★ ' : '') + d.nome + '</b> <i>(' + (d.tipo === 'historico' ? 'fato histórico' : 'simulação') + ')</i>: ' + d.resumo + '</p>').join(''),
     [...DEBATES.map(d => ({ t: (d.principal ? '★ ' : '') + d.nome + (feito('assembleia_' + d.id) ? ' ✓' : ''), main: !!d.principal, f: () => entrar(d) })), { t: 'Voltar a passear', ghost: true, f: soltar }]);
 }
 

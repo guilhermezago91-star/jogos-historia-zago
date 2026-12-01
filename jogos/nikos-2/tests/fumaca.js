@@ -374,8 +374,10 @@ export async function rodar() {
     ok('Assembleia: o cartão da bema avisa "Ler sobre: A bema" e a ação é "Assistir à assembleia"', /A bema/.test($('acao').textContent) && ACOES.bema && ACOES.bema().l === 'Assistir à assembleia', $('acao').textContent);
     N().interagir(); await sleep(10);
     for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); }
-    ok('Assembleia: o cartão leva ao botão "Assistir à assembleia" (um só debate disponível neste lote: vai direto)', !!bt('Assistir à assembleia') && DEBATES.length >= 1);
+    ok('Assembleia: o cartão leva ao botão "Assistir à assembleia" (com o menu dos debates)', !!bt('Assistir à assembleia') && DEBATES.length >= 1);
     bt('Assistir à assembleia').click(); await sleep(20);
+    ok('Assembleia: o menu oferece três reuniões (a Sicília é a principal, com ★) e nenhuma é marcada como certa', DEBATES.length === 3 && !!bt('★ A expedição à Sicília') && !!bt('O trigo para o pão') && !!bt('A ponte do Erídano') && /simulação/.test($('dTxt').textContent) && /fato histórico/.test($('dTxt').textContent), [...$('dBtns').querySelectorAll('button')].map(b => b.textContent));
+    bt('A expedição à Sicília').click(); await sleep(20);
     ok('Assembleia: Nikos vai para a vaga da multidão, de frente para a bema, preso e com o quadro aberto', P.locked && !$('dlg').hidden && ASSEMBLEIA.ativa && Math.hypot(P.x - POVO.vaga[0], P.z - POVO.vaga[1]) < .01 && /A assembleia está lotada/.test($('dWho').textContent), [P.x, P.z]);
     // passo a passo: oradores certos aparecem; a clepsidra não é apresentada como controle habitual
     const textos = [], falas = []; let guard = 0;
@@ -396,11 +398,38 @@ export async function rodar() {
     // revisitar: de novo, votando a favor desta vez; o último voto vale
     N().simular(3); N().interagir(); await sleep(10);
     for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); }
-    bt('Assistir à assembleia').click(); await sleep(20); guard = 0; while (!bt('Pela guerra') && guard++ < 14) { principal(); await sleep(5); }
+    bt('Assistir à assembleia').click(); await sleep(20); bt('A expedição à Sicília').click(); await sleep(20); guard = 0; while (!bt('Pela guerra') && guard++ < 14) { principal(); await sleep(5); }
     bt('Pela guerra').click(); await ate(() => /Resultado/.test($('dRole').textContent)); const rez2 = $('dTxt').textContent;
     ok('Assembleia: dá para revisitar; o novo voto substitui o anterior ("Nikos votou com a maioria")', /votou com a maioria/.test(rez2) && Dsc.feito('voto_sicilia_guerra') && !Dsc.feito('voto_sicilia_paz'));
     for (let i = 0; i < 3 && !bt('Voltar à colina'); i++) { principal(); await sleep(5); } if (bt('Voltar à colina')) bt('Voltar à colina').click(); await sleep(20);
     ok('Assembleia: encerrada de novo, sem travar (controles liberados)', !P.locked && $('dlg').hidden);
+    ASSEMBLEIA.ms = 1; Dsc.importarDescobertas(null); Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
+  // ---------- Pnyx I (D-053, lote 4): debates sobre o trigo e a ponte (simulações), mesma mecânica ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const Dsc = await import('../js/sistemas/descobertas.js'), { ASSEMBLEIA } = await import('../js/missao/pnyx-assembleia.js'), { POVO } = await import('../js/mundo/pnyx-povo.js'), { CARTOES } = await import('../js/missao/agora-lugares.js'), { ACOES } = await import('../js/missao/agora-atividades.js');
+    Dsc.importarDescobertas(null); ASSEMBLEIA.ms = .002;
+    const ate = async (f, ms = 8000) => { for (let t = 0; t < ms && !f(); t += 10) await sleep(10); return f(); };
+    const botoes = () => [...$('dBtns').querySelectorAll('button')], bt = txt => botoes().find(b => b.textContent.includes(txt)), cb = CARTOES.find(c => c.id === 'bema');
+    const abrir = async nome => { P.x = cb.x; P.z = cb.z; P.y = C.groundY(P.x, P.z); N().simular(3); N().interagir(); await sleep(10); for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); } bt('Assistir à assembleia').click(); await sleep(15); bt(nome).click(); await sleep(15); };
+    const percorrer = async () => { const textos = [], quem = []; let g = 0; while (botoes().length < 2 && g++ < 14) { textos.push($('dTxt').textContent); quem.push(POVO.ativo); principal(); await sleep(5); } return { textos: textos.join(' '), quem }; };
+    for (const [nome, id, esperados, opA, opB] of [['O trigo para o pão', 'trigo', /pão|trigo|mar Negro/, 'A cidade compra e guarda trigo', 'Incentivar os comerciantes'], ['A ponte do Erídano', 'ponte', /ponte|Erídano|Panateneias/, 'Reformar a ponte inteira', 'Só os reparos indispensáveis']]) {
+      await abrir(nome); const abriu = P.locked && ASSEMBLEIA.ativa && ASSEMBLEIA.debate === id;
+      const { textos, quem } = await percorrer();
+      ok('Debate ' + id + ': abre numa assembleia comum (não a da Sicília), avisa que é simulação, ouve dois oradores e não usa relógio de água', abriu && /simulação/.test(textos) && esperados.test(textos) && /outro dia/.test(textos) && quem.includes('orador1') && quem.includes('orador2') && !/relógio de água|clepsidra/i.test(textos), quem);
+      ok('Debate ' + id + ': duas opções de voto, sem "certa" nem "errada"', !!bt(opA) && !!bt(opB) && !botoes().some(b => /certa|errada/i.test(b.textContent)), botoes().map(b => b.textContent));
+      bt(opB).click(); await ate(() => /Resultado/.test($('dRole').textContent)); const cont = ASSEMBLEIA.contagem, rez = $('dTxt').textContent;
+      ok('Debate ' + id + ': a multidão vota; o resultado é da maioria e nada diz que alguém acertou ou errou', cont[0] > 0 && cont[1] > 0 && /venceu/.test(rez) && /Nikos votou com a (maioria|minoria)/.test(rez) && !/Isso mesmo|Não foi assim|resposta certa/i.test(rez) && Math.abs(cont[0] + cont[1] - POVO.n) < POVO.n * .1, cont);
+      ok('Debate ' + id + ': voto registrado, reunião acompanhada, e a Sicília (Zeus) NÃO é destravada por ele', Dsc.feito('voto_' + id + '_' + (id === 'trigo' ? 'incentivar' : 'reparos')) && Dsc.feito('assembleia_' + id) && !Dsc.feito('assembleia') && !ACOES.zeus());
+      for (let i = 0; i < 3 && !bt('Voltar à colina'); i++) { principal(); await sleep(5); } bt('Voltar à colina').click(); await sleep(20);
+      ok('Debate ' + id + ': ao terminar, Nikos volta ao ponto de partida, controles liberados e mãos baixadas', !P.locked && $('dlg').hidden && !ASSEMBLEIA.ativa && Math.hypot(P.x - cb.x, P.z - cb.z) < .01 && POVO.cidadaos.every(p => p.target === 0) && POVO.ativo === 'geral');
+    }
+    // depois dos alternativos, a Sicília continua disponível e destrava Zeus
+    await abrir('A expedição à Sicília'); let g2 = 0; while (!bt('Pela guerra') && g2++ < 14) { principal(); await sleep(5); } bt('Pela guerra').click(); await ate(() => /Resultado/.test($('dRole').textContent));
+    ok('Assembleia: depois dos debates alternativos, a Sicília continua na narrativa principal e destrava a oferenda a Zeus', Dsc.feito('assembleia') && !!ACOES.zeus() && Dsc.feito('assembleia_trigo') && Dsc.feito('assembleia_ponte') && Dsc.feito('assembleia_sicilia'));
+    for (let i = 0; i < 4 && !bt('Voltar à colina'); i++) { principal(); await sleep(5); } if (bt('Voltar à colina')) bt('Voltar à colina').click(); await sleep(20);
     ASSEMBLEIA.ms = 1; Dsc.importarDescobertas(null); Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
