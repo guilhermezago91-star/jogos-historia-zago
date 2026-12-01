@@ -17,7 +17,7 @@ const PECA = 'gregos/classical-pottery-set.glb';
 const POS = { dx: 5, dz: -4 };   // deslocamento a partir do lugar "workshops" (-145, -44) → centro em (-140, -48)
 const ROT = -Math.PI / 2;        // local +x → mundo +z; local +z → mundo -x
 
-export const CERAMICO = { x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null, telhado: null, detalhes: [] };
+export const CERAMICO = { vasoFeito: null, x: 0, z: 0, g: null, mestre: null, pintor: null, roda: null, argila: null, fogo: null, frente: [0, 0], vasos: null, telhado: null, detalhes: [] };
 const OFICINA_LONGE = 90, OFICINA_DETALHE = 30;   // u: a oficina some inteira / somem vasos, torno e argila (de lá, poucos pixels)
 
 // mundo ← local da oficina
@@ -71,6 +71,9 @@ export function construirCeramico(scene) {
   B.box(0, 1.16, -2.1, 3, .08, .5, 0, MADEIRA); B.box(0, .56, -2.1, 3, .08, .5, 0, MADEIRA);
   B.parte(new THREE.SphereGeometry(.6, 10, 8), 0x8a5a3c, 2, .12, 1.6, { sy: .45 });
   for (let i = 0; i < 6; i++) B.box(5.2 + (i % 3) * .15, .02 + Math.floor(i / 3) * .13, 1.6, .12, .12, 1.2, .1 * i, MADEIRA);
+  // pés da prateleira e bancos do mestre e do menino (antes ficavam no ar)
+  for (const x of [-1.42, 1.42]) B.box(x, 0, -2.1, .08, 1.16, .4, 0, MADEIRA);
+  B.box(-1.2, 0, 1.05, .5, .5, .4, 0, MADEIRA); B.box(1.4, 0, .6, .4, .4, .4, 0, MADEIRA);
   g.add(B.mesh());
 
   // o torno gira com a argila em cima; o fogo do forno tremula

@@ -229,6 +229,8 @@ export async function rodar() {
       ok('Cerâmico: a pé pela rua das Oficinas até a frente da oficina (câmera sem entrar em parede)', r1.ok && r2.ok, [r1, r2]); }
 
     // a atividade do vaso, só pelo teclado/botões: Enter na frente da oficina, cinco passos, pagamento
+    const Dsc0 = await import('../js/sistemas/descobertas.js'); Dsc0.importarDescobertas(null); (await import('../js/missao/oficina.js')).rearmarOficina();   // rodar o teste duas vezes na mesma página (D-049)
+    const obolosAntes = Dsc0.obolos();
     P.x = CERAMICO.frente[0]; P.z = CERAMICO.frente[1]; N().simular(3);
     ok('Cerâmico: aviso "Fazer um vaso com o mestre" perto da oficina', /vaso/.test($('acao').textContent), $('acao').textContent);
     N().interagir(); await sleep(20);
@@ -242,8 +244,12 @@ export async function rodar() {
     ok('Cerâmico: pintura → explicação das figuras vermelhas', /figuras vermelhas/i.test($('dTxt').textContent) && /4 de 5/.test($('dRole').textContent)); principal();
     ok('Cerâmico: pergunta do forno (5 de 5)', /5 de 5/.test($('dRole').textContent) && /Queimar/.test($('dWho').textContent));
     botao('Usa dois fornos').click(); ok('Cerâmico: resposta errada mostra a resposta certa', /Fecha a entrada de ar/.test($('dTxt').textContent) && /Não foi assim/.test($('dTxt').textContent)); principal();
-    ok('Cerâmico: o mestre paga 3 óbolos', /3 óbolos/.test($('dTxt').textContent)); principal();
-    ok('Cerâmico: terminou: Nikos solto, vaso no torno, nova mensagem de interação', !P.locked && $('dlg').hidden && !CERAMICO.argila.visible && (N().simular(3), /Ver o seu vaso/.test($('acao').textContent)), $('acao').textContent);
+    ok('Cerâmico: o mestre paga 3 óbolos, e eles entram na bolsa', /3 óbolos/.test($('dTxt').textContent) && Dsc0.obolos() === obolosAntes + 3 && Dsc0.feito('vaso'), [obolosAntes, Dsc0.obolos()]); principal();
+    for (let i = 0; i < 100 && !CERAMICO.vasoFeito; i++) await sleep(50);
+    { const v = CERAMICO.vasoFeito, [wx, wz] = v ? [v.position.x, v.position.z] : [0, 0];
+      ok('Cerâmico: o vaso feito (hídria) está na prateleira, no lugar livre do andar de cima', !!v && Math.abs(wx - 1.25) < .01 && Math.abs(wz + 2.1) < .01 && Math.abs(v.position.y - 1.24) < .01 && CERAMICO.detalhes.includes(v), v && v.position.toArray()); }
+    ok('Cerâmico: terminou: Nikos solto, argila usada, nova mensagem de interação', !P.locked && $('dlg').hidden && !CERAMICO.argila.visible && (N().simular(3), /Ver o seu vaso na prateleira/.test($('acao').textContent)), $('acao').textContent);
+    { const O = await import('../js/missao/oficina.js'), antes = Dsc0.obolos(); O.rearmarOficina(); ok('Cerâmico: rearmar devolve a argila e tira o vaso da prateleira', CERAMICO.argila.visible && !CERAMICO.vasoFeito && Dsc0.obolos() === antes); }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 

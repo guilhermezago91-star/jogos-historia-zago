@@ -29,6 +29,8 @@ export function comprar(item, preco) {
   if (comprou(item)) return 'ja'; if (DESC.obolos < preco) return 'falta';
   DESC.obolos -= preco; DESC.comprado[item] = true; mudou(); return 'ok';
 }
+// recompensa em óbolos (a oficina do Cerâmico paga o vaso)
+export function receber(n) { DESC.obolos += n; mudou(); return DESC.obolos; }
 export const produtos = () => Object.keys(DESC.comprado);
 
 export function exportarDescobertas() { return { lugares: [...DESC.lugares], conversas: [...DESC.conversas], perguntas: { ...DESC.perguntas }, feitos: [...DESC.feitos], obolos: DESC.obolos, comprado: { ...DESC.comprado } }; }
