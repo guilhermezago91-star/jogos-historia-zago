@@ -7,7 +7,7 @@ import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLB, colocarPeca, criarKit, instanciarKit, matriz, fundirMalhas } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
-import { registrarNpc } from '../personagens/npcs.js';
+import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
 
@@ -43,15 +43,7 @@ export function atualizarCeramico() {
   const det = d < OFICINA_DETALHE;
   for (const o of CERAMICO.detalhes) if (o.visible !== det) o.visible = det;
   // corpos animados vêm com frustumCulled = false (seriam desenhados mesmo fora da tela): na oficina, com uma esfera folgada, podem ser cortados
-  for (const f of [CERAMICO.mestre, CERAMICO.pintor]) if (f && f.man && !f.cortavel) {
-    f.g.traverse(o => {
-      if (!o.isSkinnedMesh) return;
-      const geo = o.geometry;   // pode ser a mesma de outros corpos: a folga é aplicada uma vez só (quem não corta não é afetado)
-      if (!geo.userData.esferaFolgada) { if (!geo.boundingSphere) geo.computeBoundingSphere(); geo.boundingSphere.radius *= 1.6; geo.userData.esferaFolgada = true; }
-      o.frustumCulled = true;
-    });
-    f.cortavel = true;
-  }
+  for (const f of [CERAMICO.mestre, CERAMICO.pintor]) permitirCorte(f);
   const t = CERAMICO.telhado; if (!t) return;
   const [lx, lz] = local(P.x, P.z), embaixo = Math.abs(lx) < 3.6 && Math.abs(lz) < 2.6;
   const mt = t.material, alvo = embaixo ? .25 : 1;

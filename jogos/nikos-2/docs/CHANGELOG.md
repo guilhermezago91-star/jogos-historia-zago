@@ -111,3 +111,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/cidade.js`: onde o Erídano cruza a muralha, vão com verga por cima da água (antes a água entrava na pedra); colisão inalterada.
 - Testes: `tests/fumaca.js` de 125 para 128 (muralha sem furos fora dos portões; Porta Sagrada atravessável; rio sob o arco com a colisão contínua).
 - Documentação: D-037, TESTES, ARQUITETURA, HANDOFF-CERAMICO, CLAUDE.md, AGENTS.md, HANDOFF-FASE-05.
+
+## 2.0-modular — Ágora (Fase 6.1) (30/11/2026, branch `nikos-2-modular`)
+
+- `js/mundo/agora.js` (novo): estoas (modelo do 0 A.D.), Hefesteion, Tholos, Bouleutério, Heliaia, fonte, altares, Epônimos, Tiranicidas, marco, ostracismo e as pessoas dos prédios; `js/mundo/cidade.js` pula esses lotes (`MONTADAS_FORA`); `js/main.js` constrói e atualiza o módulo.
+- `js/personagens/npcs.js`: `permitirCorte` (corte fora da tela dos corpos animados), tirado do Cerâmico; `js/mundo/ceramico.js` passa a usá-lo (mesmo efeito).
+- Testes: `tests/fumaca.js` de 128 para 148 (20 da Ágora); `tests/custo.js` ganha 8 poses na ágora.
+- Documentação: D-038, D-039, TESTES, ARQUITETURA, ASSETS, ROADMAP, CLAUDE.md, AGENTS.md, HANDOFF-AGORA; capturas em `docs/img/agora/`.

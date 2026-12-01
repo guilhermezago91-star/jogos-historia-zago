@@ -23,11 +23,12 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição (somem dentro do Partenon) | planta, cidade, colisao |
 | `js/mundo/acropole.js` | oliveira sagrada cercada; interior do Partenon com a Atena Pártenos (GLB escaneado sob demanda), luz de lamparinas | planta, cidade, colisao, geometria, assets, cena, figura |
 | `js/mundo/ceramico.js` | Cerâmico: oficina de cerâmica (torno, forno, vasos, mestre e menino), Dípilo como portão de pátio (`DIPILO`, medidas em `gates.dipylon.court`), casas das fachadas da praça das Oficinas | planta, colisao, geometria, assets, figura, npcs, estado |
+| `js/mundo/agora.js` | Ágora: 4 estoas (0 A.D., instanciadas), Hefesteion, Tholos, Bouleutério, Heliaia, fonte, altares, Epônimos, Tiranicidas, marco, ostracismo; pessoas dos prédios por distância e pela tela (`AGORA`, `atualizarAgora`) | planta, cidade, colisao, geometria, assets, figura, npcs, cena, estado |
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
 | `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
 | `js/personagens/animado.js` | troca o corpo das pessoas por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), aos poucos; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
-| `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)` | estado, colisao, figura |
+| `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)`; `permitirCorte` (corpo animado cortado fora da tela) | estado, colisao, figura |
 | `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco | — |
 | `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`), câmera parada (`fixar`) | estado, planta, colisao, entrada |
 | `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta | estado, colisao, figura, entrada, camera |
@@ -45,7 +46,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (128 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (148 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
@@ -65,6 +66,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | deuses do livro | `missao/deuses.js` |
 | interior do Partenon, oliveira sagrada | `mundo/acropole.js` |
 | barracas do mercado | `mundo/mercado.js` |
+| prédios e monumentos da ágora (posição vem da Planta C; medidas e peças em `agora.js`), estoas, pessoas dos prédios, distância em que aparecem (`PERTO_PESSOAS`) | `mundo/agora.js` (e `MONTADAS_FORA` em `mundo/cidade.js` para um lote novo) |
 | nova missão | novo arquivo em `missao/` no formato de `atena.js`, somado à lista de `capitulo1.js` (ou de um novo capítulo) |
 | visual dos quadros | `css/jogo.css` |
 | perfis de voz (tom e velocidade por falante) | `ui/voz.js` (`PERFIL`, `tipoDe`) |
@@ -86,6 +88,6 @@ Usa `__nikos2.simular(n)` (lógica quadro a quadro), então funciona mesmo com a
 
 ## Migração
 
-Migrado: estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, **capítulo 1 inteiro** (Héstia, Atena com o interior do Partenon e o olival, Hermes com hermas e mercado, desafio final), Livro dos Deuses, "Mostrar o caminho".
+Migrado: **Ágora (Fase 6.1)**, **Cerâmico (Fase 6.2)**, estrutura, cena e luz, loop, Planta C (mundo inteiro do map-lab), colisões, Nikos, teclado, câmera automática, mouse opcional, rótulos, minimapa, Casa de Nikos, avô, interação, diálogos, perguntas, minijogo do fogo, motor de missão, salvamento, **capítulo 1 inteiro** (Héstia, Atena com o interior do Partenon e o olival, Hermes com hermas e mercado, desafio final), Livro dos Deuses, "Mostrar o caminho".
 
-Falta migrar (do `index.html`): demais regiões, lugares, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.
+Falta migrar (do `index.html`): demais regiões, cartões e conversas dos lugares (inclusive os da ágora e do Cerâmico), roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.

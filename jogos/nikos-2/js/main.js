@@ -10,6 +10,7 @@ import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/a
 import { construirMercado } from './mundo/mercado.js';
 import { construirHermas } from './mundo/hermas.js';
 import { construirCeramico, atualizarCeramico } from './mundo/ceramico.js';
+import { construirAgora, atualizarAgora } from './mundo/agora.js';
 import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
 import * as colisao from './mundo/colisao.js';
 import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
@@ -45,6 +46,7 @@ function atualizar(dt, t) {
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
   atualizarCeramico();
+  atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
@@ -103,6 +105,7 @@ async function iniciar() {
   construirMercado(scene);
   construirHermas(scene);
   construirCeramico(scene);
+  construirAgora(scene);
   construirRotulos(scene);
   criarNikos(scene);
   construirMinimapa();

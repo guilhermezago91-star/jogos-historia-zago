@@ -228,6 +228,104 @@ export async function rodar() {
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
+  // ---------- Ágora (Fase 6.1): prédios, monumentos, pessoas, circulação ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const { AGORA } = await import('../js/mundo/agora.js'), { MERCADO } = await import('../js/mundo/mercado.js');
+    const { LOC, D, Hg: Hh } = await import('../js/mundo/planta.js'), { OCLUSORES } = await import('../js/mundo/colisao.js'), { pointInPoly } = await import('../js/util.js');
+    const pre = AGORA.predios, sol = (x, z) => C.solidHit(x, z, .01);
+    const ESTOAS = ['royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa'];
+    ok('Ágora: prédios e monumentos montados (Hefesteion, Tholos, Bouleutério, Heliaia, Fonte, 4 estoas, 2 altares, Epônimos, Tiranicidas, marco)',
+      ['hephaestus', 'tolos', 'bouleuterio', 'heliaia', 'fountain', ...ESTOAS, 'altar', 'zeus_altar', 'eponymous', 'tyrannicides', 'horos'].every(k => pre[k]), Object.keys(pre));
+    ok('Ágora: estoas do 0 A.D. instanciadas (um conjunto por estoa, blocos provisórios escondidos)', AGORA.estoasGLB && AGORA.conjuntosEstoa.length === 4 && AGORA.conjuntosEstoa.every(c => c.ims.length >= 4), [AGORA.estoasGLB, AGORA.conjuntosEstoa.length]);
+    // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
+    const furos = [];
+    for (const k of ['hephaestus', ...ESTOAS, 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
+      const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
+    }
+    ok('Ágora: Hefesteion, estoas, fonte, altares e monumentos bloqueiam em todo o lote', furos.length === 0, furos.slice(0, 6));
+    // Tholos: parede inteira (menos a porta), porta e interior livres, mesa bloqueia
+    const Wt = (e, lx, lz) => [LOC[e.id].x + lx * Math.cos(e.ry) + lz * Math.sin(e.ry), LOC[e.id].z - lx * Math.sin(e.ry) + lz * Math.cos(e.ry)];
+    const eT = { id: 'tholos', ry: AGORA.entradas.tolos.ry }, RT = AGORA.entradas.tolos.R;
+    { const furosT = []; for (let a = .45; a < Math.PI * 2 - .45; a += .05) if (C.canStand(...Wt(eT, Math.sin(a) * RT, Math.cos(a) * RT))) furosT.push(+a.toFixed(2));
+      ok('Tholos: a parede bloqueia em volta toda; a porta e o interior ficam livres; a mesa e a prateleira bloqueiam', furosT.length === 0 && C.canStand(...AGORA.entradas.tolos.porta) && C.canStand(...AGORA.entradas.tolos.dentro) && !C.canStand(...Wt(eT, 0, -.5)) && !C.canStand(...Wt(eT, 0, -5.0)), furosT); }
+    // bouleutério e heliaia: paredes e móveis bloqueiam, entradas livres
+    { const B = AGORA.entradas.bouleuterio, H = AGORA.entradas.heliaia, eB = { id: 'bouleuterion', ry: B.ry }, eH = { id: 'heliaia', ry: H.ry };
+      ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
+      ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 0, -2)), [H.porta, H.dentro]); }
+    // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
+    {
+      const frente = e => { const E = AGORA.estoas.find(q => q.id === e); return [E.x + Math.sin(E.ry) * (E.prof / 2 + 2), E.z + Math.cos(E.ry) * (E.prof / 2 + 2)]; };
+      const alvos = { tholos: AGORA.entradas.tolos.dentro, bouleuterio: AGORA.entradas.bouleuterio.dentro, heliaia: AGORA.entradas.heliaia.dentro, fonte: AGORA.entradas.fonte.fora,
+        hermas: [LOC.herms.x, LOC.herms.z + 3], altar: [LOC.altar.x, LOC.altar.z + 4], tiranicidas: [LOC.tyrannicides.x, LOC.tyrannicides.z + 3], epônimos: [LOC.eponymous.x + 3.5, LOC.eponymous.z], marco: [LOC.horos.x, LOC.horos.z - 2], zeus: [pre.zeus_altar.x + 3, pre.zeus_altar.z],
+        ...Object.fromEntries(ESTOAS.map(e => [e, frente(e)])), ...Object.fromEntries(Object.entries(MERCADO).map(([k, v]) => ['barraca ' + k, v.frente])) };
+      const X0 = -125, Z0 = -90, W = 160, H2 = 150, d = new Int16Array(W * H2).fill(-1), q = [[Math.round(LOC.agora.x - X0), Math.round(LOC.agora.z - Z0)]]; d[q[0][1] * W + q[0][0]] = 0;
+      for (let i = 0; i < q.length; i++) { const [a, b] = q[i]; for (const [da, db] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const na = a + da, nb = b + db; if (na < 0 || nb < 0 || na >= W || nb >= H2 || d[nb * W + na] >= 0 || !C.canStand(X0 + na, Z0 + nb)) continue; d[nb * W + na] = d[b * W + a] + 1; q.push([na, nb]); } }
+      const longe = [], inacessiveis = [];
+      for (const [nome, [x, z]] of Object.entries(alvos)) {
+        let melhor = -1; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const v = d[(Math.round(z - Z0) + b) * W + Math.round(x - X0) + a]; if (v >= 0 && (melhor < 0 || v < melhor)) melhor = v; }
+        if (melhor < 0) inacessiveis.push(nome); else if (melhor > 200) longe.push([nome, melhor]);
+      }
+      ok('Ágora: do centro da praça dá para chegar andando a cada prédio, monumento, barraca e às hermas (sem bolsões)', inacessiveis.length === 0 && longe.length === 0, { inacessiveis, longe });
+    }
+    // nenhum prédio sobre outro, sobre a praça central ou sobre um quarteirão
+    {
+      const ks = Object.keys(pre), sobre = [];
+      for (let i = 0; i < ks.length; i++) for (let j = i + 1; j < ks.length; j++) { const a = pre[ks[i]], b = pre[ks[j]]; if (Math.abs(a.x - b.x) < (a.w + b.w) / 2 - .05 && Math.abs(a.z - b.z) < (a.d + b.d) / 2 - .05) sobre.push([ks[i], ks[j]]); }
+      const c = LOC.agora, praca = ks.filter(k => Math.abs(pre[k].x - c.x) < pre[k].w / 2 + 14 && Math.abs(pre[k].z - c.z) < pre[k].d / 2 + 14);
+      const emQuarteirao = ks.filter(k => { const b = pre[k]; return D.urban_blocks.some(u => [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].some(([sx, sz]) => pointInPoly(b.x + sx * b.w / 2, b.z + sz * b.d / 2, u.polygon))); });
+      ok('Ágora: nenhum prédio sobre outro, sobre a praça central (14 u livres do centro) ou sobre um quarteirão', sobre.length === 0 && praca.length === 0 && emQuarteirao.length === 0, { sobre, praca, emQuarteirao });
+    }
+    // nada flutua nem está enterrado: de baixo do chão, o primeiro raio encontra pedra encostada no chão; de cima, a pedra passa de 1 u do chão
+    {
+      const rc = new THREE.Raycaster(), alvo = OCLUSORES.filter(o => o.visible), V = THREE.Vector3, pts = [], falhas = [];
+      for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : .7; for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + sz * (b.d / 2 - ins)]); }
+      for (const a of [1.5, 3.1, 4.7]) pts.push(['tolos', ...Wt(eT, Math.sin(a) * 5.0, Math.cos(a) * 5.0)]);
+      for (const [k, x, z] of pts) {
+        const g = Hh(x, z);
+        rc.set(new V(x, g - 6, z), new V(0, 1, 0)); rc.far = 40; const baixo = rc.intersectObjects(alvo, false)[0];
+        rc.set(new V(x, g + 40, z), new V(0, -1, 0)); rc.far = 80; const cima = rc.intersectObjects(alvo, false)[0];
+        if (!baixo || baixo.point.y > g + .3) falhas.push([k, 'flutua', +x.toFixed(1), +z.toFixed(1), baixo && +(baixo.point.y - g).toFixed(2)]);
+        else if (!cima || cima.point.y < g + 1) falhas.push([k, 'enterrado', +x.toFixed(1), +z.toFixed(1), cima && +(cima.point.y - g).toFixed(2)]);
+      }
+      ok('Ágora: nenhum prédio flutua nem fica enterrado (raios por baixo e por cima nos cantos)', falhas.length === 0, falhas.slice(0, 6));
+    }
+    // a pé pelas portas, com a câmera vigiada, em terceira e em primeira pessoa
+    const rotaA = (pontos) => { const r = []; P.x = pontos[0][0]; P.z = pontos[0][1]; N().CAM.snap = true; N().simular(5); for (const [x, z] of pontos.slice(1)) r.push(andarAte(x, z, .7, cam).ok); return r; };
+    const eB2 = { id: 'bouleuterion', ry: AGORA.entradas.bouleuterio.ry }, eH2 = { id: 'heliaia', ry: AGORA.entradas.heliaia.ry }, ent = AGORA.entradas;
+    for (const primeira of [false, true]) {
+      N().CAM.first = primeira; const rot = primeira ? ' (primeira pessoa)' : '';
+      const rT = rotaA([ent.tolos.fora, ent.tolos.porta, ent.tolos.dentro, Wt(eT, 3.2, 1.8), ent.tolos.porta, ent.tolos.fora]);
+      ok('Tholos: a pé pela porta, dentro e de volta' + rot + ' (câmera vigiada)', rT.every(Boolean), rT);
+      const rB = rotaA([ent.bouleuterio.fora, ent.bouleuterio.dentro, Wt(eB2, -4.5, 2.6), ent.bouleuterio.dentro, ent.bouleuterio.fora]);
+      ok('Bouleutério: a pé pela frente aberta, na sala e de volta' + rot + ' (câmera vigiada)', rB.every(Boolean), rB);
+      const rH = rotaA([ent.heliaia.fora, ent.heliaia.porta, ent.heliaia.dentro, Wt(eH2, 0, -2), ent.heliaia.porta, ent.heliaia.fora]);
+      ok('Heliaia: a pé pela porta, pelo corredor dos bancos e de volta' + rot + ' (câmera vigiada)', rH.every(Boolean), rH);
+    }
+    N().CAM.first = false;
+    // telhados translúcidos só com Nikos embaixo
+    { const tl = id => AGORA.telhados.find(t => t.id === id).mesh.material.opacity;
+      P.x = ent.tolos.dentro[0]; P.z = ent.tolos.dentro[1]; N().simular(25); const t1 = tl('tolos');
+      P.x = ent.bouleuterio.dentro[0]; P.z = ent.bouleuterio.dentro[1]; N().simular(25); const b1 = tl('bouleuterio'), t2 = tl('tolos');
+      P.x = ent.bouleuterio.fora[0]; P.z = ent.bouleuterio.fora[1]; N().simular(25); const b2 = tl('bouleuterio');
+      ok('Ágora: telhado do Tholos e do Bouleutério ficam translúcidos só com Nikos embaixo', t1 < .5 && b1 < .5 && t2 === 1 && b2 === 1, [t1, b1, t2, b2]); }
+    // pessoas por distância e pela tela: sentados nos prédios, somem longe; conselho, prítanes e jurados contados
+    { const [gT, gB, gH] = AGORA.grupos;
+      const sentados = g => g.figs.filter(f => f.seated).length;
+      ok('Ágora: prítanes (Tholos), Conselho (Bouleutério) e jurados (Heliaia) sentados', sentados(gT) >= 4 && sentados(gB) >= 12 && sentados(gH) >= 8, [sentados(gT), sentados(gB), sentados(gH)]);
+      P.x = ent.bouleuterio.fora[0]; P.z = ent.bouleuterio.fora[1]; P.face = -Math.PI / 2; N().CAM.snap = true; N().simular(90); const perto = gB.g.visible;
+      const an = gB.figs.filter(f => f.man), cortados = an.every(f => f.cortavel);
+      P.x += 14; P.face = Math.PI / 2; N().CAM.snap = true; N().simular(120); const deCostas = gB.g.visible;   // 14 u adiante, de costas para a sala: a câmera fica fora da esfera do prédio
+      P.x = LOC.parthenon.x; P.z = LOC.parthenon.z; N().simular(4); const longe = AGORA.grupos.some(g => g.g.visible);
+      ok('Ágora: o Conselho só aparece perto e com o prédio na tela; longe nenhum grupo é desenhado', perto && !deCostas && !longe, { perto, deCostas, longe });
+      const corpos = []; an.forEach(f => f.g.traverse(o => { if (o.isSkinnedMesh) corpos.push(o.frustumCulled); }));
+      ok('Ágora: corpos animados do Conselho cortados fora da tela (esfera folgada)', an.length > 0 && cortados && corpos.length > 0 && corpos.every(Boolean), [an.length, cortados, corpos.length]); }
+    // estátuas de bronze e pedra numa malha só cada; somem de longe
+    { const dt = AGORA.detalhes[0]; P.x = LOC.agora.x; P.z = LOC.agora.z; N().simular(3); const perto = dt.visible; P.x = LOC.agora.x + 200; N().simular(3); const longe = dt.visible;
+      ok('Ágora: estátuas fundidas em 2 malhas (bronze e pedra); aparecem só perto da ágora', dt.children.length === 2 && dt.children.every(m => m.isMesh) && perto && !longe, [dt.children.length, perto, longe]); }
+    Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // NIK-013: de frente contra a bacia redonda do pátio, Nikos desliza e passa (nas 4 direções); a parede reta continua parando
   {
     const bx = CASA.x + 0.5, bz = CASA.z + 0.1, falhas = [];

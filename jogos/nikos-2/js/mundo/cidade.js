@@ -19,7 +19,8 @@ export const STYLE = {
   heliaia: { h: 5, c: 0xcdbb93 }, horos: { h: 1.3, c: 0x8f8c84 }, demosion_sema: { h: 0.9, c: 0xc4c0b6, walkable: true }
 };
 // pegadas montadas por outro módulo (não viram caixa aqui)
-const MONTADAS_FORA = new Set(['house']);
+const MONTADAS_FORA = new Set(['house',
+  'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos']);   // Ágora: agora.js (Fase 6.1)
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
@@ -135,13 +136,8 @@ function buildStructures(scene) {
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(o => bt.box(cx + o[0] * (w / 2 + 0.5), b.lo, cz + o[1] * (d / 2 + 0.5), 0.35, st.h + (b.hi - b.lo) + 1.8, 0.35, 0, 0x7a5a30));
     if (!st.walkable) addOBB(cx, cz, w / 2, d / 2, 0, f.id);
   });
-  // Tholos (cilindro)
-  const th = LOC.tholos, tb = footprintBase(th.x, th.z, 12, 12);
-  const tm = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, (tb.hi - tb.lo) + 6, 16), new THREE.MeshLambertMaterial({ color: 0xcfa36f }));
-  tm.position.set(th.x, tb.lo + ((tb.hi - tb.lo) + 6) / 2, th.z); add(scene, tm, true);
-  const tr = new THREE.Mesh(new THREE.ConeGeometry(6.6, 2.6, 16), new THREE.MeshLambertMaterial({ color: 0xa8704a }));
-  tr.position.set(th.x, tb.hi + 7.3, th.z); scene.add(tr);
-  addCirc(th.x, th.z, 6, 'tholos'); STRUCT.tholos = { x: th.x, z: th.z, w: 12, d: 12 };
+  // Tholos: o prédio (parede, telhado, mesa) é de agora.js; aqui só fica a pegada, para as árvores e os rótulos
+  STRUCT.tholos = { x: LOC.tholos.x, z: LOC.tholos.z, w: 12, d: 12 };
   // Demosion Sema: estelas (não sólidas)
   const ds = LOC.demosion_sema;
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) bt.box(ds.x - 3.4 + i * 3.4, Hg(ds.x, ds.z), ds.z - 1.8 + j * 3.6, 0.9, 1.6, 0.5, 0, 0xd2cec4);

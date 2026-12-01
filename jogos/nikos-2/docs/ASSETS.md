@@ -43,3 +43,7 @@ Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as
 ## Cerâmico (Fase 6.2)
 
 Sem arquivo novo, lidos de `../nikos/modelos/` sem cópia: `gregos/classical-pottery-set.glb` (vasos da oficina; mesmo arquivo do original), `0ad/casas.glb` (ver abaixo; o nó `gate` de `0ad/muralha.glb` foi usado no Dípilo até a D-033 e saiu: o pátio é procedural) e `0ad/casas.glb` (nós `houseA` a `houseD`, casas das fachadas da praça das Oficinas).
+
+## Ágora (Fase 6.1)
+
+Sem arquivo novo. `0ad/agora0ad.glb`, nó `stoa` (o mesmo do original), lido de `../nikos/modelos/` sem cópia, instanciado nas quatro estoas por `mundo/agora.js` (`criarKit` + `instanciarKit`). O nó `market` do mesmo arquivo **não** é usado (as barracas continuam procedurais, `mundo/mercado.js`). Hefesteion, Tholos, Bouleutério, Heliaia, fonte e monumentos são procedurais (caixas, cilindros e a figura humana do jogo, sem GLB). Inspeção do modelo: 5 partes, 3.532 triângulos, tamanho normalizado 0,756 × 0,309 × 0,256 (comprimento × altura × fundura), colunata e quadros pintados voltados para +z, parede cega e escudo atrás.

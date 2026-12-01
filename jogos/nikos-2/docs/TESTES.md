@@ -391,3 +391,39 @@ Ambiente: painel de navegador do Claude, 1366 × 768, devicePixelRatio 1.
 - **Inspeção visual (capturas renderizadas no painel):** Porta Sagrada de fora e de dentro; quina (-190; -115); muralha entre a Porta Sagrada e o Dípilo; torre externa e muro do pátio do Dípilo de cima; cruzamento do Erídano com a muralha a oeste (antes: água entrando na pedra; depois: arco) e a leste.
 - **Custo de desenho (`tests/custo.js`):** igual ao da D-036 em todas as poses (a muralha é uma malha só).
 - **Não testado:** teclado físico de verdade nos percursos (os eventos foram gerados pelo teste), celular, FPS real.
+
+## Ágora (Fase 6.1) (30/11/2026)
+
+Ambiente: **Chrome sem janela controlado por script** (protocolo de depuração, sem instalar nada), 1366 × 768, devicePixelRatio 1, GL por software (SwiftShader). **Não é o painel do Claude dos relatórios anteriores:** as contagens de chamadas de desenho e de triângulos são comparáveis com as de antes (mesma janela, mesmo código de medida); os milissegundos não são (GL por software) e FPS real não foi medido.
+
+- **Roteiro `tests/fumaca.js`: 148 de 148** (zero erros de JavaScript; câmera: 6.138 quadros, 0 dentro de parede, 0 abaixo do chão, maior salto 1,10 por quadro). Os 128 anteriores continuam passando; 20 novos:
+  - prédios e monumentos montados (14); estoas do 0 A.D. instanciadas (4 conjuntos);
+  - Hefesteion, estoas, fonte, altares, Epônimos e Tiranicidas bloqueiam em todo o lote (grade de 0,5 u);
+  - Tholos: parede inteira bloqueia (menos a porta), porta e interior livres, mesa e prateleira bloqueiam; Bouleutério: fundo, laterais e degraus bloqueiam, frente e sala livres; Heliaia: paredes, bancos e tribunas bloqueiam, porta e corredor livres;
+  - circulação por busca em grade de 1 m, do centro da praça a 18 destinos (3 entradas, fonte, hermas, altar, Tiranicidas, Epônimos, marco, altar de Zeus, 4 estoas, 4 barracas): nenhum inacessível, nenhum a mais de 200 m;
+  - nenhum prédio sobre outro, sobre a praça central (14 u livres do centro) ou sobre um quarteirão;
+  - nada flutua nem fica enterrado (raios por baixo e por cima nos cantos de cada prédio e em três pontos da parede do Tholos);
+  - a pé pela porta do Tholos, pela frente do Bouleutério e pela porta e pelo corredor da Heliaia, ida e volta, **em terceira e em primeira pessoa** (6 percursos, câmera vigiada);
+  - telhado do Tholos e do Bouleutério translúcido só com Nikos embaixo;
+  - prítanes, Conselho e jurados sentados; o Conselho só aparece perto e com o prédio na tela (de costas para ele, some); longe nenhum grupo é desenhado; corpos animados do Conselho cortados fora da tela;
+  - estátuas fundidas em 2 malhas, só perto da ágora.
+- **Custo de desenho** (mesma janela, mesma câmera, 3 rodadas; chamadas e milhares de triângulos, antes → depois; antes = commit `6301192`):
+
+| Pose | Chamadas | Triângulos (mil) |
+|---|---|---|
+| casa, tear | 96 → 96 | 206 → 206 |
+| acrópole, sacerdotisa | 77 → 99 | 176 → 198 |
+| hermas, contador | 68 → 85 | 189 → 216 |
+| cerâmico, praça | 186 → 203 | 239 → 252 |
+| ágora, centro olhando o mercado | 82 → 94 | 187 → 216 |
+| ágora, diante do Bouleutério | 106 → 238 | 190 → 303 |
+| ágora, estoas do norte | 61 → 68 | 188 → 206 |
+| ágora, Tholos | 110 → 245 | 194 → 308 |
+| ágora, estoa sul e Heliaia | 66 → 130 | 184 → 252 |
+| ágora, fonte | 60 → 84 | 183 → 205 |
+| ágora, Hefesteion | 150 → 155 | 232 → 237 |
+| ágora, vista geral (sudeste) | 100 → 139 | 197 → 245 |
+
+  As poses fora da ágora que subiram (acrópole, hermas, cerâmico: +17 a +22) enxergam a ágora ao longe (estoas, prédios, estátuas). A primeira versão do módulo custava 353 e 370 chamadas diante do Bouleutério e no Tholos (D-039). `tests/custo.js` agora mede 8 poses na ágora.
+- **Inspeção visual (capturas renderizadas em `docs/img/agora/`):** vista aérea e de cima; a praça pelos quatro lados; Hefesteion na colina; Bouleutério, Tholos e Heliaia por dentro (terceira pessoa) e o Bouleutério em primeira pessoa; fonte; Epônimos, Tiranicidas, altar e estoa Pintada; barracas do mercado. Conferido por prancha: o lado da colunata do modelo da estoa (+z) e a orientação de cada estoa para a praça.
+- **Não testado:** teclado físico (os eventos foram gerados pelo teste), celular, FPS real em notebook da escola, noite.

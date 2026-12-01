@@ -16,7 +16,15 @@ export async function medir(rodadas = 3) {
     'hermas, contador': [cont[0], cont[1] + 3, Math.PI],
     'cerâmico, oficinas (praça)': [-147.5, -41, 2.4],
     'cerâmico, pátio do Dípilo': [-153.0, -125.4, 0.4],
-    'cerâmico, ruas das casas': [-145, -62, Math.PI / 2]
+    'cerâmico, ruas das casas': [-145, -62, Math.PI / 2],
+    'ágora, centro olhando o mercado': [-35, -22, Math.PI / 2],
+    'ágora, diante do Bouleutério': [-50, -21, -Math.PI / 2],
+    'ágora, estoas do norte': [-30, -52, Math.PI],
+    'ágora, Tholos': [-50, -7, -2.3],
+    'ágora, estoa sul e Heliaia': [-40, 4, 0.2],
+    'ágora, fonte': [1, 14, 0],
+    'ágora, Hefesteion': [-72, -38, -Math.PI / 2],
+    'ágora, vista geral (sudeste)': [-8, 8, -2.4]
   };
   const salvo = { x: P.x, z: P.z, face: P.face, locked: P.locked };
   const R = {};

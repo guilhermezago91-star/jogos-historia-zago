@@ -9,7 +9,7 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026
 | 3 | Modularização: estado, controles, câmera, loop, colisões, Planta C, interação, diálogos, motor de missão (`jogo.html` + `js/`) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada (ver [ARQUITETURA.md](ARQUITETURA.md)) |
 | 4 | Casa de Nikos e missão de Héstia como ambiente-piloto | **Concluída junto com a Fase 3** (missão jogável do começo ao fim; testes em TESTES.md) |
 | 5 | Capítulo 1 completo no protótipo: Atena, Hermes, fim do capítulo, Livro dos Deuses (motor de missões, diálogos e salvamento já separados na Fase 3) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada |
-| 6 | Migrar as demais regiões, uma por vez | Não iniciada |
+| 6 | Migrar as demais regiões, uma por vez | **Em andamento:** 6.2 Cerâmico (D-032 a D-037) e 6.1 Ágora (D-038, D-039) migrados, não publicados; as demais regiões esperam o "pode" do professor |
 | 7 | Otimizar assets; importações seletivas do 0 A.D. (candidatos na seção 7 da auditoria) | Não iniciada |
 | 8 | Testes reais em celular e notebook escolar, FPS, memória | Não iniciada |
 | 9 | Publicar a 2.0 preservando a estável | Não iniciada |
@@ -27,7 +27,7 @@ O capítulo 1 inteiro joga no protótipo: Héstia, Atena (Acrópole, interior do
 ## Próxima etapa
 
 1. Validar o capítulo 1 com o professor em aba visível (FPS real, notebook escolar), inclusive a nota nova sobre as hermas (D-027) e o "Mostrar o caminho" (NIK-017).
-2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); a Ágora (6.1) **continua pendente**.
+2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); **Fase 6.1, Ágora — feita (D-038, D-039; passagem em [HANDOFF-AGORA.md](HANDOFF-AGORA.md)).** Pendente da Ágora: cartões dos lugares, conversas, atividades e minijogos (seção 4 do HANDOFF-AGORA).
 3. Controle por toque para celular.
 4. Depois, Fase 6: regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 
