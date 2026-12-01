@@ -21,6 +21,7 @@ export function marcarRespondida(id, acertou) { if (respondida(id)) return false
 
 // atividades da ágora (agora-atividades.js): feito('jurado'), feito('zeus'), feito('assembleia' — a assembleia é na Pnyx, ainda não existe)...
 export const feito = id => DESC.feitos.has(id);
+export function desmarcarFeito(id) { if (!DESC.feitos.delete(id)) return false; mudou(); return true; }   // só para escolhas que mudam (o voto da assembleia)
 export function marcarFeito(id) { if (feito(id)) return false; DESC.feitos.add(id); mudou(); return true; }
 // bolsa: óbolos (6 óbolos = 1 dracma) e produtos comprados; cada produto só uma vez, como no original
 export const obolos = () => DESC.obolos;

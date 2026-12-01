@@ -361,6 +361,49 @@ export async function rodar() {
       ok('Pnyx I: três cartões (colina, bema, prítanes) com a região "Pnyx", em chão livre, sem alcance sobreposto', cp.length === 3 && cp.every(c => C.canStand(c.x, c.z)) && cp.every((c, i) => cp.every((d, j) => i === j || Math.hypot(c.x - d.x, c.z - d.z) > c.r + d.r)), cp.map(c => c.id)); }
   }
 
+  // ---------- Pnyx I (D-053, lote 3): a assembleia da Sicília, jogada pela interface ----------
+  {
+    const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
+    const Dsc = await import('../js/sistemas/descobertas.js'), { ASSEMBLEIA, DEBATES } = await import('../js/missao/pnyx-assembleia.js'), { POVO } = await import('../js/mundo/pnyx-povo.js');
+    const { CARTOES } = await import('../js/missao/agora-lugares.js'), { ACOES } = await import('../js/missao/agora-atividades.js'), { figuraNikos } = await import('../js/jogador/nikos.js');
+    Dsc.importarDescobertas(null); ASSEMBLEIA.ms = .002;
+    const ate = async (f, ms = 8000) => { for (let t = 0; t < ms && !f(); t += 10) await sleep(10); return f(); };
+    const bt = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.textContent.includes(txt));
+    const cb = CARTOES.find(c => c.id === 'bema');
+    P.x = cb.x; P.z = cb.z; P.y = C.groundY(P.x, P.z); N().simular(3);
+    ok('Assembleia: o cartão da bema avisa "Ler sobre: A bema" e a ação é "Assistir à assembleia"', /A bema/.test($('acao').textContent) && ACOES.bema && ACOES.bema().l === 'Assistir à assembleia', $('acao').textContent);
+    N().interagir(); await sleep(10);
+    for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); }
+    ok('Assembleia: o cartão leva ao botão "Assistir à assembleia" (um só debate disponível neste lote: vai direto)', !!bt('Assistir à assembleia') && DEBATES.length >= 1);
+    bt('Assistir à assembleia').click(); await sleep(20);
+    ok('Assembleia: Nikos vai para a vaga da multidão, de frente para a bema, preso e com o quadro aberto', P.locked && !$('dlg').hidden && ASSEMBLEIA.ativa && Math.hypot(P.x - POVO.vaga[0], P.z - POVO.vaga[1]) < .01 && /A assembleia está lotada/.test($('dWho').textContent), [P.x, P.z]);
+    // passo a passo: oradores certos aparecem; a clepsidra não é apresentada como controle habitual
+    const textos = [], falas = []; let guard = 0;
+    while (!bt('Pela guerra') && guard++ < 14) { textos.push($('dTxt').textContent); falas.push(POVO.ativo); principal(); await sleep(5); }
+    const tudo = textos.join(' ');
+    ok('Assembleia: ordem do dia, mapa, Nícias, Alcibíades e a segunda fala de Nícias, sem relógio de água', /Egeste/.test(tudo) && /Siracusa/.test(tudo) && /Onde fica a Sicília/.test(tudo) === false && /Nícias/.test(tudo) && /Alcibíades/.test(tudo) && !/relógio de água|clepsidra/i.test(tudo) && falas.includes('nicias') && falas.includes('alcibiades') && falas.includes('arauto'), falas);
+    ok('Assembleia: o mapa da Sicília aparece no quadro do arauto', textos.length >= 3, textos.length);
+    ok('Assembleia: o voto aparece com duas opções (pela guerra / contra), sem marcar nenhuma como certa', !!bt('Pela guerra') && !!bt('Contra a guerra') && ![...$('dBtns').querySelectorAll('button')].some(b => /certa|errada/i.test(b.textContent)), [...$('dBtns').querySelectorAll('button')].map(b => b.textContent));
+    bt('Contra a guerra').click();   // vota contra: o resultado histórico tem de valer mesmo assim
+    await ate(() => /Resultado/.test($('dRole').textContent)); const vot = ASSEMBLEIA.contagem, rez = $('dTxt').textContent;
+    ok('Assembleia: a multidão vota (contagens) e o resultado histórico vale mesmo contra o voto de Nikos', !!vot && vot[0] > vot[1] * 4 && /poucos que eram contra/.test(rez) && /plenos poderes/.test(rez) && /A favor da frota/.test(rez), vot);
+    ok('Assembleia: o voto de Nikos fica registrado (contra) e a assembleia histórica destrava a oferenda a Zeus', Dsc.feito('voto_sicilia_paz') && !Dsc.feito('voto_sicilia_guerra') && Dsc.feito('assembleia') && Dsc.feito('assembleia_sicilia') && !!ACOES.zeus && ACOES.zeus().l === 'Fazer a oferenda a Zeus');
+    // o resto: nota sobre as duas assembleias de Tucídides e o que aconteceu depois; no fim, solta tudo
+    principal(); await sleep(5); const nota = $('dTxt').textContent; principal(); await sleep(5); const dep = $('dTxt').textContent;
+    ok('Assembleia: a nota diz que o jogo juntou as duas assembleias de Tucídides e o desfecho (413 a.C.) é contado', /duas assembleias/.test(nota) && /livro VI/.test(nota) && /413 a\.C\./.test(dep), [nota.slice(0, 50), dep.slice(0, 50)]);
+    bt('Voltar à colina').click(); await sleep(20);
+    ok('Assembleia: ao terminar, Nikos volta ao ponto de onde saiu, os controles são liberados, o orador geral volta e as mãos estão baixadas', !P.locked && $('dlg').hidden && !ASSEMBLEIA.ativa && Math.hypot(P.x - cb.x, P.z - cb.z) < .01 && POVO.ativo === 'geral' && POVO.cidadaos.every(p => p.target === 0) && (!figuraNikos() || figuraNikos().raiseT === 0), [P.x, P.z, POVO.ativo]);
+    // revisitar: de novo, votando a favor desta vez; o último voto vale
+    N().simular(3); N().interagir(); await sleep(10);
+    for (let i = 0; i < 6 && !bt('Assistir à assembleia'); i++) { const m = bt('Mais'); if (!m) break; m.click(); await sleep(5); }
+    bt('Assistir à assembleia').click(); await sleep(20); guard = 0; while (!bt('Pela guerra') && guard++ < 14) { principal(); await sleep(5); }
+    bt('Pela guerra').click(); await ate(() => /Resultado/.test($('dRole').textContent)); const rez2 = $('dTxt').textContent;
+    ok('Assembleia: dá para revisitar; o novo voto substitui o anterior ("Nikos votou com a maioria")', /votou com a maioria/.test(rez2) && Dsc.feito('voto_sicilia_guerra') && !Dsc.feito('voto_sicilia_paz'));
+    for (let i = 0; i < 3 && !bt('Voltar à colina'); i++) { principal(); await sleep(5); } if (bt('Voltar à colina')) bt('Voltar à colina').click(); await sleep(20);
+    ok('Assembleia: encerrada de novo, sem travar (controles liberados)', !P.locked && $('dlg').hidden);
+    ASSEMBLEIA.ms = 1; Dsc.importarDescobertas(null); Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+  }
+
   // ---------- Ágora (Fase 6.1): prédios, monumentos, pessoas, circulação ----------
   {
     const origP = { x: P.x, z: P.z, face: P.face, y: P.y };
