@@ -8,7 +8,7 @@ export const FP = {};         // footprints por id
 export let RIVER = null;      // pontos do Erídano
 export let LIC = null;        // Licabeto (não explorável)
 let RAMP = null;              // rampa oeste da Acrópole [{x,z,y}]
-const RAMP_HW = 4, RAMP_FALL = 6;
+const RAMP_HW = 5, RAMP_FALL = 6;
 
 export async function carregarPlanta(url) {
   const r = await fetch(url);

@@ -20,7 +20,8 @@ export const STYLE = {
 };
 // pegadas montadas por outro módulo (não viram caixa aqui)
 const MONTADAS_FORA = new Set(['house',
-  'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos']);   // Ágora: agora.js (Fase 6.1)
+  'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos',   // Ágora: agora.js (Fase 6.1)
+  'propylaea', 'parthenon', 'erechtheion', 'nike', 'promachos', 'sacred_olive']);   // Acrópole: acropole.js (Fase 6.3)
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
@@ -38,6 +39,7 @@ export function construirCidade(scene) {
 function groundColor(x, z, h) {
   let c = [0.60, 0.62, 0.37];
   if (pointInPoly(x, z, D.wall)) c = [0.78, 0.69, 0.50];
+  if (h > 22.5) c = [0.80, 0.76, 0.66];   // platô da Acrópole: laje clara
   const ac = D.agora_core.bounds;
   if (x >= ac[0] && x <= ac[2] && z >= ac[1] && z <= ac[3]) c = [0.87, 0.80, 0.62];
   for (const r of D.rural_plots) if (Math.abs(x - r.x) <= r.w / 2 && Math.abs(z - r.z) <= r.h / 2) { c = RURAL_COLORS[r.kind].slice(); break; }
@@ -121,14 +123,7 @@ function buildStructures(scene) {
     STRUCT[f.id] = { x: cx, z: cz, w, d };
     if (MONTADAS_FORA.has(f.id)) return;
     if (f.id === 'theatre') { buildTheatre(bt, cx, cz, w, d, b); addOBB(cx, cz, w / 2, d / 2, 0, 'theatre'); return; }
-    if (f.id === 'propylaea') { buildPropylaea(bt, cx, cz, w, d, b, st); return; }
     if (f.id === 'tholos' || f.shape === 'circle') return;
-    if (f.id === 'sacred_olive') {
-      const by = b.hi;
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, 2.4, 8), new THREE.MeshLambertMaterial({ color: 0x6e5a3a })); trunk.position.set(cx, by + 1.2, cz);
-      const crown = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), new THREE.MeshLambertMaterial({ color: 0x8aa05c })); crown.position.set(cx, by + 4.2, cz);
-      add(scene, trunk, true); add(scene, crown, true); addCirc(cx, cz, 2.2, 'sacred_olive'); return;
-    }
     let y0 = b.lo - 0.25, h = (b.hi - b.lo) + st.h + 0.25;
     if (st.plinth) { bt.box(cx, y0, cz, w + 1.6, (b.hi - b.lo) + 0.25 + st.plinth, d + 1.6, 0, 0xbfb7a3); y0 += st.plinth; h = (b.hi - b.lo) + st.h + 0.25 - st.plinth; }
     bt.box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
@@ -147,15 +142,6 @@ function buildStructures(scene) {
     const x = fz.x + o[0], z = fz.z + o[1]; bt.box(x, Hg(x, z) - 0.1, z, o[2], o[4], o[3], 0, 0xb59a74); addOBB(x, z, o[2] / 2, o[3] / 2, 0, 'farm' + n);
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
-}
-function buildPropylaea(bt, cx, cz, w, d, b, st) {
-  // duas alas com passagem central no eixo leste-oeste (rota da Acrópole)
-  const gapH = 3, zN = cz - d / 2, zS = cz + d / 2, gz0 = 80 - gapH, gz1 = 80 + gapH, y0 = b.lo - 0.3, top = b.hi + st.h;
-  bt.box(cx, y0, (zN + gz0) / 2, w, top - y0, gz0 - zN, 0, st.c);
-  bt.box(cx, y0, (gz1 + zS) / 2, w, top - y0, zS - gz1, 0, st.c);
-  bt.box(cx, top - 1.6, 80, w, 1.6, gapH * 2, 0, 0xd9d2c0);
-  addOBB(cx, (zN + gz0) / 2, w / 2, (gz0 - zN) / 2, 0, 'propylaea_n');
-  addOBB(cx, (gz1 + zS) / 2, w / 2, (zS - gz1) / 2, 0, 'propylaea_s');
 }
 function buildTheatre(bt, cx, cz, w, d, b) {
   const zN = cz - d / 2, zS = cz + d / 2, y0 = b.lo - 0.3;

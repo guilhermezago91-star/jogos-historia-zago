@@ -449,3 +449,7 @@ Ambiente: painel do navegador do Claude (Chromium), oculto, com a janela emulada
 - **Achado durante o teste:** simular Enter sem soltar a tecla deixa o quadro esperando a tecla subir (proteção da D-021) e os cliques seguintes são ignorados; o teste novo solta a tecla. Uma execução interrompida do roteiro deixa o salvo gravado: rode sempre numa página recém-aberta.
 - **Não testado:** teclado físico, celular, FPS real, leitura em voz alta dos quadros novos (a regra de voz é a mesma de todos os quadros).
 
+
+## Fase 6.3 — Acrópole (30/11/2026)
+**Executado (Node, sem navegador, com `THREE` simulado):** grade de 0,5 u de x -10 a 130 e z 40 a 125 usando `canStand` e `groundY` reais, a partir do início da subida (2,50): chegam à porta do Partenon (100,88), à passagem dos Propileus (25,77), ao pátio, à sacerdotisa, ao interior do Pandroseion (portão) e à área ritual do altar, sem degrau maior que 0,45 u no caminho. Inclinação do eixo da rampa 0,43–0,44 em todo o trecho.
+**NÃO executado:** `tests/fumaca.js` (160 testes), percurso Ágora → Acrópole → Partenon → missão → descida, câmera na subida, desempenho (FPS, chamadas de desenho) e conferência visual. Motivo: o servidor local e o navegador embutido não puderam ser usados nesta sessão. Fazer antes de integrar.

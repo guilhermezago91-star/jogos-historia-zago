@@ -1,33 +1,159 @@
-// Acrópole da missão de Atena: a oliveira sagrada no Pandroseion (a Planta C reserva o lote "sacred_olive")
-// e o interior do Partenon com a Atena Pártenos (do Nikos original, index.html, "DENTRO DO PARTENON").
-// O interior fica dentro do volume do Partenon da Planta C: de dentro, as faces da caixa não aparecem.
-import { LOC } from './planta.js';
+// Acrópole (Fase 6.3, D-041): recinto, Propileus, Partenon (exterior), Erecteion em obras, Pandroseion com a oliveira,
+// Atena Nice, Atena Promacos, Grande Altar e o interior do Partenon com a Atena Pártenos (do Nikos original).
+// Relevo e rampa ocidental: planta.js + Planta C. Aqui só entram as peças e as colisões do alto do platô.
+// Tudo é caixa, cilindro e prisma fundidos em malhas únicas (Batch), sem GLB novo.
+import { D as PLANTA, LOC, Hg } from './planta.js';
 import { footprintBase } from './cidade.js';
-import { addCirc } from './colisao.js';
-import { Batch } from './geometria.js';
+import { addCirc, addOBB, OCLUSORES } from './colisao.js';
+import { Batch, tileMesh } from './geometria.js';
 import { carregarGLB } from '../motor/assets.js';
 import { luzes } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
-export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], interior: null };
+export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null };
+const PEDRA = 0xd8cfb8, MARMORE = 0xece4d0, MARMORE2 = 0xe2d9c3, MADEIRA = 0x7a5a30, BRONZE = 0x8a6a2a, ESCURO = 0x2e2824;
+export const ALTAR = { x: 82, z: 65 };   // Grande Altar de Atena: a leste do Erecteion, com a área ritual a leste (Valavanis et al. 2022, fig. 5)
 
 export function construirAcropole(scene) {
+  const B = new Batch(), Y = Hg(LOC.parthenon.x, LOC.parthenon.z);   // altura do platô
+  recinto(B, Y); propileus(B, Y); partenon(B, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, Y); promacos(B, Y); grandeAltar(B, Y);
+  const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   construirOliveira(scene);
   construirInterior(scene);
 }
 
-/* ---------- a oliveira sagrada, cercada (só se observa: não se colhe nela) ---------- */
+/* ---------- peças ---------- */
+const colG = {};
+function coluna(B, x, y0, z, h, r, hex = MARMORE, topo = .8) {   // fuste: tronco de cone baixo e ábaco
+  const k = h + '|' + r + '|' + topo, geo = colG[k] || (colG[k] = new THREE.CylinderGeometry(r * topo, r, h, 9));
+  B.parte(geo, hex, x, y0 + h / 2, z); B.box(x, y0 + h, z, r * 2.5, r * .5, r * 2.5, 0, hex);
+}
+function prisma(B, cx, y0, cz, vao, comp, h, hex) {   // telhado de duas águas (cumeeira ao longo de x); as pontas são os frontões
+  const sh = new THREE.Shape(); sh.moveTo(-vao / 2, 0); sh.lineTo(vao / 2, 0); sh.lineTo(0, h); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: comp, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(cx - comp / 2, y0, cz);
+  B.geom(g, hex); g.dispose();
+}
+function parede(B, x0, z0, x1, z1, y0, h, esp, hex, tag) {   // segmento reto, com colisão
+  const L = Math.hypot(x1 - x0, z1 - z0), ang = Math.atan2(z1 - z0, x1 - x0), mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+  B.box(mx, y0, mz, L, h, esp, -ang, hex); addOBB(mx, mz, L / 2, esp / 2, ang, tag);
+}
+
+/* ---------- muralha do recinto sagrado ---------- */
+// Segue a borda do platô (superelipse da Planta C), com um vão no oeste: o pátio diante dos Propileus, onde a rampa chega.
+function recinto(B, Y) {
+  const h = PLANTA.terrain_hills.find(o => o.id === 'acropole'), N = 84, P = [];
+  for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = .81 / Math.pow(Math.abs(c) ** 3 + Math.abs(s) ** 3, 1 / 3); P.push([h.x + h.rx * c * k, h.z + h.rz * s * k]); }
+  for (let i = 0; i < N; i++) {
+    const a = P[i], b = P[(i + 1) % N], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
+    if (mx < 22.5 && mz > 68.5 && mz < 87.5) continue;   // pátio dos Propileus
+    const base = Math.min(Hg(a[0], a[1]), Hg(b[0], b[1]), Hg(mx, mz)) - 1.5;
+    parede(B, a[0], a[1], b[0], b[1], base, Y + 1.9 - base, 1.1, 0xcfc2a0, 'recinto');
+  }
+  parede(B, 17.9, 68.4, 20.5, 68.4, Y - .5, 2.4, 1, 0xcfc2a0, 'recinto');   // liga o recinto à ala norte dos Propileus
+}
+
+/* ---------- Propileus: fachada dórica a oeste, passagem central com colunas jônicas, alas laterais ---------- */
+function propileus(B, Y) {
+  const L = LOC.propylaea, x0 = L.x - 4.5, zc = L.z, H = 7.4, PASSA = 4;   // passagem livre: zc ± 4
+  B.box(L.x, Y - .35, zc, 10, .7, 18.8, 0, 0xc9bfa5);   // soleira
+  for (const s of [-1, 1]) {
+    const za = zc + s * PASSA, zb = zc + s * 9;   // ala: da passagem até a borda do lote
+    B.box(L.x + 1, Y, (za + zb) / 2, 7.1, H, Math.abs(zb - za), 0, PEDRA);
+    for (let k = 0; k < 3; k++) coluna(B, x0 + 1, Y, zc + s * (PASSA + .9 + k * 1.6), 6.2, .5);
+    addOBB(L.x, (za + zb) / 2, 4.5, Math.abs(zb - za) / 2, 0, s < 0 ? 'propylaea_n' : 'propylaea_s');
+  }
+  B.box(x0 + .9, Y + 6.7, zc, 1.8, 1.1, 18, 0, MARMORE);      // arquitrave e friso sobre as seis colunas
+  prisma(B, x0 + .9, Y + 7.8, zc, 18, 1.8, 2.3, MARMORE2);    // frontão
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = L.x - 1.5 + k * 1.5, z = zc + s * 2.7; coluna(B, x, Y, z, 5.4, .38, MARMORE2, .85); addCirc(x, z, .45, 'propylaea_col'); }   // colunas jônicas da passagem
+}
+
+/* ---------- Partenon: 8 × 17 colunas dóricas, cela com a porta a leste (o interior é construído abaixo) ---------- */
+function partenon(B, Y) {
+  const L = LOC.parthenon, cx = L.x, cz = L.z, T = Y + 1.4;   // piso do templo = piso do interior (Y + 1,4)
+  [[44, 19], [43.2, 18.2], [42.4, 17.4]].forEach(([w, d], i) => B.box(cx, Y + i * .467, cz, w, .467, d, 0, 0xe6dcc4));   // três degraus
+  for (let i = 0; i < 17; i++) for (const s of [-1, 1]) coluna(B, cx - 19.6 + i * 2.45, T, cz + s * 7.2, 8.4, .62);
+  for (let j = 1; j < 7; j++) for (const s of [-1, 1]) coluna(B, cx + s * 19.6, T, cz - 7.2 + j * 14.4 / 7, 8.4, .62);
+  const cel = { x: cx + 4.1, l: 22.4, w: 10.6, h: 8.4 };
+  B.box(cel.x, T, cz, cel.l, cel.h, cel.w, 0, MARMORE);
+  for (let j = 0; j < 6; j++) coluna(B, cel.x + cel.l / 2 + 2.2, T, cz - 5 + j * 2, 7.6, .5, MARMORE2);   // pórtico de entrada, a leste
+  const pf = cel.x + cel.l / 2;   // face leste da cela: a porta
+  B.box(pf + .06, T, cz, .3, 5.9, 3.8, 0, ESCURO); B.box(pf + .2, T + 5.9, cz, .5, .5, 4.6, 0, 0xc9a24a);   // vão escuro e verga dourada
+  B.box(pf + .2, T, cz - 2.1, .5, 5.9, .4, 0, 0xc9a24a); B.box(pf + .2, T, cz + 2.1, .5, 5.9, .4, 0, 0xc9a24a);
+  B.box(cx, T + 8.4, cz, 43, 1.4, 17.2, 0, MARMORE);          // arquitrave e friso
+  B.box(cx, T + 9.8, cz, 43.8, .4, 17.8, 0, 0xd9cfb6);        // cornija
+  prisma(B, cx, T + 10.2, cz, 17.8, 43.6, 2.7, MARMORE2);     // telhado e frontões
+  B.box(cx + 24.5, Y + .02, cz, 5, .06, 7, 0, 0xcdb98a);       // lajes diante da escada leste: o caminho até a porta
+  addOBB(cx, cz, 22, 9.5, 0, 'parthenon');
+  ACROPOLE.porta = [cx + 25, cz];
+}
+
+/* ---------- Erecteion em obras (415 a.C.) ---------- */
+// Hipótese: as obras recomeçaram por volta de 421 a.C. e pararam em 413. Em 415 há fundação, trechos de parede erguidos
+// (mais altos a norte e a oeste), blocos empilhados, andaimes e um guindaste de madeira; sem telhado nem colunas.
+function erecteion(B, Y) {
+  const L = LOC.erechtheion, w = 18, d = 10, x0 = L.x - w / 2, z0 = L.z - d / 2;
+  B.box(L.x, Y - .2, L.z, w + .8, .9, d + .8, 0, 0xcfc6ad);
+  B.box(L.x, Y + .7, L.z, w, .3, d, 0, 0xbfb7a3);
+  [[x0, z0, w, .8, 3.4], [x0, z0, .8, d, 3.4], [x0, z0 + d - .8, 9, .8, 2.2], [x0 + w - .8, z0, .8, 5, 1.4]].forEach(([x, z, ww, dd, hh]) => B.box(x + ww / 2, Y + 1, z + dd / 2, ww, hh, dd, 0, MARMORE));
+  for (let i = 0; i < 6; i++) B.box(x0 + 3 + i * 2.4, Y + 1, z0 + d + 1.4 + (i % 2) * .5, 1.6, .5 + (i % 3) * .3, .9, 0, 0xe0d8c4);   // blocos de pedra no chão
+  for (const px of [x0 + .5, x0 + 6, x0 + 11.5, x0 + w + .2]) B.box(px, Y + 1, z0 - .9, .3, 6, .3, 0, MADEIRA);   // andaime, lado norte
+  B.box(L.x, Y + 4.8, z0 - .9, w + .6, .3, .3, 0, MADEIRA);
+  B.box(x0 - .8, Y + 1, L.z, .35, 8.2, .35, 0, MADEIRA); B.box(x0 + 1.6, Y + 8.3, L.z, 4.8, .3, .3, 0, MADEIRA);   // guindaste
+  addOBB(L.x, L.z, w / 2 + .4, d / 2 + .4, 0, 'erechtheion');
+}
+
+/* ---------- Pandroseion: recinto murado a oeste do Erecteion; a oliveira fica dentro, com um portão ao sul ---------- */
+function pandroseion(B, Y) {
+  const L = LOC.sacred_olive, r = 3.2, x0 = L.x - r, x1 = L.x + r, z0 = L.z - r, z1 = L.z + r, h = 1.3, e = .5, c = 0xd2c6a6;
+  parede(B, x0, z0, x1, z0, Y, h, e, c, 'pandroseion'); parede(B, x0, z0, x0, z1, Y, h, e, c, 'pandroseion'); parede(B, x1, z0, x1, z1, Y, h, e, c, 'pandroseion');
+  parede(B, x0, z1, L.x - 1.2, z1, Y, h, e, c, 'pandroseion'); parede(B, L.x + 1.2, z1, x1, z1, Y, h, e, c, 'pandroseion');   // portão de 2,4 u ao sul
+  B.box(L.x - 1.3, Y, z1, .4, 2, .6, 0, MARMORE); B.box(L.x + 1.3, Y, z1, .4, 2, .6, 0, MARMORE);
+}
+
+/* ---------- Templo de Atena Nice, no bastião sudoeste ---------- */
+function atenaNice(B, Y) {
+  const L = LOC.nike, T = Y + 1.8;
+  B.box(L.x, Y - 1.2, L.z + .2, 13, 3, 9.6, 0, 0xc9bfa5);    // bastião, ligado à ala sul dos Propileus e ao recinto
+  addOBB(L.x, L.z + .2, 6.5, 4.8, 0, 'bastiao');
+  B.box(L.x, T, L.z, 6.6, .3, 4.6, 0, 0xe2d9c3);
+  B.box(L.x - .2, T + .3, L.z, 3.2, 3, 2.8, 0, MARMORE);
+  for (const fx of [L.x + 2.4, L.x - 2.8]) for (let k = 0; k < 4; k++) coluna(B, fx, T + .3, L.z - 1.5 + k, 3, .24, MARMORE, .85);   // quatro colunas jônicas à frente (leste) e quatro atrás
+  B.box(L.x - .2, T + 3.3, L.z, 6.2, .6, 3.6, 0, MARMORE); prisma(B, L.x - .2, T + 3.9, L.z, 3.6, 6.2, 1.1, MARMORE2);
+}
+
+/* ---------- Atena Promacos (bronze) ---------- */
+function promacos(B, Y) {
+  const L = LOC.promachos;
+  B.box(L.x, Y, L.z, 3, 2.2, 3, 0, 0xc2b79d);
+  B.parte(new THREE.CylinderGeometry(.55, .85, 4.2, 10), BRONZE, L.x, Y + 4.3, L.z);                           // túnica
+  B.parte(new THREE.CylinderGeometry(.6, .55, 1.4, 10), BRONZE, L.x, Y + 7.1, L.z);                            // tronco
+  B.parte(new THREE.SphereGeometry(.42, 10, 8), BRONZE, L.x, Y + 8.1, L.z);                                    // cabeça
+  B.parte(new THREE.BoxGeometry(.14, .5, .9), BRONZE, L.x, Y + 8.6, L.z);                                      // penacho do elmo
+  B.parte(new THREE.CylinderGeometry(.07, .07, 8.5, 6), 0x6a5020, L.x + .9, Y + 6.5, L.z, { rz: -.06 });        // lança
+  B.parte(new THREE.CylinderGeometry(1, 1, .15, 14), 0x7a5a24, L.x - .9, Y + 4, L.z, { rz: Math.PI / 2 });      // escudo
+  addCirc(L.x, L.z, 2.1, 'promachos');
+}
+
+/* ---------- Grande Altar de Atena e a área ritual (reservada, sem obstáculos) ---------- */
+function grandeAltar(B, Y) {
+  const { x, z } = ALTAR; ACROPOLE.altar = [x, z];
+  B.box(x + 8, Y + .02, z + 1, 14, .06, 14, 0, 0xdcd1b4);        // lajes da área ritual, x de 83 a 97, z de 58 a 72 (≈ 200 u², sem colisão)
+  B.box(x, Y, z, 7, .4, 4.6, 0, 0xcfc6ad); B.box(x, Y + .4, z, 5.6, 1.4, 3.2, 0, 0xd8cfb8); B.box(x, Y + 1.8, z, 5.2, .3, 2.8, 0, 0x3a302a);
+  for (const sx of [-2.6, 2.6]) for (const sz of [-1.4, 1.4]) B.box(x + sx, Y + 1.8, z + sz, .5, .5, .5, 0, 0xd8cfb8);
+  addOBB(x, z, 3.5, 2.3, 0, 'grande_altar');
+}
+
+/* ---------- a oliveira sagrada, dentro do Pandroseion (só se observa: não se colhe nela) ---------- */
 function construirOliveira(scene) {
   const L = LOC.sacred_olive, y = footprintBase(L.x, L.z, 6, 6).hi, B = new Batch();
   ACROPOLE.oliveira = [L.x, L.z];
-  const tronco = new THREE.CylinderGeometry(.14, .24, 2.2, 7), poste = new THREE.BoxGeometry(.1, .5, .1);
+  const tronco = new THREE.CylinderGeometry(.14, .24, 2.2, 7);
   for (let i = 0; i < 3; i++) B.parte(tronco, 0x6b5a46, L.x + (i - 1) * .18, y + 1.1, L.z + (i % 2) * .15, { rz: (i - 1) * .22 });
   for (const [x, yy, z, r, c] of [[0, 2.6, 0, 1.3, 0x7d8a5a], [.9, 2.3, .3, .9, 0x9aa274], [-.8, 2.4, -.2, 1, 0x9aa274], [.2, 3.1, -.5, .8, 0x7d8a5a]])
     B.parte(new THREE.DodecahedronGeometry(r, 0), c, L.x + x, y + yy, L.z + z, { sy: .7 });
-  for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; B.parte(poste, 0x8a6a48, L.x + Math.cos(a) * 1.4, y + .25, L.z + Math.sin(a) * 1.4); }
   scene.add(B.mesh());
-  addCirc(L.x, L.z, 1.6, 'sacred_olive');
+  addCirc(L.x, L.z, 1.3, 'sacred_olive');
 }
 
 /* ---------- dentro do Partenon ---------- */

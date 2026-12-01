@@ -16,7 +16,7 @@ import { recompensa } from './deuses.js';
 
 export function etapasAtena(scene) {
   // sacerdotisa ao lado da oliveira cercada (oeste do Erecteion); agricultor na borda do olival, perto da estrada da Academia
-  const [ox, oz] = ACROPOLE.oliveira, SAC = [ox + 2.6, oz + 3.2], FALA_SAC = [ox + 3.4, oz + 5.6];
+  const [ox, oz] = ACROPOLE.oliveira, SAC = [ox + 4.6, oz + 4.4], FALA_SAC = [ox + 3.4, oz + 6.2];
   const ol = LOC.olives, AGR = [ol.x + 12, ol.z + 13.5], FALA_AGR = [ol.x + 12, ol.z + 16.5];   // entre duas fileiras de oliveiras, na borda norte
   const sacerdotisa = criarNpc(scene, { dress: true, tunic: 0xefe6d2, veil: 0xd8c6a4, hair: 0x2e2018 }, ...SAC, FALA_SAC);
   const agricultor = criarNpc(scene, { tunic: 0x9a8a6a, short: true, beard: true, hair: 0x4a3a2a }, ...AGR, FALA_AGR);
