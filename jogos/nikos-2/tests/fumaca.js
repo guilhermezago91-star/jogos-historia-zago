@@ -183,15 +183,41 @@ export async function rodar() {
       ok('Fosso: nenhuma estrada passa por dentro do fosso (as passagens de terra cobrem o cruzamento)', preso.length === 0, preso.slice(0, 4));
       // a pé, de dentro do Dípilo para fora, pela estrada da Academia, atravessando a faixa do fosso (câmera vigiada)
       { const ac = D.roads.find(r => r.id === 'academia');
-        const pa = ac.points[0], pb = ac.points[1], rota = [];
+        const pa = ac.points[2], pb = ac.points[1], rota = [];   // do portão (fim da lista) até a curva da estrada, pelo eixo dela
         P.x = Wo(0, 6)[0]; P.z = Wo(0, 6)[1]; N().CAM.snap = true; N().simular(5);
-        for (const f of [.2, .4, .6, .8]) rota.push(andarAte(pa[0] + (pb[0] - pa[0]) * f, pa[1] + (pb[1] - pa[1]) * f, 1.2, cam, 1500).ok);
+        for (const f of [.2, .4, .6, .8, 1]) rota.push(andarAte(pa[0] + (pb[0] - pa[0]) * f, pa[1] + (pb[1] - pa[1]) * f, 1.2, cam, 1500).ok);
         ok('Fosso: a pé pela estrada da Academia, atravessando a passagem de terra (câmera vigiada)', rota.every(Boolean), rota); }
       // muro de proteção: bloqueia por inteiro, a poucos passos da muralha, e o corredor entre os dois (estrada de ronda) fica livre
       const pr = PROTEICHISMA, cx = Math.cos(pr.ang), sx = Math.sin(pr.ang), onde = (a, b) => [pr.x + a * pr.hx * cx - b * pr.hz * sx, pr.z + a * pr.hx * sx + b * pr.hz * cx];
       ok('Proteichisma: bloqueia por inteiro e fica diante da torre oeste, a 6 u da face da muralha', pr.hx > 5 && [[0, 0], [.9, 0], [-.9, 0], [.9, .9], [-.9, -.9]].every(([a, b]) => C.solidHit(...onde(a, b), .01)) && Math.abs((OW.proteichisma.distancia - OW.proteichisma.espessura / 2) - 1.5 - 6) < .5 && OW.proteichisma.d_ate < -(DIPILO.c.largura_interna / 2 + DIPILO.c.muro_lateral + 1), [pr.hx, pr.alt]);
       const corredor = []; for (let d = OW.proteichisma.d_de + 1; d <= OW.proteichisma.d_ate - 1; d += 2) for (const o of [4, 5, 6]) if (!C.canStand(...Wo(d, o))) corredor.push([d, o]);
       ok('Proteichisma: o corredor entre o muro e a muralha é livre para andar', corredor.length === 0, corredor.slice(0, 4));
+    }
+    // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passantes do bairro (D-051)
+    {
+      const G = await import('../js/mundo/ceramico-gente.js'), { FOSSO, emFosso } = await import('../js/mundo/planta.js'), { segNearest } = await import('../js/util.js');
+      for (let i = 0; i < 200 && !G.OFICINAS.ims.length; i++) await sleep(50);
+      const O = G.OFICINAS.lista, ia = (o, d) => [o.x + o.f[0] * d, o.z + o.f[1] * d];
+      ok('Oficinas: 3 oficinas do 0 A.D. instanciadas (uma malha por parte do modelo), com 6 trabalhadores e 10 passantes', O.length === 3 && G.OFICINAS.ims.length > 0 && G.OFICINAS.ims.length <= 12 && G.GENTE.trabalhadores.length === 6 && G.GENTE.passantes.length === 10, [O.length, G.OFICINAS.ims.length, G.GENTE.trabalhadores.length, G.GENTE.passantes.length]);
+      // cada oficina bloqueia, fica fora do fosso e de qualquer quarteirão, e a frente (para a estrada) é livre
+      const furos = [], fosso = [], em = [], frente = [];
+      for (const o of O) {
+        for (const [a, b] of [[0, 0], [.8, .8], [-.8, .8], [.8, -.8], [-.8, -.8]]) { const q = [o.x + (a * o.hx) * Math.cos(o.ry) + (b * o.hz) * Math.sin(o.ry), o.z - (a * o.hx) * Math.sin(o.ry) + (b * o.hz) * Math.cos(o.ry)]; if (!C.solidHit(...q, .01)) furos.push([o.x, o.z, a, b]); if (emFosso(...q)) fosso.push([o.x, o.z]); D.urban_blocks.forEach(bl => { if (pointInPoly(...q, bl.polygon)) em.push(bl.id); }); }
+        if (!C.canStand(...ia(o, 9)) || !C.canStand(...ia(o, 6.5))) frente.push([o.x, o.z]);
+      }
+      ok('Oficinas: cada uma bloqueia por inteiro, fica fora do fosso e dos quarteirões, e tem a frente livre', furos.length === 0 && fosso.length === 0 && em.length === 0 && frente.length === 0, { furos, fosso, em, frente });
+      // a frente de cada oficina olha para a estrada mais próxima (até 20 u); a pé, de dentro do Dípilo até a frente de cada uma, pela passagem de terra do fosso
+      const vira = O.every(o => { let m = null; for (const r of D.roads) for (let i = 0; i < r.points.length - 1; i++) { const s = segNearest(o.x, o.z, r.points[i][0], r.points[i][1], r.points[i + 1][0], r.points[i + 1][1]); if (!m || s.d < m.d) m = { d: s.d, x: r.points[i][0] + (r.points[i + 1][0] - r.points[i][0]) * s.t, z: r.points[i][1] + (r.points[i + 1][1] - r.points[i][1]) * s.t }; } return m.d < 20 && ((m.x - o.x) * o.f[0] + (m.z - o.z) * o.f[1]) / m.d > .99; });
+      ok('Oficinas: a frente de cada uma olha para a estrada mais próxima (a menos de 20 u)', vira);
+      const gate = FOSSO.g; P.x = gate.x + FOSSO.out[0] * 6; P.z = gate.z + FOSSO.out[1] * 6; N().CAM.snap = true; N().simular(5);
+      const rotaO = O.map(o => andarAte(...ia(o, 7.5), .9, cam, 2500).ok);
+      ok('Oficinas: a pé do portão do Dípilo até a frente de cada oficina, pela passagem de terra do fosso (câmera vigiada)', rotaO.every(Boolean), rotaO);
+      // passantes: andam de verdade e nunca ficam em lugar onde Nikos não pode pisar (muro, rio, fosso, casa)
+      const ant = G.GENTE.passantes.map(w => [w.x, w.z]), presos = new Set(); let movidos = 0;
+      for (let k = 0; k < 40; k++) { N().simular(60); G.GENTE.passantes.forEach((w, i) => { if (!C.canStand(w.x, w.z)) presos.add(i); }); }
+      movidos = G.GENTE.passantes.filter((w, i) => Math.hypot(w.x - ant[i][0], w.z - ant[i][1]) > 2).length;
+      ok('Passantes do Cerâmico: andam pelas estradas (pelo menos 7 de 10 saíram do lugar) e nunca entram em muro, rio, fosso ou casa', movidos >= 7 && presos.size === 0, [movidos, [...presos]]);
+      Object.assign(P, origP); N().CAM.snap = true; N().simular(5);   // volta para onde estava: o teste seguinte (atividade do vaso) começa da praça
     }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
@@ -728,7 +754,7 @@ export async function rodar() {
 
   ok('Câmera nunca dentro de parede', cam.dentroDeParede === 0, cam);
   ok('Câmera nunca abaixo do chão', cam.abaixoDoChao === 0, cam);
-  ok('Sem salto de câmera > 1,5 por quadro', cam.maiorSalto <= 1.5, cam.maiorSalto);
+  ok('Sem salto de câmera > 1,5 por quadro', cam.maiorSalto <= 1.5, cam.maiorSalto <= 1.5 ? cam.maiorSalto : [cam.maiorSalto, cam.onde]);
   ok('Sem erro de JavaScript', errosJS.length === 0, errosJS);
   window.removeEventListener('error', onErr); window.removeEventListener('unhandledrejection', onErr);
   R.falhas = R.passos.filter(p => !p.ok);
