@@ -6,6 +6,10 @@ Projeto: versão nova do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em `jogos/n
 - `index.html`: réplica do jogo estável, só leitura; fonte do que falta migrar.
 - `map-lab.html`: laboratório da Planta C e da câmera, só referência.
 
+## Protocolo permanente
+
+Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da raiz antes de iniciar. Preserve paridade de conteúdo, Planta C, arquitetura modular, testes anteriores e a versão estável. Não aceite perdas sem aprovação, não refatore sem necessidade, não crie clones/worktrees/branches desnecessários e não antecipe otimizações. As regras específicas abaixo continuam valendo.
+
 ## Limites
 
 - Não modificar `jogos/nikos/` nem outros jogos do repositório.
