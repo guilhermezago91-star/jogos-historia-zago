@@ -2,6 +2,10 @@
 
 Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da raiz do repositório continuam valendo (português simples, professor não programa, **nada sobe sem o "pode subir" dele**, nunca `--force`).
 
+## Protocolo permanente
+
+Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da raiz antes de iniciar. Preserve paridade de conteúdo, Planta C, arquitetura modular, testes anteriores e a versão estável. Não aceite perdas sem aprovação, não refatore sem necessidade, não crie clones/worktrees/branches desnecessários e não antecipe otimizações. As regras específicas abaixo continuam valendo.
+
 ## Três páginas, um só projeto
 
 | Página | O que é | Pode editar? |
@@ -10,7 +14,7 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 | `index.html` | réplica completa do jogo estável; fonte do que ainda falta migrar | não (só leitura) |
 | `map-lab.html` | laboratório da Planta C, câmera e movimento (D-011 a D-018) | não (referência) |
 
-**Antes de mexer no protótipo, leia só `docs/ARQUITETURA.md`** (tabela de módulos e "onde mexer") e abra apenas os módulos da tarefa. Não carregue o `index.html` inteiro: busque o trecho com Grep (mapa de linhas abaixo).
+**Além do protocolo, antes de mexer no protótipo, leia `docs/ARQUITETURA.md`** (tabela de módulos e "onde mexer") e abra apenas os módulos da tarefa. Não carregue o `index.html` inteiro: busque o trecho com Grep (mapa de linhas abaixo).
 
 ## Regras desta pasta
 
