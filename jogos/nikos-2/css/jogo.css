@@ -111,3 +111,9 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #relogio .vaso{height:70px;margin:6px auto;width:46px;border:3px solid var(--clay);border-radius:4px 4px 14px 14px;display:flex;align-items:flex-end;overflow:hidden}
 #relogio .agua{width:100%;height:100%;background:#6fb4d6}
 #relogio small{font-size:14px;opacity:.85}
+
+/* planta da casa ateniense (cartão da casa, ceramico-atividades.js) */
+.house-plan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;max-width:470px;margin:10px auto;padding:8px;border:4px solid #b7895c;background:#d9ba89;color:#30201b;border-radius:4px}
+.house-plan .room{border:2px solid #866a49;background:#f0d8b4;min-height:52px;display:grid;place-items:center;text-align:center;padding:7px;font-size:16px;font-weight:800}
+.house-plan .courtyard{grid-column:2;grid-row:1 / span 2;background:#8b9e69;border:2px dashed #5c6a3e}
+.house-plan .entrance{grid-column:2;background:#e7ad68}

@@ -8,6 +8,7 @@ import { Batch } from './geometria.js';
 import { colocarGLB } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { construirFamilia } from './familia.js';
+import { detalhesDaCasa } from './casa-detalhes.js';
 
 const C = { mud: 0xd4c4a3, piso: 0xb9a186, patio: 0xc4b99f, pedra: 0xc8bba2, madeira: 0x9c7a58, ocre: 0xb47a53, linho: 0xe7d4b1, brasa: 0x6d3826, barro: 0xb4643c, preto: 0x2a1d15, telha: 0x9a6c5a };
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
@@ -87,6 +88,7 @@ export function construirCasa(scene) {
   addCirc(...W(3.2, -1.6), .4, 'avo');
   CASA.avo = avo;
 
+  detalhesDaCasa(g, CASA.x, CASA.z);   // azeitonas, lamparina, esteira, banquinhos e a mesa do jantar (Fase 8.1)
   construirFamilia(g, CASA.x, CASA.z);   // mãe, avó, filha, crianças e trabalhadoras (do original)
 
   // objetos da missão de Héstia (aparecem só na etapa de coleta)

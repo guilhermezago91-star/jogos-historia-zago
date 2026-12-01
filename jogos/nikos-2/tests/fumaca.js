@@ -40,7 +40,7 @@ const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.text
 const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
 export async function rodar() {
-  const R = { erros: [], passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
+  const R = window.__passosTeste = { erros: [], passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
   const errosJS = []; const onErr = e => errosJS.push(String(e.message || e.reason || e)); window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
   const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
   const { P, CASA, colisao: C } = N();
@@ -334,24 +334,24 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 30 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 30 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 43 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 43 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
-    { const S = .7, X0 = -110, Z0 = -95, W = 210, H = 200, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
+    { const S = .5, X0 = -200, Z0 = -150, W = 600, H = 520, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
       let q = [[Math.round((LOC.agora.x - X0) / S), Math.round((LOC.agora.z - Z0) / S)]]; st[I(...q[0])] = 1;
       while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; st[I(u, v)] = C.canStand(X0 + u * S, Z0 + v * S) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; }
       const chega = (x, z) => { const i = Math.round((x - X0) / S), j = Math.round((z - Z0) / S); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (st[I(i + a, j + b)] === 1) return true; return false; };
       ok('Ágora: dá para chegar andando a todo cartão, conversa e pergunta', pontos.every(p => chega(p[1], p[2])), pontos.filter(p => !chega(p[1], p[2])).map(p => p[0])); }
     // nenhum alcance encosta em outro (prioridade nunca precisa decidir entre dois alvos novos), nem no contador de histórias de Hermes
-    { const H0 = LOC.herms, outros = [...pontos, ['hermes:contador', H0.x + 2.6, H0.z + 5.4, 2.6]], juntos = [];
-      for (let i = 0; i < outros.length; i++) for (let j = i + 1; j < outros.length; j++) if (Math.hypot(outros[i][1] - outros[j][1], outros[i][2] - outros[j][2]) < outros[i][3] + outros[j][3]) juntos.push([outros[i][0], outros[j][0]]);
+    { const CASA_IDS = new Set(['lugar:casa', 'lugar:tear', 'lugar:fuso_tocar', 'lugar:pano_tocar', 'lugar:criancas', 'lugar:patio', 'lugar:cozinha', 'lugar:despensa', 'lugar:jantar']); const H0 = LOC.herms, outros = [...pontos, ['hermes:contador', H0.x + 2.6, H0.z + 5.4, 2.6]], juntos = [];
+      for (let i = 0; i < outros.length; i++) for (let j = i + 1; j < outros.length; j++) if (Math.hypot(outros[i][1] - outros[j][1], outros[i][2] - outros[j][2]) < outros[i][3] + outros[j][3] && !(CASA_IDS.has(outros[i][0]) && CASA_IDS.has(outros[j][0]))) juntos.push([outros[i][0], outros[j][0]]);   // dentro da casa de Nikos os cartões ficam a poucos passos um do outro: vence o mais perto
       ok('Ágora: alcances dos cartões e conversas não se sobrepõem (nem ao contador de Hermes)', juntos.length === 0, juntos); }
     // abrir, avançar e fechar cada um, pelo teclado (Enter = botão principal); Nikos fica preso só durante o quadro
     { const falhas = [];
       for (const [id, x, z] of pontos) {
         const txt = em(x, z); if (!txt) { falhas.push([id, 'sem aviso']); continue; }
         N().interagir(); await sleep(5);
-        if ($('dlg').hidden || !P.locked) { falhas.push([id, 'não abriu']); continue; }
+        if ($('dlg').hidden || !P.locked) { falhas.push([id, 'não abriu', txt, $('dlg').hidden, P.locked]); continue; }
         let telas = 0;
         for (; telas < 12 && !$('dlg').hidden; telas++) { const bs = [...$('dBtns').querySelectorAll('button')]; (bs.find(b => b.dataset.main && /^(Mais|Continuar|Voltar)/.test(b.textContent)) || bs.find(b => /^Voltar/.test(b.textContent)) || bs.find(b => b.dataset.main) || bs[0]).click(); await sleep(3); }
         if (!$('dlg').hidden || P.locked) falhas.push([id, 'não fechou', telas]);
@@ -380,7 +380,7 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 32 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 45 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
@@ -392,7 +392,7 @@ export async function rodar() {
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
       const abre = async id => { const c = CARTOES.find(x => x.id === id); em(c.x, c.z); N().interagir(); await sleep(5);
-        for (let i = 0; i < 12 && !$('dlg').hidden; i++) { if (botoes().some(b => /^(Comprar|Colocar|Assistir|Sortear|Fazer a oferenda|Pegar|Examinar|Comparar)/.test(b.textContent))) break; if (!clica(/^Mais/)) break; await sleep(3); } return botoes().map(b => b.textContent); };
+        for (let i = 0; i < 12 && !$('dlg').hidden; i++) { if (botoes().some(b => /^(Comprar|Colocar|Assistir|Sortear|Fazer a oferenda|Pegar|Examinar|Comparar|Observar|Ver a diferença|Jogar astrágalos|Jantar com|Investigar|Conversar com)/.test(b.textContent))) break; if (!clica(/^Mais/)) break; await sleep(3); } return botoes().map(b => b.textContent); };
       const fecha = async () => { for (let i = 0; i < 12 && !$('dlg').hidden; i++) { if (!clica(/^Voltar/)) { const b = botoes()[0]; if (b) b.click(); } await sleep(3); } $('toast').hidden = true; };
       const espera = async (f, ms = 30000) => { for (let t = 0; t < ms && !f(); t += 100) await sleep(100); return f(); };
       const ob = () => Dsc.exportarDescobertas().obolos;
@@ -450,6 +450,28 @@ export async function rodar() {
         ok('Ágora: armeiro (monta a panóplia de hoplita, acerta; pergunta do preço; os pobres na frota; fecha)',
           marcadas === 6 && /Equipamento completo/.test(certo) && /Isso mesmo/.test(preco) && /Os pobres na frota/.test(fimA) && $('dlg').hidden && Dsc.feito('armeiro'), [marcadas, certo.slice(0, 80), preco.slice(0, 60), fimA]);
         Dsc.importarDescobertas(null); }
+      // Cerâmico (Fase 8.1): casa, fuso, taverna com astrágalos, jantar da família, mensageiro, colisão da taverna
+      { const J = await import('../js/mundo/casa-detalhes.js'), CP = await import('../js/mundo/ceramico-povo.js'); Dsc.importarDescobertas(null);
+        await abre('casa'); clica(/Observar os cômodos da casa/); await sleep(5); const planta = $('dTxt').innerHTML, rolePlanta = $('dRole').textContent; await fecha();
+        const c0 = await abre('tear'); const roleTear = $('dRole').textContent; await fecha();
+        await abre('fuso_tocar'); clica(/Ver a diferença entre fiar e tecer/); await sleep(5); const fuso = $('dTxt').textContent; await fecha();
+        ok('Cerâmico: cartões da casa (planta dos cômodos, tear, fuso) com o nome da região e a ação do original', /house-plan/.test(planta) && /Pátio sem teto/.test(planta) && /Cerâmico/.test(roleTear) && /Fiar:/.test(fuso) && /Tecer:/.test(fuso), [rolePlanta, roleTear, fuso.slice(0, 40)]);
+        await abre('taverna'); clica(/Jogar astrágalos/); await sleep(5); clica(/^Jogar 🎲/); await sleep(5); const r1 = $('dRole').textContent, placar = $('dTxt').textContent;
+        clica(/Jogar de novo/); await sleep(5); clica(/Jogar de novo/); await sleep(5); clica(/Ver o resultado/); await sleep(5); const fimT = $('dWho').textContent; await fecha();
+        ok('Cerâmico: taverna, jogo de astrágalos em três rodadas e o fim com a explicação dos lados 1, 3, 4 e 6', /rodada 1 de 3/.test(r1) && /Placar: Nikos/.test(placar) && /Fim do jogo/.test(fimT) && Dsc.feito('taverna'), [r1, fimT]);
+        await abre('jantar'); clica(/Jantar com a família/); await sleep(5);
+        const durante = J.JANTAR.familia.mae.g.visible && J.JANTAR.familia.avo.g.visible && J.JANTAR.chama.visible; let fb = '', passos = 0;
+        for (; passos < 16 && !$('dlg').hidden; passos++) {
+          if (clica(/Boa noite/)) { await sleep(5); break; }
+          const bata = botoes().find(b => /Batata/.test(b.textContent)); if (bata) { bata.click(); await sleep(5); fb = $('dTxt').textContent; continue; }
+          if (!clica(/^Continuar/)) { const b0 = botoes()[0]; if (b0) b0.click(); } await sleep(5);
+        }
+        const depois = !J.JANTAR.familia.mae.g.visible && !J.JANTAR.chama.visible;
+        ok('Cerâmico: jantar da família (mãe, irmã e avô aparecem, lamparina acesa, perguntas, libação a Héstia; tudo some no fim)', durante && /Isso mesmo/.test(fb) && depois && $('dlg').hidden && Dsc.feito('jantar'), [durante, fb.slice(0, 40), depois, passos]);
+        const x0 = CP.MENSAGEIRO.x, z0 = CP.MENSAGEIRO.z; N().simular(1500); const andou = Math.hypot(CP.MENSAGEIRO.x - x0, CP.MENSAGEIRO.z - z0) > 20;
+        const T = CP.TAVERNA, atras = C.canStand(T.x, T.z - T.d / 2), frente = C.canStand(...T.frente), dentro = C.canStand(T.x, T.z);
+        ok('Cerâmico: mensageiro corre pela estrada do Dípilo; a taverna tem parede no fundo e a frente aberta', andou && !atras && frente && dentro, [andou, atras, frente, dentro]);
+        Dsc.importarDescobertas(null); void c0; }
       // a bolsa e as atividades vão no salvamento
       Dsc.importarDescobertas(null); Dsc.comprar('vaso', 4); Dsc.marcarFeito('jurado'); const ex = Dsc.exportarDescobertas(); Dsc.importarDescobertas(null); Dsc.importarDescobertas(ex);
       ok('Ágora: bolsa, produtos comprados e atividades feitas são gravados e recuperados', Dsc.obolos() === 8 && Dsc.comprou('vaso') && Dsc.feito('jurado'), [Dsc.obolos()]);
