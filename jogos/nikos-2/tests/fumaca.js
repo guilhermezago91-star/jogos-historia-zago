@@ -334,7 +334,7 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 16 cartões, 7 conversas e 6 perguntas com ponto de interação', CARTOES.length === 16 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 7 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 25 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 25 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .7, X0 = -110, Z0 = -95, W = 210, H = 200, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
@@ -380,14 +380,14 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 18 && d.conversas.length === 7 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 27 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
     // custo: anéis numa malha só; selos só perto
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos.map(e => e.s);
       P.x = LOC.parthenon.x; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(o => o.visible).length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 13 selos, escondidos longe', aneis.length === 1 && selos.length === 13 && longe === 0, [aneis.length, selos.length, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 15 selos, escondidos longe', aneis.length === 1 && selos.length === 15 && longe === 0, [aneis.length, selos.length, longe]); }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 

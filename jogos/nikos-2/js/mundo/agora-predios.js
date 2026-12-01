@@ -45,7 +45,7 @@ function casaDaMoeda(B, F, scene, { ref, telhado, rect, COR, AGORA }) {
   // colisões: as três paredes (a frente fica aberta), a forja e a bigorna
   T.solid(0, -d / 2 + .25, w / 2, .35, 'moeda-fundo'); for (const s of [-1, 1]) T.solid(s * (w / 2 - .25), 0, .35, d / 2, 'moeda-lado');
   T.solid(-2, -1.5, .8, .6, 'moeda-forja'); T.solid(1.2, -.5, .5, .3, 'moeda-bigorna');
-  AGORA.entradas.moeda = { fora: T.W(0, d / 2 + 3), dentro: T.W(0, 1.2), ry };
+  AGORA.entradas.moeda = { fora: T.W(0, d / 2 + 3), dentro: T.W(0, 1.2), bigorna: T.W(1.2, -.5), operario: T.W(1.2, .45), ry };
   AGORA.predios.moeda = { x, z, w: d, d: w };
 }
 

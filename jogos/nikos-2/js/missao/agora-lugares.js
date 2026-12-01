@@ -13,6 +13,7 @@ import { lido, marcarLido } from '../sistemas/descobertas.js';
 import { criarAneis } from '../sistemas/marcadores.js';
 import { prender, soltar } from './missao.js';
 import { CARTOES_TXT, CENAS } from './agora-textos.js';
+import { PONTOS_POVO, HOPLITA } from './agora-povo.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
 const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública' };
@@ -25,6 +26,7 @@ function pontos() {
   const ps = p.painted_stoa, b = p.bouleuterio, h = p.heliaia, a = p.altar, z = p.zeus_altar, t = p.tyrannicides, c = LOC.agora;
   const tir = Math.atan2(c.x - t.x, c.z - t.z), [ox, oz] = e.ostraka;
   return {
+    ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)
     poikile: { p: [ps.x, ps.z + ps.d / 2 + 2.2], foco: [ps.x, ps.z, 3] },                        // diante da colunata (sul)
     herois: { p: [p.eponymous.x + p.eponymous.w / 2 + 2, p.eponymous.z], foco: [p.eponymous.x, p.eponymous.z, 2] },   // diante das estátuas (leste)
     boule: { p: [b.x + b.w / 2 + 3, b.z], foco: [b.x, b.z, 3] },                                  // fora da sala aberta (leste)
@@ -85,6 +87,9 @@ export function ligarCartoesAgora(scene) {
     { id: 'cena:tolos', x: e.tolos.dentro[0], z: e.tolos.dentro[1], r: 2.2, texto: 'Ver os prítanes almoçando', f: () => cena('tolos', [pt.x, pt.z, 1.6]) }
   ];
   registrarFonte(() => CENA_PTS, { prio: 1, vista: true });
+  // o hoplita de patrulha anda: o cartão acompanha a pessoa (descoberta manual "hoplita_patrulha" do original)
+  const HOP = { id: 'hoplita_patrulha', t: 'Um hoplita ateniense', sub: 'Soldado com escudo, lança e elmo', txt: '<p>Este é um <b>hoplita</b>, soldado de infantaria de Atenas. Ele usa um <b>elmo de bronze</b>, uma <b>couraça</b>, um grande <b>escudo redondo</b> e uma <b>lança</b>. Observe-o caminhando pela rua.</p><p>Os hoplitas combatiam em formação, protegendo uns aos outros com os escudos. Muitas vezes, precisavam comprar o próprio equipamento.</p>' };
+  registrarFonte(() => HOPLITA.f ? [{ id: 'lugar:hoplita_patrulha', x: HOPLITA.f.x, z: HOPLITA.f.z, r: 2.4, texto: (lido(HOP.id) ? 'Reler: ' : 'Ler sobre: ') + HOP.t, f: () => abrirCartao({ ...HOP, foco: [HOPLITA.f.x, HOPLITA.f.z, 1.5] }) }] : [], { prio: 0, vista: true });
   criarAneis(scene, CARTOES.map(C => ({ x: C.x, z: C.z, feito: () => lido(C.id) })));
   return CARTOES;
 }

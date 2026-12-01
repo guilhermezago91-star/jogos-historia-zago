@@ -28,6 +28,8 @@ import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, eta
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
 import { ligarOficina } from './missao/oficina.js';
 import { ligarCartoesAgora, CARTOES, abrirCartao } from './missao/agora-lugares.js';
+import { construirPovoAgora } from './missao/agora-povo.js';
+import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
 import { atualizarMarcadores } from './sistemas/marcadores.js';
 import { exportarDescobertas, lido } from './sistemas/descobertas.js';
@@ -54,6 +56,7 @@ function atualizar(dt, t) {
   atualizarAcropole(dt, t);
   atualizarMarcadores();
   atualizarConversasAgora();
+  atualizarPassantes(dt);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
@@ -120,6 +123,8 @@ async function iniciar() {
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
+  construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
+  construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
   definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));

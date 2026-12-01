@@ -65,3 +65,6 @@ Uma resposta; depois aparecem a resposta certa e a explicação do original. Nã
 | Escravizado com a ânfora (`q_livre`) | alforria; liberto vira meteco | diante da Stoa Sul: (-20; 2), ânfora no ombro | **migrado** |
 | Menina perto da fonte (`q_mulher`) | mulheres não votavam; cidadania pela mãe; voto feminino no Brasil (1932) | ao lado da fonte: (6,5; 16) | **migrado** |
 | Estrangeiro (`q_meteco`) | metecos: impostos e exército, sem voto; lei de Péricles | diante da Stoa Sul: (-30; 4) | **migrado** |
+
+## Atualização — Fase 7.2 (01/12/2026)
+Passaram de **ausente/parcial** para **migrado** (posições em D-044): Vendedor de azeite (`azeite`), Vendedor de vinho (`vinho`), O cambista (`banco`) e a moeda para examinar (`moeda_tocar`), Um senhor e seu escravizado (`escravo`), Sócrates conversando (`socrates`, com a conversa completa), Um sofista dando aula (`sofista`), Casa da Moeda (`moeda`) e o trabalhador (`t_mineiro`), A prisão (`prisao`), A corda vermelha (`corda`, arqueiros e corda; a assembleia continua ausente), Hoplita de patrulha (`hoplita_patrulha`). Pessoas circulando: 43 (item 4 da seção 4 do HANDOFF). **Continuam ausentes:** `anfora_tocar`, compras ("Comprar…"), klerotério e júri, oferenda a Zeus, ostracismo, assembleia, armeiro, ator e teatro.

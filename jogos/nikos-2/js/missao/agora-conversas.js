@@ -36,6 +36,7 @@ const FRENTE = 1.3, R = 2.4;   // o ponto de conversa fica 1,3 u à frente da pe
 export const CONVERSAS = [];   // {id, tipo: 'conversa'|'pergunta', dados, f (figura), x, z, ponto: [x, z]}
 const NOVAS = [];             // pessoas criadas aqui: corpo animado cortado fora da tela (como as da ágora, D-039)
 
+export const cortar = f => NOVAS.push(f);   // pessoas de outros módulos da ágora pedem o mesmo corte fora da tela
 function pessoa(scene, o, [x, z], olhar, kid, extra) {
   const f = criarNpc(scene, o, x, z, olhar); NOVAS.push(f);
   if (kid) f.g.scale.setScalar(kid);
@@ -50,7 +51,7 @@ function escudo(f) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .05, 20), bronze); m.rotation.z = Math.PI / 2; m.rotation.y = .3; m.position.set(-.35, .95, .2); f.g.add(m);
   f.arms[0].rotation.x = -1.2; f.tarefa = () => { f.arms[0].rotation.x = -1.2; };
 }
-function anfora(f) {   // no ombro, segura com a mão; vai junto do corpo animado (bodyItems)
+export function anfora(f) {   // no ombro, segura com a mão; vai junto do corpo animado (bodyItems)
   const b = new Batch(); b.parte(new THREE.SphereGeometry(.17, 10, 8), 0xb4643c, 0, 0, 0, { sy: 1.6 }); b.parte(new THREE.CylinderGeometry(.06, .08, .18, 8), 0xb4643c, 0, .3, 0);
   const m = b.mesh(); m.material = barro; m.position.set(.24, 1.62, -.04); m.rotation.z = -.5; f.g.add(m); f.bodyItems.push(m);
   f.arms[1].rotation.x = -2.6; f.tarefa = () => { f.arms[1].rotation.x = -2.6; };
@@ -85,7 +86,7 @@ export function ligarConversasAgora(scene) {
   registrarFonte(() => CONVERSAS.map(c => ({
     id: 'conversa:' + c.id, x: c.ponto[0], z: c.ponto[1], r: R,
     texto: c.tipo === 'conversa' ? (ouvida(c.id) ? 'Conversar de novo: ' : 'Conversar: ') + c.dados.who : (respondida(c.id) ? 'Responder de novo: ' : 'Responder: ') + c.dados.who,
-    f: () => (c.tipo === 'conversa' ? conversar : perguntar)(c)
+    f: () => (c.custom || (c.tipo === 'conversa' ? conversar : perguntar))(c)
   })), { prio: 1, vista: true });
   return CONVERSAS;
 }
@@ -94,11 +95,11 @@ export function ligarConversasAgora(scene) {
 let faltam = true;
 export function atualizarConversasAgora() { if (faltam) faltam = NOVAS.some(f => !permitirCorte(f) && !f.cortavel); }
 
-function comecar(c) { prender(c.x, c.z); virarPara(c.x, c.z); }
-const voltar = c => () => { c.f.gesture = c.tipo === 'conversa' ? 2 : 3; soltar(); };
+export function comecar(c) { prender(c.x, c.z); virarPara(c.x, c.z); }
+export const voltar = c => () => { c.f.gesture = c.tipo === 'conversa' ? 2 : 3; soltar(); };
 
 // conversa (talkDialog do original): uma fala por tela; no fim, volta a passear
-function conversar(c) {
+export function conversar(c) {
   comecar(c); marcarOuvida(c.id); c.f.gesture = 1;
   const pg = c.dados.pages, fim = voltar(c);
   sequencia(pg.map((h, k) => () => dlg('Na rua · conversa' + (pg.length > 1 ? ' · ' + (k + 1) + ' de ' + pg.length : ''), c.dados.who, h,
