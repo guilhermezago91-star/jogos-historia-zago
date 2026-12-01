@@ -2,6 +2,10 @@
 
 Regras para qualquer conversa ou IA que mexer neste repositório. Ler antes de começar.
 
+## Protocolo permanente dos projetos históricos
+
+Antes de trabalhar em Nikos, Piratininga ou Rio 1808, leia [PROTOCOLO-DESENVOLVIMENTO.md](PROTOCOLO-DESENVOLVIMENTO.md). Regras essenciais: preservar conteúdo e versões estáveis; comparar paridade com o original; respeitar cronologia e mapa aprovado; limitar alterações ao escopo; reutilizar sistemas; testar regressões; adiar otimizações para a fase acordada; documentar e enviar somente com autorização. As regras específicas de cada jogo continuam valendo.
+
 ## Quem é o professor e como falar com ele
 
 - Professor de História da rede pública de São Paulo. Não sabe programar: cria os jogos com IA.
