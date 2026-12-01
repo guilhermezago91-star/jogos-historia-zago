@@ -6,28 +6,64 @@ import { D as PLANTA, LOC, Hg } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { addCirc, addOBB, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
-import { carregarGLB } from '../motor/assets.js';
+import { carregarGLB, fundirMalhas } from '../motor/assets.js';
 import { luzes } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
+import { P } from '../estado.js';
+import { texturas, Faixas } from './acropole-ornatos.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
-export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null };
+export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null, telhado: null };
 const PEDRA = 0xd8cfb8, MARMORE = 0xece4d0, MARMORE2 = 0xe2d9c3, MADEIRA = 0x7a5a30, BRONZE = 0x8a6a2a, ESCURO = 0x2e2824;
+const OURO = 0xd9a93c, VERMELHO = 0xa8322a, AZUL = 0x24468f, VERDE = 0x3f6b3a, OCRE = 0xc28a3a;
 export const ALTAR = { x: 82, z: 65 };   // Grande Altar de Atena: a leste do Erecteion, com a área ritual a leste (Valavanis et al. 2022, fig. 5)
 
 export function construirAcropole(scene) {
-  const B = new Batch(), Y = Hg(LOC.parthenon.x, LOC.parthenon.z);   // altura do platô
-  recinto(B, Y); propileus(B, Y); partenon(B, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, Y); promacos(B, Y); grandeAltar(B, Y);
+  const B = new Batch(), F = new Faixas(), BT = new Batch(), Y = Hg(LOC.parthenon.x, LOC.parthenon.z);   // altura do platô
+  recinto(B, Y); propileus(B, F, BT, Y); partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
+  F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
+  ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
+  scene.add(ACROPOLE.telhado.mesh);
+  promacos(scene, Y);
   construirOliveira(scene);
   construirInterior(scene);
 }
 
 /* ---------- peças ---------- */
 const colG = {};
-function coluna(B, x, y0, z, h, r, hex = MARMORE, topo = .8) {   // fuste: tronco de cone baixo e ábaco
+function coluna(B, x, y0, z, h, r, hex = MARMORE, topo = .8, aneis = false) {   // fuste: tronco de cone baixo e ábaco; aneis: faixas vermelha e azul sob o capitel (Nikos 1.0)
   const k = h + '|' + r + '|' + topo, geo = colG[k] || (colG[k] = new THREE.CylinderGeometry(r * topo, r, h, 9));
   B.parte(geo, hex, x, y0 + h / 2, z); B.box(x, y0 + h, z, r * 2.5, r * .5, r * 2.5, 0, hex);
+  if (aneis) {
+    const a = 'aR' + r, b = 'aB' + r;
+    B.parte(colG[a] || (colG[a] = new THREE.CylinderGeometry(r * topo * 1.1, r * topo * 1.1, .1, 9)), VERMELHO, x, y0 + h - .42, z);
+    B.parte(colG[b] || (colG[b] = new THREE.CylinderGeometry(r * topo * 1.22, r * topo * 1.16, .12, 9)), AZUL, x, y0 + h - .12, z);
+  }
+}
+// acrotério dourado (palmeta): do Nikos 1.0, em formas simples; lado = ±1 (a palmeta fica no plano do frontão, que olha para ±x)
+function acroterio(B, x, y, z, s) {
+  B.parte(new THREE.SphereGeometry(.22, 8, 6), OURO, x, y + .28 * s, z, { sx: .35 * s, sy: 1.4 * s, sz: s });
+  for (const k of [-1, 1]) B.parte(new THREE.SphereGeometry(.12, 6, 5), OURO, x, y + .16 * s, z + k * .2 * s, { sx: .35 * s, sy: 1.6 * s, sz: s, rx: -k * .6 });
+  B.parte(new THREE.CylinderGeometry(.08 * s, .12 * s, .14 * s, 8), OURO, x, y, z);
+}
+// estátuas coloridas no frontão (Nikos 1.0, pedimentStatues): nove figuras que descem de altura para as pontas; Atena (elmo e lança dourados) ao centro.
+// Só este conjunto: o Nikos 1.0 tinha também as estátuas cinzentas de addPediment, por cima destas (duplicadas, descartadas aqui).
+function estatuasFrontao(B, xFace, base, cz, w, hMax) {
+  const mantos = [VERMELHO, AZUL, VERDE, OCRE, VERMELHO, AZUL, VERDE, OCRE, AZUL];
+  for (let i = 0; i < 9; i++) {
+    const u = -1 + 2 * (i + .5) / 9, hAv = hMax * (1 - Math.abs(u)) - .08, z = cz + u * (w / 2 - .9);
+    if (hAv < .75) { B.parte(new THREE.CylinderGeometry(.15, .18, .95, 7), mantos[i], xFace, base + .17, z, { rx: Math.PI / 2, rz: 0, ry: 0 }); B.parte(new THREE.SphereGeometry(.12, 7, 5), 0xe9dcc6, xFace, base + .27, z + (u > 0 ? -.5 : .5)); continue; }   // figuras deitadas nos cantos
+    const hh = Math.min(hAv, 2.2), k = hh / 1.8;
+    B.parte(new THREE.CylinderGeometry(.14 * k, .24 * k, 1.3 * k, 8), mantos[i], xFace, base + .65 * k, z);
+    B.parte(new THREE.SphereGeometry(.13 * k, 8, 6), 0xe9dcc6, xFace, base + 1.43 * k, z);
+    B.parte(new THREE.SphereGeometry(.135 * k, 8, 5, 0, Math.PI * 2, 0, Math.PI * .55), 0x5a3a22, xFace, base + 1.47 * k, z);
+    if (i === 4) {
+      B.parte(new THREE.ConeGeometry(.15 * k, .3 * k, 8), OURO, xFace, base + 1.62 * k, z);
+      B.parte(new THREE.CylinderGeometry(.025 * k, .025 * k, 2.1 * k, 5), OURO, xFace, base + 1.05 * k, z + .3 * k);
+      B.parte(new THREE.CylinderGeometry(.3 * k, .3 * k, .04, 12), OURO, xFace, base + .9 * k, z - .28 * k, { rz: Math.PI / 2 });
+    }
+  }
 }
 function prisma(B, cx, y0, cz, vao, comp, h, hex) {   // telhado de duas águas (cumeeira ao longo de x); as pontas são os frontões
   const sh = new THREE.Shape(); sh.moveTo(-vao / 2, 0); sh.lineTo(vao / 2, 0); sh.lineTo(0, h); sh.closePath();
@@ -54,35 +90,55 @@ function recinto(B, Y) {
 }
 
 /* ---------- Propileus: fachada dórica a oeste, passagem central com colunas jônicas, alas laterais ---------- */
-function propileus(B, Y) {
-  const L = LOC.propylaea, x0 = L.x - 4.5, zc = L.z, H = 7.4, PASSA = 4;   // passagem livre: zc ± 4
+function propileus(B, F, BT, Y) {
+  const L = LOC.propylaea, x0 = L.x - 4.5, zc = L.z, H = 7.4, PASSA = 4, T = texturas();   // passagem livre: zc ± 4
   B.box(L.x, Y - .35, zc, 10, .7, 18.8, 0, 0xc9bfa5);   // soleira
   for (const s of [-1, 1]) {
     const za = zc + s * PASSA, zb = zc + s * 9;   // ala: da passagem até a borda do lote
     B.box(L.x + 1, Y, (za + zb) / 2, 7.1, H, Math.abs(zb - za), 0, PEDRA);
-    for (let k = 0; k < 3; k++) coluna(B, x0 + 1, Y, zc + s * (PASSA + .9 + k * 1.6), 6.2, .5);
+    for (let k = 0; k < 3; k++) coluna(B, x0 + 1, Y, zc + s * (PASSA + .9 + k * 1.6), 6.2, .5, MARMORE, .8, true);
     addOBB(L.x, (za + zb) / 2, 4.5, Math.abs(zb - za) / 2, 0, s < 0 ? 'propylaea_n' : 'propylaea_s');
   }
   B.box(x0 + .9, Y + 6.7, zc, 1.8, 1.1, 18, 0, MARMORE);      // arquitrave e friso sobre as seis colunas
+  F.add(T.DORIC, x0 - .02, Y + 7.3, zc, 18, .6, -Math.PI / 2, 0, 18 / 6.4);      // tríglifos e métopas na fachada oeste
+  F.add(T.MEANDER, x0 - .02, Y + 7.72, zc, 18, .16, -Math.PI / 2, 0, 18 / 2.56);  // meandro sob o frontão
   prisma(B, x0 + .9, Y + 7.8, zc, 18, 1.8, 2.3, MARMORE2);    // frontão
+  prisma(B, x0 - .02, Y + 7.8, zc, 17.2, .06, 2.15, AZUL);    // tímpano azul
+  acroterio(B, x0 + .9, Y + 10.1, zc, 1.2); for (const s of [-1, 1]) acroterio(B, x0 + .9, Y + 7.9, zc + s * 9.1, .8);
+  // cobertura da passagem: laje de mármore com forro azul; malha à parte (translúcida com Nikos embaixo), sem colisão e fora dos oclusores
+  BT.box(L.x, Y + 6.9, zc, 9, .5, PASSA * 2, 0, 0xcfc6ad); BT.box(L.x, Y + 6.85, zc, 8.8, .06, PASSA * 2 - .2, 0, AZUL);
   for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = L.x - 1.5 + k * 1.5, z = zc + s * 2.7; coluna(B, x, Y, z, 5.4, .38, MARMORE2, .85); addCirc(x, z, .45, 'propylaea_col'); }   // colunas jônicas da passagem
 }
 
 /* ---------- Partenon: 8 × 17 colunas dóricas, cela com a porta a leste (o interior é construído abaixo) ---------- */
-function partenon(B, Y) {
-  const L = LOC.parthenon, cx = L.x, cz = L.z, T = Y + 1.4;   // piso do templo = piso do interior (Y + 1,4)
+function partenon(B, F, Y) {
+  const L = LOC.parthenon, cx = L.x, cz = L.z, T = Y + 1.4, O = texturas();   // piso do templo = piso do interior (Y + 1,4)
   [[44, 19], [43.2, 18.2], [42.4, 17.4]].forEach(([w, d], i) => B.box(cx, Y + i * .467, cz, w, .467, d, 0, 0xe6dcc4));   // três degraus
-  for (let i = 0; i < 17; i++) for (const s of [-1, 1]) coluna(B, cx - 19.6 + i * 2.45, T, cz + s * 7.2, 8.4, .62);
-  for (let j = 1; j < 7; j++) for (const s of [-1, 1]) coluna(B, cx + s * 19.6, T, cz - 7.2 + j * 14.4 / 7, 8.4, .62);
+  for (let i = 0; i < 17; i++) for (const s of [-1, 1]) coluna(B, cx - 19.6 + i * 2.45, T, cz + s * 7.2, 8.4, .62, MARMORE, .8, true);
+  for (let j = 1; j < 7; j++) for (const s of [-1, 1]) coluna(B, cx + s * 19.6, T, cz - 7.2 + j * 14.4 / 7, 8.4, .62, MARMORE, .8, true);
   const cel = { x: cx + 4.1, l: 22.4, w: 10.6, h: 8.4 };
   B.box(cel.x, T, cz, cel.l, cel.h, cel.w, 0, MARMORE);
+  F.quatro(O.PROCESSION, cel.x, cz, cel.l, cel.w, T + 7.7, .75, 8, .03);   // friso das Panateneias no alto da cela (Nikos 1.0)
   for (let j = 0; j < 6; j++) coluna(B, cel.x + cel.l / 2 + 2.2, T, cz - 5 + j * 2, 7.6, .5, MARMORE2);   // pórtico de entrada, a leste
   const pf = cel.x + cel.l / 2;   // face leste da cela: a porta
   B.box(pf + .06, T, cz, .3, 5.9, 3.8, 0, ESCURO); B.box(pf + .2, T + 5.9, cz, .5, .5, 4.6, 0, 0xc9a24a);   // vão escuro e verga dourada
   B.box(pf + .2, T, cz - 2.1, .5, 5.9, .4, 0, 0xc9a24a); B.box(pf + .2, T, cz + 2.1, .5, 5.9, .4, 0, 0xc9a24a);
+  for (const s of [-1, 1]) {   // folhas de madeira abertas para fora, com fecho de bronze e cravos dourados
+    const a = s * 50 * Math.PI / 180, hx = pf + .25, hz = cz + s * 1.9, mx = hx + Math.cos(a) * .85, mz = hz + Math.sin(a) * .85;
+    B.box(mx, T, mz, 1.7, 5.7, .16, -a, 0x6b4a2a); B.box(mx, T + 2.7, mz, 1.72, .14, .2, -a, OURO);
+    for (let k = 0; k < 3; k++) B.box(hx + Math.cos(a) * (.35 + k * .5), T + 1.4 + k * .9, hz + Math.sin(a) * (.35 + k * .5) - Math.sin(a) * .1, .12, .12, .22, -a, OURO);
+  }
   B.box(cx, T + 8.4, cz, 43, 1.4, 17.2, 0, MARMORE);          // arquitrave e friso
+  F.quatro(O.DORIC, cx, cz, 43, 17.2, T + 9.25, .8, 9.8, .02);          // tríglifos azuis e métopas vermelhas com combates (um tríglifo por 2,45 u)
   B.box(cx, T + 9.8, cz, 43.8, .4, 17.8, 0, 0xd9cfb6);        // cornija
+  F.quatro(O.MEANDER, cx, cz, 43.8, 17.8, T + 10.0, .16, 2.56, .02);    // meandro dourado sobre vermelho
   prisma(B, cx, T + 10.2, cz, 17.8, 43.6, 2.7, MARMORE2);     // telhado e frontões
+  for (const s of [-1, 1]) {   // tímpano azul, geison, estátuas coloridas e acrotérios dourados nos dois frontões
+    prisma(B, cx + s * 21.83, T + 10.2, cz, 17.4, .06, 2.6, AZUL);
+    B.box(cx + s * 22.1, T + 10.1, cz, .6, .14, 17.8, 0, 0xd9cfb6);
+    estatuasFrontao(B, cx + s * 22.0, T + 10.24, cz, 17.8, 2.45);
+    acroterio(B, cx + s * 21.8, T + 12.95, cz, 1.4); for (const k of [-1, 1]) acroterio(B, cx + s * 21.8, T + 10.3, cz + k * 9.05, .9);
+  }
   B.box(cx + 24.5, Y + .02, cz, 5, .06, 7, 0, 0xcdb98a);       // lajes diante da escada leste: o caminho até a porta
   addOBB(cx, cz, 22, 9.5, 0, 'parthenon');
   ACROPOLE.porta = [cx + 25, cz];
@@ -112,26 +168,50 @@ function pandroseion(B, Y) {
 }
 
 /* ---------- Templo de Atena Nice, no bastião sudoeste ---------- */
-function atenaNice(B, Y) {
-  const L = LOC.nike, T = Y + 1.8;
+function atenaNice(B, F, Y) {
+  const L = LOC.nike, T = Y + 1.8, O = texturas(), cxT = L.x - .2;
   B.box(L.x, Y - 1.2, L.z + .2, 13, 3, 9.6, 0, 0xc9bfa5);    // bastião, ligado à ala sul dos Propileus e ao recinto
   addOBB(L.x, L.z + .2, 6.5, 4.8, 0, 'bastiao');
   B.box(L.x, T, L.z, 6.6, .3, 4.6, 0, 0xe2d9c3);
-  B.box(L.x - .2, T + .3, L.z, 3.2, 3, 2.8, 0, MARMORE);
-  for (const fx of [L.x + 2.4, L.x - 2.8]) for (let k = 0; k < 4; k++) coluna(B, fx, T + .3, L.z - 1.5 + k, 3, .24, MARMORE, .85);   // quatro colunas jônicas à frente (leste) e quatro atrás
-  B.box(L.x - .2, T + 3.3, L.z, 6.2, .6, 3.6, 0, MARMORE); prisma(B, L.x - .2, T + 3.9, L.z, 3.6, 6.2, 1.1, MARMORE2);
+  // cela aberta para leste (a fachada), com a estátua de culto de madeira: Atena Nice sem asas, com o elmo numa mão e a romã na outra
+  B.box(L.x - 1.65, T + .3, L.z, .3, 3, 2.8, 0, MARMORE);                                  // parede do fundo
+  for (const s of [-1, 1]) B.box(cxT, T + .3, L.z + s * 1.25, 3.2, 3, .3, 0, MARMORE);      // paredes laterais
+  B.box(cxT, T + .3, L.z, 3, .1, 2.2, 0, 0xcfc6ad);                                          // piso da cela
+  B.box(L.x - .9, T + .4, L.z, .8, .5, .8, 0, 0xc2b79d);                                      // pedestal
+  B.parte(new THREE.CylinderGeometry(.2, .3, 1.5, 8), 0x9a7a4a, L.x - .9, T + 1.4, L.z);     // corpo, de madeira (xoanon)
+  B.parte(new THREE.SphereGeometry(.17, 8, 6), 0xb08a5a, L.x - .9, T + 2.3, L.z);            // cabeça
+  B.parte(new THREE.SphereGeometry(.19, 8, 5, 0, Math.PI * 2, 0, Math.PI * .55), OURO, L.x - .9, T + 2.35, L.z);   // elmo
+  B.parte(new THREE.SphereGeometry(.09, 6, 5), OURO, L.x - .6, T + 1.9, L.z - .3);           // elmo na mão estendida
+  B.parte(new THREE.SphereGeometry(.07, 6, 5), VERMELHO, L.x - .6, T + 1.9, L.z + .3);       // romã
+  for (const fx of [L.x + 2.4, L.x - 2.8]) for (let k = 0; k < 4; k++) {   // quatro colunas jônicas à frente (leste) e quatro atrás, com volutas azuis nos dois lados
+    const z = L.z - 1.5 + k; coluna(B, fx, T + .3, z, 3, .24, MARMORE, .85);
+    for (const v of [-1, 1]) B.parte(new THREE.CylinderGeometry(.11, .11, .14, 8), AZUL, fx, T + 3.2, z + v * .2, { rz: Math.PI / 2 });
+  }
+  B.box(cxT, T + 3.3, L.z, 6.2, .6, 3.6, 0, MARMORE);                                        // entablamento
+  F.add(O.NICE, cxT + 3.12, T + 3.6, L.z, 3.6, .5, Math.PI / 2, 0, .5);                       // leste: assembleia dos deuses
+  F.add(O.NICE, cxT - 3.12, T + 3.6, L.z, 3.6, .5, -Math.PI / 2, .5, 1);                      // oeste: combate
+  F.add(O.NICE, cxT, T + 3.6, L.z + 1.82, 6.2, .5, 0, .5, 1); F.add(O.NICE, cxT, T + 3.6, L.z - 1.82, 6.2, .5, Math.PI, .5, 1);   // lados: combate
+  B.box(cxT, T + 3.9, L.z, 6.4, .12, 3.8, 0, 0xd9cfb6); F.quatro(O.MEANDER, cxT, L.z, 6.4, 3.8, T + 3.96, .12, 2.56, .02);
+  prisma(B, cxT, T + 4.02, L.z, 3.6, 6.2, 1.1, MARMORE2);
+  for (const s of [-1, 1]) { prisma(B, cxT + s * 3.1, T + 4.02, L.z, 3.4, .06, 1.0, AZUL); acroterio(B, cxT + s * 3.1, T + 5.1, L.z, .8); for (const k of [-1, 1]) acroterio(B, cxT + s * 3.1, T + 4.1, L.z + k * 1.8, .5); }   // tímpano azul e acrotérios
 }
 
-/* ---------- Atena Promacos (bronze) ---------- */
-function promacos(B, Y) {
-  const L = LOC.promachos;
-  B.box(L.x, Y, L.z, 3, 2.2, 3, 0, 0xc2b79d);
-  B.parte(new THREE.CylinderGeometry(.55, .85, 4.2, 10), BRONZE, L.x, Y + 4.3, L.z);                           // túnica
-  B.parte(new THREE.CylinderGeometry(.6, .55, 1.4, 10), BRONZE, L.x, Y + 7.1, L.z);                            // tronco
-  B.parte(new THREE.SphereGeometry(.42, 10, 8), BRONZE, L.x, Y + 8.1, L.z);                                    // cabeça
-  B.parte(new THREE.BoxGeometry(.14, .5, .9), BRONZE, L.x, Y + 8.6, L.z);                                      // penacho do elmo
-  B.parte(new THREE.CylinderGeometry(.07, .07, 8.5, 6), 0x6a5020, L.x + .9, Y + 6.5, L.z, { rz: -.06 });        // lança
-  B.parte(new THREE.CylinderGeometry(1, 1, .15, 14), 0x7a5a24, L.x - .9, Y + 4, L.z, { rz: Math.PI / 2 });      // escudo
+/* ---------- Atena Promacos (bronze): a figura humana do jogo (Nikos 1.0, statueAt) com elmo, lança e escudo, fundida numa malha ---------- */
+function promacos(scene, Y) {
+  const L = LOC.promachos, g = new THREE.Group(), bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, metalness: .3, roughness: .45, emissive: 0x140c04 });
+  g.position.set(L.x, Y, L.z); g.rotation.y = -Math.PI / 2; scene.add(g);   // olha para oeste: de frente para quem chega pelos Propileus
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3, 2.2, 3), new THREE.MeshStandardMaterial({ color: 0xc2b79d, roughness: .9 })); base.position.y = 1.1; g.add(base);
+  const f = criarFigura({ dress: true, veil: null, cap: 0xffffff, skin: 0xffffff, proprio: true });
+  f.g.traverse(m => { if (m.isMesh) m.material = bronze; });
+  f.g.scale.setScalar(3.6); f.g.position.y = 2.2; g.add(f.g);
+  f.arms[1].rotation.x = -.5; f.arms[0].rotation.x = -.4;
+  const peca = (geo, y, x, z, rot) => { const m = new THREE.Mesh(geo, bronze); m.position.set(x, y, z); if (rot) m.rotation.z = rot; f.g.add(m); return m; };
+  peca(new THREE.CylinderGeometry(.025, .025, 2.6, 6), 1.5, .5, .18);                       // lança (em unidades da figura; escala 3,6)
+  peca(new THREE.ConeGeometry(.06, .25, 6), 2.9, .5, .18);                                   // ponta
+  peca(new THREE.CylinderGeometry(.42, .42, .05, 18), 1.05, -.52, .08, Math.PI / 2);         // escudo redondo
+  peca(new THREE.SphereGeometry(.15, 10, 6, 0, Math.PI * 2, 0, Math.PI * .6), 1.6, 0, 0);    // elmo
+  peca(new THREE.BoxGeometry(.05, .16, .3), 1.77, 0, 0);                                     // penacho do elmo
+  fundirMalhas(g);
   addCirc(L.x, L.z, 2.1, 'promachos');
 }
 
@@ -266,6 +346,14 @@ export function mostrarInterior(on) {
 export function interiorVisivel() { return !!(ACROPOLE.interior && ACROPOLE.interior.g.visible); }
 
 export function atualizarAcropole(dt, t) {
+  const R = ACROPOLE.telhado;   // cobertura da passagem dos Propileus: translúcida com Nikos embaixo (mesma técnica dos telhados da Ágora)
+  if (R) {
+    const m = R.mesh.material, alvo = P.x > R.x0 && P.x < R.x1 && P.z > R.z0 && P.z < R.z1 ? .25 : 1;
+    if (m.opacity !== alvo) {
+      m.opacity += Math.sign(alvo - m.opacity) * Math.min(.08, Math.abs(alvo - m.opacity));
+      const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
+    }
+  }
   const I = ACROPOLE.interior; if (!I || !I.g.visible) return;
   const k = 1 + Math.sin(t * 9) * .05 + Math.sin(t * 23) * .03;
   I.L1.intensity = 3.2 * k; I.L2.intensity = 2.2 * k;
