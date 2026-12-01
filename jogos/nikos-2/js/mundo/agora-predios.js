@@ -8,6 +8,7 @@ import { LOC } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { groundY, addOBB, addCirc } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
+import { toldoPano } from './mercado.js';
 
 const MOEDA = { x: 6.5, z: -11.5, ry: -Math.PI / 2, w: 9, d: 7 };    // a sudeste da praça, de frente para o oeste (ry: +z local → -x)
 const PRISAO = { x: -77, z: 16, ry: Math.PI / 2, w: 8, d: 10 };      // a oeste da Heliaia, grade para o leste (ry: +z local → +x)
@@ -19,7 +20,7 @@ export function construirPredios(scene, H) {
   casaDaMoeda(B, F, scene, H);
   prisao(B, H);
   cambista(B, H);
-  barracasExtras(B, H);
+  barracasExtras(B, H, scene);
   braseiros(B, F, H);
   const m = B.mesh(); m.material.side = THREE.DoubleSide; scene.add(tileMesh(m, 40));
   const f = F.mesh(); f.material = new THREE.MeshBasicMaterial({ vertexColors: true }); scene.add(f);
@@ -79,13 +80,13 @@ function cambista(B, { ref, AGORA }) {
 }
 
 /* ---------- barracas de azeite e de vinho (as do original que a missão de Hermes não usa); mesma receita de mercado.js ---------- */
-function barracasExtras(B, { ref, COR, AGORA }) {
+function barracasExtras(B, { ref, COR, AGORA }, scene) {
   const L = LOC.market, bx = L.x + 7;
   for (const [id, dz, toldo] of [['azeite', -17, 0x6f7d55], ['vinho', -23, 0x8b4a52]]) {
     const x = bx, zz = L.z + dz, y = groundY(x, zz), T = ref(B, x, zz, 0, y);
     T.box(0, 0, 0, 1.0, .85, 2.4, 0x9c7a58);
     for (const [ox, oz] of [[-.55, -1.25], [-.55, 1.25], [1.55, -1.25], [1.55, 1.25]]) T.box(ox, 0, oz, .1, 2.3, .1, 0x7a5a3a);
-    T.box(.5, 2.3, 0, 2.4, .08, 2.9, toldo);
+    toldoPano(scene, B, x, y, zz, toldo);
     if (id === 'azeite') {   // ânforas de barro, cesto de azeitonas verdes e pretas
       for (let i = 0; i < 3; i++) { T.col(.1, .85, -.9 + i * .9, .17, .12, .5, COR.barro, 8); T.parte(new THREE.SphereGeometry(.22, 8, 6), COR.barro, .1, 1.5, -.9 + i * .9, { sy: .8 }); }
       for (let i = 0; i < 2; i++) T.col(1.2, 0, -.7 + i * 1.4, .28, .2, .8, COR.barro, 8);

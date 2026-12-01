@@ -210,3 +210,10 @@ Conferido contra o código do Nikos 1.0 (`PLACES`, `buy`, `kleroterion`, `trialD
 **Sem nada a migrar:** ostracismo. O original só tem o cartão informativo "Cacos do ostracismo" (já migrado); não existe votação.
 **Fora do escopo/ainda ausente:** missão de Hermes mantém o troco e a bolsa próprios (1 dracma narrado), sem ligar à bolsa nova; "O mistério das hermas" (capítulo posterior do original); roteiro guiado do professor, Caderno de descobertas e "Para onde olhar?" (interfaces do modo professor, ainda sem painel).
 **Verificação:** `tests/fumaca.js` 166 de 166 (7 novas verificações: compras, sorteio, julgamento, Zeus, ânfora e direitos, salvamento). FPS não medido; teclado físico e celular não testados.
+
+## D-046 — Ágora: auditoria final de paridade (01/12/2026, branch `nikos-2-paridade`)
+Comparação item a item com o Nikos 1.0 em [PARIDADE-AGORA.md](PARIDADE-AGORA.md). Recuperado nesta etapa: nove hermas detalhadas (eram três) e o **mistério das hermas**; **armeiro** (oficina do 0 A.D., ferreiro, aprendiz, panóplia e preço); marco da ágora com inscrição e bacia; estacas dos Epônimos; espada dos Tiranicidas; pedras da praça; bancos de mármore; taças da Tólos; edifício `market`, caixotes e sacos; toldo de pano com franja e mercadoria nas barracas; carregador com carrinho, homem com burro e cão.
+**Assets (D-004, só leitura, os mesmos do Nikos 1.0, licença 0 A.D. em `modelos/0ad/LICENCA-0AD.txt`):** `0ad/ferreiro.glb`, `0ad/carga.glb`, `0ad/handcart.glb`, `0ad/donkey.glb`, `0ad/dog.glb`, `0ad/agora0ad.glb` (nó `market`, já carregado pela ágora) e `lowpoly/marble_bench.glb`. Nenhum arquivo copiado. O professor pediu "recuperar o que ainda falta do original".
+**Posições novas escolhidas na Planta C (sem alterá-la):** armeiro (−86; −24), edifício do mercado (≈ 8; −30), nove hermas em fila de x −52 a −40 (z −68,6), cartão do mistério (−38; −66,6).
+**Diferenças aceitas e dependências:** ver PARIDADE-AGORA.md (chão e vegetação do original, dia e noite, assembleia na Pnyx, modo professor).
+**Testes:** 168 de 168. Custo de desenho subiu (centro 340, vista geral 456 chamadas); FPS real não medido.

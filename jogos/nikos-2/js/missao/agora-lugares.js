@@ -17,7 +17,7 @@ import { PONTOS_POVO, HOPLITA } from './agora-povo.js';
 import { ACOES, PONTOS_ATIV } from './agora-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
-const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas' };
+const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas', armeiro: '🛡️ Descoberta: O armeiro', hermas_misterio: '🔍 Descoberta: Mistério das hermas' };
 const R = 2.8;   // alcance padrão de um cartão (u)
 
 // ponto [x, z] de cada cartão e o que a câmera enquadra (foco [x, z, altura]); calculado depois que a ágora existe

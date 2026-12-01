@@ -31,6 +31,7 @@ import { ligarCartoesAgora, CARTOES, abrirCartao } from './missao/agora-lugares.
 import { construirPovoAgora } from './missao/agora-povo.js';
 import { ligarAtividadesAgora } from './missao/agora-atividades.js';
 import { ligarBolsa } from './ui/bolsa.js';
+import { ornamentosExtras, atualizarExtrasAgora } from './mundo/agora-extras.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
 import { atualizarMarcadores } from './sistemas/marcadores.js';
@@ -59,6 +60,7 @@ function atualizar(dt, t) {
   atualizarMarcadores();
   atualizarConversasAgora();
   atualizarPassantes(dt);
+  atualizarExtrasAgora(dt, t);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
@@ -126,6 +128,7 @@ async function iniciar() {
   ligarLivro(DEUSES, () => MIS.got);
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
   construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
+  ornamentosExtras(scene);      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2)
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)

@@ -10,10 +10,14 @@ import { canStand, linhaLivre, groundY } from './colisao.js';
 import { AGORA } from './agora.js';
 import { anfora } from '../missao/agora-conversas.js';
 import { HOPLITA } from '../missao/agora-povo.js';
+import { modelo } from './agora-extras.js';
 
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];
 const PRAZA = { x0: -60, x1: 0, z0: -58, z1: 12 }, MERCADO = { x0: -16, x1: -5, z0: -44, z1: -10 };
 const PERTO = 55;            // u: além disto a pessoa anda, mas não é desenhada nem animada
+// o carregador com o carrinho de mão e o homem com o burro carregado: vêm do campo pela rua larga (Panatenaica) até o mercado (original: CART_ROUTE e DONKEY_ROUTE)
+const ROTA_CARRINHO = [[14, 23], [9, 15], [2, 5], [-5, -3], [-8, -6], [-5, -3], [2, 5], [9, 15]];
+const ROTA_BURRO = [[15.5, 24], [10.5, 16], [3.5, 6], [-3.5, -2], [-7, -5.5], [-3.5, -2], [3.5, 6], [10.5, 16]];
 const ROTA_HOPLITA = [[-33, -33], [-25, -25], [-17, -16], [-10, -8], [-17, -16], [-25, -25]];
 export const PASSANTES = { lista: [], desenhar: true };   // desenhar = false só para medir o custo sem eles (testes)
 const W = PASSANTES.lista;                // {f, x, z, tx, tz, sp, espera, seguir, agua, mercado, rota, i}
@@ -72,7 +76,19 @@ export function construirPassantes(scene) {
   const h = nova(scene, { tunic: 0xb9a186, short: true, beard: true, skin: 0xb4865f }, equipar);   // hoplita de patrulha
   [h.x, h.z] = ROTA_HOPLITA[0]; h.rota = ROTA_HOPLITA; h.i = 1; [h.tx, h.tz] = ROTA_HOPLITA[1]; h.sp = 1.45; h.espera = 0; h.f.g.position.set(h.x, groundY(h.x, h.z), h.z);
   HOPLITA.f = h;
+  carregadores(scene);
   return W;
+}
+
+function carregadores(scene) {
+  const rota = (w, R, sp) => { w.rota = R; w.i = 1; [w.x, w.z] = R[0]; [w.tx, w.tz] = R[1]; w.sp = sp; w.espera = 0; w.f.g.position.set(w.x, groundY(w.x, w.z), w.z); };
+  const cesto = () => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .24, .36, 10), new THREE.MeshStandardMaterial({ color: 0xa8825a, roughness: 1 })); return c; };
+  const c = nova(scene, { tunic: 0x8a7a62, short: true, beard: true }); rota(c, ROTA_CARRINHO, 1.0); c.f.tarefa = () => { c.f.arms[0].rotation.x = c.f.arms[1].rotation.x = -.7; };
+  const m = nova(scene, { tunic: 0x76764f, short: true, beard: true }); rota(m, ROTA_BURRO, 1.05);
+  const carrinho = new THREE.Group(), burro = new THREE.Group(); scene.add(carrinho, burro); carrinho.visible = burro.visible = false;
+  modelo('0ad/handcart.glb', 2.3).then(h => { if (h) { h.children[0].rotation.y = Math.PI / 2; carrinho.add(h); const b = cesto(); b.position.y = .85; carrinho.add(b); } });
+  modelo('0ad/donkey.glb', 1.9).then(h => { if (h) { burro.add(h); for (const s of [-1, 1]) { const b = cesto(); b.scale.setScalar(.8); b.position.set(s * .42, 1.0, 0); burro.add(b); } } });
+  c.acomp = { g: carrinho, d: 1.45 }; m.acomp = { g: burro, d: -1.8 };
 }
 
 const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _esf = new THREE.Sphere(), _c = new THREE.Vector3();
@@ -99,6 +115,7 @@ export function atualizarPassantes(dt) {
     }
     const y = groundY(w.x, w.z), perto = Math.hypot(P.x - w.x, P.z - w.z) < PERTO && _fr.intersectsSphere(_esf.set(_c.set(w.x, y + 1, w.z), 2));
     if (w.f.g.visible !== perto) w.f.g.visible = perto;
+    if (w.acomp) { const r = w.f.g.rotation.y, ax = w.x + Math.sin(r) * w.acomp.d, az = w.z + Math.cos(r) * w.acomp.d; w.acomp.g.visible = perto; w.acomp.g.position.set(ax, groundY(ax, az), az); w.acomp.g.rotation.y = r; }
     if (!perto) continue;
     w.f.g.position.set(w.x, y, w.z); w.f.anim(dt, sp); if (w.f.tarefa) w.f.tarefa(performance.now() / 1000);
   }

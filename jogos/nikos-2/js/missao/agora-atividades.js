@@ -12,6 +12,10 @@ import { relogio } from '../ui/bolsa.js';
 import { feito, marcarFeito, comprar, comprou, obolos, quandoMudar } from '../sistemas/descobertas.js';
 import { figuraNikos, virarPara } from '../jogador/nikos.js';
 import { prender, soltar } from './missao.js';
+import { quebrarHermas } from '../mundo/hermas.js';
+import { ARMEIRO } from '../mundo/agora-extras.js';
+import { CARTOES_TXT } from './agora-textos.js';
+import { MISTERIO } from './agora-misterio-textos.js';
 import { $ } from '../util.js';
 
 export const ATIV = { ms: 140 };   // intervalo do sorteio do klerotério (os testes aceleram)
@@ -23,7 +27,7 @@ const livre = (titulo, html) => dlg('Uma descoberta do cotidiano', titulo, html,
 const trocar = (html, botoes) => { $('dTxt').innerHTML = html; setBtns(botoes); };
 
 export function ligarAtividadesAgora(scene) {
-  compras(); klerotério(scene); julgamento(); zeus(scene); anfora(scene); direitos();
+  compras(); klerotério(scene); julgamento(); zeus(scene); anfora(scene); direitos(); misterio(); armeiro();
 }
 
 /* ---------- compras: vaso 4, azeite 3, pão 1, peixe 2 óbolos; bolsa de 12 óbolos; cada produto uma vez (buy do original) ---------- */
@@ -113,6 +117,44 @@ function anfora(scene) {
   const pegar = () => { const f = figuraNikos(); if (!nas) { nas = new THREE.Mesh(geo, barro); nas.scale.setScalar(.68); nas.position.set(.42, .6, .26); f.g.add(nas); } nas.visible = true; };
   ACOES.anfora_tocar = () => nas && nas.visible ? { l: 'Examinar a ânfora novamente', f: () => livre('Ânfora de barro', '<p>A ânfora podia armazenar <b>azeite</b> ou <b>vinho</b>, muito usados no cotidiano ateniense.</p>') }
     : { l: 'Pegar a ânfora', f: () => { pegar(); livre('Nikos pegou a ânfora!', '<p>Olhe a ânfora ao lado do braço de Nikos! Ela é feita de <b>barro</b>. Servia para guardar e transportar azeite, vinho e outros produtos.</p>'); } };
+}
+
+/* ---------- o mistério das hermas (hermMystery do original): as hermas aparecem quebradas; três pistas com pergunta e o desfecho ---------- */
+function misterio() {
+  CARTOES_TXT.hermas_misterio = { t: 'O mistério das hermas', sub: 'Algumas semanas depois de hoje', txt: '<p>Daqui a algumas semanas, numa única noite, quase todas as hermas da cidade serão <b>quebradas</b>. Quer saltar no tempo e investigar o que aconteceu?</p>' };   // index.html, linha 3951
+  PONTOS_ATIV.hermas_misterio = { p: [-38, -66.6], foco: [-46, -68.6, 1.3], r: 2.2 };
+  const pista = Q => () => dlg(Q.role, Q.who, '<p>' + Q.q + '</p>', Q.o.map((t, i) => ({ t, f: () => {
+    const ok = i === Q.c;
+    trocar('<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Boa pista.' : 'Pense de novo.') + '</b> ' + (ok ? '' : 'A resposta é: <b>' + Q.o[Q.c] + '</b>. ') + Q.e + '</div>', [{ t: 'Continuar ▸', main: true, f: proxima }]); } })));
+  ACOES.hermas_misterio = () => ({ l: feito('misterio') ? 'Investigar de novo' : 'Investigar o mistério', f: () => {
+    marcarFeito('misterio'); quebrarHermas(true);
+    const fim = () => { quebrarHermas(false); voltar(); };
+    sequencia(MISTERIO.map(m => m.t === 'quiz' ? pista(m) : () => dlg(m.role, m.who, m.html, m.fim ? [{ t: 'Voltar ao dia da assembleia ▸', main: true, f: fim }] : undefined)));
+  } });
+}
+
+/* ---------- o armeiro, perto do templo de Hefesto: montar a panóplia do hoplita e o preço de ser hoplita (armorer do original) ---------- */
+function armeiro() {
+  CARTOES_TXT.armeiro = { t: 'A oficina do armeiro', sub: 'Bronze, ferro e o preço da guerra', txt: '<p>Ferreiros e armeiros trabalham perto do templo de Hefesto. Os escudos, lanças e espadas na frente da oficina estão à venda.</p>' };   // index.html, linha 4463
+  PONTOS_ATIV.armeiro = { p: ARMEIRO.ponto, foco: [ARMEIRO.x, ARMEIRO.z, 1.5], r: 2.2 };
+  const PECAS = [['Elmo de bronze', true], ['Escudo redondo (áspis)', true], ['Arco e flechas', false], ['Couraça', true], ['Caneleiras de bronze', true], ['Lança comprida', true], ['Funda de atirar pedras', false], ['Espada curta', true]];
+  ACOES.armeiro = () => ({ l: feito('armeiro') ? 'Montar o equipamento de novo' : 'Conversar com o armeiro', f: () => {
+    marcarFeito('armeiro'); const esc = new Set();
+    const panoplia = () => dlg('Na oficina do armeiro', 'Monte o equipamento de um hoplita', '<p>Escolha as peças que um <b>hoplita</b> leva para a batalha. Toque de novo para tirar.</p>', [
+      ...PECAS.map((p, i) => ({ t: (esc.has(i) ? '✓ ' : '') + p[0], f: () => { esc.has(i) ? esc.delete(i) : esc.add(i); panoplia(); } })),
+      { t: 'Pronto, é isso ▸', main: true, f: () => {
+        const certo = PECAS.every((p, i) => p[1] === esc.has(i)), falta = PECAS.filter((p, i) => p[1] && !esc.has(i)).map(p => p[0].toLowerCase()), sobra = PECAS.filter((p, i) => !p[1] && esc.has(i)).map(p => p[0].toLowerCase());
+        trocar('<div class="fb ' + (certo ? 'ok' : 'no') + '"><b>' + (certo ? 'Equipamento completo!' : 'Quase.') + '</b> ' + (falta.length ? 'Faltou: <b>' + falta.join(', ') + '</b>. ' : '') + (sobra.length ? 'Arco e funda não são de hoplita: são armas dos soldados leves, que lutavam de longe. ' : '') + 'A <b>panóplia</b> do hoplita tem elmo, couraça, caneleiras, escudo, lança e espada curta.</div>', [{ t: 'Continuar ▸', main: true, f: proxima }]); } }]);
+    const Q = { q: 'O armeiro diz o preço de tudo. Para um artesão como Nikos, que ganha cerca de <b>1 dracma por dia</b>, quanto trabalho isso custa?', o: ['Alguns dias de trabalho', 'Muitos meses de trabalho', 'Nada: a cidade dá o equipamento de graça'], c: 1,
+      e: 'Uma panóplia completa custava <b>dezenas de dracmas</b>: meses de salário de um trabalhador. Cada hoplita comprava o próprio equipamento. A cidade só dava as armas de graça aos <b>órfãos</b> de soldados mortos na guerra, quando ficavam adultos.' };
+    sequencia([
+      () => dlg('Perto do templo de Hefesto', 'A oficina do armeiro', '<p>Aqui, perto do templo de <b>Hefesto</b>, o deus dos ferreiros, ficam as oficinas de <b>bronze</b> e de ferro. O armeiro bate o metal quente na bigorna, e o aprendiz sopra o fole para o fogo não apagar.</p><p>"Vai lutar na Sicília, rapaz? Então precisa de equipamento!"</p>'),
+      panoplia,
+      () => dlg('O preço', 'Quanto custa ser hoplita?', '<p>' + Q.q + '</p>', Q.o.map((t, i) => ({ t, f: () => { const ok = i === Q.c;
+        trocar('<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Isso mesmo.' : 'Não é isso.') + '</b> ' + (ok ? '' : 'A resposta é: <b>' + Q.o[Q.c] + '</b>. ') + Q.e + '</div>', [{ t: 'Continuar ▸', main: true, f: proxima }]); } }))),
+      () => dlg('Então, quem rema?', 'Os pobres na frota', '<p>Quem não tem dinheiro para a panóplia, como Nikos, vai para a <b>frota</b>: para remar, basta o corpo e o treino. Os ricos lutam como hoplitas ou pagam as trirremes.</p><p>Um escritor da época, que não gostava da democracia, reclamou que em Atenas "o povo pobre manda" porque é ele que <b>rema os navios</b> e mantém a cidade forte. Ele estava irritado, mas apontou uma coisa verdadeira: quem defende a cidade quer ter voz nas decisões.</p>', [{ t: 'Agradecer e sair ▸', main: true, f: voltar }])
+    ]);
+  } });
 }
 
 /* ---------- "Quem pode entrar na assembleia?": comparar quatro pessoas (citizenChoices do original) ---------- */

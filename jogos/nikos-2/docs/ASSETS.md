@@ -47,3 +47,6 @@ Sem arquivo novo, lidos de `../nikos/modelos/` sem cópia: `gregos/classical-pot
 ## Ágora (Fase 6.1)
 
 Sem arquivo novo. `0ad/agora0ad.glb`, nó `stoa` (o mesmo do original), lido de `../nikos/modelos/` sem cópia, instanciado nas quatro estoas por `mundo/agora.js` (`criarKit` + `instanciarKit`). O nó `market` do mesmo arquivo **não** é usado (as barracas continuam procedurais, `mundo/mercado.js`). Hefesteion, Tholos, Bouleutério, Heliaia, fonte e monumentos são procedurais (caixas, cilindros e a figura humana do jogo, sem GLB). Inspeção do modelo: 5 partes, 3.532 triângulos, tamanho normalizado 0,756 × 0,309 × 0,256 (comprimento × altura × fundura), colunata e quadros pintados voltados para +z, parede cega e escudo atrás.
+
+## Fase 7.4 (Ágora): modelos compartilhados usados pela ágora
+`0ad/ferreiro.glb` (nós `blacksmith`, `anvil`), `0ad/carga.glb` (nó `crates`), `0ad/handcart.glb`, `0ad/donkey.glb`, `0ad/dog.glb`, `0ad/agora0ad.glb` (nós `stoa`, `market`) e `lowpoly/marble_bench.glb`, todos de `../nikos/modelos/`, carregados por `motor/assets.js`. Mesma origem e licença do Nikos 1.0 (0 A.D., ver `LICENCA-0AD.txt`). Decisão: D-046.

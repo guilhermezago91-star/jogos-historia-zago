@@ -310,7 +310,7 @@ function monumentos(B, scene) {
   // Tiranicidas: Harmódio e Aristogíton, heróis da liberdade, em bronze sobre o pedestal
   { const L = LOC.tyrannicides, f = FP.tyrannicides, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, 0, y0), c = LOC.agora, yaw = Math.atan2(c.x - L.x, c.z - L.z);
     T.box(0, 0, 0, f.width - .8, 1.3, f.depth - .8, COR.pedra); T.box(0, 1.3, 0, f.width - .6, .15, f.depth - .6, COR.marmore);
-    const a = estatua(det, { beard: false }, BRONZE, 1.15, L.x - .5, y0 + 1.45, L.z, yaw + .3); a.arms[1].rotation.x = -2.7; a.legs[0].rotation.x = -.4; a.legs[1].rotation.x = .3;
+    const a = estatua(det, { beard: false }, BRONZE, 1.15, L.x - .5, y0 + 1.45, L.z, yaw + .3); a.arms[1].rotation.x = -2.7; { const esp = new THREE.Mesh(new THREE.BoxGeometry(.05, .55, .08), BRONZE); esp.position.set(0, -.85, 0); a.arms[1].add(esp); } a.legs[0].rotation.x = -.4; a.legs[1].rotation.x = .3;
     const e = estatua(det, { beard: true, himation: 0xffffff }, BRONZE, 1.15, L.x + .6, y0 + 1.45, L.z + .2, yaw - .3); e.arms[0].rotation.x = -1.5; e.legs[0].rotation.x = .35; e.legs[1].rotation.x = -.3;
     addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, 'tyrannicides'); AGORA.predios.tyrannicides = { x: L.x, z: L.z, w: f.width, d: f.depth }; }
   // marco da ágora: pilar de pedra com a inscrição "Eu sou o limite da ágora"

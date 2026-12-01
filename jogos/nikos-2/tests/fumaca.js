@@ -334,7 +334,7 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 28 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 28 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 30 cartões, 9 conversas e 6 perguntas com ponto de interação', CARTOES.length === 30 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 9 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .7, X0 = -110, Z0 = -95, W = 210, H = 200, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
@@ -380,7 +380,7 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 30 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 32 && d.conversas.length === 9 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
@@ -434,6 +434,22 @@ export async function rodar() {
       await abre('direitos'); clica(/Comparar quatro pessoas/); await sleep(5); clica(/Mulher ateniense/); const nao = $('dTxt').textContent; clica(/Homem adulto/); const sim = $('dTxt').textContent; await fecha();
       ok('Ágora: ânfora para pegar e examinar; "Quem pode entrar na assembleia?" compara quatro pessoas',
         a1.some(t => /Pegar a ânfora/.test(t)) && /pegou a ânfora/.test(pegou) && a2.some(t => /Examinar a ânfora novamente/.test(t)) && /NÃO PODIA/.test(nao) && /PODIA/.test(sim) && !/NÃO PODIA/.test(sim), [a1, pegou, a2]);
+      // mistério das hermas e armeiro (Fase 7.4)
+      { const H = await import('../js/mundo/hermas.js'); Dsc.importarDescobertas(null);
+        await abre('hermas_misterio'); clica(/Investigar o mistério/); await sleep(5);
+        const quebradas = H.HERMAS.quebradas.visible && !H.HERMAS.inteiras.visible, abre1 = $('dWho').textContent;
+        clica(/Continuar/); await sleep(5); const pista1 = $('dRole').textContent; clica(/porque a maior frota|Porque a maior frota/i) || botoes()[1].click(); await sleep(5); const fb1 = $('dTxt').textContent; clica(/Continuar/); await sleep(5);
+        botoes()[1].click(); await sleep(5); clica(/Continuar/); await sleep(5); botoes()[1].click(); await sleep(5); clica(/Continuar/); await sleep(5);
+        const fimM = $('dWho').textContent; clica(/Voltar ao dia da assembleia/); await sleep(5);
+        ok('Ágora: mistério das hermas (nove hermas viram quebradas, três pistas com pergunta, desfecho e as hermas voltam inteiras)',
+          quebradas && /acorda assustada/.test(abre1) && /Pista 1 de 3/.test(pista1) && /Boa pista/.test(fb1) && /nunca foi resolvido/.test(fimM) && H.HERMAS.inteiras.visible && !H.HERMAS.quebradas.visible && $('dlg').hidden && Dsc.feito('misterio'), [quebradas, abre1, pista1, fb1, fimM]);
+        await abre('armeiro'); clica(/Conversar com o armeiro/); await sleep(5); clica(/Continuar/); await sleep(5);
+        for (const n of ['Elmo de bronze', 'Escudo redondo', 'Couraça', 'Caneleiras', 'Lança comprida', 'Espada curta']) { botoes().find(b => b.textContent.includes(n)).click(); await sleep(3); }
+        const marcadas = botoes().filter(b => /^✓/.test(b.textContent)).length; clica(/^Pronto/); await sleep(5); const certo = $('dTxt').textContent; clica(/Continuar/); await sleep(5);
+        botoes()[1].click(); await sleep(5); const preco = $('dTxt').textContent; clica(/Continuar/); await sleep(5); const fimA = $('dWho').textContent; clica(/Agradecer e sair/); await sleep(5);
+        ok('Ágora: armeiro (monta a panóplia de hoplita, acerta; pergunta do preço; os pobres na frota; fecha)',
+          marcadas === 6 && /Equipamento completo/.test(certo) && /Isso mesmo/.test(preco) && /Os pobres na frota/.test(fimA) && $('dlg').hidden && Dsc.feito('armeiro'), [marcadas, certo.slice(0, 80), preco.slice(0, 60), fimA]);
+        Dsc.importarDescobertas(null); }
       // a bolsa e as atividades vão no salvamento
       Dsc.importarDescobertas(null); Dsc.comprar('vaso', 4); Dsc.marcarFeito('jurado'); const ex = Dsc.exportarDescobertas(); Dsc.importarDescobertas(null); Dsc.importarDescobertas(ex);
       ok('Ágora: bolsa, produtos comprados e atividades feitas são gravados e recuperados', Dsc.obolos() === 8 && Dsc.comprou('vaso') && Dsc.feito('jurado'), [Dsc.obolos()]);
