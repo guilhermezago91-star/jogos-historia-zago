@@ -61,7 +61,7 @@ function casa() {
   cartao('fuso_tocar', noMundo(-6.2, -3.2), foco(-7, -2.6, 1), 1.2, true);
   cartao('pano_tocar', noMundo(-5.7, 3.3), foco(-5.75, 1.6, 1.4), 1.2, true);
   cartao('criancas', noMundo(1.2, 1.9), foco(1.1, 2.6, .8), 1.0, true);
-  cartao('patio', noMundo(3.4, -1.2), foco(1, 0, 1.2), 1.0, true);
+  cartao('patio', noMundo(1.0, -3.8), foco(1, 0, 1.2), 1.0, true);   // fora do alcance do avô (3,2 / -1,6; r 2,6): a missão ganha dos cartões e escondia este
   cartao('cozinha', noMundo(5.6, -5.9), foco(5.4, -6.2, 1.2), 1.2, true);
   cartao('despensa', noMundo(5.2, 5.8), foco(5.3, 6.2, 1), 1.2, true);
   ACOES.casa = () => ({ l: 'Observar os cômodos da casa', f: () => livre('Casa ateniense', PLANTA + '<p>A casa tem um <b>pátio central</b>. Em volta ficam os espaços para dormir, cozinhar, guardar alimentos e tecer roupas.</p>') });

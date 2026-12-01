@@ -25,7 +25,7 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 ## Como testar o protótipo
 
 `python -m http.server 8765` na raiz do repositório → `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste`. No console:
-`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 160 de 160 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a atividade da oficina só roda uma vez por página). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
+`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 172 de 172 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a atividade da oficina só roda uma vez por página). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
 
 ## Mapa rápido do `index.html` (linhas aproximadas, versão auditada + 2)
 
