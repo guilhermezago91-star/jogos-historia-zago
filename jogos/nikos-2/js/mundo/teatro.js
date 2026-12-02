@@ -179,7 +179,7 @@ export function construirTeatro(scene) {
   Object.assign(TEATRO, {
     pontoCartao: [cx - 9.6, oz + 2.4], pontoPeca: [cx - 3.8, oz + 1.6], pontoAtor: [cx + 9.0, oz + 2.6],
     assento: [cx - 1.3, oz - 5.9], saida: [cx - 4.4, oz + 1.9],
-    cam: { pos: [cx - 1.6, 5.0, oz - 6.6], alvo: [cx, .9, oz + 1.5] }
+    cam: { pos: [cx - 3.2, 7.0, oz - 6.0], alvo: [cx, .8, oz + 1.6] }
   });
   return TEATRO;
 }

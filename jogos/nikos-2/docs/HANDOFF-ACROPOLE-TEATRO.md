@@ -28,13 +28,13 @@ O jogo abre em `jogos/nikos-2/jogo.html`; a referência é `jogos/nikos/index.ht
 
 - `tests/acropole-teatro.js` (novo): **26 de 26**.
 - `tests/fumaca.js`: **233 de 233**. Contagens atualizadas (52 cartões, 10 conversas, 54 lugares gravados, 16 selos; busca de alcance estendida até o teatro; ponto "longe" dos selos movido 30 u para oeste porque o ator do teatro fica a 43 u do Partenon).
-- Verificado a olho no navegador embutido: teatro de fora, de dentro e a cena de Hécuba.
+- Verificado a olho no navegador embutido: teatro de fora, de dentro e a cena de Hécuba. A câmera da peça foi levantada e deslocada de lado (02/12/2026) para os atores aparecerem por cima do coro; teste novo 26 de 26 de novo.
 - Não testado: celular físico, FPS em notebook escolar.
 
 ## Pendências
 
 - Decidido pelo professor (02/12/2026): trocar "círculo de pedra" por "círculo de terra batida" nos cartões do teatro e da peça (única mudança de texto em relação ao 1.0), e manter as alas laterais (paraskénia) como hipótese.
-- Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a câmera da peça (o coro cobre parte dos atores) e a arquibancada, que fica com 6 fileiras. Decidido pelo professor (02/12/2026): **não mexer na Planta C**, então não há arquibancada mais funda.
+- Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a arquibancada, que fica com 6 fileiras. Decidido pelo professor (02/12/2026): **não mexer na Planta C**, então não há arquibancada mais funda.
 - Ficam para etapas próprias: Academia, Pireu, sons ambientais, ciclo de dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx, otimização global.
 
 Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole (cartões e oração) e Teatro de Dioniso em 415 a.C. com As Troianas | testes em TESTES.md.
