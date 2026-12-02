@@ -86,6 +86,23 @@ export async function rodar() {
   { abrirCartao(cp); for (let i = 0; i < 6 && botoes().some(b => /^Mais/.test(b.textContent)); i++) clicar(/^Mais/); clicar(/Sentar e assistir/); await sleep(5); fecharTudo(); await sleep(5);
     ok('Teatro: dá para assistir de novo (a ação não trava)', !T.ativo && !P.locked && !CAM.fixo, [T.ativo, P.locked]); }
 
+  // ---------- D-059: vida da Acrópole, do teatro e da Ágora (pessoas novas não ocupam pontos de interação nem caminhos) ----------
+  { const { VIDA_ACRO } = await import('../js/mundo/acropole-vida.js'), { VIDA_TEATRO } = await import('../js/mundo/teatro-vida.js');
+    const { MULTIDAO } = await import('../js/mundo/agora-multidao.js'), { PASSANTES } = await import('../js/mundo/agora-passantes.js'), { FIGURAS } = await import('../js/personagens/figura.js');
+    ok('D-059: lamparinas do Nikos 1.0 (7 na Acrópole, 2 no teatro), canteiro do Erecteion (4), sacrifício no altar (5), 2 visitantes, 2 vendedores no teatro',
+      VIDA_ACRO.lamparinas === 7 && VIDA_TEATRO.lamparinas === 2 && VIDA_ACRO.pedreiros.length === 4 && VIDA_ACRO.altar.length === 5 && VIDA_ACRO.visitantes.length === 2 && VIDA_TEATRO.vendedores.length === 2);
+    const pts = [...CARTOES.map(c => [c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => [c.id, c.ponto[0], c.ponto[1], 2.4])];
+    const novas = [...MULTIDAO.pessoas, ...VIDA_ACRO.pedreiros, ...VIDA_TEATRO.vendedores];
+    const perto = novas.filter(f => pts.some(p => Math.hypot(p[1] - f.x, p[2] - f.z) < p[3] + 1.2)).map(f => [f.x.toFixed(1), f.z.toFixed(1)]);
+    ok('D-059: nenhuma pessoa nova fica a menos de 1,2 u do alcance de um cartão ou conversa', perto.length === 0, perto);
+    const area = VIDA_ACRO.altar.every(f => !C.COLLIDERS.some(c => c.tag === 'npc' && Math.hypot(c.cx - f.x, c.cz - f.z) < .05));
+    ok('D-059: o sacrifício no Grande Altar não põe colisor na área ritual', area);
+    const v = new THREE.Vector3(), andam = new Set(PASSANTES.lista.map(w => w.f)), parados = FIGURAS.filter(f => { f.g.getWorldPosition(v); return !andam.has(f) && v.x > -80 && v.x < 10 && v.z > -62 && v.z < 18; }).length;
+    const naAgora = parados + PASSANTES.lista.length;   // quem anda conta inteiro (às vezes sai da caixa da praça pelas vias)
+    ok('D-059: Ágora com pelo menos 190 pessoas (antes do D-059: 118, 73 paradas e 45 andando), 65 delas andando', naAgora >= 190 && MULTIDAO.pessoas.length >= 45 && PASSANTES.lista.length === 65, [naAgora, MULTIDAO.pessoas.length, PASSANTES.lista.length]);
+    const presos = new Set(); for (let k = 0; k < 20; k++) { N().simular(60); PASSANTES.lista.forEach((w, i) => { const c = !w.seguir && C.solidHit(w.x, w.z, .01); if (c && c.t !== 'c') presos.add(i + ':' + c.tag); }); }   // paredes e prédios (pessoas e colunas redondas não contam: os passantes desviam pela linha livre, como antes)
+    ok('D-059: quem anda pela ágora (vias principais incluídas) nunca entra em muro ou prédio', presos.size === 0, [...presos]); }
+
   ok('Sem erro de JavaScript', errosJS.length === 0, errosJS);
   removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr);
   R.falhas = R.passos.filter(p => !p.ok); R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';

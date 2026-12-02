@@ -23,7 +23,7 @@ export function registrarNpc(f) { NPCS.push(f); }
 export function atualizarNpcs(dt) {
   const t = performance.now() / 1000;
   for (const f of NPCS) {
-    f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < LONGE;
+    f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < (f.longe || LONGE);   // f.longe: distância própria (multidão da ágora, D-059)
     if (f.g.visible) { f.anim(dt, 0); if (f.tarefa) f.tarefa(t); }   // a tarefa vem depois: o corpo procedural zeraria os braços
   }
 }

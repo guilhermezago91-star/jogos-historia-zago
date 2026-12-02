@@ -6,7 +6,7 @@ import { P } from '../estado.js';
 import { camera } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 import { permitirCorte } from '../personagens/npcs.js';
-import { canStand, linhaLivre, groundY } from './colisao.js';
+import { canStand, linhaLivre, groundY, solidHit } from './colisao.js';
 import { AGORA } from './agora.js';
 import { anfora } from '../missao/agora-conversas.js';
 import { HOPLITA } from '../missao/agora-povo.js';
@@ -111,7 +111,33 @@ export function construirPassantes(scene) {
   [h.x, h.z] = ROTA_HOPLITA[0]; h.rota = ROTA_HOPLITA; h.i = 1; [h.tx, h.tz] = ROTA_HOPLITA[1]; h.sp = 1.45; h.espera = 0; h.f.g.position.set(h.x, groundY(h.x, h.z), h.z);
   HOPLITA.f = h;
   carregadores(scene);
+  vias(scene);
   return W;
+}
+
+// D-059: gente que atravessa a ágora pelas vias principais (Panatenaica e ligação norte), nos dois sentidos, em duas faixas.
+// Cada pessoa percorre a rota em laço (ida por uma faixa, volta pela outra) e para perto de Nikos, como os outros passantes.
+function faixas(pts, d) {   // ida com deslocamento +d à direita, volta com -d
+  const lado = s => pts.map(([x, z], i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]); return [x + (b[1] - a[1]) / L * d * s, z - (b[0] - a[0]) / L * d * s]; });
+  return [...lado(1), ...lado(-1).reverse()];
+}
+const VIA_PANATENAICA = faixas([[-53, -58.5], [-35, -35], [-9, -7.5]], 1.3), VIA_NORTE = faixas([[-33, -35.5], [-12, -40.5], [-5, -44.2], [2, -45.2], [7, -47]], .8);   // passa entre as barracas de azeite e de vinho
+function vias(scene) {
+  const tipos = [
+    { tunic: 0xe4dac4, himation: 0x58627a, beard: true }, { dress: true, tunic: 0x985c44, veil: 0xd8c6a4 }, { tunic: 0x8a7a62, short: true },
+    { tunic: 0xcfc0a0, himation: 0x8c6c4e, beard: true, hair: 0x8a8478 }, { tunic: 0x7a5a8a, short: true, beard: true, cap: 0x9a6a3a },   // um trácio (gorro de pele de raposa)
+    { tunic: 0xb99a68, himation: 0x985c44, beard: false }, { dress: true, tunic: 0x58627a, veil: 0x7c6a52 }, { tunic: 0x76764f, short: true, beard: true },
+    { tunic: 0xe9e1cf, himation: 0x76764f, beard: true }, { tunic: 0x8c6c4e, short: true }, { dress: true, tunic: 0xcfc0a0, veil: 0x9e5a3c },
+    { tunic: 0xe4dac4, himation: 0xb99a68, beard: true }, { tunic: 0x985c44, short: true, beard: true }, { tunic: 0x58627a, himation: 0xcfc0a0, beard: false }
+  ];
+  tipos.forEach((o, k) => {
+    const R = k < 10 ? VIA_PANATENAICA : VIA_NORTE, i0 = Math.floor(k * 2.3) % R.length, a = R[i0], b = R[(i0 + 1) % R.length], t = rnd();
+    const extra = k === 2 || k === 7 ? anfora : k === 6 ? hidria : null;   // escravizados com ânfora no ombro; mulher com hídria na cabeça
+    const w = nova(scene, o, extra);
+    w.rota = R; w.i = (i0 + 1) % R.length; w.x = a[0] + (b[0] - a[0]) * t; w.z = a[1] + (b[1] - a[1]) * t; [w.tx, w.tz] = R[w.i];
+    w.sp = .95 + rnd() * .5; w.espera = rnd() * 2; w.f.g.position.set(w.x, groundY(w.x, w.z), w.z);
+  });
+  for (let i = 0; i < 6; i++) nova(scene, i % 3 === 2 ? { dress: true, tunic: TUN[(i + 2) % 7], veil: TUN[(i + 5) % 7] } : { tunic: TUN[(i + 4) % 7], himation: TUN[(i + 1) % 7], beard: rnd() > .3 });   // mais gente andando pela praça
 }
 
 function carregadores(scene) {
@@ -144,7 +170,9 @@ export function atualizarPassantes(dt) {
     if (!w.seguir && sp && Math.hypot(P.x - w.x, P.z - w.z) < 1.1) sp = 0;   // não atropela Nikos
     if (sp && d > .01) {
       const nx = w.x + (w.tx - w.x) / d * sp * dt, nz = w.z + (w.tz - w.z) / d * sp * dt;
-      if (w.seguir && !canStand(nx, nz)) { w.x = w.seguir.x; w.z = w.seguir.z; } else { w.x = nx; w.z = nz; }
+      const parede = !w.seguir && solidHit(nx, nz, .05);   // linhaLivre não olha os primeiros 0,35 u: sem isto, quem sai de perto de uma estátua cortava a quina dela
+      if (parede && parede.t !== 'c') { if (w.rota) w.espera = .5; else alvo(w, w.area || PRAZA); }
+      else if (w.seguir && !canStand(nx, nz)) { w.x = w.seguir.x; w.z = w.seguir.z; } else { w.x = nx; w.z = nz; }
       let da = Math.atan2(w.tx - w.x, w.tz - w.z) - w.f.g.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); w.f.g.rotation.y += da * Math.min(1, dt * 5);
     }
     const y = groundY(w.x, w.z), perto = Math.hypot(P.x - w.x, P.z - w.z) < PERTO && _fr.intersectsSphere(_esf.set(_c.set(w.x, y + 1, w.z), 2));
