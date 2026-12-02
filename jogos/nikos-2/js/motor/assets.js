@@ -3,6 +3,29 @@ import { ASSETS } from '../config.js';
 
 const LOADER = THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
 const CACHE = {};
+let paginaOriginal;
+
+// Os modelos embutidos são lidos como dados, sem executar o HTML da versão estável.
+export async function carregarEmbutido(chave) {
+  if (!paginaOriginal) {
+    paginaOriginal = fetch(ASSETS + 'index.html').then(res => {
+      if (!res.ok) throw new Error('Página original indisponível');
+      return res.text();
+    }).catch(erro => { paginaOriginal = null; throw erro; });
+  }
+  const pagina = await paginaOriginal;
+  const marcador = '"' + chave + '":';
+  const inicio = pagina.indexOf(marcador);
+  const valor = inicio < 0 ? null : pagina.slice(inicio + marcador.length).match(/^\s*((?:"data:[^"]+"|"[A-Za-z0-9+/=]+")(?:\s*\+\s*"[A-Za-z0-9+/=]+")*)/);
+  if (!valor) throw new Error('Recurso embutido ausente: ' + chave);
+  return [...valor[1].matchAll(/"([^"]+)"/g)].map(m => m[1]).join('');
+}
+
+export async function carregarModeloEmbutido(chave) {
+  if (!LOADER) throw new Error('GLTFLoader ausente');
+  const url = await carregarEmbutido(chave);
+  return new Promise((res, rej) => LOADER.load(url, res, undefined, rej));
+}
 
 // Promise do GLB, com cache. Falha não fica guardada: uma nova tentativa volta a pedir o arquivo.
 export function carregarGLB(path) {
@@ -38,10 +61,11 @@ function corrigirMateriais(raiz) {
 }
 
 // Coloca UMA peça (nó pelo nome) de um GLB com a base no chão e o centro em (x,z) de parent. Falha: devolve null, sem quebrar.
-export function colocarPeca(path, node, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0 } = {}) {
+export function colocarPeca(path, node, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0, inclinarZ = 0 } = {}) {
   return carregarGLB(path).then(g => {
     const src = node ? g.scene.getObjectByName(node) : g.scene; if (!src) throw new Error('peça ' + node + ' não encontrada');
     const inner = src.clone(true); inner.position.set(0, 0, 0);
+    if (inclinarZ) inner.rotateZ(inclinarZ);
     const w = new THREE.Group(); w.add(inner); inner.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(inner), c = b.getCenter(new THREE.Vector3());
     inner.position.set(-c.x, -b.min.y, -c.z);

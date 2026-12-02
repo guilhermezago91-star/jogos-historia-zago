@@ -469,3 +469,21 @@ Bateria `fumaca.js`: **160 de 160 passaram** com o código novo (página recém-
 - **Roteiro `tests/fumaca.js`: 229 de 229** (1366 × 768, página recém-aberta, `localStorage` limpo). Os 188 anteriores continuam passando; 41 novos: relevo visual = caminhável e sem degrau acima de 38°, área de reunião sem pontos presos, muro e abertura do acesso, bema e banco, estradas da Ágora e das Muralhas Longas, percurso a pé da Ágora até a bema, ao alto da área e de volta (câmera vigiada); multidão (254, corredores, vaga), mãos que sobem e descem, oradores, prítanes e escriba, cartões; assembleia da Sicília jogada pela interface (voto contra, resultado histórico, registro, Zeus, nota de Tucídides, volta e liberação dos controles, revisita); debates do trigo e da ponte (aviso de simulação, dois oradores, sem certo/errado, voto registrado, Zeus não destravado); jantar com o voto de Nikos (não foi / contra / a favor com a outra reunião).
 - **Comparação visual com o original** (`index.html`, "Assembleia (Pnyx)"): mesma abertura, multidão em arcos de frente para a bema, orador na tribuna e prítanes ao lado; na nova, terreno trabalhado em vez de platô, muro de contenção, prítanes sentados e corredores livres. Capturas olhadas por quem implementou; **não há aprovação humana**.
 - **Não testado:** FPS real, chamadas de desenho, memória, notebook escolar, celular, teclado físico, falha real de GLB, GitHub Pages.
+
+## Recuperação de paridade gráfica (D-054, 01/12/2026)
+
+- Chrome de desktop automatizado, 1366 × 768, página nova e recursos do checkout servidos ao navegador pelo Playwright. `tests/fumaca.js` passou **233 de 233**, sem exceções capturadas. Os quatro casos acrescentados verificam o corpo de Nikos e sua silhueta, os clipes por velocidade, a fixação de elmo/escudo/lança aos ossos do patrulheiro e o gesto de Nikos durante a votação.
+- Com o carregamento normal, as 177 figuras elegíveis foram convertidas. Bloquear `shield.glb` manteve o conjunto procedural da patrulha e dispensou os três modelos do 0 A.D. Bloquear `UAL1_leve.glb` manteve os corpos procedurais e o braço de Nikos subiu ao votar.
+- Em renderização controlada, a silhueta alterou zero pixels quando Nikos estava visível e apareceu quando uma parede o encobriu.
+- Nas capturas anteriores ao ajuste posterior, o piso visual da Panatenaica encobria parte dos pés de alguns NPCs. A patrulha segue sobre a faixa da via, cujo desenho fica 0,14 u acima do terreno usado por `groundY` nesses pontos. Essa diferença já existe em `1b2e5e0`.
+- O Three.js apresentou avisos de material Lambert com `flatShading` e de UVs personalizados em `KHR_texture_transform` também na execução anterior às alterações. Teste em celular e com teclado físico não executado.
+
+Panatenaica na Ágora — ajuste posterior: a faixa desenhada passou de 0,14 u para 0,005 u acima do terreno no trecho da patrulha, com transição nas extremidades. A altura usada pela lógica dos personagens, as rotas e os colisores continuam os mesmos.
+
+## Cerâmica e decoração (D-055, 01/12/2026)
+
+Chrome automatizado em 1366 × 768. Os cinco vasos de bancada têm texturas. Ânfora decorativa e prensa aparecem na cena pelo carregamento embutido. O grupo dos vasos da oficina fica visível de perto, com três malhas agrupadas. Verificado também o acesso caminhável ao cambista depois do remapeamento da barraca de queijo e mel. Capturas da bancada do mercado e da prateleira da oficina conferidas.
+
+## Mercadorias e vaso salvo (D-056, 01/12/2026)
+
+No Chrome automatizado, os 11 GLBs de alimentos novos nas barracas foram requisitados. Dois vasos sucessivos renderam só três óbolos. Após recarregar a página e clicar em Continuar, o último vaso (kílix, escolha por figuras vermelhas) voltou à prateleira, com saldo de 15 e a luz do forno presente.

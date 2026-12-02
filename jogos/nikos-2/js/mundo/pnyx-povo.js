@@ -6,7 +6,7 @@ import { P } from '../estado.js';
 import { PNYX } from './pnyx.js';
 import { D } from './planta.js';
 import { groundY, canStand } from './colisao.js';
-import { criarFigura } from '../personagens/figura.js';
+import { criarFigura, clothGeo } from '../personagens/figura.js';
 import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { cortar } from '../missao/agora-conversas.js';
 import { segNearest } from '../util.js';
@@ -49,9 +49,9 @@ export function construirPnyxPovo(scene) {
     }
   }
   const N = POVO.n = lista.length; POVO.cidadaos = lista;
-  const perfil = [[.25, .02], [.24, .4], [.21, .9], [.2, 1.12], [.215, 1.32], [.2, 1.45], [.09, 1.53]].map(([r, y]) => new THREE.Vector2(r, y));
+  const perfil = [[.25, .02], [.24, .4], [.21, .9], [.2, 1.12], [.215, 1.32], [.2, 1.45], [.09, 1.53]];
   const branco = (r = .95) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: r });
-  const corpo = new THREE.InstancedMesh(new THREE.LatheGeometry(perfil, 10), branco(), N);
+  const corpo = new THREE.InstancedMesh(clothGeo(perfil, 10, .09, 10), branco(), N);
   const cabeca = new THREE.InstancedMesh(new THREE.SphereGeometry(.11, 8, 6).scale(.94, 1.13, 1.04), branco(.62), N);
   const cabelo = new THREE.InstancedMesh(new THREE.SphereGeometry(.118, 8, 4, 0, Math.PI * 2, 0, Math.PI * .58), new THREE.MeshStandardMaterial({ color: 0x2e2018, roughness: .8 }), N);
   const bracos = new THREE.InstancedMesh(new THREE.CylinderGeometry(.045, .035, .66, 6).translate(0, .33, 0), new THREE.MeshStandardMaterial({ color: 0xc08a62, roughness: .8 }), N);

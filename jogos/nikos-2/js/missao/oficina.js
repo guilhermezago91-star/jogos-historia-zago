@@ -1,7 +1,7 @@
 // Atividade da oficina de cerâmica (original: "A missão do vaso", index.html), na praça das Oficinas do Cerâmico.
 // Não é missão do capítulo: fica disponível a qualquer hora, junto do mestre oleiro. Cinco passos: amassar a argila,
 // centralizar no torno (minijogo de tempo), escolher a forma, escolher a pintura e a pergunta do forno; o mestre paga 3 óbolos.
-// O mestre paga 3 óbolos na bolsa, uma vez por jogo salvo (D-049); o vaso feito vai para a prateleira (até recarregar a página).
+// O mestre paga 3 óbolos na bolsa, uma vez por jogo salvo (D-049); o vaso feito vai para a prateleira e é restaurado ao continuar.
 import { $, shuffle } from '../util.js';
 import { CERAMICO } from '../mundo/ceramico.js';
 import { colocarPeca } from '../motor/assets.js';
@@ -9,7 +9,7 @@ import { virarPara } from '../jogador/nikos.js';
 import { dlg, setBtns, proxima, sequencia, aviso, htmlTempo, iniciarTempo, acertouTempo, pararTempo, facilitarTempo, tempoAtivo } from '../ui/dialogo.js';
 import { registrarFonte } from '../sistemas/interacao.js';
 import { prender, soltar } from './missao.js';
-import { feito as jaFez, marcarFeito, receber } from '../sistemas/descobertas.js';
+import { vasoDaOficina, registrarVaso, quandoMudar } from '../sistemas/descobertas.js';
 
 const PECA = 'gregos/classical-pottery-set.glb';
 const ROLE = n => 'Oficina de cerâmica · ' + n + ' de 5';
@@ -21,7 +21,23 @@ export function rearmarOficina() {
   const v = CERAMICO.vasoFeito; if (v) { v.parent && v.parent.remove(v); const i = CERAMICO.detalhes.indexOf(v); if (i >= 0) CERAMICO.detalhes.splice(i, 1); CERAMICO.vasoFeito = null; }
 }
 
+function atualizarVaso() {
+  const vaso = vasoDaOficina();
+  if (vaso === feito) return;
+  rearmarOficina();
+  if (!vaso) return;
+  feito = vaso;
+  CERAMICO.argila.visible = false;
+  colocarPeca(PECA, vaso.forma, CERAMICO.g, { x: 1.25, y: 1.24, z: -2.1, s: .12 }).then(m => {
+    if (!m) return;
+    if (feito !== vaso) { CERAMICO.g.remove(m); return; }
+    CERAMICO.vasoFeito = m;
+    CERAMICO.detalhes.push(m);
+  });
+}
+
 export function ligarOficina() {
+  quandoMudar(atualizarVaso);
   registrarFonte(() => [{
     id: 'oficina', x: CERAMICO.frente[0], z: CERAMICO.frente[1], r: 3.2,
     texto: feito ? 'Ver o seu vaso na prateleira' : 'Fazer um vaso com o mestre',
@@ -75,10 +91,7 @@ function fazerVaso() {
     },
     // pagamento
     () => {
-      feito = { forma, tecnica };
-      CERAMICO.argila.visible = false;
-      colocarPeca(PECA, forma || 'Amphora_Tall', CERAMICO.g, { x: 1.25, y: 1.24, z: -2.1, s: .12 }).then(v => { if (!v) return; if (CERAMICO.vasoFeito) CERAMICO.vasoFeito.parent.remove(CERAMICO.vasoFeito); CERAMICO.vasoFeito = v; CERAMICO.detalhes.push(v); });
-      const paga = !jaFez('vaso'); if (paga) { receber(3); marcarFeito('vaso'); }
+      const paga = registrarVaso(forma, tecnica);
       dlg('Oficina de cerâmica', paga ? 'O mestre paga Nikos' : 'Mais um vaso para o mercado', '<p>O vaso saiu do forno inteiro! O mestre olha com cuidado e põe na prateleira para vender no mercado.</p>' + (paga
         ? '<p>Ele paga <b>3 óbolos</b> pelo trabalho de meio dia, e eles já estão na bolsa de Nikos. Um artesão com experiência ganha cerca de <b>1 dracma por dia</b> (6 óbolos).</p>'
         : '<p>O mestre já pagou o seu primeiro vaso. Este vai para a prateleira, e a bolsa de Nikos fica como está.</p>'),

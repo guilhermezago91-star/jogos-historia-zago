@@ -9,15 +9,44 @@ import { CAM, retomarAcompanhamento } from './camera.js';
 let fig = null;
 const mats = [], ghosts = [];
 
+// A roupa original conserva a silhueta ao passar para os ossos. A malha nova
+// precisa da mesma deformação que o corpo para a silhueta acompanhar os membros.
+function criarSilhueta(raiz) {
+  const malhas = [];
+  raiz.traverse(o => { if (o.isMesh) malhas.push(o); });
+  for (const m of malhas) {
+    for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+      mat.transparent = true;
+      // Marca os pixels em que o próprio Nikos passou no teste de profundidade.
+      mat.stencilWrite = true;
+      mat.stencilWriteMask = 1;
+      mat.stencilRef = 1;
+      mat.stencilZPass = THREE.ReplaceStencilOp;
+      mats.push(mat);
+    }
+    const gm = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .55, depthFunc: THREE.GreaterDepth, depthWrite: false, fog: false });
+    // A silhueta só aparece atrás de obstáculos, sem cobrir a roupa ou o corpo visível.
+    gm.stencilWrite = true;
+    gm.stencilFunc = THREE.NotEqualStencilFunc;
+    gm.stencilFuncMask = 1;
+    gm.stencilRef = 1;
+    gm.skinning = !!m.isSkinnedMesh;
+    const g = m.isSkinnedMesh ? new THREE.SkinnedMesh(m.geometry, gm) : new THREE.Mesh(m.geometry, gm);
+    g.renderOrder = 50;
+    g.frustumCulled = m.frustumCulled;
+    m.add(g);
+    if (m.isSkinnedMesh) g.bind(m.skeleton, m.bindMatrix);
+    ghosts.push(gm);
+  }
+}
+
 export function criarNikos(scene) {
   fig = criarFigura({ tunic: 0xf2ead9, himation: 0x8c3b2a, skin: 0xc08a62, proprio: true });
-  // silhueta dourada: só aparece onde algo está na frente de Nikos (D-014)
-  const meshes = []; fig.g.traverse(o => { if (o.isMesh) meshes.push(o); });
-  meshes.forEach(m => {
-    m.material.transparent = true; mats.push(m.material);
-    const gm = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0.55, depthFunc: THREE.GreaterDepth, depthWrite: false, fog: false });
-    const g = new THREE.Mesh(m.geometry, gm); g.renderOrder = 50; m.add(g); ghosts.push(gm);
-  });
+  criarSilhueta(fig.g);
+  fig.aoAnimar = () => {
+    criarSilhueta(fig.man);
+    setFade(CAM.foco ? 1 : CAM.fade);
+  };
   scene.add(fig.g);
   return fig;
 }

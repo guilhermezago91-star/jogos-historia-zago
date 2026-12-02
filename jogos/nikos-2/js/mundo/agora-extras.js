@@ -10,7 +10,7 @@ import { P } from '../estado.js';
 import { LOC, FP } from './planta.js';
 import { groundY, addOBB, addCirc, canStand, linhaLivre } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
-import { carregarGLB, criarKit, instanciarKit, matriz, colocarPeca } from '../motor/assets.js';
+import { carregarModeloEmbutido, carregarGLB, criarKit, instanciarKit, matriz, colocarPeca } from '../motor/assets.js';
 import { criarNpc } from '../personagens/npcs.js';
 import { AGORA } from './agora.js';
 import { cortar } from '../missao/agora-conversas.js';
@@ -20,18 +20,72 @@ let semente = 4871;
 const rnd = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
 
 /* peça inteira de um GLB, na escala pedida (maior lado em unidades) e com a base no chão; null se não carregar */
-export async function modelo(path, tamanho, no) {
+export async function modelo(path, tamanho, no, { porAltura = false, inverter = false } = {}) {
   const h = await colocarPeca(path, no || null, new THREE.Group(), { s: 1 });
   if (!h) return null;
   const sz = new THREE.Box3().setFromObject(h, true).getSize(new THREE.Vector3());
-  h.scale.setScalar(tamanho / Math.max(sz.x, sz.z, 1e-6)); return h;
+  if (inverter) {
+    h.children[0].rotation.x = Math.PI;
+    h.children[0].position.y += sz.y;
+  }
+  h.scale.setScalar(tamanho / Math.max(porAltura ? sz.y : Math.max(sz.x, sz.z), 1e-6));
+  return h;
 }
 
 export function ornamentosExtras(scene) {
   const B = new Batch();
-  marco(scene, B); estacas(B); pedras(scene); bancos(scene); taças(B);
+  marco(scene, B); estacas(B); pedras(scene); bancos(scene); taças(scene);
   scene.add(tileMesh(B.mesh(), 40));
-  mercado(scene); armeiro(scene); cao(scene);
+  mercado(scene); armeiro(scene); cao(scene); objetosDaPraca(scene);
+}
+
+function objetosDaPraca(scene) {
+  const M = LOC.market;
+  const x = M.x + 10.5, z = M.z - 1;
+  const prensa = new THREE.Group();
+  prensa.position.set(x, groundY(x, z), z);
+  scene.add(prensa);
+  const B = new Batch();
+  B.box(0, .03, 0, 3.4, .24, 2.2, 0, 0xb5a48e);
+  for (const lx of [-1.3, 1.3]) B.box(lx, .2, 0, .22, 2.6, .23, 0, 0x795438);
+  B.box(0, 2.75, 0, 3.1, .2, .4, 0, 0x795438);
+  B.parte(new THREE.CylinderGeometry(.78, .82, .31, 22), 0xb5a48e, 0, .55, 0);
+  B.box(0, 1.03, 0, 1.9, .19, 1.4, 0, 0x795438);
+  const reserva = B.mesh();
+  prensa.add(reserva);
+  carregarModeloEmbutido('modelos/prensa_azeite.glb').then(({ scene: modelo }) => {
+    modelo.name = 'prensa-azeite-original';
+    prensa.add(modelo);
+    reserva.visible = false;
+  }).catch(e => console.warn('Prensa de azeite:', e.message));
+  addOBB(x, z, 1.7, 1.1, 0, 'prensa-azeite');
+  criarNpc(scene, { tunic: 0x857452, short: true }, x + 2.1, z, [x, z]);
+
+  const queijoX = M.x + 7, queijoZ = M.z + 17;
+  const barraca = new THREE.Group();
+  barraca.position.set(queijoX, groundY(queijoX, queijoZ), queijoZ);
+  barraca.rotation.y = -Math.PI / 2;
+  scene.add(barraca);
+  colocarPeca('gregos/ancient-market-stall.glb', null, barraca, { s: .26 });
+  const mesa = new Batch();
+  mesa.box(0, .81, 1.55, 2.4, .1, .8, 0, 0x9c7a58);
+  for (const lx of [-1.1, 1.1]) mesa.box(lx, 0, 1.55, .1, .85, .7, 0, 0x9c7a58);
+  barraca.add(mesa.mesh());
+  for (let i = 0; i < 4; i++) colocarPeca('comida/cheese.glb', null, barraca, { x: -.9 + i * .45, z: 1.45, y: .91, s: .42 });
+  for (let i = 0; i < 3; i++) colocarPeca('comida/honey.glb', null, barraca, { x: .15 + i * .32, z: 1.75, y: .91, s: .55 });
+  criarNpc(scene, { dress: true, tunic: 0x7c6a52, veil: 0xd8c6a4 }, queijoX - .45, queijoZ, [queijoX - 3, queijoZ]).gesture = 4;
+  addOBB(queijoX - 1.55, queijoZ, .4, 1.2, 0, 'mesa-queijo');
+
+  for (const lugar of ['tolos', 'heliaia']) {
+    const e = AGORA.entradas[lugar];
+    const [ex, ez] = e.fora;
+    for (const deslocamento of lugar === 'tolos' ? [2.4] : [-2.4, 2.4]) {
+      const px = ex + Math.cos(e.ry || 0) * deslocamento;
+      const pz = ez - Math.sin(e.ry || 0) * deslocamento;
+      if (!canStand(px, pz)) continue;
+      colocarPeca('lowpoly/brazier.glb', null, scene, { x: px, y: groundY(px, pz), z: pz, s: .8 });
+    }
+  }
 }
 
 /* ---------- marco da ágora: inscrição em canvas e a bacia (perirrantério) cheia de água ---------- */
@@ -83,12 +137,12 @@ function bancos(scene) {
 }
 
 /* ---------- quatro taças (kylix) na mesa dos prítanes da Tólos ---------- */
-function taças(B) {
+function taças(scene) {
   const e = AGORA.entradas.tolos, c = Math.cos(e.ry), s = Math.sin(e.ry), L = LOC.tholos, y = groundY(L.x, L.z);
   for (let i = 0; i < 4; i++) {
     const a = i * 1.57 + .8, lx = Math.cos(a) * .95, lz = -.5 + Math.sin(a) * .95;
     const x = L.x + lx * c + lz * s, z = L.z - lx * s + lz * c;
-    B.parte(new THREE.CylinderGeometry(.14, .06, .07, 10), 0x8a4a2a, x, y + 1.1, z); B.parte(new THREE.CylinderGeometry(.03, .03, .08, 6), 0x8a4a2a, x, y + 1.05, z);
+    colocarPeca('lowpoly/kylix_cup.glb', null, scene, { x, y: y + 1.06, z, s: .35 });
   }
 }
 

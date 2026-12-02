@@ -80,6 +80,9 @@ export function construirCeramico(scene) {
   const roda = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .07, 24), lam(MADEIRA)); roda.position.set(-1.2, .6, .4); g.add(roda);
   const argila = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, .3, 18), lam(ARGILA)); argila.position.set(-1.2, .79, .4); g.add(argila);
   const fogo = new THREE.Mesh(new THREE.SphereGeometry(.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a2a })); fogo.position.set(4.8, .32, -.6 + 1.32); g.add(fogo);
+  const luzForno = new THREE.PointLight(0xff8030, 1.2, 6);
+  luzForno.position.copy(fogo.position).z += .28;
+  g.add(luzForno);
   Object.assign(CERAMICO, { roda, argila, fogo }); CERAMICO.detalhes.push(roda, argila);
 
   // vasos do conjunto cerâmico do original (mesmo GLB do mercado e da casa), nas prateleiras e no chão
@@ -114,7 +117,9 @@ export function construirCeramico(scene) {
   mestre.tarefa = t => {   // braços modelando a argila, torno girando, fogo tremendo
     mestre.arms[0].rotation.x = -1.1; mestre.arms[1].rotation.x = -1.1;
     roda.rotation.y = argila.rotation.y = t * 6;
-    fogo.scale.setScalar(.8 + Math.sin(t * 9) * .15 + Math.sin(t * 23) * .08);
+    const chama = .8 + Math.sin(t * 9) * .15 + Math.sin(t * 23) * .08;
+    fogo.scale.setScalar(chama);
+    luzForno.intensity = chama * 1.5;
   };
   pintor.tarefa = () => { pintor.arms[1].rotation.x = -1.3; };
   CERAMICO.mestre = mestre; CERAMICO.pintor = pintor;

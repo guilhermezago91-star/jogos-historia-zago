@@ -131,7 +131,7 @@ async function iniciar() {
   construirCeramico(scene);
   construirAgora(scene);
   construirRotulos(scene);
-  criarNikos(scene);
+  const nikos = criarNikos(scene);
   construirMinimapa();
   ligarMouse($('c'));
   atalhos();
@@ -158,7 +158,7 @@ async function iniciar() {
   posicionarNoPortao();
   $('carregando').hidden = true;
   telaInicial();
-  animarPessoas();   // troca o corpo das pessoas por esqueletos animados, aos poucos; sem o GLB, ficam procedurais
+  animarPessoas(nikos);   // troca o corpo das pessoas por esqueletos animados, aos poucos; sem o GLB, ficam procedurais
   requestAnimationFrame(t => { last = t; quadro(t); });
   if (TESTE) expor();
 }

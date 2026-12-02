@@ -33,11 +33,11 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
 | `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
-| `js/personagens/animado.js` | troca o corpo das pessoas por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), aos poucos; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
+| `js/personagens/animado.js` | troca o corpo de Nikos e dos NPCs elegíveis por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), seleciona clipes por velocidade e aplica poses; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
 | `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)`; `permitirCorte` (corpo animado cortado fora da tela) | estado, colisao, figura |
 | `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco | — |
 | `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`), câmera parada (`fixar`) | estado, planta, colisao, entrada |
-| `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta | estado, colisao, figura, entrada, camera |
+| `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta compatível com o corpo animado | estado, colisao, figura, entrada, camera |
 | `js/sistemas/interacao.js` | ponto de interação ao alcance → Enter/Espaço ou botão na tela; prioridade por fonte (missão 2, conversas 1, cartões 0) e linha de visada opcional | estado, colisao, hud |
 | `js/sistemas/descobertas.js` | cartões lidos, conversas ouvidas, perguntas respondidas (gravados no salvamento da missão) | — |
 | `js/sistemas/marcadores.js` | anéis no chão dos cartões (uma malha instanciada) e selos sobre quem conversa | estado, colisao, descobertas |
@@ -57,7 +57,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (229 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro (233 verificações) | gancho `__nikos2` |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 

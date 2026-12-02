@@ -137,3 +137,19 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Lotes 1 a 5 (D-053): Planta C v1.6 (campo `pnyx_i`), relevo trabalhado, terraço, muro de contenção, bema, banco dos prítanes; multidão de 254 cidadãos, oradores, prítanes e escriba; assembleia da Sicília jogável; debates do trigo e da ponte (simulações); relato do jantar com o voto de Nikos; oferenda a Zeus depois da assembleia.
 - Planta C v1.6 (`data/planta-c-v1.6.json`) é a que o protótipo usa; v1.2 (map-lab) a v1.5 ficam intactas.
 - Testes: 229 de 229. Push na branch `nikos-2-paridade`; nada na `main`.
+
+## Paridade gráfica dos personagens — 01/12/2026 (D-054)
+
+- Nikos recebe o corpo animado original, com silhueta compatível com o esqueleto. Recuperados os clipes por velocidade e o braço levantado durante o voto.
+- A patrulha da Ágora usa os GLBs originais do elmo, do escudo e da lança, com peças procedurais de reserva.
+- Recuperados gorros, diferenciação do cabelo, calças da figura procedural dos citas, forma e pintura dos recipientes carregados e dobras das túnicas da Pnyx.
+
+## Cerâmica e decoração das regiões já migradas — 01/12/2026 (D-055)
+
+- Vasos pintados, peças do mercado e taças da Ágora e da taverna. Ânfora decorativa, prensa de azeite e seus objetos e personagens associados.
+- Decoração doméstica, oliveiras e ciprestes, alguns arbustos, galinhas, porco e cão recuperados com os modelos e as texturas da versão estável.
+
+## Mercadorias e oficina do Cerâmico — 01/12/2026 (D-056)
+
+- Modelos originais dos alimentos da Ágora e dos cestos de azeitonas.
+- O vaso feito por Nikos reaparece na prateleira ao continuar a partida. O forno ilumina os objetos próximos.

@@ -5,6 +5,7 @@
 // Vendedores de vasos, pão, peixe e figos já existem (missao/hermes.js); as conversas e perguntas anteriores ficam em agora-conversas.js.
 import { AGORA } from '../mundo/agora.js';
 import { addCirc, groundY } from '../mundo/colisao.js';
+import { colocarPeca } from '../motor/assets.js';
 import { Batch } from '../mundo/geometria.js';
 import { criarNpc } from '../personagens/npcs.js';
 import { virarPara } from '../jogador/nikos.js';
@@ -18,9 +19,10 @@ import { CONVERSAS, cortar, comecar, anfora } from './agora-conversas.js';
 import { TALKS, CARTOES_TXT } from './agora-textos.js';
 
 export const PONTOS_POVO = {};   // id do cartão → {p: [x, z], foco: [x, z, altura], r}; lido por agora-lugares.js
-export const HOPLITA = { f: null };   // preenchido por agora-passantes.js (o cartão do hoplita segue a pessoa)
+export const HOPLITA = { f: null, equipamento: null };   // preenchido por agora-passantes.js (o cartão do hoplita segue a pessoa)
 
 // pontos escolhidos na Planta C (conferidos com canStand nos testes): [x, z] do centro de cada grupo
+const OBJETOS = "gregos/ancient-greek-items-set.glb";
 const SOCRATES = [-30, -6], SOFISTA = [-46, -34], SENHOR = [-24, -12], CITAS = [[-40, 27.5], [-40, 33.5]], PRISAO_CARTAO = [-70, 17];
 
 const gente = (scene, o, [x, z], olhar, gesto = 0, extra) => {
@@ -45,6 +47,7 @@ function cambista(scene) {
   const { mesa, frente } = AGORA.entradas.cambista, d = Math.hypot(mesa[0] - frente[0], mesa[1] - frente[1]), ux = (mesa[0] - frente[0]) / d, uz = (mesa[1] - frente[1]) / d;
   gente(scene, { tunic: 0x9e5a3c, himation: 0x4f5f7a, beard: true }, [mesa[0] + ux * 1.0, mesa[1] + uz * 1.0], frente, 1);
   gente(scene, { tunic: 0xe9e1cf, beard: true }, [mesa[0] + ux * .8 - uz * 1.4, mesa[1] + uz * .8 + ux * 1.4], mesa, 7);
+  colocarPeca(OBJETOS, "CoinPile", scene, { x: mesa[0], y: groundY(...mesa) + .95, z: mesa[1], s: .3 });
   PONTOS_POVO.banco = { p: frente, foco: [mesa[0], mesa[1], 1.4], r: 2.2 };
   // moeda para examinar (descoberta manual "moeda_tocar" do original): ao lado da mesa
   const q = [mesa[0] + uz * 2.2 - ux * .6, mesa[1] - ux * 2.2 - uz * .6], svg = (CARTOES_TXT.banco.txt.match(/<svg[\s\S]*?<\/svg>/) || [''])[0];
@@ -100,6 +103,8 @@ function socrates(scene) {
 /* ---------- sofista numa plataforma de pedra, de frente para três alunos ---------- */
 function sofista(scene) {
   const [x, z] = SOFISTA, B = new Batch();
+  colocarPeca(OBJETOS, 'ScrollStand', scene, { x: x + 1.5, y: groundY(x + 1.5, z + .3) + .4, z: z + .3, s: .38, rot: -.4 });
+  colocarPeca(OBJETOS, 'WaxTablet', scene, { x: x - .4, y: groundY(x - .4, z - 1.2) + .4, z: z - 1.2, s: .38, rot: .6 });
   B.box(x, groundY(x, z), z, 1.4, .4, 1.4, 0, 0xbfb7a3); const m = B.mesh(); scene.add(m); addCirc(x, z, .9, 'sofista');
   const s = gente(scene, { tunic: 0xf2ead9, himation: 0x7a2f5a, beard: true, hair: 0x3a2a20 }, [x, z], [x, z - 5], 2); s.g.position.y += .4;
   [[-1.6, -2], [0, -2.4], [1.6, -2]].forEach(([dx, dz], i) => gente(scene, { tunic: [0xb99a68, 0x8c6c4e, 0xe4dac4][i], himation: i === 1 ? 0xc9b48a : null }, [x + dx, z + dz], [x, z]));
@@ -117,8 +122,7 @@ function senhor(scene) {
 /* ---------- arqueiros citas com a corda vermelha, no caminho da Pnyx (a hora da assembleia; a assembleia ainda não está no protótipo) ---------- */
 function citas(scene) {
   const [a, b] = CITAS;
-  for (const [x, z] of CITAS) gente(scene, { tunic: 0x7a3b2b, beard: true, hair: 0x2e2018 }, [x, z], [x + 4, (a[1] + b[1]) / 2], 0, f => {
-    const gorro = new THREE.Mesh(new THREE.ConeGeometry(.12, .3, 8), new THREE.MeshStandardMaterial({ color: 0x6a3b2b })); gorro.position.set(0, 1.9, -.02); f.g.add(gorro); f.headItems.push(gorro);
+  for (const [x, z] of CITAS) gente(scene, { tunic: 0x7a3b2b, trousers: 0x4a6a6a, cap: 0x6a3b2b, beard: true }, [x, z], [x + 4, (a[1] + b[1]) / 2], 0, f => {
     const arco = new THREE.Mesh(new THREE.TorusGeometry(.4, .015, 4, 12, Math.PI), new THREE.MeshStandardMaterial({ color: 0x5a3a22 })); arco.rotation.z = Math.PI / 2; arco.position.set(0, -.62, .12); f.arms[0].add(arco);
     f.tarefa = () => { f.arms[1].rotation.x = -1.1; f.arms[0].rotation.x = -.7; };
   });

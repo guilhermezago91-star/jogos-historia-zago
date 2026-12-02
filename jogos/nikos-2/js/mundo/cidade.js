@@ -3,6 +3,8 @@
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
+import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
+import { colocarPeca } from '../motor/assets.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 
 const WALL_H = 6.5, WALL_T = 3;
@@ -107,7 +109,17 @@ function buildRiverAndBridges(scene) {
 /* ---------- ruas ---------- */
 const ROAD_STYLE = { main: { c: 0xe6d6a8, y: 0.14 }, secondary: { c: 0xd8c692, y: 0.11 }, pedestrian: { c: 0xc9b685, y: 0.08 } };
 function buildRoads(scene) {
-  const parts = D.roads.map(r => { const st = ROAD_STYLE[r.type]; return ribbon(r.points, r.width / 2, st.y, Hg, st.c); });
+  const parts = D.roads.map(r => {
+    const st = ROAD_STYLE[r.type];
+    if (r.id !== 'panatenaica') return ribbon(r.points, r.width / 2, st.y, Hg, st.c);
+    // Na praça plana, a faixa acompanha o nível em que os personagens pisam.
+    // A transição de 6 u em cada ponta preserva a altura nas outras regiões.
+    const altura = (x, z) => {
+      const faixa = clamp(Math.min((z + 55) / 6, (13 - z) / 6), 0, 1);
+      return Hg(x, z) + st.y - (st.y - .005) * faixa;
+    };
+    return ribbon(r.points, r.width / 2, 0, altura, st.c);
+  });
   add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
 }
 
@@ -257,11 +269,32 @@ function buildRural(scene) {
       spots[r.kind].push([jx, jz, 0.8 + hash2(jz, jx) * 0.6]);
     }
   });
-  const geo = new THREE.SphereGeometry(1, 7, 5);
-  [['olive', 0x7f9660, 1.9], ['grove', 0x4f7a3c, 2.6]].forEach(def => {
-    const L = spots[def[0]]; if (!L.length) return;
-    const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: def[1] }), L.length), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
-    L.forEach((p, i) => { const sc = def[2] * p[2]; s.set(sc, sc * 1.1, sc); m.compose(new THREE.Vector3(p[0], Hg(p[0], p[1]) + sc * 1.25, p[1]), q, s); im.setMatrixAt(i, m); });
-    scene.add(im);
-  });
+  const o = new THREE.Object3D();
+  for (const [geo, cor, locais, escala] of [
+    [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],
+    [OLIVE_CROWN, 0x7a8455, spots.olive, 1],
+    [CYPRESS, 0x4f6d37, spots.grove, .72]
+  ]) {
+    if (!locais.length) continue;
+    const arvores = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: cor, roughness: .95 }), locais.length);
+    locais.forEach(([x, z, s], i) => {
+      o.position.set(x, Hg(x, z), z);
+      o.rotation.y = hash2(x, z) * Math.PI * 2;
+      o.scale.setScalar(s * escala);
+      o.updateMatrix();
+      arvores.setMatrixAt(i, o.matrix);
+    });
+    scene.add(arvores);
+  }
+  const modelos = [
+    ['gregos/olive-grove-set.glb', 'OliveTree_A', spots.olive[3], .3],
+    ['gregos/olive-grove-set.glb', 'OliveTree_B', spots.olive[12], .3],
+    ['lowpoly/laurel_bush.glb', null, spots.grove[4], 1.1],
+    ['lowpoly/dry_grass_rock.glb', null, spots.grove[9], 1]
+  ];
+  for (const [arquivo, no, local, s] of modelos) {
+    if (!local) continue;
+    const [x, z] = local;
+    colocarPeca(arquivo, no, scene, { x: x + 1.8, y: Hg(x + 1.8, z), z, s });
+  }
 }

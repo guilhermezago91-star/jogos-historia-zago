@@ -35,7 +35,13 @@ function taverna(scene) {
   for (const [mx, mz] of mesas) {
     const [px, pz] = W(mx, mz); B.parte(new THREE.CylinderGeometry(.55, .55, .06, 16), 0x8a6a45, px, y0 + .92, pz); B.parte(new THREE.CylinderGeometry(.04, .04, .7, 6), 0x8a6a45, px, y0 + .55, pz);
     for (let k = 0; k < 4; k++) B.box(px - .15 + k * .1, y0 + .96, pz + ((k * 7) % 3 - 1) * .08, .05, .05, .05, 0, 0xe8e0d0);   // astrágalos
-    const [qx, qz] = W(mx + .25, mz - .2); B.parte(new THREE.CylinderGeometry(.09, .05, .07, 8), 0x8a4a2a, qx, y0 + .99, qz);   // taça
+    const [qx, qz] = W(mx + .25, mz - .2);
+    colocarPeca('lowpoly/kylix_cup.glb', null, scene, { x: qx, y: y0 + .95, z: qz, s: .28 }).then(taca => {
+      if (taca) return;
+      const reserva = new THREE.Mesh(new THREE.CylinderGeometry(.09, .05, .07, 8), new THREE.MeshLambertMaterial({ color: 0x8a4a2a }));
+      reserva.position.set(qx, y0 + .99, qz);
+      scene.add(reserva);
+    });
     addCirc(px, pz, 1.0, 'taverna-mesa');
   }
   scene.add(B.mesh());
@@ -68,7 +74,7 @@ function taverna(scene) {
 
 /* ---------- o mensageiro: corre pela estrada, para um tempo no começo e recomeça (hemeródromo) ---------- */
 function mensageiro(scene) {
-  const f = criarFigura({ tunic: 0xd8c6a4, short: true, beard: true, hair: 0x3b2a1e }); scene.add(f.g); MENSAGEIRO.f = f; cortar(f);
+  const f = criarFigura({ tunic: 0xd8c6a4, short: true, beard: true, hair: 0x3b2a1e, cap: 0x8c6c4e }); scene.add(f.g); MENSAGEIRO.f = f; cortar(f);
   const run = { i: 0, x: ROTA[0][0], z: ROTA[0][1], espera: 14, sp: 5.2 }; MENSAGEIRO.x = run.x; MENSAGEIRO.z = run.z;
   f.g.position.set(run.x, groundY(run.x, run.z), run.z); f.x = run.x; f.z = run.z;
   MENSAGEIRO.passo = dt => {

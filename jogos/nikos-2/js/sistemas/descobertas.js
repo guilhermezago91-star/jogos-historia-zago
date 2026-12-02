@@ -2,7 +2,7 @@
 // Fica fora da missão (vale em qualquer etapa) e é gravado junto com ela, no mesmo salvamento (campo "desc", D-040).
 // Começar a missão de novo apaga as descobertas; continuar as recupera.
 const OBOLOS = 12;   // a bolsa de Nikos no começo do passeio (2 dracmas, como no original)
-const DESC = { lugares: new Set(), conversas: new Set(), perguntas: {}, feitos: new Set(), obolos: OBOLOS, comprado: {} };   // feitos: atividades já feitas (sorteio, julgamento, oferenda...); obolos/comprado: a bolsa   // perguntas: id → true (acertou) / false (errou)
+const DESC = { lugares: new Set(), conversas: new Set(), perguntas: {}, feitos: new Set(), obolos: OBOLOS, comprado: {}, vaso: null };   // feitos: atividades já feitas (sorteio, julgamento, oferenda...); obolos/comprado: a bolsa   // perguntas: id → true (acertou) / false (errou)
 let aoMudar = () => { };
 const ouvintes = [];
 
@@ -34,7 +34,20 @@ export function comprar(item, preco) {
 export function receber(n) { DESC.obolos += n; mudou(); return DESC.obolos; }
 export const produtos = () => Object.keys(DESC.comprado);
 
-export function exportarDescobertas() { return { lugares: [...DESC.lugares], conversas: [...DESC.conversas], perguntas: { ...DESC.perguntas }, feitos: [...DESC.feitos], obolos: DESC.obolos, comprado: { ...DESC.comprado } }; }
+const FORMAS_VASO = ['Amphora_Tall', 'Vase_Wide', 'Bowl_1'];
+const TECNICAS_VASO = ['negras', 'vermelhas'];
+export const vasoDaOficina = () => DESC.vaso;
+export function registrarVaso(forma, tecnica) {
+  if (!FORMAS_VASO.includes(forma) || !TECNICAS_VASO.includes(tecnica)) return false;
+  const paga = !feito('vaso');
+  DESC.vaso = { forma, tecnica };
+  DESC.feitos.add('vaso');
+  if (paga) DESC.obolos += 3;
+  mudou();
+  return paga;
+}
+
+export function exportarDescobertas() { return { lugares: [...DESC.lugares], conversas: [...DESC.conversas], perguntas: { ...DESC.perguntas }, feitos: [...DESC.feitos], obolos: DESC.obolos, comprado: { ...DESC.comprado }, vaso: DESC.vaso && { ...DESC.vaso } }; }
 export function importarDescobertas(d) {
   DESC.lugares = new Set(d && Array.isArray(d.lugares) ? d.lugares : []);
   DESC.conversas = new Set(d && Array.isArray(d.conversas) ? d.conversas : []);
@@ -42,5 +55,8 @@ export function importarDescobertas(d) {
   DESC.feitos = new Set(d && Array.isArray(d.feitos) ? d.feitos : []);
   DESC.obolos = d && Number.isFinite(d.obolos) ? d.obolos : OBOLOS;
   DESC.comprado = d && d.comprado && typeof d.comprado === 'object' ? { ...d.comprado } : {};
+  const v = d?.vaso;
+  DESC.vaso = FORMAS_VASO.includes(v?.forma) && TECNICAS_VASO.includes(v?.tecnica) ? { forma: v.forma, tecnica: v.tecnica } : null;
+  if (DESC.vaso) DESC.feitos.add('vaso');
   ouvintes.forEach(f => f());
 }

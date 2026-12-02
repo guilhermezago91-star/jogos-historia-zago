@@ -13,10 +13,11 @@ const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q1 = new THREE.Quat
 const _pele = new Map();
 const DIST_PERTO = 32;   // além disso, a animação atualiza só a cada 0,1 s (como no original)
 
-function matPele(base, hex, junta) {
-  const k = hex + '|' + junta; if (_pele.has(k)) return _pele.get(k);
+function matPele(base, hex, junta, proprio) {
+  const k = hex + '|' + junta; if (!proprio && _pele.has(k)) return _pele.get(k);
   const m = base.clone(); m.skinning = true; m.color.setHex(hex); if (junta) m.color.multiplyScalar(.82); m.roughness = .62; m.metalness = 0;
-  _pele.set(k, m); return m;
+  if (!proprio) _pele.set(k, m);
+  return m;
 }
 // vira o osso para que o filho aponte na direção dir (usado para os braços seguirem as poses da figura procedural)
 function apontar(osso, filho, dir) {
@@ -38,14 +39,16 @@ function alturaPelve(clip) {
 const visivel = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 
 function trocarCorpo(f) {
-  if (f.animado) return; f.animado = true;
+  if (f.animado) return;
   const m = THREE.SkeletonUtils.clone(ANIM.base), ossos = {}, malhas = [];
   m.traverse(o => { if (o.isBone) ossos[o.name] = o; if (o.isSkinnedMesh) malhas.push(o); });
+  const nomes = ['Head', 'pelvis', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
+  if (!malhas.length || nomes.some(nome => !ossos[nome])) throw new Error('Corpo animado incompleto');
   for (const sk of malhas) {
-    const mats = (Array.isArray(sk.material) ? sk.material : [sk.material]).map(mm => matPele(mm, f.skinHex, /Joint/i.test(mm.name)));
+    const mats = (Array.isArray(sk.material) ? sk.material : [sk.material]).map(mm => matPele(mm, f.skinHex, /Joint/i.test(mm.name), f.proprio));
     sk.material = mats.length === 1 ? mats[0] : mats; sk.frustumCulled = false;
   }
-  f.g.add(m); f.mixer = new THREE.AnimationMixer(m); f.actions = {}; f.man = m;
+  f.g.add(m); f.mixer = new THREE.AnimationMixer(m); f.actions = {}; f.man = m; f.ossos = ossos;
   tocar(f, 'Idle_Loop', 0); f.curA.time = 0; f.mixer.update(0); f.g.updateWorldMatrix(true, true);
   for (const h of f.headItems) ossos.Head.attach(h);
   for (const b of f.bodyItems) ossos.pelvis.attach(b);
@@ -58,13 +61,30 @@ function trocarCorpo(f) {
   if (f.kneel) m.position.y = .3;
   f.slow = 0;
   f.anim = (dt, speed) => {
-    if (!visivel(f.g)) return;
-    const e = f.g.matrixWorld.elements, d = Math.hypot(e[12] - camera.position.x, e[14] - camera.position.z);
-    if (d > DIST_PERTO) { f.slow += dt; if (f.slow < .1) return; dt = f.slow; } f.slow = 0;
-    const st = f.seated ? (f.gesture ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop') : f.kneel ? 'Crouch_Idle_Loop'
-      : speed > .2 ? 'Walk_Loop' : (f.gesture ? 'Idle_Talking_Loop' : 'Idle_Loop');
+    if (!f.proprio) {
+      if (!visivel(f.g)) return;
+      const e = f.g.matrixWorld.elements, d = Math.hypot(e[12] - camera.position.x, e[14] - camera.position.z);
+      if (d > DIST_PERTO) { f.slow += dt; if (f.slow < .1) return; dt = f.slow; }
+      f.slow = 0;
+    }
+    let st;
+    if (f.forceAnim) st = f.forceAnim;
+    else if (f.seated) st = f.gesture ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop';
+    else if (f.kneel) st = 'Crouch_Idle_Loop';
+    else if (speed > 7) st = 'Sprint_Loop';
+    else if (speed > 3.2) st = 'Jog_Fwd_Loop';
+    else if (speed > .2) st = 'Walk_Loop';
+    else st = f.gesture ? 'Idle_Talking_Loop' : 'Idle_Loop';
     tocar(f, st);
+    const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.3)
+      : st === 'Jog_Fwd_Loop' ? speed / 3.4 : st === 'Sprint_Loop' ? speed / 5.6 : 1;
+    if (f.curA) f.curA.setEffectiveTimeScale(cadencia);
     f.mixer.update(dt);
+
+    const estavaLevantado = f.raise > .02;
+    f.raise += (f.raiseT - f.raise) * Math.min(1, dt * 6);
+    if (f.raise > .02) f.arms[1].rotation.x = -2.9 * f.raise;
+    else if (estavaLevantado) f.arms[1].rotation.x = 0;
     // poses de tarefa (tecer, fiar, moer) mexem nos braços procedurais; os ossos seguem
     if (f.arms.some(a => Math.abs(a.rotation.x) > .3)) {
       f.g.updateMatrixWorld(true);
@@ -75,16 +95,20 @@ function trocarCorpo(f) {
       });
     }
   };
+  f.animado = true;
+  if (f.aoAnimar) f.aoAnimar();
 }
 
 // Carrega o GLB uma vez e troca o corpo das pessoas aos poucos (12 ms por quadro), para a tela não travar.
-export async function animarPessoas() {
+export async function animarPessoas(nikos) {
   try {
     if (!THREE.SkeletonUtils) throw new Error('SkeletonUtils ausente');
     const g = await carregarGLB('pessoas/UAL1_leve.glb');
     ANIM.base = g.scene; ANIM.clips = {}; g.animations.forEach(c => { ANIM.clips[c.name] = c; });
     ANIM.sitPelvis = alturaPelve('Sitting_Idle_Loop');
-    const lista = FIGURAS.filter(f => !f.proprio); ESTADO.total = lista.length;
+    if (!ANIM.clips.Idle_Loop) throw new Error('Animação de repouso ausente');
+    const lista = [nikos, ...FIGURAS];
+    ESTADO.total = lista.length;
     let i = 0;
     await new Promise(res => {
       const passo = () => {

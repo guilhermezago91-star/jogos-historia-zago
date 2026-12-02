@@ -34,26 +34,60 @@ function nova(scene, o, extra) {
   const [x, z] = livre(PRAZA), w = { f, x, z, tx: x, tz: z, sp: 1.1 + rnd() * .7, espera: rnd() * 3, area: PRAZA };
   f.g.position.set(x, groundY(x, z), z); W.push(w); AGORA.pessoas++; return w;
 }
-function hidria(f) {         // jarro de água na cabeça (headCarry do original)
-  const b = new THREE.Mesh(new THREE.SphereGeometry(.16, 10, 8), new THREE.MeshStandardMaterial({ color: 0xb4643c, roughness: .9 })); b.scale.y = 1.2; b.position.set(0, 1.96, 0);
-  const g = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .14, 8), b.material); g.position.set(0, 2.18, 0); f.g.add(b, g); f.headItems.push(b, g);
-}
+function hidria(f) { anfora(f, true); }
 function equipar(f) {        // hoplita: elmo com crista, couraça, escudo redondo no braço, lança de bronze (equiparHoplita do original)
   const bronze = new THREE.MeshStandardMaterial({ color: 0xa47a3d, metalness: .48, roughness: .42 }), couro = new THREE.MeshStandardMaterial({ color: 0x5c4630, metalness: .28, roughness: .54 });
   const crista = new THREE.MeshStandardMaterial({ color: 0x9c3c29 }), haste = new THREE.MeshStandardMaterial({ color: 0x3c3026 });
   const em = (geo, mat, pai, x, y, z, lista) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); pai.add(m); if (lista) lista.push(m); return m; };
   em(new THREE.CylinderGeometry(.225, .255, .6, 12), bronze, f.g, 0, 1.22, 0, f.bodyItems);
   for (const x of [-.19, .19]) em(new THREE.BoxGeometry(.075, .4, .055), couro, f.g, x, 1.23, .22, f.bodyItems);
+  const inicioElmo = f.headItems.length;
   em(new THREE.SphereGeometry(.158, 16, 12), bronze, f.g, 0, 1.78, -.005, f.headItems).scale.set(1, 1, 1.15);
   em(new THREE.BoxGeometry(.042, .26, .052), bronze, f.g, 0, 1.68, .135, f.headItems);
   for (const sx of [-1, 1]) em(new THREE.BoxGeometry(.06, .23, .11), bronze, f.g, sx * .145, 1.68, .025, f.headItems);
   for (let i = -4; i <= 4; i++) em(new THREE.SphereGeometry(.072, 8, 6), crista, f.g, 0, 1.925 + Math.cos(i * .25) * .08, i * .063, f.headItems).scale.set(.7, .95, 1.1);
-  em(new THREE.CylinderGeometry(.48, .48, .075, 28), bronze, f.arms[0], -.09, -.34, .26).rotation.x = Math.PI / 2;
-  em(new THREE.TorusGeometry(.415, .035, 8, 28), couro, f.arms[0], -.09, -.34, .306);
-  em(new THREE.SphereGeometry(.105, 12, 10), couro, f.arms[0], -.09, -.34, .32);
-  em(new THREE.CylinderGeometry(.026, .031, 2.8, 8), haste, f.g, .42, 1.72, .18);
-  em(new THREE.ConeGeometry(.077, .35, 8), bronze, f.g, .42, 3.29, .18);
-  f.tarefa = () => { f.arms[0].rotation.x = -.35; f.arms[1].rotation.x = -.75; };
+  const pecas = f.headItems.slice(inicioElmo);
+  em(new THREE.CylinderGeometry(.48, .48, .075, 28), bronze, f.arms[0], -.09, -.34, .26, pecas).rotation.x = Math.PI / 2;
+  em(new THREE.TorusGeometry(.415, .035, 8, 28), couro, f.arms[0], -.09, -.34, .306, pecas);
+  em(new THREE.SphereGeometry(.105, 12, 10), couro, f.arms[0], -.09, -.34, .32, pecas);
+  em(new THREE.CylinderGeometry(.026, .031, 2.8, 8), haste, f.g, .42, 1.72, .18, pecas);
+  em(new THREE.ConeGeometry(.077, .35, 8), bronze, f.g, .42, 3.29, .18, pecas);
+  f.tarefa = () => { f.arms[0].rotation.x = -.55; f.arms[1].rotation.x = -.5; };
+  f.tarefa();
+  f.aoAnimar = () => {
+    HOPLITA.equipamento = equiparComGLB(f, pecas).catch(e => {
+      console.warn('Equipamento do hoplita:', e.message);
+      return false;
+    });
+  };
+}
+
+async function equiparComGLB(f, pecas) {
+  const caminhos = ['0ad/helmet.glb', '0ad/shield.glb', '0ad/spear.glb'];
+  const modelos = await Promise.all([
+    modelo(caminhos[0], .44, null, { porAltura: true }),
+    modelo(caminhos[1], .92),
+    modelo(caminhos[2], 2.5, null, { porAltura: true, inverter: true })
+  ]);
+  if (modelos.some(m => !m)) return false;
+
+  const [elmo, escudo, lanca] = modelos;
+  f.g.updateWorldMatrix(true, true);
+  const B = f.ossos, pos = osso => f.g.worldToLocal(osso.getWorldPosition(new THREE.Vector3()));
+  const cabeca = pos(B.Head), antebraco = pos(B.lowerarm_l), maoE = pos(B.hand_l), maoD = pos(B.hand_r);
+  for (const [i, m] of modelos.entries()) {
+    m.name = caminhos[i];
+    f.g.add(m);
+  }
+  elmo.position.set(cabeca.x, cabeca.y - .03, cabeca.z + .02);
+  escudo.position.set((antebraco.x + maoE.x) / 2 + (antebraco.x > 0 ? .12 : -.12), (antebraco.y + maoE.y) / 2 - .25, antebraco.z + .3);
+  lanca.position.set(maoD.x, maoD.y - 1, maoD.z + .05);
+  B.Head.attach(elmo);
+  B.lowerarm_l.attach(escudo);
+  B.hand_r.attach(lanca);
+  pecas.forEach(m => { m.visible = false; });
+  f.headItems[0].visible = false;   // cabelo sob o elmo
+  return true;
 }
 
 export function construirPassantes(scene) {
@@ -84,7 +118,7 @@ function carregadores(scene) {
   const rota = (w, R, sp) => { w.rota = R; w.i = 1; [w.x, w.z] = R[0]; [w.tx, w.tz] = R[1]; w.sp = sp; w.espera = 0; w.f.g.position.set(w.x, groundY(w.x, w.z), w.z); };
   const cesto = () => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .24, .36, 10), new THREE.MeshStandardMaterial({ color: 0xa8825a, roughness: 1 })); return c; };
   const c = nova(scene, { tunic: 0x8a7a62, short: true, beard: true }); rota(c, ROTA_CARRINHO, 1.0); c.f.tarefa = () => { c.f.arms[0].rotation.x = c.f.arms[1].rotation.x = -.7; };
-  const m = nova(scene, { tunic: 0x76764f, short: true, beard: true }); rota(m, ROTA_BURRO, 1.05);
+  const m = nova(scene, { tunic: 0x76764f, short: true, beard: true, cap: 0x8c6c4e }); rota(m, ROTA_BURRO, 1.05);
   const carrinho = new THREE.Group(), burro = new THREE.Group(); scene.add(carrinho, burro); carrinho.visible = burro.visible = false;
   modelo('0ad/handcart.glb', 2.3).then(h => { if (h) { h.children[0].rotation.y = Math.PI / 2; carrinho.add(h); const b = cesto(); b.position.y = .85; carrinho.add(b); } });
   modelo('0ad/donkey.glb', 1.9).then(h => { if (h) { burro.add(h); for (const s of [-1, 1]) { const b = cesto(); b.scale.setScalar(.8); b.position.set(s * .42, 1.0, 0); burro.add(b); } } });

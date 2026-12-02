@@ -2,7 +2,8 @@
 // vasinho na mesa, lamparina da cozinha, esteira de fibra e banquinhos no pátio; e a mesa baixa do jantar (RODADA 4 do original) com a mãe,
 // a irmã e o avô sentados, que só aparecem na cena do jantar. Coordenadas locais da casa (iguais às do original: x leste, z sul, y do piso).
 import { addCirc } from './colisao.js';
-import { colocarPeca } from '../motor/assets.js';
+import { ceramicaPintada } from './ceramica-pintada.js';
+import { carregarEmbutido, colocarPeca } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
@@ -18,13 +19,29 @@ function brilho() {
 export function detalhesDaCasa(g, CX, CZ) {
   const add = (geo, cor, x, y, z, pai = g) => { const m = new THREE.Mesh(geo, typeof cor === 'number' ? lam(cor) : cor); m.position.set(x, y, z); pai.add(m); return m; };
   const caixa = (w, h, d, cor, x, y, z, pai = g) => add(new THREE.BoxGeometry(w, h, d), cor, x, y, z, pai);
+  // Texturas originais do pátio e do tapete, com o piso existente como reserva.
+  for (const [arquivo, w, h, x, z, giro, repeticao] of [
+    ['calcada.png', 8.1, 4.9, 2.3, 0, 0, 2],
+    ['tecido.png', 2.1, 1.15, .1, -2.3, .16, 1]
+  ]) {
+    carregarEmbutido('texturas/' + arquivo).then(url => {
+      new THREE.TextureLoader().load(url, textura => {
+        textura.wrapS = textura.wrapT = THREE.RepeatWrapping;
+        textura.repeat.set(repeticao, repeticao);
+        const tapete = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: textura, side: THREE.DoubleSide }));
+        tapete.rotation.set(-Math.PI / 2, 0, giro);
+        tapete.position.set(x, arquivo === 'calcada.png' ? .306 : .314, z);
+        g.add(tapete);
+      }, undefined, e => console.warn('Textura da casa:', arquivo, e));
+    }).catch(e => console.warn('Textura da casa:', arquivo, e.message));
+  }
   // despensa: cesto de azeitonas ao lado das ânforas
   add(new THREE.CylinderGeometry(.46, .37, .29, 14), MADEIRA, 6.4, .44, 4.65);
   for (let i = 0; i < 12; i++) { const a = i * 2.399, r = .12 + .22 * (i % 3) / 2; add(new THREE.SphereGeometry(.12, 8, 6), i % 3 === 0 ? 0x48492b : 0x697438, 6.4 + Math.cos(a) * r, .64 + (i % 2) * .09, 4.65 + Math.sin(a) * r); }
   // mesa do pátio: sete azeitonas no prato, cortes na crosta do pão e o vasinho de figuras negras
   for (let i = 0; i < 7; i++) { const a = i * Math.PI * 2 / 7; add(new THREE.SphereGeometry(.105, 8, 6), 0x616637, 3.97 + Math.cos(a) * .25, 1.27, -1.52 + Math.sin(a) * .25); }
   for (const dz of [-.10, .07]) caixa(.28, .015, .025, 0x9d6a34, 4.83, 1.391, -1.55 + dz).rotation.y = .15;
-  const vasinho = add(new THREE.LatheGeometry([[0, 0], [.1, .01], [.17, .1], [.17, .22], [.1, .33], [.07, .4], [.1, .45]].map(([r, h]) => new THREE.Vector2(r, h)), 12), 0x2a1d15, 5.22, 1.105, -1.34); vasinho.scale.setScalar(.9);
+  const vasinho = add(new THREE.LatheGeometry([[0, 0], [.1, .01], [.17, .1], [.17, .22], [.1, .33], [.07, .4], [.1, .45]].map(([r, h]) => new THREE.Vector2(r, h)), 12), ceramicaPintada(true), 5.22, 1.105, -1.34); vasinho.scale.setScalar(.9);
   // lamparina de azeite na cozinha (sem luz de ponto: o dia e a noite ainda não foram migrados)
   add(new THREE.CylinderGeometry(.27, .38, .13, 16), BARRO, 5.6, 1.15, -6.25); add(new THREE.SphereGeometry(.08, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffad40 }), 5.68, 1.32, -6.25);
   // pátio: esteira de fibras vegetais e dois banquinhos
@@ -35,6 +52,27 @@ export function detalhesDaCasa(g, CX, CZ) {
   const esteira = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.4), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv), roughness: 1, side: THREE.DoubleSide }));
   esteira.rotation.x = -Math.PI / 2; esteira.rotation.z = .12; esteira.position.set(2.8, .32, 2.7); g.add(esteira);
   for (const x of [-1.1, 1.0]) { caixa(.8, .11, .6, MADEIRA, x, .44 + .0, -2.7); for (const dx of [-.25, .25]) caixa(.1, .37, .12, MADEIRA, x + dx, .22, -2.7); }
+  for (let i = 0; i < 2; i++) {
+    const tecido = add(new THREE.PlaneGeometry(.8, 1.1), new THREE.MeshStandardMaterial({ color: i ? 0x995747 : 0xcbb48a, side: THREE.DoubleSide }), -1.45 + i * .85, 2.04, 1.5);
+    tecido.rotation.y = .05 * (i + 1);
+  }
+  caixa(1.8, .045, .045, -1, 2.61, 1.5, MADEIRA);  // varal
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3;
+    caixa(.11, .85, .11, 5.8 + Math.cos(a) * .47, .55, -4.6 + Math.sin(a) * .47, MADEIRA).rotation.z = .1 * Math.sin(a);
+  }
+  add(new THREE.CylinderGeometry(.55, .35, .32, 14), BARRO, 5.8, 1.03, -4.6);
+  for (let i = 0; i < 6; i++) {
+    const pote = add(new THREE.SphereGeometry(.24, 10, 8), BARRO, 4.6 + i % 3 * .43, .37, 5.5 + Math.floor(i / 3) * .54);
+    pote.scale.set(.75, 1.25, .75);
+  }
+  add(new THREE.CylinderGeometry(.35, .45, .44, 14), BARRO, 1.3, .55, 5.35);
+  caixa(.08, 1.65, .08, 1.3, 1.22, 5.35, MADEIRA);
+  for (let i = 0; i < 12; i++) {
+    const a = i * 2.399, r = .25 + (.4 * i % 5) / 6;
+    const folha = add(new THREE.SphereGeometry(.34, 8, 6), i % 2 ? 0x596b43 : 0x7c8b51, 1.3 + Math.cos(a) * r, 2 + Math.sin(i) * .22, 5.35 + Math.sin(a) * r);
+    folha.scale.set(1, .55, .65);
+  }
   jantar(g, CX, CZ, add, caixa);
 }
 

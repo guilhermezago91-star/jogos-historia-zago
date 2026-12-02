@@ -3,8 +3,9 @@
 // Os "dois cidadãos" de Olímpia são a primeira roda de conversa da praça (mundo/agora.js); os outros são pessoas novas,
 // paradas, com a roupa do original. Fora da ágora ou dependentes de lugares ainda ausentes (ator, mineiro da Casa da Moeda):
 // não migrados nesta etapa (HANDOFF-AGORA.md).
+import { ceramicaPintada } from '../mundo/ceramica-pintada.js';
+import { colocarPeca } from '../motor/assets.js';
 import { AGORA } from '../mundo/agora.js';
-import { Batch } from '../mundo/geometria.js';
 import { criarNpc, permitirCorte } from '../personagens/npcs.js';
 import { virarPara } from '../jogador/nikos.js';
 import { dlg, sequencia, setBtns } from '../ui/dialogo.js';
@@ -44,17 +45,34 @@ function pessoa(scene, o, [x, z], olhar, kid, extra) {
   return f;
 }
 const madeira = new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: .9 }), bronze = new THREE.MeshStandardMaterial({ color: 0x9a7a3a, metalness: .3, roughness: .5 });
-const barro = new THREE.MeshStandardMaterial({ color: 0xb4643c, roughness: .9 });
+const barro = new THREE.MeshLambertMaterial({ color: 0xb8643a });
+let geometriaAnfora;
 // objetos na mão (do original): o bastão do arauto, o escudo do hoplita, a ânfora do escravizado
 function bastao(f) { const m = new THREE.Mesh(new THREE.BoxGeometry(.05, 2.2, .05), madeira); m.position.set(.3, 1.1, .1); f.g.add(m); }
 function escudo(f) {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .05, 20), bronze); m.rotation.z = Math.PI / 2; m.rotation.y = .3; m.position.set(-.35, .95, .2); f.g.add(m);
   f.arms[0].rotation.x = -1.2; f.tarefa = () => { f.arms[0].rotation.x = -1.2; };
 }
-export function anfora(f) {   // no ombro, segura com a mão; vai junto do corpo animado (bodyItems)
-  const b = new Batch(); b.parte(new THREE.SphereGeometry(.17, 10, 8), 0xb4643c, 0, 0, 0, { sy: 1.6 }); b.parte(new THREE.CylinderGeometry(.06, .08, .18, 8), 0xb4643c, 0, .3, 0);
-  const m = b.mesh(); m.material = barro; m.position.set(.24, 1.62, -.04); m.rotation.z = -.5; f.g.add(m); f.bodyItems.push(m);
-  f.arms[1].rotation.x = -2.6; f.tarefa = () => { f.arms[1].rotation.x = -2.6; };
+export function anfora(f, naCabeca = false) {
+  if (!geometriaAnfora) {
+    const perfil = [[0, 0], [.06, .02], [.16, .25], [.22, .55], [.2, .8], [.1, .9], [.07, 1.05], [.1, 1.08], [0, 1.08]];
+    geometriaAnfora = new THREE.LatheGeometry(perfil.map(([r, y]) => new THREE.Vector2(r, y)), 14);
+  }
+  const m = new THREE.Mesh(geometriaAnfora, naCabeca ? ceramicaPintada() : barro);
+  if (naCabeca) {
+    m.position.set(0, 1.87, 0);
+    m.scale.setScalar(.52);
+    f.headItems.push(m);
+    f.arms[1].rotation.z = .25;
+  } else {
+    m.position.set(.2, 1.6, 0);
+    m.scale.setScalar(.8);
+    m.rotation.z = 1.25;
+    f.bodyItems.push(m);
+  }
+  f.g.add(m);
+  f.tarefa = () => { f.arms[1].rotation.x = naCabeca ? -2.95 : -2.6; };
+  f.tarefa();
 }
 const EXTRA = { t_arauto: bastao, t_hoplita: escudo, q_livre: anfora };
 
@@ -70,6 +88,9 @@ export function ligarConversasAgora(scene) {
       const a = Math.atan2(olhar[0] - x, olhar[1] - z); ponto = [x + Math.sin(a) * FRENTE, z + Math.cos(a) * FRENTE]; foco = [f];
       if (t.pair) {   // segunda pessoa (o menino do pedagogo), ao lado e virada para a primeira
         const p2 = pessoa(scene, t.pair.o, [x + t.pair.dx, z + t.pair.dz], pos, t.pair.kid ? .66 : 0); p2.gesture = 5; foco.push(p2);
+        if (t.id === 't_pedagogo') {
+          colocarPeca('gregos/ancient-greek-items-set.glb', 'Lyre', p2.g, { x: .62, z: .15, s: .36, rot: .5 });
+        }
       }
     }
     f.gesture = 2;

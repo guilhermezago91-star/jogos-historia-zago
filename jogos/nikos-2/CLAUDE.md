@@ -29,7 +29,7 @@ Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da rai
 ## Como testar o protótipo
 
 `python -m http.server 8765` na raiz do repositório → `http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste`. No console:
-`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 229 de 229 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a ânfora da Ágora e a escolha de vozes só rodam uma vez por página; a oficina pode repetir). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
+`const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` (deve dar 233 de 233 em janela de 1366 × 768 ou maior, pois em janela pequena o NIK-014 pode falhar por poucos pixels; rode numa página recém-aberta: a ânfora da Ágora e a escolha de vozes só rodam uma vez por página; a oficina pode repetir). Funciona com a aba oculta (usa `__nikos2.simular`). FPS real só com a aba visível (NIK-008).
 
 ## Mapa rápido do `index.html` (linhas aproximadas, versão auditada + 2)
 

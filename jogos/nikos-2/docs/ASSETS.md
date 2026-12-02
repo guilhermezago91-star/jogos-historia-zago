@@ -8,7 +8,8 @@
 
 | Tipo | Origem no código | Caminho final (a partir de `jogos/nikos-2/`) |
 |---|---|---|
-| GLBs externos | `glb('pasta/arquivo.glb')` → `LOADER.load(NIKOS2_ASSETS+'modelos/'+path)` (GLTFLoader do Three.js r128) | `../nikos/modelos/<pasta>/<arquivo>.glb` |
+| GLBs externos da réplica (`index.html`) | `glb('pasta/arquivo.glb')` → `LOADER.load(NIKOS2_ASSETS+'modelos/'+path)` (GLTFLoader do Three.js r128) | `../nikos/modelos/<pasta>/<arquivo>.glb` |
+| GLBs externos do jogo modular (`jogo.html`) | `carregarGLB(path)` em `js/motor/assets.js`, com `ASSETS = '../nikos/'` de `js/config.js` | `../nikos/modelos/<pasta>/<arquivo>.glb` |
 | Imagens dos mapas | `<img src="../nikos/imagens/mapa-grecia.svg">` e `mapa-sicilia.jpg`, dentro de strings JS | `../nikos/imagens/` |
 | Texturas dos GLBs | embutidas nos GLB, exceto `Textures/colormap.png` da pasta `comida/` (resolvida pelo GLTFLoader relativa ao GLB) | `../nikos/modelos/comida/Textures/colormap.png` |
 | Ativos embutidos (base64) | `window.ATENAS_ASSETS` + `assetURL(path)` | dentro do `index.html`, sem requisição |
@@ -34,11 +35,13 @@ Pendências de licença apontadas na auditoria, **não resolvidas** aqui: os pac
 
 ## Dependência entre as duas pastas
 
-Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as duas** versões. Qualquer reorganização de assets precisa atualizar `NIKOS2_ASSETS` e o `index.html` de `jogos/nikos/` no mesmo passo.
+Remover ou renomear `jogos/nikos/modelos/` ou `jogos/nikos/imagens/` quebra **as duas** versões. Qualquer reorganização de assets precisa revisar os caminhos da versão estável, `NIKOS2_ASSETS` na réplica e `ASSETS` no jogo modular.
 
 ## Pessoas animadas
 
-`modelos/pessoas/UAL1_leve.glb` (Universal Animation Library, Quaternius; licença em `modelos/pessoas/LICENCA-Quaternius.txt`) é lido da versão estável, sem cópia, por `js/personagens/animado.js`. O `UAL1_Standard.glb` (versão pesada) não é usado pelo Nikos 2.0. Nenhum asset novo.
+`modelos/pessoas/UAL1_leve.glb` (Universal Animation Library, Quaternius; licença em `modelos/pessoas/LICENCA-Quaternius.txt`) é lido da versão estável, sem cópia, por `js/personagens/animado.js`. No jogo modular, o carregamento aplica o corpo animado a Nikos e aos NPCs elegíveis. Se a carga falhar, as figuras procedurais continuam visíveis. O `UAL1_Standard.glb` (versão pesada) não é usado.
+
+O patrulheiro da Ágora carrega `0ad/helmet.glb`, `0ad/shield.glb` e `0ad/spear.glb` pelo mesmo caminho compartilhado. As peças procedurais só são ocultadas quando os três modelos estão presos aos ossos. Ver D-054.
 
 ## Cerâmico (Fase 6.2)
 

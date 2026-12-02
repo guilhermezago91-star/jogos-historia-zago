@@ -5,6 +5,7 @@ import { LOC } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { addOBB, addCirc, addPiso, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
+import { ceramicaPintada } from './ceramica-pintada.js';
 import { colocarGLB } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { construirFamilia } from './familia.js';
@@ -71,7 +72,7 @@ export function construirCasa(scene) {
   const amph = lathe(AMPH);
   add(amph, C.barro, 7, .3, -5.9, 1.3);                                  // pote de água da cozinha
   add(amph, C.barro, 5.3, .28, 6.2, 1.7); add(amph, C.preto, 7, .28, 6.0, 1.4); add(amph, C.ocre, 3.8, .28, 6.4, 1.6); // despensa
-  add(amph, C.barro, 1.65, .3, 5.7, .85); add(amph, C.ocre, 10.45, .1, 3.2, 1.45);                                      // pátio e portão
+  add(amph, C.barro, 1.65, .3, 5.7, .85); add(amph, C.ocre, 10.45, .1, 3.2, 1.45).material = ceramicaPintada();                                      // pátio e portão
   add(new THREE.CylinderGeometry(.92, 1.0, .45, 20), C.pedra, .5, .49, .1);
   add(new THREE.CylinderGeometry(.8, .8, .06, 24), 0x6fa8c9, .5, .73, .1);
   add(new THREE.CylinderGeometry(.45, .37, .10, 18), C.barro, 3.97, 1.17, -1.52);

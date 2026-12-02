@@ -4,6 +4,7 @@
 //   Mesa do cambista, barracas de azeite e de vinho (original: 2122, 1630–1647), braseiros nas portas da Tólos e da Heliaia (original: cityProps)
 // O Nikos 1.0 punha os dois prédios nas coordenadas do original; a Planta C não tem lote para eles (só activity_reservations, ancoradas
 // em south_stoa e heliaia). Posições provisórias aqui, SEM mexer na Planta C: constantes abaixo, uma linha cada, à espera do professor.
+import { colocarPeca } from '../motor/assets.js';
 import { LOC } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { groundY, addOBB, addCirc } from './colisao.js';
@@ -94,6 +95,13 @@ function barracasExtras(B, { ref, COR, AGORA }, scene) {
     } else {                 // ânforas escuras de vinho e um cesto de uvas
       for (const [a, c] of [[1.2, -.8], [1.4, .1], [1.2, .9]]) { T.col(a, 0, c, .26, .2, .8, 0x4a2a1c, 8); T.parte(new THREE.SphereGeometry(.3, 8, 6), 0x4a2a1c, a, .8, c, { sy: .8 }); }
       T.col(-.2, .85, .3, .26, .22, .14, COR.madeira, 8); for (let i = 0; i < 14; i++) T.parte(new THREE.SphereGeometry(.08, 5, 4), 0x573448, -.2 + Math.cos(i * 2.4) * .2, 1.0 + (i % 3) * .05, .3 + Math.sin(i * 2.4) * .2);
+    }
+    const mercadoria = id === 'azeite'
+      ? [['gregos/olive-grove-set.glb', 'Basket_Olives_Low', -.72, .25], ['gregos/olive-grove-set.glb', 'Basket_Olives_Tall', .72, .25]]
+      : [-1.2, -.4, .4, 1.2].map(dz => ['comida/grapes.glb', null, dz, .55]);
+    for (const [arquivo, no, dz, s] of mercadoria) {
+      const px = x - 1.28, pz = zz + dz;
+      colocarPeca(arquivo, no, scene, { x: px, y: groundY(px, pz), z: pz, s });
     }
     T.solid(.5, 0, 1.1, 1.3, 'barraca-' + id);
     AGORA.entradas[id] = { x: x + 1.0, z: zz, frente: [x - 1.8, zz] };

@@ -2,6 +2,9 @@
 // com gente trabalhando, e gente passando pelas ruas do bairro. Do Nikos 1.0: pickSpots(SPOTS.workshop) "oleiros e ferreiros perto do Cerâmico",
 // o modelo `workshop` de bairros.glb e os "walkers" de rua. As posições do original eram sorteadas; aqui são escolhidas na Planta C v1.5, em terreno
 // livre fora da muralha, depois do fosso (as estradas cruzam o fosso pela passagem de terra), voltadas para a estrada mais próxima.
+import { CERAMICO } from './ceramico.js';
+import { CASA } from './casa-nikos.js';
+import { colocarPeca } from '../motor/assets.js';
 import { P } from '../estado.js';
 import { D } from './planta.js';
 import { groundY, addOBB, canStand, OCLUSORES } from './colisao.js';
@@ -16,6 +19,7 @@ const TAM = 9, PORTA = [0, 1], PERTO_OF = 110;                  // maior lado da
 const LOCAIS = [[-167, -158], [-181, -158], [-207, -178]];       // centros das três oficinas (Planta C v1.5, fora do fosso)
 export const OFICINAS = { lista: [], kit: null, ims: [], g: null };
 export const GENTE = { passantes: [], trabalhadores: [] };
+const animais = [];
 const angDe = f => Math.atan2(f[0], f[1]);
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 
@@ -42,6 +46,20 @@ export function construirCeramicoGente(scene) {
     const m = occ.mesh(); m.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(m); OCLUSORES.push(m);
   }).catch(e => console.warn('Oficinas do Cerâmico não carregadas:', e && e.message));
   trabalhadores(scene); passantes(scene);
+  for (const [tipo, cx, cz, n, escala] of [
+    ['chicken', CASA.x + 10, CASA.z + 8, 3, .2],
+    ['chicken', CERAMICO.x - 5, CERAMICO.z + 3, 6, .2],
+    ['pig', CERAMICO.x - 7, CERAMICO.z + 2, 1, .38],
+    ['dog', CERAMICO.x - 5, CERAMICO.z + 5, 1, .4]
+  ]) {
+    for (let i = 0; i < n; i++) {
+      const x = cx + Math.cos(i * 2.4) * 2, z = cz + Math.sin(i * 2.4) * 2;
+      if (!canStand(x, z)) continue;
+      colocarPeca('0ad/' + tipo + '.glb', null, scene, { x, y: groundY(x, z), z, s: escala, rot: i * 2.4 }).then(g => {
+        if (g) animais.push({ g, x, z, fase: i * 2.4 });
+      });
+    }
+  }
 }
 
 // duas pessoas por oficina: o ferreiro bate no ferro (martelo) e o oleiro leva um vaso; ficam na frente, perto da porta
@@ -81,6 +99,15 @@ function passantes(scene) {
 }
 
 export function atualizarCeramicoGente(dt) {
+  for (const a of animais) {
+    a.g.visible = Math.hypot(P.x - a.x, P.z - a.z) < 60;
+    if (!a.g.visible) continue;
+    a.fase += dt * .65;
+    const x = a.x + Math.cos(a.fase), z = a.z + Math.sin(a.fase);
+    if (!canStand(x, z)) continue;
+    a.g.position.set(x, groundY(x, z), z);
+    a.g.rotation.y = -a.fase;
+  }
   // as oficinas somem a mais de 110 u (de lá, poucos pixels)
   const lista = OFICINAS.lista;
   if (lista.length && OFICINAS.ims.length) { const perto = lista.some(o => Math.hypot(P.x - o.x, P.z - o.z) < PERTO_OF); for (const im of OFICINAS.ims) if (im.visible !== perto) im.visible = perto; }

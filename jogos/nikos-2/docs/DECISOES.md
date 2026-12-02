@@ -267,3 +267,26 @@ Recuperado do Nikos 1.0, com a mesma mecânica dos cartões da Ágora (cartão d
 **Assembleia:** uma só mecânica para três reuniões: **Sicília** (fato histórico, Tucídides VI; o resultado histórico vale seja qual for o voto de Nikos; nota sobre as duas assembleias que o jogo condensa) e, como **única ampliação autorizada**, **trigo** e **ponte** (simulações, marcadas como tais, sem "certo" nem "errado"; a multidão decide). Dá para revisitar e escolher outra reunião; o último voto vale. `feito('assembleia')` só é marcado pela Sicília e destrava a oferenda a Zeus; o jantar da família conta o voto de Nikos (ou diz que ele ainda não foi).
 **Diferença aprovada pelo professor:** o relógio de água **não** entra como instrumento habitual da assembleia (o jarro de bronze e a urna do original ficaram de fora); o primeiro quadro diz "alguns milhares" em vez de 6.000.
 **Não feito:** desempenho (FPS, chamadas de desenho), teste humano e celular, sons e dia e noite. **Testes:** `tests/fumaca.js` **229 de 229** (188 anteriores + 41 novos).
+
+## D-054 — Paridade gráfica dos personagens (01/12/2026, branch `nikos-2-paridade`)
+
+**Autorização:** “ok recupere”, após a auditoria de paridade sobre `1b2e5e0`. Escopo: personagens das regiões já migradas e sistemas de animação diretamente envolvidos.
+
+- Nikos recebe o mesmo corpo Quaternius do original, com materiais próprios e silhueta presa ao esqueleto. O sistema recupera repouso, caminhada, trote, corrida e cadência por velocidade. Na Pnyx, o gesto do voto funciona com o corpo animado e com o procedural.
+- O hoplita de patrulha usa elmo, escudo e lança do 0 A.D. nos ossos correspondentes, com as medidas do original. A couraça continua procedural. A troca ocorre somente com o conjunto carregado. O escudo simples do hoplita da conversa continua como no 1.0.
+- Foram recuperados a variedade de cabelo, gorros, a opção de calças procedurais, a forma dos recipientes e a pose de carregamento. A pintura da hídria é gerada a partir do código do 1.0. A multidão da Pnyx recupera as dobras das túnicas com a geometria original, na disposição da Planta C.
+- Os modelos e as texturas compartilhados são lidos da pasta estável. A recuperação não introduz arquivos de asset. Palestra, teatro e Pireu continuam no cronograma de migração regional.
+
+## D-055 — Cerâmica e decoração nas regiões já migradas (01/12/2026)
+
+Origem: solicitação do professor para recuperar o conteúdo identificado na segunda auditoria, após a Pnyx e a correção da Panatenaica. Na Ágora entram a pintura dos cinco vasos, as cinco peças do chão da barraca, as taças da Tólos, o conjunto de queijo e mel com a vendedora, os braseiros, os objetos de escrita, a lira, a ânfora decorativa e a prensa com o trabalhador. A localização dos elementos acrescentados foi adaptada à Planta C.
+
+Na Casa: pinturas no vaso do portão e na mesa, piso e tapete com as texturas originais, varal com tecidos estáticos, tripé, potes e árvore em vaso. Na taverna: taças sobre as mesas. Na oficina: a composição da prateleira foi verificada de perto e continua usando o conjunto original. Galinhas, porco e cão usam os modelos compartilhados com deslocamento ambiental simples.
+
+Pomares e bosques reutilizam as geometrias de oliveira e cipreste nas posições da Planta C. Foram acrescentados exemplares dos modelos de oliveira, loureiro e mato. Os GLBs e as texturas embutidos são lidos da página original como dados, sem executar seus scripts nem duplicar os arquivos.
+
+## D-056 — Mercadorias da Ágora e vaso da oficina (01/12/2026)
+
+Recuperadas as mercadorias de pão, mel, peixe, mexilhão, frutas, legumes, uvas e cestos de azeitonas dos conjuntos originais, com posições adaptadas à orientação das barracas na Planta C. As peças usam os arquivos compartilhados. A padaria e a peixaria mantêm a mercadoria procedural enquanto o conjunto carrega ou se uma peça falhar.
+
+A oficina guarda forma e técnica do último vaso no mesmo salvamento da missão. Ao continuar, o modelo volta à prateleira. A recompensa de três óbolos continua limitada ao primeiro vaso da partida. Partidas antigas conservam a recompensa registrada e aceitam refazer o vaso quando não há forma salva. O forno recupera uma luz quente local que acompanha a chama.

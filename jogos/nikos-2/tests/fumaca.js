@@ -70,6 +70,22 @@ export async function rodar() {
   ok('Pessoas animadas: GLB carregou, sem erro', PS.pronto && !PS.erro && PS.animadas === PS.total && PS.total >= 17, PS);
   ok('Família da casa: 8 pessoas (mãe, avó, filha, 2 crianças, menino, escravizada, cozinheira)', FAMILIA.length === 8 && ['mae', 'avo-fiando', 'filha', 'crianca', 'menino', 'escravizada', 'cozinheira'].every(id => FAMILIA.some(x => x.id === id)), FAMILIA.map(x => x.id));
   if (!FAMILIA.every(x => x.f.man)) throw new Error('Pessoas animadas não ficaram prontas: ' + JSON.stringify(PS));
+  {
+    const { figuraNikos } = await import('../js/jogador/nikos.js');
+    const nikos = figuraNikos();
+    let corpo, silhueta;
+    nikos.man?.traverse(o => {
+      if (o.isSkinnedMesh && o.material.depthFunc === THREE.GreaterDepth) silhueta = o;
+      else if (o.isSkinnedMesh) corpo = o;
+    });
+    ok('Paridade: Nikos usa o corpo original e sua silhueta acompanha o esqueleto', corpo && silhueta?.skeleton === corpo.skeleton, nikos.cur);
+    const clipes = [0, 1.4, 6, 11, 0].map(vel => { nikos.anim(1 / 60, vel); return nikos.cur; });
+    ok('Paridade: Nikos distingue repouso, caminhada, trote e corrida', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Sprint_Loop,Idle_Loop', clipes);
+    const { HOPLITA } = await import('../js/missao/agora-povo.js');
+    await HOPLITA.equipamento;
+    const f = HOPLITA.f.f, pais = ['helmet', 'shield', 'spear'].map(nome => f.g.getObjectByName('0ad/' + nome + '.glb')?.parent?.name);
+    ok('Paridade: elmo, escudo e lança originais do patrulheiro acompanham os ossos', pais.join(',') === 'Head,lowerarm_l,hand_r', pais);
+  }
   N().simular(2);
   const pes = FAMILIA.map(({ id, f }) => { f.g.updateMatrixWorld(true); const bx = new THREE.Box3(); f.man.traverse(o => { if (o.isSkinnedMesh) { o.geometry.computeBoundingBox(); bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); return { id, pe: +(bx.min.y - CASA.y).toFixed(2), alt: +(bx.max.y - bx.min.y).toFixed(2), anim: f.cur }; });
   ok('Família: pés no piso da casa e altura plausível', pes.every(x => x.pe >= .15 && x.pe <= .3 && x.alt > 1 && x.alt < 2.2), pes);
@@ -386,7 +402,14 @@ export async function rodar() {
     ok('Assembleia: ordem do dia, mapa, Nícias, Alcibíades e a segunda fala de Nícias, sem relógio de água', /Egeste/.test(tudo) && /Siracusa/.test(tudo) && /Onde fica a Sicília/.test(tudo) === false && /Nícias/.test(tudo) && /Alcibíades/.test(tudo) && !/relógio de água|clepsidra/i.test(tudo) && falas.includes('nicias') && falas.includes('alcibiades') && falas.includes('arauto'), falas);
     ok('Assembleia: o mapa da Sicília aparece no quadro do arauto', textos.length >= 3, textos.length);
     ok('Assembleia: o voto aparece com duas opções (pela guerra / contra), sem marcar nenhuma como certa', !!bt('Pela guerra') && !!bt('Contra a guerra') && ![...$('dBtns').querySelectorAll('button')].some(b => /certa|errada/i.test(b.textContent)), [...$('dBtns').querySelectorAll('button')].map(b => b.textContent));
+    ASSEMBLEIA.ms = .04;   // dá tempo de observar a mão durante a chamada
     bt('Contra a guerra').click();   // vota contra: o resultado histórico tem de valer mesmo assim
+    await ate(() => figuraNikos().raiseT === 1 || /Resultado/.test($('dRole').textContent));
+    const nik = figuraNikos();
+    N().simular(24);
+    const anguloVoto = nik.arms[1].rotation.x;
+    ok('Paridade: Nikos ergue o braço enquanto vota', nik.raiseT === 1 && anguloVoto < -2, anguloVoto);
+    ASSEMBLEIA.ms = .002;
     await ate(() => /Resultado/.test($('dRole').textContent)); const vot = ASSEMBLEIA.contagem, rez = $('dTxt').textContent;
     ok('Assembleia: a multidão vota (contagens) e o resultado histórico vale mesmo contra o voto de Nikos', !!vot && vot[0] > vot[1] * 4 && /poucos que eram contra/.test(rez) && /plenos poderes/.test(rez) && /A favor da frota/.test(rez), vot);
     ok('Assembleia: o voto de Nikos fica registrado (contra) e a assembleia histórica destrava a oferenda a Zeus', Dsc.feito('voto_sicilia_paz') && !Dsc.feito('voto_sicilia_guerra') && Dsc.feito('assembleia') && Dsc.feito('assembleia_sicilia') && !!ACOES.zeus && ACOES.zeus().l === 'Fazer a oferenda a Zeus');
