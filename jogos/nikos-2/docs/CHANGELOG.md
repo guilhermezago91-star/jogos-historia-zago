@@ -166,3 +166,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Teatro: voltam as lamparinas da skené; novos: oferendas no altar de Dioniso e vendedores de figos secos e de vinho junto das entradas.
 - Ágora: de 118 para 196 pessoas (rodas de conversa diante dos prédios públicos e no meio da praça, leitores dos Epônimos, jurados esperando o sorteio, fregueses e vendedores no chão no mercado, gente atravessando pelas vias principais). As pessoas paradas novas somem a mais de 55 u.
 - Corrigido: passantes da Ágora não cortam mais a quina de estátuas e barracas.
+
+## D-060 — 02/12/2026 (branch `nikos-2-paridade`)
+
+- Ágora, cartões: notas curtas sobre o Conselho novo, o tribunal, a Casa da Moeda, o voto com pedrinhas (e os discos de bronze, posteriores) e a plaquinha do sorteio com letras de Α a Κ.
+- Acrópole, cartão do Erecteion: as cariátides aparecem como previstas, ainda não colocadas.
+- Ágora, mercado: livros, perfumes, tecidos e sandálias, barbearia, sapataria, fiscal dos pesos e medidas, jovens desenhando o mapa da Sicília e um adivinho. O meio da praça ficou livre (as duas rodas do centro foram para os setores).

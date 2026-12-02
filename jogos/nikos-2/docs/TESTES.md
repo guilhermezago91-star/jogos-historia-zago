@@ -502,3 +502,12 @@ Navegador embutido do app (Chromium), servidor `python -m http.server 8765`, `jo
 - Custo de desenho (`tests/custo.js`, 1 rodada, mediana de 30 × render + `gl.finish`; NÃO é FPS; oscila ± 2 ms entre rodadas), antes → depois (ms / chamadas): ágora centro olhando o mercado 17,1 / 809 → 18,8 / 1170; vista geral sudeste 15,8 / 872 → 18,9 / 1205; Bouleutério 16,5 / 517 → 20,4 / 586; Tholos 17,0 / 553 → 21,0 / 718; estoas do norte 11,5 / 164 → 12,9 / 229; fonte 12,3 / 174 → 12,5 / 174; acrópole, sacerdotisa 12,8 / 510 → 14,0 / 524; acrópole, altar 15,4 / 776 → 16,2 / 894; Erecteion (sul) 10,0 / 508 → 14,7 / 554; Via Sagrada 8,2 / 248 → 12,9 / 397. O corte a 55 u das pessoas paradas novas baixou a vista geral de 1410 para 1205 chamadas.
 - Verificado a olho, pela câmera do jogador: mercado e centro da Ágora, canteiro do Erecteion (o anel do cartão fica livre), sacrifício no altar, Propileus com Atena Hígia, estelas e lamparinas, tambores na muralha norte (câmera de depuração) e a vendedora do teatro.
 - **Não medido:** FPS real (painel em segundo plano), notebook escolar, celular, teclado físico.
+
+## Ágora: textos e setores do mercado (D-060, 02/12/2026)
+
+Navegador embutido do app (Chromium), `jogo.html#teste`, página recém-aberta, janela emulada 1366 × 768.
+- `tests/acropole-teatro.js`: **31 de 31** (inclui: nenhuma pessoa nova a menos de 1,2 u do alcance de cartão ou conversa; Ágora com ≥ 190 pessoas).
+- `tests/fumaca.js`: **233 de 233** (página recém-aberta, depois da mudança da barbearia).
+- Pessoas paradas do `MULTIDAO`: 58 → 71.
+- Verificado a olho (câmera do jogo e vista de cima): livros, perfumes, tecidos, barbearia e roda do mapa da Sicília. A barbearia estava escondida atrás da Casa da Moeda na primeira versão e foi mudada para perto do Pórtico de Zeus. A sapataria, o fiscal e o adivinho não foram olhados de perto.
+- **Não medido:** FPS real, custo de desenho (`tests/custo.js`), notebook escolar, celular.

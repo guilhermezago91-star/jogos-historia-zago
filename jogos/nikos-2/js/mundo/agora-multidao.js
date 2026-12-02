@@ -52,9 +52,8 @@ export function construirMultidao(scene) {
   roda(scene, -30.5, -18.5, 'cct');      // praça sul
   roda(scene, -14.5, -22, 'mbm');        // compradoras com cestos, perto do mercado
   roda(scene, -3, 4, 'ctt');             // perto da fonte e da Estoa Sul
-  roda(scene, -38, -26, 'ccm');          // centro da praça, entre a via Panatenaica e o Bouleutério
-  roda(scene, -22, -30, 'ctc');          // centro da praça, a caminho do mercado
-  roda(scene, -22, -50, 'cccc', 1.25);   // diante dos Tiranicidas e do Pórtico Pintado
+  // (D-060: as duas rodas do centro da praça foram para os setores novos, abaixo: o centro fica aberto, como a orchestra)
+  roda(scene, -22, -50, 'cccc', 1.25);  // diante dos Tiranicidas e do Pórtico Pintado
   // casal junto do altar dos Doze Deuses (lugar de asilo e marco das distâncias de Atenas)
   pessoa(scene, cidadao(1), -27.3, -52.2, [-32, -53], f => { f.raiseT = 1; });
   pessoa(scene, mulher(2), -27.1, -53.9, [-32, -53]);
@@ -87,11 +86,82 @@ export function construirMultidao(scene) {
     pessoa(scene, k % 2 ? cidadao(k + 9) : mulher(k + 9), x + 2.6, z + .3, [x + 1, z], k % 2 ? null : cesto);   // freguês
   });
   for (const [x, z] of [[-10.4, -33.6], [-10, -36.8]]) colocarPeca('0ad/chicken.glb', null, scene, { x, y: groundY(x, z), z, s: .2, rot: x });   // galinhas à venda
+  setores(scene, B);
   scene.add(B.mesh());
 
   // ---------- um carregador descansando com a ânfora, encostado na Estoa Sul ----------
   pessoa(scene, trabalhador(2), -12.5, 7.2, [-12.5, 0], anfora);
   return MULTIDAO;
+}
+
+/* ---------- D-060: setores do mercado que faltavam e pessoas ligadas à expedição da Sicília ----------
+   A posição das bancas é direção de arte (P), não planta arqueológica: comércio especializado existia, mas não há planta das bancas de 415 a.C.
+   Pontos livres verificados no jogo: fora dos alcances de cartões e conversas, das vias da Planta C (≥ 1,5 u), das entradas e de outras pessoas. */
+function sentar(f, y) { f.seated = true; f.legs.forEach(l => { l.visible = false; }); f.g.position.y = y + .4 - .72; }
+function naMao(f, geo, hex, braco = 1) {   // objeto preso à mão (rolo de papiro, frasco, navalha)
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: hex })); m.position.set(braco ? .3 : -.3, .8, .14); m.rotation.x = Math.PI / 2;
+  f.g.add(m); f.bodyItems.push(m); f.tarefa = () => { f.arms[braco].rotation.x = -.6; };
+}
+const ROLO = new THREE.CylinderGeometry(.045, .045, .3, 8);
+function setores(scene, B) {
+  const esteira = (x, z, w = 1.5, d = 1.1, ry = 0) => { const y = groundY(x, z); B.box(x, y, z, w, .03, d, ry, 0x9d8a62); return y; };
+  const banco = (x, z) => { const y = groundY(x, z); B.box(x, y, z, .45, .4, .42, 0, 0x8a6a45); return y; };
+
+  // Livros (ta biblia): rolos de papiro numa esteira, perto da ponta leste do Pórtico Pintado; um freguês lê um rolo aberto
+  { const x = 3, z = -57.5, y = esteira(x - 1.1, z);
+    for (let j = 0; j < 6; j++) B.parte(ROLO, j % 3 ? 0xe8dcb8 : 0xd8c89a, x - 1.6 + (j % 3) * .45, y + .08 + (j > 2 ? .09 : 0), z - .25 + (j > 2 ? .2 : 0), { rz: Math.PI / 2 });
+    B.parte(new THREE.CylinderGeometry(.24, .2, .3, 10), 0xa8825a, x - .3, y + .15, z + .4);   // cesto com mais rolos
+    sentar(pessoa(scene, cidadao(21), x, z, [x - 3, z], f => { f.gesture = 1.7; }), banco(x, z));
+    pessoa(scene, cidadao(22), x - 2.9, z + 1.4, [x - 1, z], f => naMao(f, ROLO, 0xe8dcb8)); }
+
+  // Perfumes (ta myra): frascos altos (alabastros) e redondinhos (aríbalos) numa mesa baixa; perfumista e freguesa
+  { const x = 9, z = -20.5, y = groundY(x, z);
+    B.box(x, y, z + 1.1, 1.4, .55, .7, 0, 0x8a6a45);
+    for (let j = 0; j < 5; j++) B.parte(new THREE.CylinderGeometry(.05, .07, .26, 8), [0xe9e1cf, 0xd9a85a, 0xb8c4c0][j % 3], x - .55 + j * .27, y + .68, z + .95);
+    for (let j = 0; j < 4; j++) B.parte(new THREE.SphereGeometry(.08, 8, 6), [0xc8703f, 0x2a2420][j % 2], x - .4 + j * .27, y + .63, z + 1.3);
+    pessoa(scene, mulher(23), x, z, [x, z + 2], f => { f.gesture = 2.4; });
+    pessoa(scene, mulher(24), x - 1.5, z + 2.6, [x, z + 1], f => naMao(f, new THREE.CylinderGeometry(.04, .06, .2, 8), 0xe9e1cf)); }
+
+  // Tecidos, couro e sandálias: peças dobradas e pares de sandálias numa esteira
+  { const x = 3, z = -20.5, y = esteira(x, z + 1.2, 1.6, 1);
+    [0x985c44, 0xe4dac4, 0x58627a, 0xb99a68].forEach((c, j) => B.box(x - .55 + (j % 2) * .6, y + .03 + (j > 1 ? .12 : 0), z + 1.05 + (j > 1 ? .1 : 0) + (j % 2) * .1, .5, .12, .4, 0, c));
+    for (let j = 0; j < 3; j++) for (const s of [-1, 1]) B.box(x + .45 + j * .2 + s * .045, y + .03, z + 1.5, .07, .03, .24, 0, 0x6a4a2e);
+    sentar(pessoa(scene, trabalhador(25), x, z, [x, z + 3]), banco(x, z));
+    pessoa(scene, cidadao(26), x + 1.4, z + 2.6, [x, z + 1.2], f => { f.gesture = 1.1; }); }
+
+  // Barbearia: o freguês sentado no banquinho, o barbeiro de pé ao lado e um homem esperando a vez (lugar de notícias e conversa)
+  { const x = -45, z = -58.5, y = banco(x, z);   // entre o Pórtico de Zeus e o Pórtico Pintado, fora da via Panatenaica
+    sentar(pessoa(scene, cidadao(27), x, z, [x + 3, z]), y);
+    pessoa(scene, trabalhador(28), x + .1, z - .85, [x, z], f => naMao(f, new THREE.BoxGeometry(.03, .03, .16), 0xb8c4c0));
+    pessoa(scene, cidadao(29), x - 2, z + 1.7, [x, z], f => { f.gesture = 2.8; }); }
+
+  // Sapataria, junto do canto sudoeste da praça (perto da Tólos; ali os arqueólogos acharam a oficina de um sapateiro, talvez a de Simão)
+  { const x = -75.5, z = 4.5, y = banco(x, z);
+    B.box(x + .8, y, z, .7, .35, .5, 0, 0x8a6a45);   // bancada
+    B.box(x + .8, y + .35, z, .4, .02, .3, 0, 0x6a4a2e);   // couro cortado
+    for (let j = 0; j < 3; j++) for (const s of [-1, 1]) B.box(x - .2 + j * .22 + s * .045, y, z + .7, .07, .03, .24, 0, 0x6a4a2e);
+    sentar(pessoa(scene, trabalhador(30), x, z, [x + 2, z], f => { f.gesture = 3.3; }), y);
+    pessoa(scene, cidadao(31), x + 2.5, z + .8, [x, z]); }
+
+  // Fiscal dos pesos e medidas (metronómos), com a balança, conferindo o que se vende nas barracas
+  { const x = -9, z = -49, y = groundY(x, z);
+    B.box(x + .9, y, z, .5, .6, .5, 0, 0x8a6a45);
+    B.box(x + .9, y + .6, z, .04, .35, .04, 0, 0x8a6a3a); B.box(x + .9, y + .95, z, .6, .03, .03, 0, 0x8a6a3a);
+    for (const s of [-1, 1]) B.parte(new THREE.CylinderGeometry(.11, .07, .04, 10), 0xa8743a, x + .9 + s * .28, y + .78, z);
+    pessoa(scene, cidadao(32), x, z, [x + 3, z], f => { f.gesture = 1.9; }); }
+
+  // Jovens desenhando o mapa da Sicília na areia (Plutarco, Nícias 12 e Alcibíades 17: fonte tardia; cena de ambientação)
+  { const cx = -42, cz = -55.5, y = groundY(cx, cz);
+    const ilha = new THREE.Shape([[-.55, -.3], [.6, -.35], [.05, .55]].map(([a, b]) => new THREE.Vector2(a, b)));
+    B.parte(new THREE.ShapeGeometry(ilha), 0x8a7458, cx, y + .02, cz, { rx: -Math.PI / 2 });
+    const R = roda(scene, cx, cz, 'cccc', 1.25);
+    R.figs[0].tarefa = () => { R.figs[0].arms[1].rotation.x = -.9; }; }
+
+  // Um adivinho (chresmólogo) lê profecias de um rolo para dois ouvintes: Tucídides (VIII, 1) conta que eles animaram a expedição
+  { const x = -15, z = -52;
+    pessoa(scene, { tunic: 0xe9e1cf, himation: 0x76764f, beard: true, hair: 0x8a8478 }, x, z, [x + 2, z], f => { naMao(f, ROLO, 0xe8dcb8); f.gesture = 2.2; });
+    pessoa(scene, cidadao(33), x + 1.9, z - .9, [x, z]);
+    pessoa(scene, trabalhador(34), x + 1.8, z + 1, [x, z]); }
 }
 
 // quem fala na roda muda de tempos em tempos (os outros escutam)

@@ -47,3 +47,8 @@ Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole
 - **Ágora** (`js/mundo/agora-multidao.js`, `agora-passantes.js`): 118 → 196 pessoas; pessoas paradas novas somem a mais de 55 u (`f.longe` em `npcs.js`). Passantes não cortam mais quinas de estátuas e barracas.
 - **Testes:** fumaça 233 de 233; acropole-teatro 31 de 31. Custo de desenho e contagem em `TESTES.md`. FPS real, notebook escolar e celular: não testados.
 - **Para aprovação:** ver o fim da D-059 (templo de Dioniso Eleutério e Odeão de Péricles fora da pegada, Brauronion, Calcoteca, Cariátides, procissão animada, luzes à noite, novos cartões).
+
+## Atualização 02/12/2026 — D-060 (Claude): pacote Ágora/Teatro/Acrópole, etapas 1 e 2
+
+- Feito: notas históricas nos cartões (Conselho novo, tribunal, Casa da Moeda, pedrinhas e discos, plaquinha com Α–Κ, cariátides ainda não colocadas) e setores novos do mercado da Ágora (ver D-060).
+- Próximas etapas aprovadas na avaliação, ainda não iniciadas: 3) marcos da Ágora; 4) Teatro: forma de templo na pegada `dionysus` da Planta C (90; 141), Odeão reduzido (~14 × 14 u, a leste do teatro, x 105–122, z 115–132, área livre medida) e cartões; 5) Acrópole: Brauronion reduzido (~12 × 8 u, ao sul das estelas, x 32–51, z 84–100) e cartões. Adiados: lamparinas acesas, procissão, som, Adônias, Leokorion.

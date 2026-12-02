@@ -334,3 +334,22 @@ Pedido do professor (02/12/2026): comparar Acrópole e Teatro com o Nikos 1.0, e
 **Custo:** pessoas novas usam o mesmo sistema (somem a mais de 90 u; corpo animado cortado fora da tela). Medição em `docs/TESTES.md`. FPS real não medido aqui (painel do navegador em segundo plano).
 
 **Para aprovação do professor (não feito):** templo antigo de Dioniso Eleutério e o Odeão de Péricles junto do teatro (fora da pegada da Planta C), Brauronion e Calcoteca, pórtico das Cariátides, procissão animada, luzes acesas das lamparinas à noite, novos cartões sobre estelas, sacrifício e vendedores.
+
+## D-060 — Ágora: textos com ressalvas históricas e setores novos do mercado (02/12/2026, branch `nikos-2-paridade`)
+
+Origem: pacote `NIKOS-2-AGORA-TEATRO-ACROPOLE` (02/12/2026), avaliado item a item contra o jogo atual. O professor aprovou ("Sim, comece") os itens 1 (textos) e 2 (mercado) da ordem proposta. Planta C v1.6 (= v1.5 + Pnyx I) inalterada; nenhum prédio, via, acesso, colisão de prédio ou ponto de missão mudou de lugar.
+
+**Textos (só acréscimos; nada do texto do 1.0 foi apagado, exceto a frase das cariátides):**
+- Bouleutério: nota de que é o Conselho novo, considerado pronto em 415 a.C. (AG-01, adaptação autorizada); o antigo passou a guardar os documentos.
+- Heliaia: nota de que a identificação do tribunal na Ágora é discutida (escolha do jogo).
+- Casa da Moeda: nota de que o prédio é do fim do século V a.C., talvez posterior ao tempo de Nikos.
+- Julgamento: o voto continua com pedrinhas (procedimento do século V, Aristófanes, *Vespas*); nota sobre os discos de bronze de eixo oco e maciço, posteriores (AG-02 usado só como explicação, sem mudar a mecânica).
+- Sorteio de cidadãos: a plaquinha (*pinákion*) com nome, pai, demo e letra de Α a Κ, marcada como adaptação de um sistema descrito no século IV (AG-03).
+- Erecteion (Acrópole): "As colunas em forma de mulher se chamam cariátides" passou a "o projeto prevê... que ainda não foram colocadas" (o pórtico não deve aparecer como pronto em 415).
+- Klerotério de pedra: mantido como no 1.0, com a nota que já tinha (decisão do professor, 02/12/2026).
+
+**Mercado (`js/mundo/agora-multidao.js`, função `setores`):** livros (rolos de papiro) na ponta leste do Pórtico Pintado; perfumes (alabastros e aríbalos) e tecidos, couro e sandálias entre o mercado e a Casa da Moeda; barbearia entre o Pórtico de Zeus e o Pórtico Pintado; sapataria junto do canto sudoeste (perto da Tólos, onde se achou a oficina de um sapateiro, talvez a de Simão: hipótese); fiscal dos pesos e medidas com a balança diante das barracas; jovens desenhando o mapa da Sicília na areia (Plutarco, *Nícias* 12 e *Alcibíades* 17, fonte tardia: ambientação, P); um adivinho lendo profecias para dois ouvintes (Tucídides VIII, 1). A posição das bancas é direção de arte (P), não planta arqueológica. Peças em lote único (Batch), sem colisor novo além das pessoas; pontos fora dos alcances de cartões e conversas, das vias (≥ 1,5 u), das entradas e de outras pessoas.
+
+**Centro aberto:** as duas rodas de conversa do meio da praça (D-059) foram tiradas e suas pessoas reaparecem nos setores (o pacote pede a área central livre, como a orchestra). Pessoas paradas do `MULTIDAO`: 58 → 71 (−6 do centro, +19 nos setores).
+
+**Não feito nesta etapa (fica para a ordem aprovada):** marcos da Ágora (Afrodite Urânia, horoi, estelas, painéis e escudos da Estoa Pintada, dreno, plátanos, Strategeion), Teatro (templo antigo de Dioniso na pegada `dionysus`, Odeão reduzido, cartões) e Acrópole (Brauronion reduzido, cartões).

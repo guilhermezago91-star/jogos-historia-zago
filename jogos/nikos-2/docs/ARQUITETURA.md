@@ -35,7 +35,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/agora.js` | Ágora: 4 estoas (0 A.D., instanciadas), Hefesteion, Tholos, Bouleutério, Heliaia, fonte, altares, Epônimos, Tiranicidas, marco, ostracismo; pessoas dos prédios por distância e pela tela (`AGORA`, `atualizarAgora`) | planta, cidade, colisao, geometria, assets, figura, npcs, cena, estado |
 | `js/mundo/acropole-vida.js` | Acrópole (D-059): lamparinas do 1.0, estelas, votivas, Atena Hígia, memorial persa na muralha norte, canteiro do Erecteion, sacrifício no altar, visitantes (`VIDA_ACRO`, `lamparina`) | planta, colisao, geometria, assets, figura, npcs, acropole |
 | `js/mundo/teatro-vida.js` | teatro (D-059): lamparinas, oferendas no altar, vendedores (`VIDA_TEATRO`) | colisao, geometria, npcs, acropole-vida, teatro |
-| `js/mundo/agora-multidao.js` | Ágora (D-059): rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (`MULTIDAO`); somem a mais de 55 u (`f.longe`) | colisao, geometria, assets, npcs, agora |
+| `js/mundo/agora-multidao.js` | Ágora (D-059): rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (`MULTIDAO`); setores do mercado do D-060 (livros, perfumes, tecidos, barbearia, sapataria, fiscal, mapa da Sicília, adivinho; função `setores`); somem a mais de 55 u (`f.longe`) | colisao, geometria, assets, npcs, agora |
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
 | `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
