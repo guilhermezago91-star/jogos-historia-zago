@@ -34,7 +34,7 @@ O jogo abre em `jogos/nikos-2/jogo.html`; a referência é `jogos/nikos/index.ht
 ## Pendências
 
 - Decidido pelo professor (02/12/2026): trocar "círculo de pedra" por "círculo de terra batida" nos cartões do teatro e da peça (única mudança de texto em relação ao 1.0), e manter as alas laterais (paraskénia) como hipótese.
-- Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a câmera da peça (o coro cobre parte dos atores) e uma arquibancada mais funda (exigiria alterar o relevo da Planta C, decisão sua).
+- Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a câmera da peça (o coro cobre parte dos atores) e a arquibancada, que fica com 6 fileiras. Decidido pelo professor (02/12/2026): **não mexer na Planta C**, então não há arquibancada mais funda.
 - Ficam para etapas próprias: Academia, Pireu, sons ambientais, ciclo de dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx, otimização global.
 
 Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole (cartões e oração) e Teatro de Dioniso em 415 a.C. com As Troianas | testes em TESTES.md.
