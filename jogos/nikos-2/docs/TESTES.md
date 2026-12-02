@@ -511,3 +511,11 @@ Navegador embutido do app (Chromium), `jogo.html#teste`, página recém-aberta, 
 - Pessoas paradas do `MULTIDAO`: 58 → 71.
 - Verificado a olho (câmera do jogo e vista de cima): livros, perfumes, tecidos, barbearia e roda do mapa da Sicília. A barbearia estava escondida atrás da Casa da Moeda na primeira versão e foi mudada para perto do Pórtico de Zeus. A sapataria, o fiscal e o adivinho não foram olhados de perto.
 - **Não medido:** FPS real, custo de desenho (`tests/custo.js`), notebook escolar, celular.
+
+## Ágora: marcos (D-060, etapa 3, 02/12/2026)
+
+Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta, 1366 × 768).
+- `tests/acropole-teatro.js`: **31 de 31** (inclui: passantes nunca entram em muro ou prédio com os colisores novos).
+- `tests/fumaca.js`: **233 de 233**.
+- Verificado pela câmera e por vista de depuração: os quatro quadros e os escudos no Pórtico Pintado; Grande Dreno e estelas do Bouleutério; altar de Afrodite e plátano junto ao Erídano. Câmera com Nikos de costas para um plátano: antes (copa baixa) metade da tela verde; depois (copa alta) só o tronco, como uma coluna. Os horoi e as estelas da Estoa Real não foram olhados de perto.
+- **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.

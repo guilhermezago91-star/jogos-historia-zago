@@ -81,10 +81,14 @@ function maratona(scene) {
   };
   [[60, 1], [130, 1], [200, 1], [270, 0], [330, 0], [390, 0]].forEach(([x, g], i) => guerreiro(x, 280 - (i % 2) * 14, g ? '#9e2f25' : '#2f4a6a', g));
   c.strokeStyle = '#5a3a2a'; c.lineWidth = 10; c.strokeRect(5, 5, 502, 300);
-  const tex = new THREE.CanvasTexture(cv), mat = new THREE.MeshLambertMaterial({ map: tex }), geo = new THREE.PlaneGeometry(6.2, 3.75);
-  const L = LOC.painted_stoa, f = FP.painted_stoa, zf = L.z - f.depth / 2 + .55, y = groundY(L.x, L.z) + 3.4;   // junto à parede do fundo (norte)
-  for (const dx of [-5, 5]) { const p = new THREE.Mesh(geo, mat); p.position.set(L.x + dx, y, zf); p.rotation.y = 0; scene.add(p); }
+  // D-060: o quadro ficava em z −68, atrás da parede do fundo do modelo (face interna em z −65,1), e não aparecia. Agora fica encostado
+  // na face interna, abaixo da viga da colunata (a parede só é vista até ~4,3 u), no fim da parede leste, como o último dos quatro
+  // quadros que Pausânias (1.15) descreve; os outros três (Énoe, Amazonas, Troia) estão em agora-marcos.js.
+  const tex = new THREE.CanvasTexture(cv), mat = new THREE.MeshLambertMaterial({ map: tex }), geo = new THREE.PlaneGeometry(5, 3);
+  const L = LOC.painted_stoa, y = groundY(L.x, L.z) + 2.7;
+  const p = new THREE.Mesh(geo, mat); p.position.set(L.x + 8, y, PAREDE_POIKILE); scene.add(p);
 }
+export const PAREDE_POIKILE = -64.98;   // face interna da parede do fundo do Pórtico Pintado (medida no modelo do 0 A.D., D-060)
 
 /* ---------- fumaça do incenso no altar dos Doze Deuses (o de Zeus só acende com a oferenda, que não está no protótipo) ---------- */
 function fumacaDoAltar(scene) {

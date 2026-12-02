@@ -353,3 +353,16 @@ Origem: pacote `NIKOS-2-AGORA-TEATRO-ACROPOLE` (02/12/2026), avaliado item a ite
 **Centro aberto:** as duas rodas de conversa do meio da praça (D-059) foram tiradas e suas pessoas reaparecem nos setores (o pacote pede a área central livre, como a orchestra). Pessoas paradas do `MULTIDAO`: 58 → 71 (−6 do centro, +19 nos setores).
 
 **Não feito nesta etapa (fica para a ordem aprovada):** marcos da Ágora (Afrodite Urânia, horoi, estelas, painéis e escudos da Estoa Pintada, dreno, plátanos, Strategeion), Teatro (templo antigo de Dioniso na pegada `dionysus`, Odeão reduzido, cartões) e Acrópole (Brauronion reduzido, cartões).
+
+### D-060, etapa 3 — marcos da Ágora (02/12/2026; aprovado pelo professor: "Sim, siga")
+
+Novo módulo `js/mundo/agora-marcos.js` (`construirMarcos`, chamado em `main.js` depois da multidão). Planta C inalterada; pontos livres medidos no jogo.
+- **Pórtico Pintado — problema antigo corrigido:** os dois quadros de Maratona (Fase 7.1) ficavam em z −68, atrás da parede do fundo do modelo (face interna em z −65,1), e não apareciam para quem estava na praça. Agora há um quadro de Maratona, maior, encostado na parede (`PAREDE_POIKILE`, `agora-ornatos.js`), abaixo da viga da colunata (a parede só é vista até ~4,3 u). **Mudança em relação ao 1.0:** os dois quadros iguais de Maratona viraram um só; o tema continua, agora como o último dos quatro quadros de Pausânias (1.15).
+- Três quadros novos, na ordem de Pausânias: Énoe (atenienses e espartanos), Amazonas (os atenienses de Teseu contra as amazonas) e Troia tomada (muralhas, fogo e os reis gregos), em canvas no estilo do quadro de Maratona. Reconstrução simples, não cópia das pinturas originais, que se perderam.
+- Três escudos de bronze de Esfactéria (425 a.C.; Tucídides IV, 38; um deles achado na Ágora), pregados na parede nas pontas. Hipótese plausível: a data em que foram pendurados não é conhecida.
+- Altar de Afrodite Urânia a oeste do Pórtico Pintado (−31; −69), com guirlanda e oferenda (Pausânias 1.14.7; altar achado em 1981).
+- Dois horoi a mais, com a inscrição ΗΟΡΟΣ ΕΙΜΙ ΤΕΣ ΑΓΟΡΑΣ: canto sudoeste perto da Tólos (−72,5; 9,5), onde um marco foi achado no lugar, e acesso noroeste (−58; −72).
+- Quatro estelas (textura de decreto da Acrópole, `texEstela` agora exportada): duas diante da Estoa Real e duas diante do Bouleutério.
+- Grande Dreno: lajes de pedra em x −54,9, de z 3,4 a −59, com dois trechos abertos mostrando o canal; só piso, sem colisão, fora dos anéis dos cartões.
+- Três plátanos (Plutarco, *Címon* 13, fonte tardia): dois na borda leste e um junto ao Erídano. Tronco alto e copa a partir de ~5,9 u, acima da câmera do jogo (≈ 5,2 u): no teste, uma copa baixa tapava metade da tela quando a árvore ficava atrás de Nikos; com a copa alta, a câmera passa por baixo. As copas também estão nos `OCLUSORES`. O plátano planejado no caminho sul (Heliaia → Pnyx) foi tirado.
+- **Não feito:** Strategeion (o espaço entre a Tólos e a prisão ficou com a sapataria; registrar como pendência, sem forçar).

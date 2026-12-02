@@ -30,7 +30,7 @@ export function lamparina(B, x, z, y = groundY(x, z)) {
 
 // estela com texto gravado em grade (estilo stoichedon das inscrições áticas do século V a.C.)
 let TEX_ESTELA = null;
-function texEstela() {
+export function texEstela() {   // também usada nas estelas da Ágora (agora-marcos.js, D-060)
   if (TEX_ESTELA) return TEX_ESTELA;
   const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const c = cv.getContext('2d');
   c.fillStyle = '#e8e0cc'; c.fillRect(0, 0, 128, 256);
