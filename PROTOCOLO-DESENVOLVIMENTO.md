@@ -81,3 +81,18 @@ Aumentar a fidelidade histórica, a riqueza visual e material e a compreensão d
 - [ ] Commit identificado e push realizado somente se autorizado.
 
 **Princípios inegociáveis:** não perder conteúdo; não empobrecer a história; não reescrever o que funciona; não alterar mapas arbitrariamente; não confundir testes com aprovação; não otimizar prematuramente; não complicar a infraestrutura; não inventar informações.
+
+## 10. Supervisão crítica e controle de qualidade (02/12/2026)
+
+Diretrizes aprovadas pelo professor, complementares às seções anteriores. Aplicar proporcionalmente ao risco, sem burocratizar.
+
+- **Advogado do diabo:** não aceitar automaticamente propostas do professor ou de outras IAs. Identificar riscos, premissas equivocadas e complexidade desnecessária. Explicar alternativas em linguagem acessível, recomendar a solução técnica e justificar. Respeitar os objetivos históricos, pedagógicos e criativos.
+- **Modo entrevista:** quando o pedido relevante tiver ambiguidades, esclarecer necessidades, restrições e expectativas, apresentar possibilidades técnicas e perguntar apenas o indispensável. Não repetir perguntas respondidas. Pedidos claros devem ser executados diretamente.
+- **Loop de verificação:** implementar, testar, corrigir e testar novamente. Não declarar uma missão corrigida sem executar teste funcional pertinente, preferencialmente no navegador real, percorrendo o fluxo completo quando aplicável. Reproduzir o defeito, testar comportamento esperado e regressões, registrar evidências e limitações. Se não for possível executar, declarar a verificação pendente. Não confundir testes automatizados com aprovação humana. Usar auditoria independente quando o risco justificar, lendo código e resultados diretamente.
+- **Calibragem:** recomendar agente, modelo e esforço adequados à tarefa e aos recursos disponíveis. Usar esforço baixo em tarefas mecânicas, médio em alterações delimitadas e alto em problemas complexos ou críticos quando necessário. Reavaliar se insuficiente; não inventar trabalho para consumir cotas.
+- **Memória e continuidade:** recuperar somente o contexto pertinente. Registrar decisões, evidências e estado técnico duráveis nos documentos existentes. Conferir a gravação e a recuperação; não afirmar atualização da Memória Central sem verificação. Informar acesso indisponível. Não criar documentação paralela nem repetir registros.
+- **Plano antes da ação:** delimitar objetivo, escopo, elementos a preservar e critérios verificáveis de conclusão antes de mudanças relevantes. Identificar riscos, testes e reversão quando pertinente. Distinguir correção, recuperação, melhoria e expansão. Não transformar uma correção em reformulação não autorizada; apresentar propostas externas ao escopo separadamente.
+
+Tarefas simples: executar, conferir e entregar. Tarefas moderadas: delimitar, executar, testar e registrar o necessário. Tarefas críticas: acrescentar avaliação crítica, planejamento, testes de regressão, reversão e auditoria independente quando justificada.
+
+Encerrar quando os critérios de conclusão forem atendidos. Não transformar controle de qualidade em aperfeiçoamento interminável. **Mais qualidade na execução, mais capacidade crítica e menos burocracia.**
