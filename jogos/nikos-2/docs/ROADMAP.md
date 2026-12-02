@@ -38,3 +38,7 @@ Registrar o comportamento atual (teste que falha) antes de corrigir, corrigir um
 ## Fora do roteiro por enquanto
 
 Novas missões, novas divindades (3 de 15 implementadas), reconstrução de Atenas, mudança de direção artística, atualização do Three.js.
+
+## Acrópole e Teatro de Dioniso — feitos (02/12/2026)
+
+D-057 e D-058; passagem em [HANDOFF-ACROPOLE-TEATRO.md](HANDOFF-ACROPOLE-TEATRO.md). Próximas regiões (Academia, Pireu), sons ambientais, dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx e otimização global continuam para etapas próprias.

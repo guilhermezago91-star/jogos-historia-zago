@@ -17,6 +17,8 @@ import { PONTOS_POVO, HOPLITA } from './agora-povo.js';
 import { ACOES, PONTOS_ATIV } from './agora-atividades.js';
 import { PONTOS_CER } from './ceramico-atividades.js';
 import { PONTOS_PNYX } from './pnyx-atividades.js';
+import { PONTOS_ACRO } from './acropole-atividades.js';
+import { PONTOS_TEATRO } from './teatro-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
 const DESCOBERTA = { herois: '🏛 Descoberta: Governo', fonte: '🏺 Descoberta: Fonte pública', azeite: '🫒 Descoberta: Azeite', vinho: '🍇 Descoberta: Vinho', banco: '🪙 Descoberta: Moedas', armeiro: '🛡️ Descoberta: O armeiro', hermas_misterio: '🔍 Descoberta: Mistério das hermas', casa: '🏠 Descoberta: Casa ateniense', pnyx: '🙋 Descoberta: A Pnyx', bema: '🗣️ Descoberta: A bema', prytanes: '🏛 Descoberta: Os prítanes', tear: '🧶 Descoberta: Fiar e tecer', oficina: '🏺 Descoberta: Oficina de cerâmica', jantar: '🍲 Descoberta: Jantar em família', dipilo: '🏰 Descoberta: Dípilo', mensageiro: '🏃 Descoberta: Hemeródromo', taverna: '🎲 Descoberta: Taverna' };
@@ -30,6 +32,8 @@ function pontos() {
   const tir = Math.atan2(c.x - t.x, c.z - t.z), [ox, oz] = e.ostraka;
   return {
     ...PONTOS_PNYX,   // colina, bema e prítanes (pnyx-atividades.js)
+    ...PONTOS_ACRO,   // subida, Propileus, Erecteion e Atena Prómacos (acropole-atividades.js, D-057)
+    ...PONTOS_TEATRO, // entrada e peça do Teatro de Dioniso (teatro-atividades.js, D-058)
     ...PONTOS_CER,    // casa, tear, oficina, Dípilo, mensageiro, taverna, jantar (ceramico-atividades.js)
     ...PONTOS_ATIV,   // direitos, sorteio e ânfora (agora-atividades.js)
     ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)

@@ -153,3 +153,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - Modelos originais dos alimentos da Ágora e dos cestos de azeitonas.
 - O vaso feito por Nikos reaparece na prateleira ao continuar a partida. O forno ilumina os objetos próximos.
+
+## Acrópole e Teatro de Dioniso — 02/12/2026 (D-057, D-058)
+
+- Acrópole: voltam os quatro cartões do Nikos 1.0 (subida, Propileus, Erecteion em obras, Atena Prómacos e o Partenon) e a oração a Atena, depois da oferenda a Zeus.
+- Teatro de Dioniso refeito para 415 a.C.: arquibancada de madeira, orquestra de terra batida, altar de Dioniso, skené de madeira com a pintura de Troia em chamas, atores mascarados, aulo, coro, plateia lotada e escada central.
+- A peça "As Troianas" e a conversa com o ator voltam, com o cartão do teatro. A Acrópole continua com acesso só pelos Propileus.

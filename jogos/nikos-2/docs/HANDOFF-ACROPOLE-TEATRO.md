@@ -1,0 +1,41 @@
+# Passagem — Acrópole e Teatro de Dioniso
+
+02/12/2026 · Claude · Branch `nikos-2-paridade` · Base `4052250` (último commit do Codex)
+
+## Onde retomar
+
+O jogo abre em `jogos/nikos-2/jogo.html`; a referência é `jogos/nikos/index.html`. Esta etapa fechou a Acrópole e o Teatro de Dioniso. Casa, Cerâmico, Ágora e Pnyx não foram tocados (só `main.js`, `agora-lugares.js` e `cidade.js` ganharam as ligações). Decisões: **D-057** (Acrópole) e **D-058** (teatro) em [DECISOES.md](DECISOES.md). Nenhuma outra região foi iniciada. Sem merge com a `main`.
+
+## O que foi recuperado
+
+**Acrópole** (a arquitetura do 2.0 já superava a do 1.0; faltava o conteúdo):
+- Cartões do 1.0: subida, Propileus, Erecteion em obras, Atena Prómacos e o Partenon (textos copiados do original por script).
+- A oração "Rezar a Atena", que só aparece depois da oferenda a Zeus. Antes, a oferenda mandava subir e não havia o que fazer lá.
+
+**Teatro de Dioniso** (antes eram só caixas de pedra, sem ninguém):
+- Arquibancada de 6 fileiras, orquestra, altar de Dioniso, skené com a pintura de Troia em chamas, alas laterais, escada central.
+- Os 3 atores mascarados (Hécuba ajoelhada, Taltíbio com bastão, Andrômaca), o tocador de aulo, o coro de 12 dançando em roda, 12 espectadores com corpo inteiro e a plateia lotada (instanciada), loureiros e oliveiras da entrada.
+- Cartão do teatro, cartão "Uma peça em cartaz agora", o ator que conversa (6 telas) e a peça **As Troianas** completa (8 telas, câmera parada, pergunta final), com a descoberta registrada.
+
+## O que foi corrigido / decidido
+
+- **415 a.C.:** o teatro de pedra de Licurgo (c. 330 a.C.) é posterior. Fica madeira sobre terra batida, orquestra de terra, skené de madeira, sem mármore, proscênio, estoa nem monumento posterior. É hipótese de trabalho, anotada na D-058.
+- **Relevo:** a escarpa da Acrópole encosta no lote. A arquibancada fica no chão plano; as pranchas que a escarpa engole não são desenhadas nem recebem gente. A Planta C v1.6 não foi alterada.
+- **Colisões:** o teatro inteiro não é mais um bloco sólido; orquestra, escada e párodos são caminháveis.
+- **Acesso à Acrópole:** continua só pelos Propileus (busca de caminho: sem a rampa, 0 células do alto são alcançáveis; o teatro não dá acesso).
+
+## O que foi testado
+
+- `tests/acropole-teatro.js` (novo): **26 de 26**.
+- `tests/fumaca.js`: **233 de 233**. Contagens atualizadas (52 cartões, 10 conversas, 54 lugares gravados, 16 selos; busca de alcance estendida até o teatro; ponto "longe" dos selos movido 30 u para oeste porque o ator do teatro fica a 43 u do Partenon).
+- Verificado a olho no navegador embutido: teatro de fora, de dentro e a cena de Hécuba.
+- Não testado: celular físico, FPS em notebook escolar.
+
+## Pendências
+
+- Para decidir: o cartão do teatro e o da peça ainda dizem "círculo de pedra" para a orquestra, que em 415 a.C. era de terra batida (aqui, com borda de pedra). Texto mantido como no original.
+- As alas laterais (paraskénia) são hipótese mantida do original.
+- Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a câmera da peça (o coro cobre parte dos atores) e uma arquibancada mais funda (exigiria alterar o relevo da Planta C, decisão sua).
+- Ficam para etapas próprias: Academia, Pireu, sons ambientais, ciclo de dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx, otimização global.
+
+Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole (cartões e oração) e Teatro de Dioniso em 415 a.C. com As Troianas | testes em TESTES.md.

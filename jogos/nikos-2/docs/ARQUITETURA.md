@@ -26,6 +26,9 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/ceramico-gente.js` | Cerâmico: 3 oficinas do 0 A.D. fora do Dípilo (`OFICINAS`), 6 trabalhadores e 10 passantes que vão e voltam por trechos de estrada (`GENTE`) | planta, colisao, geometria, assets, figura, npcs, estado |
 | `js/mundo/pnyx.js` | Pnyx I: muro de contenção (com a abertura do acesso oriental), bema, banco dos prítanes, pavimento (`PNYX`); o relevo trabalhado fica em `planta.js` (`PNYX_I`, `pnyxMasc`) | planta, colisao, geometria |
 | `js/mundo/pnyx-povo.js` | Pnyx I: multidão instanciada com braços que levantam, 6 oradores que se revezam, 6 prítanes sentados, escriba (`POVO`, `falar`, `levantarMaos`) | pnyx, planta, colisao, figura, npcs |
+| `js/mundo/teatro.js` | Teatro de Dioniso em 415 a.C.: arquibancada de madeira, orquestra, altar, skené, atores, aulo, coro, plateia, escada central (`TEATRO`, `atualizarTeatro`) | planta, colisao, geometria, figura, npcs, assets |
+| `js/missao/teatro-atividades.js` · `teatro-textos.js` | cartões do teatro, a peça "As Troianas" (câmera parada, pergunta final) e o ator que conversa | teatro, camera, dialogo, agora-conversas |
+| `js/missao/acropole-atividades.js` · `acropole-textos.js` | cartões da Acrópole (subida, Propileus, Erecteion, Prómacos) e a oração a Atena | planta, dialogo, descobertas |
 | `js/missao/pnyx-assembleia.js` | motor da assembleia: UMA mecânica para três debates (vaga na multidão, oradores, voto por mãos, placar, resultado, saída) | pnyx-povo, camera, nikos, dialogo, missao, descobertas |
 | `js/missao/pnyx-sicilia.js`, `pnyx-debates.js` | conteúdo dos debates: Sicília (histórico), trigo e ponte (simulações) | — |
 | `js/missao/pnyx-atividades.js`, `pnyx-textos.js` | cartões da Pnyx (colina, bema, prítanes) e a ação "Assistir à assembleia" | pnyx, agora-lugares, agora-atividades |

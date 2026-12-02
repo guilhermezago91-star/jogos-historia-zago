@@ -1,0 +1,93 @@
+// Teste da Acrópole e do Teatro de Dioniso (D-057, D-058). Roda numa página recém-aberta com #teste:
+//   const t = await import('/jogos/nikos-2/tests/acropole-teatro.js?' + Date.now()); (await t.rodar()).resumo
+// Verifica: cartões e oração da Acrópole, acesso à Acrópole só pelos Propileus, arquitetura e colisões do teatro, escada central,
+// personagens e coro, a peça "As Troianas" do começo ao fim (câmera, Nikos escondido, pergunta, volta) e o ator que conversa.
+const N = () => window.__nikos2, $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
+const botoes = () => [...$('dBtns').querySelectorAll('button')];
+const clicar = re => { const b = botoes().find(x => re.test(x.textContent)); if (!b) throw new Error('sem botão ' + re + ' em: ' + botoes().map(x => x.textContent).join(' | ')); b.click(); return b; };
+
+export async function rodar() {
+  const R = { passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
+  const errosJS = [], onErr = e => errosJS.push(String(e.message || e.reason || e)); addEventListener('error', onErr); addEventListener('unhandledrejection', onErr);
+  const { P, colisao: C, CARTOES, CONVERSAS, abrirCartao, CAM } = N();
+  const { TEATRO } = await import('../js/mundo/teatro.js'), { LOC, D, Hg } = await import('../js/mundo/planta.js');
+  const Dsc = await import('../js/sistemas/descobertas.js'), { figuraNikos } = await import('../js/jogador/nikos.js'), { ACROPOLE } = await import('../js/mundo/acropole.js');
+  const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); };
+  const fecharTudo = () => { for (let i = 0; i < 14 && !$('dlg').hidden; i++) { const bs = botoes(); (bs.find(b => /^(Mais|Continuar|Voltar|Levantar)/.test(b.textContent)) || bs[0]).click(); } };
+  document.getElementById('inicio').hidden = true; P.locked = false;
+
+  // ---------- Acrópole: cartões do Nikos 1.0 ----------
+  const ids = ['subida', 'propileus', 'erecteion', 'atena'], ac = ids.map(i => CARTOES.find(c => c.id === i));
+  ok('Acrópole: 4 cartões (subida, Propileus, Erecteion, Atena Prómacos) na região Acrópole, com texto do original',
+    ac.every(c => c && c.regiao === 'Acrópole' && c.txt && c.txt.length > 150) && /Péricles/.test(ac[1].txt) && /andaimes/.test(ac[2].txt) && /Fídias/.test(ac[3].txt) && /Acrópole/.test(ac[0].txt), ac.map(c => c && c.id));
+  ok('Acrópole: cada cartão fica em chão caminhável, perto do monumento', ac.every(c => C.canStand(c.x, c.z)) && Math.hypot(ac[1].x - LOC.propylaea.x, ac[1].z - LOC.propylaea.z) < 8 && Math.hypot(ac[2].x - LOC.erechtheion.x, ac[2].z - LOC.erechtheion.z) < 12 && Math.hypot(ac[3].x - LOC.promachos.x, ac[3].z - LOC.promachos.z) < 8, ac.map(c => [c.x, c.z]));
+  // oração a Atena: só depois da oferenda a Zeus
+  { const c = ac[3], ler = () => { abrirCartao(c); for (let i = 0; i < 6 && /Mais/.test(botoes().map(b => b.textContent).join('|')); i++) clicar(/^Mais/); const t = botoes().map(b => b.textContent); return t; };
+    const antes = ler(); fecharTudo(); await sleep(5);
+    Dsc.marcarFeito('zeus'); const depois = ler();
+    ok('Acrópole: "Rezar a Atena" só aparece depois da oferenda a Zeus', !antes.some(t => /Rezar/.test(t)) && depois.some(t => /Rezar a Atena/.test(t)), [antes, depois]);
+    clicar(/Rezar a Atena/); await sleep(5);
+    const msg = $('dTxt').textContent; ok('Acrópole: a oração é registrada e manda Nikos de volta para casa (Dípilon)', Dsc.feito('atena') && /Hora de voltar para casa/.test(msg) && /Dípilon/.test(msg), msg.slice(0, 120));
+    fecharTudo(); await sleep(5); N().simular(3);
+    const de_novo = ler(); ok('Acrópole: depois de rezar, o botão não volta', !de_novo.some(t => /Rezar/.test(t)), de_novo); fecharTudo();
+    Dsc.desmarcarFeito('atena'); Dsc.desmarcarFeito('zeus'); P.locked = false; }
+
+  // ---------- acesso à Acrópole só pelos Propileus ----------
+  { const S = .5, X0 = -200, Z0 = -150, W = 700, H = 640, I = (i, j) => j * W + i, rampa = D.acropolis_access.western_ramp_control_points.slice(5);
+    const longe = (x, z) => rampa.every(p => Math.hypot(x - p[0], z - p[1]) > 7.5);
+    const bfs = (livre) => { const st = new Uint8Array(W * H), q0 = [Math.round((LOC.agora.x - X0) / S), Math.round((LOC.agora.z - Z0) / S)]; let q = [q0]; st[I(...q0)] = 1;
+      while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; const x = X0 + u * S, z = Z0 + v * S; st[I(u, v)] = C.canStand(x, z) && livre(x, z) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; } return st; };
+    const alto = (st) => { let n = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (st[I(i, j)] === 1 && Hg(X0 + i * S, Z0 + j * S) > 15) n++; return n; };
+    const com = bfs(() => true), sem = bfs(longe), chega = (st, x, z) => st[I(Math.round((x - X0) / S), Math.round((z - Z0) / S))] === 1;
+    ok('Acesso: a pé, da Ágora chega-se ao alto da Acrópole, ao Partenon e ao teatro', alto(com) > 4000 && chega(com, ...ACROPOLE.porta) && chega(com, TEATRO.cx, TEATRO.oz + 2) && chega(com, ac[3].x, ac[3].z), [alto(com)]);
+    ok('Acesso: sem a rampa dos Propileus nenhuma célula do alto da Acrópole é alcançável (escarpas e muralha bloqueiam; o teatro não dá acesso)', alto(sem) === 0 && !chega(sem, ...ACROPOLE.porta) && chega(sem, TEATRO.cx, TEATRO.oz + 2), [alto(sem)]); }
+
+  // ---------- Teatro: arquitetura, relevo e colisões ----------
+  const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;
+  ok('Teatro: montado dentro da pegada de 26 × 18 da Planta C (nada de arquibancada, skené ou ala fora dela)', T.ok && T.cx - T.R >= xW && T.cx + T.R <= xE && T.oz - T.R >= zN - .01 && T.zk + .8 <= zS + .01, { R: T.R, oz: T.oz, zk: T.zk, xW, xE, zN, zS });
+  ok('Teatro: seis fileiras de arquibancada em semicírculo; a escarpa da Acrópole engole parte delas, sem desenhar pranchas enterradas', T.filasVisiveis.length === 6 && T.filasVisiveis.every(n => n > 0), T.filasVisiveis);
+  ok('Teatro: orquestra caminhável; altar de Dioniso, skené, alas laterais, muros de contenção e arquibancada bloqueiam',
+    C.canStand(T.cx - 2.5, T.oz + .5) && C.canStand(T.cx + 1.8, T.oz - .3) && !C.canStand(T.cx, T.oz - 1.1) && !C.canStand(T.cx, T.zk) && !C.canStand(T.cx - 5.3, T.zk - .3) && !C.canStand(T.cx + 5.3, T.zk - .3) && !C.canStand(T.cx + 7, T.oz + .5) && !C.canStand(T.cx + 5, T.oz - 5) && !C.canStand(T.cx - 5, T.oz - 5));
+  ok('Teatro: acessos laterais (párodos) livres, ligando a entrada oeste, a orquestra e o ator a leste', [T.pontoCartao, T.pontoPeca, [T.pontoAtor[0] - 1.3, T.pontoAtor[1]], T.saida].every(p => C.canStand(...p)));
+  // escada central: andar para cima pelo eixo, só com W
+  { em(T.cx, T.oz - 3.6); P.face = Math.PI; const k = N().teclas; k.w = true; N().simular(70); k.w = false; N().simular(20);
+    ok('Teatro: a escada central sobe a arquibancada (Nikos anda até a fileira de cima livre e fica acima do chão)', P.z < T.oz - 5.2 && P.y > .85 && C.canStand(P.x, P.z), [P.x, P.z, P.y]); }
+
+  // ---------- personagens ----------
+  ok('Teatro: três atores mascarados, aulo, coro de 12 e 12 espectadores com corpo inteiro; plateia instanciada', T.atores.length === 3 && T.atores.every(a => a.mascara && a.mascara.visible) && T.aulete && T.coro.length === 12 && T.sentados.length >= 8 && T.plateia.length > 60 && T.publico.length === 3, [T.sentados.length, T.plateia.length]);
+  ok('Teatro: Hécuba ajoelhada, Taltíbio com bastão e Andrômaca; o tocador de aulo não usa máscara', T.hecuba.kneel === true && T.taltibio.g.children.some(o => o.geometry && o.geometry.parameters && o.geometry.parameters.height === 2.2) && !T.aulete.mascara.visible);
+  { em(T.cx, T.oz + 6); const antes = T.coro.map(f => [f.g.position.x, f.g.position.z]); N().simular(120); const dist = T.coro.map((f, i) => Math.hypot(f.g.position.x - antes[i][0], f.g.position.z - antes[i][1]));
+    ok('Teatro: o coro dança em roda em volta do altar', dist.every(d => d > .3) && T.coro.every(f => Math.abs(Math.hypot(f.g.position.x - T.cx, f.g.position.z - (T.oz - .25)) - 2.2) < .05), dist.map(d => +d.toFixed(2))); }
+  { em(-60, -30); N().simular(2); const longe = T.coro.every(f => !f.g.visible) && T.publico.every(m => !m.visible); em(T.cx, T.oz + 6); N().simular(2);
+    ok('Teatro: longe de Nikos o coro e a plateia não são desenhados; perto, voltam', longe && T.coro.every(f => f.g.visible) && T.publico.every(m => m.visible)); }
+
+  // ---------- cartões, ator que conversa e a peça ----------
+  const ct = CARTOES.find(c => c.id === 'teatro'), cp = CARTOES.find(c => c.id === 'peca'), ca = CONVERSAS.find(c => c.id === 't_ator');
+  ok('Teatro: cartão da entrada, cartão da peça e o ator que conversa, com os textos do original', ct && cp && ca && ct.regiao === 'Acrópole' && /Dioniso/.test(ct.txt) && /As Troianas/.test(cp.txt) && ca.dados.pages.length === 6 && /Elafebólion/.test(ca.dados.pages[0]));
+  { em(...ca.ponto); N().simular(2); const aviso = $('acao').hidden ? '' : $('acao').textContent; N().interagir(); await sleep(5);
+    ok('Teatro: conversar com o ator abre as seis telas e devolve Nikos ao passeio', /Conversar/.test(aviso) && !$('dlg').hidden && /ator/.test($('dWho').textContent) && (fecharTudo(), $('dlg').hidden && !P.locked && Dsc.ouvida('t_ator')), aviso); }
+  const roteiro = [];
+  { em(cp.x, cp.z); N().simular(2); abrirCartao(cp); for (let i = 0; i < 6 && botoes().some(b => /^Mais/.test(b.textContent)); i++) clicar(/^Mais/);
+    ok('Teatro: o cartão da peça oferece "Sentar e assistir à peça"', botoes().some(b => /Sentar e assistir/.test(b.textContent)));
+    clicar(/Sentar e assistir/); await sleep(5); N().simular(30);
+    const nik = figuraNikos(), c = N().camera.position;
+    ok('Teatro: durante a peça a câmera fica parada na arquibancada, acima do chão, e Nikos fica escondido na plateia', T.ativo && P.locked && CAM.fixo && !nik.g.visible && c.y > Hg(c.x, c.z) + 1 && c.z < T.oz - 5, [c.x, c.y, c.z]);
+    for (let i = 0; i < 9 && !$('dlg').hidden && !botoes().some(b => /^1\./.test(b.textContent)); i++) {
+      roteiro.push([$('dRole').textContent, $('dWho').textContent, T.atores.map(a => a.gesture).join('')]); clicar(/^Continuar/); await sleep(3); }
+    const falas = roteiro.map(r => r[1]);
+    ok('Teatro: a peça tem 8 telas, na ordem do original, e quem fala faz o gesto (Hécuba, Taltíbio, Andrômaca)',
+      roteiro.length === 8 && falas[0] === 'A peça vai começar' && falas[1] === 'Hécuba' && falas[3] === 'Taltíbio' && falas[5] === 'Andrômaca' && roteiro[1][2] === '100' && roteiro[3][2] === '010' && roteiro[5][2] === '001' && roteiro[0][2] === '000', roteiro);
+    const alt = botoes().map(b => b.textContent);
+    ok('Teatro: a pergunta final do original (três alternativas, só uma resposta)', alt.length === 3 && /Homens com máscaras/.test(alt.join('|')) && /mulheres troianas/.test($('dTxt').textContent), alt);
+    clicar(/Atrizes mulheres/); await sleep(5);
+    ok('Teatro: errar mostra a resposta certa e a explicação; o botão devolve Nikos', /Homens com máscaras/.test($('dTxt').textContent) && /todos os atores/.test($('dTxt').textContent) && botoes().length === 1);
+    clicar(/Levantar e voltar a passear/); await sleep(5); N().simular(40);
+    ok('Teatro: ao fim, câmera solta, Nikos visível ao lado da orquestra, em chão livre, e a peça fica registrada', !T.ativo && !P.locked && !CAM.fixo && nik.g.visible && Math.hypot(P.x - T.saida[0], P.z - T.saida[1]) < .5 && C.canStand(P.x, P.z) && Dsc.feito('peca') && T.atores.every(a => a.gesture === 0), [P.x, P.z]); }
+  { abrirCartao(cp); for (let i = 0; i < 6 && botoes().some(b => /^Mais/.test(b.textContent)); i++) clicar(/^Mais/); clicar(/Sentar e assistir/); await sleep(5); fecharTudo(); await sleep(5);
+    ok('Teatro: dá para assistir de novo (a ação não trava)', !T.ativo && !P.locked && !CAM.fixo, [T.ativo, P.locked]); }
+
+  ok('Sem erro de JavaScript', errosJS.length === 0, errosJS);
+  removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr);
+  R.falhas = R.passos.filter(p => !p.ok); R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';
+  return R;
+}

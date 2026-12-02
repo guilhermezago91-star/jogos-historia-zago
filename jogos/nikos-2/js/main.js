@@ -37,6 +37,9 @@ import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico
 import { construirPnyx } from './mundo/pnyx.js';
 import { construirPnyxPovo, atualizarPnyxPovo } from './mundo/pnyx-povo.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
+import { construirTeatro, atualizarTeatro } from './mundo/teatro.js';
+import { ligarTeatro } from './missao/teatro-atividades.js';
+import { ligarAcropole } from './missao/acropole-atividades.js';
 import { atualizarDecoracaoCasa, atualizarJantar } from './mundo/casa-detalhes.js';
 import { ligarCeramico } from './missao/ceramico-atividades.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
@@ -71,6 +74,7 @@ function atualizar(dt, t) {
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
   atualizarPnyxPovo(dt);
+  atualizarTeatro(dt);
   atualizarDecoracaoCasa(t);
   atualizarJantar(dt, t);
   atualizarCamera(camera, dt);
@@ -144,10 +148,13 @@ async function iniciar() {
   construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
   construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
   construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
+  construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
   construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2)
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
+  ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
+  ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
   ligarCeramico();               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)

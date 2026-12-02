@@ -23,7 +23,8 @@ export const STYLE = {
 // pegadas montadas por outro módulo (não viram caixa aqui)
 const MONTADAS_FORA = new Set(['house',
   'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos',   // Ágora: agora.js (Fase 6.1)
-  'propylaea', 'parthenon', 'erechtheion', 'nike', 'promachos', 'sacred_olive']);   // Acrópole: acropole.js (Fase 6.3)
+  'propylaea', 'parthenon', 'erechtheion', 'nike', 'promachos', 'sacred_olive',   // Acrópole: acropole.js (Fase 6.3)
+  'theatre']);   // Teatro de Dioniso: teatro.js (D-058)
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
@@ -136,7 +137,6 @@ function buildStructures(scene) {
     const cx = L.x, cz = L.z, w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
     STRUCT[f.id] = { x: cx, z: cz, w, d };
     if (MONTADAS_FORA.has(f.id)) return;
-    if (f.id === 'theatre') { buildTheatre(bt, cx, cz, w, d, b); addOBB(cx, cz, w / 2, d / 2, 0, 'theatre'); return; }
     if (f.id === 'tholos' || f.shape === 'circle') return;
     let y0 = b.lo - 0.25, h = (b.hi - b.lo) + st.h + 0.25;
     if (st.plinth) { bt.box(cx, y0, cz, w + 1.6, (b.hi - b.lo) + 0.25 + st.plinth, d + 1.6, 0, 0xbfb7a3); y0 += st.plinth; h = (b.hi - b.lo) + st.h + 0.25 - st.plinth; }
@@ -157,13 +157,6 @@ function buildStructures(scene) {
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
 }
-function buildTheatre(bt, cx, cz, w, d, b) {
-  const zN = cz - d / 2, zS = cz + d / 2, y0 = b.lo - 0.3;
-  for (let k = 0; k < 5; k++) { const zz = zN + k * 2.4; bt.box(cx, y0, zz + 1.2, w, (b.hi - b.lo) + 0.3 + 1.1 + (4 - k) * 1.1, 2.4, 0, 0xdcd3ba); }
-  bt.box(cx, y0, zN + 12 + 3, w, (b.lo - y0) + 0.9, 6, 0, 0xc9bc9a);
-  bt.box(cx, y0, zS - 0.8, w, (b.lo - y0) + 5, 1.6, 0, 0xd3c8a8);
-}
-
 /* ---------- muralha com vãos ---------- */
 function buildWallAndGates(scene) {
   const bt = new Batch(), W = D.wall, gates = D.gates;

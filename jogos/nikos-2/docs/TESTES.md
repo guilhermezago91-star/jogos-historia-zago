@@ -487,3 +487,7 @@ Chrome automatizado em 1366 × 768. Os cinco vasos de bancada têm texturas. Ân
 ## Mercadorias e vaso salvo (D-056, 01/12/2026)
 
 No Chrome automatizado, os 11 GLBs de alimentos novos nas barracas foram requisitados. Dois vasos sucessivos renderam só três óbolos. Após recarregar a página e clicar em Continuar, o último vaso (kílix, escolha por figuras vermelhas) voltou à prateleira, com saldo de 15 e a luz do forno presente.
+
+## Acrópole e Teatro de Dioniso (D-057, D-058, 02/12/2026)
+
+Novo `tests/acropole-teatro.js` (26 verificações): quatro cartões da Acrópole, oração a Atena (só depois de Zeus, uma vez), acesso à Acrópole só pelos Propileus (busca de caminho com a rampa bloqueada: 0 células do alto), teatro dentro da pegada da Planta C, fileiras, colisões, escada central, personagens, coro em roda, corte à distância, ator que conversa e a peça do começo ao fim (8 telas, gestos, câmera parada, Nikos escondido, pergunta, volta) e repetição. Resultado: 26 de 26 no navegador embutido do app (1366 × 768). `tests/fumaca.js`: **233 de 233** no mesmo navegador (o ponto "longe" dos selos foi movido 30 u para oeste, porque o ator do teatro fica a 43 u do Partenon). Contagens atualizadas para 52 cartões, 10 conversas, 54 lugares gravados e 16 selos, e a busca de alcance estendida até o teatro. Celular físico segue pendente.

@@ -290,3 +290,23 @@ Pomares e bosques reutilizam as geometrias de oliveira e cipreste nas posições
 Recuperadas as mercadorias de pão, mel, peixe, mexilhão, frutas, legumes, uvas e cestos de azeitonas dos conjuntos originais, com posições adaptadas à orientação das barracas na Planta C. As peças usam os arquivos compartilhados. A padaria e a peixaria mantêm a mercadoria procedural enquanto o conjunto carrega ou se uma peça falhar.
 
 A oficina guarda forma e técnica do último vaso no mesmo salvamento da missão. Ao continuar, o modelo volta à prateleira. A recompensa de três óbolos continua limitada ao primeiro vaso da partida. Partidas antigas conservam a recompensa registrada e aceitam refazer o vaso quando não há forma salva. O forno recupera uma luz quente local que acompanha a chama.
+
+## D-057 — Acrópole: cartões e oração a Atena recuperados (02/12/2026, branch `nikos-2-paridade`)
+
+Comparação com o Nikos 1.0: a arquitetura da Acrópole do 2.0 já superava a do original (D-041, D-042), mas faltavam os quatro cartões do lugar (subida, Propileus, Erecteion em obras, Atena Prómacos e o Partenon) e a oração a Atena, a ação que fecha a sequência depois da oferenda a Zeus. A oferenda mandava subir à Acrópole e lá não havia nada para fazer.
+
+Recuperado: os quatro cartões, com os textos do original copiados por script, nos pontos da Planta C (início da rampa, pátio dos Propileus, ao sul do canteiro do Erecteion, no caminho da Procissão diante da Promacos) e a ação "Rezar a Atena", que só aparece depois da oferenda a Zeus (como no original, `S.zeus && !S.athena`); registra `feito('atena')`, levanta os braços de Nikos e manda voltar para casa. Nada na arquitetura, no relevo, na rampa, nas missões ou no interior do Partenon foi alterado. O dia e a noite (o pôr do sol do original) continuam para a etapa própria.
+
+Acesso: verificado por busca de caminho que, sem a rampa dos Propileus, nenhuma célula do alto da Acrópole é alcançável (escarpas e recinto bloqueiam); o teatro, ao pé da escarpa sul, não dá acesso ao alto.
+
+## D-058 — Teatro de Dioniso em 415 a.C. (02/12/2026, branch `nikos-2-paridade`)
+
+Substitui as caixas de pedra de `cidade.js` por `js/mundo/teatro.js`, dentro da pegada 26 × 18 da Planta C v1.6 (85; 121). A Planta C não foi alterada.
+
+**Configuração histórica (hipótese de trabalho, não planta arqueológica):** em 415 a.C. o teatro ainda não é o de pedra de Licurgo (c. 330 a.C.). Por isso: bancos de madeira sobre terraços de terra batida, com muros de pedra nas pontas (analemmata); orquestra de terra batida, com uma borda de pedra e o altar de Dioniso no centro; skené de madeira com cobertura plana de tábuas e o cenário pintado do original (Troia em chamas); duas alas laterais baixas de madeira (paraskénia, mantidas do original como hipótese, sem telhas). Não há tronos nem assentos de mármore, proscênio de pedra, estoa, monumento corágico nem nada romano.
+
+**Relevo:** a escarpa da Acrópole fica a poucos passos do lote. A arquibancada (6 fileiras em semicírculo, voltada para o sul) é montada no chão plano e encosta na escarpa; as pranchas que a escarpa engole não são desenhadas nem recebem gente. Escada central de 2,4 u (as pranchas viram degraus; só as fileiras livres da escarpa). O resto da arquibancada, o altar, a skené, as alas e os muros bloqueiam; os acessos laterais (párodos) e a orquestra são caminháveis.
+
+**Recuperado do 1.0:** os três atores mascarados (Hécuba ajoelhada, Taltíbio com bastão, Andrômaca), o tocador de aulo, o coro de 12 mulheres dançando em roda (muda de sentido a cada estrofe), 12 espectadores com corpo inteiro e a plateia instanciada, o ator que conversa (`t_ator`, seis telas), os loureiros e as oliveiras da entrada, o cartão do teatro e o cartão "Uma peça em cartaz agora". A peça "As Troianas" (8 telas e a pergunta final, textos copiados por script) usa câmera parada na arquibancada, esconde Nikos na plateia, destaca quem fala e devolve Nikos à beira da orquestra.
+
+**Fora deste lote (pendências):** luzes das lamparinas (dia e noite), nome flutuante de quem fala, mais fileiras da arquibancada (a escarpa limita), relevo lapidado no teatro (exigiria Planta C nova), texto do cartão que ainda diz "círculo de pedra" (a orquestra é de terra com borda de pedra; texto mantido, aguarda decisão).
