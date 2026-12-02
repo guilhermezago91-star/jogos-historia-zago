@@ -3,7 +3,7 @@
 export const TEATRO_TXT = { peca: {
   "t": "Uma peça em cartaz agora",
   "sub": "Teatro de Dioniso · As Troianas",
-  "txt": "<p>O teatro está lotado. No círculo de pedra, a <b>orquestra</b>, o <b>coro</b> dança em roda ao som do <b>aulo</b>, a flauta dupla. Na frente do prédio de cena, três <b>atores mascarados</b> representam a rainha Hécuba, o arauto Taltíbio e Andrômaca.</p><p>A peça é <b>As Troianas</b>, de <b>Eurípides</b>, apresentada pela primeira vez justamente em <b>415 a.C.</b></p>"
+  "txt": "<p>O teatro está lotado. No círculo de terra batida, a <b>orquestra</b>, o <b>coro</b> dança em roda ao som do <b>aulo</b>, a flauta dupla. Na frente do prédio de cena, três <b>atores mascarados</b> representam a rainha Hécuba, o arauto Taltíbio e Andrômaca.</p><p>A peça é <b>As Troianas</b>, de <b>Eurípides</b>, apresentada pela primeira vez justamente em <b>415 a.C.</b></p>"
 } };
 export const PECA = {
   passos: [

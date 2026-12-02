@@ -33,8 +33,7 @@ O jogo abre em `jogos/nikos-2/jogo.html`; a referência é `jogos/nikos/index.ht
 
 ## Pendências
 
-- Para decidir: o cartão do teatro e o da peça ainda dizem "círculo de pedra" para a orquestra, que em 415 a.C. era de terra batida (aqui, com borda de pedra). Texto mantido como no original.
-- As alas laterais (paraskénia) são hipótese mantida do original.
+- Decidido pelo professor (02/12/2026): trocar "círculo de pedra" por "círculo de terra batida" nos cartões do teatro e da peça (única mudança de texto em relação ao 1.0), e manter as alas laterais (paraskénia) como hipótese.
 - Lamparinas do teatro e do Partenon (dia e noite), nome flutuante de quem fala na peça, a câmera da peça (o coro cobre parte dos atores) e uma arquibancada mais funda (exigiria alterar o relevo da Planta C, decisão sua).
 - Ficam para etapas próprias: Academia, Pireu, sons ambientais, ciclo de dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx, otimização global.
 
