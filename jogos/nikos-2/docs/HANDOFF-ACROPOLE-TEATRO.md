@@ -56,3 +56,8 @@ Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole
 ## Atualização 02/12/2026 — D-060: Strategeion
 
 - A pedido do professor, o Strategeion entrou a sudoeste da Tólos (−82; −4), com cartão e dois generais (`agora-predios.js`, `agora-povo.js`, `agora-textos.js`). Deixa de ser pendência.
+
+## Atualização 02/12/2026 — D-060, etapa 4: Teatro
+
+- Feito: templo antigo de Dioniso na pegada `dionysus`, Odeão reduzido a leste do teatro, cartões `templo_dioniso`, `odeao` e `vendedores_teatro` (`js/mundo/teatro-santuario.js`, `teatro-textos.js`, `teatro-atividades.js`).
+- Parada combinada com o professor depois desta etapa. Próxima, se ele aprovar: 5) Acrópole (Brauronion reduzido ~12 × 8 u em x 32–51, z 84–100, e cartões "Estelas", "Sacrifícios" e "Construção do Erecteion"). Adiados: lamparinas acesas, procissão, som, Adônias, Leokorion.

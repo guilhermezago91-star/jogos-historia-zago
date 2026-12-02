@@ -1,6 +1,18 @@
 // Teatro de Dioniso (Nikos 1.0, index.html: cartão "peca" nas linhas 3541 a 3546 e cena "As Troianas" em watchPlay, linhas 3558 a 3582).
 // Textos copiados do original por script, sem alteração (D-058). fala: quem fala em cada tela (null = a plateia ou o narrador); a mecânica fica em teatro-atividades.js.
-export const TEATRO_TXT = { peca: {
+export const TEATRO_TXT = { templo_dioniso: {
+  "t": "Teatro e religião",
+  "sub": "Templo de Dioniso Eleutério",
+  "txt": "<p>O teatro de Atenas é um lugar <b>sagrado</b>. Ele fica dentro do santuário de <b>Dioniso</b>, o deus do vinho e do teatro. Este é o templo do deus: lá dentro está a <b>estátua de madeira</b> de Dioniso.</p><p>Na festa das <b>Grandes Dionísias</b>, os atenienses levam a estátua em procissão e a trazem de volta com tochas, para o deus \"assistir\" às peças. No meio da orquestra fica o <b>altar</b> de Dioniso. Assistir a uma tragédia também é uma forma de <b>honrar o deus</b>.</p><p class=\"src\">Fontes: Pausânias 1.20.3 (o templo e a estátua) e inscrições sobre a festa. Em 415 a.C. só existia este templo antigo; o templo maior, ao lado, foi construído no século IV a.C. A forma do templo no jogo é uma reconstrução simples.</p><p class=\"hoje\">Seria como uma <b>festa religiosa</b> com teatro, música e procissão, que reúne a cidade inteira.</p>"
+}, odeao: {
+  "t": "Odeão de Péricles",
+  "sub": "A sala da música",
+  "txt": "<p>Este prédio de telhado em <b>pirâmide</b> é o <b>Odeão</b>, mandado construir por <b>Péricles</b> uns 30 anos atrás. Aqui há <b>concursos de música</b>: cantores e tocadores de aulo e de cítara disputam prêmios.</p><p>Poucos dias antes das Grandes Dionísias, os poetas sobem aqui com os atores e o coro para <b>apresentar as peças</b> que vão concorrer. Isso se chama <b>proágon</b>, \"antes do concurso\".</p><p>Lá dentro há tantas colunas que parece uma floresta. Os atenienses diziam que o telhado imitava a <b>tenda do rei persa Xerxes</b>, derrotado pelos gregos.</p><p class=\"src\">Fontes: Plutarco, <i>Péricles</i> 13 (fonte tardia); Pausânias 1.20.4. O Odeão real era muito maior, mais ou menos do tamanho do teatro; no jogo ele aparece menor e só por fora.</p><p class=\"hoje\">Seria uma <b>sala de concertos</b>, como uma casa de shows coberta.</p>"
+}, vendedores_teatro: {
+  "t": "Vendedores do teatro",
+  "sub": "Comer durante a peça",
+  "txt": "<p>Nos dias de festa, as peças começam de manhã cedo e vão até a tarde. Por isso o público leva comida, e os vendedores ficam por perto com <b>figos secos</b>, <b>nozes</b> e <b>vinho</b>.</p><p>Um escritor antigo conta que os atenienses iam ao teatro <b>comendo e bebendo</b>. O filósofo <b>Aristóteles</b> repara numa coisa engraçada: quando os atores são ruins, o público <b>come mais doces</b>!</p><p class=\"src\">Fontes: Filócoro, citado por Ateneu (11.464f); Aristóteles, <i>Ética a Nicômaco</i> 1175b. Os vendedores e o que vendem são uma reconstrução do jogo.</p><p class=\"hoje\">É como a <b>pipoca</b> e o refrigerante no cinema.</p>"
+}, peca: {
   "t": "Uma peça em cartaz agora",
   "sub": "Teatro de Dioniso · As Troianas",
   "txt": "<p>O teatro está lotado. No círculo de terra batida, a <b>orquestra</b>, o <b>coro</b> dança em roda ao som do <b>aulo</b>, a flauta dupla. Na frente do prédio de cena, três <b>atores mascarados</b> representam a rainha Hécuba, o arauto Taltíbio e Andrômaca.</p><p>A peça é <b>As Troianas</b>, de <b>Eurípides</b>, apresentada pela primeira vez justamente em <b>415 a.C.</b></p>"

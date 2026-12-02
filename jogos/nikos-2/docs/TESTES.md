@@ -527,3 +527,11 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta, 13
 - `tests/acropole-teatro.js`: **31 de 31**.
 - Verificado pela câmera de depuração: prédio, alpendre, porta, estela, os dois generais e o anel do cartão. Ponto do cartão em chão livre, sem outro cartão ou conversa a menos de 10 u.
 - **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.
+
+## Teatro: templo, Odeão e cartões (D-060, etapa 4, 02/12/2026)
+
+Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
+- `tests/acropole-teatro.js`: **31 de 31** (inclui a distância entre pessoas e anéis de cartão).
+- `tests/fumaca.js`: contagens atualizadas para 56 cartões e 58 lugares gravados. Resultado: **233 de 233** (1366 × 768).
+- Pontos dos três cartões em chão livre, sem anel encostando em outro cartão ou conversa. Visto pela câmera: templo com degraus, colunas e frontões; Odeão com pórtico e telhado em pirâmide; anéis dos cartões.
+- **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.

@@ -4,6 +4,7 @@
 // do original e devolve Nikos ao lado da orquestra. Textos copiados do original (teatro-textos.js); nenhuma atividade nova.
 import { P } from '../estado.js';
 import { TEATRO } from '../mundo/teatro.js';
+import { SANTUARIO } from '../mundo/teatro-santuario.js';
 import { groundY } from '../mundo/colisao.js';
 import { criarNpc } from '../personagens/npcs.js';
 import { cortar, CONVERSAS } from './agora-conversas.js';
@@ -27,6 +28,8 @@ export function ligarTeatro(scene) {
   PONTOS_TEATRO.teatro = { p: T.pontoCartao, foco, r: 2.6, regiao: 'Acrópole' };   // no acesso oeste, de frente para a orquestra
   PONTOS_TEATRO.peca = { p: T.pontoPeca, foco, r: 2.4, regiao: 'Acrópole' };        // na beira da orquestra
   ACOES.peca = () => ({ l: 'Sentar e assistir à peça', f: assistir });
+  // D-060: templo antigo de Dioniso, Odeão de Péricles e vendedores do teatro (pontos em teatro-santuario.js)
+  for (const [id, q] of Object.entries(SANTUARIO.pontos)) PONTOS_TEATRO[id === 'templo' ? 'templo_dioniso' : id === 'vendedores' ? 'vendedores_teatro' : id] = { ...q, regiao: 'Acrópole' };
 
   // o ator que conversa (t_ator do original): fora de cena, no acesso leste; sem máscara
   const t = TALKS.find(x => x.id === 't_ator'), [x, z] = T.pontoAtor, olhar = [T.cx, z], f = criarNpc(scene, t.o, x, z, olhar);

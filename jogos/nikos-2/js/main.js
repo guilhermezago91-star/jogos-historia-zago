@@ -47,6 +47,7 @@ import { construirMultidao, atualizarMultidao } from './mundo/agora-multidao.js'
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
+import { construirSantuario } from './mundo/teatro-santuario.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
 import { atualizarMarcadores } from './sistemas/marcadores.js';
 import { exportarDescobertas, lido } from './sistemas/descobertas.js';
@@ -161,6 +162,7 @@ async function iniciar() {
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
+  construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
