@@ -14,7 +14,7 @@ export const ACROPOLE_TXT = {
   "erecteion": {
     "t": "Erecteion (em obras)",
     "sub": "Um templo sendo construído",
-    "txt": "<p>Este templo ainda está <b>em construção</b>: veja os andaimes de madeira. Ele vai guardar a estátua mais antiga e sagrada de Atena, feita de madeira de oliveira, e a oliveira que, segundo o mito, a deusa deu de presente à cidade. As colunas em forma de mulher se chamam <b>cariátides</b>. Muitos trabalhadores aqui eram <b>escravizados</b> e <b>estrangeiros</b> (os metecos), lado a lado com cidadãos.</p><p class=\"hoje\">Um <b>canteiro de obras</b> da prefeitura, com andaimes, pedreiros e muito dinheiro público.</p>"
+    "txt": "<p>Este templo ainda está <b>em construção</b>: veja os andaimes de madeira. Ele vai guardar a estátua mais antiga e sagrada de Atena, feita de madeira de oliveira, e a oliveira que, segundo o mito, a deusa deu de presente à cidade. No lado sul, o projeto prevê colunas em forma de mulher, as <b>cariátides</b>, que ainda não foram colocadas. Muitos trabalhadores aqui eram <b>escravizados</b> e <b>estrangeiros</b> (os metecos), lado a lado com cidadãos.</p><p class=\"hoje\">Um <b>canteiro de obras</b> da prefeitura, com andaimes, pedreiros e muito dinheiro público.</p>"
   },
   "atena": {
     "t": "Atena Prómacos e o Partenon",
