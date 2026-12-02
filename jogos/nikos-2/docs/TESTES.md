@@ -491,3 +491,14 @@ No Chrome automatizado, os 11 GLBs de alimentos novos nas barracas foram requisi
 ## Acrópole e Teatro de Dioniso (D-057, D-058, 02/12/2026)
 
 Novo `tests/acropole-teatro.js` (26 verificações): quatro cartões da Acrópole, oração a Atena (só depois de Zeus, uma vez), acesso à Acrópole só pelos Propileus (busca de caminho com a rampa bloqueada: 0 células do alto), teatro dentro da pegada da Planta C, fileiras, colisões, escada central, personagens, coro em roda, corte à distância, ator que conversa e a peça do começo ao fim (8 telas, gestos, câmera parada, Nikos escondido, pergunta, volta) e repetição. Resultado: 26 de 26 no navegador embutido do app (1366 × 768). `tests/fumaca.js`: **233 de 233** no mesmo navegador (o ponto "longe" dos selos foi movido 30 u para oeste, porque o ator do teatro fica a 43 u do Partenon). Contagens atualizadas para 52 cartões, 10 conversas, 54 lugares gravados e 16 selos, e a busca de alcance estendida até o teatro. Celular físico segue pendente.
+
+## Acrópole, Teatro e Ágora mais vivos (D-059, 02/12/2026)
+
+Navegador embutido do app (Chromium), servidor `python -m http.server 8765`, `jogo.html#teste`, página recém-aberta, janela emulada 1366 × 768.
+- `tests/fumaca.js`: **233 de 233**.
+- `tests/acropole-teatro.js`: **31 de 31** (26 anteriores + 5 novas: peças do D-059, ninguém novo a menos de 1,2 u do alcance de cartão ou conversa, área ritual sem colisor, Ágora com ≥ 190 pessoas e 65 andando, passantes nunca dentro de parede ou prédio em 20 × 60 quadros).
+- Durante o trabalho o fumaça acusou o cartão da peça inalcançável (a lamparina do teatro fechava o párodo); corrigido antes da rodada final.
+- Contagem da Ágora (paradas na caixa x −80…10, z −62…18, mais todas as que andam): antes 73 + 45 = 118; depois 131 + 65 = 196.
+- Custo de desenho (`tests/custo.js`, 1 rodada, mediana de 30 × render + `gl.finish`; NÃO é FPS; oscila ± 2 ms entre rodadas), antes → depois (ms / chamadas): ágora centro olhando o mercado 17,1 / 809 → 18,8 / 1170; vista geral sudeste 15,8 / 872 → 18,9 / 1205; Bouleutério 16,5 / 517 → 20,4 / 586; Tholos 17,0 / 553 → 21,0 / 718; estoas do norte 11,5 / 164 → 12,9 / 229; fonte 12,3 / 174 → 12,5 / 174; acrópole, sacerdotisa 12,8 / 510 → 14,0 / 524; acrópole, altar 15,4 / 776 → 16,2 / 894; Erecteion (sul) 10,0 / 508 → 14,7 / 554; Via Sagrada 8,2 / 248 → 12,9 / 397. O corte a 55 u das pessoas paradas novas baixou a vista geral de 1410 para 1205 chamadas.
+- Verificado a olho, pela câmera do jogador: mercado e centro da Ágora, canteiro do Erecteion (o anel do cartão fica livre), sacrifício no altar, Propileus com Atena Hígia, estelas e lamparinas, tambores na muralha norte (câmera de depuração) e a vendedora do teatro.
+- **Não medido:** FPS real (painel em segundo plano), notebook escolar, celular, teclado físico.

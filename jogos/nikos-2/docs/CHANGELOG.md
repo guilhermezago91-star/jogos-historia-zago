@@ -159,3 +159,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Acrópole: voltam os quatro cartões do Nikos 1.0 (subida, Propileus, Erecteion em obras, Atena Prómacos e o Partenon) e a oração a Atena, depois da oferenda a Zeus.
 - Teatro de Dioniso refeito para 415 a.C.: arquibancada de madeira, orquestra de terra batida, altar de Dioniso, skené de madeira com a pintura de Troia em chamas, atores mascarados, aulo, coro, plateia lotada e escada central.
 - A peça "As Troianas" e a conversa com o ator voltam, com o cartão do teatro. A Acrópole continua com acesso só pelos Propileus.
+
+## Acrópole, Teatro e Ágora mais vivos — 02/12/2026 (D-059)
+
+- Acrópole: voltam as lamparinas do Nikos 1.0; novos: estelas com decretos, estátuas votivas e Atena Hígia ao longo da Via Sagrada, tambores de coluna do templo queimado pelos persas na muralha norte, pedreiros no canteiro do Erecteion e um sacrifício no Grande Altar (fogo, sacerdotisa, ovelha, fiéis), visitantes que vão e voltam.
+- Teatro: voltam as lamparinas da skené; novos: oferendas no altar de Dioniso e vendedores de figos secos e de vinho junto das entradas.
+- Ágora: de 118 para 196 pessoas (rodas de conversa diante dos prédios públicos e no meio da praça, leitores dos Epônimos, jurados esperando o sorteio, fregueses e vendedores no chão no mercado, gente atravessando pelas vias principais). As pessoas paradas novas somem a mais de 55 u.
+- Corrigido: passantes da Ágora não cortam mais a quina de estátuas e barracas.

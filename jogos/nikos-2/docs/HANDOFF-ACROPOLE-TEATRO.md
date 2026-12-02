@@ -38,3 +38,12 @@ O jogo abre em `jogos/nikos-2/jogo.html`; a referência é `jogos/nikos/index.ht
 - Ficam para etapas próprias: Academia, Pireu, sons ambientais, ciclo de dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx, otimização global.
 
 Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole (cartões e oração) e Teatro de Dioniso em 415 a.C. com As Troianas | testes em TESTES.md.
+
+## Atualização 02/12/2026 — D-059 (Claude): paridade, enriquecimento e Ágora mais cheia
+
+- **Recuperado do 1.0:** lamparinas (7 na Acrópole, 2 no teatro), só a forma; a luz acesa fica para o dia e noite.
+- **Novo na Acrópole** (`js/mundo/acropole-vida.js`): estelas com decretos e votivas na Via Sagrada, Atena Hígia junto dos Propileus, tambores do templo queimado pelos persas na muralha norte, canteiro do Erecteion com 4 trabalhadores, sacrifício no Grande Altar sem colisor (área ritual livre), 2 visitantes na Via Sagrada.
+- **Novo no teatro** (`js/mundo/teatro-vida.js`): oferendas no altar de Dioniso, 2 vendedores fora da arquibancada.
+- **Ágora** (`js/mundo/agora-multidao.js`, `agora-passantes.js`): 118 → 196 pessoas; pessoas paradas novas somem a mais de 55 u (`f.longe` em `npcs.js`). Passantes não cortam mais quinas de estátuas e barracas.
+- **Testes:** fumaça 233 de 233; acropole-teatro 31 de 31. Custo de desenho e contagem em `TESTES.md`. FPS real, notebook escolar e celular: não testados.
+- **Para aprovação:** ver o fim da D-059 (templo de Dioniso Eleutério e Odeão de Péricles fora da pegada, Brauronion, Calcoteca, Cariátides, procissão animada, luzes à noite, novos cartões).
