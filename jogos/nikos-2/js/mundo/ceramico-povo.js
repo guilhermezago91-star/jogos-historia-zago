@@ -57,6 +57,15 @@ function taverna(scene) {
   TAVERNA.frente = W(0, Dp / 2 + 3.2);
   // ânforas na prateleira do fundo (modelo do pacote de cerâmica)
   const g = new THREE.Group(); g.position.set(x, y0, z); g.rotation.y = rot; scene.add(g); TAVERNA.g = g;
+  const brasa = new THREE.MeshBasicMaterial({ color: 0xffb040 });
+  const ferro = new THREE.MeshLambertMaterial({ color: 0x2a2a2a });
+  for (const lx of [-2, 1.5]) {
+    const chama = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), brasa);
+    chama.position.set(lx, 2.5, 0);
+    const haste = new THREE.Mesh(new THREE.BoxGeometry(.02, .6, .02), ferro);
+    haste.position.set(lx, 2.85, 0);
+    g.add(chama, haste);
+  }
   for (let i = 0; i < 5; i++) colocarPeca(PECA, i % 2 ? 'Amphora_Lidded' : 'Amphora_Tall', g, { x: -3.4 + i * .75, z: -2.6, s: .15, rot: i });
   // fregueses sentados (jogam e discutem; um braço sobe e desce) e a taverneira
   const pessoas = [[1.6, -1.35, 0, { tunic: 0x76764f, beard: true }], [1.6, .15, Math.PI, { tunic: 0x985c44, short: true }], [2.95, 1.6, -Math.PI / 2, { tunic: 0x58627a, beard: true, cap: 0x6a6a64 }],

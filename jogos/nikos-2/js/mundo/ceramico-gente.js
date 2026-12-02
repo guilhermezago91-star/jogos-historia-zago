@@ -12,7 +12,7 @@ import { Batch } from './geometria.js';
 import { carregarGLB, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
-import { cortar } from '../missao/agora-conversas.js';
+import { anfora, cortar } from '../missao/agora-conversas.js';
 import { segNearest } from '../util.js';
 
 const TAM = 9, PORTA = [0, 1], PERTO_OF = 110;                  // maior lado da oficina (u); lado da porta no eixo do modelo (conferido numa prancha); distância em que some
@@ -56,7 +56,7 @@ export function construirCeramicoGente(scene) {
       const x = cx + Math.cos(i * 2.4) * 2, z = cz + Math.sin(i * 2.4) * 2;
       if (!canStand(x, z)) continue;
       colocarPeca('0ad/' + tipo + '.glb', null, scene, { x, y: groundY(x, z), z, s: escala, rot: i * 2.4 }).then(g => {
-        if (g) animais.push({ g, x, z, fase: i * 2.4 });
+        if (g) animais.push({ g, tipo, x, z, origemX: x, origemZ: z, alvoX: x, alvoZ: z, espera: i * .42, fase: i * 2.4 });
       });
     }
   }
@@ -70,7 +70,19 @@ function trabalhadores(scene) {
       const f = criarFigura({ tunic: [0x8a7a62, 0x76764f, 0x985c44, 0x8c6c4e][(i + k) % 4], short: true, beard: k === 0 });
       f.g.position.set(px, groundY(px, pz), pz); f.g.rotation.y = Math.atan2(o.x - px, o.z - pz) + (k ? .6 : -.6); scene.add(f.g); f.x = px; f.z = pz;
       registrarNpc(f); cortar(f);
-      f.tarefa = t => { if (k === 0) { f.arms[1].rotation.x = -1.3 + Math.abs(Math.sin(t * 3.1 + i)) * 1.1; f.arms[0].rotation.x = -.5; } else { f.arms[0].rotation.x = -.9; f.arms[1].rotation.x = -.9 + Math.sin(t * 1.2 + i) * .15; } };
+      if (k === 0) {
+        const martelo = new THREE.Group();
+        const madeira = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, .36, 8), lam(0x78553b));
+        madeira.position.y = -.16;
+        const ferro = new THREE.Mesh(new THREE.BoxGeometry(.26, .115, .11), lam(0x4a4643));
+        ferro.position.y = -.34;
+        martelo.add(madeira, ferro);
+        martelo.position.set(0, -.62, .1);
+        f.arms[1].add(martelo);
+      } else {
+        anfora(f);
+      }
+      f.tarefa = t => { if (k === 0) { f.arms[1].rotation.x = -1.3 + Math.abs(Math.sin(t * 3.1 + i)) * 1.1; f.arms[0].rotation.x = -.5; } else { f.arms[0].rotation.x = -.9; f.arms[1].rotation.x = -2.6 + Math.sin(t * 1.2 + i) * .15; } };
       GENTE.trabalhadores.push(f);
     });
   });
@@ -102,11 +114,29 @@ export function atualizarCeramicoGente(dt) {
   for (const a of animais) {
     a.g.visible = Math.hypot(P.x - a.x, P.z - a.z) < 60;
     if (!a.g.visible) continue;
-    a.fase += dt * .65;
-    const x = a.x + Math.cos(a.fase), z = a.z + Math.sin(a.fase);
-    if (!canStand(x, z)) continue;
-    a.g.position.set(x, groundY(x, z), z);
-    a.g.rotation.y = -a.fase;
+    const vx = a.alvoX - a.x, vz = a.alvoZ - a.z, d = Math.hypot(vx, vz);
+    if (a.espera > 0) a.espera -= dt;
+    else if (d < .18) {
+      const ang = Math.random() * Math.PI * 2;
+      const raio = Math.random() * (a.tipo === 'chicken' ? 2.5 : 4);
+      a.alvoX = a.origemX + Math.cos(ang) * raio;
+      a.alvoZ = a.origemZ + Math.sin(ang) * raio;
+      a.espera = 1 + Math.random() * 4;
+    } else {
+      const passo = Math.min(d, dt * (a.tipo === 'dog' ? 2.2 : a.tipo === 'pig' ? .6 : .7));
+      const x = a.x + vx / d * passo, z = a.z + vz / d * passo;
+      if (canStand(x, z)) {
+        a.x = x; a.z = z;
+        const giro = Math.atan2(vx, vz) - a.g.rotation.y;
+        a.g.rotation.y += Math.atan2(Math.sin(giro), Math.cos(giro)) * Math.min(1, dt * 4);
+      } else { a.alvoX = a.x; a.alvoZ = a.z; }
+    }
+    const anda = a.espera <= 0 && d > .18;
+    a.fase += dt * (anda ? 6 : 2);
+    const oscilacao = Math.sin(a.fase);
+    a.g.position.set(a.x, groundY(a.x, a.z) + (anda ? Math.abs(oscilacao) * .035 : 0), a.z);
+    a.g.rotation.x = anda || a.tipo === 'dog' ? 0 : Math.max(0, oscilacao) * (a.tipo === 'chicken' ? .5 : .12);
+    a.g.rotation.z = anda ? oscilacao * .04 : 0;
   }
   // as oficinas somem a mais de 110 u (de lá, poucos pixels)
   const lista = OFICINAS.lista;

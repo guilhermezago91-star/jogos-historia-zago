@@ -7,6 +7,8 @@ import { carregarEmbutido, colocarPeca } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
+const tecidos = [];
+let chamaPatio;
 const MADEIRA = 0x9c7a58, BARRO = 0xb4643c, PECA = 'gregos/classical-pottery-set.glb';
 export const JANTAR = { g: null, familia: {}, ativo: false, mesa: [5.5, .2], chama: null, brilho: null };
 
@@ -52,9 +54,21 @@ export function detalhesDaCasa(g, CX, CZ) {
   const esteira = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.4), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv), roughness: 1, side: THREE.DoubleSide }));
   esteira.rotation.x = -Math.PI / 2; esteira.rotation.z = .12; esteira.position.set(2.8, .32, 2.7); g.add(esteira);
   for (const x of [-1.1, 1.0]) { caixa(.8, .11, .6, MADEIRA, x, .44 + .0, -2.7); for (const dx of [-.25, .25]) caixa(.1, .37, .12, MADEIRA, x + dx, .22, -2.7); }
+  add(new THREE.CylinderGeometry(.24, .27, .09, 14), BARRO, 2.2, .38, -1);
+  chamaPatio = add(new THREE.SphereGeometry(.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffbe65 }), 2.2, .52, -1);
+  const reflexo = new THREE.Sprite(new THREE.SpriteMaterial({ map: brilho(), depthWrite: false, transparent: true, opacity: .55 }));
+  reflexo.position.copy(chamaPatio.position);
+  reflexo.scale.set(.6, .6, 1);
+  g.add(reflexo);
   for (let i = 0; i < 2; i++) {
-    const tecido = add(new THREE.PlaneGeometry(.8, 1.1), new THREE.MeshStandardMaterial({ color: i ? 0x995747 : 0xcbb48a, side: THREE.DoubleSide }), -1.45 + i * .85, 2.04, 1.5);
-    tecido.rotation.y = .05 * (i + 1);
+    const tecido = add(new THREE.PlaneGeometry(i ? .73 : .83, i ? 1.08 : 1.18, 14, 8), new THREE.MeshStandardMaterial({ color: i ? 0x995747 : 0xcbb48a, side: THREE.DoubleSide }), -1.45 + i * .85, 2.04, 1.5);
+    const v = tecido.geometry.attributes.position;
+    for (let j = 0; j < v.count; j++) {
+      const queda = .52 - v.getY(j);
+      v.setZ(j, Math.sin(v.getX(j) * 24) * .055 * Math.max(0, queda));
+    }
+    tecido.geometry.computeVertexNormals();
+    tecidos.push(tecido);
   }
   caixa(1.8, .045, .045, -1, 2.61, 1.5, MADEIRA);  // varal
   for (let i = 0; i < 3; i++) {
@@ -115,6 +129,11 @@ export function ligarJantar(sim) {
   for (const k in JANTAR.familia) { JANTAR.familia[k].g.visible = sim; JANTAR.familia[k].gesture = 0; }
   JANTAR.chama.visible = JANTAR.brilho.visible = sim;
 }
+export function atualizarDecoracaoCasa(t) {
+  tecidos.forEach((tecido, i) => { tecido.rotation.z = Math.sin(t * 1.5 + i) * .022; });
+  if (chamaPatio) chamaPatio.scale.setScalar(1 + .12 * Math.sin(t * 11));
+}
+
 export function atualizarJantar(dt, t) {
   if (!JANTAR.ativo) return;
   for (const k in JANTAR.familia) JANTAR.familia[k].anim(dt, 0);

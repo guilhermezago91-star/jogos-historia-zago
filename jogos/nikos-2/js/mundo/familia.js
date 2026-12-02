@@ -53,6 +53,12 @@ export function construirFamilia(g, CX, CZ) {
   B.parte(new THREE.ConeGeometry(.07, .12, 10).rotateX(Math.PI), 0xb4643c, 3.1, .27, -2.0);   // pião
   g.add(B.mesh());
   addCirc(CX - 7, CZ - 2.6, .45, 'banco'); addCirc(CX + 4.6, CZ + 5, .6, 'mo');
+  const fio = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-6.78, 1.87, -2.35),
+    new THREE.Vector3(-6.6, 1.42, -2.34),
+    new THREE.Vector3(-6.55, .88, -2.3)
+  ]);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(fio, 14, .009, 4, false), lam(0xe9e1c9)));
   const fuso = new THREE.Mesh(new THREE.BoxGeometry(.025, .35, .025), lam(MADEIRA)); fuso.position.set(-6.55, .8, -2.3); g.add(fuso);
   const verticilo = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .04, 12), lam(0xb4643c)); verticilo.position.set(-6.55, .7, -2.3); g.add(verticilo);
 

@@ -37,7 +37,7 @@ import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico
 import { construirPnyx } from './mundo/pnyx.js';
 import { construirPnyxPovo, atualizarPnyxPovo } from './mundo/pnyx-povo.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
-import { atualizarJantar } from './mundo/casa-detalhes.js';
+import { atualizarDecoracaoCasa, atualizarJantar } from './mundo/casa-detalhes.js';
 import { ligarCeramico } from './missao/ceramico-atividades.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
@@ -71,6 +71,7 @@ function atualizar(dt, t) {
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
   atualizarPnyxPovo(dt);
+  atualizarDecoracaoCasa(t);
   atualizarJantar(dt, t);
   atualizarCamera(camera, dt);
   const alvo = atualizarMissao(t);

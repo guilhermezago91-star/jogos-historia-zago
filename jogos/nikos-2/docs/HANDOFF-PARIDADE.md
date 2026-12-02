@@ -19,3 +19,10 @@ O protótipo atual abre em `jogos/nikos-2/jogo.html`. A referência original est
 Biga decorativa, movimento do varal, brilho da lamparina do pátio, distribuição completa de oliveiras, loureiros e mato, e oclusão das copas. Os animais recuperados usam deslocamento simples. Armazéns, santuários em escala urbana e sons ambientais ficam para etapas próprias. O roteiro não fixa qual região vem depois.
 
 Linha para o diário: 01/12/2026 | Codex | Nikos 2.0 | D-054 a D-056, paridade nas regiões já migradas e passagem na branch nikos-2-paridade | 233/233 no Chrome.
+
+## Terceira rodada — lote concluído
+
+- Casa: varal com tecido ondulado e movimento, lamparina com brilho no pátio e fio de lã na roca e no fuso.
+- Cerâmico: lamparinas da taverna, martelo do ferreiro, ânfora do oleiro e deslocamento com pausas e gestos dos animais.
+- Próximas pendências: biga, distribuição completa da vegetação, oclusão das copas e eventual expansão do inventário da Ágora. A Pnyx está fora desta rodada.
+
