@@ -519,3 +519,11 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta, 13
 - `tests/fumaca.js`: **233 de 233**.
 - Verificado pela câmera e por vista de depuração: os quatro quadros e os escudos no Pórtico Pintado; Grande Dreno e estelas do Bouleutério; altar de Afrodite e plátano junto ao Erídano. Câmera com Nikos de costas para um plátano: antes (copa baixa) metade da tela verde; depois (copa alta) só o tronco, como uma coluna. Os horoi e as estelas da Estoa Real não foram olhados de perto.
 - **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.
+
+## Ágora: Strategeion (D-060, 02/12/2026)
+
+Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta, 1366 × 768).
+- `tests/fumaca.js`: contagens atualizadas para 53 cartões e 55 lugares gravados (antes 52 e 54). Resultado: **233 de 233**.
+- `tests/acropole-teatro.js`: **31 de 31**.
+- Verificado pela câmera de depuração: prédio, alpendre, porta, estela, os dois generais e o anel do cartão. Ponto do cartão em chão livre, sem outro cartão ou conversa a menos de 10 u.
+- **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.

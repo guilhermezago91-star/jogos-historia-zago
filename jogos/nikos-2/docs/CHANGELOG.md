@@ -173,3 +173,4 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Acrópole, cartão do Erecteion: as cariátides aparecem como previstas, ainda não colocadas.
 - Ágora, mercado: livros, perfumes, tecidos e sandálias, barbearia, sapataria, fiscal dos pesos e medidas, jovens desenhando o mapa da Sicília e um adivinho. O meio da praça ficou livre (as duas rodas do centro foram para os setores).
 - Ágora, marcos (etapa 3): quadros de Énoe, Amazonas e Troia e escudos de Esfactéria no Pórtico Pintado; o quadro de Maratona, que estava escondido atrás da parede, agora aparece; altar de Afrodite Urânia; dois marcos de limite; estelas diante da Estoa Real e do Bouleutério; lajes do Grande Dreno; três plátanos.
+- Ágora: Strategeion, a sede dos dez generais, a sudoeste da Tólos, com dois generais na porta e cartão novo (53 cartões).

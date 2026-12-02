@@ -31,7 +31,7 @@ const gente = (scene, o, [x, z], olhar, gesto = 0, extra) => {
 const pedra = new THREE.MeshLambertMaterial({ color: 0xbfb7a3 });
 
 export function construirPovoAgora(scene) {
-  vendedores(scene); cambista(scene); moeda(scene); socrates(scene); sofista(scene); senhor(scene); citas(scene); prisao();
+  vendedores(scene); cambista(scene); moeda(scene); socrates(scene); sofista(scene); senhor(scene); citas(scene); prisao(); strategeion(scene);
 }
 
 /* ---------- vendedores de azeite e de vinho, atrás das barracas novas (os de vasos, pão, peixe e figos são de hermes.js) ---------- */
@@ -130,6 +130,14 @@ function citas(scene) {
   const corda = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, p0.distanceTo(p1), 6), new THREE.MeshStandardMaterial({ color: 0xb6402e }));
   corda.position.copy(p0).lerp(p1, .5); corda.lookAt(p1); corda.rotateX(Math.PI / 2); scene.add(corda);
   PONTOS_POVO.corda = { p: [a[0] + 2.6, (a[1] + b[1]) / 2], foco: [a[0], (a[1] + b[1]) / 2, 1.3], r: 2.8 };
+}
+
+/* ---------- Strategeion: dois generais conversando diante do alpendre (o cartão fica diante da porta) ---------- */
+function strategeion(scene) {
+  const E = AGORA.entradas.strategeion, [g1, g2] = E.generais;
+  gente(scene, { tunic: 0xe4dac4, himation: 0x9e2f25, beard: true, hair: 0x8a8478 }, g1, g2, 1);
+  gente(scene, { tunic: 0xcfc0a0, himation: 0x58627a, beard: true }, g2, g1, 0);
+  PONTOS_POVO.strategeion = { p: E.fora, foco: [AGORA.predios.strategeion.x, AGORA.predios.strategeion.z, 2], r: 2.4 };
 }
 
 function prisao() { PONTOS_POVO.prisao = { p: PRISAO_CARTAO, foco: [AGORA.predios.prisao.x, AGORA.predios.prisao.z, 1.8], r: 2.4 }; }

@@ -52,3 +52,7 @@ Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole
 
 - Feito: notas históricas nos cartões (Conselho novo, tribunal, Casa da Moeda, pedrinhas e discos, plaquinha com Α–Κ, cariátides ainda não colocadas) e setores novos do mercado da Ágora (ver D-060).
 - Próximas etapas aprovadas na avaliação, ainda não iniciadas: 3) marcos da Ágora; 4) Teatro: forma de templo na pegada `dionysus` da Planta C (90; 141), Odeão reduzido (~14 × 14 u, a leste do teatro, x 105–122, z 115–132, área livre medida) e cartões; 5) Acrópole: Brauronion reduzido (~12 × 8 u, ao sul das estelas, x 32–51, z 84–100) e cartões. Adiados: lamparinas acesas, procissão, som, Adônias, Leokorion.
+
+## Atualização 02/12/2026 — D-060: Strategeion
+
+- A pedido do professor, o Strategeion entrou a sudoeste da Tólos (−82; −4), com cartão e dois generais (`agora-predios.js`, `agora-povo.js`, `agora-textos.js`). Deixa de ser pendência.
