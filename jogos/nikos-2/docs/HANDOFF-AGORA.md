@@ -1,5 +1,7 @@
 # Passagem: migração da Ágora (Nikos 2.0, Fase 6.1)
 
+**Atualização de 02/12/2026:** a seção 4 retrata a primeira migração. Atividades, compras, passantes, pintura de Maratona, Casa da Moeda e prisão foram entregues. O estado consolidado está em [PARIDADE-AGORA.md](PARIDADE-AGORA.md) e nas D-043 a D-046 e D-060. A paridade visual do Hefesteion segue pendente.
+
 Autor e data: Claude Code (Sonnet 5.5), 2026-11-30
 Destinatário: próximo agente que trabalhar no Nikos 2.0 (protótipo modular)
 Tarefa: migrar a Ágora do jogo original para a arquitetura modular, nos lugares da Planta C v1.3

@@ -2,6 +2,7 @@
 // Mesma mecânica dos cartões da Ágora: PONTOS_ACRO é lido por agora-lugares.js; a ação do cartão da Prómacos vira o botão principal.
 // A oração só aparece depois da oferenda a Zeus (como no original: S.zeus && !S.athena). Textos copiados do original (acropole-textos.js).
 import { LOC } from '../mundo/planta.js';
+import { ALTAR } from '../mundo/acropole.js';
 import { CARTOES_TXT } from './agora-textos.js';
 import { ACROPOLE_TXT } from './acropole-textos.js';
 import { ACOES } from './agora-atividades.js';
@@ -19,6 +20,9 @@ export function ligarAcropole() {
   PONTOS_ACRO.propileus = { p: [20.7, 80.4], foco: [pr.x - 4.5, pr.z, 5], r: 3, regiao: 'Acrópole' };            // no pátio, diante da fachada
   PONTOS_ACRO.erecteion = { p: [er.x - 1, er.z + 8], foco: [er.x, er.z, 3], r: 3, regiao: 'Acrópole' };          // ao sul do canteiro de obras
   PONTOS_ACRO.atena = { p: [pm.x - 3.4, pm.z + 3.6], foco: [pm.x, pm.z, 3.5], r: 3.2, regiao: 'Acrópole' };      // diante da estátua, no caminho da Procissão
+  PONTOS_ACRO.estelas = { p: [42, 80], foco: [38.6, 81.8, 1.2], r: 2.2, regiao: 'Acrópole' };
+  PONTOS_ACRO.sacrificios = { p: [88, 70.5], foco: [ALTAR.x + 2.4, ALTAR.z, 1.5], r: 2.2, regiao: 'Acrópole' };
+  PONTOS_ACRO.construcao_erecteion = { p: [er.x - 10, er.z + 12], foco: [er.x - 8.5, er.z + 6.9, 1.2], r: 2.2, regiao: 'Acrópole' };
   ACOES.atena = () => feito('zeus') && !feito('atena') ? { l: 'Rezar a Atena', f: rezar } : null;
 }
 

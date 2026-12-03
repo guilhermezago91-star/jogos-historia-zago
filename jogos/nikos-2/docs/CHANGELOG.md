@@ -180,3 +180,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - A migração D-046 (commit `a3d6030`) fixou a oficina em (-86, -24), atrás do Bouleutério. O protótipo volta a situá-la na praça das Oficinas, 4,2 unidades a oeste e 9,8 ao norte da referência `workshops` da Planta C v1.6.
 - O prédio e os deslocamentos da oficina foram ajustados à faixa noroeste da praça. Bigorna, forja, ferreiro, aprendiz, colisores e ponto da atividade usam a mesma origem. Os textos da interação situam a oficina no Cerâmico.
+
+## D-060, etapa 5 — Acrópole (02/12/2026)
+
+- Recinto reduzido do Brauronion ao sul das estelas, com pátio caminhável e pórtico, sobre a Planta C v1.6.
+- Três cartões da Acrópole ligados ao sistema de leitura e descobertas: Estelas, Sacrifícios e Construção do Erecteion. O protótipo passa de 56 para 59 cartões.

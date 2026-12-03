@@ -9,7 +9,7 @@ Legenda: **igual** = recuperado como no original · **adaptado** = recuperado co
 |---|---|---|
 | Pórticos de Zeus e Pintado (0 A.D. sobre o procedural) e mais Real e Sul na Planta C | `agora.js`, modelo `stoa` do 0 A.D. nos quatro lotes | igual (modelo) |
 | Pintura da batalha de Maratona (canvas) | `agora-ornatos.js` | igual |
-| Templo de Hefesto: colunas, frontões, friso dórico, meandro, estátuas e acrotérios, anéis nas colunas, portas | `agora.js` + `agora-ornatos.js` | igual |
+| Templo de Hefesto: colunas, frontões, friso dórico, meandro, estátuas e acrotérios, anéis nas colunas, portas | `agora.js` + `agora-ornatos.js` | **paridade visual parcial** (ver nota de 02/12) |
 | Bouleutério (arquibancadas, tribuna, mesa do escriba, Conselho) | `agora.js` | igual (30 conselheiros → 12; D-039, ver abaixo) |
 | Tólos (parede com porta, mesa, pães, azeitonas, vasos, pesos e medidas, balança, camas, taças kylix) | `agora.js` + `agora-extras.js` | igual (taças procedurais, não o GLB) |
 | Heliaia (pátio, bancos, tribunas, cadeira, relógio de água, urnas, klerotério) | `agora.js` + `agora-atividades.js` | igual |
@@ -24,7 +24,7 @@ Legenda: **igual** = recuperado como no original · **adaptado** = recuperado co
 | Casa da Moeda (forja, bigorna, moedas); prisão (grade, bancos) | `agora-predios.js` | igual; **posições provisórias** (sem lote na Planta C) |
 | Barracas com toldo de pano, franja, mercadoria; caixotes e sacos; edifício `market` do 0 A.D. | `mercado.js`, `agora-predios.js`, `agora-extras.js` | igual (azeite e vinho: formas simples) |
 | Mesa do cambista com moedas e cofre | `agora-predios.js` | igual |
-| Oficina do armeiro (0 A.D.), bigorna, forja, fogo | `agora-extras.js` | igual |
+| Oficina do armeiro (0 A.D.), bigorna, forja, fogo | `agora-extras.js` | recuperada e recolocada no Cerâmico em `11787e8` |
 | Braseiros nas portas da Tólos e da Heliaia | `agora-predios.js` | adaptado (procedurais; o original usava `brazier.glb`) |
 | Bancos de mármore diante do Pórtico Pintado | `agora-extras.js` | igual |
 | Pedras irregulares na praça | `agora-extras.js` | adaptado (260 em chão livre; o original, 320 espalhadas) |
@@ -73,3 +73,7 @@ Assembleia, bema e a votação da guerra (Pnyx: **feito na Pnyx I, D-053**); tea
 
 ## Desempenho e testes
 `tests/fumaca.js`: 168 de 168 (1366 × 768, painel do navegador). Chamadas de desenho (`tests/custo.js`, painel oculto, não é FPS): centro olhando o mercado 340, Bouleutério 265, Tólos 303, vista geral 456 (antes da ágora completa: 150, 200, 250, 240). **FPS real em notebook escolar, teclado físico e celular não foram medidos.**
+
+## Atualização — Hefesteion (02/12/2026)
+
+A comparação por código e capturas WebGL confirmou as 34 colunas, os frisos dórico e de meandro, os anéis pintados, as duas portas decorativas e os seis acrotérios. A implantação e as proporções seguem a Planta C, com fustes mais baixos e embasamento mais exposto. Permanecem pendentes o fundo azul dos frontões, as texturas de mármore, pedra, reboco e telhas e os detalhes escultóricos simplificados ou omitidos. A D-060 etapa 5 só registra essa diferença.

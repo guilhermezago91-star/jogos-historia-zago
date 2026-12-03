@@ -1,6 +1,6 @@
 # Nikos 2.0 — roteiro
 
-Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026 (depois da Fase 5).
+Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado consolidado em 02/12/2026 na branch `nikos-2-paridade`.
 
 | Fase | Trabalho | Situação |
 |---|---|---|
@@ -9,7 +9,7 @@ Baseado na seção 12 da [auditoria](AUDITORIA-FASE-01.md). Estado em 30/11/2026
 | 3 | Modularização: estado, controles, câmera, loop, colisões, Planta C, interação, diálogos, motor de missão (`jogo.html` + `js/`) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada (ver [ARQUITETURA.md](ARQUITETURA.md)) |
 | 4 | Casa de Nikos e missão de Héstia como ambiente-piloto | **Concluída junto com a Fase 3** (missão jogável do começo ao fim; testes em TESTES.md) |
 | 5 | Capítulo 1 completo no protótipo: Atena, Hermes, fim do capítulo, Livro dos Deuses (motor de missões, diálogos e salvamento já separados na Fase 3) | **Concluída** em 30/11/2026, branch `nikos-2-modular`, não publicada |
-| 6 | Migrar as demais regiões, uma por vez | **Em andamento:** 6.2 Cerâmico **fechado** em 01/12/2026 (D-032 a D-052, [HANDOFF-CERAMICO.md](HANDOFF-CERAMICO.md)) e 6.1 Ágora (D-038, D-039) migrados, não publicados; as demais regiões esperam o "pode" do professor |
+| 6 | Migrar as demais regiões, uma por vez | **Em andamento:** Ágora funcional, Cerâmico fechado, Pnyx I, Acrópole e Teatro jogáveis. Pacote D-060 entregue até a etapa 5. Demais regiões aguardam autorização |
 | 7 | Otimizar assets; importações seletivas do 0 A.D. (candidatos na seção 7 da auditoria) | Não iniciada |
 | 8 | Testes reais em celular e notebook escolar, FPS, memória | Não iniciada |
 | 9 | Publicar a 2.0 preservando a estável | Não iniciada |
@@ -27,7 +27,7 @@ O capítulo 1 inteiro joga no protótipo: Héstia, Atena (Acrópole, interior do
 ## Próxima etapa
 
 1. Validar o capítulo 1 com o professor em aba visível (FPS real, notebook escolar), inclusive a nota nova sobre as hermas (D-027) e o "Mostrar o caminho" (NIK-017).
-2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); **Fase 6.1, Ágora — feita (D-038, D-039; passagem em [HANDOFF-AGORA.md](HANDOFF-AGORA.md)).** Cartões e conversas da Ágora (Fase 6.3) — feitos (D-040; [INVENTARIO-AGORA.md](INVENTARIO-AGORA.md)). Pendente da Ágora: atividades e minijogos, compras, passantes, pintura de Maratona, Casa da Moeda e prisão (seção 4 do HANDOFF-AGORA).
+2. ~~Família dentro da casa e NPCs com GLB (Quaternius)~~ — feito (D-030). ~~Vozes~~ — feito (D-031). Fase 6.2, Cerâmico — feita (D-032); Dípilo com pátio e Planta C v1.3 — feito (D-033); **Fase 6.1, Ágora — feita (D-038, D-039; passagem em [HANDOFF-AGORA.md](HANDOFF-AGORA.md)).** Cartões e conversas da Ágora (Fase 6.3) — feitos (D-040; [INVENTARIO-AGORA.md](INVENTARIO-AGORA.md)). Atividades, compras, passantes, pintura de Maratona, Casa da Moeda e prisão já foram migrados (D-043 a D-046 e D-060). A paridade visual do Hefesteion continua pendente.
 3. Controle por toque para celular.
 4. Fase 6.4, **Pnyx I — feita** (D-053; passagem em [HANDOFF-PNYX.md](HANDOFF-PNYX.md)): assembleia da Sicília, debates do trigo e da ponte, jantar e Zeus ligados. Depois, Fase 6: demais regiões, uma por vez, cada uma com seu módulo em `mundo/` e teste no `tests/`.
 
@@ -41,4 +41,4 @@ Novas missões, novas divindades (3 de 15 implementadas), reconstrução de Aten
 
 ## Acrópole e Teatro de Dioniso — feitos (02/12/2026)
 
-D-057 e D-058; passagem em [HANDOFF-ACROPOLE-TEATRO.md](HANDOFF-ACROPOLE-TEATRO.md). Próximas regiões (Academia, Pireu), sons ambientais, dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx e otimização global continuam para etapas próprias.
+D-057 a D-060, incluindo o Brauronion e os cartões da etapa 5; passagem em [HANDOFF-ACROPOLE-TEATRO.md](HANDOFF-ACROPOLE-TEATRO.md). Próximas regiões (Academia, Pireu), sons ambientais, dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx e otimização global continuam para etapas próprias.

@@ -20,5 +20,20 @@ export const ACROPOLE_TXT = {
     "t": "Atena Prómacos e o Partenon",
     "sub": "Estátuas da deusa protetora",
     "txt": "<p>Esta estátua gigante de bronze, com uns <b>9 metros</b>, é a <b>Atena Prómacos</b> (\"a que luta na frente\"), feita pelo escultor <b>Fídias</b>. Dizem que os marinheiros viam do mar o brilho da ponta da lança dela.</p><p>Atrás está o <b>Partenon</b>. Nos frontões, os triângulos do telhado, há estátuas de deuses pintadas em cores vivas. Lá dentro fica outra estátua de Atena, feita por Fídias de <b>ouro e marfim</b>, com mais de 11 metros.</p><p class=\"hoje\">A Acrópole seria o centro religioso da cidade, como uma <b>catedral</b> num morro. E o Partenon também guardava o <b>tesouro</b> de Atenas, como um Banco Central.</p>"
+  },
+  estelas: {
+    t: 'Estelas',
+    sub: 'Decisões gravadas em pedra',
+    txt: '<p>Estas placas de pedra são <b>estelas</b>. Algumas traziam decisões da cidade gravadas em letras gregas, alinhadas como as casas de um tabuleiro. A fórmula «o povo decidiu» anunciava que o texto registrava uma decisão pública.</p><p>Ao sul das estelas, o jogo representa o <b>Brauronion</b>, um recinto dedicado a Ártemis Braurônia, protetora das crianças e das mulheres no parto. O pátio e o pórtico são uma reconstrução reduzida e interpretativa.</p>'
+  },
+  sacrificios: {
+    t: 'Sacrifícios',
+    sub: 'Oferendas no Grande Altar',
+    txt: '<p>Observe o <b>altar ao ar livre</b>, a sacerdotisa, o cesto e a ovelha. Os atenienses traziam oferendas a Atena como parte de cerimônias públicas. O altar era o lugar do rito, diante de quem participava da cerimônia.</p>'
+  },
+  construcao_erecteion: {
+    t: 'Construção do Erecteion',
+    sub: 'O trabalho no canteiro',
+    txt: '<p>Veja os <b>pedreiros</b> trabalhando os blocos, o carregador e o supervisor com a tábua. As contas da obra que sobreviveram são de alguns anos depois de 415 a.C. Elas registram cidadãos, metecos e pessoas escravizadas trabalhando na construção.</p>'
   }
 };

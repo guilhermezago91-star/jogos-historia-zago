@@ -39,8 +39,25 @@ export async function rodar() {
       while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; const x = X0 + u * S, z = Z0 + v * S; st[I(u, v)] = C.canStand(x, z) && livre(x, z) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; } return st; };
     const alto = (st) => { let n = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (st[I(i, j)] === 1 && Hg(X0 + i * S, Z0 + j * S) > 15) n++; return n; };
     const com = bfs(() => true), sem = bfs(longe), chega = (st, x, z) => st[I(Math.round((x - X0) / S), Math.round((z - Z0) / S))] === 1;
-    ok('Acesso: a pé, da Ágora chega-se ao alto da Acrópole, ao Partenon e ao teatro', alto(com) > 4000 && chega(com, ...ACROPOLE.porta) && chega(com, TEATRO.cx, TEATRO.oz + 2) && chega(com, ac[3].x, ac[3].z), [alto(com)]);
+    ok('Acesso: a pé, da Ágora chega-se ao alto da Acrópole, ao Partenon e ao teatro', alto(com) > 4000 && chega(com, ...ACROPOLE.porta) && chega(com, TEATRO.cx, TEATRO.oz + 2) && chega(com, ac[3].x, ac[3].z) && ['estelas', 'sacrificios', 'construcao_erecteion'].every(id => CARTOES.some(c => c.id === id && chega(com, c.x, c.z))), [alto(com)]);
     ok('Acesso: sem a rampa dos Propileus nenhuma célula do alto da Acrópole é alcançável (escarpas e muralha bloqueiam; o teatro não dá acesso)', alto(sem) === 0 && !chega(sem, ...ACROPOLE.porta) && chega(sem, TEATRO.cx, TEATRO.oz + 2), [alto(sem)]); }
+
+  // ---------- D-060, etapa 5 ----------
+  { const ids = ['estelas', 'sacrificios', 'construcao_erecteion'];
+    const novos = ids.map(id => CARTOES.find(c => c.id === id));
+    ok('D-060: três cartões novos da Acrópole em chão livre, sem sobrepor outros anéis',
+      novos.every(c => c && c.regiao === 'Acrópole' && C.canStand(c.x, c.z) &&
+        CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r)));
+    ok('D-060: Brauronion tem entrada caminhável, pátio e muros sólidos',
+      C.canStand(42, 86) && C.canStand(42, 90) &&
+      C.solidHit(38, 87, .1)?.tag === 'brauronion' &&
+      C.solidHit(42, 95, .1)?.tag === 'brauronion');
+    for (const c of novos.filter(Boolean)) {
+      em(c.x, c.z); N().interagir(); await sleep(5);
+      ok('D-060: abre e registra ' + c.id, !$('dlg').hidden && Dsc.lido(c.id));
+      fecharTudo(); await sleep(5); N().simular(3);
+    }
+  }
 
   // ---------- Teatro: arquitetura, relevo e colisões ----------
   const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;

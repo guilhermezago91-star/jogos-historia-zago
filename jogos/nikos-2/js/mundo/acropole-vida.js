@@ -9,7 +9,7 @@
 //   - dois visitantes que vão e voltam pela Via Sagrada, dos Propileus ao altar.
 // Tudo é caixa, cilindro e figura do jogo; a ovelha é o sheep.glb do 0 A.D. que o Nikos 1.0 já usa (../nikos/modelos, D-004).
 import { D as PLANTA, LOC, Hg } from './planta.js';
-import { addCirc, groundY } from './colisao.js';
+import { addCirc, addOBB, groundY, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { fundirMalhas, colocarPeca } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
@@ -99,6 +99,45 @@ export function construirVidaAcropole(scene) {
   canteiroErecteion(scene, Y);
   sacrificio(scene, Y);
   visitantes(scene);
+  construirBrauronion(scene, Y);
+}
+
+// D-060, etapa 5. Recinto reduzido de Ártemis Braurônia ao sul das estelas.
+// Pátio e pórtico são uma interpretação para o jogo, dentro da área aprovada.
+function construirBrauronion(scene, y) {
+  const B = new Batch(), R = new Batch();
+  const x = 42, z = 91, w = 12, d = 8, t = .46;
+  const norte = z - d / 2 + t / 2, sul = z + d / 2 - t / 2;
+  const muro = (cx, cz, largura, profundidade, h) => {
+    B.box(cx, y - .04, cz, largura, h, profundidade, 0, PEDRA);
+    addOBB(cx, cz, largura / 2, profundidade / 2, 0, 'brauronion');
+  };
+  muro(x, sul, w, t, 2.7);
+  for (const lado of [-1, 1]) {
+    muro(x + lado * (w / 2 - t / 2), z, t, d - 2 * t, 1.55);
+    muro(x + lado * 3.75, norte, 4.5, t, 1.1); // vão central aberto de 3 u
+  }
+
+  // Piso rente à rocha e pórtico encostado no fundo do recinto.
+  B.box(x, y - .03, z, w - 2 * t, .065, d - 2 * t, 0, 0xcbbd9e);
+  for (const dx of [-4.5, -1.5, 1.5, 4.5]) {
+    const frente = z + 1.65;
+    B.parte(new THREE.CylinderGeometry(.15, .2, 2.15, 10), MARMORE, x + dx, y + 1.11, frente);
+    B.box(x + dx, y + 2.14, frente, .43, .16, .43, 0, MARMORE);
+    addCirc(x + dx, frente, .21, 'brauronion-coluna');
+  }
+  B.box(x, y + 2.28, z + 1.65, 11.1, .22, .35, 0, MADEIRA);
+  R.parte(new THREE.BoxGeometry(11.4, .17, 2.45), 0xa65436, x, y + 2.61, z + 2.7, { rx: -.15 });
+
+  // Pequena base votiva no pátio, deixando livre a passagem desde a entrada.
+  B.box(x - 3.25, y + .035, z - .15, 1.05, .72, .8, 0, MARMORE);
+  B.box(x - 3.25, y + .755, z - .15, 1.2, .13, .94, 0, PEDRA);
+  addOBB(x - 3.25, z - .15, .6, .47, 0, 'brauronion-base');
+  const recinto = B.mesh(), cobertura = R.mesh();
+  recinto.name = 'Brauronion';
+  cobertura.name = 'Pórtico do Brauronion';
+  scene.add(recinto, cobertura);
+  OCLUSORES.push(recinto, cobertura);
 }
 
 /* ---------- canteiro do Erecteion: dois pedreiros, um carregador e o supervisor com a tábua ---------- */

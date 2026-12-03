@@ -542,3 +542,10 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - O teste focado confirmou uma única instância do modelo e um cartão, com os três colisores (edifício, bigorna e forja) no novo local. O teste amostrou as vias das Oficinas e do bairro oeste, percorreu o acesso até o cartão com o motor de colisões e verificou a posição dos dois artesãos.
 - Com Enter e botões do diálogo, o teste montou as seis peças, respondeu à questão do preço, chegou ao desfecho sobre a frota, fechou a atividade e confirmou o retorno ao passeio e o registro da descoberta. Inspeção visual das capturas antes, depois e durante a atividade também concluída.
 - Suíte de fumaça do protótipo com renderização ativa durante o teste: 234 de 234 passaram, sem falhas nem exceções JavaScript registradas pela suíte.
+
+## Acrópole: Brauronion e três cartões (D-060, etapa 5, 02/12/2026)
+
+- Chrome headless com Playwright, WebGL por SwiftShader e viewport de 1366 × 768. Inspeção de quatro capturas: recinto, Estelas, Sacrifícios e Construção do Erecteion.
+- `tests/acropole-teatro.js`: **36 de 36**. Conferidos acesso a pé desde a Ágora, entrada e pátio caminháveis, colisão dos muros do Brauronion, ausência de sobreposição dos anéis, abertura e leitura dos três cartões. O acesso à Acrópole continua restrito aos Propileus, e os testes do Teatro seguem passando.
+- `tests/fumaca.js`: **233 de 234** na etapa 5 e **233 de 234** na base `11787e8`, sem erros de JavaScript e com a mesma única falha no encerramento da oficina de cerâmica. As duas execuções comparáveis usaram simulação sem desenho contínuo. A etapa 5 também deu 233 de 234 na rodada com desenho ativo. A falha existente não foi corrigida neste escopo.
+- `git diff --check` passou. Planta C v1.6 e jogo estável sem alterações.

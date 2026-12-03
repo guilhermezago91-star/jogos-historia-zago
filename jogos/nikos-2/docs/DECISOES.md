@@ -373,3 +373,10 @@ Novo módulo `js/mundo/agora-marcos.js` (`construirMarcos`, chamado em `main.js`
 - **Odeão de Péricles reduzido** (14 × 14 u, centro (113; 122)), na área livre a leste do teatro medida na avaliação, fora de qualquer pegada (Planta C intacta): sala quadrada, telhado em pirâmide com lanternim, pórtico de seis colunas voltado para o teatro, porta escura (só por fora). O prédio real era bem maior; o cartão diz isso.
 - **Três cartões** (região Acrópole, como os do teatro): "Teatro e religião" (diante do templo; Pausânias 1.20.3), "Odeão de Péricles" (diante do pórtico; concursos de música e proágon; Plutarco, *Péricles* 13, fonte tardia; Pausânias 1.20.4) e "Vendedores do teatro" (perto da vendedora de figos; só Filócoro em Ateneu 11.464f e Aristóteles, *Ética a Nicômaco* 1175b). Telhados nos `OCLUSORES`.
 - Ponto do cartão dos vendedores a 3,8 u da vendedora (o teste do D-059 pede que nenhuma pessoa nova fique a menos de 1,2 u do anel).
+
+### D-060, etapa 5 — Acrópole (02/12/2026)
+
+- Autorizada pelo professor após a pausa ao fim da etapa do Teatro. Base de retomada `11787e8`.
+- Brauronion: recinto caminhável de Ártemis Braurônia, reduzido a 12 × 8 u, centro (42; 91), ao sul das estelas. Entrada ao norte, pátio, pequena base votiva e pórtico ao sul. Forma e escala são escolhas de representação do jogo. O [Museu da Acrópole](https://www.theacropolismuseum.gr/en/5o-century-bc-end-antiquity/sanctuary-artemis-brauronia-brauronion) registra o recinto e a stoa na configuração final do santuário. A geometria do jogo não pretende reconstruir essa configuração nem datá-la em 415 a.C.
+- Cartões da Acrópole: **Estelas**, **Sacrifícios** e **Construção do Erecteion**. O cartão das estelas também apresenta o recinto vizinho. O texto do canteiro distingue as contas sobreviventes da data do jogo (IG I³ 474–479, referência da D-059).
+- A Planta C v1.6, o acesso pelos Propileus, a Via Sagrada e a área ritual mantêm as condições anteriores. O pátio fica aberto para circulação. As colisões correspondem aos muros, às colunas e à base votiva.

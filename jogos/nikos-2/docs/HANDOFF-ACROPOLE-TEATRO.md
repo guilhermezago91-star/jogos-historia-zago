@@ -61,3 +61,9 @@ Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole
 
 - Feito: templo antigo de Dioniso na pegada `dionysus`, Odeão reduzido a leste do teatro, cartões `templo_dioniso`, `odeao` e `vendedores_teatro` (`js/mundo/teatro-santuario.js`, `teatro-textos.js`, `teatro-atividades.js`).
 - Parada combinada com o professor depois desta etapa. Próxima, se ele aprovar: 5) Acrópole (Brauronion reduzido ~12 × 8 u em x 32–51, z 84–100, e cartões "Estelas", "Sacrifícios" e "Construção do Erecteion"). Adiados: lamparinas acesas, procissão, som, Adônias, Leokorion.
+
+## Atualização 02/12/2026 — D-060, etapa 5: Acrópole
+
+- O professor autorizou a retomada desta etapa. Concluídos o Brauronion reduzido (12 × 8 u, centro em 42; 91, entrada ao norte) e os cartões Estelas, Sacrifícios e Construção do Erecteion. A Planta C v1.6 e as rotas anteriores foram preservadas.
+- O recinto fica em `js/mundo/acropole-vida.js`. Textos e pontos ficam em `js/missao/acropole-textos.js` e `js/missao/acropole-atividades.js`. Ver D-060 e [TESTES.md](TESTES.md).
+- A etapa 5 encerra este pacote. A pendência visual do Hefesteion está registrada em [PARIDADE-AGORA.md](PARIDADE-AGORA.md). Academia, Pireu e sistemas globais seguem nas etapas próprias do roteiro.
