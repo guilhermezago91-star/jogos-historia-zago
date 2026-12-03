@@ -133,9 +133,9 @@ function misterio() {
   } });
 }
 
-/* ---------- o armeiro, perto do templo de Hefesto: montar a panóplia do hoplita e o preço de ser hoplita (armorer do original) ---------- */
+/* ---------- o armeiro, no Cerâmico: montar a panóplia do hoplita e o preço de ser hoplita (armorer do original) ---------- */
 function armeiro() {
-  CARTOES_TXT.armeiro = { t: 'A oficina do armeiro', sub: 'Bronze, ferro e o preço da guerra', txt: '<p>Ferreiros e armeiros trabalham perto do templo de Hefesto. Os escudos, lanças e espadas na frente da oficina estão à venda.</p>' };   // index.html, linha 4463
+  CARTOES_TXT.armeiro = { t: 'A oficina do armeiro', sub: 'Bronze, ferro e o preço da guerra', txt: '<p>No bairro do Cerâmico, esta oficina trabalha com bronze e ferro. Os escudos, lanças e espadas na frente da oficina estão à venda.</p>' };   // index.html, linha 4463
   PONTOS_ATIV.armeiro = { p: ARMEIRO.ponto, foco: [ARMEIRO.x, ARMEIRO.z, 1.5], r: 2.2 };
   const PECAS = [['Elmo de bronze', true], ['Escudo redondo (áspis)', true], ['Arco e flechas', false], ['Couraça', true], ['Caneleiras de bronze', true], ['Lança comprida', true], ['Funda de atirar pedras', false], ['Espada curta', true]];
   ACOES.armeiro = () => ({ l: feito('armeiro') ? 'Montar o equipamento de novo' : 'Conversar com o armeiro', f: () => {
@@ -148,7 +148,7 @@ function armeiro() {
     const Q = { q: 'O armeiro diz o preço de tudo. Para um artesão como Nikos, que ganha cerca de <b>1 dracma por dia</b>, quanto trabalho isso custa?', o: ['Alguns dias de trabalho', 'Muitos meses de trabalho', 'Nada: a cidade dá o equipamento de graça'], c: 1,
       e: 'Uma panóplia completa custava <b>dezenas de dracmas</b>: meses de salário de um trabalhador. Cada hoplita comprava o próprio equipamento. A cidade só dava as armas de graça aos <b>órfãos</b> de soldados mortos na guerra, quando ficavam adultos.' };
     sequencia([
-      () => dlg('Perto do templo de Hefesto', 'A oficina do armeiro', '<p>Aqui, perto do templo de <b>Hefesto</b>, o deus dos ferreiros, ficam as oficinas de <b>bronze</b> e de ferro. O armeiro bate o metal quente na bigorna, e o aprendiz sopra o fole para o fogo não apagar.</p><p>"Vai lutar na Sicília, rapaz? Então precisa de equipamento!"</p>'),
+      () => dlg('Cerâmico', 'A oficina do armeiro', '<p>Aqui, no <b>Cerâmico</b>, ferreiros e armeiros trabalham com <b>bronze</b> e ferro. O armeiro bate o metal quente na bigorna, e o aprendiz sopra o fole para o fogo não apagar.</p><p>"Vai lutar na Sicília, rapaz? Então precisa de equipamento!"</p>'),
       panoplia,
       () => dlg('O preço', 'Quanto custa ser hoplita?', '<p>' + Q.q + '</p>', Q.o.map((t, i) => ({ t, f: () => { const ok = i === Q.c;
         trocar('<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Isso mesmo.' : 'Não é isso.') + '</b> ' + (ok ? '' : 'A resposta é: <b>' + Q.o[Q.c] + '</b>. ') + Q.e + '</div>', [{ t: 'Continuar ▸', main: true, f: proxima }]); } }))),

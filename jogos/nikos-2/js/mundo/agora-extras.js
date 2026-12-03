@@ -3,7 +3,7 @@
 //   Heróis Epônimos: as 18 estacas de madeira dos dois lados; Tiranicidas: a espada de Harmódio
 //   Pedras irregulares da praça (sem colisão), bancos de mármore diante do Pórtico Pintado, taças (kylix) na mesa da Tólos
 //   Mercado: o edifício "market" do 0 A.D., caixotes e pilhas de sacos atrás das barracas
-//   O armeiro perto do templo de Hefesto (oficina do 0 A.D., ferreiro martelando, aprendiz no fole, fogo, bigorna) e a atividade da panóplia
+//   O armeiro no Cerâmico (oficina do 0 A.D., ferreiro martelando, aprendiz no fole, fogo, bigorna) e a atividade da panóplia
 //   Um cão que passeia pela praça
 // Modelos do 0 A.D. e o banco de mármore: os mesmos arquivos de ../nikos/modelos/ que o Nikos 1.0 usa (D-004, D-046), pelo cache de motor/assets.js.
 import { P } from '../estado.js';
@@ -174,22 +174,25 @@ function mercado(scene) {
   }).catch(e => console.warn('Edifício do mercado (0 A.D.) não carregado:', e && e.message));
 }
 
-/* ---------- o armeiro, perto do templo de Hefesto ---------- */
-export const ARMEIRO = { x: -86, z: -24, rot: Math.PI / 2, ponto: null };
-const local = (lx, lz) => { const { x, z, rot } = ARMEIRO; return [x + lx * Math.cos(rot) + lz * Math.sin(rot), z - lx * Math.sin(rot) + lz * Math.cos(rot)]; };
+/* ---------- o armeiro, na praça das Oficinas do Cerâmico ---------- */
+export const ARMEIRO = { x: null, z: null, rot: 0, ponto: null };
+const ESCALA_OFICINA = .5;
+const local = (lx, lz) => { const { x, z, rot } = ARMEIRO; return [x + ESCALA_OFICINA * (lx * Math.cos(rot) + lz * Math.sin(rot)), z + ESCALA_OFICINA * (-lx * Math.sin(rot) + lz * Math.cos(rot))]; };
 const tickers = [];
 function armeiro(scene) {
-  const { x, z, rot } = ARMEIRO; ARMEIRO.ponto = local(0, 8.2);
-  addOBB(x, z, 5, 5.5, 0, 'armeiro');
+  // A faixa noroeste da praça deixa a rua central livre e a olaria a leste.
+  ARMEIRO.x = LOC.workshops.x - 4.2; ARMEIRO.z = LOC.workshops.z - 9.8;
+  const { x, z, rot } = ARMEIRO; ARMEIRO.ponto = local(0, 18);
+  addOBB(x, z, 5.5 * ESCALA_OFICINA, 5 * ESCALA_OFICINA, 0, 'armeiro');
   carregarGLB('0ad/ferreiro.glb').then(g => {
-    const k = criarKit(g, 'blacksmith', true), sc = 12 / Math.max(k.size.x, k.size.z), ka = criarKit(g, 'anvil'), [ax, az] = local(2.5, 7.4), sa = .85 / ka.size.y;
+    const k = criarKit(g, 'blacksmith', true), sc = 12 * ESCALA_OFICINA / Math.max(k.size.x, k.size.z), ka = criarKit(g, 'anvil'), [ax, az] = local(1.4, 7.2), sa = .85 / ka.size.y;
     instanciarKit(k, [matriz(x, groundY(x, z) + .05, z, rot, sc, sc, sc)], scene); instanciarKit(ka, [matriz(ax, groundY(ax, az), az, rot, sa, sa, sa)], scene);
   }).catch(e => console.warn('Oficina do armeiro (0 A.D.) não carregada:', e && e.message));
-  const [ax, az] = local(2.5, 7.4); addCirc(ax, az, .5, 'armeiro-bigorna');
+  const [ax, az] = local(1.4, 7.2); addCirc(ax, az, .5, 'armeiro-bigorna');
   const quente = new THREE.Mesh(new THREE.BoxGeometry(.45, .06, .18), new THREE.MeshBasicMaterial({ color: 0xff7a2a })); quente.position.set(ax, groundY(ax, az) + .9, az); scene.add(quente);
-  const [fx, fz] = local(4.6, 7.6), fy = groundY(fx, fz), B = new Batch(); B.box(fx, fy, fz, 1.3, .9, 1.1, rot, 0xbfb7a3); scene.add(B.mesh()); addCirc(fx, fz, .8, 'armeiro-forja');
+  const [fx, fz] = local(-2.8, 6.6), fy = groundY(fx, fz), B = new Batch(); B.box(fx, fy, fz, 1.3, .9, 1.1, rot, 0xbfb7a3); scene.add(B.mesh()); addCirc(fx, fz, .8, 'armeiro-forja');
   const brasa = new THREE.Mesh(new THREE.SphereGeometry(.42, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff6a1a })); brasa.position.set(fx, fy + .9, fz); scene.add(brasa);
-  const [sx, sz] = local(1.6, 7.4), [px, pz] = local(5.6, 8.6);
+  const [sx, sz] = local(0, 7.2), [px, pz] = local(-4.8, 6.6);
   const ferreiro = criarNpc(scene, { tunic: 0x6b4a2a, short: true, beard: true, hair: 0x2e2018 }, sx, sz, [ax, az]);
   const martelo = new THREE.Mesh(new THREE.BoxGeometry(.08, .08, .3), new THREE.MeshStandardMaterial({ color: 0x3a3a3a })); martelo.position.set(0, -.62, .12); ferreiro.arms[1].add(martelo);
   const aprendiz = criarNpc(scene, { tunic: 0xb99a68, short: true }, px, pz, [fx, fz]); aprendiz.g.scale.setScalar(.85);

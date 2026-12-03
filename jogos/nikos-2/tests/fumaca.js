@@ -698,11 +698,18 @@ export async function rodar() {
         const fimM = $('dWho').textContent; clica(/Voltar ao dia da assembleia/); await sleep(5);
         ok('Ágora: mistério das hermas (nove hermas viram quebradas, três pistas com pergunta, desfecho e as hermas voltam inteiras)',
           quebradas && /acorda assustada/.test(abre1) && /Pista 1 de 3/.test(pista1) && /Boa pista/.test(fb1) && /nunca foi resolvido/.test(fimM) && H.HERMAS.inteiras.visible && !H.HERMAS.quebradas.visible && $('dlg').hidden && Dsc.feito('misterio'), [quebradas, abre1, pista1, fb1, fimM]);
+        const { ARMEIRO } = await import('../js/mundo/agora-extras.js');
+        const oficinasArmeiro = C.COLLIDERS.filter(c => c.tag === 'armeiro');
+        const cartoesArmeiro = CARTOES.filter(c => c.id === 'armeiro');
+        ok('Cerâmico: uma oficina do armeiro na praça das Oficinas, com acesso livre pela rua',
+          oficinasArmeiro.length === 1 && oficinasArmeiro[0].cx === LOC.workshops.x - 4.2 && oficinasArmeiro[0].cz === LOC.workshops.z - 9.8 &&
+          cartoesArmeiro.length === 1 && cartoesArmeiro[0].x === ARMEIRO.ponto[0] && cartoesArmeiro[0].z === ARMEIRO.ponto[1] &&
+          C.canStand(...ARMEIRO.ponto) && C.canStand(LOC.workshops.x, LOC.workshops.z), [oficinasArmeiro, cartoesArmeiro]);
         await abre('armeiro'); clica(/Conversar com o armeiro/); await sleep(5); clica(/Continuar/); await sleep(5);
         for (const n of ['Elmo de bronze', 'Escudo redondo', 'Couraça', 'Caneleiras', 'Lança comprida', 'Espada curta']) { botoes().find(b => b.textContent.includes(n)).click(); await sleep(3); }
         const marcadas = botoes().filter(b => /^✓/.test(b.textContent)).length; clica(/^Pronto/); await sleep(5); const certo = $('dTxt').textContent; clica(/Continuar/); await sleep(5);
         botoes()[1].click(); await sleep(5); const preco = $('dTxt').textContent; clica(/Continuar/); await sleep(5); const fimA = $('dWho').textContent; clica(/Agradecer e sair/); await sleep(5);
-        ok('Ágora: armeiro (monta a panóplia de hoplita, acerta; pergunta do preço; os pobres na frota; fecha)',
+        ok('Cerâmico: armeiro (monta a panóplia de hoplita, acerta; pergunta do preço; os pobres na frota; fecha)',
           marcadas === 6 && /Equipamento completo/.test(certo) && /Isso mesmo/.test(preco) && /Os pobres na frota/.test(fimA) && $('dlg').hidden && Dsc.feito('armeiro'), [marcadas, certo.slice(0, 80), preco.slice(0, 60), fimA]);
         Dsc.importarDescobertas(null); }
       // Cerâmico (Fase 8.1): casa, fuso, taverna com astrágalos, jantar da família, mensageiro, colisão da taverna

@@ -535,3 +535,10 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - `tests/fumaca.js`: contagens atualizadas para 56 cartões e 58 lugares gravados. Resultado: **233 de 233** (1366 × 768).
 - Pontos dos três cartões em chão livre, sem anel encostando em outro cartão ou conversa. Visto pela câmera: templo com degraus, colunas e frontões; Odeão com pórtico e telhado em pirâmide; anéis dos cartões.
 - **Não medido:** FPS real, `tests/custo.js`, notebook escolar, celular.
+
+## Oficina do armeiro no Cerâmico — 02/12/2026
+
+- Chrome headless com Playwright, WebGL por SwiftShader e viewport de 1366 × 768. Protótipo local aberto em `jogo.html#teste`; Three.js carregado de cópias locais. O navegador usou fontes de fallback por falha de DNS.
+- O teste focado confirmou uma única instância do modelo e um cartão, com os três colisores (edifício, bigorna e forja) no novo local. O teste amostrou as vias das Oficinas e do bairro oeste, percorreu o acesso até o cartão com o motor de colisões e verificou a posição dos dois artesãos.
+- Com Enter e botões do diálogo, o teste montou as seis peças, respondeu à questão do preço, chegou ao desfecho sobre a frota, fechou a atividade e confirmou o retorno ao passeio e o registro da descoberta. Inspeção visual das capturas antes, depois e durante a atividade também concluída.
+- Suíte de fumaça do protótipo com renderização ativa durante o teste: 234 de 234 passaram, sem falhas nem exceções JavaScript registradas pela suíte.

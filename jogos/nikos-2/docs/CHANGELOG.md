@@ -175,3 +175,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Ágora, marcos (etapa 3): quadros de Énoe, Amazonas e Troia e escudos de Esfactéria no Pórtico Pintado; o quadro de Maratona, que estava escondido atrás da parede, agora aparece; altar de Afrodite Urânia; dois marcos de limite; estelas diante da Estoa Real e do Bouleutério; lajes do Grande Dreno; três plátanos.
 - Ágora: Strategeion, a sede dos dez generais, a sudoeste da Tólos, com dois generais na porta e cartão novo (53 cartões).
 - Teatro (etapa 4): o Santuário de Dioniso virou um templo pequeno de verdade (antes era uma caixa); Odeão de Péricles, menor que o real, a leste do teatro; três cartões novos: "Teatro e religião", "Odeão de Péricles" e "Vendedores do teatro" (56 cartões).
+
+## Oficina do armeiro no Cerâmico — 02/12/2026
+
+- A migração D-046 (commit `a3d6030`) fixou a oficina em (-86, -24), atrás do Bouleutério. O protótipo volta a situá-la na praça das Oficinas, 4,2 unidades a oeste e 9,8 ao norte da referência `workshops` da Planta C v1.6.
+- O prédio e os deslocamentos da oficina foram ajustados à faixa noroeste da praça. Bigorna, forja, ferreiro, aprendiz, colisores e ponto da atividade usam a mesma origem. Os textos da interação situam a oficina no Cerâmico.
