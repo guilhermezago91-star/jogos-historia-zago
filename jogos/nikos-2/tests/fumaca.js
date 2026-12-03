@@ -235,6 +235,23 @@ export async function rodar() {
       ok('Passantes do Cerâmico: andam pelas estradas (pelo menos 7 de 10 saíram do lugar) e nunca entram em muro, rio, fosso ou casa', movidos >= 7 && presos.size === 0, [movidos, [...presos]]);
       Object.assign(P, origP); N().CAM.snap = true; N().simular(5);   // volta para onde estava: o teste seguinte (atividade do vaso) começa da praça
     }
+    // Academia (D-062): ginásio do 0 A.D. do Nikos 1.0 sem escudos, lanças, relevo do frontão e ciprestes; palestra e pista livres
+    {
+      const { ACADEMIA: A } = await import('../js/mundo/academia.js');
+      for (let i = 0; i < 200 && !A.pronto; i++) await sleep(50);
+      let malhas = 0, tris = 0; A.g.traverse(m => { if (m.isMesh) { malhas++; tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; } });
+      ok('Academia: ginásio montado na pegada academy, sem as malhas de escudos e ciprestes (4 do GLB + 1 do chão)', A.pronto && malhas === 5 && tris < 5311 && Math.hypot(A.x - D.locations.find(l => l.id === 'academy').x, A.z - D.locations.find(l => l.id === 'academy').z) < .01, [malhas, tris]);
+      const K = A.corpo, bloq = [[0, 0], [.8, .8], [-.8, .8], [.8, -.8], [-.8, -.8]].every(([a, b]) => C.solidHit(K.x + a * K.hx, K.z + b * K.hz, .01));
+      const pal = A.palestra, dr = A.dromos, livres = [];
+      for (const R of [pal, dr]) for (let x = R.x - R.w / 2 + 1; x <= R.x + R.w / 2 - 1; x += 2) for (let z = R.z - R.d / 2 + 1; z <= R.z + R.d / 2 - 1; z += 1) if (!C.canStand(x, z)) livres.push([x, z]);
+      ok('Academia: o prédio bloqueia; palestra e pista são livres para andar', bloq && livres.length === 0, livres.slice(0, 4));
+      const fim = D.roads.find(r => r.id === 'academia').points[0];
+      ok('Academia: a frente (sul) olha para o fim da estrada da Academia', fim[1] > K.z + K.hz && Math.abs(fim[0] - A.x) < 12, fim);
+      P.x = -205; P.z = -165; N().CAM.snap = true; N().simular(5);
+      const rota = [[fim[0], fim[1] + 2], [A.x, A.z + 14], [pal.x, pal.z], [pal.x - 3, dr.z], [dr.x + dr.w / 2 - 2, dr.z]].map(([x, z]) => andarAte(x, z, .9, cam, 2500).ok);
+      ok('Academia: a pé pela estrada até a frente do ginásio, a palestra e a pista (câmera vigiada)', rota.every(Boolean), rota);
+      Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+    }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);
     // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho

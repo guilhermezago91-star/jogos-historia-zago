@@ -397,3 +397,28 @@ A etapa 5 já está implementada em `dd026f0`, presente na base local `5273eb3`.
 - Brauronion de 12 × 8 unidades, com pátio e pórtico, centrado em (42; 91) ao sul das estelas. A configuração final documentada pelo Museu serve de referência formal. Em 02/12/2026, o professor aprovou manter o pórtico e a pequena base votiva como escolhas interpretativas (P). O recinto é apresentado no cartão Estelas.
 - O professor aprovou manter a cena com sacerdotisa, cesto e ovelha como composição didática (P) e representar o Erecteion em obras em 415 a.C. (P). As contas de 408/7 a.C. não estabelecem o estado exato da obra em 415 a.C., nem a distribuição das tarefas nesse ano.
 - A inscrição das estelas do cenário é decorativa. A inscrição publicada serve de exemplo de leitura, com sua data própria.
+
+## D-062 — Ginásio da Academia: o ateniense do acervo, sem escudos nem frontão (03/12/2026, branch `nikos-2-paridade`)
+
+**Escolha aprovada pelo professor em 03/12/2026 («faça suas sugestões»):** usar o ginásio ateniense do 0 A.D. que o Nikos 1.0 já usava (`../nikos/modelos/0ad/gymnasium.glb`, só leitura, nenhum arquivo copiado ou importado). O helênico `structures-hellenes-gymnasium` (dataset `rxr1/0ad-art-glb`, variante `engine`) foi descartado. O arquivo tem 3,46 MB contra 1,62 MB, apesar de ter 1.924 triângulos contra 5.311, e chega com piso, colunas e escudos girados 90°. Também seria um asset novo. Isolar só pátio e pórtico exigiria cortar a malha única de paredes e telhado no Blender.
+
+**Código:** `js/mundo/academia.js`.
+- O prédio fica na pegada `academy` da Planta C v1.6, em (−253, −207), com 22 u no lado maior, como no 1.0. A frente olha para o sul, onde termina a estrada da Academia.
+- Retirados do modelo: escudos e ciprestes (malhas inteiras), lanças cruzadas da fachada e relevo dos frontões (triângulos filtrados em memória). Sem as armas, o prédio não parece um quartel; sem o relevo, não parece um templo. A vegetação é a do bosque da Planta C.
+- O pátio interno tem cerca de 5 a 7 u e não comporta a atividade. Por isso o treino fica fora, em áreas reservadas antes de a cidade plantar o bosque e livres de colisão: uma palestra de areia de 18 × 16 u a oeste e uma pista reta (dromos) de 60 × 4 u ao norte. A fachada fica sem árvores na frente.
+- A colisão e o oclusor da câmera cobrem só o corpo do prédio. O lajeado e os degraus ficam livres.
+- `cidade.js` não desenha mais a caixa genérica de `academy` (`MONTADAS_FORA`).
+
+**Fontes e hipóteses:**
+- Fontes da função (ginásio e bosque do herói Academo, fora das muralhas, na estrada do Dípilo):
+  - Aristófanes, *Nuvens* 1005–1008 (423 a.C.): corrida sob as oliveiras sagradas;
+  - Plutarco, *Címon* 13.7, fonte tardia: bosque irrigado, passeios e pistas;
+  - Tucídides 2.34;
+  - marco IG I³ 1091.
+- A forma do prédio em 415 a.C. é desconhecida (P). Os edifícios escavados na Academia são posteriores e não serviram de planta; as datas exatas ainda precisam ser confirmadas na bibliografia. A escola de Platão, de cerca de 387 a.C., não aparece.
+
+**Pendente (paridade com o 1.0):**
+- atletas (corredores, lutadores, pedótriba e discóbolo);
+- cartão «A palestra da Academia», cujo texto precisa da ressalva sobre a forma hipotética;
+- vista do Dípilo à Academia com a mesma câmera e qualidade;
+- desempenho em notebook escolar.

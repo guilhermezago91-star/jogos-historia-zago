@@ -563,3 +563,9 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Contagens de conteúdo preservadas: 59 cartões e 61 lugares gravados. Não houve quarto cartão.
 - Na cena com o recinto temporariamente omitido em memória, amostrei a área x 36–48 e z 87–95 em grade de 0,5 u. Todos os pontos permitiam ficar de pé. A área não interceptou estradas da Planta C. A distância mínima amostrada ao eixo do rio foi 167,2 u e a folga ao anel mais próximo, 4,8 u.
 - Chrome automatizado com Playwright e SwiftShader em 1366 × 768. Inspeção das capturas da etapa no navegador. FPS e custo de desenho: não medidos.
+
+## D-062 — Ginásio da Academia (03/12/2026)
+
+- Painel de navegador do aplicativo Claude (Chromium), viewport 1366 × 768, painel oculto durante a suíte. `tests/fumaca.js` **238 de 238** (234 anteriores + 4 novas: montagem sem escudos e ciprestes, prédio que bloqueia com palestra e pista livres, frente para o fim da estrada da Academia, rota a pé da estrada até a frente, a palestra e a pista com a câmera vigiada).
+- Inspeção visual por captura: chegada pela estrada na câmera do jogo e vista elevada da Academia.
+- Não executados: `tests/acropole-teatro.js` (área não tocada), FPS e custo de desenho, notebook escolar, teclado físico e celular.

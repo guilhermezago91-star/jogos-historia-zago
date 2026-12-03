@@ -194,3 +194,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - Estelas, Sacrifícios e Construção do Erecteion receberam referências nos próprios cartões e marcação (P) para as representações interpretativas.
 - A verificação da etapa 5 agora inclui a cobertura do Brauronion entre os oclusores da câmera e a aproximação pelo motor de movimento para abrir os três cartões.
+
+## Academia — D-062 (03/12/2026)
+
+- Ginásio do 0 A.D. do Nikos 1.0 na pegada `academy`, voltado para o fim da estrada da Academia. Foram retirados escudos, lanças cruzadas, relevo dos frontões e ciprestes do modelo.
+- Palestra de areia a oeste e pista reta ao norte, livres para andar. A caixa genérica da Academia saiu de `cidade.js`.
+- `tests/fumaca.js`: quatro verificações novas (montagem, colisão e áreas livres, orientação, rota a pé).
