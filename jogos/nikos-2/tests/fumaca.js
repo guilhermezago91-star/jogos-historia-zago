@@ -214,7 +214,7 @@ export async function rodar() {
       const G = await import('../js/mundo/ceramico-gente.js'), { FOSSO, emFosso } = await import('../js/mundo/planta.js'), { segNearest } = await import('../js/util.js');
       for (let i = 0; i < 200 && !G.OFICINAS.ims.length; i++) await sleep(50);
       const O = G.OFICINAS.lista, ia = (o, d) => [o.x + o.f[0] * d, o.z + o.f[1] * d];
-      ok('Oficinas: 3 oficinas do 0 A.D. instanciadas (uma malha por parte do modelo), com 6 trabalhadores e 10 passantes', O.length === 3 && G.OFICINAS.ims.length > 0 && G.OFICINAS.ims.length <= 12 && G.GENTE.trabalhadores.length === 6 && G.GENTE.passantes.length === 10, [O.length, G.OFICINAS.ims.length, G.GENTE.trabalhadores.length, G.GENTE.passantes.length]);
+      ok('Oficinas: 3 oficinas do 0 A.D. instanciadas (uma malha por parte do modelo), com 6 trabalhadores, 8 passantes e 5 viajantes (D-063: os 2 passantes da Academia viraram jovens)', O.length === 3 && G.OFICINAS.ims.length > 0 && G.OFICINAS.ims.length <= 12 && G.GENTE.trabalhadores.length === 6 && G.GENTE.passantes.length === 8 && G.GENTE.viajantes.length === 5 && !!G.GENTE.oleiro, [O.length, G.OFICINAS.ims.length, G.GENTE.trabalhadores.length, G.GENTE.passantes.length, G.GENTE.viajantes.length]);
       // cada oficina bloqueia, fica fora do fosso e de qualquer quarteirão, e a frente (para a estrada) é livre
       const furos = [], fosso = [], em = [], frente = [];
       for (const o of O) {

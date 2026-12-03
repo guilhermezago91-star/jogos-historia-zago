@@ -50,6 +50,7 @@ function groundColor(x, z, h) {
   if (h > 0.6) { const k = Math.min(h / 22, 1) * 0.55; c = [c[0] + (0.62 - c[0]) * k, c[1] + (0.58 - c[1]) * k, c[2] + (0.50 - c[2]) * k]; }
   const n = (hash2(Math.floor(x / 3), Math.floor(z / 3)) - 0.5) * 0.06;
   const pm = pnyxMasc(x, z); if (pm > 0) { const k = pm * .8; c = [c[0] + (.76 - c[0]) * k, c[1] + (.66 - c[1]) * k, c[2] + (.47 - c[2]) * k]; }   // terra batida da Pnyx
+  const dg = LOC.dipylon; if (dg) { const dd = Math.hypot(x - dg.x, z - dg.z); if (dd < 12) { const k = (1 - Math.max(0, (dd - 6) / 6)) * .75; c = [c[0] + (.80 - c[0]) * k, c[1] + (.71 - c[1]) * k, c[2] + (.52 - c[2]) * k]; } }   // terra batida na saída do Dípilo
   const f = fossoProf(x, z); if (f > .05) { const k = Math.min(f / 1.2, 1) * .45; c = [c[0] + (.50 - c[0]) * k, c[1] + (.40 - c[1]) * k, c[2] + (.28 - c[2]) * k]; }   // fundo do fosso: terra escura
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n, 0, 1)];
 }
@@ -252,21 +253,29 @@ function nearFootprint(x, z, pad) {
   return false;
 }
 function buildRural(scene) {
-  const spots = { olive: [], grove: [] };
+  // bosque da Academia: oliveiras sagradas e plátanos (Aristófanes, Nuvens 1005–1008); o cipreste fica só no Demosion Sema (P)
+  const spots = { olive: [], grove: [], plane: [] };
   D.rural_plots.forEach(r => {
     if (r.kind !== 'olive' && r.kind !== 'grove') return;
+    const academia = r.id === 'bosque_academia';
     const sp = r.kind === 'olive' ? 6 : 8.5, x0 = r.x - r.w / 2 + sp / 2, z0 = r.z - r.h / 2 + sp / 2;
     for (let x = x0; x < r.x + r.w / 2; x += sp) for (let z = z0; z < r.z + r.h / 2; z += sp) {
       const jx = x + (hash2(x, z) - 0.5) * (r.kind === 'grove' ? 3 : 1), jz = z + (hash2(z, x) - 0.5) * (r.kind === 'grove' ? 3 : 1);
       if (distToRoads(jx, jz) < 3.2 || nearFootprint(jx, jz, 3) || riverDist(jx, jz) < 4) continue;
       if (slopeAt(jx, jz) > 0.5) continue;
-      spots[r.kind].push([jx, jz, 0.8 + hash2(jz, jx) * 0.6]);
+      const tipo = !academia ? r.kind : hash2(jx + 7, jz) < .3 ? 'plane' : 'olive';
+      spots[tipo].push([jx, jz, 0.8 + hash2(jz, jx) * 0.6]);
     }
   });
+  // ciprestes nos cantos do Demosion Sema, fora das estelas e do acesso
+  const ds = LOC.demosion_sema;
+  if (ds) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
   const o = new THREE.Object3D();
   for (const [geo, cor, locais, escala] of [
     [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],
     [OLIVE_CROWN, 0x7a8455, spots.olive, 1],
+    [OLIVE_TRUNK, 0x9a907a, spots.plane, [1.5, 2.1]],   // plátano: tronco claro, alto, copa larga (mesmas geometrias, outra escala)
+    [OLIVE_CROWN, 0x5f8a3c, spots.plane, [1.6, 1.9]],
     [CYPRESS, 0x4f6d37, spots.grove, .72]
   ]) {
     if (!locais.length) continue;
@@ -274,7 +283,7 @@ function buildRural(scene) {
     locais.forEach(([x, z, s], i) => {
       o.position.set(x, Hg(x, z), z);
       o.rotation.y = hash2(x, z) * Math.PI * 2;
-      o.scale.setScalar(s * escala);
+      if (Array.isArray(escala)) o.scale.set(s * escala[0], s * escala[1], s * escala[0]); else o.scale.setScalar(s * escala);
       o.updateMatrix();
       arvores.setMatrixAt(i, o.matrix);
     });

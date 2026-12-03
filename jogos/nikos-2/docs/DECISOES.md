@@ -422,3 +422,20 @@ A etapa 5 já está implementada em `dd026f0`, presente na base local `5273eb3`.
 - cartão «A palestra da Academia», cujo texto precisa da ressalva sobre a forma hipotética;
 - vista do Dípilo à Academia com a mesma câmera e qualidade;
 - desempenho em notebook escolar.
+
+## D-063 — Corredor Dípilo → Academia, Piloto A (03/12/2026, branch `nikos-2-paridade`)
+
+**Pedido do professor em 03/12/2026 («faça tudo», sobre a proposta de paisagem e vida por trecho):** fazer o Piloto A, só T1, T5 e a parte de T3 que não pede modelo novo. Ficam fora: arbusto, pinheiro-de-alepo, burro, colhedores do olival e conversas opcionais. Nenhum asset novo: só arquivos que o acervo já tinha (`gregos/classical-pottery-set.glb`, `0ad/basket.glb`), lidos de `../nikos/modelos/`.
+
+**Código:** `js/mundo/cidade.js` e `js/mundo/ceramico-gente.js`; `tests/custo.js` ganhou três vistas do corredor.
+- T1: terra batida mais clara num raio de 12 u em volta da saída do Dípilo. Três viajantes (dois com ânfora, uma mulher com cesto) vêm pela estrada da Academia, param na boca do pátio e numa das duas passagens (uma pessoa por passagem, nenhuma fica parada nelas) e seguem até o bairro. Só recomeçam na estrada quando Nikos não vê nem o começo nem o fim (nada de "teleporte" à vista).
+- T3: o oleiro da primeira oficina leva o vaso até uma pilha de ânforas entre a oficina e a estrada, fora da faixa da estrada, e volta.
+- T5: no bosque da Academia, oliveiras (Aristófanes, *Nuvens* 1005–1008) e plátanos; os ciprestes ficam só nos cantos do Demosion Sema (Tucídides 2.34 cita ataúdes de cipreste; a confirmar). A faixa diante da fachada continua sem árvore. Os dois passantes que davam meia-volta no fim da estrada viraram jovens que vão da cidade à palestra, correm a pista ida e volta (diaulo) e voltam à palestra. Um pedótriba fica na palestra.
+
+**Escolha de representação (P):** número de pessoas, rotas e mistura de árvores são composição didática. No máximo 8 pessoas visíveis no corredor ao mesmo tempo.
+
+O pedótriba não tem colisão, para a palestra continuar livre para andar.
+
+**Conferido em 03/12/2026 (1366 × 768):** a estrada da Academia e as duas passagens do pátio ficam livres a pé; um viajante prendia na folha da porta aberta e o ponto depois da passagem foi levado para além dela (4,5 u). `fumaca.js`: 238 de 238, incluindo o trajeto a pé até a fachada, a palestra e a pista com a câmera vigiada. `custo.js`: saída do Dípilo, 219 chamadas; oficinas de fora, 167; chegada à Academia, 86 (meta: 300).
+
+**Pendente:** medida num notebook escolar.
