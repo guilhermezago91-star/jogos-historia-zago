@@ -200,3 +200,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Ginásio do 0 A.D. do Nikos 1.0 na pegada `academy`, voltado para o fim da estrada da Academia. Foram retirados escudos, lanças cruzadas, relevo dos frontões e ciprestes do modelo.
 - Palestra de areia a oeste e pista reta ao norte, livres para andar. A caixa genérica da Academia saiu de `cidade.js`.
 - `tests/fumaca.js`: quatro verificações novas (montagem, colisão e áreas livres, orientação, rota a pé).
+
+## Caminho Dípilo → Academia, Piloto A (D-063) — 03/12/2026 (branch `nikos-2-paridade`)
+
+- `js/mundo/cidade.js`: terra batida mais clara na saída do Dípilo; bosque da Academia com oliveiras e plátanos (mesmas geometrias, outra escala e cor); ciprestes só nos cantos do Demosion Sema.
+- `js/mundo/ceramico-gente.js`: três viajantes entram pelo pátio do Dípilo e seguem até o bairro (recomeçam fora da vista de Nikos); o oleiro da primeira oficina leva o vaso até uma pilha de ânforas; os dois passantes da estrada da Academia viraram jovens que vão à palestra e correm a pista (diaulo); pedótriba na palestra, sem colisão.
+- `tests/fumaca.js`: 8 passantes e 5 viajantes. `tests/custo.js`: três vistas do corredor.
+- Testes (1366 × 768): fumaça 238 de 238; custo antes → depois: saída do Dípilo 182 → 219 chamadas, oficinas de fora 132 → 167, chegada à Academia 77 → 86.
+- Sem asset novo (`classical-pottery-set.glb` e `basket.glb` já eram do acervo). Pendente: medida num notebook escolar.
