@@ -549,3 +549,9 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - `tests/acropole-teatro.js`: **36 de 36**. Conferidos acesso a pé desde a Ágora, entrada e pátio caminháveis, colisão dos muros do Brauronion, ausência de sobreposição dos anéis, abertura e leitura dos três cartões. O acesso à Acrópole continua restrito aos Propileus, e os testes do Teatro seguem passando.
 - `tests/fumaca.js`: **233 de 234** na etapa 5 e **233 de 234** na base `11787e8`, sem erros de JavaScript e com a mesma única falha no encerramento da oficina de cerâmica. As duas execuções comparáveis usaram simulação sem desenho contínuo. A etapa 5 também deu 233 de 234 na rodada com desenho ativo. A falha existente não foi corrigida neste escopo.
 - `git diff --check` passou. Planta C v1.6 e jogo estável sem alterações.
+
+## Encerramento da oficina de cerâmica (02/12/2026)
+
+- Reprodução no Chrome automatizado, concluindo a atividade pelos controles do jogo. O diálogo fechava, Nikos era liberado, o vaso aparecia na prateleira e a interação mudava para «Ver o seu vaso na prateleira». A argila reaparecia no torno ao atualizar a cena perto da oficina. Ao sair e voltar, reaparecia de novo.
+- Causa confirmada: a ocultação por distância escrevia na mesma propriedade de visibilidade usada pela atividade para esconder a argila consumida. A distância passou a controlar o grupo que contém a argila. O estado da argila continua controlado pela atividade.
+- A verificação de fumaça agora simula quadros após o encerramento e após sair e voltar à oficina. Chrome headless com Playwright e SwiftShader em 1366 × 768, com desenho contínuo suspenso durante as suítes. `tests/fumaca.js` **234 de 234**, sem exceções. `tests/acropole-teatro.js` **36 de 36**. A falha anotada na seção anterior está resolvida.

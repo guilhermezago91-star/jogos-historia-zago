@@ -78,12 +78,14 @@ export function construirCeramico(scene) {
 
   // o torno gira com a argila em cima; o fogo do forno tremula
   const roda = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .07, 24), lam(MADEIRA)); roda.position.set(-1.2, .6, .4); g.add(roda);
-  const argila = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, .3, 18), lam(ARGILA)); argila.position.set(-1.2, .79, .4); g.add(argila);
+  const argila = new THREE.Mesh(new THREE.CylinderGeometry(.14, .18, .3, 18), lam(ARGILA)); argila.position.set(-1.2, .79, .4);
+  // A distância oculta o grupo. A atividade controla a argila dentro dele.
+  const detalheArgila = new THREE.Group(); detalheArgila.add(argila); g.add(detalheArgila);
   const fogo = new THREE.Mesh(new THREE.SphereGeometry(.28, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff8a2a })); fogo.position.set(4.8, .32, -.6 + 1.32); g.add(fogo);
   const luzForno = new THREE.PointLight(0xff8030, 1.2, 6);
   luzForno.position.copy(fogo.position).z += .28;
   g.add(luzForno);
-  Object.assign(CERAMICO, { roda, argila, fogo }); CERAMICO.detalhes.push(roda, argila);
+  Object.assign(CERAMICO, { roda, argila, fogo }); CERAMICO.detalhes.push(roda, detalheArgila);
 
   // vasos do conjunto cerâmico do original (mesmo GLB do mercado e da casa), nas prateleiras e no chão
   const vasos = new THREE.Group(); g.add(vasos); CERAMICO.vasos = vasos; CERAMICO.detalhes.push(vasos);   // parados: depois de carregados, viram poucas malhas (fundirMalhas)

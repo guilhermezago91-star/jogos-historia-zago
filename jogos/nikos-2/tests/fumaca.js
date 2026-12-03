@@ -322,7 +322,15 @@ export async function rodar() {
     for (let i = 0; i < 100 && !CERAMICO.vasoFeito; i++) await sleep(50);
     { const v = CERAMICO.vasoFeito, [wx, wz] = v ? [v.position.x, v.position.z] : [0, 0];
       ok('Cerâmico: o vaso feito (hídria) está na prateleira, no lugar livre do andar de cima', !!v && Math.abs(wx - 1.25) < .01 && Math.abs(wz + 2.1) < .01 && Math.abs(v.position.y - 1.24) < .01 && CERAMICO.detalhes.includes(v), v && v.position.toArray()); }
-    ok('Cerâmico: terminou: Nikos solto, argila usada, nova mensagem de interação', !P.locked && $('dlg').hidden && !CERAMICO.argila.visible && (N().simular(3), /Ver o seu vaso na prateleira/.test($('acao').textContent)), $('acao').textContent);
+    N().simular(3);
+    const argilaConsumida = !CERAMICO.argila.visible;
+    const xOficina = P.x;
+    P.x = CERAMICO.x + 40; N().simular(3);
+    P.x = xOficina; N().simular(3);
+    const estadoFim = { solto: !P.locked, dialogoFechado: $('dlg').hidden, argilaConsumida, argilaOcultaAoVoltar: !CERAMICO.argila.visible, acao: $('acao').textContent };
+    ok('Cerâmico: termina, mantém a argila usada ao voltar e oferece ver o vaso',
+      estadoFim.solto && estadoFim.dialogoFechado && estadoFim.argilaConsumida && estadoFim.argilaOcultaAoVoltar &&
+      !$('acao').hidden && /Ver o seu vaso na prateleira/.test(estadoFim.acao), estadoFim);
     { const O = await import('../js/missao/oficina.js'), antes = Dsc0.obolos(); O.rearmarOficina(); ok('Cerâmico: rearmar devolve a argila e tira o vaso da prateleira', CERAMICO.argila.visible && !CERAMICO.vasoFeito && Dsc0.obolos() === antes); }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }

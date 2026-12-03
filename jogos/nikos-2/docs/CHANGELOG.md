@@ -185,3 +185,7 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - Recinto reduzido do Brauronion ao sul das estelas, com pátio caminhável e pórtico, sobre a Planta C v1.6.
 - Três cartões da Acrópole ligados ao sistema de leitura e descobertas: Estelas, Sacrifícios e Construção do Erecteion. O protótipo passa de 56 para 59 cartões.
+
+## Encerramento da oficina de cerâmica — 02/12/2026
+
+- A argila consumida permanece oculta no torno depois de fazer o vaso, inclusive após sair e voltar à oficina.
