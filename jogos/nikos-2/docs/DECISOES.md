@@ -394,6 +394,6 @@ A etapa 5 já está implementada em `dd026f0`, presente na base local `5273eb3`.
 
 **Hipóteses e escolhas de representação (P)**
 
-- Brauronion de 12 × 8 unidades, com pátio e pórtico, centrado em (42; 91) ao sul das estelas. A configuração final documentada pelo Museu serve de referência formal. Ficam para decisão do professor a forma do pórtico em 415 a.C. e a base votiva representada. O recinto é apresentado no cartão Estelas.
-- A composição da oferenda e a disposição dos personagens do canteiro são interpretações do jogo. As contas de 408/7 a.C. não estabelecem o estado exato da obra em 415 a.C., nem a distribuição das tarefas nesse ano.
+- Brauronion de 12 × 8 unidades, com pátio e pórtico, centrado em (42; 91) ao sul das estelas. A configuração final documentada pelo Museu serve de referência formal. Em 02/12/2026, o professor aprovou manter o pórtico e a pequena base votiva como escolhas interpretativas (P). O recinto é apresentado no cartão Estelas.
+- O professor aprovou manter a cena com sacerdotisa, cesto e ovelha como composição didática (P) e representar o Erecteion em obras em 415 a.C. (P). As contas de 408/7 a.C. não estabelecem o estado exato da obra em 415 a.C., nem a distribuição das tarefas nesse ano.
 - A inscrição das estelas do cenário é decorativa. A inscrição publicada serve de exemplo de leitura, com sua data própria.
