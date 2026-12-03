@@ -189,3 +189,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 ## Encerramento da oficina de cerâmica — 02/12/2026
 
 - A argila consumida permanece oculta no torno depois de fazer o vaso, inclusive após sair e voltar à oficina.
+
+## Acrópole — D-061 (02/12/2026)
+
+- Estelas, Sacrifícios e Construção do Erecteion receberam referências nos próprios cartões e marcação (P) para as representações interpretativas.
+- A verificação da etapa 5 agora inclui a cobertura do Brauronion entre os oclusores da câmera e a aproximação pelo motor de movimento para abrir os três cartões.

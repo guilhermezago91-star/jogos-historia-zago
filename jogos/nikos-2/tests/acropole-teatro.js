@@ -52,9 +52,25 @@ export async function rodar() {
       C.canStand(42, 86) && C.canStand(42, 90) &&
       C.solidHit(38, 87, .1)?.tag === 'brauronion' &&
       C.solidHit(42, 95, .1)?.tag === 'brauronion');
+    const recinto = N().scene.getObjectByName('Brauronion');
+    const cobertura = N().scene.getObjectByName('Pórtico do Brauronion');
+    ok('D-061: recinto montado e cobertura entre os oclusores da câmera',
+      recinto?.isMesh && cobertura?.isMesh && C.OCLUSORES.includes(cobertura));
     for (const c of novos.filter(Boolean)) {
-      em(c.x, c.z); N().interagir(); await sleep(5);
-      ok('D-060: abre e registra ' + c.id, !$('dlg').hidden && Dsc.lido(c.id));
+      const passos = 12, passo = .25;
+      const direcao = [[1, 0], [-1, 0], [0, 1], [0, -1]].find(([dx, dz]) =>
+        Array.from({ length: passos + 1 }, (_, i) => i * passo).every(d => C.canStand(c.x - dx * d, c.z - dz * d)));
+      let chegou = false;
+      if (direcao) {
+        const [dx, dz] = direcao;
+        em(c.x - dx * passos * passo, c.z - dz * passos * passo);
+        for (let i = 0; i < passos; i++) C.tryMove(P, dx * passo, dz * passo);
+        N().simular(3);
+        chegou = Math.hypot(P.x - c.x, P.z - c.z) < .1;
+        N().interagir(); await sleep(5);
+      }
+      ok('D-061: chega a pé, abre e registra ' + c.id,
+        chegou && !$('dlg').hidden && Dsc.lido(c.id) && c.txt.includes('(P)') && c.txt.includes('class="src"'));
       fecharTudo(); await sleep(5); N().simular(3);
     }
   }

@@ -380,3 +380,20 @@ Novo módulo `js/mundo/agora-marcos.js` (`construirMarcos`, chamado em `main.js`
 - Brauronion: recinto caminhável de Ártemis Braurônia, reduzido a 12 × 8 u, centro (42; 91), ao sul das estelas. Entrada ao norte, pátio, pequena base votiva e pórtico ao sul. Forma e escala são escolhas de representação do jogo. O [Museu da Acrópole](https://www.theacropolismuseum.gr/en/5o-century-bc-end-antiquity/sanctuary-artemis-brauronia-brauronion) registra o recinto e a stoa na configuração final do santuário. A geometria do jogo não pretende reconstruir essa configuração nem datá-la em 415 a.C.
 - Cartões da Acrópole: **Estelas**, **Sacrifícios** e **Construção do Erecteion**. O cartão das estelas também apresenta o recinto vizinho. O texto do canteiro distingue as contas sobreviventes da data do jogo (IG I³ 474–479, referência da D-059).
 - A Planta C v1.6, o acesso pelos Propileus, a Via Sagrada e a área ritual mantêm as condições anteriores. O pátio fica aberto para circulação. As colisões correspondem aos muros, às colunas e à base votiva.
+
+## D-061 — Revisão histórica e de acesso da etapa 5 do D-060 (02/12/2026)
+
+A etapa 5 já está implementada em `dd026f0`, presente na base local `5273eb3`. Mantidos o recinto existente, os três cartões, os textos anteriores do 1.0 e a Planta C v1.6.
+
+**Evidência**
+
+- Estelas. [IG I³ 104](https://telota.bbaw.de/ig/digitale-edition/inschrift/IG%20I%C2%B3%20104), de 409/8 a.C., exemplifica a fórmula que cita o Conselho e o povo e manda gravar o decreto em pedra. A [ficha epigráfica da Universidade Estadual de Ohio](https://epigraphy.osu.edu/collections/greek-squeeze/ig-i3) identifica a disposição das letras em grade (*stoichedon*).
+- Brauronion. O [Museu da Acrópole](https://www.theacropolismuseum.gr/en/5o-century-bc-end-antiquity/sanctuary-artemis-brauronia-brauronion) identifica o santuário junto dos Propileus, a associação de Ártemis Braurônia ao parto e à infância e o recinto com stoa em sua configuração final.
+- Sacrifícios. O [bloco I do friso norte do Partenon](https://www.theacropolismuseum.gr/en/parthenon-north-frieze-block-1-i-fragments) mostra animais para o sacrifício. O Museu associa a procissão à festa de Atena e ao sacrifício no Grande Altar.
+- Erecteion. [IG I³ 476](https://www.atticinscriptions.com/inscription/IGI3/476), contas de 408/7 a.C., documenta o trabalho de cidadãos, metecos e pessoas escravizadas. A data é indicada no cartão.
+
+**Hipóteses e escolhas de representação (P)**
+
+- Brauronion de 12 × 8 unidades, com pátio e pórtico, centrado em (42; 91) ao sul das estelas. A configuração final documentada pelo Museu serve de referência formal. Ficam para decisão do professor a forma do pórtico em 415 a.C. e a base votiva representada. O recinto é apresentado no cartão Estelas.
+- A composição da oferenda e a disposição dos personagens do canteiro são interpretações do jogo. As contas de 408/7 a.C. não estabelecem o estado exato da obra em 415 a.C., nem a distribuição das tarefas nesse ano.
+- A inscrição das estelas do cenário é decorativa. A inscrição publicada serve de exemplo de leitura, com sua data própria.

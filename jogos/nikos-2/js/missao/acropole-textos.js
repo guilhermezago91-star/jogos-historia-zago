@@ -24,16 +24,16 @@ export const ACROPOLE_TXT = {
   estelas: {
     t: 'Estelas',
     sub: 'Decisões gravadas em pedra',
-    txt: '<p>Estas placas de pedra são <b>estelas</b>. Algumas traziam decisões da cidade gravadas em letras gregas, alinhadas como as casas de um tabuleiro. A fórmula «o povo decidiu» anunciava que o texto registrava uma decisão pública.</p><p>Ao sul das estelas, o jogo representa o <b>Brauronion</b>, um recinto dedicado a Ártemis Braurônia, protetora das crianças e das mulheres no parto. O pátio e o pórtico são uma reconstrução reduzida e interpretativa.</p>'
+    txt: '<p>As <b>estelas</b> eram placas de pedra. Algumas registravam decisões públicas. Um decreto ateniense de 409/8 a.C. manda gravar o texto numa estela e começa com a fórmula «o Conselho e o povo decidiram». Nele, as letras foram alinhadas em grade.</p><p>Ao sul das estelas está o <b>Brauronion</b>, santuário de Ártemis Braurônia, associada à proteção das crianças e das mulheres no parto. (P) Pátio, pórtico e posição no jogo são uma representação reduzida.</p><p class="src">Fontes — IG I³ 104 e Museu da Acrópole, Santuário de Ártemis Braurônia.</p>'
   },
   sacrificios: {
     t: 'Sacrifícios',
     sub: 'Oferendas no Grande Altar',
-    txt: '<p>Observe o <b>altar ao ar livre</b>, a sacerdotisa, o cesto e a ovelha. Os atenienses traziam oferendas a Atena como parte de cerimônias públicas. O altar era o lugar do rito, diante de quem participava da cerimônia.</p>'
+    txt: '<p>No friso norte do Partenon há animais conduzidos para o sacrifício. O Museu da Acrópole associa essa procissão às Panateneias, festa em honra de Atena, e seu sacrifício ao Grande Altar.</p><p>(P) No jogo, a sacerdotisa, o cesto e a ovelha compõem uma cena interpretativa de oferenda.</p><p class="src">Fonte — Friso norte do Partenon, bloco I, Museu da Acrópole.</p>'
   },
   construcao_erecteion: {
     t: 'Construção do Erecteion',
     sub: 'O trabalho no canteiro',
-    txt: '<p>Veja os <b>pedreiros</b> trabalhando os blocos, o carregador e o supervisor com a tábua. As contas da obra que sobreviveram são de alguns anos depois de 415 a.C. Elas registram cidadãos, metecos e pessoas escravizadas trabalhando na construção.</p>'
+    txt: '<p>As contas da obra de 408/7 a.C., posteriores ao ano do jogo, registram cidadãos, metecos e pessoas escravizadas entre os trabalhadores do <b>Erecteion</b>.</p><p>(P) Os pedreiros, o carregador e o supervisor com a tábua representam um canteiro em atividade em 415 a.C.</p><p class="src">Fonte — IG I³ 476, contas da construção do Erecteion.</p>'
   }
 };

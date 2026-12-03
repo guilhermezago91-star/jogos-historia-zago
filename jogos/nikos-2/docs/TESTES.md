@@ -555,3 +555,11 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Reprodução no Chrome automatizado, concluindo a atividade pelos controles do jogo. O diálogo fechava, Nikos era liberado, o vaso aparecia na prateleira e a interação mudava para «Ver o seu vaso na prateleira». A argila reaparecia no torno ao atualizar a cena perto da oficina. Ao sair e voltar, reaparecia de novo.
 - Causa confirmada: a ocultação por distância escrevia na mesma propriedade de visibilidade usada pela atividade para esconder a argila consumida. A distância passou a controlar o grupo que contém a argila. O estado da argila continua controlado pela atividade.
 - A verificação de fumaça agora simula quadros após o encerramento e após sair e voltar à oficina. Chrome headless com Playwright e SwiftShader em 1366 × 768, com desenho contínuo suspenso durante as suítes. `tests/fumaca.js` **234 de 234**, sem exceções. `tests/acropole-teatro.js` **36 de 36**. A falha anotada na seção anterior está resolvida.
+
+## D-061 — Revisão da etapa 5 da Acrópole (02/12/2026)
+
+- Referência local em `5273eb3`, antes da revisão: fumaça **234/234**, Acrópole e Teatro **36/36**. Os números históricos **233/233** e **31/31** correspondem a uma configuração anterior. A base local já incluía a etapa 5 e a regressão da oficina.
+- Depois da revisão: fumaça **234/234**, Acrópole e Teatro **37/37**. A nova verificação confere a malha do recinto e a cobertura em `OCLUSORES`. A verificação de cada cartão agora anda pelo motor de movimento na aproximação final, abre o diálogo e confere o registro de leitura. A busca de caminho desde a Ágora, a colisão dos muros e a entrada livre continuam cobertas.
+- Contagens de conteúdo preservadas: 59 cartões e 61 lugares gravados. Não houve quarto cartão.
+- Na cena com o recinto temporariamente omitido em memória, amostrei a área x 36–48 e z 87–95 em grade de 0,5 u. Todos os pontos permitiam ficar de pé. A área não interceptou estradas da Planta C. A distância mínima amostrada ao eixo do rio foi 167,2 u e a folga ao anel mais próximo, 4,8 u.
+- Chrome automatizado com Playwright e SwiftShader em 1366 × 768. Inspeção das capturas da etapa no navegador. FPS e custo de desenho: não medidos.

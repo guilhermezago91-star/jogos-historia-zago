@@ -67,3 +67,7 @@ Linha para o diário: 02/12/2026 | Claude | Nikos 2.0 | D-057 e D-058, Acrópole
 - O professor autorizou a retomada desta etapa. Concluídos o Brauronion reduzido (12 × 8 u, centro em 42; 91, entrada ao norte) e os cartões Estelas, Sacrifícios e Construção do Erecteion. A Planta C v1.6 e as rotas anteriores foram preservadas.
 - O recinto fica em `js/mundo/acropole-vida.js`. Textos e pontos ficam em `js/missao/acropole-textos.js` e `js/missao/acropole-atividades.js`. Ver D-060 e [TESTES.md](TESTES.md).
 - A etapa 5 encerra este pacote. A pendência visual do Hefesteion está registrada em [PARIDADE-AGORA.md](PARIDADE-AGORA.md). Academia, Pireu e sistemas globais seguem nas etapas próprias do roteiro.
+
+## Passagem 02/12/2026 — D-061, revisão local da etapa 5
+
+A etapa 5 do D-060 está feita. A D-061 preserva o Brauronion de 12 × 8 unidades e os três cartões que já estavam na branch, acrescenta fontes nos diálogos e explicita as hipóteses. O teste cobre a cobertura como oclusor e a aproximação caminhando até cada cartão, além da busca de caminho anterior. Resultados em [TESTES.md](TESTES.md). A forma do pórtico em 415 a.C., a base votiva e os detalhes da oferenda e do canteiro seguem como dúvidas de representação. Os demais locais permanecem fora desta etapa.
