@@ -208,3 +208,10 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `tests/fumaca.js`: 8 passantes e 5 viajantes. `tests/custo.js`: três vistas do corredor.
 - Testes (1366 × 768): fumaça 238 de 238; custo antes → depois: saída do Dípilo 182 → 219 chamadas, oficinas de fora 132 → 167, chegada à Academia 77 → 86.
 - Sem asset novo (`classical-pottery-set.glb` e `basket.glb` já eram do acervo). Pendente: medida num notebook escolar.
+
+## Flora do corredor Dípilo → Academia (D-064) — 03/12/2026 (branch `nikos-2-paridade`)
+
+- Novo `js/mundo/flora-corredor.js`: 6 ciprestes e 17 arbustos do 0 A.D. (Wildfire Games, CC BY-SA 3.0), instanciados, sem colisão, nas margens da estrada da Academia. Arquivos novos em `modelos/0ad/` (449 KB). Pinheiro-de-alepo examinado e não usado.
+- `js/mundo/cidade.js`: chama a flora depois do bosque. `js/ui/livro.js`: linha de créditos no Livro dos Deuses.
+- `tests/fumaca.js`: 2 verificações novas; o teste dos GLBs aceita só esses dois arquivos de `nikos-2/modelos/0ad/`.
+- Custo: +3 chamadas de desenho e +2.900 triângulos por vista. FPS em notebook escolar: PENDENTE.

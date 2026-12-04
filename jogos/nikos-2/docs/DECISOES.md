@@ -441,3 +441,24 @@ O pedótriba não tem colisão, para a palestra continuar livre para andar.
 **Pendente:** medida num notebook escolar.
 
 **Autorização registrada (03/12/2026, no chat):** o professor autorizou implementar o ginásio ateniense já existente no acervo do Nikos 1.0, só na Academia e no trecho Dípilo → Academia, só em commits locais. Não autorizados: push, merge, PR, vegetação nova, assets novos do 0 A.D., ginásio helênico, Liceu, Olímpia. A implementação já estava feita (D-062) e foi conferida contra esse escopo. Elementos que o modelo tinha e não foram copiados: escudos com lanças cruzadas e relevo do frontão (leitura de quartel/templo), ciprestes. A Academia **não está concluída**: faltam atletas, cartão da palestra com a ressalva (P), captura antes/depois e FPS em notebook escolar.
+
+## D-064 — Flora do corredor Dípilo → Academia: cipreste e arbusto do 0 A.D., sem pinheiro (03/12/2026, branch `nikos-2-paridade`)
+
+**Autorização do professor (03/12/2026, no chat):** vegetação só do corredor Dípilo → Academia, no máximo 3 peças (cipreste mediterrâneo, arbusto baixo e, se justificado, pinheiro-de-alepo). Em seguida o professor **aprovou a tabela da Etapa 1: cipreste e arbusto, sem o pinheiro**, e pediu os créditos **no Livro dos Deuses**. Sem push, merge nem PR. O professor ainda não mediu FPS em notebook escolar e não quer medir agora: **desempenho continua PENDENTE**, não aprovado.
+
+**Assets novos (decisão exigida pela regra 2 do `CLAUDE.md`):** dois arquivos do acervo `rxr1/0ad-art-glb`, variante `engine` (sem Meshopt), copiados para `jogos/nikos-2/modelos/0ad/`:
+- `flora-trees-mediterranean-cypress.glb` (305.324 bytes, 268 triângulos);
+- `flora-bushes-medit-scrub-01.glb` (144.380 bytes, 76 triângulos).
+Autor: Wildfire Games (https://www.wildfiregames.com/), licença CC BY-SA 3.0. Fonte no repositório do 0 A.D.: `art/actors/flora/trees/mediterranean_cypress.xml` e `art/actors/flora/bushes/medit_scrub_01.xml` (gitea.wildfiregames.com/0ad/0ad). `LICENCA-0AD.txt` copiado junto. Carregam no GLTFLoader r128 sem aviso.
+
+**Pinheiro-de-alepo descartado** (`flora-trees-aleppo-pine.glb`, 1.064 triângulos, 10,8 u de altura, 2,5× a oliveira do jogo, folhagem recortada). Não foi copiado para o repositório. Fica como possibilidade futura, só reduzido, com poucas unidades, e depende de conferir a presença na Ática de 415 a.C.
+
+**Código:** `js/mundo/flora-corredor.js` (novo, uma responsabilidade); `cidade.js` chama depois do bosque e passa as posições já plantadas; `livro.js` ganhou a linha de créditos.
+- 6 ciprestes e 17 arbustos, em `InstancedMesh` (uma chamada de desenho por parte do modelo; materiais clonados uma vez por peça). Sem colisão.
+- Ciprestes a 3,8–4,8 u da borda do leito, de ~14 em ~14 u, alternando os lados; arbustos em grupos de 2–3 a cada ~6,5 u. Nada a menos de 15 u da saída do Dípilo (viajantes e passagens do pátio), nada diante da fachada do ginásio, na palestra, na pista, no rio ou em declive, nada onde Nikos não pisa nem a menos de 2,8 u (cipreste) ou 1,4 u (arbusto) de outra planta.
+- A textura do 0 A.D. é muito escura: um brilho verde-oliva (emissivo) a clareia. Recorte das folhas por `alphaTest`.
+- Quantidade, lugar e mistura são composição didática **(P)**. Cipreste na beira de estrada é consistente com a paisagem mediterrânea; não há fonte que fixe cada árvore em 415 a.C. O cipreste continua com a mesma ressalva da D-063 (confirmar a fonte de Tucídides 2.34).
+
+**Limites:** o corredor tem só 111 u de estrada e 15 u ficam livres na saída do Dípilo; por isso saíram 6 ciprestes e 17 arbustos, menos que os 8–10 e 20–30 da proposta.
+
+**A Academia continua não concluída:** faltam atletas (corredores, lutadores, pedótriba e discóbolo), o cartão «A palestra da Academia», atividades, Liceu e necrópoles.

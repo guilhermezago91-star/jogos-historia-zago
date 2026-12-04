@@ -56,3 +56,6 @@ Sem arquivo novo. `0ad/agora0ad.glb`, nó `stoa` (o mesmo do original), lido de 
 
 ## Academia (D-062)
 Sem arquivo novo. `0ad/gymnasium.glb` (1.617.868 bytes, 6 malhas, 5.311 triângulos medidos), o mesmo do Nikos 1.0, lido de `../nikos/modelos/` sem cópia e instanciado uma só vez por `mundo/academia.js`. Retirados em memória: escudos (240 triângulos), ciprestes (322), lanças cruzadas da fachada e relevo dos frontões. Dependência registrada: o Liceu e Olímpia (Zeus; corrida, disco e salto) ficam para outras etapas.
+
+## Flora do corredor (D-064): únicos arquivos GLB em `nikos-2/`
+`modelos/0ad/flora-trees-mediterranean-cypress.glb` (305.324 bytes, 268 triângulos) e `modelos/0ad/flora-bushes-medit-scrub-01.glb` (144.380 bytes, 76 triângulos), variante `engine` do acervo `rxr1/0ad-art-glb` (Hugging Face), sem Meshopt. **Arte: Wildfire Games (https://www.wildfiregames.com/), 0 A.D., licença CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: gitea.wildfiregames.com/0ad/0ad, `art/actors/flora/`. Convertidos para .glb por terceiros (o acervo), também sob CC BY-SA 3.0. Crédito visível no Livro dos Deuses. `LICENCA-0AD.txt` na mesma pasta. Examinado e **não** importado: `flora-trees-aleppo-pine.glb` (1.064 triângulos).

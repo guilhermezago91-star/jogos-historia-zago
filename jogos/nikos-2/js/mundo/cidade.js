@@ -5,6 +5,7 @@ import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from '
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
 import { colocarPeca } from '../motor/assets.js';
+import { construirFloraCorredor } from './flora-corredor.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 
 const WALL_H = 6.5, WALL_T = 3;
@@ -36,7 +37,7 @@ export function construirCidade(scene) {
   buildStructures(scene);
   buildWallAndGates(scene);
   buildBlocks(scene);
-  buildRural(scene);
+  construirFloraCorredor(scene, { distToRoads, nearFootprint, arvores: buildRural(scene) });   // D-064
 }
 
 /* ---------- terreno ---------- */
@@ -300,4 +301,5 @@ function buildRural(scene) {
     const [x, z] = local;
     colocarPeca(arquivo, no, scene, { x: x + 1.8, y: Hg(x + 1.8, z), z, s });
   }
+  return [...spots.olive, ...spots.plane, ...spots.grove];   // posições já plantadas (a flora do corredor evita)
 }

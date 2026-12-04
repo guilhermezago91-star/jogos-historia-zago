@@ -19,7 +19,7 @@ Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da rai
 ## Regras desta pasta
 
 1. **Não alterar `jogos/nikos/`** (versão estável) nem outros jogos. Antes de commitar: `git diff --stat e50a94a -- jogos/nikos` deve ficar vazio.
-2. **Assets são só leitura e compartilhados**: ficam em `../nikos/modelos/` e `../nikos/imagens/` (caminho em `js/config.js`). Não copiar GLBs para cá e não importar assets novos sem decisão registrada em `docs/DECISOES.md`.
+2. **Assets são só leitura e compartilhados**: ficam em `../nikos/modelos/` e `../nikos/imagens/` (caminho em `js/config.js`). Não copiar GLBs para cá e não importar assets novos sem decisão registrada em `docs/DECISOES.md`. Exceção já registrada (D-064): cipreste e arbusto do 0 A.D. em `modelos/0ad/` desta pasta, com crédito CC BY-SA 3.0 no Livro.
 3. **Armazenamento isolado**: toda chave nova do `localStorage` começa com `atenas-nikos2-` ou `nikos2`. Nunca ler nem gravar as chaves da versão estável (`atenas-nikos-*`, `atenas-qualidade`, `nikosVoz`).
 4. **Three.js fica na r128 (CDN)**. Sem build, npm, React, TypeScript, Vite ou dependência nova sem autorização.
 5. **Mudanças pequenas e identificáveis**: um assunto por commit. `index.html` usa CRLF.

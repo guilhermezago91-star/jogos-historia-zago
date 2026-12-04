@@ -46,10 +46,10 @@ export async function rodar() {
   const { P, CASA, colisao: C } = N();
 
   ok('Three.js r128', THREE.REVISION === '128', THREE.REVISION);
-  // assets: só de ../nikos/modelos/, nenhum de nikos-2
+  // assets: só de ../nikos/modelos/; exceção registrada na D-064: cipreste e arbusto do 0 A.D. em nikos-2/modelos/0ad/
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  ok('GLBs vêm de jogos/nikos/modelos', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
   ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
   ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
 
@@ -251,6 +251,17 @@ export async function rodar() {
       const rota = [[fim[0], fim[1] + 2], [A.x, A.z + 14], [pal.x, pal.z], [pal.x - 3, dr.z], [dr.x + dr.w / 2 - 2, dr.z]].map(([x, z]) => andarAte(x, z, .9, cam, 2500).ok);
       ok('Academia: a pé pela estrada até a frente do ginásio, a palestra e a pista (câmera vigiada)', rota.every(Boolean), rota);
       Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
+      // flora do corredor (D-064): cipreste e arbusto do 0 A.D., instanciados, sem colisão, fora do leito, da saída do Dípilo e da palestra
+      {
+        const F = await import('../js/mundo/flora-corredor.js'), { D: DD } = await import('../js/mundo/planta.js'), { segNearest: segN } = await import('../js/util.js');
+        for (let i = 0; i < 200 && !F.FLORA.pronto; i++) await sleep(50);
+        const est = DD.roads.find(r => r.id === 'academia'), todos = [...F.FLORA.pontos.cip, ...F.FLORA.pontos.arb];
+        const noLeito = todos.filter(([x, z]) => { let m = 1e9; for (let i = 0; i < est.points.length - 1; i++) m = Math.min(m, segN(x, z, est.points[i][0], est.points[i][1], est.points[i + 1][0], est.points[i + 1][1]).d); return m < est.width / 2 + 1.5; });
+        const nasInst = []; N().scene.traverse(o => { if (o.isInstancedMesh && (o.count === F.FLORA.cipreste || o.count === F.FLORA.arbusto) && o.material.alphaTest > 0) nasInst.push(o.count); });
+        const perto = todos.filter(([x, z]) => Math.hypot(x + 155, z + 130) < 15 || Math.hypot(x - A.x, z - A.z - 15) < 6);
+        ok('Flora do corredor: modelos 0 A.D. carregados e instanciados (4 a 10 ciprestes, 10 a 30 arbustos)', F.FLORA.pronto && F.FLORA.cipreste >= 4 && F.FLORA.cipreste <= 10 && F.FLORA.arbusto >= 10 && F.FLORA.arbusto <= 30 && nasInst.length >= 2, [F.FLORA.cipreste, F.FLORA.arbusto, nasInst]);
+        ok('Flora do corredor: nada no leito da estrada, na saída do Dípilo nem na frente da fachada', noLeito.length === 0 && perto.length === 0, { noLeito: noLeito.slice(0, 3), perto: perto.slice(0, 3) });
+      }
     }
     // modelos: as casas são instâncias (kits do 0 A.D.); os vasos viraram poucas malhas
     for (let i = 0; i < 200 && !(CERAMICO.vasos.children.length > 0 && CERAMICO.vasos.children.every(m => m.isMesh)); i++) await sleep(50);

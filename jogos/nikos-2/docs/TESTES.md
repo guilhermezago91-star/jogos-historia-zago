@@ -580,3 +580,11 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - **Não medido:** FPS real em notebook escolar (GPU de verdade); ginásio carregado em rede lenta; memória de GPU.
 
 **Correção (03/12/2026):** a falha dos passantes do Cerâmico era do teste, não do jogo nem da placa de vídeo. Ele media quanto cada passante terminou longe de onde saiu, e quem anda até o fim do trecho e volta termina perto do início. Agora mede a maior distância percorrida durante os 40 s simulados. Os 8 passantes andam entre 4 e 46 u. Fumaça: **238 de 238** (1366 × 768). A frase «provável efeito do desenho por software» acima fica superada.
+
+## D-064 — Flora do corredor (03/12/2026)
+
+- Playwright + Chromium com WebGL por software (SwiftShader), 1366 × 768, fora do repositório. Antes = commit f161837; depois = árvore de trabalho. Mesma câmera, escala e qualidade. Capturas em `docs/img/flora-antes-*.png` e `flora-depois-*.png` (saída do Dípilo, meio da estrada, chegada), `flora-comparacao-0ad.png` (as peças lado a lado) e `livro-creditos.png`.
+- **Fumaça: 240 de 240** (238 anteriores + 2 novas: flora montada e instanciada; nada no leito, na saída do Dípilo nem na frente da fachada). Inclui os percursos a pé de Nikos pela estrada da Academia, até a fachada, a palestra e a pista, com câmera vigiada (sem travar em quinas, sem teletransporte).
+- **Custo (chamadas / triângulos), antes → depois:** saída do Dípilo 203 → 206 / 462.861 → 465.761; meio da estrada 109 → 112 / 401.530 → 404.430; chegada 86 → 89 / 385.098 → 387.998. Ou seja, +3 chamadas e +2.900 triângulos (6 × 268 + 17 × 76), como calculado.
+- **Console:** nenhum erro nem aviso novo; nenhum arquivo ausente (nenhuma resposta 4xx). Carregamento dos dois GLB no GLTFLoader r128: sem aviso.
+- **Não medido:** FPS em notebook escolar (**PENDENTE**; o professor não quer medir agora; nada aqui declara desempenho aprovado), tempo de carga em rede lenta, memória de GPU. O percurso a pé foi simulado por código com teclado simulado; não houve teste com pessoa nem em celular.
