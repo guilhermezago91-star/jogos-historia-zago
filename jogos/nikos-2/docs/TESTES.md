@@ -569,3 +569,12 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Painel de navegador do aplicativo Claude (Chromium), viewport 1366 × 768, painel oculto durante a suíte. `tests/fumaca.js` **238 de 238** (234 anteriores + 4 novas: montagem sem escudos e ciprestes, prédio que bloqueia com palestra e pista livres, frente para o fim da estrada da Academia, rota a pé da estrada até a frente, a palestra e a pista com a câmera vigiada).
 - Inspeção visual por captura: chegada pela estrada na câmera do jogo e vista elevada da Academia.
 - Não executados: `tests/acropole-teatro.js` (área não tocada), FPS e custo de desenho, notebook escolar, teclado físico e celular.
+
+## D-062 — Capturas, console e custo (03/12/2026, segunda rodada)
+
+- Ferramenta: Playwright + Chromium headless com WebGL por software (SwiftShader), 1366 × 768, fora do repositório. «Antes» = commit b846698 (sem ginásio); «depois» = commit atual. Mesma câmera, mesma janela, mesma qualidade. Capturas: `docs/img/academia-antes-chegada.png`, `academia-depois-chegada.png`, `academia-antes-fachada.png`, `academia-depois-fachada.png`.
+- **Chamadas de desenho e triângulos (chegada pela estrada):** 80 → 86 chamadas; 366.923 → 385.098 triângulos (+18.175, não os ~5.311 esperados: o corredor ganhou também bosque e gente na D-063 entre as duas versões). Fachada: 81 → 88 chamadas; 366.925 → 385.184.
+- **Tempo de desenho em SwiftShader (só relativo, NÃO é FPS):** 17,6 → 29,4 ms (chegada) e 20,3 → 25,6 ms (fachada), com muita oscilação.
+- **Console:** nenhum erro. Avisos que já existiam antes: `flatShading` no MeshLambertMaterial e `KHR_texture_transform` do GLTFLoader. Nenhum arquivo ausente (nenhuma resposta 4xx).
+- **Fumaça: 237 de 238.** Falhou «Passantes do Cerâmico: andam pelas estradas (pelo menos 7 de 10 saíram do lugar)»: saíram 6 de 10, nenhum entrou em muro, rio, fosso ou casa. É do Cerâmico, não da Academia; provável efeito do desenho por software muito lento, **mas não foi investigado nem repetido no Chrome com GPU**. A suíte tinha dado 238 de 238 no registro anterior.
+- **Não medido:** FPS real em notebook escolar (GPU de verdade); ginásio carregado em rede lenta; memória de GPU.
