@@ -3425,7 +3425,7 @@ function talkTo(n){
 
 /* ---------- MISSÕES ---------- */
 const Q={
-  acucar:{title:'Açúcar',where:'Fale com o mestre do engenho, em São Vicente.',steps:['Corte 3 canas no canavial','Leve a cana até a moenda, na roda d’água','Leve o caldo até a fornalha','Leve o melado à casa de purgar','Leve o açúcar ao marinheiro, no porto'],step:null,count:0,done:false},
+  acucar:{title:'Açúcar',where:'Fale com o mestre do engenho, em São Vicente.',steps:['Corte 3 canas no canavial','Leve a cana até a moenda, na roda d’água','Interaja com a fornalha, ao sul da roda d’água, para obter o melado','Com o melado na mochila, interaja com a porta da casa de purgar pelo lado de fora','Leve o açúcar ao marinheiro, no porto'],step:null,count:0,done:false},
   farinha:{title:'Farinha',where:'Fale com a moradora da aldeia, em Piratininga.',steps:['Arranque 3 raízes na roça de mandioca','Leve as raízes à moradora','Torre a massa na fogueira, perto das ocas','Leve a farinha à moradora'],step:null,count:0,done:false},
   carta:{title:'A carta',where:'Fale com o padre Nóbrega, em São Vicente.',steps:['Leve a carta de Nóbrega ao irmão Anchieta, em Piratininga'],step:null,count:0,done:false},
 };
@@ -3460,7 +3460,7 @@ function questHook(n){
     if(a.step===null)return{pages:["Quer ver como se faz açúcar? Comece cortando 3 canas no canavial, aqui ao lado.","Fique de frente para uma cana e aperte A."],after:()=>qStart('acucar')};
     return{pages:[`Siga as etapas. Agora: ${qText('acucar')}.`]};
   }
-  if(n.id==='marinheiro'&&a.step===4)return{pages:["Açúcar de São Vicente! Vai no próximo navio para Lisboa, e de lá para outras partes da Europa.","Lá, só os ricos conseguem comprar. Por isso o açúcar dá tanto lucro aos donos de engenho."],after:()=>{qNext('acucar');addDiary('Missão','Açúcar: a cana é cortada, moída na moenda, o caldo ferve na fornalha e o melado seca em formas de barro na casa de purgar.');say('',["Você fez cada etapa uma vez só.","Nos engenhos, pessoas escravizadas faziam esse trabalho todos os dias, do nascer ao pôr do sol, sem salário e sem poder ir embora.","Missão concluída: Açúcar."],null,{k:'IT',i:15});}};
+  if(n.id==='marinheiro'&&a.step===4)return{pages:["Açúcar de São Vicente! Vai no próximo navio para Lisboa, e de lá para outras partes da Europa.","Lá, só os ricos conseguem comprar. Por isso o açúcar dá tanto lucro aos donos de engenho."],after:()=>{bag.delete(15);addDiary('Missão','Açúcar: a cana é cortada, moída na moenda, o caldo ferve na fornalha e o melado seca em formas de barro na casa de purgar.');qNext('acucar');say('',["Você fez cada etapa uma vez só.","Nos engenhos, pessoas escravizadas faziam esse trabalho todos os dias, do nascer ao pôr do sol, sem salário e sem poder ir embora.","Missão concluída: Açúcar."],null,{k:'IT',i:15});}};
   if(n.id==='mulher'){
     if(f.done)return null;
     if(f.step===null)return{pages:["Me ajuda a fazer farinha? Arranque 3 raízes de mandioca aqui na roça.","Fique de frente para um pé de mandioca e aperte A."],after:()=>qStart('farinha')};
@@ -3487,10 +3487,19 @@ function questAction(tg){
     hold={icon:16,t:.8,after:()=>{if(f.count>=3){qNext('farinha');say('',['Três raízes de mandioca! Leve para a moradora.'],null,{k:'IT',i:16});}else{updQuest();save();toast(`Raiz arrancada: ${f.count} de 3`);}}};return true;}
   if(tg.type!=='obj')return false;
   const id=tg.o.id;
-  const step=(k,icon,who,pages)=>{hold={icon,t:1,after:()=>{qNext(k);say(who,pages,null,{k:'IT',i:icon});}};return true;};
-  if(id==='roda'&&a.step===1)return step('acucar',13,'Moenda',["A roda d’água gira e move os cilindros da moenda.","A cana é esmagada entre eles, e escorre o caldo, doce e esverdeado.","Agora leve o caldo até a fornalha."]);
-  if(id==='forno'&&a.step===2)return step('acucar',14,'Fornalha',["Nas caldeiras, o caldo ferve em tachos de cobre por horas.","Ele engrossa e vira melado. O calor aqui é enorme!","Agora leve o melado à casa de purgar."]);
-  if(id==='engenho'&&a.step===3)return step('acucar',15,'Casa de purgar',["O melado vai para formas de barro em forma de cone.","Depois de algumas semanas, vira um bloco duro: o pão de açúcar.","Agora leve o açúcar ao marinheiro, no porto."]);
+/* ===== v291 — 1554: AÇÚCAR, o melado entra na mochila e é entregue na casa de purgar (pedido do professor, 04/12/2026) ===== */
+  const step=(k,icon,who,pages,onReady)=>{hold={icon,t:1,after:()=>{onReady?.();qNext(k);say(who,pages,null,{k:'IT',i:icon});}};return true;};
+  if(id==='roda'&&a.step===1)return step('acucar',13,'Moenda',["A roda d’água gira e move os cilindros da moenda.","A cana é esmagada entre eles, e escorre o caldo, doce e esverdeado.","Leve o caldo à fornalha do lado de fora, ao sul da roda d’água. Interaja com ela para obter o melado."]);
+  if(cur==='sv'&&id==='forno'&&a.step===2)return step('acucar',14,'Fornalha',[
+    "Nas caldeiras, o caldo ferve em tachos de cobre por horas.",
+    "Você recebeu o melado. Ele já está na mochila.",
+    "Fique de frente para a porta da casa de purgar, pelo lado de fora, e interaja para entregar o melado."
+  ],()=>bag.add(14));
+  if(cur==='sv'&&id==='engenho'&&a.step===3)return step('acucar',15,'Casa de purgar',[
+    "Você entregou o melado. Ele vai para formas de barro em forma de cone.",
+    "Depois de algumas semanas, vira um bloco duro: o pão de açúcar.",
+    "O pão de açúcar está na mochila. Leve-o ao marinheiro, no porto."
+  ],()=>{bag.delete(14);bag.add(15);});
   if(id==='fogo'&&f.step===2)return step('farinha',17,'Fogueira',["A massa vai ao fogo num tacho de barro e é mexida sem parar.","Ela seca e fica crocante: é a farinha de mandioca!","Leve a farinha para a moradora."]);
   return false;
 }
@@ -20966,7 +20975,8 @@ setTimeout(function(){
    ========================================================= */
 /* alvo de cada etapa de cada missão. n: pessoa, o: objeto (cena/id), p: lugar (cena/x,y), b: prédio (id) */
 const QT={
-  acucar:{giver:'n:mestre',steps:['p:sv/27,17','o:sv/roda','o:sv/forno','o:sv/engenho','n:marinheiro']},
+  /* ===== v291 — 1554: AÇÚCAR, o melado entra na mochila e é entregue na casa de purgar (pedido do professor, 04/12/2026) ===== */
+  acucar:{giver:'n:mestre',steps:['p:sv/27,17','o:sv/roda','o:sv/forno','b:engenho','n:marinheiro']},
   farinha:{giver:'n:mulher',steps:['p:pira/24,21','n:mulher','o:pira/fogo','n:mulher']},
   carta:{giver:'n:nobrega',steps:['n:anchieta']},
   agua:{giver:'n:dona',steps:['o:sp/chafariz','n:dona']},
@@ -21212,6 +21222,10 @@ function applySave(v){
   if(DIRS[v.dir])player.dir=v.dir;
   quizDone=!!v.quiz;quizDone2=!!v.quiz2;quizDone3=!!v.quiz3;quizDone4=!!v.quiz4;if(typeof v.exp5==='string'&&v.exp5.length===SCN.sp22.exp.length)SCN.sp22.exp.set(v.exp5.split('').map(Number));if(v.qs)Object.assign(quizScores,v.qs);if(v.sets&&typeof loadSets==='function')loadSets(v.sets);if(typeof v.exp4==='string'&&v.exp4.length===SCN.sp88.exp.length)for(let i=0;i<v.exp4.length;i++)SCN.sp88.exp[i]=v.exp4[i]==='1'?1:0;
   if(typeof v.reis==='number')reis=v.reis;if(typeof v.gmin==='number')gmin=v.gmin;if(typeof v.gday==='number')gday=v.gday;(v.lit||[]).forEach(i=>litLamps.add(i));(v.bag||[]).forEach(i=>bag.add(i));syncMula();
+  /* ===== v291 — 1554: AÇÚCAR, o melado entra na mochila e é entregue na casa de purgar (pedido do professor, 04/12/2026) ===== */
+  // Salvamentos antigos registravam a etapa do açúcar sem guardar o item correspondente.
+  if(!Q.acucar.done&&Q.acucar.step===3)bag.add(14);
+  if(!Q.acucar.done&&Q.acucar.step===4)bag.add(15);
   if(talkedE()>=needE()&&foundE()>=anaE().length&&(typeof needItemsE!=='function'||gotE()>=needItemsE()))portal={era,...PORTALS[era]};
   buildStatic();buildOcc();updHUD();mmDirty=true;
 }
