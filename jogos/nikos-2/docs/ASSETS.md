@@ -53,3 +53,6 @@ Sem arquivo novo. `0ad/agora0ad.glb`, nó `stoa` (o mesmo do original), lido de 
 
 ## Fase 7.4 (Ágora): modelos compartilhados usados pela ágora
 `0ad/ferreiro.glb` (nós `blacksmith`, `anvil`), `0ad/carga.glb` (nó `crates`), `0ad/handcart.glb`, `0ad/donkey.glb`, `0ad/dog.glb`, `0ad/agora0ad.glb` (nós `stoa`, `market`) e `lowpoly/marble_bench.glb`, todos de `../nikos/modelos/`, carregados por `motor/assets.js`. Mesma origem e licença do Nikos 1.0 (0 A.D., ver `LICENCA-0AD.txt`). Decisão: D-046.
+
+## Academia (D-062)
+Sem arquivo novo. `0ad/gymnasium.glb` (1.617.868 bytes, 6 malhas, 5.311 triângulos medidos), o mesmo do Nikos 1.0, lido de `../nikos/modelos/` sem cópia e instanciado uma só vez por `mundo/academia.js`. Retirados em memória: escudos (240 triângulos), ciprestes (322), lanças cruzadas da fachada e relevo dos frontões. Dependência registrada: o Liceu e Olímpia (Zeus; corrida, disco e salto) ficam para outras etapas.
