@@ -229,10 +229,10 @@ export async function rodar() {
       const rotaO = O.map(o => andarAte(...ia(o, 7.5), .9, cam, 2500).ok);
       ok('Oficinas: a pé do portão do Dípilo até a frente de cada oficina, pela passagem de terra do fosso (câmera vigiada)', rotaO.every(Boolean), rotaO);
       // passantes: andam de verdade e nunca ficam em lugar onde Nikos não pode pisar (muro, rio, fosso, casa)
-      const ant = G.GENTE.passantes.map(w => [w.x, w.z]), presos = new Set(); let movidos = 0;
-      for (let k = 0; k < 40; k++) { N().simular(60); G.GENTE.passantes.forEach((w, i) => { if (!C.canStand(w.x, w.z)) presos.add(i); }); }
-      movidos = G.GENTE.passantes.filter((w, i) => Math.hypot(w.x - ant[i][0], w.z - ant[i][1]) > 2).length;
-      ok('Passantes do Cerâmico: andam pelas estradas (pelo menos 7 de 10 saíram do lugar) e nunca entram em muro, rio, fosso ou casa', movidos >= 7 && presos.size === 0, [movidos, [...presos]]);
+      const ant = G.GENTE.passantes.map(w => [w.x, w.z]), presos = new Set(), longe = G.GENTE.passantes.map(() => 0); let movidos = 0;   // `longe`: maior distância do ponto de partida (quem vai e volta termina perto de onde saiu)
+      for (let k = 0; k < 40; k++) { N().simular(60); G.GENTE.passantes.forEach((w, i) => { if (!C.canStand(w.x, w.z)) presos.add(i); longe[i] = Math.max(longe[i], Math.hypot(w.x - ant[i][0], w.z - ant[i][1])); }); }
+      movidos = longe.filter(d => d > 2).length;
+      ok('Passantes do Cerâmico: andam pelas estradas (pelo menos 7 dos passantes saíram do lugar em algum momento) e nunca entram em muro, rio, fosso ou casa', movidos >= 7 && presos.size === 0, [movidos, [...presos]]);
       Object.assign(P, origP); N().CAM.snap = true; N().simular(5);   // volta para onde estava: o teste seguinte (atividade do vaso) começa da praça
     }
     // Academia (D-062): ginásio do 0 A.D. do Nikos 1.0 sem escudos, lanças, relevo do frontão e ciprestes; palestra e pista livres
