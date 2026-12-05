@@ -224,3 +224,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `tests/acropole-teatro.js`: o teste da câmera do templo e do Odeão (D-065) olha o corpo do prédio, não a folga dos degraus do colisor (a câmera em cima do degrau, fora da parede, dava falha falsa).
 - `js/missao/agora-textos.js`: três frases do teatro ajustadas (bancos de madeira, pouco mais de 100 anos, vários dias) (D-067). `tests/acropole-teatro.js`: 1 verificação nova.
 - `js/mundo/teatro.js` e `js/mundo/cidade.js`: a plateia senta só nos bancos; nada de gente nem prancha dentro do morro; 12 de corpo inteiro mantidos; multidão 88 → 95 (D-068). `tests/acropole-teatro.js`: 1 verificação nova.
+
+### D-070 — Academia: marco, água, altares e atletas (05/12/2026, branch `nikos-2-paridade`)
+
+- Novos: `js/mundo/academia-sagrado.js`, `js/mundo/academia-atletas.js`, `tests/academia-sagrado.js`. Alterados: `js/main.js`, `js/missao/academia-atividades.js` (cartão «O marco da Academia»), `tests/fumaca.js` (cartões 60 → 61; descobertas 62 → 63).
+- Testes: academia-sagrado 20/20, fumaça 240/240, acropole-teatro 40/40 (Chrome automatizado). Teclado físico, celular e FPS em notebook escolar: não testados.

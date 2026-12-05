@@ -6,6 +6,8 @@ import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.j
 import { carregarPlanta, Hg } from './mundo/planta.js';
 import { construirCidade } from './mundo/cidade.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
+import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
+import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
 import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
 import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/acropole.js';
 import { construirMercado } from './mundo/mercado.js';
@@ -70,6 +72,7 @@ function atualizar(dt, t) {
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
+  atualizarAtletas();
   atualizarCeramico();
   atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
@@ -159,6 +162,8 @@ async function iniciar() {
   construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
   construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
   construirAcademia(scene);      // ginásio da Academia (0 A.D. do Nikos 1.0), palestra e pista (D-062)
+  construirAcademiaSagrada(scene); // horos, água e altares (D-070)
+  construirAtletas(scene);       // lutadores e discóbolo na palestra (D-070)
   construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
   construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
