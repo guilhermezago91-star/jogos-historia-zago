@@ -42,3 +42,16 @@ Novas missões, novas divindades (3 de 15 implementadas), reconstrução de Aten
 ## Acrópole e Teatro de Dioniso — feitos (02/12/2026)
 
 D-057 a D-060, incluindo o Brauronion e os cartões da etapa 5; passagem em [HANDOFF-ACROPOLE-TEATRO.md](HANDOFF-ACROPOLE-TEATRO.md). Próximas regiões (Academia, Pireu), sons ambientais, dia e noite, estrada das Muralhas Longas, colisões da multidão da Pnyx e otimização global continuam para etapas próprias.
+
+## Complemento da Fase 6 — cenários para missões futuras (05/12/2026)
+
+Decisão do professor: explicitar quatro dependências de cenário no roteiro da 2.0. Algumas já constavam do conceito original ou da Planta C, mas ainda não tinham uma entrega de cenário claramente definida neste roteiro. A aprovação é de planejamento, não de implementação imediata das missões.
+
+| Cenário | Solução aprovada | Missão vinculada | Situação |
+|---|---|---|---|
+| Santuário de Asclépio | Identificar um local historicamente adequado na área urbana de Atenas, pesquisando o santuário e sua configuração em 415 a.C. antes de definir a implantação. Avaliar o setor sul da Acrópole, sem escolher um lote arbitrário nem bloquear acessos existentes. | Asclépio — cura, religião e medicina | Planejado; localização e reconstrução a validar |
+| Necrópole do Cerâmico | Utilizar a área funerária já reservada na Planta C (cemetery); distinguir das sepulturas públicas do Demosion Sema. Detalhar caminhos, túmulos, estelas, vasos e oferendas compatíveis com a data. | Hades — práticas funerárias e crenças sobre o além | Planejado; aproveitar espaço existente |
+| Escola de música | Reutilizar uma casa do tecido urbano existente e adaptar seu interior ou pátio para aulas, com bancos, lira, mestre e alunos. Não criar uma região ou edifício monumental separado; escolher a casa após verificar acessos e colisões. | Apolo — música e educação | Planejado; casa a selecionar |
+| Muralhas Longas | Inventariar e reaproveitar o cenário e os elementos já existentes no Nikos 1.0, adaptando-os à Planta C e à ligação futura com o Pireu. Verificar continuidade, passagem, relevo e colisões; não reconstruir do zero sem necessidade. | Poseidon — acesso ao Pireu, comércio e navegação | Planejado; migração pendente |
+
+Manter o trabalho atual na Academia e a construção da cidade antes da expansão para Pireu e Olímpia. Preparar os cenários antes de programar as novas missões; preservar o capítulo 1, o motor atual, as vias principais e as reservas de missão da Planta C. A posição exata da escola e do santuário, a solução de escala das Muralhas Longas e quaisquer alterações cartográficas ficam para revisão e autorização próprias. Não modificar código, mapa ou assets nesta atualização documental.
