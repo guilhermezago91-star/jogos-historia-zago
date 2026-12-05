@@ -7,7 +7,7 @@ Classificação das informações (Protocolo das IAs): **confirmado** (visto no 
 ## Veredito
 
 - **Jogável e estável: pronto com ressalvas.** Arquitetura, peça, cartões, ator, colisões e câmera passam nos testes; uma regressão de câmera (templo e Odeão) foi corrigida.
-- **História (415 a.C.): pronto com ressalvas.** Sem pedra de Licurgo, mármore, proscênio ou nada romano; mas a forma curva da arquibancada, a borda de pedra da orquestra, o coro de 12 em roda e duas frases dos textos pedem decisão.
+- **História (415 a.C.): pronto com ressalvas.** Sem pedra de Licurgo, mármore, proscênio ou nada romano. Coro de 15 e três frases corrigidos com autorização (D-066, D-067); a forma curva da arquibancada, a borda de pedra da orquestra e a dança em roda continuam como estão, por decisão do professor (04/12/2026).
 - **Paridade com o 1.0: pronto com ressalvas.** Tudo o que o 1.0 tinha está no 2.0, menos o nome flutuante de quem fala e as luzes acesas (já eram pendências registradas); 6 fileiras em vez de 11 é diferença aprovada.
 
 ## 1. Estado atual (confirmado no código)
@@ -85,10 +85,10 @@ Também conferido: console sem erros (só os avisos antigos NIK-010 do GLTFLoade
 | A1 | Câmera entra nas paredes do templo de Dioniso e do Odeão | bug (regressão) | Média | **Corrigido** em `d39e107` (D-065), com teste |
 | A2 | Instruções (`CLAUDE.md`, `AGENTS.md`) pediam fumaça 233 de 233; hoje são 240 | documentação | Baixa | **Corrigido** em `2b7551a` |
 | A3 | TESTES.md registrava 36 testes do teatro; a base tem 37 | documentação | Baixa | Anotado em TESTES.md (D-065) |
-| A4 | Coro de 12 vs. texto "15 membros" (H3) | anacronismo / incoerência | Média | **Proposta** |
-| A5 | Arquibancada curva vs. hipótese retilínea do século V (H1) | anacronismo provável | Média | **Proposta** |
-| A6 | Borda de pedra da orquestra (H2) | anacronismo possível | Baixa | **Proposta** |
-| A7 | Frases H4, H5, H6 | texto a verificar | Baixa | **Proposta** |
+| A4 | Coro de 12 vs. texto "15 membros" (H3) | anacronismo / incoerência | Média | **Corrigido** em `5d711b0` (D-066), autorizado; a dança continua em roda |
+| A5 | Arquibancada curva vs. hipótese retilínea do século V (H1) | anacronismo provável | Média | Mantida como está (professor escolheu só coro e frases, 04/12/2026) |
+| A6 | Borda de pedra da orquestra (H2) | anacronismo possível | Baixa | Mantida como está (idem) |
+| A7 | Frases H4, H5, H6 | texto a verificar | Baixa | **Corrigido** em `ccb1209` (D-067), autorizado |
 | A8 | Nome flutuante de quem fala na peça | paridade | Baixa | Pendente (já registrado) |
 | A9 | Luzes das lamparinas | paridade | Baixa | Pendente (etapa de dia e noite) |
 
@@ -111,3 +111,9 @@ Também conferido: console sem erros (só os avisos antigos NIK-010 do GLTFLoade
 - Decisões D-057 a D-061 e D-065 (`docs/DECISOES.md`); `NIKOS-ACROPOLE-415-REVISAO.md` (Memoria-Central).
 - Christina Papastamati-von Moock, estudos do teatro de madeira de Dioniso (citados na revisão da Acrópole; a verificar a referência completa).
 - Pausânias 1.20.3–4; Plutarco, *Péricles* 13 (fontes tardias). Eliano, *Varia Historia* 2.8; Pólux, *Onomástico* 4.108–109; Mármore de Paros; Csapo e Slater (1995) — a verificar.
+
+## Atualização 04/12/2026 — decisão do professor ("Coro e frases")
+
+- **Feito:** coro de 15 (`5d711b0`, D-066) e as três frases (`ccb1209`, D-067).
+- **Mantido sem mudança:** arquitetura curva, borda de pedra da orquestra, dança em roda, nome flutuante de quem fala (continua pendência antiga).
+- Testes depois das duas mudanças: `tests/acropole-teatro.js` **39 de 39**; `tests/fumaca.js` **240 de 240**.
