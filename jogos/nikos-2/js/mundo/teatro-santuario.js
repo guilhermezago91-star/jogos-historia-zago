@@ -18,11 +18,11 @@ export const SANTUARIO = { ok: false, pontos: {} };
 
 export function construirSantuario(scene) {
   if (!TEATRO.ok || !STRUCT.dionysus) return SANTUARIO;
-  const B = new Batch(), R = new Batch();   // R: telhados (entram nos OCLUSORES, para a câmera não ficar atrás deles)
+  const B = new Batch(), R = new Batch();   // B: degraus, paredes e colunas; R: telhados (os dois entram nos OCLUSORES)
   templo(B, R);
   odeao(B, R);
-  scene.add(B.mesh());
-  const r = R.mesh(); scene.add(r); OCLUSORES.push(r);
+  const b = B.mesh(); scene.add(b);
+  const r = R.mesh(); scene.add(r); OCLUSORES.push(b, r);   // paredes e telhados barram a câmera, como a caixa antiga de cidade.js (correção D-065)
   // ponto do cartão dos vendedores: perto da vendedora de figos (oeste), do lado de fora; a 3,8 u dela (o anel não encosta em pessoa)
   const v = VIDA_TEATRO.vendedores[0];
   if (v) SANTUARIO.pontos.vendedores = { p: [v.x - 2.2, v.z + 3.1], foco: [v.x, v.z, 1.0], r: 2.2 };

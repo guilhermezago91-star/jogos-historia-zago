@@ -462,3 +462,9 @@ Autor: Wildfire Games (https://www.wildfiregames.com/), licença CC BY-SA 3.0. F
 **Limites:** o corredor tem só 111 u de estrada e 15 u ficam livres na saída do Dípilo; por isso saíram 6 ciprestes e 17 arbustos, menos que os 8–10 e 20–30 da proposta.
 
 **A Academia continua não concluída:** faltam atletas (corredores, lutadores, pedótriba e discóbolo), o cartão «A palestra da Academia», atividades, Liceu e necrópoles.
+
+## D-065 — Teatro: paredes do templo de Dioniso e do Odeão barram a câmera (04/12/2026, branch `nikos-2-teatro`)
+
+Revisão do Teatro de Dioniso (pedido do professor, 04/12/2026). **Regressão da D-060, etapa 4 (`b22cea0`):** o templo antigo de Dioniso e o Odeão substituíram a caixa genérica de `cidade.js`, que barrava a câmera (`add(..., true)`); no módulo novo só os telhados entraram nos `OCLUSORES`. Com Nikos de costas para o templo ou para o Odeão (por exemplo, entre a skené e o templo, olhando para o teatro), a câmera entrava na parede e a tela ficava toda bege.
+
+Correção mínima (`js/mundo/teatro-santuario.js`): degraus, paredes e colunas (a mesma malha já desenhada) também entram nos `OCLUSORES`. Nada mudou de lugar; sem asset, colisor ou texto novo. Teste novo em `tests/acropole-teatro.js` (quatro posições encostadas no templo e no Odeão): falhou antes (3 de 4 com a câmera dentro do prédio) e passa depois.

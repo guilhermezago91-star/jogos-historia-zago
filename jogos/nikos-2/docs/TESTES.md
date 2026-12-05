@@ -588,3 +588,11 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - **Custo (chamadas / triângulos), antes → depois:** saída do Dípilo 203 → 206 / 462.861 → 465.761; meio da estrada 109 → 112 / 401.530 → 404.430; chegada 86 → 89 / 385.098 → 387.998. Ou seja, +3 chamadas e +2.900 triângulos (6 × 268 + 17 × 76), como calculado.
 - **Console:** nenhum erro nem aviso novo; nenhum arquivo ausente (nenhuma resposta 4xx). Carregamento dos dois GLB no GLTFLoader r128: sem aviso.
 - **Não medido:** FPS em notebook escolar (**PENDENTE**; o professor não quer medir agora; nada aqui declara desempenho aprovado), tempo de carga em rede lenta, memória de GPU. O percurso a pé foi simulado por código com teclado simulado; não houve teste com pessoa nem em celular.
+
+## Revisão do Teatro — D-065 (04/12/2026, branch `nikos-2-teatro`)
+
+- Painel do navegador do aplicativo Claude (Chromium), viewport 1366 × 768, base `f587050`, página recém-aberta e salvamento do protótipo limpo antes da fumaça.
+- **Antes da correção:** `tests/fumaca.js` **240 de 240**; `tests/acropole-teatro.js` **37 de 37** (o registro anterior dizia 36; a contagem atual da base é 37). Com o teste novo: **37 de 38** — a câmera entrou no templo (lado leste) e no Odeão (lados norte e sul).
+- **Depois da correção:** `tests/acropole-teatro.js` **38 de 38**; `tests/fumaca.js` **240 de 240** (a fumaça não muda de contagem: o teste novo está no arquivo do teatro). Console sem erros.
+- Conferido também por script: os seis pontos do Teatro (cartões teatro, peça, templo, Odeão, vendedores e o ator) ficam em chão livre e são alcançáveis a pé a partir da Ágora; nenhum ator, espectador ou vendedor fica dentro de colisor.
+- Não testado: teclado físico, celular, FPS em notebook escolar (painel do navegador não serve para FPS, NIK-008).

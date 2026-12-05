@@ -215,3 +215,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/cidade.js`: chama a flora depois do bosque. `js/ui/livro.js`: linha de créditos no Livro dos Deuses.
 - `tests/fumaca.js`: 2 verificações novas; o teste dos GLBs aceita só esses dois arquivos de `nikos-2/modelos/0ad/`.
 - Custo: +3 chamadas de desenho e +2.900 triângulos por vista. FPS em notebook escolar: PENDENTE.
+
+## Teatro de Dioniso — revisão (D-065) — 04/12/2026 (branch `nikos-2-teatro`)
+
+- `js/mundo/teatro-santuario.js`: as paredes do templo antigo de Dioniso e do Odeão voltam a barrar a câmera (regressão da D-060, etapa 4). Antes, de costas para esses prédios, a câmera entrava na parede.
+- `tests/acropole-teatro.js`: 1 verificação nova (câmera junto do templo e do Odeão).

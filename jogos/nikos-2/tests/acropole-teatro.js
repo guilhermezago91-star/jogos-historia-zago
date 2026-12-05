@@ -86,6 +86,20 @@ export async function rodar() {
   { em(T.cx, T.oz - 3.6); P.face = Math.PI; const k = N().teclas; k.w = true; N().simular(70); k.w = false; N().simular(20);
     ok('Teatro: a escada central sobe a arquibancada (Nikos anda até a fileira de cima livre e fica acima do chão)', P.z < T.oz - 5.2 && P.y > .85 && C.canStand(P.x, P.z), [P.x, P.z, P.y]); }
 
+  // ---------- câmera junto do templo de Dioniso e do Odeão (regressão do D-060, etapa 4: só os telhados barravam a câmera) ----------
+  { const { SANTUARIO, ODEAO } = await import('../js/mundo/teatro-santuario.js'), Sd = D.footprints.find(f => f.id === 'dionysus');
+    const casos = [   // Nikos encostado do lado de fora, de costas para o prédio: a câmera, atrás dele, não pode entrar nas paredes
+      ['templo, lado norte', T.cx, Sd.z - Sd.depth / 2 - 2.2, Math.PI, 'dionysus'],
+      ['templo, lado leste', SANTUARIO.pontos.templo.p[0], SANTUARIO.pontos.templo.p[1] + 1.5, Math.PI / 2, 'dionysus'],
+      ['Odeão, lado norte', ODEAO.x, ODEAO.z - ODEAO.lado / 2 - 2.2, Math.PI, 'odeao'],
+      ['Odeão, lado sul', ODEAO.x, ODEAO.z + ODEAO.lado / 2 + 2.2, 0, 'odeao']];
+    const dentro = [];
+    for (const [nome, x, z, face, tag] of casos) {
+      em(x, z); P.face = face; N().simular(40); const c = N().camera.position, h = C.solidHit(c.x, c.z, .01);
+      if (!C.canStand(x, z) || (h && h.tag === tag)) dentro.push([nome, C.canStand(x, z), +c.x.toFixed(1), +c.y.toFixed(1), +c.z.toFixed(1)]);
+    }
+    ok('Teatro: de costas para o templo de Dioniso ou para o Odeão, a câmera não entra nas paredes', dentro.length === 0, dentro); }
+
   // ---------- personagens ----------
   ok('Teatro: três atores mascarados, aulo, coro de 12 e 12 espectadores com corpo inteiro; plateia instanciada', T.atores.length === 3 && T.atores.every(a => a.mascara && a.mascara.visible) && T.aulete && T.coro.length === 12 && T.sentados.length >= 8 && T.plateia.length > 60 && T.publico.length === 3, [T.sentados.length, T.plateia.length]);
   ok('Teatro: Hécuba ajoelhada, Taltíbio com bastão e Andrômaca; o tocador de aulo não usa máscara', T.hecuba.kneel === true && T.taltibio.g.children.some(o => o.geometry && o.geometry.parameters && o.geometry.parameters.height === 2.2) && !T.aulete.mascara.visible);

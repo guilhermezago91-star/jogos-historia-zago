@@ -65,3 +65,9 @@ O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no prot�
 | NIK-014 | **Corrigido** | Com o quadro de texto aberto, a imagem sobe pela metade da altura do quadro (`ajustarVista`): Nikos fica na parte livre da tela. A ajuda do rodapé também some enquanto o quadro está aberto. |
 | NIK-016 | **Corrigido** | Mesma regra: em 1366 × 768, a Nike, o escudo e a serpente ficam acima do quadro (conferido nas três perguntas, em tela). |
 | NIK-017 | **Avaliado; orientação melhorada** | Distância medida por caminho real (grade de 1 m sobre `canStand`): **Partenon → olival = 442 m** (≈ 40 s correndo, ≈ 74 s andando); casa → olival = 116 m; casa → sacerdotisa = 276 m; olival → hermas = 239 m. O trecho longo é a saída do Partenon, não a casa (o "380 u" da D-028 era uma estimativa). Planta C e lugares intocados. A tecla C (e o botão "Mostrar o caminho") já existiam e bastam para pular o trecho; o painel agora mostra **"Destino a cerca de N metros"** e, acima de 100 m, lembra: "Longe? Aperte C". |
+
+## Revisão do Teatro de Dioniso (04/12/2026)
+
+| ID | Prioridade | Situação | Descrição |
+|---|---|---|---|
+| NIK-018 | Média | **Corrigido** (D-065) | De costas para o templo antigo de Dioniso ou para o Odeão, a câmera entrava na parede e a tela ficava bege (só os telhados barravam a câmera desde a D-060, etapa 4). Reproduzido no painel do navegador em (85; 134), olhando para o norte, e pelo teste novo (3 de 4 posições). |
