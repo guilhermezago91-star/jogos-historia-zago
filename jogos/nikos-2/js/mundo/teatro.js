@@ -12,6 +12,7 @@ import { Batch, tileMesh } from './geometria.js';
 import { criarFigura, clothGeo } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
 import { colocarPeca } from '../motor/assets.js';
+import { alturaDesenhada } from './cidade.js';
 import { cortar } from '../missao/agora-conversas.js';
 import { P } from '../estado.js';
 
@@ -58,6 +59,8 @@ export function construirTeatro(scene) {
   const L = LOC.theatre, F = FP.theatre; if (!L || !F) return TEATRO;
   const cx = L.x, zS = L.z + F.depth / 2, zk = zS - ESK / 2 - .1, oz = zk - ESK / 2 - .4 - RO, R = R0 + FILAS * PASSO, top = TEATRO.top;
   const rowY = i => SUBIDA * (i + 1), B = new Batch();
+  // chão que se vê: a malha do terreno pode passar acima de Hg na escarpa (D-068); prancha e pessoa só onde o morro desenhado não as cobre
+  const chao = (x, z) => Math.max(Hg(x, z), alturaDesenhada(x, z)), pranchas = new Set();
   Object.assign(TEATRO, { ok: true, cx, oz, zk, R });
 
   // ---------- orquestra de terra batida, com a borda de pedra, e o altar de Dioniso (thymele) ----------
@@ -72,7 +75,8 @@ export function construirTeatro(scene) {
     const r = R0 + i * PASSO + PASSO / 2, n = Math.ceil(Math.PI * r / 1.0), dphi = Math.PI / n, y = rowY(i); let vis = 0;
     for (let k = 0; k < n; k++) {
       const phi = -Math.PI / 2 + (k + .5) * dphi, x = cx + r * Math.sin(phi), z = oz - r * Math.cos(phi);
-      if (Hg(x, z) > y + .3) continue;
+      if (chao(x, z) > y) continue;                                 // o morro desenhado cobriria a prancha (D-068)
+      pranchas.add(i + ':' + k);
       const w = 2 * r * Math.sin(dphi / 2) + .14; vis++;
       B.box(x, -.25, z, w, y + .25 - .1, PASSO, -phi, TERRA);      // terraço de terra batida
       B.box(x, y - .1, z, w, .1, PASSO * .92, -phi, TABUA);        // prancha de madeira (ikrion)
@@ -80,6 +84,11 @@ export function construirTeatro(scene) {
     cobertas.push(vis);
   }
   TEATRO.filasVisiveis = cobertas;
+  // lugar para sentar: a prancha daquela fileira existe e o morro desenhado fica abaixo do assento em volta da pessoa (D-068)
+  const temBanco = (x, z, fila) => {
+    const r = R0 + fila * PASSO + PASSO / 2, n = Math.ceil(Math.PI * r / 1.0), dphi = Math.PI / n, k = Math.floor((Math.atan2(x - cx, oz - z) + Math.PI / 2) / dphi);
+    return pranchas.has(fila + ':' + k) && [[0, 0], [.3, 0], [-.3, 0], [0, .3], [0, -.3]].every(([a, b]) => chao(x + a, z + b) <= rowY(fila) - .05);
+  };
   // muros de contenção de pedra nas duas pontas (analemmata), em degraus, e colisão
   for (const s of [-1, 1]) {
     for (let i = 0; i < FILAS; i++) B.box(cx + s * (R0 + i * PASSO + PASSO / 2), -.3, oz + .5, PASSO + .02, rowY(i) + .3, 1.0, 0, i % 2 ? PEDRA : PEDRA2);
@@ -141,8 +150,14 @@ export function construirTeatro(scene) {
   // 12 espectadores com corpo inteiro e animação, sentados nas primeiras fileiras (Nikos 1.0); o resto da plateia é instanciado
   const aleat = [];
   for (let i = 0; i < 12; i++) {
-    const fila = i % 4, r = R0 + fila * PASSO + .5, a = -1.1 + (i * .53) % 2.2, x = cx + r * Math.sin(a), z = oz - r * Math.cos(a), y = rowY(fila);
-    if (Hg(x, z) > y + .1) continue;
+    const fila = i % 4, r = R0 + fila * PASSO + .5, a0 = -1.1 + (i * .53) % 2.2, y = rowY(fila);
+    // se o lugar ficar no morro, a pessoa procura o banco livre mais próximo na mesma fileira, primeiro para longe do meio (D-068: continuam 12)
+    let x = 0, z = 0, achou = false;
+    for (const d of [0, .12, -.12, .24, -.24, .36, -.36, .48, -.48, .6, -.6]) {
+      const a = Math.max(-1.45, Math.min(1.45, a0 + d * Math.sign(a0 || 1))); x = cx + r * Math.sin(a); z = oz - r * Math.cos(a);
+      if (temBanco(x, z, fila) && aleat.every(o => Math.hypot(o.x - x, o.z - z) > .8)) { achou = true; break; }
+    }
+    if (!achou) continue;
     const f = criarFigura({ tunic: TUN[i % TUN.length], himation: i % 2 ? TUN[(i + 3) % TUN.length] : null, beard: i % 3 !== 0 });
     f.legs.forEach(l => { l.visible = false; }); f.seated = true; f.g.position.set(x, y - .72, z); f.g.rotation.y = Math.atan2(cx - x, oz - z);
     scene.add(f.g); f.x = x; f.z = z; registrarNpc(f); cortar(f); aleat.push(f);
@@ -150,10 +165,10 @@ export function construirTeatro(scene) {
   TEATRO.sentados = aleat;
   const lugares = [];
   for (let i = 0; i < FILAS; i++) {
-    const r = R0 + i * PASSO + .45, n = Math.floor(r * Math.PI * .96 / .8), y = rowY(i);
+    const r = R0 + i * PASSO + .45, n = Math.floor(r * Math.PI * .96 / .7), y = rowY(i);   // .7 u entre pessoas (era .8): repõe os lugares que ficaram no morro (D-068)
     for (let k = 0; k < n; k++) {
       const a = -Math.PI * .48 + Math.PI * .96 * (k + .5 * (i % 2)) / n, x = cx + r * Math.sin(a), z = oz - r * Math.cos(a);
-      if (Math.abs(x - cx) < 1.7 || rnd() < .08 || Hg(x, z) > y - .05) continue;
+      if (Math.abs(x - cx) < 1.7 || rnd() < .08 || !temBanco(x, z, i)) continue;
       if (aleat.some(f => Math.hypot(f.x - x, f.z - z) < .7)) continue;
       lugares.push([x, y, z]);
     }

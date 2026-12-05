@@ -607,3 +607,10 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 
 - Mesmo ambiente. Com o teste novo e o texto antigo: `tests/acropole-teatro.js` **38 de 39**. Depois da troca: **39 de 39**.
 - `tests/fumaca.js` **240 de 240** depois da troca (página nova, salvamento limpo).
+
+## Plateia nos bancos — D-068 (04/12/2026, branch `nikos-2-teatro`)
+
+- Mesmo ambiente (painel do navegador, 1366 × 768). Com o teste novo e o código antigo: `tests/acropole-teatro.js` **39 de 40** (2 pessoas fora da prancha, em (90,7; 116,7) e (87,5; 117,3)).
+- Primeira versão da correção: 38 de 40 (sobravam só 7 pessoas de corpo inteiro); corrigido fazendo-as procurar banco livre na mesma fileira.
+- Versão final: `tests/acropole-teatro.js` **40 de 40** (12 de corpo inteiro, 95 na multidão); `tests/fumaca.js` **240 de 240** (página nova, salvamento limpo). Console sem erros.
+- Capturas antes/depois: `docs/img/teatro-plateia-perto-antes.jpg`, `-perto-depois.jpg`, `-cima-antes.jpg`, `-cima-depois.jpg`.

@@ -55,8 +55,18 @@ function groundColor(x, z, h) {
   const f = fossoProf(x, z); if (f > .05) { const k = Math.min(f / 1.2, 1) * .45; c = [c[0] + (.50 - c[0]) * k, c[1] + (.40 - c[1]) * k, c[2] + (.28 - c[2]) * k]; }   // fundo do fosso: terra escura
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n, 0, 1)];
 }
+const TERRENO = { STEP: 2, X0: -300, Z0: -250 };
+// altura do chão como ele aparece na tela: os mesmos triângulos da malha de buildTerrain (vértices em Hv a cada 2 u).
+// Entre os vértices, a malha pode ficar acima de Hv/Hg (ex.: na escarpa da Acrópole junto do teatro, D-068).
+export function alturaDesenhada(x, z) {
+  const { STEP, X0, Z0 } = TERRENO, u = (x - X0) / STEP, v = (z - Z0) / STEP, i = Math.floor(u), j = Math.floor(v), fx = u - i, fz = v - j;
+  const h = (a, b) => Hv(X0 + a * STEP, Z0 + b * STEP), ha = h(i, j), hb = h(i + 1, j), hc = h(i, j + 1);
+  if (fx + fz <= 1) return ha + (hb - ha) * fx + (hc - ha) * fz;          // triângulo a, c2, b
+  const hd = h(i + 1, j + 1); return hd + (hc - hd) * (1 - fx) + (hb - hd) * (1 - fz);   // triângulo b, c2, d
+}
+
 function buildTerrain(scene) {
-  const STEP = 2, X0 = -300, Z0 = -250, NX = 300, NZ = 250;
+  const { STEP, X0, Z0 } = TERRENO, NX = 300, NZ = 250;
   const pos = new Float32Array((NX + 1) * (NZ + 1) * 3), col = new Float32Array((NX + 1) * (NZ + 1) * 3), idx = new Uint32Array(NX * NZ * 6);
   let k = 0;
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {

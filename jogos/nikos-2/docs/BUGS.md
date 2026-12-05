@@ -71,3 +71,4 @@ O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no prot�
 | ID | Prioridade | Situação | Descrição |
 |---|---|---|---|
 | NIK-018 | Média | **Corrigido** (D-065) | De costas para o templo antigo de Dioniso ou para o Odeão, a câmera entrava na parede e a tela ficava bege (só os telhados barravam a câmera desde a D-060, etapa 4). Reproduzido no painel do navegador em (85; 134), olhando para o norte, e pelo teste novo (3 de 4 posições). |
+| NIK-019 | Baixa | **Corrigido** (D-068) | Duas pessoas da plateia do teatro afundavam no morro (o lugar era escolhido pelo chão de andar, e a malha desenhada fica mais alta na escarpa). Reproduzido pelo teste novo e pelas capturas. |

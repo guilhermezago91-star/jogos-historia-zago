@@ -223,3 +223,4 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/teatro.js`: coro de 15 em vez de 12, como diz o texto da peça (D-066). `tests/acropole-teatro.js` pede 15.
 - `tests/acropole-teatro.js`: o teste da câmera do templo e do Odeão (D-065) olha o corpo do prédio, não a folga dos degraus do colisor (a câmera em cima do degrau, fora da parede, dava falha falsa).
 - `js/missao/agora-textos.js`: três frases do teatro ajustadas (bancos de madeira, pouco mais de 100 anos, vários dias) (D-067). `tests/acropole-teatro.js`: 1 verificação nova.
+- `js/mundo/teatro.js` e `js/mundo/cidade.js`: a plateia senta só nos bancos; nada de gente nem prancha dentro do morro; 12 de corpo inteiro mantidos; multidão 88 → 95 (D-068). `tests/acropole-teatro.js`: 1 verificação nova.

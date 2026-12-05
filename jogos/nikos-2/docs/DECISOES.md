@@ -480,3 +480,16 @@ Correção mínima (`js/mundo/teatro-santuario.js`): degraus, paredes e colunas 
 - Cartão `teatro`: "há menos de 100 anos" → "há pouco mais de 100 anos" (a tradição põe Téspis por volta de 534 a.C., uns 120 anos antes de 415; Mármore de Paros, a verificar a passagem).
 - Conversa `t_ator`: "Quatro dias de teatro" → "Vários dias de teatro" (a duração da festa durante a guerra é discutida).
 Nada mais nos textos mudou.
+
+## D-068 — Teatro: a plateia senta só nos bancos, nunca no morro (04/12/2026, branch `nikos-2-teatro`)
+
+**Pedido do professor (04/12/2026):** "as pessoas estão sentadas nos lugares? Elas estavam sentadas no morro" e, depois do diagnóstico, "corrija tudo e suba".
+
+**Diagnóstico (medido por raio vertical sobre cada pessoa):** de 100 pessoas, 98 estavam sobre uma prancha; 2 (uma de corpo inteiro, uma da multidão instanciada) afundavam até 0,39 u no morro, no alto do meio da arquibancada. Causa: a escolha dos lugares usava `Hg` (chão de andar), e a malha do terreno, feita de triângulos com vértices a cada 2 u, fica acima de `Hg` na escarpa da Acrópole. Além disso, pranchas parcialmente cobertas pelo morro eram desenhadas e ficavam escondidas, e quem sentava na última prancha antes da encosta parecia sentado no morro.
+
+**Correção:**
+- `js/mundo/cidade.js`: nova `alturaDesenhada(x, z)`, a mesma interpolação dos triângulos de `buildTerrain` (constantes num só lugar, `TERRENO`). Nada muda no terreno.
+- `js/mundo/teatro.js`: o chão considerado é o maior entre `Hg` e o desenhado. A prancha (e o terraço) só é desenhada se o morro desenhado não passa do topo dela (antes: até 0,3 u acima). Pessoa só senta onde a prancha daquela fileira existe e o morro desenhado fica abaixo do assento num raio de 0,3 u. As 12 pessoas de corpo inteiro, se o lugar original cair no morro, procuram o banco livre mais próximo na mesma fileira (continuam 12, como no 1.0). A multidão ficou um pouco mais junta (0,7 u entre pessoas em vez de 0,8) para repor os lugares perdidos: **antes 88 + 12 = 100; depois 95 + 12 = 107**.
+- Colisões, escada central, Planta C e pegada: inalteradas. Pranchas por fileira: 15, 18, 21, 19, 19, 18 → 15, 18, 21, 18, 17, 17.
+
+**Teste:** `tests/acropole-teatro.js` ganhou "toda a plateia senta em prancha de madeira; ninguém afundado no morro" (raio de cima para baixo em cada pessoa, confere a cor da prancha e a altura). Falhou antes (as 2 pessoas), passa depois. Capturas antes e depois em `docs/img/teatro-plateia-*.jpg`.

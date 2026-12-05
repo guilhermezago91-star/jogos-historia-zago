@@ -86,6 +86,16 @@ export async function rodar() {
   { em(T.cx, T.oz - 3.6); P.face = Math.PI; const k = N().teclas; k.w = true; N().simular(70); k.w = false; N().simular(20);
     ok('Teatro: a escada central sobe a arquibancada (Nikos anda até a fileira de cima livre e fica acima do chão)', P.z < T.oz - 5.2 && P.y > .85 && C.canStand(P.x, P.z), [P.x, P.z, P.y]); }
 
+  // ---------- plateia: cada pessoa sentada em cima de uma prancha, nenhuma afundada no morro desenhado (D-068) ----------
+  { const rc = new THREE.Raycaster(), alvos = [], baixo = new THREE.Vector3(0, -1, 0), dono = new Map();
+    N().scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.visible) alvos.push(o); });
+    T.sentados.forEach(f => f.g.traverse(o => dono.set(o, f)));
+    const TABUA = '9d7b4d', hex = (a, i) => [a.getX(i), a.getY(i), a.getZ(i)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+    const sob = (x, z) => { rc.set(new THREE.Vector3(x, 9, z), baixo); for (const h of rc.intersectObjects(alvos, false)) { if (dono.has(h.object)) continue; const a = h.object.geometry.attributes.color; if (a) return { y: h.point.y, c: hex(a, h.face.a) }; } return null; };
+    const fora = [...T.plateia.map(([x, y, z]) => [x, y, z]), ...T.sentados.map(f => [f.x, f.g.position.y + .72, f.z])]
+      .filter(([x, y, z]) => { const s = sob(x, z); return !s || s.c !== TABUA || Math.abs(s.y - y) > .02; }).map(p => p.map(v => +v.toFixed(2)));
+    ok('Teatro: toda a plateia (instanciada e de corpo inteiro) senta em prancha de madeira; ninguém afundado no morro', fora.length === 0 && T.plateia.length > 60 && T.sentados.length >= 8, fora); }
+
   // ---------- câmera junto do templo de Dioniso e do Odeão (regressão do D-060, etapa 4: só os telhados barravam a câmera) ----------
   { const { SANTUARIO, ODEAO } = await import('../js/mundo/teatro-santuario.js'), Sd = D.footprints.find(f => f.id === 'dionysus');
     // corpo do prédio (paredes e cela), sem a folga dos degraus que o colisor tem: câmera em cima do degrau, fora da parede, não é falha
