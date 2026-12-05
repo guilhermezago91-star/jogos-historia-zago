@@ -602,3 +602,8 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Mesmo ambiente da D-065. Antes da correção, com o teste pedindo 15: `tests/acropole-teatro.js` **37 de 38** (o jogo tinha 12). Depois: **38 de 38**. `tests/fumaca.js` **240 de 240** (página nova, salvamento limpo; a contagem não muda).
 - Numa rodada intermediária, o teste da câmera do templo (D-065) deu falha falsa: a câmera parou a 0,3 u da parede, em cima do degrau (dentro da folga do colisor). O teste passou a medir o corpo do prédio; os casos de antes da D-065 (câmera a 3,9 u, 2,7 u e 4,4 u dentro do prédio) continuam sendo pegos.
 - Conferido em tela: na peça, Hécuba ajoelhada continua visível no meio do coro.
+
+## Frases do teatro — D-067 (04/12/2026, branch `nikos-2-teatro`)
+
+- Mesmo ambiente. Com o teste novo e o texto antigo: `tests/acropole-teatro.js` **38 de 39**. Depois da troca: **39 de 39**.
+- `tests/fumaca.js` **240 de 240** depois da troca (página nova, salvamento limpo).

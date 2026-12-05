@@ -113,6 +113,8 @@ export async function rodar() {
   // ---------- cartões, ator que conversa e a peça ----------
   const ct = CARTOES.find(c => c.id === 'teatro'), cp = CARTOES.find(c => c.id === 'peca'), ca = CONVERSAS.find(c => c.id === 't_ator');
   ok('Teatro: cartão da entrada, cartão da peça e o ator que conversa, com os textos do original', ct && cp && ca && ct.regiao === 'Acrópole' && /Dioniso/.test(ct.txt) && /As Troianas/.test(cp.txt) && ca.dados.pages.length === 6 && /Elafebólion/.test(ca.dados.pages[0]));
+  ok('Teatro: textos corrigidos (D-067): bancos de madeira na encosta, pouco mais de 100 anos, vários dias de festa',
+    /bancos de madeira/.test(ct.txt) && /pouco mais de 100 anos/.test(ct.txt) && !/degraus do morro|menos de 100 anos/.test(ct.txt) && /Vários dias de teatro/.test(ca.dados.pages[0]) && !/Quatro dias/.test(ca.dados.pages.join('')));
   { em(...ca.ponto); N().simular(2); const aviso = $('acao').hidden ? '' : $('acao').textContent; N().interagir(); await sleep(5);
     ok('Teatro: conversar com o ator abre as seis telas e devolve Nikos ao passeio', /Conversar/.test(aviso) && !$('dlg').hidden && /ator/.test($('dWho').textContent) && (fecharTudo(), $('dlg').hidden && !P.locked && Dsc.ouvida('t_ator')), aviso); }
   const roteiro = [];

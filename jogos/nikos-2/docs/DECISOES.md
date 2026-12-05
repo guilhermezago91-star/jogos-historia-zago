@@ -472,3 +472,11 @@ Correção mínima (`js/mundo/teatro-santuario.js`): degraus, paredes e colunas 
 ## D-066 — Teatro: coro de 15 (04/12/2026, branch `nikos-2-teatro`)
 
 **Autorizado pelo professor (04/12/2026, no chat: "Coro e frases").** A tela 8 da peça diz que "o coro de uma tragédia tinha 15 membros", mas a orquestra mostrava 12 (número herdado do Nikos 1.0, que é o do tempo de Ésquilo). Agora são 15 (`CORO_N` em `js/mundo/teatro.js`), na mesma roda de raio 2,2 u, com as mesmas cores e máscaras. **Mudança em relação ao 1.0, aprovada.** A dança continua em roda (a forma em fileiras do coro trágico ficou de fora, por decisão do professor). Fonte do número 15 (Sófocles teria aumentado o coro): a verificar na fonte antiga. Conferido em tela: Hécuba ajoelhada continua visível no meio do coro.
+
+## D-067 — Teatro: três frases do 1.0 ajustadas para 415 a.C. (04/12/2026, branch `nikos-2-teatro`)
+
+**Autorizado pelo professor (04/12/2026, no chat: "Coro e frases").** Mudança de texto em relação ao 1.0, aprovada (`js/missao/agora-textos.js`):
+- Cartão `teatro`: "A plateia senta nos degraus do morro" → "A plateia senta em bancos de madeira na encosta do morro" (em 415 os lugares eram de madeira, D-058).
+- Cartão `teatro`: "há menos de 100 anos" → "há pouco mais de 100 anos" (a tradição põe Téspis por volta de 534 a.C., uns 120 anos antes de 415; Mármore de Paros, a verificar a passagem).
+- Conversa `t_ator`: "Quatro dias de teatro" → "Vários dias de teatro" (a duração da festa durante a guerra é discutida).
+Nada mais nos textos mudou.
