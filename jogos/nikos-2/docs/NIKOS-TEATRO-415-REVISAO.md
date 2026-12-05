@@ -117,3 +117,9 @@ Também conferido: console sem erros (só os avisos antigos NIK-010 do GLTFLoade
 - **Feito:** coro de 15 (`5d711b0`, D-066) e as três frases (`ccb1209`, D-067).
 - **Mantido sem mudança:** arquitetura curva, borda de pedra da orquestra, dança em roda, nome flutuante de quem fala (continua pendência antiga).
 - Testes depois das duas mudanças: `tests/acropole-teatro.js` **39 de 39**; `tests/fumaca.js` **240 de 240**.
+
+## Atualização 04/12/2026 — plateia nos bancos (D-068)
+
+- O professor viu gente "sentada no morro". Medido: 2 de 100 pessoas afundavam no morro desenhado, e quem estava na última prancha antes da encosta parecia sentado na terra. Corrigido: prancha e pessoa só onde o morro desenhado não cobre; as 12 de corpo inteiro continuam (procuram banco livre); multidão 88 → 95.
+- Testes: `tests/acropole-teatro.js` **40 de 40**; `tests/fumaca.js` **240 de 240**.
+- Branch `nikos-2-teatro` enviada ao GitHub com autorização do professor ("corrija tudo e suba", 04/12/2026). Sem merge na `main` nem na `nikos-2-paridade`.
