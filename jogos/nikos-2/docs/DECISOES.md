@@ -493,3 +493,9 @@ Nada mais nos textos mudou.
 - Colisões, escada central, Planta C e pegada: inalteradas. Pranchas por fileira: 15, 18, 21, 19, 19, 18 → 15, 18, 21, 18, 17, 17.
 
 **Teste:** `tests/acropole-teatro.js` ganhou "toda a plateia senta em prancha de madeira; ninguém afundado no morro" (raio de cima para baixo em cada pessoa, confere a cor da prancha e a altura). Falhou antes (as 2 pessoas), passa depois. Capturas antes e depois em `docs/img/teatro-plateia-*.jpg`.
+
+## D-069 — Academia: cartão "A palestra da Academia" (05/12/2026, branch `nikos-2-paridade`)
+
+**Pedido do professor (05/12/2026):** depois da auditoria da Academia (somente leitura), "Patch 01 (cartão)". Só o cartão; os horos e os atletas (patches 02 e 03) **não** foram aplicados.
+
+O cartão do 1.0 sobre a palestra não tinha vindo para o 2.0. Agora existe, no lado leste da palestra (`js/missao/academia-atividades.js`, ligado em `agora-lugares.js`). O texto traz duas ressalvas: (1) **ninguém sabe como era este prédio em 415 a.C.**; a construção é reconstrução imaginada (hipótese, marcada como (P)); (2) **nem todos os jovens treinavam ali**: exigia tempo livre e dinheiro; mulheres e pessoas escravizadas ficavam de fora. Citações antigas não foram conferidas na fonte (a verificar).

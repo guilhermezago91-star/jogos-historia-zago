@@ -614,3 +614,10 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Primeira versão da correção: 38 de 40 (sobravam só 7 pessoas de corpo inteiro); corrigido fazendo-as procurar banco livre na mesma fileira.
 - Versão final: `tests/acropole-teatro.js` **40 de 40** (12 de corpo inteiro, 95 na multidão); `tests/fumaca.js` **240 de 240** (página nova, salvamento limpo). Console sem erros.
 - Capturas antes/depois: `docs/img/teatro-plateia-perto-antes.jpg`, `-perto-depois.jpg`, `-cima-antes.jpg`, `-cima-depois.jpg`.
+
+## Cartão da palestra da Academia — D-069 (05/12/2026, branch `nikos-2-paridade`)
+
+- Painel do navegador, 1366 × 768, base `79ffb6e`, página nova e salvamento limpo. Primeira rodada: `tests/fumaca.js` **237 de 240** (três esperas do próprio teste, não do jogo).
+- Ajustes no teste, sem enfraquecer nada: cartões 59 → 60; descobertas gravadas 61 → 62; a área do teste "dá para chegar andando a todo cartão" começava em x = −200 e a palestra está em x = −266, então foi ampliada para cobrir a Academia.
+- Depois: `tests/fumaca.js` **240 de 240**. O ponto do cartão é chão livre e o cartão abre com o texto novo.
+- Não testado: teclado físico, celular, FPS em notebook escolar.

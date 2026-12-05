@@ -625,10 +625,10 @@ export async function rodar() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 59 cartões (44 com o Strategeion + 3 da Pnyx + 7 da Acrópole + 5 do teatro), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 59 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 60 cartões (44 com o Strategeion + 3 da Pnyx + 7 da Acrópole + 5 do teatro + 1 da Academia), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 60 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
-    { const S = .5, X0 = -200, Z0 = -150, W = 700, H = 640, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
+    { const S = .5, X0 = -300, Z0 = -230, W = 900, H = 800, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
       let q = [[Math.round((LOC.agora.x - X0) / S), Math.round((LOC.agora.z - Z0) / S)]]; st[I(...q[0])] = 1;
       while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; st[I(u, v)] = C.canStand(X0 + u * S, Z0 + v * S) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; }
       const chega = (x, z) => { const i = Math.round((x - X0) / S), j = Math.round((z - Z0) / S); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (st[I(i + a, j + b)] === 1) return true; return false; };
@@ -671,7 +671,7 @@ export async function rodar() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 61 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 62 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
