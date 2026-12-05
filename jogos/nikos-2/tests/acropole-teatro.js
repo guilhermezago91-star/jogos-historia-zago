@@ -88,20 +88,22 @@ export async function rodar() {
 
   // ---------- câmera junto do templo de Dioniso e do Odeão (regressão do D-060, etapa 4: só os telhados barravam a câmera) ----------
   { const { SANTUARIO, ODEAO } = await import('../js/mundo/teatro-santuario.js'), Sd = D.footprints.find(f => f.id === 'dionysus');
+    // corpo do prédio (paredes e cela), sem a folga dos degraus que o colisor tem: câmera em cima do degrau, fora da parede, não é falha
+    const templo = [Sd.x, Sd.z, Sd.width / 2, Sd.depth / 2], odeao = [ODEAO.x, ODEAO.z, ODEAO.lado / 2, ODEAO.lado / 2];
     const casos = [   // Nikos encostado do lado de fora, de costas para o prédio: a câmera, atrás dele, não pode entrar nas paredes
-      ['templo, lado norte', T.cx, Sd.z - Sd.depth / 2 - 2.2, Math.PI, 'dionysus'],
-      ['templo, lado leste', SANTUARIO.pontos.templo.p[0], SANTUARIO.pontos.templo.p[1] + 1.5, Math.PI / 2, 'dionysus'],
-      ['Odeão, lado norte', ODEAO.x, ODEAO.z - ODEAO.lado / 2 - 2.2, Math.PI, 'odeao'],
-      ['Odeão, lado sul', ODEAO.x, ODEAO.z + ODEAO.lado / 2 + 2.2, 0, 'odeao']];
+      ['templo, lado norte', T.cx, Sd.z - Sd.depth / 2 - 2.2, Math.PI, templo],
+      ['templo, lado leste', SANTUARIO.pontos.templo.p[0], SANTUARIO.pontos.templo.p[1] + 1.5, Math.PI / 2, templo],
+      ['Odeão, lado norte', ODEAO.x, ODEAO.z - ODEAO.lado / 2 - 2.2, Math.PI, odeao],
+      ['Odeão, lado sul', ODEAO.x, ODEAO.z + ODEAO.lado / 2 + 2.2, 0, odeao]];
     const dentro = [];
-    for (const [nome, x, z, face, tag] of casos) {
-      em(x, z); P.face = face; N().simular(40); const c = N().camera.position, h = C.solidHit(c.x, c.z, .01);
-      if (!C.canStand(x, z) || (h && h.tag === tag)) dentro.push([nome, C.canStand(x, z), +c.x.toFixed(1), +c.y.toFixed(1), +c.z.toFixed(1)]);
+    for (const [nome, x, z, face, [bx, bz, hx, hz]] of casos) {
+      em(x, z); P.face = face; N().simular(40); const c = N().camera.position, naParede = Math.abs(c.x - bx) < hx && Math.abs(c.z - bz) < hz;
+      if (!C.canStand(x, z) || naParede) dentro.push([nome, C.canStand(x, z), +c.x.toFixed(1), +c.y.toFixed(1), +c.z.toFixed(1)]);
     }
     ok('Teatro: de costas para o templo de Dioniso ou para o Odeão, a câmera não entra nas paredes', dentro.length === 0, dentro); }
 
   // ---------- personagens ----------
-  ok('Teatro: três atores mascarados, aulo, coro de 12 e 12 espectadores com corpo inteiro; plateia instanciada', T.atores.length === 3 && T.atores.every(a => a.mascara && a.mascara.visible) && T.aulete && T.coro.length === 12 && T.sentados.length >= 8 && T.plateia.length > 60 && T.publico.length === 3, [T.sentados.length, T.plateia.length]);
+  ok('Teatro: três atores mascarados, aulo, coro de 15 (D-066) e 12 espectadores com corpo inteiro; plateia instanciada', T.atores.length === 3 && T.atores.every(a => a.mascara && a.mascara.visible) && T.aulete && T.coro.length === 15 && T.sentados.length >= 8 && T.plateia.length > 60 && T.publico.length === 3, [T.sentados.length, T.plateia.length]);
   ok('Teatro: Hécuba ajoelhada, Taltíbio com bastão e Andrômaca; o tocador de aulo não usa máscara', T.hecuba.kneel === true && T.taltibio.g.children.some(o => o.geometry && o.geometry.parameters && o.geometry.parameters.height === 2.2) && !T.aulete.mascara.visible);
   { em(T.cx, T.oz + 6); const antes = T.coro.map(f => [f.g.position.x, f.g.position.z]); N().simular(120); const dist = T.coro.map((f, i) => Math.hypot(f.g.position.x - antes[i][0], f.g.position.z - antes[i][1]));
     ok('Teatro: o coro dança em roda em volta do altar', dist.every(d => d > .3) && T.coro.every(f => Math.abs(Math.hypot(f.g.position.x - T.cx, f.g.position.z - (T.oz - .25)) - 2.2) < .05), dist.map(d => +d.toFixed(2))); }

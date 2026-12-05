@@ -220,3 +220,5 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - `js/mundo/teatro-santuario.js`: as paredes do templo antigo de Dioniso e do Odeão voltam a barrar a câmera (regressão da D-060, etapa 4). Antes, de costas para esses prédios, a câmera entrava na parede.
 - `tests/acropole-teatro.js`: 1 verificação nova (câmera junto do templo e do Odeão).
+- `js/mundo/teatro.js`: coro de 15 em vez de 12, como diz o texto da peça (D-066). `tests/acropole-teatro.js` pede 15.
+- `tests/acropole-teatro.js`: o teste da câmera do templo e do Odeão (D-065) olha o corpo do prédio, não a folga dos degraus do colisor (a câmera em cima do degrau, fora da parede, dava falha falsa).

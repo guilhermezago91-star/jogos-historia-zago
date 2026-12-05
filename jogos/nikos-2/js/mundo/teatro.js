@@ -1,5 +1,5 @@
 // Teatro de Dioniso, na encosta sul da Acrópole, em 415 a.C. (D-058). Substitui as caixas de pedra de cidade.js e traz do Nikos 1.0 a orquestra,
-// o altar de Dioniso, a skené pintada, os três atores mascarados, o aulo, o coro de doze mulheres, a plateia e as personagens da cena.
+// o altar de Dioniso, a skené pintada, os três atores mascarados, o aulo, o coro de quinze mulheres (D-066), a plateia e as personagens da cena.
 // Configuração histórica (hipótese de trabalho, não planta arqueológica): em 415 a.C. o teatro ainda NÃO é o de pedra de Licurgo (c. 330 a.C.).
 // Os lugares são bancos de madeira (ikria) sobre terraços de terra batida, contidos nas pontas por muros de pedra (analemmata); a orquestra é de terra batida;
 // a skené é uma construção de madeira com cenário pintado e duas alas laterais baixas (paraskénia, mantidas do original como hipótese), sem telhas e sem proscênio.
@@ -19,6 +19,7 @@ const MADEIRA = 0x8a6a45, MADEIRA2 = 0x6b4f30, TABUA = 0x9d7b4d, TERRA = 0xb39a7
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e, 0xe9e1cf, 0x8a7a62];
 const PELE = [0xc08a62, 0xb4865f, 0xd2a682, 0xa8754f, 0xcf9a72];
 const R0 = 4.0, PASSO = 1.05, FILAS = 6, SUBIDA = .45, RO = 3.4, ESK = 1.6, CORO_R = 2.2;   // medidas do teatro (u)
+const CORO_N = 15;   // coro trágico de 15 no tempo de Eurípides, como diz a tela 8 da peça (D-066; o 1.0 tinha 12)
 export const TEATRO = { ok: false, cx: 0, oz: 0, RO, top: .05, fundo: [0, 0], atores: [], coro: [], plateia: [], ativo: false };
 let semente = 4152024;
 const rnd = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
@@ -109,7 +110,7 @@ export function construirTeatro(scene) {
   const pin = new THREE.Mesh(new THREE.PlaneGeometry(8.6, 2.86), new THREE.MeshStandardMaterial({ map: cenario(), roughness: .95 }));
   pin.position.set(cx, 1.62, zk - ESK / 2 - .24); pin.rotation.y = Math.PI; scene.add(pin);   // pinax (painel pintado) pregado na frente da skené
 
-  // ---------- personagens: três atores mascarados fazem todos os papéis; o aulo acompanha o coro de doze mulheres ----------
+  // ---------- personagens: três atores mascarados fazem todos os papéis; o aulo acompanha o coro de quinze mulheres ----------
   const M = { f: mascara(true, false), m: mascara(false, false), o: mascara(true, true) }, geoMascara = new THREE.PlaneGeometry(.3, .41);
   const noPalco = (o, dx, dz, rot, tipo) => {
     const f = criarFigura(o), x = cx + dx, z = oz + dz;
@@ -130,10 +131,10 @@ export function construirTeatro(scene) {
   Object.assign(TEATRO, { hecuba, taltibio, andromaca, aulete, atores: [hecuba, taltibio, andromaca] });
 
   const coro = TEATRO.coro; semente = 41520;
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < CORO_N; i++) {
     const f = criarFigura({ dress: true, tunic: [0x3a3040, 0x4a3a2e, 0x58627a, 0x2b2433][i % 4], veil: [0x6a6a64, 0x8c6c4e, 0x4f5f7a][i % 3] });
     const m = new THREE.Mesh(geoMascara, new THREE.MeshStandardMaterial({ map: M.f, transparent: true, alphaTest: .3, roughness: .8, side: THREE.DoubleSide })); m.position.set(0, 1.71, .13); f.g.add(m); f.headItems.push(m);
-    f.phi = i / 12 * Math.PI * 2; f.x = cx; f.z = oz; scene.add(f.g); cortar(f); coro.push(f);
+    f.phi = i / CORO_N * Math.PI * 2; f.x = cx; f.z = oz; scene.add(f.g); cortar(f); coro.push(f);
   }
   TEATRO.coroDir = 1; TEATRO.coroT = 8;
 

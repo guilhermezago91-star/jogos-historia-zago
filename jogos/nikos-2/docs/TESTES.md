@@ -596,3 +596,9 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - **Depois da correção:** `tests/acropole-teatro.js` **38 de 38**; `tests/fumaca.js` **240 de 240** (a fumaça não muda de contagem: o teste novo está no arquivo do teatro). Console sem erros.
 - Conferido também por script: os seis pontos do Teatro (cartões teatro, peça, templo, Odeão, vendedores e o ator) ficam em chão livre e são alcançáveis a pé a partir da Ágora; nenhum ator, espectador ou vendedor fica dentro de colisor.
 - Não testado: teclado físico, celular, FPS em notebook escolar (painel do navegador não serve para FPS, NIK-008).
+
+## Coro de 15 — D-066 (04/12/2026, branch `nikos-2-teatro`)
+
+- Mesmo ambiente da D-065. Antes da correção, com o teste pedindo 15: `tests/acropole-teatro.js` **37 de 38** (o jogo tinha 12). Depois: **38 de 38**. `tests/fumaca.js` **240 de 240** (página nova, salvamento limpo; a contagem não muda).
+- Numa rodada intermediária, o teste da câmera do templo (D-065) deu falha falsa: a câmera parou a 0,3 u da parede, em cima do degrau (dentro da folga do colisor). O teste passou a medir o corpo do prédio; os casos de antes da D-065 (câmera a 3,9 u, 2,7 u e 4,4 u dentro do prédio) continuam sendo pegos.
+- Conferido em tela: na peça, Hécuba ajoelhada continua visível no meio do coro.
