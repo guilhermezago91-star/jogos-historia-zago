@@ -241,3 +241,15 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - Novos: `js/mundo/residencial.js`, `modelos/residencial/` (21 casas + 3 implantações + `gerar-colisoes.py` e `gerar-pilotos.py`), `data/residencial/pilotos.json` e `colisoes.json`, `tests/residencial.js` (28 verificações), `docs/img/residencial-pilotos/` (21 capturas 1366 × 768). Alterados: `js/config.js` (`RESIDENCIAL`, `BLOCOS_PILOTO`, `INICIO_PILOTO`), `js/motor/assets.js` (`carregarGLBLocal`; `corrigirMateriais` exportada), `js/mundo/cidade.js` (blocos-piloto não viram envelope simples), `js/main.js` (chamadas e `?inicio=`), `tests/fumaca.js` (origem permitida de GLB).
 - Testes: residencial 28/28, fumaça 250/250, pecas-0ad 28/28, acropole-teatro 40/40, academia-sagrado 20/20; com `?semresidencial` fumaça 250/250 e pecas-0ad 28/28. Sem push.
+
+## Interiores dos pilotos residenciais — D-075 (06/12/2026, branch `nikos-2-residencial-pilotos`)
+
+- Novo: `modelos/residencial/casas-v2/` (13 casas revisadas + `niveis.json`), `modelos/residencial/fonte/` (gerador e `revisar_interiores.py`), `data/residencial/colisoes-v2.json`, `tests/residencial-interiores.js`.
+- `js/mundo/colisao.js`: colisores e pisos por faixa de altura (térreo, escada, sobrado); `groundY` e `podeFicar` com a altura de Nikos.
+- `js/jogador/nikos.js`: Nikos acompanha a altura do chão onde está (escadas e sobrado).
+- `js/jogador/camera.js`: câmera de interior a ~35°.
+- `js/mundo/residencial.js`: casas revisadas (`?casasv1` volta às do Opus), pisos e guardas, sobrado e corte das paredes no andar de cima, muros dos miolos visíveis, casas da biblioteca nos dois lotes antigos do 019.
+- `js/mundo/ceramico.js`: não monta as duas casas antigas do 019 quando as revisadas estão ligadas. `js/motor/cena.js`: corte por plano ligado no renderizador.
+- `modelos/residencial/gerar-colisoes.py`: modo `v2`.
+- Testes: `fumaca.js` e `residencial.js` ajustados às casas revisadas.
+

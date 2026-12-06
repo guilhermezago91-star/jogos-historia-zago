@@ -35,3 +35,8 @@ Refazer os dados: `python -I modelos/residencial/gerar-pilotos.py <pasta Revisao
 ## Parar aqui
 
 Não expandir para outros quarteirões, não mexer na Planta C nem nos lugares consolidados antes da aprovação do professor.
+
+## Interiores (D-075, 06/12/2026)
+
+Casas revisadas em `modelos/residencial/casas-v2/`, geradas no Blender aberto (Blender MCP): `exec(open(r'<repo>/jogos/nikos-2/modelos/residencial/fonte/revisar_interiores.py', encoding='utf-8').read())` e depois `gerar(PILOTOS[:7], salvar=False)` e `gerar(PILOTOS[7:], salvar=False)` (lotes pequenos, ~3 s cada). Depois `python -I gerar-colisoes.py v2` em `modelos/residencial`. Teste: `tests/residencial-interiores.js` (52 verificações; `R.casas` mostra quanto de cada cômodo é alcançável e, se faltar, os pontos). `?casasv1` volta às casas do Opus.
+

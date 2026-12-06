@@ -77,12 +77,12 @@ O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no prot�
 
 | ID | Situação | Descrição |
 |---|---|---|
-| RES-01 | Aberta | Só o pátio atrás da porta de H03, H04 e H06 é percorrível; cômodos e alas internas não. As demais casas têm porta cenográfica. |
-| RES-02 | Aberta | Portas alargadas para 1,8 u na colisão das casas H03, H04 e H06 (a original, ~1,2–1,4 u, quase não deixa Nikos passar). A malha visível não mudou. |
+| RES-01 | Corrigida (D-075) | As 16 casas dos pilotos (14 + 2 do 019) são percorríveis: todos os cômodos, escadas e sobrados (`tests/residencial-interiores.js` 52/52). |
+| RES-02 | Corrigida (D-075) | Portas de 1,35 u no próprio modelo; a colisão não alarga mais nada. |
 | RES-03 | Aberta | No 067, as casas da fileira de trás se sobrepõem à da frente em 0,09–0,19 u (dentro da tolerância de 0,45 u). |
-| RES-04 | Aberta (pendência do Opus) | Janelas dos sobrados em divisa geminada não são cegas. |
-| RES-05 | Aberta | Materiais aparecem mais escuros e foscos no jogo que nos renders do Blender (sem sombras no motor); a fundação da casa rica do 065 fica quase preta. |
-| RES-06 | Aberta | Dentro dos pátios a câmera fica quase de cima, por causa dos oclusores. |
-| RES-07 | Decisão do professor | As duas casas antigas do 019 (0 A.D.) destoam das casas novas. |
+| RES-04 | Corrigida (D-075) | Sem janela em parede de divisa, no térreo e no sobrado. |
+| RES-05 | Corrigida (D-075) | Materiais corrigidos no jogo; a fundação da casa rica do 065 não fica mais preta. Brilho final depende de avaliação visual do professor. |
+| RES-06 | Corrigida (D-075) | Dentro das casas a câmera fica a ~35° (não mais de cima). |
+| RES-07 | Corrigida (D-075) | Os dois lotes das casas antigas do 019 recebem H01_B e H01_C da biblioteca (mesmo lote, sem missão). |
 | RES-08 | Aberta | Custo de desenho sem otimização (+60 a +210 chamadas por vista; ~+65 mil triângulos); FPS real não medido. |
-| RES-09 | Aberta | Muros invisíveis nos miolos abertos do perímetro e política de portões (só o do pátio de secagem do 019 aberto) ainda precisam da avaliação do professor. |
+| RES-09 | Corrigida (D-075) | Os muros dos miolos agora aparecem (adobe sobre base de pedra) e não ficam na frente dos lotes. Política de portões segue para avaliação. |

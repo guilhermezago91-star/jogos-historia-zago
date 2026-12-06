@@ -571,3 +571,17 @@ A pista e a palestra estavam vazias. Entram, em `js/mundo/academia-gente.js` (li
 **Intocado:** Planta C (`data/planta-c-v1.6.json`), ruas, relevo, personagens, missões, Ágora, Acrópole, Pnyx, Teatro, Academia, `jogos/nikos/`. `git diff --stat e50a94a -- jogos/nikos` vazio.
 
 **Consequência para outros quarteirões:** nada foi expandido. Reaproveitar a biblioteca exige nova decisão do professor.
+
+## D-075 — Interiores percorríveis dos pilotos residenciais (06/12/2026, branch `nikos-2-residencial-pilotos`)
+
+**Pedido do professor (06/12/2026):** corrigir e consolidar os pilotos 019, 065 e 067 sem expandir nada: todas as casas devem deixar Nikos entrar, circular pelos cômodos, subir aos sobrados e sair; resolver RES-01 a RES-09.
+
+**Decisão:**
+1. **Casas revisadas à parte**, geradas no Blender aberto pelo Blender MCP: `modelos/residencial/casas-v2/` (13 GLBs + `niveis.json`) a partir de `modelos/residencial/fonte/` (cópia do gerador do Opus; mudanças marcadas "Interiores 06/12" em `arquitetura.py`; `revisar_interiores.py` gera). Os GLBs do Opus (`casas/`) e o `.blend` original ficam intocados; cópia do `.blend` revisado em `Codex/2026-12-06/.../Revisao-Interiores-2026-12-06/blender/casas-interiores-v2.blend`. `?casasv1` volta às casas do Opus.
+2. **Plantas:** portas de 1,35 u (sem alargar a colisão, RES-02) sempre onde o lado de fora é livre (não abrem para a parede de outra ala, longe da divisória e dos pilares da galeria); folhas abertas rebatidas contra a parede; portão no trecho livre do muro; móveis do pátio (bancadas, forno, altar, poço, pithos) fora da frente das portas e do caminho do portão até elas; balcão da loja e bancada da oficina encostados no fundo quando ficariam atrás da abertura da rua; sem janela em parede de divisa (RES-04).
+3. **Sobrados (H02_C, H04_C, H06_C):** escada interna de madeira de 1,2 u de largura, a 1 u da parede do lado alto (patamar para sair), com corrimão; a laje ganha o vão da escada; o pavimento de cima tem chão e paredes próprios no jogo (faixas de altura na colisão, `colisao.js`).
+4. **Colisão `colisoes-v2.json`:** térreo e andar de cima separados; degraus da soleira e das escadas são chão; borda de fundação ou piso elevado não é parede.
+5. **No jogo:** telhado some com Nikos dentro; no térreo o sobrado some; no andar de cima as paredes são cortadas à altura do joelho (corte por plano, materiais próprios da casa); câmera de interior a ~35° (RES-06); muros dos miolos visíveis e fora da frente dos lotes (RES-09); materiais corrigidos (RES-05).
+6. **019 (RES-07):** os dois lotes das casas antigas do 0 A.D. recebem H01_B e H01_C da biblioteca, no mesmo recorte de lote da Planta C (D-048), sem missão ligada.
+
+**Intocado:** Planta C, ruas, terreno, iluminação global, vegetação, personagens, missões, outras regiões, `jogos/nikos/`. Nenhum quarteirão novo.

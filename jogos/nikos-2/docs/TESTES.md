@@ -663,3 +663,11 @@ Mesmo ambiente (Chromium SwiftShader, 1366 × 768, página nova): `tests/pecas-0
 - Capturas em `img/residencial-pilotos/` (21 imagens 1366 × 768: aéreas, nível dos olhos, rua, junções, relevo, pátios).
 - **Custo (SwiftShader, só relativo):** chamadas de desenho +60 a +210 por vista (ex.: 067 rua comercial 130 → 252; 065 rua 711 → 916); triângulos +35 mil a +100 mil (cerca de +65 mil em média); tempo de desenho em software +10% a +50%, com muito ruído. Geometrias na memória 667 → 998. Nenhuma otimização aplicada (adiada).
 - **Não testado:** FPS real em GPU, notebook escolar e celular; teclado físico com a janela visível; cômodos internos (não são percorríveis); aprovação visual e urbana do professor; noite/dia nas casas novas.
+
+## Interiores dos pilotos residenciais — D-075 (06/12/2026, branch `nikos-2-residencial-pilotos`)
+
+- `tests/residencial-interiores.js` **52 de 52** (`?inicio=067`, 1366 × 768): para cada uma das 16 casas, busca em grade de 0,2 u andando como Nikos (mesmo raio e colisões, sobe no máximo 0,45 u por passo) a partir da rua: todo cômodo do térreo, todo degrau e todo pedaço do sobrado alcançável (100% em todas); caminhada real com o teclado até o cômodo mais fundo ou o andar de cima (telhado escondido, sobrado certo, câmera abaixo de 55°) e volta à rua sem prender.
+- `tests/residencial.js` **28 de 28** (H01_A agora entra; as duas casas do 019 conferidas dentro do recorte de lote da Planta C).
+- Fumaça **249 de 250**: a única falha é `favicon.ico` 404, pedido automático do navegador ao servidor local; aparece igual com `?casasv1` e `?semresidencial` (não vem desta mudança).
+- Carga com `?inicio=019` (servidor local): jogo pronto em ~3,1 s, casas dos pilotos em ~5,1 s. Os GLBs do 0 A.D. (~23 MB: casas, bairros, ágora, campo, ferreiro) baixam juntos no início, ~1,5 s cada; as casas revisadas (0,4–0,8 MB) só depois que o jogo abre. Só medido, sem otimizar.
+- Não testado: FPS real em aba visível, celular, `pecas-0ad`, `acropole-teatro` e `academia-sagrado` nesta rodada.
