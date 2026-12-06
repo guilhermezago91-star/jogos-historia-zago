@@ -6,6 +6,8 @@ Vale para o trabalho dentro de `jogos/nikos-2/`. As regras do `CLAUDE.md` da rai
 
 Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da raiz antes de iniciar. Preserve paridade de conteúdo, Planta C, arquitetura modular, testes anteriores e a versão estável. Não aceite perdas sem aprovação, não refatore sem necessidade, não crie clones/worktrees/branches desnecessários e não antecipe otimizações. As regras específicas abaixo continuam valendo.
 
+**Modelos 3D novos:** vale a diretriz "Modelagem 3D com Blender" do protocolo (consultar `Memoria-Central/13-IA/13-Biblioteca-de-Skills.md`, aprovação do professor, GLB validado no Three.js r128 antes de integrar). Importar modelo novo continua exigindo decisão em `docs/DECISOES.md` (regra 2 abaixo). Nenhuma modelagem começa sem pedido.
+
 ## Três páginas, um só projeto
 
 | Página | O que é | Pode editar? |

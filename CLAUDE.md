@@ -6,6 +6,10 @@ Regras para qualquer conversa ou IA que mexer neste repositório. Ler antes de c
 
 Antes de trabalhar em Nikos, Piratininga ou Rio 1808, leia [PROTOCOLO-DESENVOLVIMENTO.md](PROTOCOLO-DESENVOLVIMENTO.md). Regras essenciais: preservar conteúdo e versões estáveis; comparar paridade com o original; respeitar cronologia e mapa aprovado; limitar alterações ao escopo; reutilizar sistemas; testar regressões; adiar otimizações para a fase acordada; documentar e enviar somente com autorização. As regras específicas de cada jogo continuam valendo.
 
+## Modelagem 3D com Blender (diretriz permanente)
+
+Já dá para criar modelos 3D históricos próprios com Blender + Blender MCP + Codex. Antes de qualquer modelo novo: ver se já existe asset, consultar `Memoria-Central/13-IA/13-Biblioteca-de-Skills.md`, escolher a skill (Ozan `blender-lpm-skill` para arquitetura e objetos modulares; Arthur Pedro para vegetação, casas e artesanato; Arjun988 para personagens e animação, ainda não validada), mostrar ao professor, exportar GLB e testar no Three.js antes de entrar no jogo, e registrar na Memória Central. Primitivas simples continuam valendo quando bastam. Isto só registra a capacidade: não modelar, não trocar asset e não ampliar escopo sem pedido do professor. Detalhes no [PROTOCOLO-DESENVOLVIMENTO.md](PROTOCOLO-DESENVOLVIMENTO.md) (seção "Modelagem 3D com Blender").
+
 ## Quem é o professor e como falar com ele
 
 - Professor de História da rede pública de São Paulo. Não sabe programar: cria os jogos com IA.
