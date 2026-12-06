@@ -49,7 +49,7 @@ export async function rodar() {
   // assets: só de ../nikos/modelos/; exceção registrada na D-064: cipreste e arbusto do 0 A.D. em nikos-2/modelos/0ad/
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
   ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
   ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
 
@@ -268,12 +268,12 @@ export async function rodar() {
     // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho
     {
       const { LOTES, CASAS } = await import('../js/mundo/ceramico.js');
-      const NCASAS = 11, PERTO = 50;
+      const V2 = (await import('../js/config.js')).RESID_V2, NCASAS = V2 ? 9 : 11, PERTO = 50;   // Interiores 06/12/2026: os 2 lotes do 019 têm casas da biblioteca residencial
       for (let i = 0; i < 200 && LOTES.casas.length < NCASAS; i++) await sleep(50);
       // ponto do lote no eixo do modelo (a casa gira por ry): a = -1..1 ao longo de hx, b = -1..1 ao longo de hz
       const pt = (c, a, b) => [c.x + a * c.hx * Math.cos(c.ry) + b * c.hz * Math.sin(c.ry), c.z - a * c.hx * Math.sin(c.ry) + b * c.hz * Math.cos(c.ry)];
       const dentro = []; LOTES.casas.forEach(c => { for (let a = -.98; a <= .98; a += .245) for (let b = -.98; b <= .98; b += .245) { const [x, z] = pt(c, a, b); D.urban_blocks.forEach(bl => { if (pointInPoly(x, z, bl.polygon)) dentro.push(c.k + '/' + bl.id); }); } });
-      ok('Casas: as 11 casas inteiras (4 na praça, 7 nas ruas), fora dos quarteirões (lotes recortados na Planta C v1.4)', LOTES.casas.length === NCASAS && D.kerameikos_lots.length === 7 && dentro.length === 0, [LOTES.casas.length, [...new Set(dentro)]]);
+      ok('Casas: as ' + NCASAS + ' casas inteiras do 0 A.D. (4 na praça, ' + (NCASAS - 4) + ' nas ruas), fora dos quarteirões (lotes recortados na Planta C v1.4)', LOTES.casas.length === NCASAS && D.kerameikos_lots.length === 7 && dentro.length === 0, [LOTES.casas.length, [...new Set(dentro)]]);
       // a porta do modelo (eixo local) girada pela casa tem de apontar para a rua ou a praça; na frente da casa dá para andar
       const frente = (c, d) => [c.x + c.f[0] * (c.fundo / 2 + d), c.z + c.f[1] * (c.fundo / 2 + d)];
       const portaRua = LOTES.casas.every(c => { const a = Math.atan2(c.porta[0], c.porta[1]) + c.ry; return Math.sin(a) * c.f[0] + Math.cos(a) * c.f[1] > .99; });
@@ -305,7 +305,7 @@ export async function rodar() {
           P.x = gx; P.z = gz; N().CAM.snap = true; N().simular(3);
           const r1 = andarAte(fx, fz, .8, cam, 200).ok; if (!r1) falhas.push([c.bloco, c.k]);
         }
-        ok('Casas das ruas: de 3 u da frente, Nikos anda até a porta de cada uma (câmera vigiada)', falhas.length === 0 && novas.length === 7, falhas); }
+        ok('Casas das ruas: de 3 u da frente, Nikos anda até a porta de cada uma (câmera vigiada)', falhas.length === 0 && novas.length === NCASAS - 4, falhas); }   // 7, ou 5 com as casas revisadas do 019 (Interiores 06/12)
     }
     const vasos = CERAMICO.vasos;
     ok('Cerâmico: vasos fundidos em 3 malhas (cores lisas numa só, com a cor por vértice; dourado e fogo à parte)', vasos.children.length === 3 && vasos.children.every(m => m.isMesh) && vasos.children.filter(m => m.material.vertexColors && m.geometry.attributes.color).length === 1, vasos.children.map(m => m.material.name || 'cores'));

@@ -20,7 +20,8 @@ export async function rodar() {
 
   // ---------- carga ----------
   ok('Os três quarteirões carregaram, sem falha', E.pronto && !E.falhou, { pronto: E.pronto, falhou: E.falhou });
-  ok('14 casas implantadas: 4 no 019, 3 no 065 e 7 no 067', E.casas.length === 14 && ['019', '065', '067'].map(id => E.casas.filter(c => c.piloto === id).length).join() === '4,3,7', E.casas.map(c => c.piloto + c.id));
+  const V2 = (await import('../js/config.js')).RESID_V2, n019 = V2 ? 6 : 4;   // Interiores 06/12/2026: + 2 casas nos lotes do 0 A.D. do 019
+  ok((10 + n019) + ' casas implantadas: ' + n019 + ' no 019, 3 no 065 e 7 no 067', E.casas.length === 10 + n019 && ['019', '065', '067'].map(id => E.casas.filter(c => c.piloto === id).length).join() === n019 + ',3,7', E.casas.map(c => c.piloto + c.id));
   const glbs = performance.getEntriesByType('resource').filter(e => /\.glb/.test(e.name));
   const resid = glbs.filter(e => /\/modelos\/residencial\//.test(e.name));
   ok('GLBs residenciais lidos de nikos-2/modelos/residencial (13 casas distintas + 3 implantações), todos com HTTP 200', resid.length >= 16 && resid.every(e => !e.responseStatus || e.responseStatus === 200), resid.length);
@@ -32,7 +33,9 @@ export async function rodar() {
   // ---------- implantação ----------
   const poli = id => PL.D.urban_blocks.find(b => b.id === id).polygon;
   const fora = [];
-  for (const c of E.casas) { const cs = Math.cos(c.rot), sn = Math.sin(c.rot), p = poli(E.pilotos[c.piloto].bloco); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = i * c.w / 2, lz = j * c.d / 2, x = c.x + lx * cs + lz * sn, z = c.z - lx * sn + lz * cs; if (!U.pointInPoly(x, z, p) && U.polyDist(x, z, p) > .05) fora.push([c.piloto + c.id, +x.toFixed(2), +z.toFixed(2)]); } }
+  // as duas casas do 019 que trocaram as do 0 A.D. (Interiores 06/12) ficam no recorte dos lotes do Cerâmico (D-048), fora do polígono
+  const recorte = [[-178.29, -98.85], [-174.69, -104.85], [-162.68, -97.65], [-166.28, -91.65], [-178.29, -98.85]];
+  for (const c of E.casas) { const cs = Math.cos(c.rot), sn = Math.sin(c.rot), p = c.piloto === '019' && /^H01_[BC]/.test(c.id) ? recorte : poli(E.pilotos[c.piloto].bloco); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { const lx = i * c.w / 2, lz = j * c.d / 2, x = c.x + lx * cs + lz * sn, z = c.z - lx * sn + lz * cs; if (!U.pointInPoly(x, z, p) && U.polyDist(x, z, p) > .05) fora.push([c.piloto + c.id, +x.toFixed(2), +z.toFixed(2)]); } }
   ok('Os quatro cantos de cada lote ficam dentro do polígono do quarteirão da Planta C (tolerância 5 cm)', fora.length === 0, fora);
   const enterrada = [];
   for (const c of E.casas) { let acima = -1e9; const cs = Math.cos(c.rot), sn = Math.sin(c.rot); for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) { const lx = (i / 8 - .5) * c.w, lz = (j / 8 - .5) * c.d; acima = Math.max(acima, C && N().Hg(c.x + lx * cs + lz * sn, c.z - lx * sn + lz * cs) - c.cota); } if (acima > 0) enterrada.push([c.piloto + c.id, +acima.toFixed(3)]); }
@@ -62,7 +65,7 @@ export async function rodar() {
   [x, z] = andar(-131.15, -2.8, 0, 120);           ok('065 · H03_C (casa média): entra pela porta', noLote(casa('065', 'H03_C'), x, z), [x, z]);
   [x, z] = andar(-174.1, -112.5, 0, 150);          ok('019 · pátio de secagem: atravessa o portão aberto e entra no pátio', U.pointInPoly(x, z, poli('block_019')) && z > -106, [x, z]);
   [x, z] = andar(-149.0, -92.1, -Math.PI / 2, 150); ok('019 · H05_A (porta interativa futura): a porta fica fechada', !noLote(casa('019', 'H05_A'), x, z), [x, z]);
-  [x, z] = andar(22.5, 1.0, 0, 120);               ok('067 · H01_A (cenográfica): não entra', !noLote(casa('067', 'H01_A'), x, z), [x, z]);
+  [x, z] = andar(22.5, 1.0, 0, 120);               ok('067 · H01_A: Nikos entra (Interiores 06/12: todas as casas dos pilotos se exploram)', noLote(casa('067', 'H01_A'), x, z), [x, z]);
   [x, z] = andar(-163.0, -85.5, Math.PI, 120);     ok('019 · portão fechado da frente oblíqua: o miolo privado continua fechado', !U.pointInPoly(x, z, poli('block_019')), [x, z]);
   [x, z] = andar(-149.5, 8, Math.PI / 2, 150);     ok('065 · lado oeste: o miolo privado continua fechado', !U.pointInPoly(x, z, poli('block_065')), [x, z]);
   [x, z] = andar(19.0, 14, Math.PI / 2, 150);      ok('067 · lado oeste: o miolo privado continua fechado', !U.pointInPoly(x, z, poli('block_067')), [x, z]);
