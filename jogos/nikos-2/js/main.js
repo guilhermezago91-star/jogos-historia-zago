@@ -44,6 +44,7 @@ import { ligarPnyx } from './missao/pnyx-atividades.js';
 import { construirTeatro, atualizarTeatro } from './mundo/teatro.js';
 import { ligarTeatro } from './missao/teatro-atividades.js';
 import { ligarAcropole } from './missao/acropole-atividades.js';
+import { ligarVisitaPartenon } from './missao/partenon-visita.js';
 import { atualizarDecoracaoCasa, atualizarJantar } from './mundo/casa-detalhes.js';
 import { ligarCeramico } from './missao/ceramico-atividades.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
@@ -177,6 +178,7 @@ async function iniciar() {
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
+  ligarVisitaPartenon();         // visita livre ao interior do Partenon, fora da missão de Atena (D-073)
   ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
   ligarCeramico();               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)

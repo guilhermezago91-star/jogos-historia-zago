@@ -59,6 +59,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |
 | `js/missao/atena.js` | Atena (oliveira sagrada, Partenon, olival) | acropole, npcs, camera, dialogo, missao, deuses |
+| `js/missao/partenon-visita.js` | visita livre ao interior do Partenon fora da missão (D-073): ponto "Visitar o Partenon", espera da estátua, guarda, saída por botão/Esc | acropole, camera, dialogo, missao, interacao |
 | `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
 | `js/missao/agora-lugares.js` | cartões dos lugares da ágora (Enter, quadro de diálogo, telas) e cenas do Conselho e da Tólos | planta, agora, mercado, nikos, dialogo, interacao, descobertas, marcadores, missao |
 | `js/missao/agora-conversas.js` | pessoas que conversam e perguntas de moradores na ágora (posições na Planta C) | agora, geometria, npcs, nikos, dialogo, interacao, descobertas, marcadores, missao |

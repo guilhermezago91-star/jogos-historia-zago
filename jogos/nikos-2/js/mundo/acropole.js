@@ -308,7 +308,7 @@ function construirInterior(scene) {
   // o guarda do templo
   const guarda = criarFigura({ tunic: 0x7a2f2f, himation: 0xcfc0a0, beard: true, hair: 0x6a6a64 });
   guarda.g.position.set(6.6, FL, -3); guarda.g.rotation.y = -Math.PI / 2 - .4; g.add(guarda.g);
-  ACROPOLE.interior = { g, st, L1, L2, lamps, guarda, glb: false, antes: null };
+  ACROPOLE.interior = { g, st, L1, L2, lamps, guarda, glb: false, promessa: null, antes: null };
 }
 
 // ponto do interior (coordenadas locais do original) → mundo
@@ -324,9 +324,11 @@ const parteDaAtena = (x, y, z) => {
   if (y > 67 && y < 91 && x > 33.5 && x < 43.5 && z > -30) return 1;        // braço esquerdo (sobre o escudo)
   return 0;
 };
-export function prepararEstatua() {
-  const I = ACROPOLE.interior; if (I.glb) return; I.glb = true;
-  carregarGLB('estatuas/athena-varvakeion.glb').then(gl => {
+// Devolve uma Promise que resolve quando a estátua escaneada termina de carregar ou quando falha (nesse caso a simples fica).
+// Chamadas repetidas devolvem a mesma promessa; depois de uma falha, a próxima chamada tenta de novo. `carregar` existe só para os testes.
+export function prepararEstatua(carregar = carregarGLB) {
+  const I = ACROPOLE.interior; if (I.promessa) return I.promessa; I.glb = true;
+  const minha = I.promessa = carregar('estatuas/athena-varvakeion.glb').then(gl => {
     const src = gl.scene.getObjectByProperty('isMesh', true); if (!src) return;
     const gg = src.geometry.index ? src.geometry.toNonIndexed() : src.geometry, p = gg.attributes.position.array, parts = [[], [], [], []];
     for (let i = 0; i < p.length; i += 9) { const a = parts[parteDaAtena((p[i] + p[i + 3] + p[i + 6]) / 3, (p[i + 1] + p[i + 4] + p[i + 7]) / 3, (p[i + 2] + p[i + 5] + p[i + 8]) / 3)]; for (let k = 0; k < 9; k++) a.push(p[i + k]); }
@@ -334,7 +336,8 @@ export function prepararEstatua() {
     const sc = 7.6 / 125, real = new THREE.Group(); real.scale.setScalar(sc); real.position.set(-26.36 * sc, 0, 24.9 * sc);
     parts.forEach((a, i) => { if (!a.length) return; const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); bg.computeVertexNormals(); real.add(new THREE.Mesh(bg, mats[i])); });
     I.st.children.forEach(c => { c.visible = false; }); I.st.add(real);
-  }).catch(e => { I.glb = false; console.warn('Atena escaneada não carregou; fica a versão simples.', e && e.message); });
+  }).catch(e => { I.glb = false; I.promessa = null; console.warn('Atena escaneada não carregou; fica a versão simples.', e && e.message); });
+  return minha;
 }
 
 // liga/desliga o interior: a luz do dia baixa e as lamparinas acendem

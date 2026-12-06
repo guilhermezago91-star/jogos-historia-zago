@@ -232,3 +232,7 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 ### D-072 — Cinco peças do 0 A.D. (05/12/2026, branch `nikos-2-paridade`)
 
 - `js/mundo/pecas-0ad.js` (novo) e `js/main.js`: 9 peças do 0 A.D. (2 santuários pequenos, 2 redondos, 3 armazéns, sítio e curral) com colisão independente do modelo e bloco simples de longe (D-072). `tests/pecas-0ad.js`: 28 verificações. Sem push.
+
+### D-073 — Visita livre ao Partenon (06/12/2026, branch `nikos-2-visita-partenon`)
+
+- `js/mundo/acropole.js`: `prepararEstatua()` devolve uma Promise (resolve ao carregar ou falhar; repetidas chamadas = mesma promessa). `js/missao/partenon-visita.js` (novo) e `js/main.js`: ponto "Visitar o Partenon" na porta leste fora da etapa do Partenon; interior só liga depois da estátua; guarda com 3 curiosidades; sai por botão ou Esc. `tests/fumaca.js`: verificações novas da visita. Missão de Atena (`atena.js`) e salvamento sem mudança.
