@@ -671,3 +671,6 @@ Mesmo ambiente (Chromium SwiftShader, 1366 × 768, página nova): `tests/pecas-0
 - Fumaça **249 de 250**: a única falha é `favicon.ico` 404, pedido automático do navegador ao servidor local; aparece igual com `?casasv1` e `?semresidencial` (não vem desta mudança).
 - Carga com `?inicio=019` (servidor local): jogo pronto em ~3,1 s, casas dos pilotos em ~5,1 s. Os GLBs do 0 A.D. (~23 MB: casas, bairros, ágora, campo, ferreiro) baixam juntos no início, ~1,5 s cada; as casas revisadas (0,4–0,8 MB) só depois que o jogo abre. Só medido, sem otimizar.
 - Não testado: FPS real em aba visível, celular, `pecas-0ad`, `acropole-teatro` e `academia-sagrado` nesta rodada.
+
+### Integração em `nikos-2-paridade` (06/12/2026)
+Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40, academia-sagrado 20/20, peças do 0 A.D. 28/28 (com a espera de 15 s da D-074; com espera curta, 26/28 pela mesma corrida de tempo já registrada), fumaça 249/250 (só `favicon.ico` do servidor local). Jogo aberto no navegador da área de trabalho com `?inicio=065`: 13 casas revisadas carregadas, console sem erro. Custo de desenho não remedido (servidor compartilhado instável na hora); RES-08 segue aberta.

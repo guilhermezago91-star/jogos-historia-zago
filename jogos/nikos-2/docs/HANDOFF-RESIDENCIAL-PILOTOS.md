@@ -40,3 +40,4 @@ Não expandir para outros quarteirões, não mexer na Planta C nem nos lugares c
 
 Casas revisadas em `modelos/residencial/casas-v2/`, geradas no Blender aberto (Blender MCP): `exec(open(r'<repo>/jogos/nikos-2/modelos/residencial/fonte/revisar_interiores.py', encoding='utf-8').read())` e depois `gerar(PILOTOS[:7], salvar=False)` e `gerar(PILOTOS[7:], salvar=False)` (lotes pequenos, ~3 s cada). Depois `python -I gerar-colisoes.py v2` em `modelos/residencial`. Teste: `tests/residencial-interiores.js` (52 verificações; `R.casas` mostra quanto de cada cômodo é alcançável e, se faltar, os pontos). `?casasv1` volta às casas do Opus.
 
+**Estado (06/12/2026):** integrado à `nikos-2-paridade` (branch principal do Nikos 2.0). Servidor local: `python -m http.server 8767` na raiz do repositório → `http://localhost:8767/jogos/nikos-2/jogo.html` (as portas 8765 e 8766 estavam com o servidor do Piratininga, que recusa pedidos simultâneos e não abre o Nikos 2.0).

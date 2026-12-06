@@ -585,3 +585,5 @@ A pista e a palestra estavam vazias. Entram, em `js/mundo/academia-gente.js` (li
 6. **019 (RES-07):** os dois lotes das casas antigas do 0 A.D. recebem H01_B e H01_C da biblioteca, no mesmo recorte de lote da Planta C (D-048), sem missão ligada.
 
 **Intocado:** Planta C, ruas, terreno, iluminação global, vegetação, personagens, missões, outras regiões, `jogos/nikos/`. Nenhum quarteirão novo.
+
+**Integração (06/12/2026):** D-074 e D-075 incorporadas à branch principal do Nikos 2.0, `nikos-2-paridade` (avanço direto: a branch residencial partia da ponta dela, sem conflito). `main` intocado; sem push.
