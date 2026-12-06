@@ -340,8 +340,8 @@ try{new MutationObserver(function(){var t=document.getElementById('pacTela');if(
 }catch(e){console.warn('v256 minijogos',e);}})();
 </script>
 <script>window.__carrega=function(f,t){try{var b=document.getElementById('carregandoBarra');if(b)b.style.width=Math.round(f*100)+'%';if(t){var x=document.getElementById('carregandoTxt');if(x)x.textContent=t;}}catch(e){}};
-window.__carregou=function(){try{var c=document.getElementById('carregando');if(!c)return;window.__carrega(1,'Pronto!');setTimeout(function(){c.style.transition='opacity .4s';c.style.opacity='0';setTimeout(function(){c.remove();},450);},250);}catch(e){}};
-document.addEventListener('DOMContentLoaded',function(){window.__carrega(.95,'Montando a cidade...');setTimeout(window.__carregou,300);});
+window.__carregou=function(){if(window.__viajantePendente)return;try{var c=document.getElementById('carregando');if(!c)return;window.__carrega(1,'Pronto!');setTimeout(function(){c.style.transition='opacity .4s';c.style.opacity='0';setTimeout(function(){c.remove();},450);},250);}catch(e){}};
+document.addEventListener('DOMContentLoaded',function(){if(!window.__viajantePendente)window.__carrega(.95,'Montando a cidade...');setTimeout(window.__carregou,300);});
 window.addEventListener('load',function(){window.__carregou();});
 setTimeout(function(){window.__carregou&&window.__carregou();},60000);</script>
 <div id="splash" role="dialog" aria-label="Tela de abertura">
@@ -1062,7 +1062,7 @@ function hash(x,y,s){let h=Math.imul(x|0,374761393)^Math.imul(y|0,668265263)^Mat
 
 /* ---------- IMAGENS ---------- */
 /* Só as imagens do motor são abertas na largada. As dos pacotes (figurinos, retratos, fábricas, documentos) abrem quando são usadas. */
-const IMG_REAL={};const PREGUICA=/^(N30_|N88_|N22_|N54_|R_|MD_|AL_|IND_|INDR_|IPI_|FZ_|ANH_|FV_|CI_|F30_|IG_|TR_|ARC_|AUD_|GL_|GL2_|REC_|ABOL_)/;
+const IMG_REAL={};const PREGUICA=/^(VIAJ_|N30_|N88_|N22_|N54_|R_|MD_|AL_|IND_|INDR_|IPI_|FZ_|ANH_|FV_|CI_|F30_|IG_|TR_|ARC_|AUD_|GL_|GL2_|REC_|ABOL_)/;
 const IMG=new Proxy(IMG_REAL,{get(t,k){if(typeof k==='string'&&!(k in t)&&typeof A[k]==='string'&&A[k].indexOf('data:image')===0){const im=new Image();im.src=A[k];t[k]=im;}return t[k];}});
 const __LAZY={};
 function __lazyArt(pre){const P=new Proxy({},{get(t,k){if(typeof k!=='string')return t[k];if(!(k in t)&&typeof A[pre+k]==='string'){const i=new Image();i.src=A[pre+k];t[k]=i;}return t[k];},has(t,k){return typeof A[pre+k]==='string';},ownKeys(){return Object.keys(A).filter(k=>k.indexOf(pre)===0).map(k=>k.slice(pre.length));},getOwnPropertyDescriptor(t,k){return typeof A[pre+k]==='string'?{enumerable:true,configurable:true,writable:true,value:undefined}:undefined;}});__LAZY[pre]=P;return P;}
@@ -1370,11 +1370,52 @@ function buildOcc(){occ=[];for(let y=0;y<MH;y++)occ.push(new Array(MW).fill(null
 
 /* ---------- PERSONAGENS ---------- */
 const DI={down:0,up:1,left:2,right:3};
-function Z54(k){try{if(k==='player'){const z='z54_'+(window.HERO||'player');if(CHAR_ORDER.includes(z))return z;}}catch(_){}return k;}
+const ANOS_VIAJANTE=[1554,1830,1888,1922],DIR_VIAJANTE={down:0,up:4,left:8,right:12};
+const FOLHAS_VIAJANTE={};
+window.__viajantePendente=true;
+window.__carrega(.95,'Preparando o viajante...');
+const viajantePronto=new Promise(resolve=>{
+  const prepara=ANOS_VIAJANTE.map(async ano=>{
+    const src=A['VIAJ_'+ano];
+    if(!src)throw new Error('VIAJ_'+ano+': imagem ausente');
+    const im=new Image();
+    im.src=src;
+    await im.decode();
+    if(im.naturalWidth!==512||im.naturalHeight!==64)throw new Error('VIAJ_'+ano+': folha inválida');
+    FOLHAS_VIAJANTE[ano]=im;
+  });
+  let preparaTempo;
+  const limite=new Promise((_,reject)=>{preparaTempo=setTimeout(()=>reject(new Error('Tempo de carregamento excedido')),20000);});
+  Promise.race([Promise.all(prepara),limite]).then(()=>{
+    clearTimeout(preparaTempo);
+    window.__viajantePendente=false;
+    resolve();
+  }, erro=>{
+    clearTimeout(preparaTempo);
+    console.warn('Não foi possível carregar o viajante',erro);
+    window.__carrega(.95,'Não foi possível carregar o viajante. Confira a conexão e tente de novo.');
+    const botao=document.createElement('button');
+    botao.type='button';botao.className='btn';botao.textContent='Tentar de novo';
+    botao.onclick=()=>{
+      const pend=window.__PAC?.pend;
+      if(pend)try{sessionStorage.setItem('pira_boot',JSON.stringify(pend));}catch(_){}
+      location.reload();
+    };
+    $('carregando').appendChild(botao);
+    botao.focus();
+  });
+});
+function desenhaViajanteCena(c,ano,x,y,dir,frame,escala){
+  const im=FOLHAS_VIAJANTE[ano];
+  if(!im)return;
+  c.imageSmoothingEnabled=false;
+  c.drawImage(im,(DIR_VIAJANTE[dir]+frame%4)*32,0,32,64,Math.round(x-8*escala),Math.round(y-32*escala),16*escala,32*escala);
+}
 function PORK(f){try{if(typeof f!=='string')return null;if(f.startsWith('z54_'))return IMG['POR_'+f.slice(4)]||null;if(f==='player')return IMG['POR_'+(window.HERO||'player')]||IMG.POR_player||null;if(IMG['POR_'+f])return IMG['POR_'+f];}catch(_){}return null;}
 function drawChar(id,X,Y,dir,frame){
+  if(id==='player')return;
   {const bg=IMG['BIG_'+id];if(bg&&bg.complete&&bg.naturalWidth){ctx.fillStyle='rgba(20,27,27,.28)';ctx.fillRect(X+1,Y+13,14,3);ctx.fillRect(X+3,Y+16,10,1);ctx.drawImage(bg,DI[dir]*32,(frame%4)*32,32,32,X-8,Y-15,32,32);return;}}
-  const i=CHAR_ORDER.indexOf(Z54(id));
+  const i=CHAR_ORDER.indexOf(id);
   ctx.fillStyle='rgba(20,27,27,.28)';ctx.fillRect(X+3,Y+13,10,3);ctx.fillRect(X+4,Y+16,8,1);
   ctx.drawImage(IMG.CH,DI[dir]*16,(i*4+frame)*16,16,16,X,Y,16,16);
 }
@@ -7200,7 +7241,7 @@ function comFome(){if(era<2)return false;const h=hourNow();if(refeicoes.dia!==gd
 /* ---------- tela de abertura: as cinco épocas da mesma colina ---------- */
 {const sp=document.getElementById('splash');
  if(sp){if(/teste/.test(location.hash))sp.hidden=true;
-  const bS=document.getElementById('btnSplash');if(bS){bS.disabled=false;bS.textContent='Iniciar';}
+  const bS=document.getElementById('btnSplash');if(bS)viajantePronto.then(()=>{bS.disabled=false;bS.textContent='Iniciar';});
   const cv2=document.getElementById('splashCv'),g=cv2.getContext('2d');g.imageSmoothingEnabled=false;
   const draw=now=>{const W=256,H=112,tt=now/1000;const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#f1c471');sky.addColorStop(.6,'#ef914f');sky.addColorStop(1,'#d14b34');g.fillStyle=sky;g.fillRect(0,0,W,H);
     g.fillStyle='#fce2ca';g.beginPath();g.arc(200,40,14,0,7);g.fill();
@@ -7219,7 +7260,7 @@ function comFome(){if(era<2)return false;const h=hourNow();if(refeicoes.dia!==gd
   document.getElementById('btnSplash').addEventListener('click',()=>{sp.hidden=true;});
   sp.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const P=document.getElementById(b.dataset.p);P.hidden=false;P.scrollTop=0;}));
   sp.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>{b.closest('.spanel').hidden=true;}));
-  addEventListener('keydown',e=>{if(!sp.hidden&&e.key==='Enter'&&!e.target.closest?.('#pacAviso')&&[...sp.querySelectorAll('.spanel')].every(p=>p.hidden)){e.preventDefault();sp.hidden=true;}},true);}}
+  addEventListener('keydown',e=>{if(!sp.hidden&&!bS.disabled&&e.key==='Enter'&&!e.target.closest?.('#pacAviso')&&[...sp.querySelectorAll('.spanel')].every(p=>p.hidden)){e.preventDefault();sp.hidden=true;}},true);}}
 /* =========================================================
    CONTROLES: só A e B no celular. Tocar = ir até o lugar; segurar o dedo = andar na direção do dedo.
    ========================================================= */
@@ -9146,7 +9187,7 @@ setTimeout(function(){
   /* ---------- tela de entrada: escolher viajante e digitar código ---------- */
   try{
     const card=ovStart.querySelector('.card'),row=card.querySelector('.row');
-    const lab=el('p','small','Escolha quem vai viajar no tempo:');lab.style.textAlign='center';
+    const lab=el('p','small','Escolha o retrato do viajante:');lab.style.textAlign='center';
     const hp=el('div');hp.id='heroPick';
     const mark=()=>{[...hp.children].forEach(b=>b.classList.toggle('on',b.dataset.h===ST.hero));};
     for(const [id,nome] of HEROS){const src=A['POR_'+id];if(!src)continue;const b=el('button');b.type='button';b.dataset.h=id;b.setAttribute('aria-label',nome);const im=el('img');im.src=src;im.alt=nome;b.appendChild(im);
@@ -9187,7 +9228,7 @@ setTimeout(function(){
   const c=cvI.getContext('2d');c.imageSmoothingEnabled=false;
   const TXT=["Era um dia comum de aula de História, em São Paulo.","Abri o livro... e as páginas começaram a brilhar e a girar!","Entrei numa máquina do teeeeeeeeempo!"];
   let sc=0,t0=0,raf=0,target=1554,onEnd=null,run=false;
-  function hero(x,y,s,dir,fr){try{const i=CHAR_ORDER.indexOf(Z54('player'));if(i<0||!IMG.CH)return;c.drawImage(IMG.CH,DI[dir]*16,64*i+(fr%4)*16,16,16,Math.round(x-8*s),Math.round(y-8*s),16*s,16*s);}catch(_){}}
+  function hero(x,y,s,dir,fr){desenhaViajanteCena(c,1554,x,y+8*s,dir,fr,s);}
   function book(x,y,glow){
     if(glow>0){for(let i=0;i<10;i++){const a=i/10*Math.PI*2+glow*2;c.strokeStyle='rgba(255,220,120,'+(.25+.25*Math.sin(glow*9+i))+')';c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*(30+glow*40),y+Math.sin(a)*(30+glow*40));c.stroke();}}
     c.fillStyle='#1c1418';c.fillRect(x-17,y-9,34,16);c.fillStyle='#8a3020';c.fillRect(x-16,y-8,32,14);c.fillStyle=glow>0?'#fff8c8':'#f0e4c0';c.fillRect(x-14,y-7,13,11);c.fillRect(x+1,y-7,13,11);
@@ -10136,7 +10177,7 @@ setTimeout(function(){
   function brilho(x,y,t){const a=(Math.sin(t*4)+1)/2;if(a<.35)return;const s=Math.round(3+a*5);c.fillStyle='rgba(255,250,220,'+a.toFixed(2)+')';c.fillRect(x-s,y-1,s*2+1,3);c.fillRect(x-1,y-s,3,s*2+1);}
   function linhas(x,y,t){const k=(Math.sin(t*5)+1)/2;c.strokeStyle='rgba(255,236,150,'+(.35+.5*k).toFixed(2)+')';c.lineWidth=3;for(let i=0;i<7;i++){const a=-Math.PI*.95+i*Math.PI*.15,r0=40+k*4,r1=58+k*10;c.beginPath();c.moveTo(x+Math.cos(a)*r0,y+Math.sin(a)*r0);c.lineTo(x+Math.cos(a)*r1,y+Math.sin(a)*r1);c.stroke();}}
   /* portal (cenas de entrada e saída) */
-  function sprP(x,y,dir,fr,s){try{const i=CHAR_ORDER.indexOf(Z54('player'));if(i<0)return;c.imageSmoothingEnabled=false;c.drawImage(IMG.CH,DI[dir]*16,64*i+(fr%4)*16,16,16,Math.round(x-8*s),Math.round(y-16*s),16*s,16*s);}catch(_){}}
+  function sprP(x,y,dir,fr,s){desenhaViajanteCena(c,ANOS_VIAJANTE[eraOf(cur)-1],x,y,dir,fr,s);}
   function swirl(t,from,to,k){c.fillStyle='#120a26';c.fillRect(0,0,256,144);
     for(let i=14;i>=0;i--){const r=((i/14+t*.35)%1)*190;c.strokeStyle=['#6a3ad0','#30a0e0','#f1c471','#e0508a'][i%4];c.globalAlpha=.25+.6*(r/190);c.lineWidth=2+r/30;c.beginPath();
       for(let a=0;a<=24;a++){const an=a/24*Math.PI*2+t*1.5+i*.5,rr=r*(1+.08*Math.sin(an*5+t*4));const x=128+Math.cos(an)*rr,y=72+Math.sin(an)*rr*.62;a?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();}
@@ -11159,7 +11200,7 @@ setTimeout(function(){
    {art:'mov_10',k:'festa',d:'13 de maio de 1888',h:'A lei veio depois da luta',t:'Quando a princesa assinou a Lei Áurea, a escravidão já estava desmoronando. Quem empurrou foram as pessoas escravizadas, os libertos, os advogados, os jornalistas, os estudantes, os jangadeiros... muita gente.',a:'Pessoas negras e outros moradores celebram a liberdade na rua.'},
    {d:'1888',h:'De volta a 1888',t:'Uma lei não cai do céu. Ela é o fim de uma longa luta. E a luta continuou depois: por terra, escola, trabalho e respeito.',sw:[1888,1888]}];
   /* ---------- player e redemoinho ---------- */
-  function sprP(x,y,dir,fr,s){try{const i=CHAR_ORDER.indexOf(Z54('player'));if(i<0)return;c.drawImage(IMG.CH,DI[dir]*16,64*i+(fr%4)*16,16,16,Math.round(x-8*s),Math.round(y-16*s),16*s,16*s);}catch(_){}}
+  function sprP(x,y,dir,fr,s){desenhaViajanteCena(c,1888,x,y,dir,fr,s);}
    function swirl(t,from,to,k){c.fillStyle='#100d21';c.fillRect(0,0,256,144);
       const ease=1-Math.pow(1-k,3),yr=Math.round(from+(to-from)*ease),motion=REDUCE.matches?0:t;
       for(let j=0;j<76;j++){const a=j*2.39996+motion*.16,r=((j*31%197)+motion*22)%190,x=128+Math.cos(a)*r,y=70+Math.sin(a)*r*.65;R(x,y,1+(j%3===0),1,['#d8b674','#714c99','#7cbdc9'][j%3]);}
@@ -18950,11 +18991,6 @@ if(!k||!ok(k))return old(c,x,y);c.imageSmoothingEnabled=false;c.drawImage(imgs[k
     for(const o of F){if(longe(o,o.x,o.y))continue;let ok=null;for(let r=3;r<=14&&!ok;r++)for(let b=o.y-r;b<=o.y+r&&!ok;b++)for(let a=o.x-r;a<=o.x+r&&!ok;a++){if(Math.max(Math.abs(a-o.x),Math.abs(b-o.y))!==r)continue;if(!freeAt(S,a,b)||ocupado(S,a,b)||(C.naRede&&!C.naRede(a,b)))continue;if(longe(o,a,b))ok=[a,b];}
       if(ok){o.x=ok[0];o.y=ok[1];rel.espalhadas=(rel.espalhadas||0)+1;}}
     if(cur===S&&typeof buildOcc==='function')buildOcc();}catch(e){console.warn('espalha',e);}};
-  /* v108: o próprio jogador também deixa de ser cabeçudo — boneco alto da época, roupa de estudante para não chamar atenção */
-  {const PJ={1:'n54_colono',2:'n30_estudante',3:'n88_estudante88',4:'h22_n|estudante88|0'};const ok={1:'N54_colono',2:'N30_estudante',3:'N88_estudante88',4:'N88_estudante88'};
-   const dc=drawChar;drawChar=function(id,X,Y,dir,frame){
-    if(id==='player'&&!window.__jogadorAntigo&&!(player&&player.vehicle)){const e=eraOf(cur);const k=PJ[e];if(k&&typeof A[ok[e]]==='string')return drawChar(k,X,Y,dir,frame);}
-    return dc(id,X,Y,dir,frame);};}
   /* v108: GRUPO B — todo personagem de 1922 usa os bonecos sem pescoço (expansão HD de 1922 + HD de 1888 que servem para 1922), com cores de roupa variadas */
   const IMN=__lazyArt('N88_');const VC={};
   const HUE=[0,150,-80,40,'cinza',-150];
@@ -25638,15 +25674,12 @@ let n=0;const tenta=()=>{try{if(roda()||++n>20)return;}catch(e){console.warn('qu
 
 /* ===== v170 — VIAJANTE MAIS NATURAL: boneco HD com o chapéu de cada época, passo no ritmo do chão, balanço do corpo, sem tranquinho entre quadrados, arrancada suave, parado vivo, poeira só correndo, diagonal no toque, desvio de quem está no caminho, montaria HD com as pernas do lado do bicho, galope, animal vivo e saca à vista (pedido do professor, 20/11/2026) ===== */
 (function(){try{
-  const ANO={1:1554,2:1830,3:1888,4:1922};
   const TOPO={1:12,2:8,3:12,4:13};            /* alto do chapéu na folha, em pixels da folha */
-  const BF={down:0,up:4,left:8,right:12};      /* ordem da folha do viajante */
+  const BF=DIR_VIAJANTE;
   const HROW={down:0,right:1,up:2,left:3};     /* ordem da folha do cavalo e da mula */
   const okI=i=>i&&i.complete&&i.naturalWidth;
   const eraNow=()=>{try{return eraOf(cur)||era;}catch(_){try{return era;}catch(__){return 1;}}};
-  const azul=()=>{try{return (window.HERO||'player')==='player';}catch(_){return true;}};
   const hdOn=()=>{try{return !!(window.__hd&&window.__hd().ligado);}catch(_){return false;}};
-  const VJ={};function folha(e){const k='VIAJ_'+(ANO[e]||1554);if(!VJ[k]&&typeof A[k]==='string'){const i=new Image();i.src=A[k];VJ[k]=i;}return VJ[k];}
   let IAN=null;function bichoImg(kind){try{if(!IAN)IAN=__lazyArt('A22_');return IAN[kind==='burro'?'mula_hd':'cavalo_selado'];}catch(_){return null;}}
   const ST={dist:0,frame:0,idleT:0,settle:0,lpx:null,lpy:null,moveT:0,diag:false,montObj:null};
   window.__andar=ST;
@@ -25812,16 +25845,21 @@ let n=0;const tenta=()=>{try{if(roda()||++n>20)return;}catch(e){console.warn('qu
         c.fillStyle='#5e3428';c.fillRect(X+14,Y-6,2,20);c.fillStyle='#3e2618';c.fillRect(X+14,Y-6,2,1);
         sombraBicho(X-4,Y,'right');bicho(bi,X-4,Y,'right',0,vivo(o.x*1.3+o.y,false,'right'));};}}catch(_){}}
 
-  function instala(){
-    if(window.__andarInstalado)return;window.__andarInstalado=true;
-    const dc=drawChar;drawChar=function(id,X,Y,dir,fr){
-      try{if(id==='player'&&azul()&&player.vehicle!=='carro'){const e=eraNow(),im=folha(e);
-        if(okI(im)){if(player.vehicle){if(desenhaMontado(im,X,Y,dir))return;}else{desenhaAPe(im,X,Y,dir,e);return;}}}}catch(_){}
-      return dc.apply(this,arguments);};
-    animaisDoPoste();setTimeout(animaisDoPoste,3000);
-  }
-  /* fica por fora das outras trocas de boneco, que entram até 1,5 s depois de abrir */
-  setTimeout(instala,2500);
+  const dc=drawChar;
+  drawChar=function(id,X,Y,dir,fr){
+    if(id!=='player'||player.vehicle==='carro')return dc.apply(this,arguments);
+    const e=eraNow(),im=FOLHAS_VIAJANTE[ANOS_VIAJANTE[e-1]];
+    if(!im)return; // O jogo só libera a partida depois de preparar as quatro folhas.
+    if(player.vehicle==='burro'||player.vehicle==='cavalo'){
+      if(desenhaMontado(im,X,Y,dir))return;
+      if(dir==='up')desenhaAPe(im,X,Y-7,dir,e);
+      drawMontaria(player.vehicle,X,Y,dir,player.moving?Math.floor(t*8)%2:0);
+      if(dir!=='up')desenhaAPe(im,X,Y-7,dir,e);
+      return;
+    }
+    desenhaAPe(im,X,Y,dir,e);
+  };
+  setTimeout(()=>{animaisDoPoste();setTimeout(animaisDoPoste,3000);},2500);
 }catch(e){console.warn('andar natural',e);}})();
 
 /* ===== v199 — GENTE NOVA NO CENTRO DE 1922 (pedido do professor, 20/11/2026) =====
@@ -26666,7 +26704,7 @@ window.__DOCS22={
     if((kx-hx)*frente<(mx+h*dy/d-hx)*frente){kx=mx+h*dy/d;ky=my-h*dx/d;}
     const o=escura?C.calO:C.calO,m=escura?C.calE:C.calM;seg(o,hx,hy,kx,ky,2.6);seg(o,kx,ky,hx+dx,hy+dy,2.4);seg(m,hx,hy,kx,ky,1.8);seg(m,kx,ky,hx+dx,hy+dy,1.6);
     px(C.botO,hx+dx-1.5,hy+dy-1,3.5,2);px(escura?'#8a4a26':C.botM,hx+dx-1,hy+dy-.5,2.5,1);};
-  const folha=()=>{const k='VIAJ_1922';if(!folha.i&&typeof A!=='undefined'&&typeof A[k]==='string'){folha.i=new Image();folha.i.src=A[k];}return folha.i;};
+  const folha=()=>FOLHAS_VIAJANTE[1922];
   const BF={down:0,up:4,left:8,right:12};
   const meia=(X,Y,dir,dx,bob)=>{const im=folha();if(!im||!im.complete||!im.naturalWidth)return false;ctx.imageSmoothingEnabled=false;ctx.drawImage(im,BF[dir]*32,0,32,46,R(X+dx),R(Y+bob),16,23);return true;};
   /* bicicleta de lado (virada para a direita; para a esquerda, espelhada) */
@@ -26739,8 +26777,11 @@ window.__DOCS22={
       else{player.vehicle=null;estaciona(de,x0,y0);try{window.__montUpd&&window.__montUpd();}catch(_){}toast('A bicicleta ficou estacionada lá fora.');}}}catch(e){console.warn('bicicleta',e);}
     return r;};
 
-  /* desenho: entra por fora da troca do viajante HD (que liga 2,5 s depois de abrir) */
-  setTimeout(()=>{try{const dc=drawChar;drawChar=function(id,X,Y,dir,fr){if(id==='player'&&player.vehicle==='bike'){try{if(desenha(X,Y,dir))return;}catch(e){}}return dc.apply(this,arguments);};}catch(e){console.warn('bicicleta',e);}},3200);
+  const dc=drawChar;
+  drawChar=function(id,X,Y,dir,fr){
+    if(id==='player'&&player.vehicle==='bike'&&desenha(X,Y,dir))return;
+    return dc.apply(this,arguments);
+  };
   window.__bici={BIKES,desenha,desce};
 }catch(e){console.warn('bicicleta',e);}})();
 
@@ -29750,7 +29791,7 @@ window.__DOCS22={
   agendaBairros22(roda,13500);agendaBairros22(roda,17000);
 })();
 /*__ZL22_VIDA_END__*/
-Promise.all([loadImages(),window.__paulista82Ready||Promise.resolve()]).then(()=>{buildStatic();buildOcc();updHUD();$('loading').hidden=true;requestAnimationFrame(loop);});
+Promise.all([viajantePronto,loadImages(),window.__paulista82Ready||Promise.resolve()]).then(()=>{window.__carregou();buildStatic();buildOcc();updHUD();$('loading').hidden=true;requestAnimationFrame(loop);});
 /* ===== v203 — MENOS ESPAÇO PRETO EM TODOS OS FORMATOS E ABERTURA SEM 1554 NO FUNDO (pedido do professor, 21/11/2026) =====
    1) A abertura "máquina do tempo" cobre a tela inteira: o "1554" da barra de cima não aparece mais
       quando a pessoa escolhe 1830, 1888 ou 1922.
@@ -31588,7 +31629,7 @@ if(pend?.era===3&&PAC.falhou.length){
 if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
 function entra(){const sp=document.getElementById('btnSplash');if(sp)sp.click();}
 function retoma(){const sv=loadSave();if(sv){applySave(sv);}ovStart.hidden=true;started=true;try{updQuest();checkZone();reveal(player.x,player.y);}catch(_){}}
-let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplash');if(sp&&sp.disabled&&n<300)return;clearInterval(iv);pronto=true;
+const iv=setInterval(()=>{const sp=document.getElementById('btnSplash');if(sp&&sp.disabled)return;clearInterval(iv);pronto=true;
  try{if(pend&&pend.auto){entra();setTimeout(()=>{const b=document.getElementById(pend.auto);if(b)b.click();some();},250);}
   else if(pend&&pend.portal){entra();setTimeout(()=>{retomando=true;try{retoma();}finally{retomando=false;}({2:o2,3:o3,4:o4})[pend.portal]();setTimeout(some,1300);},250);}
   else if(pend&&pend.cont){entra();setTimeout(()=>{retoma();some();},250);}

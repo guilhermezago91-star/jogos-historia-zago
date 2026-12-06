@@ -139,7 +139,7 @@ if(pend?.era===3&&PAC.falhou.length){
 if(pend&&(pend.auto||pend.portal||pend.cont))mostra(pend.era,'Chegando em '+ANO[pend.era]+'...');
 function entra(){const sp=document.getElementById('btnSplash');if(sp)sp.click();}
 function retoma(){const sv=loadSave();if(sv){applySave(sv);}ovStart.hidden=true;started=true;try{updQuest();checkZone();reveal(player.x,player.y);}catch(_){}}
-let n=0;const iv=setInterval(()=>{n++;const sp=document.getElementById('btnSplash');if(sp&&sp.disabled&&n<300)return;clearInterval(iv);pronto=true;
+const iv=setInterval(()=>{const sp=document.getElementById('btnSplash');if(sp&&sp.disabled)return;clearInterval(iv);pronto=true;
  try{if(pend&&pend.auto){entra();setTimeout(()=>{const b=document.getElementById(pend.auto);if(b)b.click();some();},250);}
   else if(pend&&pend.portal){entra();setTimeout(()=>{retomando=true;try{retoma();}finally{retomando=false;}({2:o2,3:o3,4:o4})[pend.portal]();setTimeout(some,1300);},250);}
   else if(pend&&pend.cont){entra();setTimeout(()=>{retoma();some();},250);}
