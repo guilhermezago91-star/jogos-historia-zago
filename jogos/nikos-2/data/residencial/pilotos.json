@@ -1,0 +1,163 @@
+{
+ "019": {
+  "nome": "Cerâmico",
+  "bloco": "block_019",
+  "casas": [
+   {
+    "glb": "H05_A_Artesao",
+    "x": -156.5,
+    "z": -92.1,
+    "rot": 1.5708,
+    "cota": 0.055,
+    "w": 8,
+    "d": 9,
+    "interior": false
+   },
+   {
+    "glb": "H01_A_Popular",
+    "x": -155.5,
+    "z": -98.2,
+    "rot": 1.5708,
+    "cota": 0.055,
+    "w": 5,
+    "d": 7,
+    "interior": false
+   },
+   {
+    "glb": "H02_C_PatioPopular",
+    "x": -156.0,
+    "z": -103.3,
+    "rot": 1.5708,
+    "cota": 0.055,
+    "w": 6,
+    "d": 8,
+    "interior": false
+   },
+   {
+    "glb": "H05_B_Artesao",
+    "x": -165.39,
+    "z": -105.5,
+    "rot": -3.14159,
+    "cota": 0.055,
+    "w": 6,
+    "d": 7,
+    "interior": false
+   }
+  ],
+  "espaco_aberto": "Pátio privado de trabalho"
+ },
+ "065": {
+  "nome": "Melite",
+  "bloco": "block_065",
+  "casas": [
+   {
+    "glb": "H04_C_Abastada",
+    "x": -139.4,
+    "z": 5.5,
+    "rot": 3.14159,
+    "cota": 0.6691,
+    "w": 12,
+    "d": 13,
+    "interior": true
+   },
+   {
+    "glb": "H03_C_Intermediaria",
+    "x": -129.8,
+    "z": 3.5,
+    "rot": 3.14159,
+    "cota": 0.055,
+    "w": 8,
+    "d": 9,
+    "interior": true
+   },
+   {
+    "glb": "H01_C_Popular",
+    "x": -123.7,
+    "z": 2.5,
+    "rot": 3.14159,
+    "cota": 0.055,
+    "w": 5,
+    "d": 7,
+    "interior": false
+   }
+  ],
+  "espaco_aberto": "Pátio privado em terraço"
+ },
+ "067": {
+  "nome": "Kydathenaion",
+  "bloco": "block_067",
+  "casas": [
+   {
+    "glb": "H01_A_Popular",
+    "x": 22.529,
+    "z": 5.376,
+    "rot": 3.00155,
+    "cota": 0.055,
+    "w": 5,
+    "d": 7,
+    "interior": false
+   },
+   {
+    "glb": "H06_A_Comerciante",
+    "x": 27.895,
+    "z": 7.142,
+    "rot": 3.00155,
+    "cota": 0.055,
+    "w": 7,
+    "d": 9,
+    "interior": true
+   },
+   {
+    "glb": "H06_C_Comerciante",
+    "x": 35.381,
+    "z": 8.198,
+    "rot": 3.00155,
+    "cota": 0.055,
+    "w": 9,
+    "d": 9,
+    "interior": true
+   },
+   {
+    "glb": "H02_A_PatioPopular",
+    "x": 42.442,
+    "z": 8.688,
+    "rot": 3.00155,
+    "cota": 0.055,
+    "w": 6,
+    "d": 8,
+    "interior": false
+   },
+   {
+    "glb": "H01_B_Popular",
+    "x": 42.2,
+    "z": 18.5,
+    "rot": 0.0,
+    "cota": 0.055,
+    "w": 7,
+    "d": 5,
+    "interior": false
+   },
+   {
+    "glb": "H02_B_PatioPopular",
+    "x": 35.1,
+    "z": 18.0,
+    "rot": 0.0,
+    "cota": 0.055,
+    "w": 8,
+    "d": 6,
+    "interior": false
+   },
+   {
+    "glb": "H03_A_Intermediaria",
+    "x": 27.5,
+    "z": 16.5,
+    "rot": 0.0,
+    "cota": 0.055,
+    "w": 8,
+    "d": 9,
+    "interior": true
+   }
+  ],
+  "espaco_aberto": "Recuo cenográfico"
+ }
+}
