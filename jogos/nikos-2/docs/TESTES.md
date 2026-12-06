@@ -650,3 +650,7 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 
 Poses "meio" (70 u) e "longe" (130 u) dos demais sítios estão em `cmp2/medidas.json` da sessão e seguem o mesmo padrão: de 0 a +8 chamadas. A diferença de ±1 no controle vem das pessoas animadas, não das peças.
 - **Não medido:** FPS (sem GPU real; NIK-008), celular, teclado físico, notebook escolar. Ainda sem conferência visual em tela de cada peça de dentro do jogo em horário de noite.
+
+### Depois de juntar com o GitHub (06/12/2026, sobre `4c12d47` + D-072)
+
+Mesmo ambiente (Chromium SwiftShader, 1366 × 768, página nova): `tests/pecas-0ad.js` **28 de 28**; `tests/fumaca.js` **240 de 240**; `tests/academia-sagrado.js` **20 de 20**; `tests/acropole-teatro.js` **40 de 40** (uma primeira rodada deu tempo esgotado ao carregar a página e passou na repetição, sem mudar nada). Console sem erros. `tests/custo.js` não foi rodado (mede custo, não regressão).
