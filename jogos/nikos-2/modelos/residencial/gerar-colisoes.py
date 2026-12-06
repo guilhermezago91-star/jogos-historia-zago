@@ -6,6 +6,7 @@ Casas: retângulos no referencial da casa (x = x do glTF, z = z do glTF), antes 
 Implantação dos pilotos (muros, bancadas, terraços): retângulos já em coordenadas do mundo.
 
 Uso: python gerar-colisoes.py   (na pasta jogos/nikos-2/modelos/residencial)
+     python gerar-colisoes.py v2  (casas revisadas de casas-v2/, Interiores 06/12/2026 → colisoes-v2.json)
 """
 import json, struct, sys, math
 from pathlib import Path
@@ -198,6 +199,49 @@ def alargar_portas(rects):
         rects = [q for r in rects for q in cortar(r, c)]
     return rects, [[round(cx, 2), round(g, 2)] for cx, g in portas]
 
+
+def marcar_faixa(tris, y0, y1):
+    global Y0, Y1
+    v0, v1 = Y0, Y1; Y0, Y1 = y0, y1
+    try: return marcar(tris)
+    finally: Y0, Y1 = v0, v1
+
+
+def processa_v2(caminho, niv):
+    """Interiores 06/12/2026: casas revisadas (casas-v2/). Térreo = tudo menos escadas, pavimento superior e coberturas
+    (faixa 0,35–1,60 u); andar de cima = só o grupo "Pavimento superior", na faixa do corpo acima do piso do sobrado.
+    Portas não são alargadas: os vãos do modelo já têm 1,25 u ou mais."""
+    tris = triangulos(caminho)
+    pega = lambda f: [t for n, t in tris if f(n)]
+    junta = lambda L: np.concatenate(L) if L else np.zeros((0, 3, 3))
+    terreo = junta(pega(lambda n: not n.startswith(('Escadas', 'Pavimento', 'Cobert'))))
+    if niv and len(terreo):
+        # borda de fundação ou de piso elevado (topo até 6 cm acima de um chão vizinho) não é parede: Nikos sobe nela
+        chaos = [p for p in niv['pisos'] if p[5] is None]
+        def sob_chao(t):
+            ym = t[:, 1].max(); cx, cz = t[:, 0].mean(), t[:, 2].mean()
+            return ym < .9 and any(p[4] >= ym - .06 and p[0] - .14 <= cx <= p[1] + .14 and p[2] - .14 <= cz <= p[3] + .14 for p in chaos)
+        terreo = np.array([t for t in terreo if not sob_chao(t)]).reshape(-1, 3, 3)
+    out = {'r': retangulos(fechar(marcar(terreo)))}
+    if niv and niv.get('altos'):
+        p = min(a['piso'] for a in niv['altos'])
+        sup = junta(pega(lambda n: n.startswith('Pavimento')))
+        out['alto'] = retangulos(fechar(marcar_faixa(sup, p + .35, p + 1.6)))
+    return out, len(terreo)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'v2':
+        niveis = json.loads((AQUI / 'casas-v2' / 'niveis.json').read_text(encoding='utf-8'))
+        saida = {'casas': {}, 'niveis': niveis, 'implantacao': {}}
+        for g in sorted((AQUI / 'casas-v2').glob('*.glb')):
+            r, nt = processa_v2(g, niveis.get(g.stem)); saida['casas'][g.stem] = r
+            print(g.stem, len(r['r']), 'retângulos no térreo', len(r.get('alto', [])), 'no alto', nt, 'triângulos')
+        for g in sorted((AQUI / 'pilotos').glob('implantacao-*.glb')):
+            r, nt = processa_implantacao(g); saida['implantacao'][g.stem.split('-')[1]] = r
+        destino = SAIDA.with_name('colisoes-v2.json')
+        destino.write_text(json.dumps(saida, separators=(',', ':')), encoding='utf-8')
+        print('gravado', destino, destino.stat().st_size, 'bytes'); sys.exit(0)
 
 if __name__ == '__main__':
     saida = {'casas': {}, 'implantacao': {}}
