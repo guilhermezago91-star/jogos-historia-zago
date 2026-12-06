@@ -59,3 +59,17 @@ Sem arquivo novo. `0ad/gymnasium.glb` (1.617.868 bytes, 6 malhas, 5.311 triângu
 
 ## Flora do corredor (D-064): únicos arquivos GLB em `nikos-2/`
 `modelos/0ad/flora-trees-mediterranean-cypress.glb` (305.324 bytes, 268 triângulos) e `modelos/0ad/flora-bushes-medit-scrub-01.glb` (144.380 bytes, 76 triângulos), variante `engine` do acervo `rxr1/0ad-art-glb` (Hugging Face), sem Meshopt. **Arte: Wildfire Games (https://www.wildfiregames.com/), 0 A.D., licença CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0/). Fonte: gitea.wildfiregames.com/0ad/0ad, `art/actors/flora/`. Convertidos para .glb por terceiros (o acervo), também sob CC BY-SA 3.0. Crédito visível no Livro dos Deuses. `LICENCA-0AD.txt` na mesma pasta. Examinado e **não** importado: `flora-trees-aleppo-pine.glb` (1.064 triângulos).
+
+## Cinco peças do 0 A.D. do Nikos 1.0 (D-072, 05/12/2026)
+
+Lidas no lugar, por `carregarGLB`, de `../nikos/modelos/0ad/` (`bairros.glb` e `campo.glb`); nada copiado nem alterado. Medidas feitas em Chrome automatizado, Three r128, peça isolada (imagens `img/pecas0ad-inspecao-1.png` e `-2.png`). Frente do modelo = +z. Licença: a mesma do 0 A.D. já creditada no Livro (CC BY-SA 3.0).
+
+| Peça | Arquivo | Tamanho em jogo (largura × altura × fundo, u) | Triângulos / partes / materiais | Texturas | Adequação a Atenas, 415 a.C. |
+|---|---|---|---|---|---|
+| `shrine1` | bairros.glb | 5,0 × 3,2 × 3,9 | 3 754 / 6 / 6 (3 com recorte de transparência) | 512×256 a 1024×1024 | Pequeno santuário/edícula com colunas e telhado de duas águas: plausível como santuário de rua. **Aprovada.** |
+| `shrine2` | bairros.glb | 5,0 × 3,8 × 5,0 (redonda) | 3 277 / 1 / 1 | 1024×512 | Tholos/pequeno templo redondo com colunas: forma conhecida no mundo grego (a Tholos da Ágora é de 465 a.C.). **Aprovada**, como santuário genérico, sem atribuir a um deus. |
+| `storehouse` | bairros.glb | 7,8 × 6,3 × 8,0 | 3 625 / 5 / 5 | 256×256 a 1024×512 | Armazém de pedra e madeira com telha; sem anacronismo visível. **Aprovada.** |
+| `farm` | campo.glb | 12,0 × 4,7 × 9,0 | 2 783 / 4 / 4 | 128×128 a 1024×1024 | Casa de sítio com cerca e carroça; plausível para o campo ático. **Aprovada.** |
+| `corral` | campo.glb | 9,0 × 4,0 × 8,3 | 1 661 / 6 / 6 | 128×128 a 1024×1024 | Curral com cerca e abrigo. **Aprovada.** |
+
+Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenhuma foi rejeitada. As escalas são menores que as nativas (ver D-072) para ficar do tamanho de Nikos e das casas vizinhas.

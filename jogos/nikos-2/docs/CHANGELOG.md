@@ -229,3 +229,6 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - Novos: `js/mundo/academia-sagrado.js`, `js/mundo/academia-atletas.js`, `tests/academia-sagrado.js`. Alterados: `js/main.js`, `js/missao/academia-atividades.js` (cartão «O marco da Academia»), `tests/fumaca.js` (cartões 60 → 61; descobertas 62 → 63).
 - Testes: academia-sagrado 20/20, fumaça 240/240, acropole-teatro 40/40 (Chrome automatizado). Teclado físico, celular e FPS em notebook escolar: não testados.
+### D-072 — Cinco peças do 0 A.D. (05/12/2026, branch `nikos-2-paridade`)
+
+- `js/mundo/pecas-0ad.js` (novo) e `js/main.js`: 9 peças do 0 A.D. (2 santuários pequenos, 2 redondos, 3 armazéns, sítio e curral) com colisão independente do modelo e bloco simples de longe (D-072). `tests/pecas-0ad.js`: 28 verificações. Sem push.

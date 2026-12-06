@@ -37,6 +37,7 @@ import { ligarBolsa } from './ui/bolsa.js';
 import { ornamentosExtras, atualizarExtrasAgora } from './mundo/agora-extras.js';
 import { construirCeramicoPovo, atualizarCeramicoPovo } from './mundo/ceramico-povo.js';
 import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico-gente.js';
+import { construirPecas0ad, atualizarPecas0ad, PECAS_0AD } from './mundo/pecas-0ad.js';
 import { construirPnyx } from './mundo/pnyx.js';
 import { construirPnyxPovo, atualizarPnyxPovo } from './mundo/pnyx-povo.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
@@ -84,6 +85,7 @@ function atualizar(dt, t) {
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
+  atualizarPecas0ad();
   atualizarPnyxPovo(dt);
   atualizarTeatro(dt);
   atualizarDecoracaoCasa(t);
@@ -165,6 +167,7 @@ async function iniciar() {
   construirAcademiaSagrada(scene); // horos, água e altares (D-070)
   construirAtletas(scene);       // lutadores e discóbolo na palestra (D-070)
   construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
+  construirPecas0ad(scene);      // santuários, armazéns, sítio e curral do 0 A.D., em chão livre (D-072)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
   construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
@@ -194,7 +197,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

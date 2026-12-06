@@ -621,3 +621,32 @@ Mesmo ambiente (navegador embutido, `jogo.html#teste`, página recém-aberta).
 - Ajustes no teste, sem enfraquecer nada: cartões 59 → 60; descobertas gravadas 61 → 62; a área do teste "dá para chegar andando a todo cartão" começava em x = −200 e a palestra está em x = −266, então foi ampliada para cobrir a Academia.
 - Depois: `tests/fumaca.js` **240 de 240**. O ponto do cartão é chão livre e o cartão abre com o texto novo.
 - Não testado: teclado físico, celular, FPS em notebook escolar.
+
+## Gente da Academia — D-070 (05/12/2026, branch `nikos-2-paridade`)
+
+- Painel do navegador, 1366 × 768, base `bacc979`, página nova e salvamento limpo. `tests/fumaca.js` **240 de 240**; console sem erros.
+- Conferido por script: as 12 pessoas na área da palestra (10 novas e 2 já existentes) estão em chão livre (`canStand`). Visto em tela: lutadores animados e jovens sentados no gramado do bosque.
+- Não testado: teclado físico, celular, FPS em notebook escolar; posição final dos lutadores depois de afastados só foi coberta pela fumaça, não vista em tela.
+
+## Cinco peças do 0 A.D. — D-072 (05/12/2026, branch `nikos-2-paridade`)
+
+- Painel do navegador (Chromium com SwiftShader, sem GPU real), 1366 × 768, página nova. `tests/pecas-0ad.js` **28 de 28** (peças carregadas; colisão ativa sem modelo, com carregador que falha; nada sobre via, rio, fosso, quarteirão, região consolidada, parcela rural, reservas nem a 1 u de colisor alheio; nada flutuando nem enterrado; sem erro de console). `tests/fumaca.js` **240 de 240**. Console sem erros. `jogos/nikos` sem diferença contra `e50a94a`.
+- **Antes/depois no mesmo lugar** (mesma cena, câmera, pessoas e gráficos; só o grupo das peças oculto ou visível). Chamadas de desenho e triângulos visíveis (`renderer.info`). Fotos: `img/pecas0ad-antes.png` e `img/pecas0ad-depois.png`.
+
+| Pose | Chamadas antes → depois | Triângulos antes → depois |
+|---|---|---|
+| Santuário pequeno, Ágora norte, perto | 99 → 106 | 375 375 → 382 406 |
+| Santuário pequeno, Acrópole oeste, perto | 136 → 143 | 397 364 → 401 226 |
+| Santuário redondo, Ágora norte, perto | 680 → 687 | 528 024 → 535 055 |
+| Santuário redondo, Acrópole sul, perto | 76 → 83 | 370 068 → 380 703 |
+| Armazém leste-norte, perto | 389 → 395 | 484 345 → 491 703 |
+| Armazém leste-sul, perto | 93 → 99 | 400 354 → 414 506 |
+| Armazém sul, perto | 76 → 83 | 370 104 → 380 739 |
+| Sítio, perto | 647 → 657 | 498 730 → 503 174 |
+| Curral, perto | 649 → 659 | 498 786 → 503 230 |
+| Sítio, a 130 u (só bloco) | 80 → 87 | 348 084 → 351 946 |
+| Curral, a 130 u (só bloco) | 79 → 80 | 348 072 → 348 180 |
+| Controle (casa de Nikos, sem peças à vista) | 418 → 417 | 489 868 → 488 435 |
+
+Poses "meio" (70 u) e "longe" (130 u) dos demais sítios estão em `cmp2/medidas.json` da sessão e seguem o mesmo padrão: de 0 a +8 chamadas. A diferença de ±1 no controle vem das pessoas animadas, não das peças.
+- **Não medido:** FPS (sem GPU real; NIK-008), celular, teclado físico, notebook escolar. Ainda sem conferência visual em tela de cada peça de dentro do jogo em horário de noite.

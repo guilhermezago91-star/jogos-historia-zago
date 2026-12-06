@@ -515,3 +515,25 @@ O cartão do 1.0 sobre a palestra não tinha vindo para o 2.0. Agora existe, no 
 **Testes:** `tests/academia-sagrado.js` (novo, 20 verificações: marco, cartão, altares, água, palestra livre, atletas, ciclo do disco, disco some quando Nikos sai) **20 de 20**. `tests/fumaca.js` **240 de 240** (contagens ajustadas, sem enfraquecer: cartões 60 → 61 e descobertas gravadas 62 → 63, pelo cartão novo). `tests/acropole-teatro.js` **40 de 40**. Ambiente: Chrome de desktop automatizado (SwiftShader, 1366 × 768), servidor local, Three.js r128 local equivalente ao do CDN. **Não testado:** teclado físico, celular, FPS em notebook escolar (desempenho **não medido**; o professor adiou). Capturas antes e depois (mesmo enquadramento): `docs/img/academia-lote2-antes.png` e `docs/img/academia-lote2-depois.png`.
 
 **Fica pendente na Academia:** conferir a grafia do marco na edição epigráfica; fontes de Pausânias 1.30 e Plutarco 13.8 lidas na tradução, não conferidas no grego; disposição dos altares é hipótese; lampadedromia (corrida de tochas) e atividades/diálogos só se o professor pedir. Liceu, necrópole, Areópago, Pireu e Olímpia ficam para etapas próprias.
+A pista e a palestra estavam vazias. Entram, em `js/mundo/academia-gente.js` (ligado em `main.js`): dois pares de lutadores (empurrando, como no 1.0), dois pugilistas treinando um diante do outro, um lançador de disco parado com o disco de bronze (lançamento animado exigiria movimento novo) e três jovens sentados no chão do bosque, dois conversando. Pessoas sem colisão: a palestra continua livre para andar. **É composição didática (hipótese), não reconstrução de fonte.** Os pares de lutadores foram afastados entre si na conferência (estavam colados). Não há cartão nem conversa ligados a essas pessoas.
+
+## D-072 — Cinco peças do 0 A.D. que faltavam: santuários, armazéns, sítio e curral (05/12/2026, branch `nikos-2-paridade`)
+
+**Pedido do professor (05/12/2026):** trazer do Nikos 1.0 as peças `shrine1`, `shrine2`, `storehouse` (de `bairros.glb`) e `farm`, `corral` (de `campo.glb`), depois de inspecionar cada uma. O pedido citava "D-071" e uma seção "Inventário visual para arquitetura" do ASSETS.md; **nenhum dos dois existe** (a última decisão era a D-070). Seguiu-se o texto do pedido, com o número D-072.
+
+**Inspeção (etapa 1):** as cinco foram aprovadas (ver `ASSETS.md`); **nenhuma foi rejeitada**.
+
+**O que entrou (etapa 2):** `js/mundo/pecas-0ad.js`, ligado em `main.js`. 9 peças: 2 santuários pequenos, 2 redondos, 3 armazéns, 1 sítio, 1 curral (os máximos pedidos). Mesmo desenho do Cerâmico: modelo completo perto de Nikos; armazém, sítio e curral viram um bloco simples de longe; santuários nunca viram bloco; além de ~400 u, nada. Colisão por posição da peça, registrada antes e sem depender do modelo: funciona mesmo se o GLB falhar (então aparece o bloco simples no lugar).
+
+**Onde ficaram:**
+- Santuário pequeno: norte da Ágora (13,5; -94) e pé da Acrópole a oeste (-3,5; 101).
+- Santuário redondo: norte da Ágora, junto à estrada (-4; -118), e pé da Acrópole ao sul do teatro (137; 157).
+- Armazéns: só no pé da Acrópole (leste e sul). **Não coube nenhum perto da Ágora**: os quarteirões da Planta C ocupam tudo e a Ágora é região consolidada. Interpretei "encostas da Acrópole" como o pé dela, fora da região consolidada.
+- Sítio (190; -150) e curral (205; -150): campo a nordeste, fora da muralha (17 u ou mais), em chão plano, fora das parcelas rurais.
+- Um santuário redondo planejado a oeste da Ágora (-93; 1) foi descartado: entrava na região da Ágora. Outros pontos ali ficavam apertados contra a rua das Oficinas.
+
+**Escalas:** reduzidas em relação às nativas para ficar de acordo com Nikos e as casas vizinhas (armazém ~0,38, sítio 0,43, curral 0,41, santuário pequeno 0,65, redondo 0,33).
+
+**Intocado:** muralha, portões, Muralhas Longas; sem NPCs, missões, diálogos nem interiores; Planta C v1.6 e regiões consolidadas sem mudança; `jogos/nikos/` sem alteração.
+
+**Desempenho (medido, não é FPS):** ver `TESTES.md`. Custo perto de uma peça: +6 a +10 chamadas de desenho e +7 a +15 mil triângulos; de longe, quase nada.
