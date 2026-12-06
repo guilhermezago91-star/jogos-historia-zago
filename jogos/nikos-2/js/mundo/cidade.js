@@ -1,6 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
+import { RESIDENCIAL, BLOCOS_PILOTO } from '../config.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
@@ -230,9 +231,14 @@ function buildWallAndGates(scene) {
 }
 
 /* ---------- quarteirões (envelopes) ---------- */
-function buildBlocks(scene) {
+// Os três quarteirões-piloto residenciais (D-074) não ganham o envelope: as casas vêm de mundo/residencial.js. Sem ele (?semresidencial
+// ou falha ao carregar), reconstruirBlocosPiloto devolve o envelope de sempre.
+const ehPiloto = b => RESIDENCIAL && BLOCOS_PILOTO.includes(b.id);
+export function reconstruirBlocosPiloto(scene) { buildBlocks(scene, b => BLOCOS_PILOTO.includes(b.id)); }
+function buildBlocks(scene, quais = b => !ehPiloto(b)) {
   const bt = new Batch();
   D.urban_blocks.forEach((b, ix) => {
+    if (!quais(b)) return;
     const poly = b.polygon.slice(), pts = poly.slice(0, poly.length - 1);
     let lo = 1e9, hi = -1e9;
     pts.forEach(p => { const h = Hg(p[0], p[1]); lo = Math.min(lo, h); hi = Math.max(hi, h); });

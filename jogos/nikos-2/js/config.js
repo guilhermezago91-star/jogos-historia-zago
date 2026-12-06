@@ -5,6 +5,9 @@ export const DATA_URL = 'data/planta-c-v1.6.json';       // Planta C v1.6 (= v1.
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2
+export const RESIDENCIAL = !/semresidencial/.test(location.search);   // ?semresidencial: volta aos quarteirões 019, 065 e 067 como blocos simples (D-074)
+export const BLOCOS_PILOTO = ['block_019', 'block_065', 'block_067'];   // pilotos residenciais (Cerâmico, Melite, Kydathenaion)
+export const INICIO_PILOTO = (location.search.match(/inicio=(019|065|067)/) || [])[1] || null;   // ?inicio=019|065|067: Nikos começa na rua daquele quarteirão-piloto (D-074)
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

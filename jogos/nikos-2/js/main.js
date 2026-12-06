@@ -1,5 +1,5 @@
 // Inicialização e loop principal do protótipo modular (capítulo 1 do Livro dos Deuses na Planta C).
-import { DATA_URL, TESTE } from './config.js';
+import { DATA_URL, TESTE, INICIO_PILOTO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
@@ -13,6 +13,7 @@ import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/a
 import { construirMercado } from './mundo/mercado.js';
 import { construirHermas } from './mundo/hermas.js';
 import { construirCeramico, atualizarCeramico } from './mundo/ceramico.js';
+import { construirResidencial, atualizarResidencial, RESIDENCIAL_ESTADO, INICIOS } from './mundo/residencial.js';
 import { construirAgora, atualizarAgora } from './mundo/agora.js';
 import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
 import * as colisao from './mundo/colisao.js';
@@ -63,6 +64,7 @@ let last = 0, perfLog = null;
 function posicionarNoPortao() {
   [P.x, P.z] = pontoCasa(12, 0);     // na rua, diante do portão leste
   P.face = -Math.PI / 2;             // de frente para a casa (oeste)
+  if (INICIO_PILOTO) [P.x, P.z, P.face] = INICIOS[INICIO_PILOTO];   // ?inicio=019|065|067: começa na rua do quarteirão-piloto
   P.y = colisao.groundY(P.x, P.z);
   reiniciarCamera();
 }
@@ -76,6 +78,7 @@ function atualizar(dt, t) {
   atualizarNpcs(dt);
   atualizarAtletas();
   atualizarCeramico();
+  atualizarResidencial();
   atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
   atualizarMarcadores();
@@ -149,6 +152,7 @@ async function iniciar() {
   construirMercado(scene);
   construirHermas(scene);
   construirCeramico(scene);
+  construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
   construirAgora(scene);
   construirRotulos(scene);
   const nikos = criarNikos(scene);
@@ -199,7 +203,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, residencial: RESIDENCIAL_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

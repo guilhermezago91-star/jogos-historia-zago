@@ -38,6 +38,18 @@ export function carregarGLB(path) {
   return CACHE[path];
 }
 
+// Mesma ideia, para um arquivo desta pasta (relativo a jogo.html), como modelos/residencial/... (D-074). Mesmo cache.
+export function carregarGLBLocal(url) {
+  const chave = 'local:' + url;
+  if (!CACHE[chave]) {
+    CACHE[chave] = new Promise((res, rej) => {
+      if (!LOADER) return rej(new Error('GLTFLoader ausente'));
+      LOADER.load(url, res, undefined, rej);
+    }).catch(e => { delete CACHE[chave]; throw e; });
+  }
+  return CACHE[chave];
+}
+
 // Coloca uma cópia do modelo em parent. Se falhar, o objeto procedural que já existe continua no lugar.
 export function colocarGLB(path, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0 } = {}) {
   return carregarGLB(path).then(g => {
@@ -49,7 +61,7 @@ export function colocarGLB(path, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0 }
 
 // ---------- peças e kits (portado do original: fixMaterials, putModel, kitFrom, placeKit) ----------
 // Sem textura, a cor do GLB vem em espaço linear: converte uma vez (a marca userData.fixed evita converter de novo).
-function corrigirMateriais(raiz) {
+export function corrigirMateriais(raiz) {
   raiz.traverse(o => {
     if (!o.isMesh) return;
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
