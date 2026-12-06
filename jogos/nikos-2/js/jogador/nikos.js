@@ -72,7 +72,8 @@ export function atualizarNikos(dt) {
       const d = Math.hypot(P.x - ox, P.z - oz); P.andou += d; vel = d / Math.max(dt, 1e-4);
     }
   }
-  const gy = groundY(P.x, P.z); P.y += (gy - P.y) * Math.min(1, dt * 14);
+  const gy = groundY(P.x, P.z, P.y);   // com a altura: escadas e sobrados das casas (Interiores 06/12/2026)
+  P.y += (gy - P.y) * Math.min(1, dt * 14);
   fig.g.position.set(P.x, P.y, P.z); fig.g.rotation.y = P.face;
   fig.anim(dt, vel);
   setFade(CAM.foco ? 1 : CAM.fade);

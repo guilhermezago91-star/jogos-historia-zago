@@ -10,6 +10,7 @@ const DEFAULT_PITCH = 0.42, FIRST_PITCH = 0.12, FOLLOW_SPEED = 3.6, EYE = 1.55;
 const OFFS = [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.5], [0, -0.4]];
 const FAN = [0.1, -0.1, 0.2, -0.2, 0.3, -0.3, 0.4, -0.4], FAN_MAX = 0.5;
 const MARGIN = 0.45, COMFORT = 5, AUTO_MAXPITCH = 1.35;
+const INTERIOR_PITCH = 0.62, INTERIOR_DIST = 6.5;
 const MIN_OK = 3.2, MAXYAW = 0.35, PULL_MAX = 50, PEN_MAX = 2.0;
 
 export const CAM = {
@@ -46,7 +47,9 @@ export function soltarFixo() { CAM.fixo = null; CAM.snap = true; }
 const _fl = new THREE.Vector3(), _fa = new THREE.Vector3();
 
 /* ---------- câmera livre de obstáculos ---------- */
-function occVisible() { return OCLUSORES.filter(o => o.visible && o.parent && o.parent.visible); }
+// dentro de uma casa dos pilotos (P.interior), as paredes residenciais não empurram a câmera para o alto (RES-06):
+// o telhado some e o contorno de Nikos aparece através das paredes
+function occVisible() { return OCLUSORES.filter(o => o.visible && o.parent && o.parent.visible && !(P.interior && o.userData.residencial)); }
 // distância livre (0..dist) a partir do alvo T na direção (yaw,pitch)
 function camFree(tx, ty, tz, yaw, pitch, dist, full) {
   const cp = Math.cos(pitch), dx = Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = Math.cos(yaw) * cp, N = 14;
@@ -98,7 +101,10 @@ function direcaoPedida() {
     CAM.yaw = base + F.lado;
     return;
   }
-  if (!CAM.freeLook) { CAM.yaw = P.face - Math.PI; CAM.pitch = CAM.first ? FIRST_PITCH : DEFAULT_PITCH; }
+  // Interiores 06/12/2026: dentro das casas, câmera a ~35° e no máximo a 6,5 u (devolve a distância de antes ao sair)
+  if (P.interior && !CAM.first) { if (CAM.distRua === undefined) { CAM.distRua = CAM.dist; CAM.dist = Math.min(CAM.dist, INTERIOR_DIST); } }
+  else if (CAM.distRua !== undefined) { CAM.dist = CAM.distRua; CAM.distRua = undefined; }
+  if (!CAM.freeLook) { CAM.yaw = P.face - Math.PI; CAM.pitch = CAM.first ? FIRST_PITCH : (P.interior ? INTERIOR_PITCH : DEFAULT_PITCH); }
 }
 // andar ou virar pelo teclado encerra o olhar livre (D-016)
 export function retomarAcompanhamento() { if (!drag) CAM.freeLook = false; }

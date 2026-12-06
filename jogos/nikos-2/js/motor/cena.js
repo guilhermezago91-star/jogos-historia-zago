@@ -7,6 +7,7 @@ export const luzes = { hemi: null, sol: null };
 export function criarCena(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !BAIXO });
   renderer.setPixelRatio(BAIXO ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.localClippingEnabled = true;   // corte das paredes do sobrado com Nikos no andar de cima (Interiores 06/12/2026)
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0xbcd8ee);
   scene.fog = new THREE.Fog(0xbcd8ee, 320, 1500);
