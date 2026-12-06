@@ -72,3 +72,17 @@ O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no prot�
 |---|---|---|---|
 | NIK-018 | Média | **Corrigido** (D-065) | De costas para o templo antigo de Dioniso ou para o Odeão, a câmera entrava na parede e a tela ficava bege (só os telhados barravam a câmera desde a D-060, etapa 4). Reproduzido no painel do navegador em (85; 134), olhando para o norte, e pelo teste novo (3 de 4 posições). |
 | NIK-019 | Baixa | **Corrigido** (D-068) | Duas pessoas da plateia do teatro afundavam no morro (o lugar era escolhido pelo chão de andar, e a malha desenhada fica mais alta na escarpa). Reproduzido pelo teste novo e pelas capturas. |
+
+## Quarteirões-piloto residenciais (D-074, 06/12/2026) — pendências, não bugs corrigidos
+
+| ID | Situação | Descrição |
+|---|---|---|
+| RES-01 | Aberta | Só o pátio atrás da porta de H03, H04 e H06 é percorrível; cômodos e alas internas não. As demais casas têm porta cenográfica. |
+| RES-02 | Aberta | Portas alargadas para 1,8 u na colisão das casas H03, H04 e H06 (a original, ~1,2–1,4 u, quase não deixa Nikos passar). A malha visível não mudou. |
+| RES-03 | Aberta | No 067, as casas da fileira de trás se sobrepõem à da frente em 0,09–0,19 u (dentro da tolerância de 0,45 u). |
+| RES-04 | Aberta (pendência do Opus) | Janelas dos sobrados em divisa geminada não são cegas. |
+| RES-05 | Aberta | Materiais aparecem mais escuros e foscos no jogo que nos renders do Blender (sem sombras no motor); a fundação da casa rica do 065 fica quase preta. |
+| RES-06 | Aberta | Dentro dos pátios a câmera fica quase de cima, por causa dos oclusores. |
+| RES-07 | Decisão do professor | As duas casas antigas do 019 (0 A.D.) destoam das casas novas. |
+| RES-08 | Aberta | Custo de desenho sem otimização (+60 a +210 chamadas por vista; ~+65 mil triângulos); FPS real não medido. |
+| RES-09 | Aberta | Muros invisíveis nos miolos abertos do perímetro e política de portões (só o do pátio de secagem do 019 aberto) ainda precisam da avaliação do professor. |

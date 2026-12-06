@@ -60,6 +60,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |
 | `js/missao/atena.js` | Atena (oliveira sagrada, Partenon, olival) | acropole, npcs, camera, dialogo, missao, deuses |
 | `js/missao/partenon-visita.js` | visita livre ao interior do Partenon fora da missão (D-073): ponto "Visitar o Partenon", espera da estátua, guarda, saída por botão/Esc | acropole, camera, dialogo, missao, interacao |
+| `js/mundo/residencial.js` | quarteirões-piloto 019, 065 e 067 (D-074): casas e implantações GLB de `modelos/residencial/`, colisões de `data/residencial/`, telhado que some por dentro, `?inicio=` | planta, colisao, cidade, assets, estado |
 | `js/missao/hermes.js` | Hermes (hermas, recados, compras) | mercado, npcs, dialogo, missao, deuses |
 | `js/missao/agora-lugares.js` | cartões dos lugares da ágora (Enter, quadro de diálogo, telas) e cenas do Conselho e da Tólos | planta, agora, mercado, nikos, dialogo, interacao, descobertas, marcadores, missao |
 | `js/missao/agora-conversas.js` | pessoas que conversam e perguntas de moradores na ágora (posições na Planta C) | agora, geometria, npcs, nikos, dialogo, interacao, descobertas, marcadores, missao |
@@ -89,6 +90,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | barracas do mercado | `mundo/mercado.js` |
 | prédios e monumentos da ágora (posição vem da Planta C; medidas e peças em `agora.js`), estoas, pessoas dos prédios, distância em que aparecem (`PERTO_PESSOAS`) | `mundo/agora.js` (e `MONTADAS_FORA` em `mundo/cidade.js` para um lote novo) |
 | cartão de um lugar ou conversa/pergunta da ágora | texto em `missao/agora-textos.js` (copiado do original); ponto em `missao/agora-lugares.js` (`pontos()`); posição da pessoa em `missao/agora-conversas.js` (`ONDE`) |
+| casas e quarteirões residenciais 019, 065, 067 (posição, giro, cota, colisão, telhado, ponto de partida `?inicio=`) | dados em `data/residencial/*.json` (refeitos por `modelos/residencial/gerar-*.py`); código em `mundo/residencial.js`; blocos simples voltam com `?semresidencial` |
 | nova missão | novo arquivo em `missao/` no formato de `atena.js`, somado à lista de `capitulo1.js` (ou de um novo capítulo) |
 | visual dos quadros | `css/jogo.css` |
 | perfis de voz (tom e velocidade por falante) | `ui/voz.js` (`PERFIL`, `tipoDe`) |

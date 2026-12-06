@@ -236,3 +236,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 ### D-073 — Visita livre ao Partenon (06/12/2026, branch `nikos-2-visita-partenon`)
 
 - `js/mundo/acropole.js`: `prepararEstatua()` devolve uma Promise (resolve ao carregar ou falhar; repetidas chamadas = mesma promessa). `js/missao/partenon-visita.js` (novo) e `js/main.js`: ponto "Visitar o Partenon" na porta leste fora da etapa do Partenon; interior só liga depois da estátua; guarda com 3 curiosidades; sai por botão ou Esc. `tests/fumaca.js`: verificações novas da visita. Missão de Atena (`atena.js`) e salvamento sem mudança.
+
+### D-074 — Quarteirões-piloto residenciais (06/12/2026, branch `nikos-2-residencial-pilotos`, experimental)
+
+- Novos: `js/mundo/residencial.js`, `modelos/residencial/` (21 casas + 3 implantações + `gerar-colisoes.py` e `gerar-pilotos.py`), `data/residencial/pilotos.json` e `colisoes.json`, `tests/residencial.js` (28 verificações), `docs/img/residencial-pilotos/` (21 capturas 1366 × 768). Alterados: `js/config.js` (`RESIDENCIAL`, `BLOCOS_PILOTO`, `INICIO_PILOTO`), `js/motor/assets.js` (`carregarGLBLocal`; `corrigirMateriais` exportada), `js/mundo/cidade.js` (blocos-piloto não viram envelope simples), `js/main.js` (chamadas e `?inicio=`), `tests/fumaca.js` (origem permitida de GLB).
+- Testes: residencial 28/28, fumaça 250/250, pecas-0ad 28/28, acropole-teatro 40/40, academia-sagrado 20/20; com `?semresidencial` fumaça 250/250 e pecas-0ad 28/28. Sem push.

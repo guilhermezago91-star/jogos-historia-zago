@@ -61,3 +61,7 @@ Manter o trabalho atual na Academia e a construção da cidade antes da expansã
 Solicitação do professor: incluir no planejamento a diversificação das profissões e atividades econômicas de Atenas, com destaque para os barbeiros. Antes de acrescentar novos NPCs ou oficinas, inventariar os ofícios já existentes e distinguir presença visual, animação, diálogo e interação. A barbearia, sapataria, perfumaria, comércio de livros e tecidos já constam de `js/mundo/agora-multidao.js`; oleiros e ferreiros/armeiros já estão representados no Cerâmico. Evitar duplicação.
 
 Candidatos para avaliação histórica e seleção futura (não constituem autorização de implementação): carpinteiros/marceneiros, escultores e canteiros, tecelões, padeiros, trabalhadores do couro, trabalhadores de transporte e construção, além de outros ofícios documentados na Atenas de 415 a.C. Reaproveitar casas, oficinas, bancas e pátios existentes; representar ferramentas, mercadorias e gestos característicos. Distribuir os ofícios coerentemente entre Ágora, Cerâmico, bairros residenciais e demais regiões. Preservar circulação, desempenho e escopo das missões; não é necessário transformar cada profissão em uma missão.
+
+## Quarteirões-piloto residenciais (06/12/2026, D-074): em avaliação
+
+Integrados 019, 067 e 065 como experimento. **Parar aqui:** a expansão residencial aos demais quarteirões depende da aprovação do professor depois de explorar os três. Antes de expandir: decidir casas legadas do 019, interiores jogáveis, portões e custo de desenho (ver `BUGS.md`, RES-01 a RES-09).

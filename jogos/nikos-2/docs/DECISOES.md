@@ -551,3 +551,23 @@ A pista e a palestra estavam vazias. Entram, em `js/mundo/academia-gente.js` (li
 **Confirmado sem mudar nada:** salvamento (o interior não é gravado e Nikos fica parado na porta; fechar a aba dentro do templo reabre fora dele); nomes de lugares continuam escondidos dentro do Partenon (`atualizarRotulos(camera, interiorVisivel())` vale também na visita livre).
 
 **Intocado:** `atena.js`, Planta C, mapa, `jogos/nikos/`.
+
+## D-074 — Quarteirões-piloto residenciais: 019 Cerâmico, 067 Kydathenaion, 065 Melite (06/12/2026, branch `nikos-2-residencial-pilotos`)
+
+**Pedido do professor (06/12/2026):** integrar ao jogo, e só ao jogo, os três pilotos residenciais revisados pelo Claude Opus (21 casas gregas em GLB e três implantações em fileiras geminadas), para avaliar a qualidade arquitetônica, urbana e técnica dentro do jogo antes de qualquer expansão a outros quarteirões. **Experimental: aguarda avaliação do professor.** Nada subiu ao GitHub.
+
+**Decisão:**
+1. **Biblioteca residencial reutilizável** em `modelos/residencial/`: `casas/` (21 GLBs, cópia fiel da revisão do Opus, sem regenerar nem simplificar) e `pilotos/implantacao-019|065|067.glb` (muros, fundações, degraus, terraços, pátios e portões já em coordenadas do mundo; exportados dos `.blend` do Opus, coleção "Pátios, muros e transições"). **Exceção à regra 2** (assets só leitura em `../nikos/`): os arquivos não existem na versão estável. Carregados por `carregarGLBLocal(url)` (novo em `js/motor/assets.js`, mesmo cache do `carregarGLB`).
+2. **`js/mundo/residencial.js`** (novo): lê `data/residencial/pilotos.json` (casa, centro, giro e cota de cada lote, vindos do `catalogo/implantacao-*.json` do Opus por `modelos/residencial/gerar-pilotos.py`) e `data/residencial/colisoes.json` (paredes, muros, bancadas, portões e degraus, lidos dos próprios GLBs por `modelos/residencial/gerar-colisoes.py`). Cada casa é posta com `position (x, cota, z)` e `rotation.y`, como no Opus.
+3. **Os três quarteirões deixam de ser blocos simples** (`cidade.js`: `buildBlocks` pula os blocos-piloto quando `RESIDENCIAL` está ligado). Planta C, ruas, polígonos e relevo não mudaram.
+4. **Parede compartilhada:** lotes vizinhos se sobrepõem 0,40–0,44 u. Visualmente as faces não são coplanares (nada pisca). Na colisão, um retângulo inteiro dentro de outro de casa diferente não vira colisor de novo, e vãos de até 3 células (0,3 u) entre retângulos são fechados.
+5. **Colisão:** gerada a 0,1 u de resolução na faixa de altura 0,35–1,60. Fundações, degraus, escadas e canteiros **não** são paredes: viram pisos (`addPiso`). Casas de interior previsto (H03, H04, H06) têm a porta alargada para 1,8 u livres (a porta original, ~1,2–1,4 u, é quase o diâmetro de Nikos, 1,1 u). Só o pátio atrás da porta é percorrível; cômodos e alas internas não.
+6. **Portões:** só o do pátio de secagem do 019 fica aberto (folhas escondidas, sem colisão); os demais ficam fechados com colisão.
+7. **Miolos privados:** onde o perímetro do quarteirão fica aberto por 3 u ou mais, entra um muro invisível (OBB de 0,3 u de espessura) para Nikos não andar pelo miolo.
+8. **Telhado:** some com Nikos dentro do lote da casa (histerese 0,3 / −0,2 u) e volta ao sair, para a câmera ver o pátio. Paredes e telhados entram nos oclusores da câmera.
+9. **Casas legadas do 019 (0 A.D.)** continuam em `ceramico.js`, intocadas, junto das casas novas (a diferença de estilo é conhecida; decisão do professor pendente).
+10. **Chaves de segurança e exploração:** `?semresidencial` volta aos três blocos simples; `?inicio=019|065|067` começa Nikos na rua daquele quarteirão (padrão inalterado).
+
+**Intocado:** Planta C (`data/planta-c-v1.6.json`), ruas, relevo, personagens, missões, Ágora, Acrópole, Pnyx, Teatro, Academia, `jogos/nikos/`. `git diff --stat e50a94a -- jogos/nikos` vazio.
+
+**Consequência para outros quarteirões:** nada foi expandido. Reaproveitar a biblioteca exige nova decisão do professor.

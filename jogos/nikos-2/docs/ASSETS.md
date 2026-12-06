@@ -73,3 +73,7 @@ Lidas no lugar, por `carregarGLB`, de `../nikos/modelos/0ad/` (`bairros.glb` e `
 | `corral` | campo.glb | 9,0 × 4,0 × 8,3 | 1 661 / 6 / 6 | 128×128 a 1024×1024 | Curral com cerca e abrigo. **Aprovada.** |
 
 Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenhuma foi rejeitada. As escalas são menores que as nativas (ver D-072) para ficar do tamanho de Nikos e das casas vizinhas.
+
+## Biblioteca residencial (D-074, 06/12/2026)
+
+`modelos/residencial/` (dentro de `nikos-2/`, exceção à regra 2; ~13 MB): `casas/` com 21 GLBs `H0N_X_Tipo.glb` (7 tipologias × 3 variantes, revisão do Claude Opus de 06/12/2026 sobre a base do Codex; pivô no centro do lote, base em y = 0, três nós: "Alvenaria e pisos", "Coberturas removíveis", "Vida doméstica"; cores sólidas, sem textura) e `pilotos/implantacao-019|065|067.glb` (muros, fundações, degraus, pátios e portões em coordenadas do mundo). 13 casas distintas são usadas hoje (14 posições). Carregados por `carregarGLBLocal`. Autoria: Codex e Claude Opus a pedido do professor (modelos próprios, sem licença externa). Os `.blend` e scripts de origem ficam na pasta do Codex (`Revisao-Opus-2026-12-06`), preservados. `gerar-pilotos.py` e `gerar-colisoes.py` refazem `data/residencial/*.json`.
