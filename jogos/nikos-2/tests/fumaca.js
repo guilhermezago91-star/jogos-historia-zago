@@ -49,7 +49,7 @@ export async function rodar() {
   // assets: só de ../nikos/modelos/; exceção registrada na D-064: cipreste e arbusto do 0 A.D. em nikos-2/modelos/0ad/
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
   ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
   ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
 
