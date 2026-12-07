@@ -1,10 +1,11 @@
-// Quarteirão experimental block_022 (Etapas 1A e 1C, 06/12/2026; experimental, aguarda aprovação do professor).
+// Quarteirão experimental block_022 (D-076, 06/12/2026; experimental, aguarda aprovação do professor).
 // Alternativa B: sete casas contíguas (biblioteca residencial, alturas na escala do Nikos: modelos/residencial/casas-q022/),
 // muros de 2,3 u nos pátios voltados para a rua e poucos objetos do dia a dia nos pátios.
 // Só com ?quarteirao=novo (ou Q022_PADRAO='novo' em config.js). O prisma antigo e o colisor dele ('block:block_022') só saem
 // DEPOIS que todas as casas carregaram (NIK-006/NIK-007); se algo falhar na troca, o bloco antigo volta inteiro.
 // Colisão (1C): uma caixa por lote de casa (casa + quintal próprio, portas cenográficas), caixas/polígonos nos pátios privados;
 // só a viela V1 (2,2 u, da margem do Erídano até o largo nos fundos da B6) fica livre para andar.
+// Reaproveitar noutro quarteirão (não feito): o que é do 022 está só nas tabelas CASAS, MUROS e PATIOS; o resto não depende do lugar.
 import { Q022_NOVO, TESTE } from '../config.js';
 import { D, Hg } from './planta.js';
 import { addOBB, addPoly, removerColisores, OCLUSORES } from './colisao.js';

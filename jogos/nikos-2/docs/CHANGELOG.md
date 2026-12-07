@@ -253,3 +253,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `modelos/residencial/gerar-colisoes.py`: modo `v2`.
 - Testes: `fumaca.js` e `residencial.js` ajustados às casas revisadas.
 
+## Quarteirão experimental block_022 — D-076 (06/12/2026, branch `nikos-2-quarteirao-experimental`, aguarda aprovação)
+
+- Novo: `js/mundo/quarteirao-experimental.js` (só com `?quarteirao=novo`), `modelos/residencial/casas-q022/` (6 casas na escala do Nikos), `modelos/residencial/fonte/gerar_q022.py`, `docs/img/quarteirao-022/` (propostas da Etapa 0, capturas 01–06, medições em `fonte/`).
+- Alterados: `js/config.js` (`Q022_NOVO`, `Q022_PADRAO`), `js/mundo/cidade.js` (block_022 em malha própria com o quarteirão novo), `js/main.js` (chamada e `q022` no gancho de teste), `js/mundo/colisao.js` (`removerColisores`), `modelos/residencial/fonte/arquitetura.py` (alturas ajustáveis em `ESCALA`; padrão igual ao de antes), `tests/fumaca.js` (9 verificações do quarteirão; origem `casas-q022` permitida).
+- Testes: fumaça 259/259 no modo normal e com `?quarteirao=novo`. Sem push.
