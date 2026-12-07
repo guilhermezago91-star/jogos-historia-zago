@@ -54,6 +54,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-078: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/, // D-074, D-076
     /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077
+    /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),

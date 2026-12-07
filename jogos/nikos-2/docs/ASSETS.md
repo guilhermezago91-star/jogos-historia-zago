@@ -94,3 +94,28 @@ Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenh
 - **Créditos:** *Athena Promachos*, Hephaistos. Adaptação para o Nikos 2.0 com regularização localizada da haste, tratamento da textura e do material, escala e pedestal de autoria do projeto. [Modelo original no Sketchfab](https://sketchfab.com/3d-models/athena-promachos-df9be5436cd64143974d887668d42eeb) · [Hephaistos](https://sketchfab.com/Hephaistos1) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Jogo:** `modelos/estatuas/athena_promachos_nikos2.glb`, 1.317.596 bytes, 50.084 triângulos (50.000 da figura e 84 do pedestal), duas malhas, dois materiais, JPEG 1024 × 1024 embutido, cores de vértice no pedestal e glTF 2.0 sem extensões. Bronze padrão glTF com metalicidade 0,55 e rugosidade 0,46. Pivô no chão, centro da base. O `.blend` entregue contém o original e a adaptação em cenas separadas, com textura empacotada.
 - **Auditoria no Blender:** normais finitas, nenhum triângulo degenerado e nenhuma borda aberta após solda posicional numa cópia de diagnóstico. A malha exportada conserva as separações de UV e os 50 mil triângulos da estátua.
+
+
+Revisão visual da Atena Prómacos (06/12/2026, Codex). No carregamento local em acropole.js, atlas do bronze em codificação linear com multiplicador RGB (1,35; 1,27; 1,12), metalicidade 0,38, rugosidade 0,48, reflexo 0,95. Pedestal bege #D6C9AE com metalicidade zero e rugosidade 0,88. O GLB original e a iluminação global foram preservados. Playwright confirmou a aparência em 1366 × 768, colisão, circulação, câmera e reserva sob HTTP 404 simulado. Aguarda avaliação visual do professor.
+
+
+## Modelos novos: objetos, pessoas e animais (D-078, 07/12/2026)
+
+Originais em `modelos/objetos/`, `modelos/pessoas/`, `modelos/animais/` (não alterados; fora do jogo, só fonte). Cópias do jogo em `modelos/jogo/{objetos,pessoas,animais}/` (~17 MB), feitas por `ferramentas/preparar_assets_novos.py`: triângulos reduzidos (Decimate), texturas até 1024 px em JPEG, verniz removido dos animais, objetos parados já em metros com a base em y = 0. Pessoas e animais mantêm esqueleto e animações (pessoas: Idle, Walk, Run; animais: Idle, Walk, Trot, Gallop, Graze). Frente do modelo = +z.
+
+| Modelo | Autor · licença | Uso |
+|---|---|---|
+| amphorae-rack, bell-krater, black-figure-amphora, bronze-brazier, clay-oil-lamp, doric-column, hoplite-shield, kylix-cup, lyre, marble-altar, greek-archer, greek-general, greek-hoplite, bull, dairy-cow, lamb, sheep | vinish.dev · CC BY 4.0 | todos usados, exceto `doric-column` (colunas já existem nos prédios) |
+| ancient_greek_jar, greek_jar, greek_jar_2 | Davide Specchi · CC BY 4.0 | oficinas, mercado |
+| greek_lyre | dimitryzub · CC BY 4.0 | Odeão |
+| ancient_greek_aulos | WoodwindsRock · CC BY 4.0 | Odeão |
+| greco-roman_loom | Albert Gregl · CC BY 4.0 | tear ao lado da oficina 2 |
+| 1915_718_kylix | Cleveland Museum of Art · CC0 | taverna, mercado |
+| grabstele__abschied_ | Museum für Kunst und Gewerbe Hamburg · CC0 | estelas do cemitério |
+| ancient_greek_vase | baemar06 · **CC BY-NC-SA 4.0** | oficinas do Cerâmico; uso autorizado pelo professor em 07/12/2026 |
+| Barrel, FireTorch01_Art | sem licença registrada | **não usados** (barril anacrônico; tocha é um cartão de 2 triângulos) |
+
+Medidas de cada GLB original (triângulos → cópia do jogo) estão no relatório `RELATORIO-NOVOS-ASSETS.md`.
+
+## D-079 — 0 A.D. (Wildfire Games, CC BY-SA 3.0), em `modelos/0ad/`
+`props-table-rect`, `props-well`, `props-hoe`, `props-pick`, `flora-trees-carob`, `flora-trees-olive` (.glb). Convertidos dos actors do 0 A.D.; script em `INVENTARIO-ASSETS/teste-pecas-estaticas/converter.py`.

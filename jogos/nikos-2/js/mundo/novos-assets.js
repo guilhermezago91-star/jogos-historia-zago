@@ -5,6 +5,7 @@ import { LOC, D } from './planta.js';
 import { groundY, addCirc, addOBB, canStand } from './colisao.js';
 import { segNearest } from '../util.js';
 import { colocarNovo, NOVOS } from '../motor/novos-modelos.js';
+import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { PECAS_0AD } from './pecas-0ad.js';
 import { OFICINAS } from './ceramico-gente.js';
@@ -12,7 +13,7 @@ import { TAVERNA } from './ceramico-povo.js';
 import { AGORA } from './agora.js';
 import { PNYX } from './pnyx.js';
 
-export const IMPLANTACAO = { objetos: [], pessoas: [], animais: [], substituidos: [] };   // para os testes e o relatório
+export const IMPLANTACAO = { objetos: [], pessoas: [], animais: [], substituidos: [], campo: [] };   // para os testes e o relatório
 
 function distVia(x, z) {
   let m = 1e9;
@@ -43,7 +44,7 @@ function objeto(nome, scene, x, z, o = {}) {
 export function construirNovosAssets(scene) {
   const g = new THREE.Group(); g.name = 'novos-assets'; scene.add(g);
   santuarios(g); ceramicoOficinas(g); taverna(g); mercadoOleiro(g); cemiterio(g); odeao(g); strategeion(g); tear(g);
-  pessoas(scene); animais(scene);
+  pessoas(scene); animais(scene); campo(g);
   return g;
 }
 
@@ -163,4 +164,33 @@ function animais(scene) {
   const ol = L.olives, cr = L.crops;
   [['sheep', 0, 0], ['sheep', 3, 2], ['lamb', 1.5, 1]].forEach(([n, dx, dz]) => reg(n, ol.x + 14 + dx, ol.z + 10 + dz, { s: .9, vagar: 5, vel: .6, onde: 'ovelhas no olival' }));
   [['dairy-cow', 0, 0], ['dairy-cow', 4, 1]].forEach(([n, dx, dz]) => reg(n, cr.x + dx, cr.z + 8 + dz, { s: .85, vagar: 3, vel: .5, ritmo: .8, onde: 'vacas nas lavouras' }));
+}
+
+/* ---------- campo (D-079): peças do 0 A.D. (CC BY-SA 3.0) no sítio, a nordeste, e na borda do olival ---------- */
+function campo(g) {
+  const S = 0.4;   // unidades do 0 A.D. -> u do jogo (conferido ao lado de uma pessoa)
+  const por = (arq, x, z, o = {}) => {
+    const p = o.fixo ? [x, z] : livre(x, z, o.r || 1, o.via ?? 2.5, 6);
+    if (!p) { IMPLANTACAO.campo.push({ nome: arq, ok: false, x, z }); return; }
+    if (o.col) addCirc(p[0], p[1], o.col, 'campo-' + arq);   // colisão pela posição, mesmo antes de o modelo chegar
+    carregarGLBLocal('modelos/0ad/' + arq + '.glb').then(gl => {
+      const m = corrigirMateriais(gl.scene.clone(true)), h = new THREE.Group(); h.add(m); h.name = 'campo-' + arq;
+      h.position.set(p[0], groundY(p[0], p[1]), p[1]); h.rotation.set(o.rx || 0, o.rot || 0, 0, 'YXZ'); h.scale.setScalar(o.s || S); g.add(h);
+      IMPLANTACAO.campo.push({ nome: arq, ok: true, x: +p[0].toFixed(1), z: +p[1].toFixed(1) });
+    }).catch(e => { console.warn('Peça do campo não carregada:', arq, e && e.message); IMPLANTACAO.campo.push({ nome: arq, ok: false }); });
+  };
+  const sitio = PECAS_0AD.sitios.find(s => s.k === 'farm');
+  if (sitio) {
+    const c = Math.cos(sitio.ry), s = Math.sin(sitio.ry);
+    const loc = (a, b) => [sitio.x + a * c + b * s, sitio.z - a * s + b * c];   // a: ao longo da fachada; b: para a frente
+    // enxada e picareta encostadas na ponta da mesa (a parede da casa já tem caixa e potes na frente)
+    por('props-hoe', ...loc(-4.9, sitio.d / 2 + 1.75), { fixo: true, rot: sitio.ry + Math.PI / 2, rx: -.16 });
+    por('props-pick', ...loc(-4.85, sitio.d / 2 + 2.3), { fixo: true, rot: sitio.ry + Math.PI / 2, rx: -.22 });
+    por('props-table-rect', ...loc(-6, sitio.d / 2 + 2), { rot: sitio.ry + Math.PI / 2, col: .85 });
+    por('props-well', ...loc(-10, 2), { r: 1.6, col: 1, rot: sitio.ry });
+    por('flora-trees-carob', ...loc(-10, -9), { r: 1.4, col: .5, rot: 1 });
+    por('flora-trees-carob', ...loc(9, -11), { r: 1.4, col: .5, rot: 4, s: .36 });
+  }
+  const ol = LOC.olives;
+  [[-17, -8, .4, .4], [-19, 5, 2.2, .36], [-18, -15, 4.1, .44]].forEach(([dx, dz, rot, esc]) => por('flora-trees-olive', ol.x + dx, ol.z + dz, { col: .55, rot, s: esc }));
 }

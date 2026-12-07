@@ -9,3 +9,6 @@ também ficam sob a licença CC BY-SA 3.0.
 Modelos: pórtico (stoa), mercado, oficina, armazém, santuário, sítio, curral, navio mercante, barco de pesca, oficina de ferreiro, bigorna, caixotes, casas gregas (4 tipos), portão, torre e trecho de muralha atenienses, trirreme ateniense, doca ateniense, ginásio ateniense, elmo coríntio,
 escudo (aspis) ateniense, lança de hoplita, carrinho de mão, cesto, galinha, cabra,
 ovelha, porco, burro e cão.
+
+Acrescentados em D-079 (07/12/2026): mesa (props-table-rect), poço (props-well), enxada (props-hoe),
+picareta (props-pick), oliveira (flora-trees-olive) e alfarrobeira (flora-trees-carob).

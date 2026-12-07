@@ -624,3 +624,11 @@ O professor autorizou a adaptação do modelo de Hephaistos e a exportação e i
 - **Regras de implantação.** Nada sobre via, muralha, relevo ou missão; objetos soltos a 1,5 u ou mais das vias; seres vivos só em chão livre, sem colisor fantasma, longe de Nikos nem desenhados; quem anda para quando Nikos chega a menos de 3 u. Troca de objeto provisório só depois de o modelo novo carregar.
 - **Materiais.** O jogo não tem mapa de reflexos; metalicidade limitada a 0,3 e rugosidade mínima 0,45 (senão o metal sai preto). Verniz (clearcoat) removido dos animais.
 - **Pendências.** Aprovação visual do professor; onde por o tear definitivamente (hoje ao ar livre, ao lado de uma oficina do Cerâmico; os teares de Nikos não foram trocados: estão ligados à mãe tecendo e a um cartão da missão).
+
+## D-079 — Peças do 0 A.D. no campo (07/12/2026) — pedido do professor; olival aprovado
+
+- **Decisão.** Entram 6 peças convertidas do 0 A.D. (CC BY-SA 3.0, crédito já no Livro): mesa, poço, enxada, picareta, alfarrobeira e oliveira, em `modelos/0ad/` (mesma exceção da D-064).
+- **Onde.** Sítio a nordeste, fora da muralha (mesa, ferramentas junto dela, poço, duas alfarrobeiras) e borda oeste do olival (três oliveiras). Código: `campo()` em `js/mundo/novos-assets.js`. Escala 0,4.
+- **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
+- **Pendências.** Testar em computador de escola e celular.
+- **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
