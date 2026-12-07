@@ -49,7 +49,7 @@ export async function rodar() {
   // assets: só de ../nikos/modelos/; exceção registrada na D-064: cipreste e arbusto do 0 A.D. em nikos-2/modelos/0ad/
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, e do quarteirão experimental 022, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
   ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
   ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
 
@@ -1001,6 +1001,10 @@ export async function rodar() {
     ok('Visita: Esc enquanto carrega cancela e não liga o interior depois', await (async () => { let abre; const e = new Promise(r => { abre = r; }); const v = V.visitarPartenon({ preparar: () => e }); await sleep(10); esc(); abre(); await v; return !N().interiorVisivel() && !P.locked && !V.visitaCarregando(); })());
   }
 
+  // ---------- quarteirão experimental block_022 (?quarteirao=novo; aguarda aprovação) ----------
+  // A página do teste roda num modo (normalmente o antigo); o outro modo e a falha de carga são abertos num iframe invisível.
+  await testarQuarteirao022(ok);
+
   // isolamento do armazenamento
   const chaves = Object.keys(localStorage).filter(k => /nikos/i.test(k));
   ok('Só chaves atenas-nikos2-*', chaves.every(k => /^atenas-nikos2-|^nikos2/.test(k)), chaves);
@@ -1014,4 +1018,109 @@ export async function rodar() {
   R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';
   R.camera = cam; R.inicio = ini;
   return R;
+}
+
+// ---------- quarteirão experimental block_022 ----------
+const Q022 = {
+  poly: [[-53, -87], [-53, -109], [-81, -109], [-81, -89.97], [-75.06, -87], [-53, -87]],   // fechado (polyDist usa os lados i→i+1)
+  viela: (x, z) => (x > -67.2 && x < -65 && z < -87 && z > -94.5) || (x > -67.2 && x < -60 && z <= -94.5 && z > -95.6),
+  centros: [[-56.5, -91.5], [-62.5, -91.0], [-70.2, -91.8], [-77.05, -92.24], [-76.5, -101.0], [-66.0, -102.1], [-56.0, -105.5]],
+  // de fora para dentro, pela rua: pátio P1 (oeste e norte), oficina B7 (norte), pátio P2 (leste), loja B1 (sul), muro do P3 (sul), horta P4 (oeste), B6 (norte)
+  entradas: [[-84, -107, .1, 0], [-77, -112, 0, .1], [-56, -112, 0, .1], [-50, -99, -.1, 0], [-56.5, -84, 0, -.1], [-74.5, -84, 0, -.1], [-84, -93.5, .1, 0], [-66, -112, 0, .1]]
+};
+// abre o jogo num iframe invisível e espera o quarteirão terminar (montado, falhou ou desligado)
+async function abrirJogo(qs) {
+  const f = document.createElement('iframe');
+  f.style.cssText = 'position:fixed;left:0;top:0;width:1366px;height:768px;opacity:0;pointer-events:none;z-index:-1;border:0';
+  f.src = location.pathname + '?' + qs + '#teste'; document.body.appendChild(f);
+  for (let i = 0; i < 600; i++) {
+    await sleep(100);
+    const n = f.contentWindow && f.contentWindow.__nikos2;
+    if (n && (n.q022.pronto || n.q022.falhou || !n.q022.ativo)) return { f, n, W: f.contentWindow };
+  }
+  f.remove(); return null;
+}
+// primeiro objeto visível que um raio de cima encontra em (x, z)
+function topo(n, W, x, z) {
+  const rc = new W.THREE.Raycaster(new W.THREE.Vector3(x, 60, z), new W.THREE.Vector3(0, -1, 0)); rc.camera = n.camera;
+  const vis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+  return rc.intersectObject(n.scene, true).find(h => !h.object.isSprite && vis(h.object)) || null;
+}
+const doQ022 = (n, o) => { const g = n.scene.getObjectByName('quarteirão experimental 022'); for (; o; o = o.parent) if (o === g) return true; return false; };
+const tags = (n, t) => n.colisao.COLLIDERS.filter(c => c.tag === t).length;
+// (e) caminhabilidade fora do quarteirão: Panatenaica (Dípilo–Ágora) a cada 1 u e o entorno do block_022 (grade de 0,5 u)
+function amostraCaminho(n, D, U) {
+  const C = n.colisao, out = [];
+  const pan = D.roads.find(r => r.id === 'panatenaica').points;
+  for (let i = 0; i < pan.length - 1; i++) {
+    const [ax, az] = pan[i], [bx, bz] = pan[i + 1], L = Math.hypot(bx - ax, bz - az);
+    for (let s = 0; s < L; s += 1) out.push(C.canStand(ax + (bx - ax) * s / L, az + (bz - az) * s / L));
+  }
+  for (let x = -91; x <= -43; x += .5) for (let z = -119; z <= -77; z += .5)
+    if (!U.pointInPoly(x, z, Q022.poly) && U.polyDist(x, z, Q022.poly) > .9) out.push(C.canStand(x, z));
+  return out;
+}
+function checarNovo(ok, n, W, onde) {
+  const C = n.colisao, q = n.q022, A = q.antigo;
+  // (a) o bloco antigo sai (malha, oclusores e colisor) e o novo entra
+  const t = topo(n, W, -62.5, -91.5);
+  ok(`Q022 (a) ${onde}: com ?quarteirao=novo o bloco antigo sai (cena, câmera, colisão) e as casas entram`,
+    q.pronto && !q.falhou && A && !A.parent && !A.children.some(m => C.OCLUSORES.includes(m)) && tags(n, 'block:block_022') === 0 && tags(n, 'q022') === 13 && t && doQ022(n, t.object) && t.point.y > 3,
+    { pronto: q.pronto, antigoNaCena: !!(A && A.parent), velho: tags(n, 'block:block_022'), novos: tags(n, 'q022'), topo: t && +t.point.y.toFixed(2) });
+  // (c) dentro do quarteirão, fora da viela, nada é caminhável (só recuos de fachada até 0,9 u da borda); não se entra pela rua
+  const dentro = [];
+  for (let x = -81; x <= -53; x += .25) for (let z = -109; z <= -87; z += .25)
+    if (n.__U.pointInPoly(x, z, Q022.poly) && !Q022.viela(x, z) && n.__U.polyDist(x, z, Q022.poly) > .9 && C.canStand(x, z)) dentro.push([x, z]);
+  const entrou = Q022.entradas.filter(([x, z, dx, dz]) => { const p = { x, z }; for (let i = 0; i < 120; i++) C.tryMove(p, dx, dz); return n.__U.pointInPoly(p.x, p.z, Q022.poly) && n.__U.polyDist(p.x, p.z, Q022.poly) > .9; });
+  ok(`Q022 (c) ${onde}: Nikos não entra nas casas nem nos pátios e não atravessa os muros`, dentro.length === 0 && entrou.length === 0 && Q022.centros.every(([x, z]) => !C.canStand(x, z)), { dentro: dentro.slice(0, 5), entrou });
+  // (d) a viela e o largo do fundo são caminháveis, e dá para ir a pé da margem até o fim
+  const pts = []; for (let z = -86; z >= -95.05; z -= .25) pts.push([-66.1, z]); for (let x = -66.1; x <= -61; x += .25) pts.push([x, -95.05]);
+  const p = { x: -66.1, z: -84 }; for (let i = 0; i < 120; i++) C.tryMove(p, 0, -.1); for (let i = 0; i < 60; i++) C.tryMove(p, .1, 0);
+  ok(`Q022 (d) ${onde}: a viela V1 e o largo são caminháveis (canStand) e percorríveis a pé da margem do Erídano até o fundo`, pts.every(([x, z]) => C.canStand(x, z)) && p.z < -94.6 && p.x > -61.2, { fim: [+p.x.toFixed(2), +p.z.toFixed(2)], bloqueados: pts.filter(([x, z]) => !C.canStand(x, z)).slice(0, 5) });
+}
+function checarAntigo(ok, n, W, onde) {
+  const C = n.colisao, t = topo(n, W, -62.5, -91.5);
+  ok(`Q022 (g) ${onde}: com ?quarteirao=antigo fica o estado anterior (bloco simples, colisor inteiro, viela fechada, nada do quarteirão novo)`,
+    !n.q022.ativo && !n.scene.getObjectByName('quarteirão experimental 022') && tags(n, 'block:block_022') === 1 && tags(n, 'q022') === 0 && !C.canStand(-66.1, -91) && t && !doQ022(n, t.object) && t.point.y > 3,
+    { ativo: n.q022.ativo, velho: tags(n, 'block:block_022'), novos: tags(n, 'q022'), topo: t && +t.point.y.toFixed(2) });
+}
+export async function testarQuarteirao022(ok) {   // também roda sozinha: const t = await import(...fumaca.js); const p = []; await t.testarQuarteirao022((n, c, i) => (p.push({ n, ok: !!c, i }), c))
+  const { D } = await import('../js/mundo/planta.js'), U = await import('../js/util.js'), W0 = window, n0 = N();
+  n0.__U = U;
+  const novoAqui = n0.q022.ativo;
+  if (novoAqui) checarNovo(ok, n0, W0, 'nesta página'); else checarAntigo(ok, n0, W0, 'nesta página');
+  // o outro modo, num iframe
+  const outro = await abrirJogo(novoAqui ? 'quarteirao=antigo' : 'quarteirao=novo');
+  if (!ok('Q022: o outro modo abre num iframe', !!outro)) return;
+  outro.n.__U = U;
+  if (novoAqui) checarAntigo(ok, outro.n, outro.W, 'no iframe'); else checarNovo(ok, outro.n, outro.W, 'no iframe');
+  // (e) Dípilo–Ágora e entorno: caminhável exatamente nos mesmos pontos nos dois modos
+  const a = amostraCaminho(n0, D, U), b = amostraCaminho(outro.n, D, U), dif = a.map((v, i) => v !== b[i] ? i : -1).filter(i => i >= 0);
+  const nPan = (() => { const pan = D.roads.find(r => r.id === 'panatenaica').points; let k = 0; for (let i = 0; i < pan.length - 1; i++) k += Math.ceil(Math.hypot(pan[i + 1][0] - pan[i][0], pan[i + 1][1] - pan[i][1])); return k; })();
+  ok('Q022 (e): a Panatenaica (Dípilo–Ágora, a cada 1 u) e o entorno do quarteirão são caminháveis nos mesmos pontos nos dois modos', a.length === b.length && dif.length === 0 && a.slice(0, nPan).filter(Boolean).length > nPan * .9,
+    { pontos: a.length, panatenaica: nPan, livresNaPanatenaica: a.slice(0, nPan).filter(Boolean).length, diferentes: dif.slice(0, 5) });
+  outro.f.remove();
+  // (b) se um GLB não carrega, o bloco antigo fica inteiro: malha visível, câmera e colisor; nada do novo entra
+  const fx = await abrirJogo('quarteirao=novo&q022falha');
+  if (ok('Q022: o jogo abre com a falha de carga simulada (?q022falha)', !!fx)) {
+    const { n, W } = fx, q = n.q022, A = q.antigo, t = topo(n, W, -62.5, -91.5);
+    ok('Q022 (b): GLB falhou → bloco antigo inteiro (malha visível, oclusores e colisor) e nenhum colisor ou malha do novo',
+      q.falhou && !q.pronto && A && A.parent === n.scene && A.visible && A.children.every(m => n.colisao.OCLUSORES.includes(m)) && tags(n, 'block:block_022') === 1 && tags(n, 'q022') === 0 && !n.scene.getObjectByName('quarteirão experimental 022') && !n.colisao.canStand(-66.1, -91) && t && t.point.y > 3,
+      { falhou: q.falhou, naCena: !!(A && A.parent), velho: tags(n, 'block:block_022'), novos: tags(n, 'q022') });
+    fx.f.remove();
+  }
+  // (f) alturas medidas nos GLBs (fonte/medidas-q022.json) dentro das faixas, e o arquivo de medidas confere com os GLBs servidos
+  const med = await fetch('docs/img/quarteirao-022/fonte/medidas-q022.json').then(r => r.json());
+  const { carregarGLBLocal } = await import('../js/motor/assets.js');
+  const faixa = (v, a, b) => v >= a - 1e-6 && v <= b + 1e-6, sobrado = { H02_C_PatioPopular: 1, H04_C_Abastada: 1 }, fora = [];
+  for (const [nome, m] of Object.entries(med)) {
+    if (!m.porta_livre.some(v => faixa(v, 2.1, 2.4))) fora.push([nome, 'porta', m.porta_livre]);
+    if (!m.beirais.some(v => faixa(v, 3.0, 3.4))) fora.push([nome, 'pé-direito/beiral', m.beirais]);
+    if (sobrado[nome] && !m.beirais.some(v => faixa(v, 5.8, 6.5))) fora.push([nome, 'beiral do sobrado', m.beirais]);
+    // peitoril do térreo (do piso, 0,165) e do sobrado (do piso de cima, 3,205 acima do térreo); a peça de 2,3–2,7 da H04_C é a portada do portão, não janela
+    if (!m.janelas.every(([p]) => (p < 2 && faixa(p, 1.0, 1.3)) || (p > 3.5 && faixa(p - 3.205, .99, 1.3)) || (p >= 2 && p <= 3.5))) fora.push([nome, 'peitoril', m.janelas]);
+    const g = await carregarGLBLocal('modelos/residencial/casas-q022/' + nome + '.glb'); let cume = -1e9;   // só as telhas, como no medir_q022.py
+    g.scene.children.find(o => o.name.startsWith('Cobert')).traverse(o => { if (o.isMesh && /telha/i.test(o.material.name)) { o.geometry.computeBoundingBox(); cume = Math.max(cume, o.geometry.boundingBox.max.y); } }); if (Math.abs(cume - m.cumeeira) > .05) fora.push([nome, 'medidas desatualizadas', +cume.toFixed(2), m.cumeeira]);
+  }
+  ok('Q022 (f): porta 2,1–2,4, peitoril 1,0–1,3, pé-direito (beiral do térreo) 3,0–3,4 e beiral do sobrado 5,8–6,5 nas seis casas', Object.keys(med).length === 6 && fora.length === 0, fora);
 }

@@ -5,14 +5,15 @@
 // DEPOIS que todas as casas carregaram (NIK-006/NIK-007); se algo falhar na troca, o bloco antigo volta inteiro.
 // Colisão (1C): uma caixa por lote de casa (casa + quintal próprio, portas cenográficas), caixas/polígonos nos pátios privados;
 // só a viela V1 (2,2 u, da margem do Erídano até o largo nos fundos da B6) fica livre para andar.
-import { Q022_NOVO } from '../config.js';
+import { Q022_NOVO, TESTE } from '../config.js';
 import { D, Hg } from './planta.js';
 import { addOBB, addPoly, removerColisores, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { OLIVE_CROWN, OLIVE_TRUNK } from './vegetacao.js';
 import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
 
-const PASTA = 'modelos/residencial/casas-q022/';
+// ?q022falha (só com #teste): pasta inexistente, para o teste de fumaça conferir que o bloco antigo fica inteiro se um GLB falhar
+const PASTA = TESTE && /q022falha/.test(location.search) ? 'modelos/residencial/q022-falha-de-teste/' : 'modelos/residencial/casas-q022/';
 const G = Math.PI / 180;
 // id, GLB, centro do lote (x, z), giro (graus; frente da casa = +Z local), lote (largura, fundo). Planta: docs/img/quarteirao-022/.
 const CASAS = [
@@ -48,6 +49,7 @@ export const Q022_ESTADO = { ativo: Q022_NOVO, pronto: false, falhou: false, cas
 
 export function construirQuarteirao022(scene, blocoAntigo) {
   if (!Q022_NOVO) return Promise.resolve(false);
+  Object.defineProperty(Q022_ESTADO, 'antigo', { value: blocoAntigo, enumerable: false });   // para os testes
   const nomes = [...new Set(CASAS.map(c => c[1]))];
   return Promise.all(nomes.map(n => carregarGLBLocal(PASTA + n + '.glb')))
     .then(gs => {

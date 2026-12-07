@@ -13,7 +13,7 @@
   "beirais": [
    3.09
   ],
-  "cumeeira": 3.99
+  "cumeeira": 4.05
  },
  "H02_C_PatioPopular": {
   "piso": 0.17,
@@ -34,7 +34,7 @@
    3.0,
    5.99
   ],
-  "cumeeira": 6.65
+  "cumeeira": 6.71
  },
  "H03_C_Intermediaria": {
   "piso": 0.17,
@@ -54,7 +54,7 @@
    3.06,
    3.55
   ],
-  "cumeeira": 4.19
+  "cumeeira": 4.25
  },
  "H04_C_Abastada": {
   "piso": 0.17,
@@ -85,7 +85,7 @@
    3.43,
    6.33
   ],
-  "cumeeira": 6.85
+  "cumeeira": 6.91
  },
  "H05_B_Artesao": {
   "piso": 0.17,
@@ -106,7 +106,7 @@
    3.02,
    3.23
   ],
-  "cumeeira": 4.01
+  "cumeeira": 4.06
  },
  "H06_A_Comerciante": {
   "piso": 0.17,
@@ -128,6 +128,6 @@
    3.06,
    3.24
   ],
-  "cumeeira": 3.89
+  "cumeeira": 3.95
  }
 }

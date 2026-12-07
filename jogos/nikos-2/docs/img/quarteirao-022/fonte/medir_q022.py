@@ -1,7 +1,7 @@
 """Tabela de alturas das casas do quarteirão 022, medida nas malhas dos GLBs (não na escala declarada).
 - piso: topo do piso térreo; porta: vão livre = altura do batente (peça vertical fina de madeira); portão do muro: batente que nasce no chão do lote;
 - peitoril e topo da janela: montantes finos de madeira que começam acima de 0,6 u (térreo e sobrado);
-- beiral: menor y de cada placa de telha grande (> 3 u²); cumeeira: maior y das telhas.
+- beiral: menor y de cada placa de telha grande (> 3 u²); cumeeira: maior y de todas as telhas (com a capa da cumeeira).
 Uso: python -I medir_q022.py <pasta> <saida.json>"""
 import sys, os, json
 import numpy as np
@@ -34,7 +34,7 @@ def medir(path):
     telhas = pecas(g, acc, lambda s: s.startswith('Cobert'), lambda m: 'telha' in m)
     placas = sorted({(round(lo[1], 2), round(hi[1], 2)) for lo, hi in telhas if (hi[0] - lo[0]) * (hi[2] - lo[2]) > 3})
     return dict(piso=round(piso, 2), porta_livre=sorted(portas), portao_muro=sorted(portoes), janelas=sorted(janelas),
-                beirais=sorted({b for b, _ in placas}), cumeeira=max(c for _, c in placas))
+                beirais=sorted({b for b, _ in placas}), cumeeira=round(max(hi[1] for _, hi in telhas), 2))   # inclui a capa da cumeeira
 
 if __name__ == '__main__':
     res = {f[:-4]: medir(os.path.join(sys.argv[1], f)) for f in sorted(os.listdir(sys.argv[1])) if f.endswith('.glb')}
