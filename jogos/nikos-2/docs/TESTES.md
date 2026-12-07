@@ -697,7 +697,7 @@ Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40
 
 ## Modelos novos (D-078, 07/12/2026)
 
-- `tests/novos-assets.js`: **20/20** (25 modelos carregam; no máximo 9.000 triângulos; esqueleto e animações; implantações sem falha; altares, braseiros e estelas a 1,5 u ou mais das vias; colisões; seres vivos em chão livre, cortados por distância e parando com Nikos perto; troca dos vasos provisórios; créditos no Livro; sem erro de JavaScript).
+- `tests/novos-assets.js`: **20/20** (26 modelos carregam; no máximo 9.000 triângulos; esqueleto e animações; implantações sem falha; altares, braseiros e estelas a 1,5 u ou mais das vias; colisões; seres vivos em chão livre, cortados por distância e parando com Nikos perto; troca dos vasos provisórios; créditos no Livro; sem erro de JavaScript).
 - Inspeção visual no jogo (Chrome do app, renderização por software, 1 a 10 quadros por segundo: **FPS real não foi medido**): taverna, barraca de vasos, oficinas, santuário, estelas, Odeão, Strategeion, Dípilo, ágora, curral, Grande Altar, touro, tear. Capturas em `docs/img/novos-assets/`.
 - Não testado: celular, desempenho em notebook escolar, tela inicial com o jogo salvo.
 

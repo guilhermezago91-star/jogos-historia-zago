@@ -6,7 +6,7 @@ import { carregarGLBLocal, corrigirMateriais } from './assets.js';
 const BASE = 'modelos/jogo/';
 export const CAT = {
   // objetos
-  'amphorae-rack': 'objetos', 'ancient_greek_aulos': 'objetos', 'ancient_greek_jar': 'objetos', 'bell-krater': 'objetos',
+  'amphorae-rack': 'objetos', 'ancient_greek_aulos': 'objetos', 'ancient_greek_vase': 'objetos', 'ancient_greek_jar': 'objetos', 'bell-krater': 'objetos',
   'black-figure-amphora': 'objetos', 'bronze-brazier': 'objetos', 'clay-oil-lamp': 'objetos', 'doric-column': 'objetos',
   'grabstele__abschied_': 'objetos', 'greek_jar': 'objetos', 'greek_jar_2': 'objetos', 'greek_lyre': 'objetos', 'hoplite-shield': 'objetos',
   '1915_718_kylix': 'objetos', 'kylix-cup': 'objetos', 'lyre': 'objetos', 'marble-altar': 'objetos', 'greco-roman_loom': 'objetos',

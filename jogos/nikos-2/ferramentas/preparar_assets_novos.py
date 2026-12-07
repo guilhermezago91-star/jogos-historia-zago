@@ -13,6 +13,7 @@ CFG = {
     'amphorae-rack': (9000, 1024, None),
     'ancient_greek_aulos': (8000, 1024, ('max', .55)),
     'ancient_greek_jar': (5000, 1024, ('h', .70)),
+    'ancient_greek_vase': (5000, 1024, ('h', .40)),
     'bell-krater': (5000, 1024, None),
     'black-figure-amphora': (5000, 1024, None),
     'bronze-brazier': (4400, 1024, ('h', 1.0)),

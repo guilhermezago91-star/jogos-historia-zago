@@ -6,10 +6,10 @@ Branch: `nikos-2-novos-assets-objetos-pessoas-animais` (sem push, sem merge). Ca
 
 | Pasta | Arquivos | Usados | Não usados |
 |---|---|---|---|
-| objetos | 22 | 18 | 4 |
+| objetos | 22 | 19 | 3 |
 | pessoas | 3 | 3 | 0 |
 | animais | 4 | 4 | 0 |
-| **Total** | **29** | **25** | **4** |
+| **Total** | **29** | **26** | **3** |
 
 ## Preparação (cópias em `modelos/jogo/`, originais intactos)
 
@@ -21,7 +21,7 @@ Triângulos antes → depois (Blender 4.5, em lote): estela 80.000 → 8.000 · 
 |---|---|---|
 | Barraca de vasos do mercado | cinco vasos na mesa e uma prateleira atrás | black-figure-amphora, bell-krater, greek_jar_2, 1915_718_kylix, ancient_greek_jar, amphorae-rack |
 | Taverna do Cerâmico | lamparinas nas mesas, krater, kylix no balcão, prateleira de ânforas | clay-oil-lamp ×3, bell-krater, 1915_718_kylix, amphorae-rack |
-| 3 oficinas do Cerâmico | prateleira e louça secando ao lado de cada uma | amphorae-rack, greek_jar, ancient_greek_jar, bell-krater, greek_jar_2 |
+| 3 oficinas do Cerâmico | prateleira e louça secando ao lado de cada uma | amphorae-rack, greek_jar, ancient_greek_jar, bell-krater, greek_jar_2, ancient_greek_vase (CC BY-NC-SA, autorizado pelo professor) |
 | 4 santuários de rua (0 A.D.) | altar de mármore na frente e um braseiro | marble-altar ×4, bronze-brazier ×4 |
 | Cemitério do Cerâmico | quatro estelas funerárias | grabstele__abschied_ |
 | Odeão de Péricles | mesa com duas liras e um aulo | greek_lyre, lyre, ancient_greek_aulos |
@@ -42,7 +42,6 @@ Triângulos antes → depois (Blender 4.5, em lote): estela 80.000 → 8.000 · 
 
 ## Não aproveitados
 
-- `ancient_greek_vase.glb`: licença **CC BY-NC-SA 4.0** (não comercial). **Decisão sua.**
 - `Barrel.glb`: barril de aduelas é anacrônico em Atenas (usavam pítoi e ânforas); sem licença registrada.
 - `FireTorch01_Art.glb`: dois triângulos (cartão plano), sem licença registrada.
 - `doric-column.glb`: os prédios já têm colunas; repetir só poluiria. Pode servir depois para um monumento votivo.

@@ -209,7 +209,19 @@ function promacos(scene, Y) {
     if (!pedestal?.isMesh || !estatua?.isMesh) throw new Error('Estátua ou pedestal ausente');
     estatua.material = estatua.material.clone();
     estatua.material.envMap = reflexoPromacos();
-    estatua.material.envMapIntensity = .65;
+    // O renderizador r128 do jogo usa saída linear. Preserva o desenho do atlas no bronze.
+    estatua.material.map = estatua.material.map.clone();
+    estatua.material.map.encoding = THREE.LinearEncoding;
+    estatua.material.map.needsUpdate = true;
+    estatua.material.color.setRGB(1.08, 1.05, .98);
+    estatua.material.metalness = .38;
+    estatua.material.roughness = .54;
+    estatua.material.envMapIntensity = .95;
+    pedestal.material = pedestal.material.clone();
+    pedestal.material.vertexColors = false;
+    pedestal.material.color.setHex(0xd6c9ae);
+    pedestal.material.metalness = 0;
+    pedestal.material.roughness = .88;
     grupo.name = 'Atena Prómacos';
     grupo.position.set(x, Y, z);  // o GLB já tem a frente a oeste e o pedestal a partir do chão
     scene.add(grupo);

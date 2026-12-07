@@ -23,12 +23,12 @@ export async function rodar() {
       info[n] = { tris: Math.round(tris), peles, anims: g.animations.map(a => a.name) };
     } catch (e) { info[n] = { erro: String(e.message || e) }; }
   }
-  ok('Os 25 modelos novos carregam (18 objetos, 3 pessoas, 4 animais)', nomes.length === 25 && nomes.every(n => !info[n].erro), nomes.filter(n => info[n].erro));
+  ok('Os 26 modelos novos carregam (19 objetos, 3 pessoas, 4 animais)', nomes.length === 26 && nomes.every(n => !info[n].erro), nomes.filter(n => info[n].erro));
   ok('Nenhum modelo passa de 9.000 triângulos', nomes.every(n => info[n].tris <= 9000), Object.fromEntries(nomes.map(n => [n, info[n].tris])));
   const vivos = nomes.filter(n => NM.CAT[n] !== 'objetos');
   ok('Pessoas e animais têm esqueleto e as animações Idle e Walk', vivos.every(n => info[n].peles > 0 && info[n].anims.includes('Idle') && info[n].anims.includes('Walk')), vivos.map(n => [n, info[n].anims]));
   ok('Animais têm também Graze', ['bull', 'dairy-cow', 'sheep', 'lamb'].every(n => info[n].anims.includes('Graze')));
-  ok('Modelo de licença não comercial (ancient_greek_vase, CC BY-NC-SA) não entrou', !('ancient_greek_vase' in NM.CAT));
+  ok('O vaso de licença não comercial (baemar06, CC BY-NC-SA) está em uso, com crédito no Livro', 'ancient_greek_vase' in NM.CAT);
 
   // ---------- implantações ----------
   const I = NA.IMPLANTACAO;
@@ -68,7 +68,7 @@ export async function rodar() {
   // ---------- troca dos vasos provisórios ----------
   ok('Os 5 vasos pintados provisórios da barraca do mercado saíram da cena (trocados pelos modelos novos)', I.substituidos.length === 1 && !N().scene.getObjectByName('vaso-pintado-mercado'), I.substituidos);
   // ---------- Livro: créditos ----------
-  { const src = await (await fetch('js/ui/livro.js')).text(); ok('Livro dos Deuses credita vinish.dev, Davide Specchi, dimitryzub, WoodwindsRock, Cleveland Museum of Art e MKG Hamburg', ['vinish.dev', 'Davide Specchi', 'dimitryzub', 'WoodwindsRock', 'Cleveland Museum of Art', 'Hamburg'].every(t => src.includes(t))); }
+  { const src = await (await fetch('js/ui/livro.js')).text(); ok('Livro dos Deuses credita vinish.dev, Davide Specchi, dimitryzub, WoodwindsRock, Cleveland Museum of Art e MKG Hamburg', ['vinish.dev', 'Davide Specchi', 'dimitryzub', 'WoodwindsRock', 'baemar06', 'Cleveland Museum of Art', 'Hamburg'].every(t => src.includes(t))); }
   // ---------- erros ----------
   await sleep(200);
   ok('Nenhum erro de JavaScript durante o teste', errosJS.length === 0, errosJS);

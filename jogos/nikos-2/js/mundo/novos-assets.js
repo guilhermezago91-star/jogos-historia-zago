@@ -64,7 +64,7 @@ function ceramicoOficinas(g) {
     const base = (lado, desl) => [o.x + o.f[0] * fr + per[0] * (lado * 3.9 + desl), o.z + o.f[1] * fr + per[1] * (lado * 3.9 + desl)];
     const [ax, az] = base(-1, 0);
     objeto('amphorae-rack', g, ax, az, { rot: ang, col: .8, via: 2.5, max: 3, onde: 'oficina ' + (i + 1) + ': prateleira de ânforas' });
-    const jarras = [['greek_jar', 1.5, 0], ['ancient_greek_jar', 1.3, .9], ['bell-krater', 1.6, -.9], ['greek_jar_2', 1.5, 1.7]];
+    const jarras = [['greek_jar', 1.5, 0], ['ancient_greek_jar', 1.3, .9], ['bell-krater', 1.6, -.9], ['greek_jar_2', 1.5, 1.7], ['ancient_greek_vase', 1.4, 2.5]];
     jarras.forEach(([n, s, d], k) => { const [x, z] = base(1, d + (i % 2 ? .4 : 0)); objeto(n, g, x, z, { s, rot: k * 2.1 + i, col: .3, via: 2.5, max: 2.5, onde: 'oficina ' + (i + 1) + ': louça secando' }); });
   });
 }
