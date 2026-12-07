@@ -684,3 +684,13 @@ Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40
 - **Custo (navegador do app, só relativo):** na vista da margem em frente ao quarteirão, chamadas de desenho 107 (antigo) → 141 (novo, malhas juntadas; 254 sem juntar); triângulos 404 mil → 477 mil (+72 mil); raio da câmera 0,1 ms. Tempo por quadro entre 16 e 23 ms nos dois modos, sem diferença mensurável (NIK-008: sem FPS real).
 - Capturas em `img/quarteirao-022/` (01 rua na altura dos olhos, 02 Nikos junto à porta da loja, 03 aérea, 04 antes e depois, 05 Casa de Nikos e quarteirão, 06 tabela de alturas).
 - **Não rodados nesta tarefa:** `residencial.js`, `residencial-interiores.js`, `pecas-0ad.js`, `acropole-teatro.js`, `academia-sagrado.js` (o quarteirão não toca nos pilotos; `cidade.js` só muda com `?quarteirao=novo`). Não testado: FPS em GPU real, notebook escolar, celular.
+
+## Atena Prómacos · D-077 (06/12/2026)
+
+- Blender 4.5.17 LTS com MCP: importação, inspeção e exportação. GLB final com 50.084 triângulos, pedestal de 4 × 4 × 2 unidades, conjunto de 8,987 unidades de altura e JPEG 1024² embutido. O SHA-256 do original foi conferido após o trabalho. O `.blend` foi reaberto no Blender para renderizar as duas cenas.
+- Playwright e Chromium em 1366 × 768, Three.js r128: o GLB é carregado e ocupa o ponto (43, 24, 67). Um único colisor retangular bloqueia as quatro faces a 2,2 unidades do centro, com chão caminhável a 3,2. Nikos se move com W no atalho, para na aproximação ao pedestal, e pode circular pelos corredores. O raio da câmera é bloqueado pelo pedestal. Caminhos verificados entre os Propileus, Via Panatenaica, passagem do Erecteion, Grande Altar e acesso leste do Partenon. Cartão existente de Atena presente.
+- GLB interrompido com HTTP 404 intencional: a representação procedural aparece e a colisão do pedestal continua ativa.
+- `tests/acropole-teatro.js`: **40/40**. A suíte cobre cartões, oração, acesso à Acrópole e fluxo do teatro.
+- Capturas de jogo com câmera posicionada no Playwright, incluindo antes/depois com o módulo original no mesmo enquadramento. O servidor e o CDN padrão responderam HTTP 200. Parte da automação serviu os arquivos do checkout diretamente no Playwright para contornar recusas intermitentes de conexões paralelas do servidor local.
+- O jogo usa a iluminação da cena sem sombras projetadas pelo renderer. Desempenho em notebook escolar e celular não foi medido.
+- Teste de fumaça: **259/259** na rodada final. A primeira rodada (258/259) apontou que a lista de GLBs permitidos ainda não incluía a estátua. A lista passou a aceitar exatamente o novo GLB previsto em D-077, sem abrir a pasta para outros arquivos.

@@ -259,3 +259,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - Alterados: `js/config.js` (`Q022_NOVO`, `Q022_PADRAO`), `js/mundo/cidade.js` (block_022 em malha própria com o quarteirão novo), `js/main.js` (chamada e `q022` no gancho de teste), `js/mundo/colisao.js` (`removerColisores`), `modelos/residencial/fonte/arquitetura.py` (alturas ajustáveis em `ESCALA`; padrão igual ao de antes), `tests/fumaca.js` (9 verificações do quarteirão; origem `casas-q022` permitida).
 - Testes: fumaça 259/259 no modo normal e com `?quarteirao=novo`. Sem push.
 - Aprovada pelo professor (06/12/2026): o quarteirão novo passa a ser o padrão (`Q022_PADRAO = 'novo'`); `?quarteirao=antigo` volta ao bloco simples. Fumaça 259/259 sem nada no endereço. Sem push.
+
+## 2.0 — Atena Prómacos (06/12/2026) · D-077
+
+- A Acrópole ganhou a Atena Prómacos em bronze e seu pedestal de calcário lavrado, no ponto previsto pela Planta C v1.6. A base bloqueia Nikos e a câmera usa o pedestal como obstáculo.
+- A prévia `jogo.html?inicio=promachos#teste` começa diretamente na Acrópole. A aprovação visual do professor está pendente.

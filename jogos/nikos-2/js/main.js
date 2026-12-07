@@ -3,7 +3,7 @@ import { DATA_URL, TESTE, INICIO_PILOTO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
-import { carregarPlanta, Hg } from './mundo/planta.js';
+import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
 import { construirCidade, BLOCO_022 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
@@ -61,6 +61,7 @@ import { exportarDescobertas, lido } from './sistemas/descobertas.js';
 import { DEUSES } from './missao/deuses.js';
 
 let last = 0, perfLog = null;
+const INICIO_PROMACHOS = TESTE && new URLSearchParams(location.search).get('inicio') === 'promachos';
 
 function posicionarNoPortao() {
   [P.x, P.z] = pontoCasa(12, 0);     // na rua, diante do portão leste
@@ -117,12 +118,19 @@ function quadro(now) {
   desenharMinimapa(alvo);
 }
 
+function fecharTelaInicial() {
+  $('inicio').hidden = true;
+  $('btLivro').hidden = false;
+  $('btVoz').hidden = false;
+  P.locked = false;
+  $('c').focus();
+}
+
 function telaInicial() {
   P.locked = true;   // nada se move atrás da tela inicial
   $('btContinuar').hidden = !temSalvo();
-  const fechar = () => { $('inicio').hidden = true; $('btLivro').hidden = false; $('btVoz').hidden = false; P.locked = false; $('c').focus(); };
-  $('btComecar').onclick = () => { fechar(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
-  $('btContinuar').onclick = () => { fechar(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
+  $('btComecar').onclick = () => { fecharTelaInicial(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
+  $('btContinuar').onclick = () => { fecharTelaInicial(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
   ($('btContinuar').hidden ? $('btComecar') : $('btContinuar')).focus();
 }
 
@@ -196,7 +204,15 @@ async function iniciar() {
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
   $('carregando').hidden = true;
-  telaInicial();
+  if (INICIO_PROMACHOS) {
+    const { x, z } = LOC.promachos;
+    Object.assign(P, { x: x - 6.5, z: z + 4, face: Math.atan2(6.5, -4) });
+    P.y = colisao.groundY(P.x, P.z);
+    reiniciarCamera();
+    fecharTelaInicial();
+  } else {
+    telaInicial();
+  }
   animarPessoas(nikos);   // troca o corpo das pessoas por esqueletos animados, aos poucos; sem o GLB, ficam procedurais
   requestAnimationFrame(t => { last = t; quadro(t); });
   if (TESTE) expor();
