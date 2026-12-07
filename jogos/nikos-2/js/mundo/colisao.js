@@ -29,6 +29,13 @@ export function addOBB(cx, cz, hx, hz, ang, tag, faixa) {
   if (faixa) { o.y0 = faixa[0]; o.y1 = faixa[1]; }   // só barra quem está com os pés entre y0 e y1
   addCollider(o);
 }
+// Tira os colisores de uma etiqueta (quarteirão experimental 022: o bloco antigo sai só depois que as casas novas carregaram).
+export function removerColisores(tag) {
+  let n = 0;
+  for (let i = COLLIDERS.length - 1; i >= 0; i--) if (COLLIDERS[i].tag === tag) { COLLIDERS.splice(i, 1); n++; }
+  for (const k in GRID) GRID[k] = GRID[k].filter(c => c.tag !== tag);
+  return n;
+}
 export function addCirc(cx, cz, R, tag) { addCollider({ t: 'c', cx, cz, R, x0: cx - R, x1: cx + R, z0: cz - R, z1: cz + R, tag }); }
 export function addPoly(poly, tag) {
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
