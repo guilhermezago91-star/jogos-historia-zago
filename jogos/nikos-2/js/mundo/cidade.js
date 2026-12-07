@@ -8,6 +8,7 @@ import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
 import { colocarPeca } from '../motor/assets.js';
 import { construirFloraCorredor } from './flora-corredor.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
+import { construirViaPanatenaica } from './via-panatenaica.js';
 
 const WALL_H = 6.5, WALL_T = 3;
 const RIO_VAO = 4, RIO_ARCO = 1.8;   // passagem do Erídano sob a muralha: largura perpendicular ao rio e altura livre sobre o chão
@@ -58,6 +59,14 @@ function groundColor(x, z, h) {
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n, 0, 1)];
 }
 const TERRENO = { STEP: 2, X0: -300, Z0: -250 };
+let COR_TERRENO = null;   // cores dos vértices da malha do terreno: a Via Panatenaica (D-078) se funde a elas, que é o que aparece na tela
+// cor do terreno num ponto, interpolada nos mesmos triângulos da malha de buildTerrain (diagonal de b a c2)
+function corTerreno(x, z) {
+  const { STEP, X0, Z0 } = TERRENO, NX = 300, NZ = 250, u = clamp((x - X0) / STEP, 0, NX - 1e-6), v = clamp((z - Z0) / STEP, 0, NZ - 1e-6);
+  const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, c = COR_TERRENO, g = (a, b, q) => c[(b * (NX + 1) + a) * 3 + q];
+  return [0, 1, 2].map(q => fu + fv <= 1 ? g(i, j, q) + (g(i + 1, j, q) - g(i, j, q)) * fu + (g(i, j + 1, q) - g(i, j, q)) * fv
+    : g(i + 1, j + 1, q) + (g(i + 1, j, q) - g(i + 1, j + 1, q)) * (1 - fv) + (g(i, j + 1, q) - g(i + 1, j + 1, q)) * (1 - fu));
+}
 // altura do chão como ele aparece na tela: os mesmos triângulos da malha de buildTerrain (vértices em Hv a cada 2 u).
 // Entre os vértices, a malha pode ficar acima de Hv/Hg (ex.: na escarpa da Acrópole junto do teatro, D-068).
 export function alturaDesenhada(x, z) {
@@ -81,6 +90,7 @@ function buildTerrain(scene) {
     const a = j * (NX + 1) + i, b = a + 1, c2 = a + NX + 1, d = c2 + 1;
     idx[q++] = a; idx[q++] = c2; idx[q++] = b; idx[q++] = b; idx[q++] = c2; idx[q++] = d;
   }
+  COR_TERRENO = col;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -125,17 +135,18 @@ function buildRiverAndBridges(scene) {
 /* ---------- ruas ---------- */
 const ROAD_STYLE = { main: { c: 0xe6d6a8, y: 0.14 }, secondary: { c: 0xd8c692, y: 0.11 }, pedestrian: { c: 0xc9b685, y: 0.08 } };
 function buildRoads(scene) {
-  const parts = D.roads.map(r => {
+  const parts = D.roads.filter(r => r.id !== 'panatenaica').map(r => {
     const st = ROAD_STYLE[r.type];
-    if (r.id !== 'panatenaica') return ribbon(r.points, r.width / 2, st.y, Hg, st.c);
-    // Na praça plana, a faixa acompanha o nível em que os personagens pisam.
-    // A transição de 6 u em cada ponta preserva a altura nas outras regiões.
-    const altura = (x, z) => {
-      const faixa = clamp(Math.min((z + 55) / 6, (13 - z) / 6), 0, 1);
-      return Hg(x, z) + st.y - (st.y - .005) * faixa;
-    };
-    return ribbon(r.points, r.width / 2, 0, altura, st.c);
+    return ribbon(r.points, r.width / 2, st.y, Hg, st.c);
   });
+  // Via Panatenaica (D-078): malha própria, com textura e cor por vértice. Na praça plana a faixa acompanha o nível em que os
+  // personagens pisam; a transição de 6 u em cada ponta preserva a altura nas outras regiões (igual ao que já era).
+  const via = D.roads.find(r => r.id === 'panatenaica'), stv = ROAD_STYLE[via.type];
+  const altura = (x, z) => {
+    const faixa = clamp(Math.min((z + 55) / 6, (13 - z) / 6), 0, 1);
+    return Hg(x, z) + stv.y - (stv.y - .005) * faixa;
+  };
+  add(scene, construirViaPanatenaica({ pontos: via.points, altura, chao: Hg, solo: corTerreno }));
   add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
 }
 
