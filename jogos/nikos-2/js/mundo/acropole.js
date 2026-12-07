@@ -1,12 +1,12 @@
 // Acrópole (Fase 6.3, D-041): recinto, Propileus, Partenon (exterior), Erecteion em obras, Pandroseion com a oliveira,
 // Atena Nice, Atena Promacos, Grande Altar e o interior do Partenon com a Atena Pártenos (do Nikos original).
 // Relevo e rampa ocidental: planta.js + Planta C. Aqui só entram as peças e as colisões do alto do platô.
-// Tudo é caixa, cilindro e prisma fundidos em malhas únicas (Batch), sem GLB novo.
+// A arquitetura procedural usa Batch. A Prómacos usa um GLB local com a representação anterior de reserva.
 import { D as PLANTA, LOC, Hg } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { addCirc, addOBB, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
-import { carregarGLB, fundirMalhas } from '../motor/assets.js';
+import { carregarGLB, carregarGLBLocal, fundirMalhas } from '../motor/assets.js';
 import { luzes } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
@@ -196,11 +196,48 @@ function atenaNice(B, F, Y) {
   for (const s of [-1, 1]) { prisma(B, cxT + s * 3.1, T + 4.02, L.z, 3.4, .06, 1.0, AZUL); acroterio(B, cxT + s * 3.1, T + 5.1, L.z, .8); for (const k of [-1, 1]) acroterio(B, cxT + s * 3.1, T + 4.1, L.z + k * 1.8, .5); }   // tímpano azul e acrotérios
 }
 
-/* ---------- Atena Promacos (bronze): a figura humana do jogo (Nikos 1.0, statueAt) com elmo, lança e escudo, fundida numa malha ---------- */
+/* ---------- Atena Prómacos ---------- */
 function promacos(scene, Y) {
+  const { x, z } = LOC.promachos;
+  const reserva = promacosProcedural(scene, Y);
+  const base = PLANTA.footprints.find(f => f.id === 'promachos');
+  addOBB(x, z, base.width / 2, base.depth / 2, 0, 'promachos');
+  carregarGLBLocal('modelos/estatuas/athena_promachos_nikos2.glb').then(({ scene: modelo }) => {
+    const grupo = modelo.clone(true);
+    const pedestal = grupo.getObjectByName('Pedestal_Promachos');
+    const estatua = grupo.getObjectByName('Atena_Promachos');
+    if (!pedestal?.isMesh || !estatua?.isMesh) throw new Error('Estátua ou pedestal ausente');
+    estatua.material = estatua.material.clone();
+    estatua.material.envMap = reflexoPromacos();
+    estatua.material.envMapIntensity = .65;
+    grupo.name = 'Atena Prómacos';
+    grupo.position.set(x, Y, z);  // o GLB já tem a frente a oeste e o pedestal a partir do chão
+    scene.add(grupo);
+    grupo.updateMatrixWorld(true);
+    OCLUSORES.push(pedestal);
+    reserva.visible = false;
+  }).catch(erro => console.warn('Atena Prómacos: representação de reserva em uso.', erro.message));
+}
+
+// Preenchimento difuso do céu e do chão no bronze. Afeta apenas a Prómacos.
+function reflexoPromacos() {
+  const largura = 128, altura = 64, pixels = new Uint8Array(largura * altura * 4);
+  for (let linha = 0; linha < altura; linha++) {
+    const ceu = THREE.MathUtils.smoothstep(linha / (altura - 1), .35, .72);
+    const tons = [63 + 24 * ceu, 48 + 55 * ceu, 32 + 90 * ceu, 255];
+    for (let coluna = 0; coluna < largura; coluna++) pixels.set(tons, 4 * (linha * largura + coluna));
+  }
+  const mapa = new THREE.DataTexture(pixels, largura, altura);
+  mapa.mapping = THREE.EquirectangularReflectionMapping;
+  mapa.needsUpdate = true;
+  return mapa;
+}
+
+function promacosProcedural(scene, Y) {
   const L = LOC.promachos, g = new THREE.Group(), bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, metalness: .3, roughness: .45, emissive: 0x140c04 });
+  g.name = 'Atena Prómacos (reserva)';
   g.position.set(L.x, Y, L.z); g.rotation.y = -Math.PI / 2; scene.add(g);   // olha para oeste: de frente para quem chega pelos Propileus
-  const base = new THREE.Mesh(new THREE.BoxGeometry(3, 2.2, 3), new THREE.MeshStandardMaterial({ color: 0xc2b79d, roughness: .9 })); base.position.y = 1.1; g.add(base);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(4, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0xc2b79d, roughness: .9 })); base.position.y = 1.1; g.add(base);
   const f = criarFigura({ dress: true, veil: null, cap: 0xffffff, skin: 0xffffff, proprio: true });
   f.g.traverse(m => { if (m.isMesh) m.material = bronze; });
   f.g.scale.setScalar(3.6); f.g.position.y = 2.2; g.add(f.g);
@@ -212,7 +249,7 @@ function promacos(scene, Y) {
   peca(new THREE.SphereGeometry(.15, 10, 6, 0, Math.PI * 2, 0, Math.PI * .6), 1.6, 0, 0);    // elmo
   peca(new THREE.BoxGeometry(.05, .16, .3), 1.77, 0, 0);                                     // penacho do elmo
   fundirMalhas(g);
-  addCirc(L.x, L.z, 2.1, 'promachos');
+  return g;
 }
 
 /* ---------- Grande Altar de Atena e a área ritual (reservada, sem obstáculos) ---------- */

@@ -46,10 +46,17 @@ export async function rodar() {
   const { P, CASA, colisao: C } = N();
 
   ok('Three.js r128', THREE.REVISION === '128', THREE.REVISION);
-  // assets: só de ../nikos/modelos/; exceção registrada na D-064: cipreste e arbusto do 0 A.D. em nikos-2/modelos/0ad/
+  // Assets compartilhados e exceções locais documentadas.
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  ok('GLBs vêm de jogos/nikos/modelos (e só os dois da flora do corredor, D-064, de nikos-2/modelos/0ad, e as casas e implantações dos três pilotos, D-074, e do quarteirão experimental 022, de nikos-2/modelos/residencial)', glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/.test(e.u) || /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/.test(e.u)), glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
+  const excecoesGLB = [
+    /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/, // D-064
+    /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/, // D-074, D-076
+    /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077
+  ];
+  ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
+    glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
+    glbs.map(e => e.u.split('/modelos/')[1] + ' ' + e.s));
   ok('Nenhum recurso com erro HTTP', res.every(e => !e.s || e.s < 400), res.filter(e => e.s >= 400));
   ok('Modelos GLB presos na casa', CASA.g.children.filter(o => o.type === 'Group' && o.children.some(c => c.isMesh || c.isGroup) && !o.children.some(c => c.isSprite)).length >= 3);
 
