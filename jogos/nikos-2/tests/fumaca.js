@@ -1001,7 +1001,7 @@ export async function rodar() {
     ok('Visita: Esc enquanto carrega cancela e não liga o interior depois', await (async () => { let abre; const e = new Promise(r => { abre = r; }); const v = V.visitarPartenon({ preparar: () => e }); await sleep(10); esc(); abre(); await v; return !N().interiorVisivel() && !P.locked && !V.visitaCarregando(); })());
   }
 
-  // ---------- quarteirão experimental block_022 (?quarteirao=novo; aguarda aprovação) ----------
+  // ---------- quarteirão experimental block_022 (padrão desde a aprovação da D-076; ?quarteirao=antigo desliga) ----------
   // A página do teste roda num modo (normalmente o antigo); o outro modo e a falha de carga são abertos num iframe invisível.
   await testarQuarteirao022(ok);
 

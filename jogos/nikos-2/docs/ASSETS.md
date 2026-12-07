@@ -80,7 +80,7 @@ Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenh
 
 `modelos/residencial/` (dentro de `nikos-2/`, exceção à regra 2; ~13 MB): `casas/` com 21 GLBs `H0N_X_Tipo.glb` (7 tipologias × 3 variantes, revisão do Claude Opus de 06/12/2026 sobre a base do Codex; pivô no centro do lote, base em y = 0, três nós: "Alvenaria e pisos", "Coberturas removíveis", "Vida doméstica"; cores sólidas, sem textura) e `pilotos/implantacao-019|065|067.glb` (muros, fundações, degraus, pátios e portões em coordenadas do mundo). 13 casas distintas são usadas hoje (14 posições). Carregados por `carregarGLBLocal`. Autoria: Codex e Claude Opus a pedido do professor (modelos próprios, sem licença externa). Os `.blend` e scripts de origem ficam na pasta do Codex (`Revisao-Opus-2026-12-06`), preservados. `gerar-pilotos.py` e `gerar-colisoes.py` refazem `data/residencial/*.json`.
 
-## Quarteirão experimental block_022 (D-076, 06/12/2026, aguarda aprovação)
+## Quarteirão experimental block_022 (D-076, aprovada em 06/12/2026)
 
 `modelos/residencial/casas-q022/` (~3,4 MB): 6 GLBs (`H01_A_Popular`, `H02_C_PatioPopular`, `H03_C_Intermediaria`, `H04_C_Abastada`, `H05_B_Artesao`, `H06_A_Comerciante`), as mesmas plantas e lotes das `casas-v2/` com alturas na escala do Nikos. Usados só com `?quarteirao=novo` (H01_A duas vezes: 7 casas). Mesma estrutura de nós das outras casas ("Alvenaria e pisos", "Coberturas removíveis", "Vida doméstica", "Pavimento superior", "Escadas"); cores sólidas, sem textura. Carregados por `carregarGLBLocal`.
 
