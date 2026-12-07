@@ -694,3 +694,11 @@ Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40
 - Capturas de jogo com câmera posicionada no Playwright, incluindo antes/depois com o módulo original no mesmo enquadramento. O servidor e o CDN padrão responderam HTTP 200. Parte da automação serviu os arquivos do checkout diretamente no Playwright para contornar recusas intermitentes de conexões paralelas do servidor local.
 - O jogo usa a iluminação da cena sem sombras projetadas pelo renderer. Desempenho em notebook escolar e celular não foi medido.
 - Teste de fumaça: **259/259** na rodada final. A primeira rodada (258/259) apontou que a lista de GLBs permitidos ainda não incluía a estátua. A lista passou a aceitar exatamente o novo GLB previsto em D-077, sem abrir a pasta para outros arquivos.
+
+## Modelos novos (D-078, 07/12/2026)
+
+- `tests/novos-assets.js`: **20/20** (25 modelos carregam; no máximo 9.000 triângulos; esqueleto e animações; implantações sem falha; altares, braseiros e estelas a 1,5 u ou mais das vias; colisões; seres vivos em chão livre, cortados por distância e parando com Nikos perto; troca dos vasos provisórios; créditos no Livro; sem erro de JavaScript).
+- Inspeção visual no jogo (Chrome do app, renderização por software, 1 a 10 quadros por segundo: **FPS real não foi medido**): taverna, barraca de vasos, oficinas, santuário, estelas, Odeão, Strategeion, Dípilo, ágora, curral, Grande Altar, touro, tear. Capturas em `docs/img/novos-assets/`.
+- Não testado: celular, desempenho em notebook escolar, tela inicial com o jogo salvo.
+
+- Suíte de fumaça (`tests/fumaca.js`) com os modelos novos: **259/259** (07/12/2026; na primeira rodada, 256/259: a lista de GLBs permitidos não conhecia `modelos/jogo/` e a mesa de lira do Odeão fechava o ponto do cartão do Odeão; os dois foram corrigidos). Uma rodada anterior parou no teste de vozes por estado antigo do navegador (`nikos2Voz`); limpo o item, passou.
