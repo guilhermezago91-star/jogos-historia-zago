@@ -31,7 +31,9 @@ Os 48 GLBs de `jogos/nikos/modelos/` ficam como na auditoria ([AUDITORIA-FASE-01
 
 Preservadas onde estão: `jogos/nikos/modelos/0ad/LICENCA-0AD.txt`, `comida/LICENCA-Kenney.txt`, `estatuas/LICENCA-athena-varvakeion.txt`, `gregos/LICENCA-Shuriken.txt`, `lowpoly/LICENCA-reodesuxz.txt`, `pessoas/LICENCA-Quaternius.txt`. Os créditos continuam em `jogos/nikos/LEIA-ME.md` e no `README.md` desta pasta.
 
-Pendências de licença apontadas na auditoria, **não resolvidas** aqui: os pacotes Shuriken e reodesuxz não permitem redistribuir os modelos soltos (o repositório é público); a Atena Varvakeion é CC BY-NC-SA 4.0 (uso não comercial).
+Pendências de licença apontadas na auditoria, **não resolvidas** aqui: o pacote Shuriken não permite redistribuir os modelos soltos (o repositório é público); a Atena Varvakeion é CC BY-NC-SA 4.0 (uso não comercial).
+
+reodesuxz: o professor informou em 06/12/2026 que o pacote é de licença MIT, livre, e isso vale para o projeto. O arquivo guardado em `jogos/nikos/modelos/lowpoly/LICENCA-reodesuxz.txt` ainda traz o texto antigo (sem redistribuição); não foi alterado porque a pasta do Nikos estável não se mexe.
 
 ## Dependência entre as duas pastas
 
@@ -83,5 +85,5 @@ Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenh
 `modelos/residencial/casas-q022/` (~3,4 MB): 6 GLBs (`H01_A_Popular`, `H02_C_PatioPopular`, `H03_C_Intermediaria`, `H04_C_Abastada`, `H05_B_Artesao`, `H06_A_Comerciante`), as mesmas plantas e lotes das `casas-v2/` com alturas na escala do Nikos. Usados só com `?quarteirao=novo` (H01_A duas vezes: 7 casas). Mesma estrutura de nós das outras casas ("Alvenaria e pisos", "Coberturas removíveis", "Vida doméstica", "Pavimento superior", "Escadas"); cores sólidas, sem textura. Carregados por `carregarGLBLocal`.
 
 - **Autoria:** modelos originais do projeto, gerados em Blender 4.5 por script (`modelos/residencial/fonte/`: gerador do Codex revisado pelo Claude Opus e pelos Interiores, D-074/D-075; alturas pelo Claude em 06/12/2026, `gerar_q022.py`), a pedido do professor. Arquitetura, telhados, muros, móveis e objetos de pedra e madeira são próprios.
-- **Exceção, mesma das casas D-074/D-075:** o nó "Vida doméstica" inclui cópias da ânfora (`pithos_jar`), da taça (`kylix_cup`) e do braseiro (`brazier`) do pacote reodesuxz (`../nikos/modelos/lowpoly/`, materiais `terra`, `dark`, `bronze`, `fire`). Essa licença permite usar e modificar em jogos, mas não redistribuir os arquivos, nem soltos nem dentro de outro pacote; com o repositório público, é a mesma pendência já registrada acima. Para resolver: trocar esses três objetos por versões próprias no gerador (fora desta tarefa).
+- **Objetos de terceiros:** o nó "Vida doméstica" inclui cópias da ânfora (`pithos_jar`), da taça (`kylix_cup`) e do braseiro (`brazier`) do pacote reodesuxz (`../nikos/modelos/lowpoly/`, materiais `terra`, `dark`, `bronze`, `fire`), o mesmo das casas D-074/D-075. Licença MIT, livre, conforme o professor (06/12/2026; ver "Licenças" acima): sem pendência.
 - Os muros e os objetos dos pátios (poço, oliveira, lenha, cestos, ânforas, horta, forno) são geometria do próprio código (`quarteirao-experimental.js`), sem arquivo.
