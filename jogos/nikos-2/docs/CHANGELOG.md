@@ -264,3 +264,11 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - A Acrópole ganhou a Atena Prómacos em bronze e seu pedestal de calcário lavrado, no ponto previsto pela Planta C v1.6. A base bloqueia Nikos e a câmera usa o pedestal como obstáculo.
 - A prévia `jogo.html?inicio=promachos#teste` começa diretamente na Acrópole. A aprovação visual do professor está pendente.
+
+## 07/12/2026 — D-078 Via Panatenaica (branch `nikos-2-via-panatenaica`, a partir de `nikos-2-paridade` em `c4cb8b8`)
+
+- `js/mundo/via-panatenaica.js` (novo): textura procedural de cascalho 256 × 256, cor por vértice e malha da via (`construirViaPanatenaica`).
+- `js/mundo/geometria.js`: nova `ribbonSecao` (fita com seção de vários vértices, cor e altura por vértice, UV planar). `ribbon` e `ribbonMesh` não mudaram.
+- `js/mundo/cidade.js`: `buildRoads` monta a Panatenaica à parte; `buildTerrain` guarda as cores dos vértices (`COR_TERRENO`) e `corTerreno` as interpola para os ombros da via. As outras ruas, o terreno e a Planta C não mudaram.
+- `tests/via-panatenaica.js` (novo): 24 verificações. `docs/img/via-panatenaica/`: capturas antes e depois.
+- Não mudou: traçado, largura, posição, colisões, `jogos/nikos/`, outros jogos, assets.

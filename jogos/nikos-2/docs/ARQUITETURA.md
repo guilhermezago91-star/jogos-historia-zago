@@ -16,7 +16,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas; cores lisas numa malha só, com a cor por vértice) | config |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand` (também bloqueia o fosso do Dípilo, `emFosso`), `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
-| `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas | — |
+| `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas (`ribbon`, `ribbonMesh`; `ribbonSecao` com seção de vários vértices, D-078) | — |
 | `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
 | `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) |
 | `js/mundo/familia.js` | família e trabalhadoras da casa (mãe, avó, filha, crianças, menino, moleira, cozinheira), teares, mó, roca | colisao, geometria, figura, npcs | planta, cidade, colisao, assets, figura |
@@ -25,6 +25,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/ceramico.js` | Cerâmico: oficina de cerâmica (torno, forno, vasos, mestre e menino), Dípilo como portão de pátio (`DIPILO`, medidas em `gates.dipylon.court`), casas do 0 A.D. nos lotes recortados (praça das Oficinas e frentes de rua; lotes em `kerameikos_lots` da Planta C v1.4; perto = casa, longe = bloco) | planta, colisao, geometria, assets, figura, npcs, estado |
 | `js/mundo/ceramico-gente.js` | Cerâmico: 3 oficinas do 0 A.D. fora do Dípilo (`OFICINAS`), 6 trabalhadores e 10 passantes que vão e voltam por trechos de estrada (`GENTE`) | planta, colisao, geometria, assets, figura, npcs, estado |
 | `js/mundo/pecas-0ad.js` | 9 peças do 0 A.D. (santuários, armazéns, sítio, curral; D-072): `SITIOS`, `NATIVO`; colisão por posição, modelo perto e bloco simples longe | planta, colisao, geometria, assets, util |
+| `js/mundo/via-panatenaica.js` | Via Panatenaica (D-078): textura procedural de cascalho 256 × 256, cor por vértice (faixa pisada, cascalho renovado, ombros que se fundem ao terreno) e malha própria `via-panatenaica`; só visual, montada por `buildRoads` | util, geometria |
 | `js/mundo/pnyx.js` | Pnyx I: muro de contenção (com a abertura do acesso oriental), bema, banco dos prítanes, pavimento (`PNYX`); o relevo trabalhado fica em `planta.js` (`PNYX_I`, `pnyxMasc`) | planta, colisao, geometria |
 | `js/mundo/pnyx-povo.js` | Pnyx I: multidão instanciada com braços que levantam, 6 oradores que se revezam, 6 prítanes sentados, escriba (`POVO`, `falar`, `levantarMaos`) | pnyx, planta, colisao, figura, npcs |
 | `js/mundo/teatro.js` | Teatro de Dioniso em 415 a.C.: arquibancada de madeira, orquestra, altar, skené, atores, aulo, coro, plateia, escada central (`TEATRO`, `atualizarTeatro`) | planta, colisao, geometria, figura, npcs, assets |
