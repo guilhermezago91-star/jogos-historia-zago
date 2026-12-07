@@ -1,0 +1,133 @@
+{
+ "H01_A_Popular": {
+  "piso": 0.17,
+  "porta_livre": [
+   2.24,
+   2.3
+  ],
+  "portao_muro": [
+   2.1,
+   2.16
+  ],
+  "janelas": [],
+  "beirais": [
+   3.09
+  ],
+  "cumeeira": 3.99
+ },
+ "H02_C_PatioPopular": {
+  "piso": 0.17,
+  "porta_livre": [
+   2.3
+  ],
+  "portao_muro": [
+   2.2,
+   2.26
+  ],
+  "janelas": [
+   [
+    4.2,
+    5.05
+   ]
+  ],
+  "beirais": [
+   3.0,
+   5.99
+  ],
+  "cumeeira": 6.65
+ },
+ "H03_C_Intermediaria": {
+  "piso": 0.17,
+  "porta_livre": [
+   2.3
+  ],
+  "portao_muro": [
+   2.46
+  ],
+  "janelas": [
+   [
+    1.1,
+    1.95
+   ]
+  ],
+  "beirais": [
+   3.06,
+   3.55
+  ],
+  "cumeeira": 4.19
+ },
+ "H04_C_Abastada": {
+  "piso": 0.17,
+  "porta_livre": [
+   2.3,
+   2.42
+  ],
+  "portao_muro": [
+   2.61
+  ],
+  "janelas": [
+   [
+    1.1,
+    1.95
+   ],
+   [
+    2.28,
+    2.71
+   ],
+   [
+    4.2,
+    5.05
+   ]
+  ],
+  "beirais": [
+   2.53,
+   3.24,
+   3.43,
+   6.33
+  ],
+  "cumeeira": 6.85
+ },
+ "H05_B_Artesao": {
+  "piso": 0.17,
+  "porta_livre": [
+   2.3
+  ],
+  "portao_muro": [
+   2.35,
+   2.41
+  ],
+  "janelas": [
+   [
+    1.1,
+    1.95
+   ]
+  ],
+  "beirais": [
+   3.02,
+   3.23
+  ],
+  "cumeeira": 4.01
+ },
+ "H06_A_Comerciante": {
+  "piso": 0.17,
+  "porta_livre": [
+   1.96,
+   2.3
+  ],
+  "portao_muro": [
+   2.51
+  ],
+  "janelas": [
+   [
+    1.1,
+    1.95
+   ]
+  ],
+  "beirais": [
+   3.05,
+   3.06,
+   3.24
+  ],
+  "cumeeira": 3.89
+ }
+}

@@ -4,7 +4,8 @@ import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
 import { carregarPlanta, Hg } from './mundo/planta.js';
-import { construirCidade } from './mundo/cidade.js';
+import { construirCidade, BLOCO_022 } from './mundo/cidade.js';
+import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
 import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
@@ -153,6 +154,7 @@ async function iniciar() {
   construirHermas(scene);
   construirCeramico(scene);
   construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
+  construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022, só com ?quarteirao=novo (aguarda aprovação)
   construirAgora(scene);
   construirRotulos(scene);
   const nikos = criarNikos(scene);
@@ -203,7 +205,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, residencial: RESIDENCIAL_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

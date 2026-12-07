@@ -253,6 +253,10 @@ ACABAMENTOS={
 # Opus: alas com segundo pavimento (tipo, letra, índice da ala) -> altura da parede.
 # H04_C já vinha do Codex; H02_C (popular) e H06_C (loja com moradia em cima) são novas.
 SOBRADOS={(4,'C',2):4.64,(2,'C',0):4.3,(6,'C',0):4.45}
+# Quarteirão 022 (06/12/2026): alturas ajustáveis. Os valores padrão são os de antes (casas, casas-v2 iguais);
+# o gerar_q022.py troca por alturas na escala do Nikos (porta 2,1–2,4; peitoril 1,0–1,3; térreo 3,0–3,4).
+ESCALA={'porta':2.21,'porta_estreita':2.01,'peitoril':1.34,'janela_topo':1.83,'terreo':2.36,'muro_extra':0.0,
+        'peitoril_cima':.55,'janela_cima_topo':1.15,'divisoria':2.2,'vao_divisoria':1.82}
 ALTARES={(4,'A'):(5.3,5.6),(4,'B'):(6.3,5.4),(4,'C'):(5.3,5.6)}
 POCOS={(4,'A'):(4.5,2.8),(4,'B'):(5.3,3.0),(4,'C'):(4.5,2.8)}
 # (placa entre as capas, capas e cumeeira): a placa um tom abaixo dá profundidade sem listras.
@@ -657,29 +661,31 @@ def casa(parent,spec,props):
                 if n==6 and letter=='C' and index==0:
                     vaos=[(L*.26,1.62,.07,2.13,'loja'),(L*.74,1.62,.07,2.13,'loja')]
                 else:
-                    top=min(h-.15,2.21 if width>1.25 else 2.01)
+                    top=min(h-.15,ESCALA['porta'] if width>1.25 else ESCALA['porta_estreita'])
                     vaos=[(center,width,0,top,kind)]
             elif L>2.3 and face in (('R','F') if n!=1 else ('R',)) and not (h>4 and face=='F') and not divisa(a,b):
-                vaos=[(L*.66,.41 if n<4 else .49,1.34,min(h-.13,1.83),'janela')]
+                vaos=[(L*.66,.41 if n<4 else .49,ESCALA['peitoril'],min(h-.13,ESCALA['janela_topo']),'janela')]
             if face==side:
                 vaos_frente=[v for v in vaos if v[4] in ('loja','oficina')]
             if h>4:
                 # Opus: sobrado em duas faixas de parede; janelas de cima livres dos vãos térreos.
-                parede(p,f'{func} · parede {face}',a,b,level,2.36,materiais,rng,vaos,regular=n==4)
-                cima=[(L*.5,.5,.55,1.15,'janela')] if L<2.8 else [(L*.3,.5,.55,1.15,'janela'),(L*.7,.5,.55,1.15,'janela')]
+                parede(p,f'{func} · parede {face}',a,b,level,ESCALA['terreo'],materiais,rng,vaos,regular=n==4)
+                jc=(ESCALA['peitoril_cima'],ESCALA['janela_cima_topo'])
+                cima=[(L*.5,.5,*jc,'janela')] if L<2.8 else [(L*.3,.5,*jc,'janela'),(L*.7,.5,*jc,'janela')]
                 if divisa(a,b): cima=[]   # Interiores 06/12: sem janela em parede geminada (RES-04)
                 if sup is None: sup=colecao('Pavimento superior',col)
-                parede(sup,f'{func} · sobrado {face}',a,b,level+2.36,h-2.36,materiais,rng,cima,soco=0)
+                parede(sup,f'{func} · sobrado {face}',a,b,level+ESCALA['terreo'],h-ESCALA['terreo'],materiais,rng,cima,soco=0)
                 continue
             parede(p,f'{func} · parede {face}',a,b,level,h,materiais,rng,vaos,regular=n==4)
         if cut is not None:
-            parede(p,func+' · divisória',(cut,y+.12),(cut,Y-.12),level+.042,min(h*.81,2.2),
-                   'Reboco bege',rng,[(.51*(Y-y-.24),1.3,0,min(1.82,min(h*.81,2.2)-.12),'aberto')]
+            hd=min(h*.81,ESCALA['divisoria'])
+            parede(p,func+' · divisória',(cut,y+.12),(cut,Y-.12),level+.042,hd,
+                   'Reboco bege',rng,[(.51*(Y-y-.24),1.3,0,min(ESCALA['vao_divisoria'],hd-.12),'aberto')]
                    if Y-y>2.1 else [],esp=.16,soco=.10)
         if h>4:
             # Interiores 06/12: escada interna de madeira até o sobrado; a laje ganha o vão da escada.
             if esc is None: esc=colecao('Escadas',col)
-            piso0,piso1=level+.045,level+2.46
+            piso0,piso1=level+.045,level+ESCALA['terreo']+.10
             i_=.125   # escadas a 1 u da parede do lado alto: patamar livre para sair no sobrado
             if (n,letter)==(4,'C'):
                 # pé da escada dentro do cômodo (antes ficava contra a parede da frente)
@@ -692,7 +698,7 @@ def casa(parent,spec,props):
             laje=Pecas()
             for r0 in [(lx0,ly0,vao[0],ly1),(vao[1],ly0,lx1,ly1),(vao[0],ly0,vao[1],vao[2]),(vao[0],vao[3],vao[1],ly1)]:
                 if r0[2]-r0[0]>.02 and r0[3]-r0[1]>.02:
-                    laje.caixa(r0[0],r0[1],level+2.24,r0[2],r0[3],level+2.46,'Madeira natural')
+                    laje.caixa(r0[0],r0[1],level+ESCALA['terreo']-.12,r0[2],r0[3],level+ESCALA['terreo']+.10,'Madeira natural')
                     NIVEIS['pisos'].append([r0[0],r0[2],r0[1],r0[3],piso1,piso1-.6])
             laje.objeto('Piso do sobrado',sup)
             NIVEIS['altos'].append({'r':[x,X,y,Y],'piso':piso1,'corte':piso1-.6})
@@ -700,7 +706,7 @@ def casa(parent,spec,props):
             vigas=Pecas()
             e=.155
             for a0,b0,a1,b1 in ((x-e,y-e,X+e,y-.10),(X+.10,y-e,X+e,Y+e),(x-e,Y+.10,X+e,Y+e),(x-e,y-e,x-.10,Y+e)):
-                vigas.caixa(a0,b0,level+2.30,a1,b1,level+2.40,'Madeira escurecida')
+                vigas.caixa(a0,b0,level+ESCALA['terreo']-.06,a1,b1,level+ESCALA['terreo']+.04,'Madeira escurecida')
             vigas.objeto(func+' · linha de vigas do sobrado',sup)
         cobertura(r,p,func,(x,y,X,Y),level+h,axis,rise,materiais,rng)
         if index==0 and n==1 and side=='F':
@@ -769,7 +775,7 @@ def casa(parent,spec,props):
         livre_=[c for c in cands if c+gw/2<=ex-.12+1e-6 and not any(o0<c+gw/2-.05 and c-gw/2+.05<o1 for o0,o1 in ocup)]
         if livre_: gate=livre_[0]+w/2
         # Opus: muro da rua mais alto nas casas de mais recursos (privacidade do pátio).
-        front_h={1:1.95,2:2.05,3:2.25,4:2.4,5:2.2,6:2.3,7:1.85}[n]
+        front_h={1:1.95,2:2.05,3:2.25,4:2.4,5:2.2,6:2.3,7:1.85}[n]+ESCALA['muro_extra']
         parede(p,'Fechamento da rua',(-ex+start,-depth+.21),(ex,-depth+.21),.042,front_h,
                acabamento,rng,[(gate-.22-start,gw,0,front_h-.29,
                'aberto' if acesso=='Interior futuro' else 'portao')],esp=.24)

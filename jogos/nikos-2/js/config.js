@@ -11,6 +11,10 @@ export const BLOCOS_PILOTO = ['block_019', 'block_065', 'block_067'];
 // biblioteca nova nos mesmos lotes da Planta C. ?casasv1 volta às casas do Opus e às casas do 0 A.D.
 export const RESID_V2 = RESIDENCIAL && !/casasv1/.test(location.search);   // pilotos residenciais (Cerâmico, Melite, Kydathenaion)
 export const INICIO_PILOTO = (location.search.match(/inicio=(019|065|067)/) || [])[1] || null;   // ?inicio=019|065|067: Nikos começa na rua daquele quarteirão-piloto (D-074)
+// Quarteirão experimental block_022 (06/12/2026, aguarda aprovação): ?quarteirao=novo mostra as casas novas; ?quarteirao=antigo, o bloco simples.
+// Q022_PADRAO diz o que vale sem nada no endereço; fica 'antigo' até o professor aprovar.
+const Q022_PADRAO = 'antigo';
+export const Q022_NOVO = ((location.search.match(/quarteirao=(novo|antigo)/) || [])[1] || Q022_PADRAO) === 'novo';
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)
