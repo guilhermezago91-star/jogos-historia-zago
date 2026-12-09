@@ -272,3 +272,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 - `js/mundo/cidade.js`: `buildRoads` monta a Panatenaica à parte; `buildTerrain` guarda as cores dos vértices (`COR_TERRENO`) e `corTerreno` as interpola para os ombros da via. As outras ruas, o terreno e a Planta C não mudaram.
 - `tests/via-panatenaica.js` (novo): 24 verificações. `docs/img/via-panatenaica/`: capturas antes e depois.
 - Não mudou: traçado, largura, posição, colisões, `jogos/nikos/`, outros jogos, assets.
+
+## Taverna do Cerâmico — 08/12/2026 (D-080)
+
+- A taverna modular ocupa o lote existente no Cerâmico. Nova arquitetura, toldo e mobiliário, com a construção procedural como reserva durante carregamento ou falha do GLB.
+- Continuam disponíveis o cartão de descoberta, as três rodadas de astrágalos e os seis personagens. A cobertura e o pano ficam translúcidos na entrada e as paredes orientam a câmera.

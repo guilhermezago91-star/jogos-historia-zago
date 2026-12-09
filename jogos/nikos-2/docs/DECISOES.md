@@ -637,3 +637,9 @@ O professor autorizou a adaptação do modelo de Hephaistos e a exportação e i
 **Numeração:** a D-077 é a Atena Prómacos (já integrada na paridade); esta é a D-078.
 
 **Pendências:** avaliação visual do professor (capturas em `docs/img/via-panatenaica/`); FPS em notebook escolar e celular (não medidos); ruas secundárias e pedestres seguem lisas (não foram pedidas).
+
+## D-080 — Taverna do Cerâmico montada a partir do kit modular (08/12/2026)
+
+Com autorização do professor, a entrada modular carrega `modelos/ceramico/taverna.glb` no lugar da taverna procedural. A construção anterior permanece como reserva até o carregamento e a validação dos grupos do modelo. A posição (X −131; Z −67), a abertura sul, o acesso, os cinco fregueses, a taverneira, as interações e a partida de astrágalos preservam o fluxo existente. Paredes são registradas na câmera. Tecido e cobertura seguem a transição de opacidade da taverna, com materiais próprios. O GLB embute os utensílios da montagem. Os postes do toldo são visuais para manter livre a rota dos passantes.
+
+O arquivo é a montagem da biblioteca modular validada em Three.js r128. Mantém as lajes da prancha como hipótese visual. O tecido deriva da arte de Wildfire Games para 0 A.D. (CC BY-SA 3.0) e a louça e estante são de vinish.dev (CC BY 4.0), com créditos no Livro. Os demais modelos da biblioteca e a Planta C ficam nas versões existentes.
