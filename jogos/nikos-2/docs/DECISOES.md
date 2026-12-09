@@ -632,3 +632,7 @@ O professor autorizou a adaptação do modelo de Hephaistos e a exportação e i
 - **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
 - **Pendências.** Testar em computador de escola e celular.
 - **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
+
+## D-081 — Acabamento com textura nas casas residenciais (09/12/2026)
+
+O professor comparou a oficina do 0 A.D. com as casas novas, viu o antes e depois (`docs/img/teste-textura/`) e aprovou. O formato das casas não muda; as texturas são desenhadas em canvas e projetadas pela direção de cada face. Pendências: testar em celular e computador de escola; Casa de Nikos, blocos simples e barris da oficina ficam como estão.

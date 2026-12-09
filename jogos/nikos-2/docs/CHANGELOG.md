@@ -279,3 +279,7 @@ Revisão visual da Atena Prómacos (06/12/2026, Codex). No carregamento local em
 ## 07/12/2026 — D-079: peças do campo
 - Mesa, poço, enxada, picareta e alfarrobeiras no sítio a nordeste; três oliveiras na borda do olival.
 - Olival e Academia passam a usar a oliveira do 0 A.D. (`?olival=antigo` volta).
+
+## Acabamento das casas residenciais — 09/12/2026 (D-081)
+
+- Reboco manchado, pedra, telha e madeira nas casas dos quarteirões 019, 065 e 067 (`js/mundo/casas-textura.js`, desenhado na hora, sem imagem nova). `?casaslisas` volta às cores chapadas.
