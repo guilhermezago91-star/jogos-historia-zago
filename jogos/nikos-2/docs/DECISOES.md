@@ -652,3 +652,7 @@ O arquivo é a montagem da biblioteca modular validada em Three.js r128. Mantém
 ## D-081 — Acabamento com textura nas casas residenciais (09/12/2026)
 
 O professor comparou a oficina do 0 A.D. com as casas novas, viu o antes e depois (`docs/img/teste-textura/`) e aprovou. O formato das casas não muda; as texturas são desenhadas em canvas e projetadas pela direção de cada face. Pendências: testar em celular e computador de escola; Casa de Nikos, blocos simples e barris da oficina ficam como estão.
+
+## D-082 — Casas novas com as fotos de parede e telha do 0 A.D. (09/12/2026, branch `nikos-2-casas-como-0ad`)
+
+Pedido do professor: aproximar as casas novas das casas do 0 A.D., porque a diferença entre as duas estava muito grande. Ele viu o antes e depois (`docs/img/teste-textura-0ad/`) e aprovou em 09/12/2026. O formato das casas não muda. Muda só o acabamento da D-081: quando `0ad/casas.glb` termina de carregar, os desenhos em canvas são trocados por recortes das próprias fotos dele (reboco, pedra irregular, cantaria clara, telha e madeira), com repetição espelhada. A cor de cada material das casas vira só um tom leve por cima. **Nenhum arquivo novo:** o `casas.glb` já é usado desde a D-032, é só leitura e tem a mesma licença do 0 A.D. Se ele não carregar, ficam os desenhos da D-081. `?casasdesenho` mostra só os desenhos e `?casaslisas` continua voltando às cores chapadas. Pendências: a telha fica esticada nas beiradas do telhado; muros lisos dos lotes, janelas e quinas de pedra ficam como estão; teste em celular e computador de escola.

@@ -290,3 +290,8 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 ## Acabamento das casas residenciais — 09/12/2026 (D-081)
 
 - Reboco manchado, pedra, telha e madeira nas casas dos quarteirões 019, 065 e 067 (`js/mundo/casas-textura.js`, desenhado na hora, sem imagem nova). `?casaslisas` volta às cores chapadas.
+
+## Casas novas com as fotos do 0 A.D. — 09/12/2026 (D-082)
+
+- As casas dos quarteirões 019, 065 e 067 usam recortes das fotos de parede, pedra, telha e madeira do `0ad/casas.glb` (`js/mundo/casas-textura.js`), sem arquivo novo. `?casasdesenho` volta aos desenhos da D-081.
+- Antes e depois em `docs/img/teste-textura-0ad/`.

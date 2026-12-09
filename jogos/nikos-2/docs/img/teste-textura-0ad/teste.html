@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Teste: casas com as fotos do 0 A.D.</title>
+<style>body{margin:0;background:#fff;font:bold 22px sans-serif;width:1500px}div{display:inline-block;position:relative}span{position:absolute;left:12px;top:8px;color:#222;background:#fffc;padding:2px 6px}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script></head><body>
+<script type="module">
+// Peça de teste, não usada pelo jogo. Mesma luz para as três: casa do 0 A.D., casa nova como está (D-081) e casa nova com as fotos do 0 A.D.
+import { texturizarCasa, vestir0AD } from '../../../js/mundo/casas-textura.js';
+import { corrigirMateriais } from '../../../js/motor/assets.js';
+const q = new URLSearchParams(location.search), casa = q.get('casa') || 'H03_A_Intermediaria', W = 500, H = 470;
+const ld = new THREE.GLTFLoader(), carregar = u => new Promise((r, e) => ld.load(u, r, undefined, e));
+function foto(obj, rotulo) {
+  const cena = new THREE.Scene(); cena.background = new THREE.Color(0xbdd8ee); cena.add(obj);
+  const caixa = new THREE.Box3().setFromObject(obj), c = caixa.getCenter(new THREE.Vector3()), r = caixa.getSize(new THREE.Vector3()).length();
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: 0xe6c993 }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = caixa.min.y - .02; cena.add(chao);
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x9a7c55, .75));
+  const sol = new THREE.DirectionalLight(0xfff0d8, .55); sol.position.set(6, 10, 8); cena.add(sol);
+  const cam = new THREE.PerspectiveCamera(38, W / H, .1, 500);
+  cam.position.set(c.x + r * .62, c.y + r * .45, c.z + r * .95); cam.lookAt(c);
+  const rd = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); rd.setSize(W, H); rd.render(cena, cam);
+  const d = document.createElement('div'); d.appendChild(rd.domElement); d.insertAdjacentHTML('beforeend', '<span>' + rotulo + '</span>'); document.body.appendChild(d);
+}
+const [nova, zad] = await Promise.all([carregar('../../../modelos/residencial/casas-v2/' + casa + '.glb'), carregar('../../../../nikos/modelos/0ad/casas.glb')]);
+const ref = zad.scene.getObjectByName(q.get('ref') || 'houseA').clone(true); ref.position.set(0, 0, 0); corrigirMateriais(ref);
+const s = new THREE.Box3().setFromObject(nova.scene).getSize(new THREE.Vector3()), s0 = new THREE.Box3().setFromObject(ref).getSize(new THREE.Vector3());
+foto(ref, 'CASA DO 0 A.D.');
+const a = nova.scene.clone(true); corrigirMateriais(a); texturizarCasa(a); foto(a, 'CASA NOVA HOJE');
+await vestir0AD(zad);
+const b = nova.scene.clone(true); corrigirMateriais(b); texturizarCasa(b); foto(b, 'CASA NOVA COM AS FOTOS DO 0 A.D.');
+if (q.has('prancha')) {   // junta as três numa imagem só
+  const cs = [...document.querySelectorAll('canvas')], o = document.createElement('canvas'); o.width = W * cs.length; o.height = H;
+  const g = o.getContext('2d'); g.font = 'bold 20px sans-serif';
+  cs.forEach((c, i) => { g.drawImage(c, i * W, 0); const t = c.parentNode.querySelector('span').textContent; g.fillStyle = '#fffc'; g.fillRect(i * W + 8, 6, g.measureText(t).width + 12, 28); g.fillStyle = '#222'; g.fillText(t, i * W + 14, 28); });
+  document.body.innerHTML = ''; document.body.appendChild(o); window.__png = o.toDataURL('image/jpeg', .9);
+}
+document.title = 'pronto ' + s.x.toFixed(1) + 'x' + s.z.toFixed(1) + ' / 0ad ' + s0.x.toFixed(1) + 'x' + s0.z.toFixed(1);
+</script></body></html>
