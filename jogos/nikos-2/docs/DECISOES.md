@@ -643,3 +643,12 @@ O professor autorizou a adaptação do modelo de Hephaistos e a exportação e i
 Com autorização do professor, a entrada modular carrega `modelos/ceramico/taverna.glb` no lugar da taverna procedural. A construção anterior permanece como reserva até o carregamento e a validação dos grupos do modelo. A posição (X −131; Z −67), a abertura sul, o acesso, os cinco fregueses, a taverneira, as interações e a partida de astrágalos preservam o fluxo existente. Paredes são registradas na câmera. Tecido e cobertura seguem a transição de opacidade da taverna, com materiais próprios. O GLB embute os utensílios da montagem. Os postes do toldo são visuais para manter livre a rota dos passantes.
 
 O arquivo é a montagem da biblioteca modular validada em Three.js r128. Mantém as lajes da prancha como hipótese visual. O tecido deriva da arte de Wildfire Games para 0 A.D. (CC BY-SA 3.0) e a louça e estante são de vinish.dev (CC BY 4.0), com créditos no Livro. Os demais modelos da biblioteca e a Planta C ficam nas versões existentes.
+- **Decisão.** Entram 6 peças convertidas do 0 A.D. (CC BY-SA 3.0, crédito já no Livro): mesa, poço, enxada, picareta, alfarrobeira e oliveira, em `modelos/0ad/` (mesma exceção da D-064).
+- **Onde.** Sítio a nordeste, fora da muralha (mesa, ferramentas junto dela, poço, duas alfarrobeiras) e borda oeste do olival (três oliveiras). Código: `campo()` em `js/mundo/novos-assets.js`. Escala 0,4.
+- **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
+- **Pendências.** Testar em computador de escola e celular.
+- **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
+
+## D-081 — Acabamento com textura nas casas residenciais (09/12/2026)
+
+O professor comparou a oficina do 0 A.D. com as casas novas, viu o antes e depois (`docs/img/teste-textura/`) e aprovou. O formato das casas não muda; as texturas são desenhadas em canvas e projetadas pela direção de cada face. Pendências: testar em celular e computador de escola; Casa de Nikos, blocos simples e barris da oficina ficam como estão.

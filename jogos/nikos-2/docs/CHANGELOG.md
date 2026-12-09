@@ -277,3 +277,16 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - A taverna modular ocupa o lote existente no Cerâmico. Nova arquitetura, toldo e mobiliário, com a construção procedural como reserva durante carregamento ou falha do GLB.
 - Continuam disponíveis o cartão de descoberta, as três rodadas de astrágalos e os seis personagens. A cobertura e o pano ficam translúcidos na entrada e as paredes orientam a câmera.
+- 26 modelos novos integrados (19 objetos, 3 soldados com esqueleto, 4 animais com esqueleto); 4 não usados (ver D-078 e a coluna dórica, repetiria colunas dos prédios). Cópias otimizadas em `modelos/jogo/` (de ~60 mil para 3 a 9 mil triângulos cada; texturas até 1024 px).
+- Novos: `js/motor/novos-modelos.js` (carregador, ajuste de materiais, animações), `js/mundo/vivos-novos.js` (animais e soldados: pasto, passeio curto, patrulha, parar com Nikos perto), `js/mundo/novos-assets.js` (implantações), `tests/novos-assets.js` (20 verificações), `ferramentas/preparar_assets_novos.py`.
+- Editados: `js/main.js` (chamada e atualização), `js/mundo/acropole-vida.js` (ovelha nova no lugar da do 0 A.D. e uma novilha no Grande Altar), `js/ui/livro.js` (créditos).
+- Onde entraram: barraca de vasos do mercado (troca dos 5 vasos pintados provisórios), taverna, três oficinas do Cerâmico, 4 santuários de rua (altar de mármore e braseiro), estelas funerárias no cemitério, lira e aulo no Odeão, escudos no Strategeion, tear ao lado de uma oficina, hoplitas no Dípilo, arqueiros na ágora, estratego na Pnyx, touro no santuário de Dioniso, ovelhas/cordeiros/vacas/boi no campo e no Grande Altar.
+- Testes: ver `TESTES.md`. Sem push.
+
+## 07/12/2026 — D-079: peças do campo
+- Mesa, poço, enxada, picareta e alfarrobeiras no sítio a nordeste; três oliveiras na borda do olival.
+- Olival e Academia passam a usar a oliveira do 0 A.D. (`?olival=antigo` volta).
+
+## Acabamento das casas residenciais — 09/12/2026 (D-081)
+
+- Reboco manchado, pedra, telha e madeira nas casas dos quarteirões 019, 065 e 067 (`js/mundo/casas-textura.js`, desenhado na hora, sem imagem nova). `?casaslisas` volta às cores chapadas.

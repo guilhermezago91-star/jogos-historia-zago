@@ -11,6 +11,7 @@ import { reconstruirBlocosPiloto } from './cidade.js';
 import { Batch } from './geometria.js';
 import { RESIDENCIAL, BLOCOS_PILOTO, MOV, RESID_V2 } from '../config.js';
 import { P } from '../estado.js';
+import { texturizarCasa } from './casas-textura.js';
 
 const BASE = 'modelos/residencial/', DADOS = 'data/residencial/';
 // Interiores 06/12/2026: casas revisadas (casas-v2/: portas abertas de 1,25 u ou mais, cômodos, escadas e sobrados percorríveis,
@@ -61,7 +62,7 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
     const grupo = new THREE.Group(); grupo.name = 'residencial-' + id; scene.add(grupo); info.grupo = grupo;
 
     // implantação do piloto: fundações, muros, pátios, degraus, terraços (coordenadas do mundo)
-    const impl = glbImpl[id].scene.clone(true); corrigirMateriais(impl); grupo.add(impl);   // RES-05: sem isto as cores da implantação ficavam lineares (fundação quase preta)
+    const impl = glbImpl[id].scene.clone(true); corrigirMateriais(impl); texturizarCasa(impl); grupo.add(impl);   // RES-05: sem isto as cores da implantação ficavam lineares (fundação quase preta)
     const folhas = [];
     impl.traverse(o => { if (o.name && /folha/.test(o.name)) folhas.push(o); });
     const ci = colisoes.implantacao[id];
@@ -94,7 +95,7 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
     // casas
     pil.casas.forEach((cs, i) => {
       const g = glbCasas[cs.glb].scene.clone(true), dono = id + ':' + i;
-      g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.name = cs.glb; corrigirMateriais(g); grupo.add(g);
+      g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.name = cs.glb; corrigirMateriais(g); texturizarCasa(g); grupo.add(g);
       const no = ini => g.children.find(n => n.name.startsWith(ini));
       const paredes = no('Alvenaria'), telhado = no('Cobert'), vida = no('Vida'), sup = no('Pavimento'), escadas = no('Escadas');
       for (const o of [paredes, telhado, sup]) if (o) o.traverse(m => { if (m.isMesh) { m.userData.residencial = true; OCLUSORES.push(m); } });
