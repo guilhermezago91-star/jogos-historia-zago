@@ -1,0 +1,31 @@
+{
+ "revisao": "128",
+ "tempo_carga_ms": 67,
+ "triangulos": 7690,
+ "malhas": 93,
+ "semNormal": 0,
+ "materiais": 26,
+ "texturas": 3,
+ "texturasOk": 3,
+ "grupos": {
+  "corpo": 43,
+  "cobertura": 7,
+  "equipamentos": 28,
+  "utensilios": 15
+ },
+ "extensao": [
+  13.169,
+  4.782,
+  9.4
+ ],
+ "y_min": 0,
+ "erro_webgl": 0,
+ "estreito": {
+  "largura": 480,
+  "altura": 800,
+  "erro_webgl": 0
+ },
+ "grupos_completos": true,
+ "erros_console": [],
+ "aprovado": true
+}
