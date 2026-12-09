@@ -1,11 +1,12 @@
 # Estalagem (pandokeion) do Nikos 2.0 - Atenas, c. 415 a.C.
 # Segue a prancha "Estalagem Grega: Reconstrucao e Planta" (24 x 16 u, patio,
 # quartos em dois pavimentos com galeria, refeitorio com cozinha, estabulo e
-# depositos). Reaproveita as pecas da taverna e da padaria e do kit; fabrica so
+# depositos). Reaproveita as pecas da taverna, da padaria, do kit e a oliveira
+# aprovada do Nikos 2.0 (0 A.D., D-079); fabrica so
 # o que falta no inventario (camas, baus, galeria de madeira com guarda-corpo,
 # escada de madeira, baias, cocho, feno e bancos de tabua).
 #
-#   blender -b --python montar_hospedaria.py -- <raiz do repositorio> <raiz do kit>
+#   blender -b --python montar_hospedaria.py -- <raiz do repositorio> <raiz do kit> [oliveira.glb]
 # Saidas: modelos/hospedaria/hospedaria.glb, fonte/Hospedaria.blend, fonte/medidas.json
 #
 # Eixos do Blender: X leste, Y norte, Z alto. Fachada com o portao para -Y.
@@ -16,6 +17,9 @@ from mathutils import Vector, Matrix
 argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 REPO = argv[0] if argv else 'C:/Users/guilh/Documents/GitHub/wt-nikos-padaria'
 KIT = argv[1] if len(argv) > 1 else 'C:/Users/guilh/Documents/GitHub/GREEK-ARCHITECTURE-MODULAR-KIT'
+# Oliveira aprovada do Nikos 2.0 (0 A.D., D-079), em modelos/0ad/. Enquanto a branch dela não entra na
+# paridade, o caminho pode ser passado como terceiro argumento.
+OLIVEIRA = argv[2] if len(argv) > 2 else os.path.join(REPO, 'jogos', 'nikos-2', 'modelos', '0ad', 'flora-trees-olive.glb')
 N2 = os.path.join(REPO, 'jogos', 'nikos-2')
 N1 = os.path.join(REPO, 'jogos', 'nikos')
 SAIDA = os.path.join(N2, 'modelos', 'hospedaria')
@@ -89,7 +93,7 @@ F = {
     'banco_pedra': fonte_unica(os.path.join(N1, 'modelos', 'lowpoly', 'marble_bench.glb')),
     'saco': fonte_unica(os.path.join(KIT, 'workshops', 'saco.glb')),
     'cesto': fonte_unica(os.path.join(KIT, 'commercial', 'cesto.glb')),
-    'oliveira': fonte_unica(os.path.join(N1, 'modelos', 'gregos', 'olive-grove-set.glb'), 'OliveTree_A'),
+    'oliveira': fonte_unica(OLIVEIRA),
 }
 
 def copiar(fonte, nome, grupo, loc=(0, 0, 0), rz=0.0, esc=(1, 1, 1), base=True, malha_propria=False):
@@ -633,7 +637,7 @@ malha('Estábulo · montes de feno', 'utensilios', bm, [M['feno']], (0, 0, PISO)
 col_circ('terreo', 'feno', 7.0, 3.1, 0.6)
 
 # ================================================================ 7. OLIVEIRA DO PÁTIO
-ol = copiar(F['oliveira'], 'Oliveira do pátio', 'vegetacao', (0, 0, 0), 0.4, esc=(0.29, 0.29, 0.29))
+ol = copiar(F['oliveira'], 'Oliveira do pátio', 'vegetacao', (0, 0, 0), 0.4, esc=(0.33, 0.33, 0.33))
 assentar(ol, -2.6, -1.2, PISO)
 col_circ('terreo', 'tronco da oliveira', -2.6, -1.2, 0.35)
 

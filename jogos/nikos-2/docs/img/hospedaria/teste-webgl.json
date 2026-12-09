@@ -1,12 +1,12 @@
 {
  "revisao": "128",
- "tempo_carga_ms": 114,
- "triangulos": 23426,
- "malhas": 323,
+ "tempo_carga_ms": 127,
+ "triangulos": 19547,
+ "malhas": 321,
  "semNormal": 0,
- "materiais": 47,
- "texturas": 5,
- "texturasOk": 5,
+ "materiais": 45,
+ "texturas": 6,
+ "texturasOk": 6,
  "grupos": {
   "corpo": 207,
   "pavimento_superior": 22,
@@ -14,7 +14,7 @@
   "equipamentos": 14,
   "moveis": 17,
   "utensilios": 38,
-  "vegetacao": 3
+  "vegetacao": 1
  },
  "extensao": [
   24.6,
