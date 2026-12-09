@@ -1,0 +1,34 @@
+{
+ "revisao": "128",
+ "tempo_carga_ms": 114,
+ "triangulos": 23426,
+ "malhas": 323,
+ "semNormal": 0,
+ "materiais": 47,
+ "texturas": 5,
+ "texturasOk": 5,
+ "grupos": {
+  "corpo": 207,
+  "pavimento_superior": 22,
+  "cobertura": 22,
+  "equipamentos": 14,
+  "moveis": 17,
+  "utensilios": 38,
+  "vegetacao": 3
+ },
+ "extensao": [
+  24.6,
+  6.86,
+  18.153
+ ],
+ "y_min": 0,
+ "erro_webgl": 0,
+ "estreito": {
+  "largura": 480,
+  "altura": 800,
+  "erro_webgl": 0
+ },
+ "grupos_completos": true,
+ "erros_console": [],
+ "aprovado": true
+}

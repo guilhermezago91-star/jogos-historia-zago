@@ -1,0 +1,326 @@
+{
+ "raio": 0.55,
+ "malha": 0.05,
+ "terreo": {
+  "quarto_norte_2": {
+   "alcancado": true,
+   "ponto": [
+    -3.5,
+    5.0
+   ],
+   "comprimento": 20.63,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_3": {
+   "alcancado": true,
+   "ponto": [
+    -0.5,
+    5.0
+   ],
+   "comprimento": 20.63,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_4": {
+   "alcancado": true,
+   "ponto": [
+    2.5,
+    5.0
+   ],
+   "comprimento": 20.67,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_1": {
+   "alcancado": true,
+   "ponto": [
+    -6.475,
+    5.0
+   ],
+   "comprimento": 22.28,
+   "folga_minima": 0.55
+  },
+  "quarto_oeste_1": {
+   "alcancado": true,
+   "ponto": [
+    -9.6,
+    -0.45
+   ],
+   "comprimento": 20.45,
+   "folga_minima": 0.55
+  },
+  "quarto_oeste_2": {
+   "alcancado": true,
+   "ponto": [
+    -9.6,
+    2.5
+   ],
+   "comprimento": 21.6,
+   "folga_minima": 0.55
+  },
+  "patio_centro": {
+   "alcancado": true,
+   "ponto": [
+    -0.6,
+    -3.0
+   ],
+   "comprimento": 10.06,
+   "folga_minima": 0.55
+  },
+  "refeitorio": {
+   "alcancado": true,
+   "ponto": [
+    -6.2,
+    -4.3
+   ],
+   "comprimento": 16.29,
+   "folga_minima": 0.55
+  },
+  "cozinha_forno": {
+   "alcancado": true,
+   "ponto": [
+    -10.45,
+    -4.85
+   ],
+   "comprimento": 20.81,
+   "folga_minima": 0.55
+  },
+  "estabulo": {
+   "alcancado": true,
+   "ponto": [
+    7.4,
+    0.0
+   ],
+   "comprimento": 20.29,
+   "folga_minima": 0.55
+  },
+  "baia_sul": {
+   "alcancado": true,
+   "ponto": [
+    9.4,
+    -2.65
+   ],
+   "comprimento": 24.34,
+   "folga_minima": 0.55
+  },
+  "baia_norte": {
+   "alcancado": true,
+   "ponto": [
+    9.4,
+    2.65
+   ],
+   "comprimento": 22.89,
+   "folga_minima": 0.55
+  },
+  "deposito_bagagens": {
+   "alcancado": true,
+   "ponto": [
+    8.5,
+    -5.9
+   ],
+   "comprimento": 11.87,
+   "folga_minima": 0.55
+  },
+  "vestibulo_do_armazem": {
+   "alcancado": true,
+   "ponto": [
+    4.9,
+    5.4
+   ],
+   "comprimento": 21.65,
+   "folga_minima": 0.55
+  },
+  "armazem": {
+   "alcancado": true,
+   "ponto": [
+    8.0,
+    5.8
+   ],
+   "comprimento": 25.77,
+   "folga_minima": 0.55
+  },
+  "deposito_noroeste": {
+   "alcancado": true,
+   "ponto": [
+    -9.85,
+    5.6
+   ],
+   "comprimento": 26.14,
+   "folga_minima": 0.55
+  },
+  "pe_da_escada": {
+   "alcancado": true,
+   "ponto": [
+    4.65,
+    -4.41
+   ],
+   "comprimento": 9.14,
+   "folga_minima": 0.55
+  },
+  "poco": {
+   "alcancado": true,
+   "ponto": [
+    1.6,
+    -3.8
+   ],
+   "comprimento": 9.51,
+   "folga_minima": 0.55
+  },
+  "galeria_oeste": {
+   "alcancado": true,
+   "ponto": [
+    -7.0,
+    0.5
+   ],
+   "comprimento": 18.05,
+   "folga_minima": 0.55
+  }
+ },
+ "superior": {
+  "quarto_norte_2": {
+   "alcancado": true,
+   "ponto": [
+    -3.5,
+    5.0
+   ],
+   "comprimento": 11.88,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_3": {
+   "alcancado": true,
+   "ponto": [
+    -0.5,
+    5.0
+   ],
+   "comprimento": 8.79,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_4": {
+   "alcancado": true,
+   "ponto": [
+    2.5,
+    5.0
+   ],
+   "comprimento": 5.75,
+   "folga_minima": 0.55
+  },
+  "quarto_norte_1": {
+   "alcancado": true,
+   "ponto": [
+    -6.475,
+    5.0
+   ],
+   "comprimento": 14.85,
+   "folga_minima": 0.55
+  },
+  "quarto_oeste_1": {
+   "alcancado": true,
+   "ponto": [
+    -9.6,
+    -0.45
+   ],
+   "comprimento": 18.84,
+   "folga_minima": 0.55
+  },
+  "quarto_oeste_2": {
+   "alcancado": true,
+   "ponto": [
+    -9.6,
+    2.5
+   ],
+   "comprimento": 16.95,
+   "folga_minima": 0.55
+  },
+  "quarto_canto_leste": {
+   "alcancado": true,
+   "ponto": [
+    4.9,
+    4.9
+   ],
+   "comprimento": 4.49,
+   "folga_minima": 0.55
+  },
+  "quarto_canto_oeste": {
+   "alcancado": true,
+   "ponto": [
+    -9.85,
+    5.3
+   ],
+   "comprimento": 17.66,
+   "folga_minima": 0.55
+  },
+  "galeria_norte": {
+   "alcancado": true,
+   "ponto": [
+    -1.5,
+    3.0
+   ],
+   "comprimento": 7.9,
+   "folga_minima": 0.55
+  },
+  "galeria_oeste": {
+   "alcancado": true,
+   "ponto": [
+    -7.0,
+    -0.8
+   ],
+   "comprimento": 16.78,
+   "folga_minima": 0.55
+  }
+ },
+ "bloqueios_no_centro_dos_obstaculos": {
+  "terreo: externa sul": true,
+  "terreo: externa norte": true,
+  "terreo: externa oeste": true,
+  "terreo: externa leste": true,
+  "terreo: Bloco norte · parede do pátio": true,
+  "terreo: Bloco norte · divisória 1": true,
+  "terreo: Bloco norte · divisória 2": true,
+  "terreo: Bloco norte · divisória 3": true,
+  "terreo: Bloco norte · divisória 4": true,
+  "terreo: Bloco oeste · parede do pátio": true,
+  "terreo: Bloco oeste · divisória": true,
+  "terreo: Bloco oeste · divisória do depósito": true,
+  "terreo: Refeitório · parede norte": true,
+  "terreo: Refeitório · parede do pátio": true,
+  "terreo: Ala leste · parede do depósito": true,
+  "terreo: Ala leste · parede do estábulo": true,
+  "terreo: Ala leste · parede do armazém": true,
+  "terreo: Estábulo · parede sul": true,
+  "terreo: Estábulo · parede norte": true,
+  "terreo: escada": true,
+  "terreo: forno da cozinha": true,
+  "terreo: poço": true,
+  "terreo: baia": true,
+  "terreo: cocho": true,
+  "terreo: bebedouro": true,
+  "terreo: cama": true,
+  "terreo: baú": true,
+  "terreo: mesa do refeitório": true,
+  "terreo: banco": true,
+  "terreo: prateleira": true,
+  "terreo: mesa do pátio": true,
+  "terreo: banco do pátio": true,
+  "terreo: banco da fachada": true,
+  "terreo: jarro": true,
+  "terreo: sacos": true,
+  "terreo: cesto": true,
+  "terreo: feno": true,
+  "terreo: tronco da oliveira": true,
+  "superior: guarda norte": true,
+  "superior: guarda oeste": true,
+  "superior: guarda sul da galeria oeste": true,
+  "superior: guarda do patamar": true,
+  "superior: guarda leste do patamar": true,
+  "superior: parede do estábulo (beiral)": true,
+  "superior: parede norte do pátio": true,
+  "superior: parede oeste do pátio": true,
+  "superior: externa norte": true,
+  "superior: externa oeste": true,
+  "superior: leste da ala norte": true,
+  "superior: divisória norte": true,
+  "superior: divisória oeste": true,
+  "superior: divisória do canto": true,
+  "superior: cama": true,
+  "superior: baú": true
+ },
+ "aprovado": true
+}
