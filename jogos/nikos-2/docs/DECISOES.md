@@ -660,3 +660,22 @@ Pedido do professor: aproximar as casas novas das casas do 0 A.D., porque a dife
 ## D-084 — Retirada dos barris do mercado da Ágora (09/12/2026)
 
 Pedido do professor. O mercado do 0 A.D. agrupa barris, vasos, caixotes e barracas numa malha do nó `market` de `agora0ad.glb`. A montagem no Nikos 2.0 deixa de desenhar os 448 triângulos dos 13 barris. Os demais triângulos e a colocação do mercado são preservados. O arquivo compartilhado é mantido como fonte de leitura, inclusive pelas estoas.
+
+## D-079 — Peças do 0 A.D. no campo (07/12/2026) — olival aprovado em 07/12 e peças do campo em 10/12
+
+- **Decisão.** Entram 6 peças convertidas do 0 A.D. (CC BY-SA 3.0, crédito já no Livro): mesa, poço, enxada, picareta, alfarrobeira e oliveira, em `modelos/0ad/` (mesma exceção da D-064).
+- **Onde.** Sítio a nordeste, fora da muralha (mesa, ferramentas junto dela, poço, duas alfarrobeiras) e borda oeste do olival (três oliveiras). Código: `campo()` em `js/mundo/novos-assets.js`. Escala 0,4.
+- **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
+- **Pendências.** Testar em computador de escola e celular.
+- **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
+
+## D-085 — Modelos novos: objetos, pessoas e animais (10/12/2026)
+
+- **Decisão.** Entram no jogo 26 dos 29 modelos 3D que o professor colocou em `modelos/objetos/`, `pessoas/` e `animais/` (originais intactos). Cópias leves para o jogo ficam em `modelos/jogo/` (exceção à regra 2 do `CLAUDE.md`, como D-064 e D-074), geradas com Blender 4.5 na branch `nikos-2-novos-assets-objetos-pessoas-animais`. Aprovação visual do professor em 10/12/2026. A Via Panatenaica mantém D-078.
+- **Licença não comercial aprovada.** `ancient_greek_vase.glb` (baemar06, **CC BY-NC-SA 4.0**) entra por autorização do professor (07/12/2026), como a Atena Varvakeion; crédito no Livro. O professor confirmou (07/12/2026) que o jogo nunca será comercial: sem pendência. A licença exige crédito e compartilhamento pela mesma licença (o crédito está no Livro).
+- **Não entraram.** `Barrel.glb` (barril de aduelas: anacrônico para Atenas de 415 a.C., que usava pítoi e ânforas; sem licença registrada); `FireTorch01_Art.glb` (2 triângulos, um cartão plano; sem licença registrada).
+- **Licenças.** Todos os demais são CC BY 4.0 (vinish.dev, Davide Specchi, dimitryzub, WoodwindsRock, Albert Gregl) ou CC0 (Cleveland Museum of Art, MKG Hamburg). Créditos no Livro dos Deuses (`js/ui/livro.js`) e nos metadados dos GLBs originais.
+- **Regras de implantação.** Nada sobre via, muralha, relevo ou missão; objetos soltos a 1,5 u ou mais das vias; seres vivos só em chão livre, sem colisor fantasma, longe de Nikos nem desenhados; quem anda para quando Nikos chega a menos de 3 u. Troca de objeto provisório só depois de o modelo novo carregar.
+- **Materiais.** O jogo não tem mapa de reflexos; metalicidade limitada a 0,3 e rugosidade mínima 0,45 (senão o metal sai preto). Verniz (clearcoat) removido dos animais.
+- **Pendências.** Definir o local definitivo do tear (hoje ao ar livre, ao lado de uma oficina do Cerâmico; os teares de Nikos não foram trocados: estão ligados à mãe tecendo e a um cartão da missão).
+- A taverna modular da D-080 já contém utensílios. O mobiliário da branch de origem é adicionado apenas se a construção retornar à reserva procedural.

@@ -15,6 +15,7 @@ import { fundirMalhas, colocarPeca } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
+import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
 
 const MADEIRA = 0x6b4f30, BRONZE_C = 0x7a5a2a, PEDRA = 0xd8cfb8, MARMORE = 0xece4d0;
@@ -181,7 +182,11 @@ function sacrificio(scene, Y) {
     f.tarefa = () => { f.arms[1].rotation.x = -2.9; }; f.g.scale.setScalar(.9);
   });
   const pastor = pessoa({ tunic: 0x8a7a62, short: true, beard: true }, x + 7.6, z + 2.6, [x, z], f => { f.tarefa = () => { f.arms[0].rotation.x = -.6; }; });
-  colocarPeca('0ad/sheep.glb', null, scene, { x: x + 6.9, y: groundY(x + 6.9, z + 2), z: z + 2, s: .55, rot: -Math.PI / 2 });   // a ovelha, sem colisor
+  // a ovelha do sacrifício (modelo novo, D-085; o sheep.glb do 0 A.D. só entra se o novo não carregar) e a novilha da Panateneias, sem colisor
+  criarVivoNoMundo(scene, 'sheep', x + 6.9, z + 2, { s: .9, olhar: [x, z], tag: 'ovelha-altar' }).then(v => {
+    if (!v) colocarPeca('0ad/sheep.glb', null, scene, { x: x + 6.9, y: groundY(x + 6.9, z + 2), z: z + 2, s: .55, rot: -Math.PI / 2 });
+  });
+  criarVivoNoMundo(scene, 'dairy-cow', x + 7.4, z - 3.6, { s: .85, olhar: [x, z], pasto: true, tag: 'novilha-altar' });
   pessoa({ tunic: 0xe4dac4, himation: 0x985c44, beard: true }, x + 9.4, z - 1.2, [x, z], f => { f.raiseT = 1; });   // fiéis rezam de braços erguidos
   pessoa({ dress: true, tunic: 0x58627a, veil: 0xcfc0a0 }, x + 9.8, z + .4, [x, z], f => { f.raiseT = 1; });
   VIDA_ACRO.pastor = pastor;

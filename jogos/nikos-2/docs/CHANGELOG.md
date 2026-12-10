@@ -299,3 +299,9 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 ## Mercado da Ágora — 09/12/2026 (D-084)
 
 Retirados 13 barris de madeira das barracas do mercado da Ágora. Vasos, caixotes, mercadorias e toldos conservam suas malhas.
+
+## 10/12/2026 — D-085 e D-079 · Objetos, pessoas, animais e campo
+
+- D-085: 26 GLBs leves no catálogo, com cerâmica no mercado e nas oficinas, altares e braseiros nos santuários, estelas, instrumentos no Odeão, escudos, tear, soldados e animais. A taverna modular mantém os utensílios próprios. Os acessórios da branch de origem são usados pela construção de reserva.
+- D-079: mesa, poço, enxada, picareta e alfarrobeiras no sítio a nordeste, mais três oliveiras na borda oeste do olival. O olival e a Academia passam a usar a oliveira do 0 A.D. A opção `?olival=antigo` ativa as oliveiras antigas nos bosques.
+- Créditos acrescentados no Livro dos Deuses. As capturas de referência são da branch de origem.

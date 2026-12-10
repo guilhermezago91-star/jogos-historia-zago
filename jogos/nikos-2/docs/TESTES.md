@@ -708,3 +708,22 @@ Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40
 ## D-084 — Mercado da Ágora sem barris (09/12/2026)
 
 Three.js r128 no Edge headless. Comparação antes/depois da cena do jogo confirma a exclusão de 448 triângulos de 13 barris. A comparação confirmou os demais triângulos, atributos da malha, colisor, posição, acesso e cinco vasos expostos. Fumaça em `tests/fumaca.js`: **259/259**, incluindo compras na Ágora.
+
+## 10/12/2026 — Etapa 2 · D-085 e D-079 sobre a paridade 7d6eb9d
+
+Em Chrome de computador (1366 × 768, Three.js r128, WebGL por software), sete suítes de paridade somaram 451/451, como na Etapa 0. A suíte dos novos modelos acrescentou 20/20.
+
+| Suíte | Etapa 0 | Etapa 2 |
+|---|---:|---:|
+| fumaca | 259/259 | 259/259 |
+| acropole-teatro | 40/40 | 40/40 |
+| academia-sagrado | 20/20 | 20/20 |
+| pecas-0ad | 28/28 | 28/28 |
+| residencial | 28/28 | 28/28 |
+| residencial-interiores | 52/52 | 52/52 |
+| via-panatenaica | 24/24 | 24/24 |
+| novos-assets | Ausente na base | 20/20 |
+
+A primeira rodada identificou que os altares bloqueavam os pontos de chegada dos quatro santuários, com um braseiro também na passagem. Após o ajuste, a reexecução de pecas-0ad e novos-assets confirmou quatro acessos livres, quatro altares e quatro braseiros carregados. Via Panatenaica foi executada após o ajuste. As demais suítes passaram antes desse ajuste localizado.
+
+Inspeção no jogo: nove peças do campo carregadas fora das vias, bases conferidas, pontos caminháveis em volta da mesa e do poço e colisão no centro de ambos. O Livro mostrou os créditos dos dois lotes. A taverna modular abriu sem acessórios duplicados. Com HTTP 503 simulado, a reserva carregou os seis acessórios. A opção `?olival=antigo` carregou o modelo anterior. O Chrome registrou avisos gráficos e houve rodadas interrompidas por tempo de carregamento, repetidas com sucesso para as suítes afetadas. Celular e desempenho em notebook escolar seguem pendentes.

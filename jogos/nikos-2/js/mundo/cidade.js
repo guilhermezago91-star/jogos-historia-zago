@@ -1,11 +1,11 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, OLIVAL_NOVO } from '../config.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
-import { colocarPeca } from '../motor/assets.js';
+import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { construirFloraCorredor } from './flora-corredor.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 import { construirViaPanatenaica } from './via-panatenaica.js';
@@ -284,6 +284,15 @@ function nearFootprint(x, z, pad) {
   for (const id in STRUCT) { const s = STRUCT[id]; if (Math.abs(x - s.x) < s.w / 2 + pad && Math.abs(z - s.z) < s.d / 2 + pad) return true; }
   return false;
 }
+// olival (D-079; ?olival=antigo desliga): mesmas posições, oliveira do 0 A.D.; as antigas só saem depois que o modelo carrega
+function olivalNovo(scene, locais, antigas) {
+  carregarGLBLocal('modelos/0ad/flora-trees-olive.glb').then(gl => {
+    gl.scene.name = 'olival-0ad';
+    const kit = criarKit(gl, 'olival-0ad');
+    instanciarKit(kit, locais.map(([x, z, s]) => { const e = s * .33; return matriz(x, Hg(x, z), z, hash2(x, z) * Math.PI * 2, e, e, e); }), scene);
+    antigas.forEach(m => scene.remove(m));
+  }).catch(e => console.warn('Olival novo não carregado:', e && e.message));
+}
 function buildRural(scene) {
   // bosque da Academia: oliveiras sagradas e plátanos (Aristófanes, Nuvens 1005–1008); o cipreste fica só no Demosion Sema (P)
   const spots = { olive: [], grove: [], plane: [] };
@@ -302,7 +311,7 @@ function buildRural(scene) {
   // ciprestes nos cantos do Demosion Sema, fora das estelas e do acesso
   const ds = LOC.demosion_sema;
   if (ds) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
-  const o = new THREE.Object3D();
+  const o = new THREE.Object3D(), oliveirasAntigas = [];
   for (const [geo, cor, locais, escala] of [
     [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],
     [OLIVE_CROWN, 0x7a8455, spots.olive, 1],
@@ -320,7 +329,9 @@ function buildRural(scene) {
       arvores.setMatrixAt(i, o.matrix);
     });
     scene.add(arvores);
+    if (locais === spots.olive) oliveirasAntigas.push(arvores);
   }
+  if (OLIVAL_NOVO) olivalNovo(scene, spots.olive, oliveirasAntigas);
   const modelos = [
     ['gregos/olive-grove-set.glb', 'OliveTree_A', spots.olive[3], .3],
     ['gregos/olive-grove-set.glb', 'OliveTree_B', spots.olive[12], .3],
@@ -328,7 +339,7 @@ function buildRural(scene) {
     ['lowpoly/dry_grass_rock.glb', null, spots.grove[9], 1]
   ];
   for (const [arquivo, no, local, s] of modelos) {
-    if (!local) continue;
+    if (!local || (OLIVAL_NOVO && arquivo.includes('olive-grove'))) continue;
     const [x, z] = local;
     colocarPeca(arquivo, no, scene, { x: x + 1.8, y: Hg(x + 1.8, z), z, s });
   }

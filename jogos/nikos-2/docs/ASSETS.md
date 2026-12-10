@@ -98,3 +98,24 @@ Nenhuma peça tem esqueleto, transparência de mistura nem brilho próprio. Nenh
 ## Taverna do Cerâmico (D-080)
 
 O jogo modular carrega `modelos/ceramico/taverna.glb` (GLB 2.0 com imagens embutidas). A montagem adapta o tecido `art/meshes/props/ptol_market_cloth_big.dae` de Wildfire Games, 0 A.D., [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), e incorpora estante, ânfora de figuras negras, kylix e lamparina de [vinish.dev](https://vinish.dev/free-3d-models/) sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). O tecido foi remodelado para os apoios; os utensílios foram redimensionados na montagem. O piso de lajes foi gravado em uma imagem embutida. A integração usa o carregador local e mantém a construção anterior como reserva.
+
+## Modelos novos: objetos, pessoas e animais (D-085, 10/12/2026)
+
+A branch de origem guarda os GLBs originais, o gerador Blender e o relatório. Esta etapa traz as cópias leves de `modelos/jogo/{objetos,pessoas,animais}/`, com texturas de até 1024 px e animações preservadas. O mobiliário adicional da taverna só é usado pela construção de reserva da D-080.
+
+| Modelo | Autor · licença | Uso |
+|---|---|---|
+| amphorae-rack, bell-krater, black-figure-amphora, bronze-brazier, clay-oil-lamp, doric-column, hoplite-shield, kylix-cup, lyre, marble-altar, greek-archer, greek-general, greek-hoplite, bull, dairy-cow, lamb, sheep | vinish.dev · CC BY 4.0 | todos usados, exceto `doric-column` (colunas já existem nos prédios) |
+| ancient_greek_jar, greek_jar, greek_jar_2 | Davide Specchi · CC BY 4.0 | oficinas, mercado |
+| greek_lyre | dimitryzub · CC BY 4.0 | Odeão |
+| ancient_greek_aulos | WoodwindsRock · CC BY 4.0 | Odeão |
+| greco-roman_loom | Albert Gregl · CC BY 4.0 | tear ao lado da oficina 2 |
+| 1915_718_kylix | Cleveland Museum of Art · CC0 | taverna, mercado |
+| grabstele__abschied_ | Museum für Kunst und Gewerbe Hamburg · CC0 | estelas do cemitério |
+| ancient_greek_vase | baemar06 · **CC BY-NC-SA 4.0** | oficinas do Cerâmico; uso autorizado pelo professor em 07/12/2026 |
+| Barrel, FireTorch01_Art | sem licença registrada | **não usados** (barril anacrônico; tocha é um cartão de 2 triângulos) |
+
+As medidas constam em `docs/RELATORIO-NOVOS-ASSETS.md` na branch de origem `nikos-2-novos-assets-objetos-pessoas-animais`.
+
+## D-079 — 0 A.D. (Wildfire Games, CC BY-SA 3.0), em `modelos/0ad/`
+`props-table-rect`, `props-well`, `props-hoe`, `props-pick`, `flora-trees-carob`, `flora-trees-olive` (.glb). Convertidos dos actors do 0 A.D.; script em `INVENTARIO-ASSETS/teste-pecas-estaticas/converter.py`.

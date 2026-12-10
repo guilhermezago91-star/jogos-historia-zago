@@ -41,6 +41,8 @@ import { construirCeramicoPovo, atualizarCeramicoPovo } from './mundo/ceramico-p
 import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico-gente.js';
 import { construirPecas0ad, atualizarPecas0ad, PECAS_0AD } from './mundo/pecas-0ad.js';
 import { construirPnyx } from './mundo/pnyx.js';
+import { construirNovosAssets } from './mundo/novos-assets.js';
+import { atualizarVivos } from './mundo/vivos-novos.js';
 import { construirPnyxPovo, atualizarPnyxPovo } from './mundo/pnyx-povo.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
 import { construirTeatro, atualizarTeatro } from './mundo/teatro.js';
@@ -78,6 +80,7 @@ function atualizar(dt, t) {
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
+  atualizarVivos(dt);
   atualizarAtletas();
   atualizarCeramico();
   atualizarResidencial();
@@ -189,6 +192,7 @@ async function iniciar() {
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
+  construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
