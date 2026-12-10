@@ -656,3 +656,7 @@ O professor comparou a oficina do 0 A.D. com as casas novas, viu o antes e depoi
 ## D-082 — Casas novas com as fotos de parede e telha do 0 A.D. (09/12/2026, branch `nikos-2-casas-como-0ad`)
 
 Pedido do professor: aproximar as casas novas das casas do 0 A.D., porque a diferença entre as duas estava muito grande. Ele viu o antes e depois (`docs/img/teste-textura-0ad/`) e aprovou em 09/12/2026. O formato das casas não muda. Muda só o acabamento da D-081: quando `0ad/casas.glb` termina de carregar, os desenhos em canvas são trocados por recortes das próprias fotos dele (reboco, pedra irregular, cantaria clara, telha e madeira), com repetição espelhada. A cor de cada material das casas vira só um tom leve por cima. **Nenhum arquivo novo:** o `casas.glb` já é usado desde a D-032, é só leitura e tem a mesma licença do 0 A.D. Se ele não carregar, ficam os desenhos da D-081. `?casasdesenho` mostra só os desenhos e `?casaslisas` continua voltando às cores chapadas. Pendências: a telha fica esticada nas beiradas do telhado; muros lisos dos lotes, janelas e quinas de pedra ficam como estão; teste em celular e computador de escola.
+
+## D-084 — Retirada dos barris do mercado da Ágora (09/12/2026)
+
+Pedido do professor. O mercado do 0 A.D. agrupa barris, vasos, caixotes e barracas numa malha do nó `market` de `agora0ad.glb`. A montagem no Nikos 2.0 deixa de desenhar os 448 triângulos dos 13 barris. Os demais triângulos e a colocação do mercado são preservados. O arquivo compartilhado é mantido como fonte de leitura, inclusive pelas estoas.

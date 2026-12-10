@@ -704,3 +704,7 @@ Na branch integrada: interiores 52/52, residencial 28/28, acrópole-teatro 40/40
 - Capturas em `docs/img/via-panatenaica/` (comparacao-aerea_agora, rua_na_agora, fora_da_muralha, curva_norte).
 - **Não testado:** FPS em GPU real, notebook escolar, celular, teclado físico; avaliação humana. `custo.js` não foi rodado. Em SwiftShader o custo é só relativo (chamadas de desenho e triângulos), não é FPS.
 - **Base:** os testes acima rodaram sobre `c4cb8b8`. A paridade avançou para `a8e3ee4` (Atena Prómacos, D-077) antes de a D-078 ser reaplicada; o código da via aplicou sem conflito, mas **não foi rodada de novo a bateria sobre `a8e3ee4`**.
+
+## D-084 — Mercado da Ágora sem barris (09/12/2026)
+
+Three.js r128 no Edge headless. Comparação antes/depois da cena do jogo confirma a exclusão de 448 triângulos de 13 barris. A comparação confirmou os demais triângulos, atributos da malha, colisor, posição, acesso e cinco vasos expostos. Fumaça em `tests/fumaca.js`: **259/259**, incluindo compras na Ágora.

@@ -295,3 +295,7 @@ Publicada em 29/11/2026 com autorização do professor: branch `nikos-2-developm
 
 - As casas dos quarteirões 019, 065 e 067 usam recortes das fotos de parede, pedra, telha e madeira do `0ad/casas.glb` (`js/mundo/casas-textura.js`), sem arquivo novo. `?casasdesenho` volta aos desenhos da D-081.
 - Antes e depois em `docs/img/teste-textura-0ad/`.
+
+## Mercado da Ágora — 09/12/2026 (D-084)
+
+Retirados 13 barris de madeira das barracas do mercado da Ágora. Vasos, caixotes, mercadorias e toldos conservam suas malhas.

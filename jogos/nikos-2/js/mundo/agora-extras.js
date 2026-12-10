@@ -148,6 +148,28 @@ function taças(scene) {
 
 /* ---------- mercado: edifício do 0 A.D., caixotes e sacos atrás das barracas ---------- */
 const BARRACAS_Z = [-48, -42, -36, -30, -24, -18, -12];
+// Triângulos dos 13 barris no nó market de agora0ad.glb, em intervalos [início, fim).
+// O exportador agrupou barris, barracas, vasos e caixotes na mesma malha.
+const FACES_BARRIS = [
+  [36, 70], [98, 126], [1430, 1458], [1486, 1520], [1822, 1850],
+  [1995, 2029], [2357, 2391], [2419, 2447], [3396, 3430], [3575, 3637],
+  [4553, 4581], [4609, 4643], [4847, 4853], [5085, 5091], [5284, 5290],
+  [5304, 5310], [5445, 5451], [5478, 5484], [5764, 5770]
+];
+function retirarBarris(kit) {
+  const parte = kit.parts.find(p => !p.geo.index && p.geo.attributes.position.count === 18702);
+  if (!parte) return;
+  const original = parte.geo;
+  const indices = [];
+  let inicio = 0;
+  for (const [primeira, depois] of FACES_BARRIS) {
+    for (let i = inicio; i < primeira * 3; i++) indices.push(i);
+    inicio = depois * 3;
+  }
+  for (let i = inicio; i < original.attributes.position.count; i++) indices.push(i);
+  // Mantém o GLB compartilhado, a caixa, a escala e o material do mercado.
+  parte.geo = original.clone().setIndex(indices);
+}
 function mercado(scene) {
   const L = LOC.market, bx = L.x + 7;
   // sacos: pilhas de seis (três na fileira de baixo, três por cima), como sackPile do original
@@ -169,6 +191,7 @@ function mercado(scene) {
   }).catch(e => console.warn('Caixotes do 0 A.D. não carregados:', e && e.message));
   carregarGLB('0ad/agora0ad.glb').then(g => {
     const k = criarKit(g, 'market', true), x = bx + 10, z = L.z - 5, sc = 12 / Math.max(k.size.x, k.size.z), w = k.size.x * sc * .8, d = k.size.z * sc * .8;
+    retirarBarris(k);
     instanciarKit(k, [matriz(x, groundY(x, z) + .05, z, -Math.PI / 2, sc, sc, sc)], scene); addOBB(x, z, d / 2, w / 2, 0, 'mercado-0ad');
     AGORA.predios.mercado0ad = { x, z, w: d, d: w };
   }).catch(e => console.warn('Edifício do mercado (0 A.D.) não carregado:', e && e.message));
