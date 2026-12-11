@@ -10,6 +10,7 @@ import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
 import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
 import { construirCasa, CASA, pontoCasa } from './mundo/casa-nikos.js';
+import { atualizarCoberturaCasa, EXTERIOR } from './mundo/casa-nikos-exterior.js';
 import { construirAcropole, atualizarAcropole, interiorVisivel } from './mundo/acropole.js';
 import { construirMercado } from './mundo/mercado.js';
 import { construirHermas } from './mundo/hermas.js';
@@ -101,6 +102,7 @@ function atualizar(dt, t) {
   atualizarDecoracaoCasa(t);
   atualizarJantar(dt, t);
   atualizarCamera(camera, dt);
+  atualizarCoberturaCasa(P, camera);   // telhado da Casa de Nikos some quando ele entra (D-089)
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
   return alvo;
@@ -235,7 +237,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

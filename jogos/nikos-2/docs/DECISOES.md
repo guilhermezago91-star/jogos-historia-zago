@@ -723,3 +723,25 @@ Pedido do professor: melhorar só o interior da Estoa de Zeus já existente (lot
 **Fontes.** Thompson, H. A. "Buildings on the West Side of the Agora", *Hesperia* 6 (1937): planta com a fileira interna jônica e as alas salientes; Camp, J. M. *The Athenian Agora* (1986); Pausânias 1.3.3–4 (pinturas de Eufranor e escudos, posteriores). Policromia, madeiramento, bancos e número exato de suportes são hipóteses de representação, como diz a prancha.
 
 **Arquivos.** `js/mundo/estoa-zeus.js` (novo); `js/mundo/agora.js` (a estoa de Zeus deixa de ser bloco sólido e de ser oclusor inteiro; a altura do modelo é a do chão antes do piso novo); `js/jogador/camera.js` (`P.interiorCam` opcional); `js/mundo/agora-extras.js` (pedrinhas fora do salão); `tests/fumaca.js` (a estoa de Zeus sai da checagem de lote sólido e ganha a sua).
+
+## D-089 — Reforma do exterior da Casa de Nikos (11/12/2026)
+
+Pedido do professor, com execução e publicação em `nikos-2-paridade` autorizadas no próprio pedido. Direção: casa ateniense comum de 415 a.C., sóbria, bem conservada e habitada, sem ar monumental. Substitui, só para esta casa, o "Casa de Nikos fica como está" da D-081. Comparação em `docs/img/casa-nikos-exterior/`.
+
+**O que entrou (só por fora).**
+- Embasamento de pedras irregulares em três fiadas, com pedras maiores nas quinas, soleira e degrau gastos.
+- Paredes rebocadas (#D8CBB2) com manchas, trincas, falhas que mostram o adobe, escorridos, barro respingado e sombra sob o beiral; leve ondulação.
+- Sete janelas pequenas e altas, com moldura de madeira, peitoril de pedra e portadas de tábuas (a casa não tinha nenhuma).
+- Porta: batentes em dois degraus, verga de madeira, duas folhas de tábuas com travessas, pregos e argola, abertas para dentro; pequeno beiral de telhas sobre a entrada.
+- Telhado de telhas lacônias (canais e capas, fiadas sobrepostas, variação de tom) em três alas em volta do pátio, com cumeeiras, espigões, rincões, empenas na frente, forro de tábuas e caibros aparentes. Sai o retângulo solto que fazia de telhado num quarto.
+- Terra escurecida, pedrinhas e tufos secos junto aos muros.
+
+**Cobertura que some.** Telhado, verga e beiral da porta somem quando Nikos está em casa, quando a câmera passa sobre ela ou quando ficariam entre a câmera e Nikos. Dentro, a casa é vista como antes.
+
+**O que não mudou.** Planta C, lote, cômodos, pátio, móveis, família, avô, missões, diálogos, objetos, colisões, pisos, oclusores da câmera (continuam sendo só as paredes antigas) e todas as outras construções.
+
+**Reaproveitamento.** INVENTARIO-ASSETS atualizado e consultado, junto com o GREEK-ARCHITECTURE-MODULAR-KIT. Aproveitado: a foto de reboco do `0ad/casas.glb` (a mesma da D-082), como grão sobre as paredes. Os módulos residenciais do kit (`res-telhas`, `res-porta_dupla`, `res-janela_alta`, `res-embasamento_pedra`, 12 a 804 triângulos, em vãos de 2,2 u) ficaram de fora: são mais simples que o pedido e não encaixam nas medidas desta casa. Nenhum GLB ou imagem novos; o resto é geometria e canvas feitos no código (`js/mundo/casa-nikos-exterior.js`).
+
+**Referências de forma.** Nevett, *Ancient Greek Housing*; Camp, *The Athenian Agora*; Tsakirgis sobre casas e oficinas atenienses (Casa de Simão, casas do Areópago); Olinto como comparação: soco de pedra, adobe rebocado, poucas aberturas altas para a rua, pátio central, telha de barro. São referências gerais citadas no pedido, não conferidas página a página nesta rodada; posição das janelas, forma do telhado e beiral da porta são hipóteses de representação.
+
+**Custo.** Cerca de 75 mil triângulos e uns 20 desenhos a mais, perto da casa. FPS não medido em notebook escolar (o professor pediu prioridade à qualidade).

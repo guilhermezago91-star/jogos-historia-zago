@@ -134,3 +134,7 @@ Cada pasta `fonte/` conserva o Blender editável, as medidas, a circulação e o
 - **Kenney**, Food Kit, CC0 1.0. Pão incorporado à padaria. [Kenney](https://www.kenney.nl/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - **reodesuxz**, Low Poly Greek Temple Pack. Jarro `pithos_jar` nos três modelos e `marble_bench` na estalagem. Permissão para a redistribuição das peças incorporadas confirmada pelo professor em 10/12/2026, conforme D-086. [Pacote de origem](https://reodesuxz.itch.io/low-poly-greek-temple-pack)
 - **Peças do projeto.** Paredes, pisos, coberturas e móveis reaproveitados das montagens da taverna e da padaria, e batentes, porta e cobertura de uma água do estudo arquitetônico do Níkos. Os scripts registram os componentes usados em cada montagem. Os créditos da taverna continuam na D-080.
+
+## D-089 — Exterior da Casa de Nikos (11/12/2026)
+
+Nenhum arquivo novo. `js/mundo/casa-nikos-exterior.js` usa, como grão sobre o reboco, a textura de índice 3 de `../nikos/modelos/0ad/casas.glb` (Wildfire Games, 0 A.D., CC BY-SA 3.0, crédito já no Livro dos Deuses). Telhas, pedras, madeira e janelas são geometria e canvas do projeto.

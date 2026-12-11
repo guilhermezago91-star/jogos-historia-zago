@@ -761,3 +761,12 @@ Painel do navegador do app (Chromium, Three.js r128), branch `nikos-2-estoa-inte
 - Andando com o teclado (`__nikos2.simular`): Nikos sobe os degraus (0 → 0,26 → 0,47 → 0,68), entra pelo vão entre colunas e para no banco do fundo. Câmera dentro do salão a ~3,5 u, sob as vigas. Com Nikos de frente para a parede do fundo, a câmera desvia da coluna da frente.
 - A fachada é a mesma (foto da prancha). Nenhum furo no telhado (raios de cima, grade de 0,25 u). As pedrinhas da praça estão nos mesmos lugares. Console sem erros.
 - `git diff --stat e50a94a -- jogos/nikos`: vazio.
+
+## 11/12/2026 — D-089 · Exterior da Casa de Nikos
+
+Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch `nikos-2-casa-nikos-exterior` sobre a paridade `527cf3e`. Cada suíte numa página recém-aberta.
+
+- Fumaça **260/260** (repetida na versão final); residencial 28/28; interiores residenciais 52/52; peças 0 A.D. 28/28; modelos novos 20/20; Acrópole e teatro 40/40; Via Panatenaica 24/24; Academia 20/20.
+- Visibilidade de Nikos conferida por raio da câmera em 12 posições (rua, soleira, pátio, cozinha, quarto, tear, ruas ao norte, sul e oeste, longe): nem telhado nem fachada nova ficam na frente dele.
+- Antes e depois nas mesmas câmeras em `img/casa-nikos-exterior/`.
+- Não testado: celular, notebook escolar, FPS real.

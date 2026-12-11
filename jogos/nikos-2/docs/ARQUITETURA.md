@@ -19,6 +19,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas (`ribbon`, `ribbonMesh`; `ribbonSecao` com seção de vários vértices, D-078) | — |
 | `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
 | `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) |
+| `js/mundo/casa-nikos-exterior.js` | exterior da Casa de Nikos (D-089): embasamento, reboco, janelas, porta e telhado que some com Nikos em casa (`EXTERIOR`, `atualizarCoberturaCasa`); só desenho, sem colisão | motor/assets |
 | `js/mundo/familia.js` | família e trabalhadoras da casa (mãe, avó, filha, crianças, menino, moleira, cozinheira), teares, mó, roca | colisao, geometria, figura, npcs | planta, cidade, colisao, assets, figura |
 | `js/mundo/rotulos.js` | nomes dos lugares, sem sobreposição (somem dentro do Partenon) | planta, cidade, colisao |
 | `js/mundo/acropole.js` | oliveira sagrada cercada; interior do Partenon com a Atena Pártenos (GLB escaneado sob demanda), luz de lamparinas | planta, cidade, colisao, geometria, assets, cena, figura |
@@ -89,6 +90,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.6.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
+| fachada, porta, janelas ou telhado da Casa de Nikos | `mundo/casa-nikos-exterior.js` (`TL` = medidas do telhado, `JANELAS`) |
 | móveis ou planta da casa | `mundo/casa-nikos.js` (coordenadas locais; colisores com `addOBB`/`addCirc`) |
 | textos ou etapas de uma missão | `missao/hestia.js`, `missao/atena.js`, `missao/hermes.js`; fim do capítulo em `missao/capitulo1.js` |
 | onde fica uma pessoa da missão | no topo de `etapasAtena`/`etapasHermes` (coordenadas a partir dos lugares da Planta C) |

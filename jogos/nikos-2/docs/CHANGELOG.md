@@ -319,3 +319,7 @@ Padaria com moinho, estalagem e banhos colocados nos três locais aprovados. Os 
 Dá para entrar na Estoa de Zeus pelos vãos da colunata. O salão ganhou fileira central de colunas jônicas, reboco com soco e faixa de meandro, madeiramento à vista com forro, e bancos de pedra nas três paredes. Saíram o painel de mosaico, a porta de bronze, o quadro e o escudo de dentro do modelo (fora de 415 a.C.). Fachada, telhado, medidas e posição não mudaram. Branch local `nikos-2-estoa-interior`.
 
 - 11/12/2026 (pedido do professor): ao entrar no salão da Stoa de Zeus aparece no alto da tela, por 6 s, o aviso "STOA DE ZEUS · pórtico público, onde os atenienses conversavam e se protegiam do sol". Não repete se Nikos sair e voltar em menos de 30 s. `aviso()` ganhou tempo opcional (padrão 2,6 s, igual ao de antes).
+
+## 11/12/2026 — D-089 · Casa de Nikos reformada por fora
+
+A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo, base de pedras, janelas pequenas com portadas e porta de madeira de duas folhas. O telhado some quando Nikos entra, e por dentro nada mudou.
