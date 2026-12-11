@@ -11,6 +11,7 @@ import { groundY } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
 import { acroterio, estatuasFrontao } from './acropole.js';
+import { arteEstoaPintada } from './estoa-pintada.js';
 
 const OURO = 0xd9a93c, VERMELHO = 0xa8322a, AZUL = 0x24468f, MADEIRA = 0x6b4a2a;
 
@@ -20,7 +21,7 @@ export function ornamentarAgora(scene) {
   guirlandas(B);
   const m = B.mesh(); scene.add(tileMesh(m, 40));
   F.meshes().forEach(f => scene.add(f));
-  maratona(scene);
+  maratona(arteEstoaPintada(scene));
   fumacaDoAltar(scene);
 }
 

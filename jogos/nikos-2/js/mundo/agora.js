@@ -18,6 +18,7 @@ import { P } from '../estado.js';
 import { ornamentarAgora } from './agora-ornatos.js';
 import { construirPredios } from './agora-predios.js';
 import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-zeus.js';
+import { substituirEstoaPintada } from './estoa-pintada.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -358,7 +359,9 @@ function estoas(B, scene) {
         mats.push(matriz(x, (e.id === 'zeus_stoa' ? e.y0 : groundY(x, z)) + .05, z, e.ry, mod / kit.size.x, h / kit.size.y, e.prof / kit.size.z));
       }
       const ims = e.id === 'zeus_stoa' ? cascaEstoaZeus(kit, mats[0], scene) : instanciarKit(kit, mats, scene);   // um módulo só (20 : 8)
-      AGORA.conjuntosEstoa.push({ ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 });
+      const conjunto = { ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 };
+      AGORA.conjuntosEstoa.push(conjunto);
+      if (e.id === 'painted_stoa') substituirEstoaPintada(scene, e, conjunto);
     }
     mb.visible = false; AGORA.estoasGLB = true;
   }).catch(err => console.warn('Estoas do 0 A.D. não carregadas (ficam os blocos):', err && err.message));

@@ -14,12 +14,15 @@ import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { texEstela } from './acropole-vida.js';
 import { PAREDE_POIKILE } from './agora-ornatos.js';
+import { arteEstoaPintada } from './estoa-pintada.js';
 
 const PEDRA = 0xd8cfb8, MARMORE = 0xece4d0, BRONZE = 0x9a7038;
 
 export function construirMarcos(scene) {
   const B = new Batch();
-  quadros(scene, B);
+  const arte = arteEstoaPintada(scene), escudos = new Batch();
+  quadros(arte, escudos);
+  arte.add(escudos.mesh());
   afrodite(B);
   marcos(scene, B);
   estelas(scene, B);

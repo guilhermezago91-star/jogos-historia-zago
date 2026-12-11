@@ -745,3 +745,9 @@ Pedido do professor, com execução e publicação em `nikos-2-paridade` autoriz
 **Referências de forma.** Nevett, *Ancient Greek Housing*; Camp, *The Athenian Agora*; Tsakirgis sobre casas e oficinas atenienses (Casa de Simão, casas do Areópago); Olinto como comparação: soco de pedra, adobe rebocado, poucas aberturas altas para a rua, pátio central, telha de barro. São referências gerais citadas no pedido, não conferidas página a página nesta rodada; posição das janelas, forma do telhado e beiral da porta são hipóteses de representação.
 
 **Custo.** Cerca de 75 mil triângulos e uns 20 desenhos a mais, perto da casa. FPS não medido em notebook escolar (o professor pediu prioridade à qualidade).
+
+## D-090 — Estoa Pintada da Ágora (11/12/2026)
+
+O professor autorizou testar e subir a Estoa Pintada. A entrada modular usa `modelos/agora/estoa-pintada.glb` no lote existente (X −12, Z −65, 29 × 7 u). O edifício de bancada mede 28,98 × 6,98 × 6,00 u. A fachada dórica tem 24 vãos e o interior tem 12 colunas jônicas lisas. A relação entre os vãos e os tríglifos usa a Estoa Pintada como referência. [ASCSA, relatório de escavação](https://www.ascsa.edu.gr/uploads/media/hesperia/147938.pdf#page=9)
+
+Os quatro quadros e os três escudos das funções da D-060 são reposicionados juntos, mantendo os recursos procedurais. O modelo do 0 A.D. fica como reserva em caso de falha do GLB novo. O cartão, os bancos, o colisor do lote, o oclusor de câmera e as demais estoas conservam a lógica anterior. A coluna interna e as telhas são adaptações de MMC Works, CC BY 4.0, com créditos no Livro e junto do modelo.

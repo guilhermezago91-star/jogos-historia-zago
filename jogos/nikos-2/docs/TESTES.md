@@ -770,3 +770,10 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Visibilidade de Nikos conferida por raio da câmera em 12 posições (rua, soleira, pátio, cozinha, quarto, tear, ruas ao norte, sul e oeste, longe): nem telhado nem fachada nova ficam na frente dele.
 - Antes e depois nas mesmas câmeras em `img/casa-nikos-exterior/`.
 - Não testado: celular, notebook escolar, FPS real.
+
+## 11/12/2026 · Estoa Pintada (D-090)
+
+- Jogo modular no Edge headless, 1390 × 820, WebGL por software e dependências Three.js r128. Saída de artefatos isolada.
+- Antes e depois na mesma Ágora, com quatro quadros, grupo dos três escudos e cartão único. Caminhada até a fachada, limite do colisor, câmera, lote e colunas internas da Estoa de Zeus conferidos. Falha de carregamento simulada com reserva anterior e coordenadas originais das pinturas.
+- Fumaça do jogo: suíte completa pendente. O teste dirigido da Ágora passou.
+- Contadores de desenho na mesma pose: reserva anterior com 233 chamadas e 474.820 triângulos e Estoa nova com 241 chamadas e 542.312 triângulos. A amostra de tempo de quadro em SwiftShader foi insuficiente. Avaliação em dispositivo físico segue pendente.

@@ -138,3 +138,7 @@ Cada pasta `fonte/` conserva o Blender editável, as medidas, a circulação e o
 ## D-089 — Exterior da Casa de Nikos (11/12/2026)
 
 Nenhum arquivo novo. `js/mundo/casa-nikos-exterior.js` usa, como grão sobre o reboco, a textura de índice 3 de `../nikos/modelos/0ad/casas.glb` (Wildfire Games, 0 A.D., CC BY-SA 3.0, crédito já no Livro dos Deuses). Telhas, pedras, madeira e janelas são geometria e canvas do projeto.
+
+## D-090 · Estoa Pintada
+
+`modelos/agora/estoa-pintada.glb` é o GLB local da Estoa Pintada. O GLTFLoader r128 usa o modelo. As pinturas e os escudos permanecem no código. Créditos do modelo e do original de reserva em [LICENCAS.md](../modelos/agora/LICENCAS.md).

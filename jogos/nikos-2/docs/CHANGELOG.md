@@ -323,3 +323,8 @@ Dá para entrar na Estoa de Zeus pelos vãos da colunata. O salão ganhou fileir
 ## 11/12/2026 — D-089 · Casa de Nikos reformada por fora
 
 A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo, base de pedras, janelas pequenas com portadas e porta de madeira de duas folhas. O telhado some quando Nikos entra, e por dentro nada mudou.
+
+## 11/12/2026 · D-090 · Estoa Pintada
+
+- Nova fachada dórica, colunata jônica interna e cobertura de terracota no mesmo lote da Ágora.
+- Os quatro quadros e os três escudos da D-060 continuam disponíveis. O GLB anterior permanece como reserva de carregamento.
