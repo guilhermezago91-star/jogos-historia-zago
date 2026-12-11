@@ -38,9 +38,9 @@ export function fecharDialogo() { $('dlg').hidden = true; pararTempo(); pararVoz
 export function sequencia(passos) { seq = passos; si = 0; seq[0](); }
 export function proxima() { si++; if (seq[si]) seq[si](); }
 
-export function aviso(txt) {
+export function aviso(txt, ms = 2600) {
   const el = $('toast'); el.textContent = txt; el.hidden = false;
-  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 2600);
+  clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, ms);
 }
 
 // perguntas: alternativas embaralhadas; errar dá dica e nova tentativa. placar conta só a primeira tentativa.

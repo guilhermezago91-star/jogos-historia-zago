@@ -13,6 +13,7 @@ import { LOC, FP } from './planta.js';
 import { addOBB, addCirc, addPisoOBB, groundY, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { P } from '../estado.js';
+import { aviso } from '../ui/dialogo.js';
 
 const COR = { calcario: 0xdcd2bc, socco: 0xbcae92, reboco: 0xf4ecd9, madeira: 0x8a6440, madeiraEsc: 0x6e4e31, tabua: 0xa07a52, banco: 0xd6ccb5, bancoPe: 0xc2b79e, vermelho: 0x9c3b2a };
 
@@ -188,9 +189,15 @@ function faixaMeandro(m, y, cx, lx, comp, zm) {
 
 /* ---------- por quadro: com Nikos no salão, a câmera usa o modo de interior, mais baixa que nas casas (fica sob as vigas, ~3,5 u) ---------- */
 const CAM_SALAO = { dist: 4.5, pitch: .3 };
+let avisoEm = -1e9;
 export function atualizarEstoaZeus() {
   const a = ESTOA_ZEUS.area; if (!a) return;
   const d = P.x > a.x0 && P.x < a.x1 && P.z > a.z0 && P.z < a.z1;
+  // aviso no alto da tela ao entrar (pedido do professor, 11/12/2026); não repete se Nikos sair e voltar logo
+  if (d && !ESTOA_ZEUS.dentro && performance.now() - avisoEm > 30000) {
+    avisoEm = performance.now();
+    aviso('STOA DE ZEUS · pórtico público, onde os atenienses conversavam e se protegiam do sol', 6000);
+  }
   ESTOA_ZEUS.dentro = d;
   if (d) P.interior = true;
   P.interiorCam = d ? CAM_SALAO : null;
