@@ -50,6 +50,7 @@ export async function rodar() {
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
   const excecoesGLB = [
+    /\/jogos\/nikos-2\/modelos\/(padaria\/padaria-moinho|hospedaria\/hospedaria|banhos\/banhos)\.glb$/, // D-087
     /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/, // D-064
     /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/, // D-074, D-076
     /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077

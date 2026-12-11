@@ -309,3 +309,7 @@ Retirados 13 barris de madeira das barracas do mercado da Ágora. Vasos, caixote
 ## 10/12/2026 — D-086 · Padaria e moinho, estalagem e banhos isolados
 
 Os três modelos aprovados, suas fontes editáveis e seus verificadores foram trazidos da branch `nikos-2-padaria-moinho`. A padaria e os moinhos fazem parte da mesma montagem. Os arquivos ficam disponíveis para inspeção e para futura implantação, após comparação visual e aprovação do professor. Créditos e autorizações em `ASSETS.md` e `DECISOES.md`.
+
+## 10/12/2026 — D-087 · Prévia jogável no Cerâmico
+
+Padaria com moinho, estalagem e banhos colocados nos três locais aprovados. Os interiores têm pisos e colisores; as coberturas abrem para a câmera. A estalagem inclui acesso ao andar superior. A implantação está em branch de teste local.

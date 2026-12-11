@@ -36,7 +36,11 @@ export function removerColisores(tag) {
   for (const k in GRID) GRID[k] = GRID[k].filter(c => c.tag !== tag);
   return n;
 }
-export function addCirc(cx, cz, R, tag) { addCollider({ t: 'c', cx, cz, R, x0: cx - R, x1: cx + R, z0: cz - R, z1: cz + R, tag }); }
+export function addCirc(cx, cz, R, tag, faixa) {
+  const c = { t: 'c', cx, cz, R, x0: cx - R, x1: cx + R, z0: cz - R, z1: cz + R, tag };
+  if (faixa) { c.y0 = faixa[0]; c.y1 = faixa[1]; }
+  addCollider(c);
+}
 export function addPoly(poly, tag) {
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
   poly.forEach(p => { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); });

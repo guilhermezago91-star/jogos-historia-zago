@@ -739,3 +739,15 @@ Inspeção no jogo: nove peças do campo carregadas fora das vias, bases conferi
 Os verificadores de circulação foram reexecutados em cópias temporárias e reproduziram os resultados da origem. Os três GLBs abriram em cenas isoladas no Chrome com todas as texturas e grupos esperados, sem erro WebGL ou exceção de console nas telas de 1280 × 780 e 480 × 800. O Edge encerrou durante a tentativa inicial. A repetição no Chrome usou os mesmos verificadores com troca apenas do executável em cópias temporárias.
 
 O jogo abriu e foi conferido no Cerâmico. A taverna modular carregou, o acesso estava caminhável e nenhuma requisição foi feita aos novos modelos. Código, Planta C, missões, colisão e demais assets do jogo têm os mesmos arquivos da base `4b2a606`. A referência de 471 verificações é da Etapa 2. Nesta etapa foram reexecutados os testes isolados e a checagem de abertura e ausência de carregamento. Celular físico e notebook escolar seguem pendentes.
+
+## 10/12/2026 — D-087 · Prévia jogável do Cerâmico
+
+Chrome de computador, 1366 × 768, Three.js r128. As 28 checagens dirigidas passaram. Foram verificados os três acessos com movimento de teclado, os obstáculos e pisos internos, as rotas navegáveis a partir da entrada, o comportamento da câmera com as coberturas, a subida e a descida da escada e as rotas do andar superior da estalagem. O raio já usado pelos interiores residenciais liberou as passagens estreitas. A rodada dirigida registrou zero exceções.
+
+| Regressão | Referência da Etapa 2 | Etapa 4 |
+|---|---:|---:|
+| Fumaça | 259/259 | 259/259 |
+| Peças do 0 A.D. | 28/28 | 28/28 |
+| Novos assets | 20/20 | 20/20 |
+
+Os HTTP 404 da fumaça vieram da falha provocada pelo teste do quarteirão 022. Uma checagem adicional simulou HTTP 503 no GLB da padaria e nas medidas dos banhos. O jogo abriu, a taverna e a estalagem carregaram e as duas construções ausentes não deixaram colisores. As demais suítes da Etapa 2 não foram repetidas nesta rodada. Celular físico e notebook escolar seguem pendentes.

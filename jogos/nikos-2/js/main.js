@@ -38,6 +38,7 @@ import { ligarAtividadesAgora } from './missao/agora-atividades.js';
 import { ligarBolsa } from './ui/bolsa.js';
 import { ornamentosExtras, atualizarExtrasAgora } from './mundo/agora-extras.js';
 import { construirCeramicoPovo, atualizarCeramicoPovo } from './mundo/ceramico-povo.js';
+import { construirEdificiosCeramico, atualizarEdificiosCeramico, inicioEdificioCeramico } from './mundo/ceramico-edificios.js';
 import { construirCeramicoGente, atualizarCeramicoGente } from './mundo/ceramico-gente.js';
 import { construirPecas0ad, atualizarPecas0ad, PECAS_0AD } from './mundo/pecas-0ad.js';
 import { construirPnyx } from './mundo/pnyx.js';
@@ -83,7 +84,7 @@ function atualizar(dt, t) {
   atualizarVivos(dt);
   atualizarAtletas();
   atualizarCeramico();
-  atualizarResidencial();
+  atualizarResidencial(atualizarEdificiosCeramico());
   atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
   atualizarMarcadores();
@@ -193,6 +194,7 @@ async function iniciar() {
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
+  const edificiosCeramico = construirEdificiosCeramico(scene);
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
@@ -208,7 +210,15 @@ async function iniciar() {
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
   $('carregando').hidden = true;
-  if (INICIO_PROMACHOS) {
+  const visita = new URLSearchParams(location.search).get('visita');
+  if (visita) await edificiosCeramico;
+  const inicioVisita = visita && inicioEdificioCeramico(visita);
+  if (inicioVisita && colisao.canStand(inicioVisita[0], inicioVisita[1])) {
+    [P.x, P.z, P.face] = inicioVisita;
+    P.y = colisao.groundY(P.x, P.z);
+    reiniciarCamera();
+    fecharTelaInicial();
+  } else if (INICIO_PROMACHOS) {
     const { x, z } = LOC.promachos;
     Object.assign(P, { x: x - 6.5, z: z + 4, face: Math.atan2(6.5, -4) });
     P.y = colisao.groundY(P.x, P.z);

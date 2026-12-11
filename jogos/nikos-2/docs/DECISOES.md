@@ -687,3 +687,17 @@ O professor aprovou a inclusão dos três modelos isolados na coleção da parid
 As montagens ficam disponíveis em `modelos/padaria/`, `modelos/hospedaria/` e `modelos/banhos/`, sem vínculo com o carregamento do jogo. Qualquer implantação no Cerâmico depende de comparação visual no mesmo local e aprovação específica do professor.
 
 **Permissão registrada.** Em 10/12/2026, após ser informado da divergência entre o registro MIT no projeto e a restrição pública do pacote de reodesuxz, o professor confirmou que possui permissão para a redistribuição das peças incorporadas às montagens isoladas. A confirmação cobre os jarros dos três modelos e o banco de pedra da estalagem. O texto da licença do pacote de origem foi preservado, e a atribuição consta em `ASSETS.md`. A inclusão local e o envio ao GitHub são autorizações distintas.
+
+## D-087 — Prévia jogável da padaria, da estalagem e dos banhos no Cerâmico (10/12/2026)
+
+O professor aprovou no chat os três locais apresentados no antes e depois da Etapa 4. A implantação local usa os modelos e medidas da D-086 na Planta C v1.6, sobre a paridade `ef735af`.
+
+| Edifício | X | Z | Orientação aproximada em Y |
+|---|---:|---:|---:|
+| Padaria e moinho | −199,17 | −131,13 | −159° |
+| Estalagem | −152,58 | −167,13 | −46° |
+| Banhos | −206,96 | −147,84 | 21° |
+
+As três posições ficam fora da muralha. Padaria e banhos ladeiam o caminho da Necrópole. A estalagem fica recuada do caminho. As posições da padaria e da estalagem são escolhas cenográficas. Os banhos diante do Dípilo têm referência arqueológica, com posição adaptada à Planta C. [Relatório do Instituto Arqueológico Alemão](https://publications.dainst.org/journals/index.php/efb/article/view/1749)
+
+A cobertura abre quando Nikos entra e volta ao sair. A estalagem tem piso de cima e escada. Os pontos de visita `?visita=padaria`, `?visita=estalagem` e `?visita=banhos` facilitam a inspeção. Planta C, vias, missões, população e os três GLBs existentes foram preservados. A aprovação da posição autorizou a prévia jogável local. O envio à paridade exige aprovação específica.

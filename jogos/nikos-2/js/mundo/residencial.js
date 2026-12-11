@@ -162,8 +162,8 @@ function implantacaoParaOclusores(raiz) { raiz.traverse(m => { if (m.isMesh && m
 // Dentro da casa (no lote, longe da rua e da divisa), o telhado some para a câmera ver o pátio e Nikos; fora, volta.
 // Interiores 06/12/2026: com Nikos no térreo do lote, o pavimento superior também some (volta quando ele sobe a escada);
 // P.interior avisa a câmera (mais baixa e mais perto, sem desviar das paredes da casa) e, perto dos lotes, o raio de colisão fica justo ao corpo.
-export function atualizarResidencial() {
-  let interior = false, perto = false;
+export function atualizarResidencial(interiorCeramico = false) {
+  let interior = interiorCeramico, perto = interiorCeramico;
   for (const c of RESIDENCIAL_ESTADO.casas) {
     const dx = P.x - c.x, dz = P.z - c.z;
     if (Math.abs(dx) > 14 || Math.abs(dz) > 14) {
