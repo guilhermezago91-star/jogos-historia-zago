@@ -1,0 +1,1365 @@
+{
+ "colisores": {
+  "terreo": [
+   {
+    "nome": "externa sul",
+    "tipo": "caixa",
+    "x": -5.65,
+    "y": -7.8,
+    "sx": 12.7,
+    "sy": 0.4,
+    "rot": 0
+   },
+   {
+    "nome": "externa sul",
+    "tipo": "caixa",
+    "x": 7.55,
+    "y": -7.8,
+    "sx": 8.9,
+    "sy": 0.4,
+    "rot": 0
+   },
+   {
+    "nome": "externa norte",
+    "tipo": "caixa",
+    "x": 0.0,
+    "y": 7.8,
+    "sx": 24.0,
+    "sy": 0.4,
+    "rot": 0
+   },
+   {
+    "nome": "externa oeste",
+    "tipo": "caixa",
+    "x": -11.8,
+    "y": 0.0,
+    "sx": 0.4,
+    "sy": 15.6,
+    "rot": 0
+   },
+   {
+    "nome": "externa leste",
+    "tipo": "caixa",
+    "x": 11.8,
+    "y": 0.0,
+    "sx": 0.4,
+    "sy": 15.6,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": -7.512,
+    "y": 3.95,
+    "sx": 0.875,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": -4.987,
+    "y": 3.95,
+    "sx": 1.775,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": -2.0,
+    "y": 3.95,
+    "sx": 1.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": 1.0,
+    "y": 3.95,
+    "sx": 1.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": 3.7,
+    "y": 3.95,
+    "sx": 1.2,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · parede do pátio",
+    "tipo": "caixa",
+    "x": 5.65,
+    "y": 3.95,
+    "sx": 0.3,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · divisória 1",
+    "tipo": "caixa",
+    "x": -5.0,
+    "y": 5.775,
+    "sx": 0.15,
+    "sy": 3.65,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · divisória 2",
+    "tipo": "caixa",
+    "x": -2.0,
+    "y": 5.775,
+    "sx": 0.15,
+    "sy": 3.65,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · divisória 3",
+    "tipo": "caixa",
+    "x": 1.0,
+    "y": 5.775,
+    "sx": 0.15,
+    "sy": 3.65,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco norte · divisória 4",
+    "tipo": "caixa",
+    "x": 4.0,
+    "y": 5.775,
+    "sx": 0.15,
+    "sy": 3.65,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · parede do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": -1.5,
+    "sx": 0.25,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · parede do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": 1.025,
+    "sx": 0.25,
+    "sy": 1.75,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · parede do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": 4.175,
+    "sx": 0.25,
+    "sy": 2.15,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · parede do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": 7.025,
+    "sx": 0.25,
+    "sy": 1.15,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · divisória",
+    "tipo": "caixa",
+    "x": -9.775,
+    "y": 1.0,
+    "sx": 3.65,
+    "sy": 0.15,
+    "rot": 0
+   },
+   {
+    "nome": "Bloco oeste · divisória do depósito",
+    "tipo": "caixa",
+    "x": -9.775,
+    "y": 3.95,
+    "sx": 3.65,
+    "sy": 0.15,
+    "rot": 0
+   },
+   {
+    "nome": "Refeitório · parede norte",
+    "tipo": "caixa",
+    "x": -8.25,
+    "y": -2.1,
+    "sx": 6.7,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Refeitório · parede do pátio",
+    "tipo": "caixa",
+    "x": -5.0,
+    "y": -6.6,
+    "sx": 0.25,
+    "sy": 2.0,
+    "rot": 0
+   },
+   {
+    "nome": "Refeitório · parede do pátio",
+    "tipo": "caixa",
+    "x": -5.0,
+    "y": -2.65,
+    "sx": 0.25,
+    "sy": 1.1,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do depósito",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": -7.05,
+    "sx": 0.25,
+    "sy": 1.1,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do depósito",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": -4.65,
+    "sx": 0.25,
+    "sy": 1.3,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do estábulo",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": -1.7,
+    "sx": 0.25,
+    "sy": 4.6,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do estábulo",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": 3.4,
+    "sx": 0.25,
+    "sy": 1.2,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do armazém",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": 4.675,
+    "sx": 0.25,
+    "sy": 1.45,
+    "rot": 0
+   },
+   {
+    "nome": "Ala leste · parede do armazém",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": 7.1,
+    "sx": 0.25,
+    "sy": 1.0,
+    "rot": 0
+   },
+   {
+    "nome": "Estábulo · parede sul",
+    "tipo": "caixa",
+    "x": 8.7,
+    "y": -4.0,
+    "sx": 5.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "Estábulo · parede norte",
+    "tipo": "caixa",
+    "x": 8.7,
+    "y": 4.0,
+    "sx": 5.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": -1.95,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": 0.0,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": 2.0,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -3.0,
+    "y": 2.0,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 0.0,
+    "y": 2.0,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 3.0,
+    "y": 2.0,
+    "r": 0.17
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 4.0,
+    "y": 2.0,
+    "r": 0.17
+   },
+   {
+    "nome": "escada",
+    "tipo": "caixa",
+    "x": 4.65,
+    "y": -1.53,
+    "sx": 1.1,
+    "sy": 3.86,
+    "rot": 0
+   },
+   {
+    "nome": "esteio do patamar",
+    "tipo": "circulo",
+    "x": 4.1,
+    "y": 0.4,
+    "r": 0.14
+   },
+   {
+    "nome": "esteio do alpendre",
+    "tipo": "circulo",
+    "x": 0.4,
+    "y": -9.7,
+    "r": 0.14
+   },
+   {
+    "nome": "esteio do alpendre",
+    "tipo": "circulo",
+    "x": 3.4,
+    "y": -9.7,
+    "r": 0.14
+   },
+   {
+    "nome": "forno da cozinha",
+    "tipo": "caixa",
+    "x": -10.45,
+    "y": -6.45,
+    "sx": 2.06,
+    "sy": 2.0,
+    "rot": 0
+   },
+   {
+    "nome": "poço",
+    "tipo": "circulo",
+    "x": 1.6,
+    "y": -2.3,
+    "r": 0.461
+   },
+   {
+    "nome": "baia",
+    "tipo": "caixa",
+    "x": 10.0,
+    "y": -1.35,
+    "sx": 3.2,
+    "sy": 0.16,
+    "rot": 0
+   },
+   {
+    "nome": "baia",
+    "tipo": "caixa",
+    "x": 10.0,
+    "y": 1.35,
+    "sx": 3.2,
+    "sy": 0.16,
+    "rot": 0
+   },
+   {
+    "nome": "cocho",
+    "tipo": "caixa",
+    "x": 11.25,
+    "y": -2.65,
+    "sx": 0.7,
+    "sy": 1.8,
+    "rot": 0
+   },
+   {
+    "nome": "cocho",
+    "tipo": "caixa",
+    "x": 11.25,
+    "y": 0.0,
+    "sx": 0.7,
+    "sy": 1.8,
+    "rot": 0
+   },
+   {
+    "nome": "cocho",
+    "tipo": "caixa",
+    "x": 11.25,
+    "y": 2.65,
+    "sx": 0.7,
+    "sy": 1.8,
+    "rot": 0
+   },
+   {
+    "nome": "bebedouro",
+    "tipo": "caixa",
+    "x": 6.6,
+    "y": -3.2,
+    "sx": 1.2,
+    "sy": 0.5,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -3.9,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -2.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -0.9,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 0.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": 2.1,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 3.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -6.475,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -11.125,
+    "y": -0.2,
+    "sx": 0.95,
+    "sy": 1.96,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -10.25,
+    "y": -1.4,
+    "sx": 0.84,
+    "sy": 0.5,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -11.125,
+    "y": 2.75,
+    "sx": 0.95,
+    "sy": 1.96,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -10.25,
+    "y": 1.55,
+    "sx": 0.84,
+    "sy": 0.5,
+    "rot": 0
+   },
+   {
+    "nome": "mesa do refeitório",
+    "tipo": "caixa",
+    "x": -7.7,
+    "y": -6.0,
+    "sx": 2.0,
+    "sy": 0.92,
+    "rot": 0
+   },
+   {
+    "nome": "banco",
+    "tipo": "caixa",
+    "x": -7.7,
+    "y": -6.75,
+    "sx": 1.9,
+    "sy": 0.3,
+    "rot": 0
+   },
+   {
+    "nome": "banco",
+    "tipo": "caixa",
+    "x": -7.7,
+    "y": -5.25,
+    "sx": 1.9,
+    "sy": 0.3,
+    "rot": 0
+   },
+   {
+    "nome": "prateleira",
+    "tipo": "caixa",
+    "x": -10.0,
+    "y": -2.4,
+    "sx": 2.1,
+    "sy": 0.4,
+    "rot": 0
+   },
+   {
+    "nome": "mesa do pátio",
+    "tipo": "caixa",
+    "x": -1.5,
+    "y": -5.4,
+    "sx": 2.0,
+    "sy": 0.92,
+    "rot": 0
+   },
+   {
+    "nome": "banco do pátio",
+    "tipo": "caixa",
+    "x": -1.5,
+    "y": -4.35,
+    "sx": 1.8,
+    "sy": 0.36,
+    "rot": 0
+   },
+   {
+    "nome": "banco do pátio",
+    "tipo": "caixa",
+    "x": -1.5,
+    "y": -6.45,
+    "sx": 1.8,
+    "sy": 0.36,
+    "rot": 0
+   },
+   {
+    "nome": "banco da fachada",
+    "tipo": "caixa",
+    "x": -2.5,
+    "y": -8.185,
+    "sx": 1.8,
+    "sy": 0.37,
+    "rot": 0
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -5.6,
+    "y": -7.0,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -6.4,
+    "y": -7.1,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -11.0,
+    "y": -3.0,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -11.0,
+    "y": -3.8,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -5.4,
+    "y": 3.4,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -4.6,
+    "y": 3.45,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -4.5,
+    "y": -7.05,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -0.8,
+    "y": -8.45,
+    "r": 0.336
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -0.1,
+    "y": -8.45,
+    "r": 0.336
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 7.0,
+    "y": 7.0,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 7.9,
+    "y": 7.05,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 8.8,
+    "y": 7.0,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 10.6,
+    "y": 7.0,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 11.0,
+    "y": 6.1,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 11.0,
+    "y": 5.2,
+    "r": 0.35
+   },
+   {
+    "nome": "sacos",
+    "tipo": "caixa",
+    "x": 10.15,
+    "y": 4.775,
+    "sx": 1.9,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 7.0,
+    "y": -7.0,
+    "sx": 0.9,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 7.9,
+    "y": -7.05,
+    "sx": 0.9,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 10.9,
+    "y": -6.6,
+    "sx": 0.9,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 10.9,
+    "y": -5.6,
+    "sx": 0.9,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "cesto",
+    "tipo": "circulo",
+    "x": 9.4,
+    "y": -7.05,
+    "r": 0.3
+   },
+   {
+    "nome": "cesto",
+    "tipo": "circulo",
+    "x": 10.1,
+    "y": -7.0,
+    "r": 0.3
+   },
+   {
+    "nome": "feno",
+    "tipo": "circulo",
+    "x": 7.0,
+    "y": 3.1,
+    "r": 0.6
+   },
+   {
+    "nome": "tronco da oliveira",
+    "tipo": "circulo",
+    "x": -2.6,
+    "y": -1.2,
+    "r": 0.35
+   }
+  ],
+  "superior": [
+   {
+    "nome": "guarda norte",
+    "tipo": "caixa",
+    "x": -0.95,
+    "y": 2.0,
+    "sx": 10.1,
+    "sy": 0.12,
+    "rot": 0
+   },
+   {
+    "nome": "guarda oeste",
+    "tipo": "caixa",
+    "x": -6.0,
+    "y": 0.025,
+    "sx": 0.12,
+    "sy": 3.95,
+    "rot": 0
+   },
+   {
+    "nome": "guarda sul da galeria oeste",
+    "tipo": "caixa",
+    "x": -6.975,
+    "y": -1.95,
+    "sx": 1.95,
+    "sy": 0.12,
+    "rot": 0
+   },
+   {
+    "nome": "guarda do patamar",
+    "tipo": "caixa",
+    "x": 4.1,
+    "y": 1.2,
+    "sx": 0.12,
+    "sy": 1.6,
+    "rot": 0
+   },
+   {
+    "nome": "guarda leste do patamar",
+    "tipo": "caixa",
+    "x": 5.4,
+    "y": 0.4,
+    "sx": 0.4,
+    "sy": 0.12,
+    "rot": 0
+   },
+   {
+    "nome": "parede do estábulo (beiral)",
+    "tipo": "caixa",
+    "x": 5.75,
+    "y": 1.2,
+    "sx": 0.3,
+    "sy": 1.6,
+    "rot": 0
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": -1.95,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": 0.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -6.0,
+    "y": 2.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": -3.0,
+    "y": 2.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 0.0,
+    "y": 2.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 3.0,
+    "y": 2.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 4.1,
+    "y": 2.0,
+    "r": 0.15
+   },
+   {
+    "nome": "pilar",
+    "tipo": "circulo",
+    "x": 4.1,
+    "y": 0.4,
+    "r": 0.15
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": -7.512,
+    "y": 3.95,
+    "sx": 0.875,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": -4.987,
+    "y": 3.95,
+    "sx": 1.775,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": -2.0,
+    "y": 3.95,
+    "sx": 1.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": 1.0,
+    "y": 3.95,
+    "sx": 1.8,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": 3.7,
+    "y": 3.95,
+    "sx": 1.2,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede norte do pátio",
+    "tipo": "caixa",
+    "x": 5.65,
+    "y": 3.95,
+    "sx": 0.3,
+    "sy": 0.25,
+    "rot": 0
+   },
+   {
+    "nome": "parede oeste do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": -1.5,
+    "sx": 0.25,
+    "sy": 0.9,
+    "rot": 0
+   },
+   {
+    "nome": "parede oeste do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": 1.025,
+    "sx": 0.25,
+    "sy": 1.75,
+    "rot": 0
+   },
+   {
+    "nome": "parede oeste do pátio",
+    "tipo": "caixa",
+    "x": -7.95,
+    "y": 3.525,
+    "sx": 0.25,
+    "sy": 0.85,
+    "rot": 0
+   },
+   {
+    "nome": "externa norte",
+    "tipo": "caixa",
+    "x": -3.0,
+    "y": 7.8,
+    "sx": 17.6,
+    "sy": 0.4,
+    "rot": 0
+   },
+   {
+    "nome": "externa oeste",
+    "tipo": "caixa",
+    "x": -11.8,
+    "y": 2.85,
+    "sx": 0.4,
+    "sy": 9.9,
+    "rot": 0
+   },
+   {
+    "nome": "leste da ala norte",
+    "tipo": "caixa",
+    "x": 5.8,
+    "y": 5.875,
+    "sx": 0.25,
+    "sy": 3.85,
+    "rot": 0
+   },
+   {
+    "nome": "divisória norte",
+    "tipo": "caixa",
+    "x": -5.0,
+    "y": 5.875,
+    "sx": 0.15,
+    "sy": 3.85,
+    "rot": 0
+   },
+   {
+    "nome": "divisória norte",
+    "tipo": "caixa",
+    "x": -2.0,
+    "y": 5.875,
+    "sx": 0.15,
+    "sy": 3.85,
+    "rot": 0
+   },
+   {
+    "nome": "divisória norte",
+    "tipo": "caixa",
+    "x": 1.0,
+    "y": 5.875,
+    "sx": 0.15,
+    "sy": 3.85,
+    "rot": 0
+   },
+   {
+    "nome": "divisória norte",
+    "tipo": "caixa",
+    "x": 4.0,
+    "y": 5.875,
+    "sx": 0.15,
+    "sy": 3.85,
+    "rot": 0
+   },
+   {
+    "nome": "divisória oeste",
+    "tipo": "caixa",
+    "x": -9.875,
+    "y": 1.0,
+    "sx": 3.85,
+    "sy": 0.15,
+    "rot": 0
+   },
+   {
+    "nome": "divisória do canto",
+    "tipo": "caixa",
+    "x": -11.0,
+    "y": 3.95,
+    "sx": 1.2,
+    "sy": 0.15,
+    "rot": 0
+   },
+   {
+    "nome": "divisória do canto",
+    "tipo": "caixa",
+    "x": -8.575,
+    "y": 3.95,
+    "sx": 1.25,
+    "sy": 0.15,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -3.9,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -2.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -0.9,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 0.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": 2.1,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": 3.5,
+    "y": 6.3,
+    "sx": 0.46,
+    "sy": 0.8,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -6.475,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -11.125,
+    "y": -0.2,
+    "sx": 0.95,
+    "sy": 1.96,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -10.25,
+    "y": -1.4,
+    "sx": 0.84,
+    "sy": 0.5,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -11.125,
+    "y": 2.75,
+    "sx": 0.95,
+    "sy": 1.96,
+    "rot": 0
+   },
+   {
+    "nome": "baú",
+    "tipo": "caixa",
+    "x": -10.25,
+    "y": 1.55,
+    "sx": 0.84,
+    "sy": 0.5,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": 4.9,
+    "y": 6.61,
+    "sx": 0.9,
+    "sy": 1.98,
+    "rot": 0
+   },
+   {
+    "nome": "cama",
+    "tipo": "caixa",
+    "x": -9.85,
+    "y": 7.125,
+    "sx": 1.96,
+    "sy": 0.95,
+    "rot": 0
+   }
+  ]
+ },
+ "pontos": {
+  "terreo": {
+   "quarto_norte_2": [
+    -3.5,
+    5.0
+   ],
+   "quarto_norte_3": [
+    -0.5,
+    5.0
+   ],
+   "quarto_norte_4": [
+    2.5,
+    5.0
+   ],
+   "quarto_norte_1": [
+    -6.475,
+    5.0
+   ],
+   "quarto_oeste_1": [
+    -9.6,
+    -0.45
+   ],
+   "quarto_oeste_2": [
+    -9.6,
+    2.5
+   ],
+   "rua": [
+    1.9,
+    -11.2
+   ],
+   "patio_centro": [
+    -0.6,
+    -3.0
+   ],
+   "refeitorio": [
+    -6.2,
+    -4.3
+   ],
+   "cozinha_forno": [
+    -10.45,
+    -4.85
+   ],
+   "estabulo": [
+    7.4,
+    0.0
+   ],
+   "baia_sul": [
+    9.4,
+    -2.65
+   ],
+   "baia_norte": [
+    9.4,
+    2.65
+   ],
+   "deposito_bagagens": [
+    8.5,
+    -5.9
+   ],
+   "vestibulo_do_armazem": [
+    4.9,
+    5.4
+   ],
+   "armazem": [
+    8.0,
+    5.8
+   ],
+   "deposito_noroeste": [
+    -9.85,
+    5.6
+   ],
+   "pe_da_escada": [
+    4.65,
+    -4.41
+   ],
+   "poco": [
+    1.6,
+    -3.8
+   ],
+   "galeria_oeste": [
+    -7.0,
+    0.5
+   ]
+  },
+  "superior": {
+   "quarto_norte_2": [
+    -3.5,
+    5.0
+   ],
+   "quarto_norte_3": [
+    -0.5,
+    5.0
+   ],
+   "quarto_norte_4": [
+    2.5,
+    5.0
+   ],
+   "quarto_norte_1": [
+    -6.475,
+    5.0
+   ],
+   "quarto_oeste_1": [
+    -9.6,
+    -0.45
+   ],
+   "quarto_oeste_2": [
+    -9.6,
+    2.5
+   ],
+   "quarto_canto_leste": [
+    4.9,
+    4.9
+   ],
+   "quarto_canto_oeste": [
+    -9.85,
+    5.3
+   ],
+   "topo_da_escada": [
+    4.9,
+    1.2
+   ],
+   "galeria_norte": [
+    -1.5,
+    3.0
+   ],
+   "galeria_oeste": [
+    -7.0,
+    -0.8
+   ]
+  }
+ },
+ "escada": {
+  "x0": 4.1,
+  "x1": 5.2,
+  "y0": -3.76,
+  "y1": 0.4,
+  "degraus": 16,
+  "espelho": 0.197,
+  "piso": 0.26
+ },
+ "casca": {
+  "externa": [
+   24.0,
+   16.0
+  ],
+  "parede": 0.4,
+  "divisoria": 0.25,
+  "piso": 0.2,
+  "piso_superior": 3.35,
+  "topo_terreo": 3.2,
+  "topo_superior": 5.9,
+  "portao": {
+   "x0": 0.7,
+   "x1": 3.1,
+   "altura_livre": 2.6
+  },
+  "patio_e_galerias": "ver planta"
+ },
+ "eixos": "Blender: X leste, Y norte, Z alto. No three.js: x = X, z = -Y.",
+ "triangulos": {
+  "corpo": 8878,
+  "pavimento_superior": 2556,
+  "cobertura": 2772,
+  "equipamentos": 1004,
+  "moveis": 1152,
+  "utensilios": 3066,
+  "vegetacao": 119
+ },
+ "triangulos_total": 19547,
+ "extensao": [
+  24.6,
+  18.153,
+  6.86
+ ]
+}

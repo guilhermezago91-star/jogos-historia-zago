@@ -679,3 +679,11 @@ Pedido do professor. O mercado do 0 A.D. agrupa barris, vasos, caixotes e barrac
 - **Materiais.** O jogo não tem mapa de reflexos; metalicidade limitada a 0,3 e rugosidade mínima 0,45 (senão o metal sai preto). Verniz (clearcoat) removido dos animais.
 - **Pendências.** Definir o local definitivo do tear (hoje ao ar livre, ao lado de uma oficina do Cerâmico; os teares de Nikos não foram trocados: estão ligados à mãe tecendo e a um cartão da missão).
 - A taverna modular da D-080 já contém utensílios. O mobiliário da branch de origem é adicionado apenas se a construção retornar à reserva procedural.
+
+## D-086 — Padaria e moinho, estalagem e banhos como modelos isolados (10/12/2026)
+
+O professor aprovou a inclusão dos três modelos isolados na coleção da paridade, com base nas capturas da branch `nikos-2-padaria-moinho` em `57021aa`. A cópia local parte de `4b2a606` e preserva o GLB, a fonte Blender e os dados e scripts de verificação de cada montagem. A padaria inclui os dois moinhos em um mesmo GLB.
+
+As montagens ficam disponíveis em `modelos/padaria/`, `modelos/hospedaria/` e `modelos/banhos/`, sem vínculo com o carregamento do jogo. Qualquer implantação no Cerâmico depende de comparação visual no mesmo local e aprovação específica do professor.
+
+**Permissão registrada.** Em 10/12/2026, após ser informado da divergência entre o registro MIT no projeto e a restrição pública do pacote de reodesuxz, o professor confirmou que possui permissão para a redistribuição das peças incorporadas às montagens isoladas. A confirmação cobre os jarros dos três modelos e o banco de pedra da estalagem. O texto da licença do pacote de origem foi preservado, e a atribuição consta em `ASSETS.md`. A inclusão local e o envio ao GitHub são autorizações distintas.

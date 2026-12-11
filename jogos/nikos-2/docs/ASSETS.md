@@ -119,3 +119,18 @@ As medidas constam em `docs/RELATORIO-NOVOS-ASSETS.md` na branch de origem `niko
 
 ## D-079 — 0 A.D. (Wildfire Games, CC BY-SA 3.0), em `modelos/0ad/`
 `props-table-rect`, `props-well`, `props-hoe`, `props-pick`, `flora-trees-carob`, `flora-trees-olive` (.glb). Convertidos dos actors do 0 A.D.; script em `INVENTARIO-ASSETS/teste-pecas-estaticas/converter.py`.
+
+## D-086 — Modelos isolados da padaria, estalagem e banhos
+
+| Montagem | GLB | Triângulos | Origem |
+|---|---|---:|---|
+| Padaria e moinho | `modelos/padaria/padaria-moinho.glb` | 14.724 | `d947dfe` |
+| Estalagem | `modelos/hospedaria/hospedaria.glb` | 19.547 | `601b759` com a oliveira atualizada em `6bfaaeb` |
+| Banhos públicos | `modelos/banhos/banhos.glb` | 7.690 | `57021aa` |
+
+Cada pasta `fonte/` conserva o Blender editável, as medidas, a circulação e os scripts de montagem e teste. Os GLBs e as fontes são cópias da branch de origem.
+
+- **Wildfire Games / 0 A.D.**, CC BY-SA 3.0. Saco e cesto na padaria e na estalagem, poço na estalagem e nos banhos, oliveira na estalagem e tecido adaptado herdado da montagem da taverna na padaria. Os componentes derivados conservam CC BY-SA 3.0. [Projeto 0 A.D.](https://www.wildfiregames.com/) · [Licença](https://creativecommons.org/licenses/by-sa/3.0/)
+- **Kenney**, Food Kit, CC0 1.0. Pão incorporado à padaria. [Kenney](https://www.kenney.nl/) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- **reodesuxz**, Low Poly Greek Temple Pack. Jarro `pithos_jar` nos três modelos e `marble_bench` na estalagem. Permissão para a redistribuição das peças incorporadas confirmada pelo professor em 10/12/2026, conforme D-086. [Pacote de origem](https://reodesuxz.itch.io/low-poly-greek-temple-pack)
+- **Peças do projeto.** Paredes, pisos, coberturas e móveis reaproveitados das montagens da taverna e da padaria, e batentes, porta e cobertura de uma água do estudo arquitetônico do Níkos. Os scripts registram os componentes usados em cada montagem. Os créditos da taverna continuam na D-080.

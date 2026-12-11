@@ -305,3 +305,7 @@ Retirados 13 barris de madeira das barracas do mercado da Ágora. Vasos, caixote
 - D-085: 26 GLBs leves no catálogo, com cerâmica no mercado e nas oficinas, altares e braseiros nos santuários, estelas, instrumentos no Odeão, escudos, tear, soldados e animais. A taverna modular mantém os utensílios próprios. Os acessórios da branch de origem são usados pela construção de reserva.
 - D-079: mesa, poço, enxada, picareta e alfarrobeiras no sítio a nordeste, mais três oliveiras na borda oeste do olival. O olival e a Academia passam a usar a oliveira do 0 A.D. A opção `?olival=antigo` ativa as oliveiras antigas nos bosques.
 - Créditos acrescentados no Livro dos Deuses. As capturas de referência são da branch de origem.
+
+## 10/12/2026 — D-086 · Padaria e moinho, estalagem e banhos isolados
+
+Os três modelos aprovados, suas fontes editáveis e seus verificadores foram trazidos da branch `nikos-2-padaria-moinho`. A padaria e os moinhos fazem parte da mesma montagem. Os arquivos ficam disponíveis para inspeção e para futura implantação, após comparação visual e aprovação do professor. Créditos e autorizações em `ASSETS.md` e `DECISOES.md`.

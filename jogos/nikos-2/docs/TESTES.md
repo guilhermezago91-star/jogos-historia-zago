@@ -727,3 +727,15 @@ Em Chrome de computador (1366 × 768, Three.js r128, WebGL por software), sete s
 A primeira rodada identificou que os altares bloqueavam os pontos de chegada dos quatro santuários, com um braseiro também na passagem. Após o ajuste, a reexecução de pecas-0ad e novos-assets confirmou quatro acessos livres, quatro altares e quatro braseiros carregados. Via Panatenaica foi executada após o ajuste. As demais suítes passaram antes desse ajuste localizado.
 
 Inspeção no jogo: nove peças do campo carregadas fora das vias, bases conferidas, pontos caminháveis em volta da mesa e do poço e colisão no centro de ambos. O Livro mostrou os créditos dos dois lotes. A taverna modular abriu sem acessórios duplicados. Com HTTP 503 simulado, a reserva carregou os seis acessórios. A opção `?olival=antigo` carregou o modelo anterior. O Chrome registrou avisos gráficos e houve rodadas interrompidas por tempo de carregamento, repetidas com sucesso para as suítes afetadas. Celular e desempenho em notebook escolar seguem pendentes.
+
+## 10/12/2026 — D-086 · Modelos isolados da Etapa 3
+
+| Modelo | Rotas de circulação | Three.js r128 | Triângulos |
+|---|---:|---|---:|
+| Padaria e moinho | 6/6 | Aprovado | 14.724 |
+| Estalagem | 29/29 (19 térreo + 10 superior) | Aprovado | 19.547 |
+| Banhos públicos | 16/16 | Aprovado | 7.690 |
+
+Os verificadores de circulação foram reexecutados em cópias temporárias e reproduziram os resultados da origem. Os três GLBs abriram em cenas isoladas no Chrome com todas as texturas e grupos esperados, sem erro WebGL ou exceção de console nas telas de 1280 × 780 e 480 × 800. O Edge encerrou durante a tentativa inicial. A repetição no Chrome usou os mesmos verificadores com troca apenas do executável em cópias temporárias.
+
+O jogo abriu e foi conferido no Cerâmico. A taverna modular carregou, o acesso estava caminhável e nenhuma requisição foi feita aos novos modelos. Código, Planta C, missões, colisão e demais assets do jogo têm os mesmos arquivos da base `4b2a606`. A referência de 471 verificações é da Etapa 2. Nesta etapa foram reexecutados os testes isolados e a checagem de abertura e ausência de carregamento. Celular físico e notebook escolar seguem pendentes.
