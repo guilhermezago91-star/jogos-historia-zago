@@ -13,6 +13,8 @@ import { Batch, tileMesh } from './geometria.js';
 import { carregarModeloEmbutido, carregarGLB, criarKit, instanciarKit, matriz, colocarPeca } from '../motor/assets.js';
 import { criarNpc } from '../personagens/npcs.js';
 import { AGORA } from './agora.js';
+import { noLoteEstoaZeus } from './estoa-zeus.js';
+import { MOV } from '../config.js';
 import { cortar } from '../missao/agora-conversas.js';
 
 const PRAZA = { x0: -78, x1: 8, z0: -60, z1: 16 };
@@ -115,7 +117,8 @@ function pedras(scene) {
   const lista = [];
   for (let n = 0; n < 3000 && lista.length < 260; n++) {
     const x = PRAZA.x0 + rnd() * (PRAZA.x1 - PRAZA.x0), z = PRAZA.z0 + rnd() * (PRAZA.z1 - PRAZA.z0);
-    if (!canStand(x, z) || !canStand(x + .8, z) || !canStand(x - .8, z) || !canStand(x, z + .8) || !canStand(x, z - .8)) continue;
+    const livre = (a, b) => canStand(a, b) && !noLoteEstoaZeus(a, b, MOV.RAIO);   // o salão da estoa de Zeus (D-088) conta como antes: sem pedras
+    if (!livre(x, z) || !livre(x + .8, z) || !livre(x - .8, z) || !livre(x, z + .8) || !livre(x, z - .8)) continue;
     lista.push([x, z, .27 + rnd() * .8, .26 + rnd() * .7, rnd() * 6.28]);
   }
   const geo = new THREE.DodecahedronGeometry(.22, 0); geo.scale(1, .32, .8);

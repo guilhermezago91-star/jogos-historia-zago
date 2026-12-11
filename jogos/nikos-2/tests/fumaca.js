@@ -542,10 +542,16 @@ export async function rodar() {
     ok('Ágora: estoas do 0 A.D. instanciadas (um conjunto por estoa, blocos provisórios escondidos)', AGORA.estoasGLB && AGORA.conjuntosEstoa.length === 4 && AGORA.conjuntosEstoa.every(c => c.ims.length >= 4), [AGORA.estoasGLB, AGORA.conjuntosEstoa.length]);
     // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
     const furos = [];
-    for (const k of ['hephaestus', ...ESTOAS, 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
+    for (const k of ['hephaestus', ...ESTOAS.filter(e => e !== 'zeus_stoa'), 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {   // a de Zeus tem salão (D-088)
       const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
     }
     ok('Ágora: Hefesteion, estoas, fonte, altares e monumentos bloqueiam em todo o lote', furos.length === 0, furos.slice(0, 6));
+    // Estoa de Zeus (D-088): entra-se pela colunata; paredes, bancos e colunas bloqueiam; o salão é livre e tem piso a 0,68 u
+    { const { ESTOA_ZEUS, medidasEstoaZeus } = await import('../js/mundo/estoa-zeus.js'), m = medidasEstoaZeus(), E = ESTOA_ZEUS, zs = E.zsColunas || [];
+      const livre = [[m.colunata, m.L.z], [m.meio + 1.3, m.L.z - 3], [m.meio - 1.2, m.L.z + 4], [m.meio, m.L.z]].every(([x, z]) => C.canStand(x, z));   // vão da colunata e o salão
+      const bloqueia = [[m.fundo - .2, m.L.z], [m.L.x, m.norte + .4], [m.L.x, m.sul - .4], [m.fundo + .4, m.L.z], [m.colunata, m.L.z - 1], ...zs.map(z => [m.meio, z])].every(([x, z]) => !C.canStand(x, z));
+      const piso = Math.abs(C.groundY(m.meio + 1.3, m.L.z - 3) - (E.y0 + m.piso)) < .01;
+      ok('Estoa de Zeus: colunata e salão livres; paredes, bancos, colunas internas e da frente bloqueiam; piso do salão', E.pronto && zs.length === 4 && E.colunas.length >= 3 && livre && bloqueia && piso, { livre, bloqueia, piso, colunas: zs.length }); }
     // Tholos: parede inteira (menos a porta), porta e interior livres, mesa bloqueia
     const Wt = (e, lx, lz) => [LOC[e.id].x + lx * Math.cos(e.ry) + lz * Math.sin(e.ry), LOC[e.id].z - lx * Math.sin(e.ry) + lz * Math.cos(e.ry)];
     const eT = { id: 'tholos', ry: AGORA.entradas.tolos.ry }, RT = AGORA.entradas.tolos.R;
@@ -558,7 +564,7 @@ export async function rodar() {
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
       const frente = e => { const E = AGORA.estoas.find(q => q.id === e); return [E.x + Math.sin(E.ry) * (E.prof / 2 + 2), E.z + Math.cos(E.ry) * (E.prof / 2 + 2)]; };
-      const alvos = { tholos: AGORA.entradas.tolos.dentro, bouleuterio: AGORA.entradas.bouleuterio.dentro, heliaia: AGORA.entradas.heliaia.dentro, fonte: AGORA.entradas.fonte.fora,
+      const alvos = { 'salão da estoa de Zeus': (await import('../js/mundo/estoa-zeus.js')).ESTOA_ZEUS.entrada.dentro, tholos: AGORA.entradas.tolos.dentro, bouleuterio: AGORA.entradas.bouleuterio.dentro, heliaia: AGORA.entradas.heliaia.dentro, fonte: AGORA.entradas.fonte.fora,
         hermas: [LOC.herms.x, LOC.herms.z + 3], altar: [LOC.altar.x, LOC.altar.z + 4], tiranicidas: [LOC.tyrannicides.x, LOC.tyrannicides.z + 3], epônimos: [LOC.eponymous.x + 3.5, LOC.eponymous.z], marco: [LOC.horos.x, LOC.horos.z - 2], zeus: [pre.zeus_altar.x + 3, pre.zeus_altar.z],
         ...Object.fromEntries(ESTOAS.map(e => [e, frente(e)])), ...Object.fromEntries(Object.entries(MERCADO).map(([k, v]) => ['barraca ' + k, v.frente])) };
       const X0 = -125, Z0 = -90, W = 160, H2 = 150, d = new Int16Array(W * H2).fill(-1), q = [[Math.round(LOC.agora.x - X0), Math.round(LOC.agora.z - Z0)]]; d[q[0][1] * W + q[0][0]] = 0;
@@ -580,8 +586,10 @@ export async function rodar() {
     }
     // nada flutua nem está enterrado: de baixo do chão, o primeiro raio encontra pedra encostada no chão; de cima, a pedra passa de 1 u do chão
     {
-      const rc = new THREE.Raycaster(), alvo = OCLUSORES.filter(o => o.visible), V = THREE.Vector3, pts = [], falhas = [];
-      for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : .7; for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + sz * (b.d / 2 - ins)]); }
+      const rc = new THREE.Raycaster(), V = THREE.Vector3, pts = [], falhas = [];
+      const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
+      for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : .7; const dz = k === 'zeus_stoa' ? -1 : 0, hd = k === 'zeus_stoa' ? b.d / 2 - 1 : b.d / 2;   // o modelo da de Zeus ocupa z −59…−41 (o lote vai a −39)
+        for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + dz + sz * (hd - ins)]); }
       for (const a of [1.5, 3.1, 4.7]) pts.push(['tolos', ...Wt(eT, Math.sin(a) * 5.0, Math.cos(a) * 5.0)]);
       for (const [k, x, z] of pts) {
         const g = Hh(x, z);

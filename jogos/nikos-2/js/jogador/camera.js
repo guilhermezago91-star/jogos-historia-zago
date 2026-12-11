@@ -102,9 +102,11 @@ function direcaoPedida() {
     return;
   }
   // Interiores 06/12/2026: dentro das casas, câmera a ~35° e no máximo a 6,5 u (devolve a distância de antes ao sair)
-  if (P.interior && !CAM.first) { if (CAM.distRua === undefined) { CAM.distRua = CAM.dist; CAM.dist = Math.min(CAM.dist, INTERIOR_DIST); } }
+  // Estoa de Zeus (D-088): salão alto e aberto na frente; P.interiorCam pede câmera mais baixa e mais perto (fica sob o madeiramento)
+  const ic = P.interior && P.interiorCam;
+  if (P.interior && !CAM.first) { if (CAM.distRua === undefined) { CAM.distRua = CAM.dist; CAM.dist = Math.min(CAM.dist, ic ? ic.dist : INTERIOR_DIST); } }
   else if (CAM.distRua !== undefined) { CAM.dist = CAM.distRua; CAM.distRua = undefined; }
-  if (!CAM.freeLook) { CAM.yaw = P.face - Math.PI; CAM.pitch = CAM.first ? FIRST_PITCH : (P.interior ? INTERIOR_PITCH : DEFAULT_PITCH); }
+  if (!CAM.freeLook) { CAM.yaw = P.face - Math.PI; CAM.pitch = CAM.first ? FIRST_PITCH : (P.interior ? (ic ? ic.pitch : INTERIOR_PITCH) : DEFAULT_PITCH); }
 }
 // andar ou virar pelo teclado encerra o olhar livre (D-016)
 export function retomarAcompanhamento() { if (!drag) CAM.freeLook = false; }

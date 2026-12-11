@@ -701,3 +701,25 @@ O professor aprovou no chat os três locais apresentados no antes e depois da Et
 As três posições ficam fora da muralha. Padaria e banhos ladeiam o caminho da Necrópole. A estalagem fica recuada do caminho. As posições da padaria e da estalagem são escolhas cenográficas. Os banhos diante do Dípilo têm referência arqueológica, com posição adaptada à Planta C. [Relatório do Instituto Arqueológico Alemão](https://publications.dainst.org/journals/index.php/efb/article/view/1749)
 
 A cobertura abre quando Nikos entra e volta ao sair. A estalagem tem piso de cima e escada. Os pontos de visita `?visita=padaria`, `?visita=estalagem` e `?visita=banhos` facilitam a inspeção. Planta C, vias, missões, população e os três GLBs existentes foram preservados. A aprovação da posição autorizou a prévia jogável local. O envio à paridade exige aprovação específica.
+
+## D-088 — Interior visitável da Estoa de Zeus Eleutherios (10/12/2026)
+
+Pedido do professor: melhorar só o interior da Estoa de Zeus já existente (lote `zeus_stoa` da Planta C v1.6, 8 × 20 u, centro −68; −49, frente para o leste), sem reconstruir o prédio, sem mexer na fachada, nas medidas externas, na posição, nas missões, nos diálogos e sem pessoas novas. Referência: a prancha `docs/referencia/Interior da Stoa de Zeus Eleutherios.png`.
+
+**Como era.** O modelo `stoa` do 0 A.D. (`0ad/agora0ad.glb`) é oco, mas o lote inteiro era um bloco sólido (D-038): ninguém entrava. Por dentro, o modelo tinha um corredor de 3,5 u e, no meio do salão, uma parede solta com um painel de mosaico, uma porta de bronze, um quadro com Pégaso e um escudo.
+
+**O que mudou (só dentro da colunata).**
+- A estoa de Zeus usa uma cópia própria do mesmo modelo, sem o que estava dentro do salão (parede solta, painéis, porta, escudo e um vaso). Telhado, colunata, degraus, empenas e paredes de fora são os mesmos triângulos, no mesmo lugar e na mesma altura (as outras três estoas continuam instanciadas como antes).
+- Salão inteiro de 6 u de fundo e 15 u de comprimento, com piso de lajes (o do próprio modelo) a 0,68 u.
+- Fileira central de 4 colunas jônicas, com o dobro do vão da colunata da frente (8 colunas da frente para 4 de dentro), feitas com a própria coluna do modelo (base, fuste e capitel), com o fuste alongado até a viga. Nenhum GLB novo.
+- Paredes por dentro: reboco claro, soco de calcário, filete vermelho e faixa de meandro azul e vermelha (hipótese de policromia, como na prancha). As paredes norte e sul acompanham as duas águas do telhado.
+- Madeiramento à vista (hipótese): viga longitudinal sobre as colunas internas, tirantes a cada 2 u, pendurais, viga da cumeeira, frechal, caibros a cada 1 u e forro de tábuas (por dentro não aparecem mais as telhas do modelo). Nada passa do telhado: a superfície do modelo foi medida no jogo (6,15 u na cumeeira, caindo 0,222 u por u).
+- Bancos corridos de pedra junto às paredes oeste (três trechos), norte e sul, como na prancha.
+- Colisões por peça: paredes, bancos, colunas internas e da frente; entra-se pelos vãos da colunata, subindo os dois degraus. Tudo dentro do lote: quem anda fora dele anda igual. As pedrinhas soltas da praça continuam no mesmo lugar (o sorteio trata o lote como antes).
+- Câmera: dentro do salão vale o modo de interior das casas (P.interior), mais baixo e mais perto (4,5 u, inclinação 0,3) para ficar sob as vigas; as colunas e as paredes novas desviam a câmera.
+
+**Fora, de propósito.** Pinturas de Eufranor (séc. IV a.C.), escudos dedicados (o de Cídias é de 279 a.C.) e estátuas internas: posteriores a 415 a.C. Nada de altar, mesas de comércio ou móveis de casa: a estoa continua um pórtico público, aberto para a praça. A estátua e o altar de Zeus Libertador continuam diante da estoa, como estavam.
+
+**Fontes.** Thompson, H. A. "Buildings on the West Side of the Agora", *Hesperia* 6 (1937): planta com a fileira interna jônica e as alas salientes; Camp, J. M. *The Athenian Agora* (1986); Pausânias 1.3.3–4 (pinturas de Eufranor e escudos, posteriores). Policromia, madeiramento, bancos e número exato de suportes são hipóteses de representação, como diz a prancha.
+
+**Arquivos.** `js/mundo/estoa-zeus.js` (novo); `js/mundo/agora.js` (a estoa de Zeus deixa de ser bloco sólido e de ser oclusor inteiro; a altura do modelo é a do chão antes do piso novo); `js/jogador/camera.js` (`P.interiorCam` opcional); `js/mundo/agora-extras.js` (pedrinhas fora do salão); `tests/fumaca.js` (a estoa de Zeus sai da checagem de lote sólido e ganha a sua).

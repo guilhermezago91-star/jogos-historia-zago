@@ -313,3 +313,7 @@ Os três modelos aprovados, suas fontes editáveis e seus verificadores foram tr
 ## 10/12/2026 — D-087 · Prévia jogável no Cerâmico
 
 Padaria com moinho, estalagem e banhos colocados nos três locais aprovados. Os interiores têm pisos e colisores; as coberturas abrem para a câmera. A estalagem inclui acesso ao andar superior. A implantação está em branch de teste local.
+
+## 10/12/2026 — D-088 · Interior da Estoa de Zeus Eleutherios
+
+Dá para entrar na Estoa de Zeus pelos vãos da colunata. O salão ganhou fileira central de colunas jônicas, reboco com soco e faixa de meandro, madeiramento à vista com forro, e bancos de pedra nas três paredes. Saíram o painel de mosaico, a porta de bronze, o quadro e o escudo de dentro do modelo (fora de 415 a.C.). Fachada, telhado, medidas e posição não mudaram. Branch local `nikos-2-estoa-interior`.

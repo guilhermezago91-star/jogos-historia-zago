@@ -17,6 +17,7 @@ import { camera } from '../motor/cena.js';
 import { P } from '../estado.js';
 import { ornamentarAgora } from './agora-ornatos.js';
 import { construirPredios } from './agora-predios.js';
+import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-zeus.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -338,13 +339,14 @@ function estoas(B, scene) {
     const L = LOC[s.id], f = FP[s.id], y0 = groundY(L.x, L.z);
     const ao = Math.abs(Math.sin(s.ry)) > .5, comp = ao ? f.depth : f.width, prof = ao ? f.width : f.depth;   // comprimento e fundura no modelo
     blocos.box(L.x, y0 - .2, L.z, f.width, s.h + .2, f.depth, 0, 0xd8cfb4);   // enquanto o modelo não chega (e se falhar)
-    addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, s.id);                          // a estoa é sólida (a colunata fica só para ver, como no original)
-    AGORA.estoas.push({ id: s.id, x: L.x, z: L.z, w: f.width, d: f.depth, ry: s.ry, comp, prof });
+    if (s.id !== 'zeus_stoa') addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, s.id);   // a estoa é sólida (a colunata fica só para ver, como no original)
+    AGORA.estoas.push({ id: s.id, x: L.x, z: L.z, w: f.width, d: f.depth, ry: s.ry, comp, prof, y0 });   // y0: chão antes do piso do salão de Zeus
     AGORA.predios[s.id] = { x: L.x, z: L.z, w: f.width, d: f.depth };
   }
   const mb = blocos.mesh(); scene.add(mb);
   // a câmera não entra nas estoas: caixa invisível do tamanho de cada uma
-  const occ = new Batch(); for (const e of AGORA.estoas) occ.box(e.x, groundY(e.x, e.z), e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
+  interiorEstoaZeus(scene);   // a de Zeus tem salão visitável (D-088): paredes, bancos, colunata e piso com colisão própria
+  const occ = new Batch(); for (const e of AGORA.estoas) if (e.id !== 'zeus_stoa') occ.box(e.x, groundY(e.x, e.z), e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
   const om = occ.mesh(); om.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(om); OCLUSORES.push(om);
   carregarGLB('0ad/agora0ad.glb').then(g => {
     const kit = criarKit(g, 'stoa', true);
@@ -353,9 +355,10 @@ function estoas(B, scene) {
       const c = Math.cos(e.ry), sn = Math.sin(e.ry), mats = [];
       for (let i = 0; i < n; i++) {
         const lx = -e.comp / 2 + (i + .5) * mod, x = e.x + lx * c, z = e.z - lx * sn;
-        mats.push(matriz(x, groundY(x, z) + .05, z, e.ry, mod / kit.size.x, h / kit.size.y, e.prof / kit.size.z));
+        mats.push(matriz(x, (e.id === 'zeus_stoa' ? e.y0 : groundY(x, z)) + .05, z, e.ry, mod / kit.size.x, h / kit.size.y, e.prof / kit.size.z));
       }
-      AGORA.conjuntosEstoa.push({ ims: instanciarKit(kit, mats, scene), x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 });
+      const ims = e.id === 'zeus_stoa' ? cascaEstoaZeus(kit, mats[0], scene) : instanciarKit(kit, mats, scene);   // um módulo só (20 : 8)
+      AGORA.conjuntosEstoa.push({ ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 });
     }
     mb.visible = false; AGORA.estoasGLB = true;
   }).catch(err => console.warn('Estoas do 0 A.D. não carregadas (ficam os blocos):', err && err.message));
@@ -402,6 +405,7 @@ export function atualizarAgora(dt, t) {
     const v = _fr.intersectsSphere(_esf.set(_c.set(c.x, c.y, c.z), c.r));
     if (c.ims[0].visible !== v) for (const im of c.ims) im.visible = v;
   }
+  atualizarEstoaZeus();
   const longe = Math.hypot(P.x - LOC.agora.x, P.z - LOC.agora.z) >= PERTO_DETALHE;
   for (const d of AGORA.detalhes) if (d.visible === longe) d.visible = !longe;
 }

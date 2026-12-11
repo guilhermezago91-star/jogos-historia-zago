@@ -751,3 +751,13 @@ Chrome de computador, 1366 × 768, Three.js r128. As 28 checagens dirigidas pass
 | Novos assets | 20/20 | 20/20 |
 
 Os HTTP 404 da fumaça vieram da falha provocada pelo teste do quarteirão 022. Uma checagem adicional simulou HTTP 503 no GLB da padaria e nas medidas dos banhos. O jogo abriu, a taverna e a estalagem carregaram e as duas construções ausentes não deixaram colisores. As demais suítes da Etapa 2 não foram repetidas nesta rodada. Celular físico e notebook escolar seguem pendentes.
+
+## 10/12/2026 — D-088 · Interior da Estoa de Zeus
+
+Painel do navegador do app (Chromium, Three.js r128), branch `nikos-2-estoa-interior` sobre a paridade `78b8d7d`.
+
+- Fumaça: **259 de 260** (259 de antes + 1 nova, "Estoa de Zeus: colunata e salão livres; paredes, bancos, colunas internas e da frente bloqueiam; piso do salão", que passou). Todas as checagens da Ágora passaram, inclusive "do centro da praça dá para chegar andando…", que agora inclui o salão da estoa. A única falha é a NIK-014 (cozinha da casa de Nikos, de 8 a 12 px). Ela falha conhecidamente em janela pequena, e o painel estava com 252 × 602 px na rodada final, porque o app desfez o tamanho de 1366 × 768. Essa checagem não passa por nenhum arquivo mexido aqui; falta repeti-la numa janela grande.
+- Ajustes de teste: a estoa de Zeus saiu da checagem "bloqueiam em todo o lote" (agora se entra nela). Na checagem "nada flutua", os raios da estoa de Zeus passaram a bater no próprio modelo, porque a caixa invisível saiu. Os cantos são os do modelo (z −59…−41), já que o modelo nunca chegou ao fim norte do lote (−39).
+- Andando com o teclado (`__nikos2.simular`): Nikos sobe os degraus (0 → 0,26 → 0,47 → 0,68), entra pelo vão entre colunas e para no banco do fundo. Câmera dentro do salão a ~3,5 u, sob as vigas. Com Nikos de frente para a parede do fundo, a câmera desvia da coluna da frente.
+- A fachada é a mesma (foto da prancha). Nenhum furo no telhado (raios de cima, grade de 0,25 u). As pedrinhas da praça estão nos mesmos lugares. Console sem erros.
+- `git diff --stat e50a94a -- jogos/nikos`: vazio.
