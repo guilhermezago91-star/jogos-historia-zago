@@ -342,3 +342,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 ## 11/12/2026 · D-093 · Interior do Bouleutério
 
 - Arquibancadas com cantaria e assentos de madeira, tribuna de pedra perfilada e mesa do escriba com tábua de cera e estilete. A cena do Conselho segue acessível na sala.
+
+## 12/12/2026 · D-094 · Bouleutério e Estoa Pintada
+
+- Bouleutério com lajes, rodapé de cantaria, faixa ocre, bancos com bordas trabalhadas e vigas no teto.
+- O salão da Estoa Pintada fica acessível pela colunata para observar os quatro painéis de perto.

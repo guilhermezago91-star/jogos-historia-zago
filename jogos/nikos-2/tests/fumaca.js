@@ -544,7 +544,13 @@ export async function rodar() {
     const ESTOAS = ['royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa'];
     ok('Ágora: prédios e monumentos montados (Hefesteion, Tholos, Bouleutério, Heliaia, Fonte, 4 estoas, 2 altares, Epônimos, Tiranicidas, marco)',
       ['hephaestus', 'tolos', 'bouleuterio', 'heliaia', 'fountain', ...ESTOAS, 'altar', 'zeus_altar', 'eponymous', 'tyrannicides', 'horos'].every(k => pre[k]), Object.keys(pre));
-    const [templo, real] = await Promise.all([AGORA.hefesteionGLB, AGORA.estoaRealGLB]);
+    const [templo, real, pintada] = await Promise.all([AGORA.hefesteionGLB, AGORA.estoaRealGLB, AGORA.estoaPintadaGLB]);
+    const pp = AGORA.entradas.painted_stoa;
+    const ep = pre.painted_stoa;
+    ok('Estoa Pintada: entrada por um vão, salão caminhável e paredes sólidas',
+      pintada && C.canStand(...pp.porta) && C.canStand(...pp.dentro) &&
+      !C.canStand(ep.x, ep.z + 2.46) && !C.canStand(ep.x, ep.z - 2.71) &&
+      C.groundY(...pp.dentro) === pintada.position.y + .638);
     ok('Ágora: quatro estoas montadas, uma por lote', AGORA.estoasGLB && AGORA.conjuntosEstoa.length === 4 && AGORA.conjuntosEstoa.every(c => c.ims.length > 0) && new Set(AGORA.conjuntosEstoa.map(c => `${c.x},${c.z}`)).size === 4, [AGORA.estoasGLB, AGORA.conjuntosEstoa.length]);
     ok('Hefesteion e Estoa Real: modelos locais carregados e 34 mais 8 colunas com colisão', templo && real && C.COLLIDERS.filter(c => c.tag === 'hefesteion-coluna').length === 34 && C.COLLIDERS.filter(c => c.tag === 'estoa-real-coluna').length === 8);
     if (templo && real) {
@@ -555,7 +561,7 @@ export async function rodar() {
     }
     // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
     const furos = [];
-    for (const k of ['painted_stoa', 'south_stoa', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
+    for (const k of ['south_stoa', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
       const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
     }
     ok('Ágora: lotes de edifícios e monumentos sólidos bloqueiam em toda a área', furos.length === 0, furos.slice(0, 6));
@@ -601,7 +607,7 @@ export async function rodar() {
     {
       const rc = new THREE.Raycaster(), V = THREE.Vector3, pts = [], falhas = [];
       const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
-      for (const modelo of [templo, real]) if (modelo) {
+      for (const modelo of [templo, real, pintada]) if (modelo) {
         modelo.updateMatrixWorld(true);
         modelo.traverse(o => { if (o.isMesh) alvo.push(o); });
       }
@@ -637,9 +643,14 @@ export async function rodar() {
     // telhados translúcidos só com Nikos embaixo
     { const tl = id => AGORA.telhados.find(t => t.id === id).mesh.material.opacity;
       P.x = ent.tolos.dentro[0]; P.z = ent.tolos.dentro[1]; N().simular(25); const t1 = tl('tolos');
-      P.x = ent.bouleuterio.dentro[0]; P.z = ent.bouleuterio.dentro[1]; N().simular(25); const b1 = tl('bouleuterio'), t2 = tl('tolos');
+      P.x = ent.bouleuterio.dentro[0]; P.z = ent.bouleuterio.dentro[1];
+      const V = THREE.Vector3, fixa = N().CAM.fixo, y = C.groundY(P.x, P.z);
+      const enquadrar = h => { N().CAM.fixo = { pos: new V(P.x, y + h, P.z), alvo: new V(P.x - 2, y + 1, P.z), corte: true }; N().simular(25); };
+      enquadrar(9); const b1 = tl('bouleuterio'), t2 = tl('tolos');
+      enquadrar(2); const interior = tl('bouleuterio');
+      N().CAM.fixo = fixa;
       P.x = ent.bouleuterio.fora[0]; P.z = ent.bouleuterio.fora[1]; N().simular(25); const b2 = tl('bouleuterio');
-      ok('Ágora: telhado do Tholos e do Bouleutério ficam translúcidos só com Nikos embaixo', t1 < .5 && b1 < .5 && t2 === 1 && b2 === 1, [t1, b1, t2, b2]); }
+      ok('Ágora: cobertura do Bouleutério translúcida vista de cima e opaca na sala', t1 < .5 && b1 < .5 && t2 === 1 && b2 === 1 && interior === 1, [t1, b1, t2, b2, interior]); }
     // pessoas por distância e pela tela: sentados nos prédios, somem longe; conselho, prítanes e jurados contados
     { const [gT, gB, gH] = AGORA.grupos;
       const sentados = g => g.figs.filter(f => f.seated).length;

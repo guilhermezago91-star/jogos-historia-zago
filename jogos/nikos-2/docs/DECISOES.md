@@ -769,3 +769,9 @@ Os quatro painéis da Estoa Pintada ganham ilustrações de Énoe, Amazonas, tom
 Acabamento na sala da Planta C, centro X −68, Z −21, lote de 13 × 15 u, frente para leste. Mantém as três fileiras retas, os doze conselheiros, o orador, o escriba, as colisões e as quatro falas da cena. Assentos de madeira sobre o escalonamento de cantaria deixam espaço para as pernas dos conselheiros. A tribuna ganhou soco, corpo e tampo de pedra. A mesa retangular do 0 A.D. já usada no Níkos (D-079) foi reaproveitada nas mesmas dimensões da reserva, com díptico de cera e estilete em cima. Um assento baixo fica na posição do escriba.
 
 As plantas publicadas mostram hipóteses distintas para a posição e o arranjo dos assentos do Novo Bouleutério. A madeira é uma escolha plausível. As dimensões da Planta C, as três fileiras, a tribuna e a mesa são a configuração didática do jogo. [Plantas de Travlos e Dinsmoor, acervo Perseus](https://perseus-aa.github.io/items/aa_57.html) · [Planta alternativa, ASCSA](https://agathe.gr/id/agora/image/1997.03.0395)
+
+## D-094 — Revisão do Bouleutério e acesso à Estoa Pintada (12/12/2026)
+
+O acabamento cênico do Bouleutério incorpora juntas nas lajes, rodapé de cantaria, faixa ocre, perfis dos bancos e vigas internas. O teto fica opaco para a câmera sob as vigas e translúcido quando visto de cima com Nikos na sala. A cena do Conselho usa os mesmos pontos e diálogos.
+
+O GLB da Estoa Pintada ganha pisos escalonados e colisões de paredes e colunas, medidos pelo modelo existente. O salão fica disponível depois que o GLB modular carrega. Se o modelo de reserva for usado, seu colisor continua valendo. A Estoa Sul segue com o lote sólido da montagem legada.

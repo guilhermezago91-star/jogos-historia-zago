@@ -45,6 +45,7 @@ export async function substituirEstoaPintada(scene, lote, conjunto) {
     conjunto.ims.forEach(o => scene.remove(o));
     conjunto.ims = [modelo];
     scene.add(modelo);
+    return modelo;
   } catch (erro) {
     console.warn('Estoa Pintada modular indisponível; mantido o modelo anterior:', erro.message);
   }

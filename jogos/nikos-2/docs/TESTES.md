@@ -795,3 +795,9 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Comparação em Three.js r128 com a paridade `fe62bdf`. A grade de 3.705 amostras de circulação, as entradas e as posições dos 14 personagens coincidiram com a referência. Teste pelo teclado do caminho a partir da praça até a ação **Ouvir o Conselho**, das quatro falas, do registro da cena e da volta ao passeio.
 - Mesa testada com o GLB do 0 A.D. carregado e com requisição bloqueada. Na falha, a mesa procedural aparece no lugar e a matriz de circulação permanece igual. Na vista geral comparada, o contador passou de 1.558 a 1.559 desenhos e acrescentou 1.148 triângulos. Desempenho em dispositivo físico ainda precisa ser medido.
 - Fumaça da revisão final no Edge: **267/267**.
+
+## 12/12/2026 · Bouleutério e Estoa Pintada (D-094)
+
+- Edge e Three.js r128. Na base `5faa20e`, o jogador era barrado pelo lote inteiro na Estoa Pintada e na Estoa Sul. Na revisão, o percurso dirigido entrou pela colunata da Estoa Pintada, chegou aos quatro painéis e voltou pela mesma passagem. A parede dos fundos continuou bloqueando o jogador.
+- As 3.705 amostras de circulação e as posições do elenco do Bouleutério coincidiram com a base. O teste de jogo entrou pela colunata, abriu **Ouvir o Conselho**, avançou quatro falas e voltou ao passeio. As vistas internas verificaram o teto opaco com vigas e o novo acabamento.
+- Fumaça final: **268/268**, incluindo acesso à Estoa Pintada e mudança de opacidade do teto do Bouleutério conforme a posição da câmera.

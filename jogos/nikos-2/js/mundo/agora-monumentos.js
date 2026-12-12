@@ -124,6 +124,37 @@ export async function montarHefesteion(scene, reserva, agora) {
   }
 }
 
+export function abrirEstoaPintada(scene, lote, modelo, reservaCamera, agora) {
+  const { x, z, y0 } = lote, local = (lx, lz) => [x + lx, z + lz];
+  const tag = 'estoa-pintada';
+  cobertura(agora, modelo, 'painted_stoa', { x0: x - 13.56, x1: x + 13.56, z0: z - 2.46, z1: z + 2.46 }, ['Cobertura_removivel']);
+  for (let i = 0; i < 3; i++) {
+    const frente = 3.49 - .22 * i, fundo = -3.25 + .07 * i;
+    addPisoOBB(x, z + (frente + fundo) / 2, 14.49 - .17 * i, (frente - fundo) / 2, 0, y0 + .21 * (i + 1));
+  }
+  addPisoOBB(x, z - .14, 14.07, 2.78, 0, y0 + .638);
+  const camera = paredes(local, y0 + .63, 0, tag + '-parede', [
+    [0, -2.71, 28.08, .50, 4.21],
+    [-13.8, -.325, .48, 5.13, 3.35], [13.8, -.325, .48, 5.13, 3.35],
+    [-13.8, 2.44, .52, .52, 3.35], [13.8, 2.44, .52, .52, 3.35],
+  ]);
+  const dorica = new THREE.CylinderGeometry(.23, .28, 3.35, 10);
+  const jonica = new THREE.CylinderGeometry(.22, .29, 4.91, 10);
+  for (let i = 1; i < 24; i++) {
+    const cx = x + (i - 12) * 1.15;
+    addCirc(cx, z + 2.46, .28, tag + '-coluna', null, .26);
+    camera.parte(dorica, 0, cx, y0 + .63 + 3.35 / 2, z + 2.46);
+    if (i % 2) {
+      addCirc(cx, z - .05, .29, tag + '-coluna');
+      camera.parte(jonica, 0, cx, y0 + .63 + 4.91 / 2, z - .05);
+    }
+  }
+  ocluirCamera(scene, camera);
+  retirar(scene, [reservaCamera]);
+  removerColisores('painted_stoa');
+  agora.entradas.painted_stoa = { fora: local(.575, 4.45), porta: local(.575, 2.46), dentro: local(0, -1.45) };
+}
+
 export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agora) {
   const { x, z, y0 } = lote, local = (lx, lz) => [x + lx, z + lz];
   const teto = ['Cobertura removível'];

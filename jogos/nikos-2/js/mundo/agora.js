@@ -19,7 +19,7 @@ import { ornamentarAgora } from './agora-ornatos.js';
 import { construirPredios } from './agora-predios.js';
 import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-zeus.js';
 import { substituirEstoaPintada } from './estoa-pintada.js';
-import { montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
+import { abrirEstoaPintada, montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -199,7 +199,8 @@ function bouleuterio(B, scene) {
   const BR = new Batch(), Tr = ref(BR, L.x, L.z, ry, y0);
   Tr.box(0, 6.0, 0, Wl + .8, .5, Dl + .6, COR.marmore);
   Tr.parte(empena(Dl + .4, Wl + .6, 2.0), COR.telha, 0, 6.5, 0);
-  telhado(scene, BR, rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), 'bouleuterio');
+  for (const z of [-4.9, -2.8, -.7, 1.4, 3.5, 5.6]) Tr.box(0, 5.76, z, 14, .24, .17, 0x755136);
+  telhado(scene, BR, { ...rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), tetoY: y0 + 6 }, 'bouleuterio');
   // colisões: paredes, colunas, degraus (um bloco só), tribuna e mesa
   T.solid(0, zb, Wl / 2, .3, 'boule-fundo'); for (const s of [-1, 1]) T.solid(s * (Wl / 2 - .25), 0, .3, Dl / 2, 'boule-lado');
   for (let i = 0; i < 5; i++) T.circ(-6 + i * 3, zf, .42, 'boule-coluna');
@@ -220,8 +221,19 @@ function bouleuterio(B, scene) {
 }
 
 function acabarBouleuterio(T, scene, L, ry, y0, degraus) {
-  const cantaria = [0xc4b6a1, 0xb4a792, 0xcbbda7, 0xbfb09a];
-  const madeira = [0x996737, 0xb18048];
+  const cantaria = [0xb3a18a, 0xa89783, 0xb8a891, 0xae9c87];
+  const madeira = [0x7e583b, 0x8b6242];
+  const lajes = [0xb8ab95, 0xc3b49e, 0xbeb09a, 0xc1b39c];
+  for (let j = 0; j < 6; j++) for (let i = 0; i < 8; i++) {
+    T.box((i - 3.5) * 1.8, .101, (j - 2.5) * 2.02, 1.789, .005, 2.008, lajes[(i * 3 + j * 5) % lajes.length]);
+  }
+  // Rodapé de cantaria e faixa ocre contínua nas três faces internas.
+  for (let i = 0; i < 10; i++) T.box((i - 4.5) * 1.44, .1, -5.983, 1.426, 1.0, .03, cantaria[i % 4]);
+  T.box(0, 1.1, -5.98, 14.4, .075, .035, 0x854d36);
+  for (const s of [-1, 1]) {
+    for (let i = 0; i < 8; i++) T.box(s * 6.982, .1, (i - 3.5) * 1.55, .03, 1.0, 1.536, cantaria[(i + 1) % 4]);
+    T.box(s * 6.98, 1.1, 0, .035, .075, 12.4, 0x854d36);
+  }
   for (const [z, h] of degraus) {
     // O piso da fileira fica abaixo dos assentos, com espaço para as pernas dos conselheiros.
     const piso = h - .32;
@@ -229,17 +241,22 @@ function acabarBouleuterio(T, scene, L, ry, y0, degraus) {
     for (let i = 0; i < 13; i++) {
       T.box(i - 6, .1, z + .614, .981, piso - .125, .072, cantaria[i % cantaria.length]);
     }
-    T.box(0, piso - .025, z, 13, .025, 1.3, 0xd3c5ae);
+    T.box(0, piso - .025, z, 13, .025, 1.3, 0xb9a990);
     for (const x of [-4.2, -1.4, 1.4, 4.2]) {
       for (const dx of [-1.13, 1.13]) T.box(x + dx, piso, z - .08, .16, .265, .43, 0x6c482e);
-      for (let i = 0; i < 2; i++) T.box(x, h - .055, z - .19 + i * .208, 2.70, .055, .20, madeira[i]);
+      for (let i = 0; i < 2; i++) {
+        const bancoZ = z - .19 + i * .208;
+        T.box(x, h - .078, bancoZ, 2.70, .056, .20, madeira[i]);
+        T.box(x, h - .022, bancoZ, 2.64, .022, .171, madeira[i]);
+      }
     }
   }
 
   // Três perfis, com a mesma base e o mesmo topo da tribuna anterior.
   T.box(0, .1, 1.6, 1.6, .11, 1.2, 0xb4a389);
   T.box(0, .21, 1.6, 1.49, .30, 1.09, 0xcebea2);
-  T.box(0, .51, 1.6, 1.6, .09, 1.2, 0xe4d4b6);
+  T.box(0, .51, 1.6, 1.6, .035, 1.2, 0x9d8b74);
+  T.box(0, .545, 1.6, 1.56, .055, 1.16, 0xd2c0a1);
 
   const lx = 4.6, lz = 2.4;
   // O assento fica sob o escriba, dentro da margem que o colisor da mesa já protege.
@@ -401,12 +418,13 @@ function estoas(B, scene) {
   const mb = blocos.mesh(); scene.add(mb);
   // a câmera não entra nas estoas: caixa invisível do tamanho de cada uma
   interiorEstoaZeus(scene);   // a de Zeus tem salão visitável (D-088): paredes, bancos, colunata e piso com colisão própria
-  const occ = new Batch(); for (const e of AGORA.estoas) if (e.id !== 'zeus_stoa' && e.id !== 'royal_stoa') occ.box(e.x, groundY(e.x, e.z), e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
-  const om = occ.mesh(); om.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(om); OCLUSORES.push(om);
-  const eReal = AGORA.estoas.find(e => e.id === 'royal_stoa');
-  const bReal = new Batch(); bReal.box(eReal.x, eReal.y0, eReal.z, eReal.w, 6.5, eReal.d, 0, 0);
-  const reservaReal = bReal.mesh(); reservaReal.material.visible = false;
-  scene.add(reservaReal); OCLUSORES.push(reservaReal);
+  const reservasCamera = new Map();
+  for (const e of AGORA.estoas) {
+    if (e.id === 'zeus_stoa') continue;
+    const B = new Batch(); B.box(e.x, e.y0, e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
+    const reserva = B.mesh(); reserva.material.visible = false;
+    scene.add(reserva); OCLUSORES.push(reserva); reservasCamera.set(e.id, reserva);
+  }
   carregarGLB('0ad/agora0ad.glb').then(g => {
     const kit = criarKit(g, 'stoa', true);
     for (const e of AGORA.estoas) {   // um conjunto por estoa: o que está fora da tela não é desenhado (atualizarAgora)
@@ -419,8 +437,11 @@ function estoas(B, scene) {
       const ims = e.id === 'zeus_stoa' ? cascaEstoaZeus(kit, mats[0], scene) : instanciarKit(kit, mats, scene);   // um módulo só (20 : 8)
       const conjunto = { ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 };
       AGORA.conjuntosEstoa.push(conjunto);
-      if (e.id === 'painted_stoa') substituirEstoaPintada(scene, e, conjunto);
-      if (e.id === 'royal_stoa') AGORA.estoaRealGLB = montarEstoaReal(scene, e, conjunto, reservaReal, AGORA);
+      if (e.id === 'painted_stoa') AGORA.estoaPintadaGLB = substituirEstoaPintada(scene, e, conjunto).then(modelo => {
+        if (modelo) abrirEstoaPintada(scene, e, modelo, reservasCamera.get(e.id), AGORA);
+        return modelo;
+      });
+      if (e.id === 'royal_stoa') AGORA.estoaRealGLB = montarEstoaReal(scene, e, conjunto, reservasCamera.get(e.id), AGORA);
     }
     mb.visible = false; AGORA.estoasGLB = true;
   }).catch(err => console.warn('Estoas do 0 A.D. não carregadas (ficam os blocos):', err && err.message));
@@ -451,7 +472,8 @@ const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _esf = new THREE.Sph
 export function atualizarAgora(dt, t) {
   camera.updateMatrixWorld(); _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv);
   for (const r of AGORA.telhados) {
-    const alvo = dentro(P.x, P.z, r) ? .25 : 1;
+    const sobOTeto = Number.isFinite(r.tetoY) && camera.position.y < r.tetoY && dentro(camera.position.x, camera.position.z, r);
+    const alvo = dentro(P.x, P.z, r) && !sobOTeto ? .25 : 1;
     for (const m of r.materiais || [r.mesh.material]) {
       if (m.opacity === alvo) continue;
       m.opacity += Math.sign(alvo - m.opacity) * Math.min(.08, Math.abs(alvo - m.opacity));
