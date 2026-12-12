@@ -11,7 +11,7 @@ import { groundY } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
 import { acroterio, estatuasFrontao } from './acropole.js';
-import { arteEstoaPintada } from './estoa-pintada.js';
+import { arteEstoaPintada, pinturaPoikile } from './estoa-pintada.js';
 
 const OURO = 0xd9a93c, VERMELHO = 0xa8322a, AZUL = 0x24468f, MADEIRA = 0x6b4a2a;
 
@@ -91,6 +91,7 @@ function maratona(scene) {
   const tex = new THREE.CanvasTexture(cv), mat = new THREE.MeshLambertMaterial({ map: tex }), geo = new THREE.PlaneGeometry(5, 3);
   const L = LOC.painted_stoa, y = groundY(L.x, L.z) + 2.7;
   const p = new THREE.Mesh(geo, mat); p.position.set(L.x + 8, y, PAREDE_POIKILE); scene.add(p);
+  pinturaPoikile(p, 'maratona');
 }
 export const PAREDE_POIKILE = -64.98;   // face interna da parede do fundo do Pórtico Pintado (medida no modelo do 0 A.D., D-060)
 

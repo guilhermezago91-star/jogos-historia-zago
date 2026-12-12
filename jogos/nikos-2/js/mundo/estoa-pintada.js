@@ -4,6 +4,19 @@ const ARTE = 'pinturas-e-escudos-estoa-pintada';
 const PAREDE_ATUAL = -64.98;
 const FACE_NOVA_LOCAL = -2.46;
 
+export function pinturaPoikile(quadro, tema) {
+  quadro.name = `pintura-poikile-${tema}`;
+  new THREE.TextureLoader().load(`./imagens/agora/poikile-${tema}.webp`, textura => {
+    textura.encoding = THREE.sRGBEncoding;
+    const { width, height } = quadro.geometry.parameters;
+    const proporcao = textura.image.width / textura.image.height;
+    quadro.scale.set(Math.min(1, height * proporcao / width), Math.min(1, width / proporcao / height), 1);
+    quadro.material.map.dispose();
+    quadro.material.dispose();
+    quadro.material = new THREE.MeshBasicMaterial({ map: textura, toneMapped: false });
+  }, undefined, () => {}); // O quadro em canvas continua visível se a imagem falhar.
+}
+
 // As pinturas e os escudos da D-060 continuam sendo gerados no jogo.
 export function arteEstoaPintada(scene) {
   let grupo = scene.getObjectByName(ARTE);

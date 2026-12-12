@@ -129,6 +129,19 @@ export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agor
   const teto = ['Cobertura removível'];
   try {
     const modelo = await carregar('estoa-real', x, y0, z, 0, ['Pórtico dórico e antas', ...teto]);
+    const materiais = new Map();
+    modelo.traverse(o => {
+      if (!o.isMesh || !/^(Calcário|Reboco)/.test(o.material.name)) return;
+      const original = o.material;
+      if (!materiais.has(original)) {
+        const m = original.clone();
+        m.emissive.setHex(0xfff1d9);
+        m.emissiveMap = m.map;
+        m.emissiveIntensity = original.name.startsWith('Calcário') ? .46 : .27;
+        materiais.set(original, m);
+      }
+      o.material = materiais.get(original);
+    });
     cobertura(agora, modelo, 'royal_stoa', { x0: x - 8.53, x1: x + 8.53, z0: z - 2.19, z1: z + 2.28 }, teto);
     addPisoOBB(x, z + .05, 9.98, 2.93, 0, y0 + .23);
     addPisoOBB(x, z - .04, 9.79, 2.67, 0, y0 + .46);

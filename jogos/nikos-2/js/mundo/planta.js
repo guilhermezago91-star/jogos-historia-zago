@@ -82,7 +82,19 @@ function hillH(h, x, z) {
   }
   t = Math.sqrt(dx * dx + dz * dz);
   if (t >= 1) return 0;
-  return h.height * (0.6 * smooth(1, 0, t) + 0.4 * (1 - t));
+  const base = h.height * (0.6 * smooth(1, 0, t) + 0.4 * (1 - t));
+  if (h.id !== 'hephaestus') return base;
+  // O terreno chega perto do crepidoma e acompanha o acesso em degraus a leste.
+  const u = x - h.x, v = Math.abs(z - h.z);
+  const borda = Math.hypot(Math.max(0, Math.abs(u) - 10) / 5.6, Math.max(0, v - 4.45) / 6.2);
+  const talude = base + (1 - smooth(0, 1, borda)) * (h.height - .07 - base);
+  if (u <= 8 || u >= 17.3 || v >= 3.9) return Math.max(base, talude);
+  const tPe = 17.3 / h.rx;
+  const pe = h.height * (0.6 * smooth(1, 0, tPe) + 0.4 * (1 - tPe));
+  const topo = h.height - .20;
+  const rampa = topo + (pe - topo) * Math.max(0, (u - 10) / 7.3);
+  const corte = smooth(8, 10, u) * (1 - smooth(2, 3.9, v));
+  return Math.max(base, talude + corte * (Math.min(talude, rampa) - talude));
 }
 function rampNearest(x, z) {
   let best = null;

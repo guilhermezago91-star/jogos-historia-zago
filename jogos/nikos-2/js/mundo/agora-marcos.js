@@ -14,7 +14,7 @@ import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { texEstela } from './acropole-vida.js';
 import { PAREDE_POIKILE } from './agora-ornatos.js';
-import { arteEstoaPintada } from './estoa-pintada.js';
+import { arteEstoaPintada, pinturaPoikile } from './estoa-pintada.js';
 
 const PEDRA = 0xd8cfb8, MARMORE = 0xece4d0, BRONZE = 0x9a7038;
 
@@ -32,14 +32,14 @@ export function construirMarcos(scene) {
 }
 
 /* ---------- Pórtico Pintado: Énoe, Amazonas e Troia (Maratona é o quarto), escudos de Esfactéria ---------- */
-function quadro(scene, x, y, w, h, desenhar) {
+function quadro(scene, tema, x, y, w, h, desenhar) {
   const cv = document.createElement('canvas'); cv.width = 320; cv.height = Math.round(320 * h / w); const c = cv.getContext('2d');
   const ceu = c.createLinearGradient(0, 0, 0, cv.height); ceu.addColorStop(0, '#8fb3c9'); ceu.addColorStop(.6, '#d9c9a0'); ceu.addColorStop(1, '#a88a58');
   c.fillStyle = ceu; c.fillRect(0, 0, cv.width, cv.height);
   desenhar(c, cv.width, cv.height);
   c.strokeStyle = '#5a3a2a'; c.lineWidth = 8; c.strokeRect(4, 4, cv.width - 8, cv.height - 8);
   const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(cv) }));
-  p.position.set(x, y, PAREDE_POIKILE); scene.add(p);
+  p.position.set(x, y, PAREDE_POIKILE); scene.add(p); pinturaPoikile(p, tema);
 }
 // figura no estilo do quadro de Maratona: cabeça, corpo, pernas; escudo redondo (hoplita), meia-lua (amazona) ou nenhum
 function figura(c, x, y, cor, escudo, s = .7) {
@@ -62,19 +62,19 @@ function cavalo(c, x, y, cor) {
 function quadros(scene, B) {
   const L = LOC.painted_stoa, y0 = groundY(L.x, L.z);
   // Énoe: atenienses (vermelho) e espartanos (ocre) em duas filas de hoplitas, em campo aberto
-  quadro(scene, L.x - 6.6, y0 + 2.5, 3.6, 2.4, (c, W, H) => {
+    quadro(scene, 'enoe', L.x - 6.6, y0 + 2.5, 3.6, 2.4, (c, W, H) => {
     c.fillStyle = '#8a7a4a'; c.fillRect(0, H * .78, W, H * .22);
     [30, 75, 120].forEach(x => figura(c, x, H - 18, '#9e2f25', 'redondo'));
     [200, 245, 290].forEach(x => figura(c, x, H - 18, '#b8862e', 'redondo'));
   });
   // Amazonas: os atenienses de Teseu contra as amazonas, a cavalo e a pé, com escudos em meia-lua
-  quadro(scene, L.x - 3, y0 + 2.5, 3, 2.4, (c, W, H) => {
+    quadro(scene, 'amazonas', L.x - 3, y0 + 2.5, 3, 2.4, (c, W, H) => {
     c.fillStyle = '#8a7a4a'; c.fillRect(0, H * .8, W, H * .2);
     figura(c, 45, H - 18, '#9e2f25', 'redondo'); figura(c, 100, H - 22, '#9e2f25', 'redondo');
     cavalo(c, 200, H - 14, '#e9e1cf'); figura(c, 195, H - 52, '#2f6a5a', 'lua', .55); figura(c, 275, H - 18, '#2f6a5a', 'lua');
   });
   // Troia tomada: as muralhas com torres e os reis gregos reunidos depois da vitória
-  quadro(scene, L.x + 3.1, y0 + 2.5, 3.2, 2.4, (c, W, H) => {
+    quadro(scene, 'troia', L.x + 3.1, y0 + 2.5, 3.2, 2.4, (c, W, H) => {
     c.fillStyle = '#c9b48a'; c.strokeStyle = '#5a4a3a'; c.lineWidth = 3;
     c.fillRect(150, 40, 170, H - 70); c.strokeRect(150, 40, 170, H - 70);
     for (const tx of [150, 230, 300]) { c.fillRect(tx - 10, 20, 34, H - 50); c.strokeRect(tx - 10, 20, 34, H - 50); }

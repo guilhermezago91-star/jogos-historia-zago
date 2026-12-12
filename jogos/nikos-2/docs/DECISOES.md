@@ -757,3 +757,9 @@ Os quatro quadros e os três escudos das funções da D-060 são reposicionados 
 Integração autorizada pelo professor em `nikos-2-paridade`. O Hefesteion ocupa o lote X −92, Z −38 (20 × 9 u, fachada para leste) e retoma os materiais e ornamentos do Nikos 1.0 em um períptero dórico de 6 × 13 colunas. Uma escadaria de acesso sobe a encosta existente até a porta oriental, aberta para a visita. A cela sem colunata segue a proposta de Miles e Lynch. Os temas dos murais, Atena no tear e Hefesto na forja, foram escolhidos para o jogo. [Estudo em Hesperia, 2024](https://ascsa.edu.gr/publications/hesperia/article/93/2/191-250)
 
 A Estoa Real ocupa o lote X −73, Z −65 (20 × 6 u, pórtico para sul). O modelo de estudo para 415 a.C. tem oito colunas dóricas entre duas antas e um salão coberto. Pisos, paredes e colunas recebem colisores próprios. As coberturas ficam translúcidas com Nikos por dentro. Cada construção conserva sua versão e colisão anteriores como reserva de carregamento. [Créditos dos modelos](../modelos/agora/LICENCAS.md)
+
+## D-092 — Acabamento da Ágora e painéis da Estoa Pintada (11/12/2026)
+
+Revisão local dos pedidos do professor. O talude do Hefesteion aproxima o terreno do crepidoma e acompanha a escadaria oriental, mantendo a Planta C v1.6 e a implantação D-091. A Estoa Real ganha luz difusa nos materiais de calcário e reboco do GLB existente.
+
+Os quatro painéis da Estoa Pintada ganham ilustrações de Énoe, Amazonas, tomada de Troia e Maratona. São reconstituições modernas no estilo dos murais do Hefesteion, baseadas nos temas e na ordem de Pausânias. O cartão permite ampliar Maratona e propõe uma leitura para a aula. Os escudos e os quadros antigos de reserva permanecem. [Pausânias, 1.15](https://digmill.perseids.org/commentary/116)

@@ -333,3 +333,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Hefesteion dórico de 6 × 13 colunas, com porta oriental aberta para a cela pintada.
 - Estoa Real de oito colunas entre antas. Entrada pelos vãos da fachada e salão visitável no lote da Planta C.
+
+## 11/12/2026 · D-092 · Acabamento da Ágora
+
+- Estoa Real mais clara e Hefesteion apoiado em talude que acompanha a escadaria.
+- Quatro pinturas novas no Pórtico Pintado. O cartão de lugar permite ampliar o painel de Maratona.

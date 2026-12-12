@@ -784,3 +784,8 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Percursos pelo teclado até a cela e o salão e volta à Ágora em primeira e terceira pessoa. A escada do Hefesteion reduziu o desnível do acesso para até 0,252 u por passo simulado em linha reta. Passados os testes de pisos, vãos, paredes e colunas.
 - Com as duas URLs dos GLBs bloqueadas, o jogo manteve o edifício e as colisões anteriores em cada lote. Sem medição de FPS em dispositivo físico.
 - Fumaça da revisão final: **267/267**. A câmera passou sobre as folhas abertas da porta sem cruzar a altura do colisor. A execução de referência em `2746788` teve **259/260**, com o teste antigo que exigia quatro malhas por estoa mesmo após a substituição da Estoa Pintada por um GLB.
+
+## 11/12/2026 · Acabamento da Ágora (D-092)
+
+- Fumaça **267/267** no Edge com Three.js r128. Percursos de ida e volta no Hefesteion e na Estoa Real em primeira e terceira pessoa. Maior diferença de altura num passo simulado de **0,252 u** e **0,23 u**, respectivamente.
+- Cotejo antes e depois nas mesmas vistas. Calcário e reboco da Estoa Real clareados. Quatro texturas carregaram no Pórtico Pintado, com o grupo dos três escudos. O cartão abre Maratona em tamanho maior. Ao bloquear o arquivo de Maratona, o quadro anterior continuou visível e os três painéis restantes carregaram.
