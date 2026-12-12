@@ -104,9 +104,15 @@ function direcaoPedida() {
   // Interiores 06/12/2026: dentro das casas, câmera a ~35° e no máximo a 6,5 u (devolve a distância de antes ao sair)
   // Estoa de Zeus (D-088): salão alto e aberto na frente; P.interiorCam pede câmera mais baixa e mais perto (fica sob o madeiramento)
   const ic = P.interior && P.interiorCam;
-  if (P.interior && !CAM.first) { if (CAM.distRua === undefined) { CAM.distRua = CAM.dist; CAM.dist = Math.min(CAM.dist, ic ? ic.dist : INTERIOR_DIST); } }
+  if (P.interior && !CAM.first && ic?.aproximacao === undefined) { if (CAM.distRua === undefined) { CAM.distRua = CAM.dist; CAM.dist = Math.min(CAM.dist, ic ? ic.dist : INTERIOR_DIST); } }
   else if (CAM.distRua !== undefined) { CAM.dist = CAM.distRua; CAM.distRua = undefined; }
-  if (!CAM.freeLook) { CAM.yaw = P.face - Math.PI; CAM.pitch = CAM.first ? FIRST_PITCH : (P.interior ? (ic ? ic.pitch : INTERIOR_PITCH) : DEFAULT_PITCH); }
+  if (!CAM.freeLook) {
+    CAM.yaw = P.face - Math.PI;
+    const pitch = ic?.aproximacao === undefined
+      ? (P.interior ? (ic?.pitch ?? INTERIOR_PITCH) : DEFAULT_PITCH)
+      : DEFAULT_PITCH + (ic.pitch - DEFAULT_PITCH) * ic.aproximacao;
+    CAM.pitch = CAM.first ? FIRST_PITCH : pitch;
+  }
 }
 // andar ou virar pelo teclado encerra o olhar livre (D-016)
 export function retomarAcompanhamento() { if (!drag) CAM.freeLook = false; }
@@ -120,6 +126,10 @@ export function atualizarCamera(camera, dt) {
     CAM.fade = 0; return;
   }
   direcaoPedida();
+  const ic = P.interiorCam;
+  const dist = !CAM.foco && ic?.aproximacao
+    ? CAM.dist - Math.max(0, CAM.dist - ic.dist) * ic.aproximacao
+    : CAM.dist;
   const snap = CAM.snap; CAM.snap = false;
   const first = CAM.first && !CAM.foco;
   const kA = snap ? 1 : 1 - Math.exp(-dt * 16);
@@ -131,25 +141,25 @@ export function atualizarCamera(camera, dt) {
   if (first) { CAM.toy = 0; CAM.top = 0; CAM.auto = false; }
   else if (CAM.acd <= 0 || snap) {
     CAM.acd = 0.12;
-    const a0 = camFree(tx, ty, tz, CAM.cy, CAM.cp, CAM.dist, true);
-    if (a0 >= Math.min(CAM.dist, COMFORT) * 0.88) { CAM.toy = 0; CAM.top = 0; CAM.auto = false; }
+    const a0 = camFree(tx, ty, tz, CAM.cy, CAM.cp, dist, true);
+    if (a0 >= Math.min(dist, COMFORT) * 0.88) { CAM.toy = 0; CAM.top = 0; CAM.auto = false; }
     else {
       const sk = CAM.sk; let b;
-      if (!snap && sk && Math.hypot(sk.x - tx, sk.z - tz) < 0.25 && Math.abs(sk.ty - ty) < 0.2 && Math.abs(angDiff(sk.cy - CAM.cy)) < 0.03 && Math.abs(sk.cp - CAM.cp) < 0.03 && sk.d === CAM.dist) b = sk.res;
-      else { b = camSearch(tx, ty, tz, CAM.cy, CAM.cp, CAM.dist); CAM.sk = { x: tx, z: tz, ty, cy: CAM.cy, cp: CAM.cp, d: CAM.dist, res: b }; }
+      if (!snap && sk && Math.hypot(sk.x - tx, sk.z - tz) < 0.25 && Math.abs(sk.ty - ty) < 0.2 && Math.abs(angDiff(sk.cy - CAM.cy)) < 0.03 && Math.abs(sk.cp - CAM.cp) < 0.03 && sk.d === dist) b = sk.res;
+      else { b = camSearch(tx, ty, tz, CAM.cy, CAM.cp, dist); CAM.sk = { x: tx, z: tz, ty, cy: CAM.cy, cp: CAM.cp, d: dist, res: b }; }
       CAM.toy = b.oy; CAM.top = b.op; CAM.auto = (b.oy !== 0 || b.op !== 0);
     }
   }
   const kO = snap ? 1 : 1 - Math.exp(-dt * 5);
   CAM.oy += (CAM.toy - CAM.oy) * kO; CAM.op += (CAM.top - CAM.op) * kO;
   const yaw = CAM.cy + CAM.oy, pitch = clamp(CAM.cp + CAM.op, -0.6, 1.4);
-  const al = first ? 0 : camFree(tx, ty, tz, yaw, pitch, CAM.dist, true);
+  const al = first ? 0 : camFree(tx, ty, tz, yaw, pitch, dist, true);
   CAM.allowed = al;
   // antecipa o obstáculo na direção final e no caminho da rotação (D-017, D-018)
-  const alT = first ? CAM.dist : camFree(tx, ty, tz, CAM.yaw + CAM.toy, clamp(CAM.pitch + CAM.top, -0.6, 1.4), CAM.dist, false);
+  const alT = first ? dist : camFree(tx, ty, tz, CAM.yaw + CAM.toy, clamp(CAM.pitch + CAM.top, -0.6, 1.4), dist, false);
   const dyaw = angDiff(CAM.yaw + CAM.toy - yaw);
-  const alL = first ? CAM.dist : Math.min(camFree(tx, ty, tz, yaw + clamp(dyaw, -0.36, 0.36), pitch, CAM.dist, false), camFree(tx, ty, tz, yaw + clamp(dyaw, -0.9, 0.9), pitch, CAM.dist, false));
-  const tgt = first ? 0 : Math.min(CAM.dist, al, alT, alL);
+  const alL = first ? dist : Math.min(camFree(tx, ty, tz, yaw + clamp(dyaw, -0.36, 0.36), pitch, dist, false), camFree(tx, ty, tz, yaw + clamp(dyaw, -0.9, 0.9), pitch, dist, false));
+  const tgt = first ? 0 : Math.min(dist, al, alT, alL);
   if (snap) CAM.dcur = tgt;
   else if (tgt < CAM.dcur) { const stp = (CAM.dcur - tgt) * (first ? 1 - Math.exp(-dt * 9) : 1 - Math.exp(-dt * 28)); CAM.dcur -= first ? stp : Math.min(stp, PULL_MAX * dt); }
   else CAM.dcur += (tgt - CAM.dcur) * (1 - Math.exp(-dt * 3.5));

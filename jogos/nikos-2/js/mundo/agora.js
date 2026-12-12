@@ -21,9 +21,12 @@ import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-z
 import { substituirEstoaPintada } from './estoa-pintada.js';
 import { abrirEstoaPintada, montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
 
+import { montarExteriorBouleuterio } from './bouleuterio-exterior.js';
+
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
 const PERTO_PESSOAS = 38;       // u: o conselho, os prítanes e os jurados só aparecem (e se mexem) a menos disto, e só com o prédio na tela
+const CAM_BOULE = { dist: 3.35, pitch: .60, aproximacao: 0 };
 const PERTO_DETALHE = 80;       // u: estátuas e objetos pequenos somem além disto
 
 export const AGORA = {
@@ -36,6 +39,7 @@ export const AGORA = {
   predios: {},         // id → {x, z, w, d} do volume sólido
   rodas: [],           // rodas de conversa da praça {x, z, pontos, figs}
   pessoas: 0,
+  bouleuterioExterior: null,
   estoasGLB: false
 };
 
@@ -186,24 +190,15 @@ function telhado(scene, Bt, area, id) {
 function bouleuterio(B, scene) {
   const L = LOC.bouleuterion, f = FP.bouleuterion, ry = Math.PI / 2, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);
   const Wl = f.depth, Dl = f.width;   // largura da sala (lado) = 15, fundura (frente-fundo) = 13
-  T.box(0, 0, 0, Wl, .1, Dl, COR.pedra);
-  const zf = Dl / 2 - .5, zb = -Dl / 2 + .25;   // colunas da frente; parede do fundo
-  T.box(0, .1, zb, Wl, 6, .5, COR.reboco);
-  for (const s of [-1, 1]) T.box(s * (Wl / 2 - .25), .1, 0, .5, 6, Dl, COR.reboco);
-  for (let i = 0; i < 5; i++) T.col(-6 + i * 3, .1, zf, .33, .38, 5.4, COR.marmore, 10);
-  T.box(0, 5.5, zf, Wl, .5, .9, COR.marmore);
-  // arquibancadas (3 degraus, o mais alto junto da parede), tribuna do orador e mesa do escriba
-  const degraus = [[zb + 1.0, 1.5], [zb + 2.3, 1.0], [zb + 3.6, .5]];   // [z do degrau, altura do assento]
-  acabarBouleuterio(T, scene, L, ry, y0, degraus);
-  // telhado: laje de mármore e telhas; translúcido com Nikos na sala
+  const zb = -Dl / 2 + .25;
   const BR = new Batch(), Tr = ref(BR, L.x, L.z, ry, y0);
-  Tr.box(0, 6.0, 0, Wl + .8, .5, Dl + .6, COR.marmore);
-  Tr.parte(empena(Dl + .4, Wl + .6, 2.0), COR.telha, 0, 6.5, 0);
-  for (const z of [-4.9, -2.8, -.7, 1.4, 3.5, 5.6]) Tr.box(0, 5.76, z, 14, .24, .17, 0x755136);
-  telhado(scene, BR, { ...rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), tetoY: y0 + 6 }, 'bouleuterio');
-  // colisões: paredes, colunas, degraus (um bloco só), tribuna e mesa
-  T.solid(0, zb, Wl / 2, .3, 'boule-fundo'); for (const s of [-1, 1]) T.solid(s * (Wl / 2 - .25), 0, .3, Dl / 2, 'boule-lado');
-  for (let i = 0; i < 5; i++) T.circ(-6 + i * 3, zf, .42, 'boule-coluna');
+  const exterior = montarExteriorBouleuterio(scene, T, Tr, ref, L, Wl, Dl);
+  AGORA.bouleuterioExterior = exterior.materiais;
+  const telhadoBoule = telhado(scene, BR, { ...rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), tetoY: y0 + 6 }, 'bouleuterio');
+  AGORA.telhados.at(-1).materiais = [telhadoBoule.material, exterior.telhas.material];
+  // As arquibancadas, a tribuna e a mesa ficam na posição da D-094.
+  const degraus = [[zb + 1.0, 1.5], [zb + 2.3, 1.0], [zb + 3.6, .5]];
+  acabarBouleuterio(T, scene, L, ry, y0, degraus);
   T.solid(0, zb + 2.3, 6.6, 2.2, 'boule-degraus'); T.solid(0, 1.6, .85, .65, 'boule-tribuna'); T.solid(4.6, 2.4, .8, .5, 'boule-mesa');
   // o Conselho nos degraus, o orador na tribuna e o escriba à mesa
   const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS, 11);
@@ -492,6 +487,17 @@ export function atualizarAgora(dt, t) {
     if (c.ims[0].visible !== v) for (const im of c.ims) im.visible = v;
   }
   atualizarEstoaZeus();
+  const boule = AGORA.predios.bouleuterio;
+  // A aproximação começa na praça e atinge a distância de interior ao cruzar as colunas.
+  const margemLeste = boule.x + boule.w / 2 + 5 - P.x;
+  const margemOeste = P.x - (boule.x - boule.w / 2 - .5);
+  const margemLateral = boule.d / 2 - Math.abs(P.z - boule.z);
+  const aproximacao = THREE.MathUtils.clamp(Math.min(margemLeste / 5.5, margemOeste / 2.8, margemLateral / 1.6), 0, 1);
+  if (aproximacao > 0) {
+    CAM_BOULE.aproximacao = aproximacao;
+    P.interior = true;
+    P.interiorCam = CAM_BOULE;
+  }
   const longe = Math.hypot(P.x - LOC.agora.x, P.z - LOC.agora.z) >= PERTO_DETALHE;
   for (const d of AGORA.detalhes) if (d.visible === longe) d.visible = !longe;
 }
