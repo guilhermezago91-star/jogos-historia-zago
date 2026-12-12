@@ -29,7 +29,11 @@ function andarAte(x, z, raio, cam, maxQ = 1200) {
 function vigiarCamera(cam, dAntes) {
   const c = N().camera.position, C = N().colisao;
   cam.quadros++;
-  if (C.solidHit(c.x, c.z, 0.05) && c.y < N().P.y + 3.2) cam.dentroDeParede++;     // câmera dentro de parede (abaixo do topo das paredes)
+  const parede = C.solidHit(c.x, c.z, 0.05);
+  if (parede && c.y < N().P.y + 3.2 && (parede.y1 === undefined || c.y <= parede.y1)) {
+    cam.dentroDeParede++;
+    if (!cam.parede) cam.parede = { tag: parede.tag, camera: c.toArray(), jogador: [N().P.x, N().P.y, N().P.z] };
+  }
   if (c.y < N().Hg(c.x, c.z) + 0.45) cam.abaixoDoChao++;
   const salto = dAntes - N().CAM.dcur; // aproximação num quadro
   if (salto > cam.maiorSalto) { cam.maiorSalto = salto; cam.onde = { P: [N().P.x - N().CASA.x, N().P.z - N().CASA.z].map(v => +v.toFixed(2)), de: +dAntes.toFixed(2), para: +N().CAM.dcur.toFixed(2), livre: +N().CAM.allowed.toFixed(2), foco: !!N().CAM.foco }; }
@@ -55,7 +59,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/, // D-074, D-076
     /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077
     /\/jogos\/nikos-2\/modelos\/ceramico\/taverna\.glb$/, // D-080
-    /\/jogos\/nikos-2\/modelos\/agora\/estoa-pintada\.glb$/, // Estoa Pintada
+    /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
   ];
@@ -540,13 +544,21 @@ export async function rodar() {
     const ESTOAS = ['royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa'];
     ok('Ágora: prédios e monumentos montados (Hefesteion, Tholos, Bouleutério, Heliaia, Fonte, 4 estoas, 2 altares, Epônimos, Tiranicidas, marco)',
       ['hephaestus', 'tolos', 'bouleuterio', 'heliaia', 'fountain', ...ESTOAS, 'altar', 'zeus_altar', 'eponymous', 'tyrannicides', 'horos'].every(k => pre[k]), Object.keys(pre));
-    ok('Ágora: estoas do 0 A.D. instanciadas (um conjunto por estoa, blocos provisórios escondidos)', AGORA.estoasGLB && AGORA.conjuntosEstoa.length === 4 && AGORA.conjuntosEstoa.every(c => c.ims.length >= 4), [AGORA.estoasGLB, AGORA.conjuntosEstoa.length]);
+    const [templo, real] = await Promise.all([AGORA.hefesteionGLB, AGORA.estoaRealGLB]);
+    ok('Ágora: quatro estoas montadas, uma por lote', AGORA.estoasGLB && AGORA.conjuntosEstoa.length === 4 && AGORA.conjuntosEstoa.every(c => c.ims.length > 0) && new Set(AGORA.conjuntosEstoa.map(c => `${c.x},${c.z}`)).size === 4, [AGORA.estoasGLB, AGORA.conjuntosEstoa.length]);
+    ok('Hefesteion e Estoa Real: modelos locais carregados e 34 mais 8 colunas com colisão', templo && real && C.COLLIDERS.filter(c => c.tag === 'hefesteion-coluna').length === 34 && C.COLLIDERS.filter(c => c.tag === 'estoa-real-coluna').length === 8);
+    if (templo && real) {
+      const x = pre.hephaestus.x, z = pre.hephaestus.z, xr = pre.royal_stoa.x, zr = pre.royal_stoa.z;
+      const e = AGORA.entradas;
+      ok('Hefesteion: cela visitável, laterais e porta posterior bloqueadas', C.canStand(...e.hephaestus.porta) && C.canStand(...e.hephaestus.dentro) && !C.canStand(x, z + 1.65) && !C.canStand(x - 6.2, z) && C.groundY(x, z) === templo.position.y + .785);
+      ok('Estoa Real: vão e salão livres, colunas e paredes bloqueadas', C.canStand(...e.royal_stoa.porta) && C.canStand(...e.royal_stoa.dentro) && !C.canStand(xr + .975, zr + 2.14) && !C.canStand(xr, zr - 2.44) && C.groundY(xr, zr) === real.position.y + .473);
+    }
     // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
     const furos = [];
-    for (const k of ['hephaestus', ...ESTOAS.filter(e => e !== 'zeus_stoa'), 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {   // a de Zeus tem salão (D-088)
+    for (const k of ['painted_stoa', 'south_stoa', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
       const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
     }
-    ok('Ágora: Hefesteion, estoas, fonte, altares e monumentos bloqueiam em todo o lote', furos.length === 0, furos.slice(0, 6));
+    ok('Ágora: lotes de edifícios e monumentos sólidos bloqueiam em toda a área', furos.length === 0, furos.slice(0, 6));
     // Estoa de Zeus (D-088): entra-se pela colunata; paredes, bancos e colunas bloqueiam; o salão é livre e tem piso a 0,68 u
     { const { ESTOA_ZEUS, medidasEstoaZeus } = await import('../js/mundo/estoa-zeus.js'), m = medidasEstoaZeus(), E = ESTOA_ZEUS, zs = E.zsColunas || [];
       const livre = [[m.colunata, m.L.z], [m.meio + 1.3, m.L.z - 3], [m.meio - 1.2, m.L.z + 4], [m.meio, m.L.z]].every(([x, z]) => C.canStand(x, z));   // vão da colunata e o salão
@@ -589,6 +601,10 @@ export async function rodar() {
     {
       const rc = new THREE.Raycaster(), V = THREE.Vector3, pts = [], falhas = [];
       const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
+      for (const modelo of [templo, real]) if (modelo) {
+        modelo.updateMatrixWorld(true);
+        modelo.traverse(o => { if (o.isMesh) alvo.push(o); });
+      }
       for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : .7; const dz = k === 'zeus_stoa' ? -1 : 0, hd = k === 'zeus_stoa' ? b.d / 2 - 1 : b.d / 2;   // o modelo da de Zeus ocupa z −59…−41 (o lote vai a −39)
         for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + dz + sz * (hd - ins)]); }
       for (const a of [1.5, 3.1, 4.7]) pts.push(['tolos', ...Wt(eT, Math.sin(a) * 5.0, Math.cos(a) * 5.0)]);
@@ -612,6 +628,10 @@ export async function rodar() {
       ok('Bouleutério: a pé pela frente aberta, na sala e de volta' + rot + ' (câmera vigiada)', rB.every(Boolean), rB);
       const rH = rotaA([ent.heliaia.fora, ent.heliaia.porta, ent.heliaia.dentro, Wt(eH2, 0, -2), ent.heliaia.porta, ent.heliaia.fora]);
       ok('Heliaia: a pé pela porta, pelo corredor dos bancos e de volta' + rot + ' (câmera vigiada)', rH.every(Boolean), rH);
+      for (const [id, nome] of [['hephaestus', 'Hefesteion'], ['royal_stoa', 'Estoa Real']]) {
+        const e = ent[id], r = e ? rotaA([e.fora, e.porta, e.dentro, e.porta, e.fora]) : [];
+        ok(nome + ': a pé até o interior e de volta' + rot, r.length === 4 && r.every(Boolean), r);
+      }
     }
     N().CAM.first = false;
     // telhados translúcidos só com Nikos embaixo

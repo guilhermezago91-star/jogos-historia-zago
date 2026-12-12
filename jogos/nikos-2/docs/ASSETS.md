@@ -142,3 +142,5 @@ Nenhum arquivo novo. `js/mundo/casa-nikos-exterior.js` usa, como grão sobre o r
 ## D-090 · Estoa Pintada
 
 `modelos/agora/estoa-pintada.glb` é o GLB local da Estoa Pintada. O GLTFLoader r128 usa o modelo. As pinturas e os escudos permanecem no código. Créditos do modelo e do original de reserva em [LICENCAS.md](../modelos/agora/LICENCAS.md).
+
+`modelos/agora/hefesteion-cela.glb` e `modelos/agora/estoa-real.glb` são os modelos locais da D-091. A textura das duas pinturas do Hefesteion está embutida no GLB. As coberturas são malhas separadas para a vista interna. [Créditos](../modelos/agora/LICENCAS.md)

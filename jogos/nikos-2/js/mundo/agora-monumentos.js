@@ -1,0 +1,159 @@
+import { LOC, FP, Hg } from './planta.js';
+import { footprintBase } from './cidade.js';
+import { addCirc, addOBB, addPisoOBB, OCLUSORES, removerColisores } from './colisao.js';
+import { Batch } from './geometria.js';
+import { carregarGLBLocal } from '../motor/assets.js';
+
+const achar = (modelo, nome) => modelo.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(nome));
+
+async function carregar(nome, x, y, z, giro, partes) {
+  const { scene } = await carregarGLBLocal(`./modelos/agora/${nome}.glb`);
+  const modelo = scene.clone(true);
+  if (partes.some(p => !achar(modelo, p))) throw new Error('GLB incompleto');
+  modelo.name = `${nome}-modular`;
+  modelo.position.set(x, y, z);
+  modelo.rotation.y = giro;
+  modelo.traverse(o => { if (o.isMesh) o.receiveShadow = true; });
+  return modelo;
+}
+
+function retirar(scene, objetos) {
+  for (const o of objetos) {
+    scene.remove(o);
+    const indice = OCLUSORES.indexOf(o);
+    if (indice >= 0) OCLUSORES.splice(indice, 1);
+  }
+}
+
+function cobertura(agora, modelo, id, area, nomes) {
+  const materiais = [];
+  for (const nome of nomes) achar(modelo, nome).traverse(o => {
+    if (!o.isMesh) return;
+    o.material = o.material.clone();
+    materiais.push(o.material);
+  });
+  agora.telhados.push({ id, materiais, ...area });
+}
+
+// Cada caixa conserva as mesmas faces para o jogador e para a câmera, sem testar a malha renderizada a cada raio.
+function paredes(local, piso, giro, tag, caixas) {
+  const batch = new Batch();
+  for (const [lx, lz, w, d, h] of caixas) {
+    const [x, z] = local(lx, lz);
+    addOBB(x, z, w / 2, d / 2, -giro, tag, [-1e9, piso + h]);
+    batch.box(x, piso, z, w, h, d, giro, 0);
+  }
+  return batch;
+}
+
+function ocluirCamera(scene, batch) {
+  const m = batch.mesh(); m.material.visible = false;
+  scene.add(m); OCLUSORES.push(m);
+}
+
+function escadaHefesteion(scene, x, z, y0) {
+  const inicio = x + 17.3, fim = x + 9.99, largura = 2.3;
+  const baixo = Hg(inicio, z), alto = y0 + .25;
+  const n = Math.ceil((alto - baixo) / .24), p = (inicio - fim) / n;
+  const escada = new Batch();
+  for (let i = 0; i < n; i++) {
+    const leste = inicio - i * p, oeste = leste - p, meio = (leste + oeste) / 2;
+    const degrau = baixo + (alto - baixo) * (i + 1) / n;
+    const fundo = Math.min(Hg(leste, z + largura / 2), Hg(leste, z - largura / 2)) - .10;
+    escada.box(meio, fundo, z, p + .002, degrau - fundo, largura, 0, i % 2 ? 0xb8aa91 : 0xc0b299);
+    addPisoOBB(meio, z, p / 2 + .001, largura / 2, 0, degrau);
+  }
+  const pedra = escada.mesh(); pedra.name = 'acesso-escalonado-hefesteion';
+  scene.add(pedra); OCLUSORES.push(pedra);
+  // O embasamento alto barra a subida pelas faces sem degraus.
+  const faixa = [-1e9, y0 + .02], tag = 'hefesteion-base';
+  for (const s of [-1, 1]) {
+    addOBB(x, z + s * 4.49, 9.99, .04, 0, tag, faixa);
+    addOBB(x + 9.99, z + s * (4.49 + largura / 2) / 2, .04, (4.49 - largura / 2) / 2, 0, tag, faixa);
+  }
+  addOBB(x - 9.99, z, .04, 4.49, 0, tag, faixa);
+  return inicio + .75;
+}
+
+export async function montarHefesteion(scene, reserva, agora) {
+  const { x, z } = LOC.hephaestus, f = FP.hephaestus, giro = Math.PI / 2;
+  const y0 = footprintBase(x, z, f.width, f.depth).hi;
+  const local = (lx, lz) => [x + lz, z - lx];
+  const teto = ['Cobertura removível', 'Forro removível'];
+  try {
+    const modelo = await carregar('hefesteion-cela', x, y0, z, giro,
+      ['Colunata períptera', 'Pinturas murais da cela', ...teto]);
+    achar(modelo, 'Pinturas murais da cela').traverse(o => {
+      if (!o.isMesh) return;
+      o.material = o.material.clone();
+      o.material.emissive.setHex(0xffffff);
+      o.material.emissiveMap = o.material.map;
+      o.material.emissiveIntensity = .16;
+    });
+    cobertura(agora, modelo, 'hephaestus', { x0: x - 8.9, x1: x + 8.9, z0: z - 3.35, z1: z + 3.35 }, teto);
+    for (const [hx, hz, h] of [[4.49, 9.99, .25], [4.20, 9.70, .5], [3.92, 9.40, .75], [1.53, 6.08, .785]]) {
+      addPisoOBB(x, z, hx, hz, -giro, y0 + h);
+    }
+    const camera = paredes(local, y0 + .75, giro, 'hefesteion-parede', [
+      [-1.665, 0, .27, 12.66, 4.2], [1.665, 0, .27, 12.66, 4.2],
+      [0, -6.205, 3.06, .25, 4.2],
+      [-1.225, 6.205, .61, .25, 4.2], [1.225, 6.205, .61, .25, 4.2],
+      [-.965, 5.93, .12, .95, 2.32], [.965, 5.93, .12, .95, 2.32],
+    ]);
+    // O fuste tem raio de 0,34 u. Nos vãos estreitos, a folga segue o corpo do personagem.
+    const geo = new THREE.CylinderGeometry(.28, .34, 4.2, 10);
+    const coluna = (lx, lz) => {
+      const [cx, cz] = local(lx, lz);
+      addCirc(cx, cz, .34, 'hefesteion-coluna', null, .27);
+      camera.parte(geo, 0, cx, y0 + 2.85, cz);
+    };
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++) coluna(-3.2 + i * 1.28, s * 8.7);
+      for (let j = 1; j < 12; j++) coluna(s * 3.2, -8.7 + j * 1.45);
+    }
+    ocluirCamera(scene, camera);
+    const inicio = escadaHefesteion(scene, x, z, y0);
+    agora.entradas.hephaestus = { fora: [inicio, z], porta: local(0, 6.3), dentro: local(0, 2.5) };
+    removerColisores('hephaestus');
+    retirar(scene, reserva);
+    scene.add(modelo);
+    return modelo;
+  } catch (erro) {
+    console.warn('Hefesteion modular indisponível; mantido o modelo anterior:', erro.message);
+    return null;
+  }
+}
+
+export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agora) {
+  const { x, z, y0 } = lote, local = (lx, lz) => [x + lx, z + lz];
+  const teto = ['Cobertura removível'];
+  try {
+    const modelo = await carregar('estoa-real', x, y0, z, 0, ['Pórtico dórico e antas', ...teto]);
+    cobertura(agora, modelo, 'royal_stoa', { x0: x - 8.53, x1: x + 8.53, z0: z - 2.19, z1: z + 2.28 }, teto);
+    addPisoOBB(x, z + .05, 9.98, 2.93, 0, y0 + .23);
+    addPisoOBB(x, z - .04, 9.79, 2.67, 0, y0 + .46);
+    addPisoOBB(x, z - .11, 9.49, 2.50, 0, y0 + .473);
+    const camera = paredes(local, y0 + .46, 0, 'estoa-real-parede', [
+      [0, -2.445, 18.04, .51, 4.11],
+      [-8.775, -.305, .49, 4.49, 3.83], [8.775, -.305, .49, 4.49, 3.83],
+      [-8.775, 2.10, .58, .50, 3.32], [8.775, 2.10, .58, .50, 3.32],
+    ]);
+    const geo = new THREE.CylinderGeometry(.26, .32, 3.32, 10);
+    for (let i = 0; i < 8; i++) {
+      const [cx, cz] = local((i - 3.5) * 1.95, 2.14);
+      addCirc(cx, cz, .32, 'estoa-real-coluna');
+      camera.parte(geo, 0, cx, y0 + 2.12, cz);
+    }
+    ocluirCamera(scene, camera);
+    agora.entradas.royal_stoa = { fora: local(0, 4.4), porta: local(0, 2.14), dentro: local(0, -.8) };
+    removerColisores('royal_stoa');
+    modelo.visible = conjunto.ims[0].visible;
+    retirar(scene, [...conjunto.ims, reservaCamera]);
+    conjunto.ims = [modelo];
+    scene.add(modelo);
+    return modelo;
+  } catch (erro) {
+    console.warn('Estoa Real modular indisponível; mantido o modelo anterior:', erro.message);
+    return null;
+  }
+}

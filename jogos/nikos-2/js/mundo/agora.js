@@ -19,6 +19,7 @@ import { ornamentarAgora } from './agora-ornatos.js';
 import { construirPredios } from './agora-predios.js';
 import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-zeus.js';
 import { substituirEstoaPintada } from './estoa-pintada.js';
+import { montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -81,7 +82,8 @@ function estatua(grupo, o, mat, esc, x, y, z, rot) {
 /* ---------- construção ---------- */
 export function construirAgora(scene) {
   const B = new Batch();
-  hefesteion(B);
+  const templo = new Batch();
+  hefesteion(B, templo);
   tolos(B, scene);
   bouleuterio(B, scene);
   heliaia(B, scene);
@@ -91,16 +93,20 @@ export function construirAgora(scene) {
   const m = B.mesh(); m.material.side = THREE.DoubleSide;   // o muro do Tholos é uma casca aberta: visível por dentro
   const t = tileMesh(m, 40); scene.add(t); OCLUSORES.push(...t.children);
   pessoasDaPraca(scene);
-  ornamentarAgora(scene);   // friso, frontões e acrotérios do Hefesteion, guirlandas, pintura de Maratona (Fase 7.1)
+  const ornatosTemplo = ornamentarAgora(scene);
+  const reservaTemplo = templo.mesh();
+  scene.add(reservaTemplo); OCLUSORES.push(reservaTemplo);
+  AGORA.hefesteionGLB = montarHefesteion(scene, [reservaTemplo, ...ornatosTemplo], AGORA);
   construirPredios(scene, { ref, telhado, rect, COR, AGORA });   // Casa da Moeda, prisão, cambista, barracas de azeite e vinho, braseiros (Fase 7.1)
   return AGORA;
 }
 
 /* ---------- Hefesteion: templo dórico (6 × 13 colunas) na colina a oeste da ágora; frente para leste, para a praça ---------- */
-function hefesteion(B) {
-  const L = LOC.hephaestus, f = FP.hephaestus, b = footprintBase(L.x, L.z, f.width, f.depth), T = ref(B, L.x, L.z, Math.PI / 2, b.hi);
+function hefesteion(B, reserva) {
+  const L = LOC.hephaestus, f = FP.hephaestus, b = footprintBase(L.x, L.z, f.width, f.depth), T = ref(reserva, L.x, L.z, Math.PI / 2, b.hi);
   const Wl = f.depth, Dl = f.width;   // girado 90°: o lado largo do lote (x, 20) é o comprimento do templo
-  T.box(0, (b.lo - b.hi) - .6, 0, Wl, (b.hi - b.lo) + .6 + .25, Dl, COR.pedra);                 // embasamento até o chão mais baixo
+  B.box(L.x, b.lo - .6, L.z, Dl, b.hi - b.lo + .6, Wl, 0, COR.pedra); // fundação comum aos dois modelos
+  T.box(0, 0, 0, Wl, .25, Dl, COR.pedra);
   T.box(0, .25, 0, Wl - .6, .25, Dl - .6, COR.marmore); T.box(0, .5, 0, Wl - 1.2, .25, Dl - 1.2, COR.marmore);   // três degraus
   const y = .75, ch = 4.2, ax = 3.2, az = Dl / 2 - 1.3;   // piso, altura das colunas, eixo das colunas (lado e frente)
   for (let i = 0; i < 6; i++) for (const s of [-1, 1]) T.col(-ax + i * (2 * ax / 5), y, s * az, .27, .34, ch, COR.marmore, 10);
@@ -347,8 +353,12 @@ function estoas(B, scene) {
   const mb = blocos.mesh(); scene.add(mb);
   // a câmera não entra nas estoas: caixa invisível do tamanho de cada uma
   interiorEstoaZeus(scene);   // a de Zeus tem salão visitável (D-088): paredes, bancos, colunata e piso com colisão própria
-  const occ = new Batch(); for (const e of AGORA.estoas) if (e.id !== 'zeus_stoa') occ.box(e.x, groundY(e.x, e.z), e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
+  const occ = new Batch(); for (const e of AGORA.estoas) if (e.id !== 'zeus_stoa' && e.id !== 'royal_stoa') occ.box(e.x, groundY(e.x, e.z), e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
   const om = occ.mesh(); om.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(om); OCLUSORES.push(om);
+  const eReal = AGORA.estoas.find(e => e.id === 'royal_stoa');
+  const bReal = new Batch(); bReal.box(eReal.x, eReal.y0, eReal.z, eReal.w, 6.5, eReal.d, 0, 0);
+  const reservaReal = bReal.mesh(); reservaReal.material.visible = false;
+  scene.add(reservaReal); OCLUSORES.push(reservaReal);
   carregarGLB('0ad/agora0ad.glb').then(g => {
     const kit = criarKit(g, 'stoa', true);
     for (const e of AGORA.estoas) {   // um conjunto por estoa: o que está fora da tela não é desenhado (atualizarAgora)
@@ -362,6 +372,7 @@ function estoas(B, scene) {
       const conjunto = { ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 };
       AGORA.conjuntosEstoa.push(conjunto);
       if (e.id === 'painted_stoa') substituirEstoaPintada(scene, e, conjunto);
+      if (e.id === 'royal_stoa') AGORA.estoaRealGLB = montarEstoaReal(scene, e, conjunto, reservaReal, AGORA);
     }
     mb.visible = false; AGORA.estoasGLB = true;
   }).catch(err => console.warn('Estoas do 0 A.D. não carregadas (ficam os blocos):', err && err.message));
@@ -392,10 +403,12 @@ const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _esf = new THREE.Sph
 export function atualizarAgora(dt, t) {
   camera.updateMatrixWorld(); _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv);
   for (const r of AGORA.telhados) {
-    const m = r.mesh.material, alvo = dentro(P.x, P.z, r) ? .25 : 1;
-    if (m.opacity === alvo) continue;
-    m.opacity += Math.sign(alvo - m.opacity) * Math.min(.08, Math.abs(alvo - m.opacity));
-    const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
+    const alvo = dentro(P.x, P.z, r) ? .25 : 1;
+    for (const m of r.materiais || [r.mesh.material]) {
+      if (m.opacity === alvo) continue;
+      m.opacity += Math.sign(alvo - m.opacity) * Math.min(.08, Math.abs(alvo - m.opacity));
+      const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
+    }
   }
   // pessoas de dentro dos prédios: só perto de Nikos e só com o prédio na tela (cada corpo animado custa ~5 desenhos)
   for (const G of AGORA.grupos) {

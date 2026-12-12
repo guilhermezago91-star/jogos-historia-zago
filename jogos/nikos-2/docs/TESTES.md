@@ -777,3 +777,10 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Antes e depois na mesma Ágora, com quatro quadros, grupo dos três escudos e cartão único. Caminhada até a fachada, limite do colisor, câmera, lote e colunas internas da Estoa de Zeus conferidos. Falha de carregamento simulada com reserva anterior e coordenadas originais das pinturas.
 - Fumaça do jogo: suíte completa pendente. O teste dirigido da Ágora passou.
 - Contadores de desenho na mesma pose: reserva anterior com 233 chamadas e 474.820 triângulos e Estoa nova com 241 chamadas e 542.312 triângulos. A amostra de tempo de quadro em SwiftShader foi insuficiente. Avaliação em dispositivo físico segue pendente.
+
+## 11/12/2026 · Hefesteion e Estoa Real (D-091)
+
+- Edge headless, 1366 × 820, Three.js r128 e SwiftShader. Modelos únicos nos lotes de 20 × 9 e 20 × 6 u, textura dos dois murais presente no jogo. Capturas do exterior e do interior e comparação com a paridade anterior.
+- Percursos pelo teclado até a cela e o salão e volta à Ágora em primeira e terceira pessoa. A escada do Hefesteion reduziu o desnível do acesso para até 0,252 u por passo simulado em linha reta. Passados os testes de pisos, vãos, paredes e colunas.
+- Com as duas URLs dos GLBs bloqueadas, o jogo manteve o edifício e as colisões anteriores em cada lote. Sem medição de FPS em dispositivo físico.
+- Fumaça da revisão final: **267/267**. A câmera passou sobre as folhas abertas da porta sem cruzar a altura do colisor. A execução de referência em `2746788` teve **259/260**, com o teste antigo que exigia quatro malhas por estoa mesmo após a substituição da Estoa Pintada por um GLB.

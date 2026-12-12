@@ -18,11 +18,14 @@ const OURO = 0xd9a93c, VERMELHO = 0xa8322a, AZUL = 0x24468f, MADEIRA = 0x6b4a2a;
 export function ornamentarAgora(scene) {
   const B = new Batch(), F = new Faixas(), T = texturas();
   hefesteion(B, F, T);
-  guirlandas(B);
-  const m = B.mesh(); scene.add(tileMesh(m, 40));
-  F.meshes().forEach(f => scene.add(f));
+  const templo = [tileMesh(B.mesh(), 40), ...F.meshes()];
+  scene.add(...templo);
+  const altares = new Batch();
+  guirlandas(altares);
+  scene.add(tileMesh(altares.mesh(), 40));
   maratona(arteEstoaPintada(scene));
   fumacaDoAltar(scene);
+  return templo;
 }
 
 /* ---------- Hefesteion: o mesmo desenho do paintTemple do original, nas medidas do templo da Ágora (frente para leste) ---------- */

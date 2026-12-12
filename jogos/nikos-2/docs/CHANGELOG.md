@@ -328,3 +328,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Nova fachada dórica, colunata jônica interna e cobertura de terracota no mesmo lote da Ágora.
 - Os quatro quadros e os três escudos da D-060 continuam disponíveis. O GLB anterior permanece como reserva de carregamento.
+
+## 11/12/2026 · D-091 · Hefesteion e Estoa Real
+
+- Hefesteion dórico de 6 × 13 colunas, com porta oriental aberta para a cela pintada.
+- Estoa Real de oito colunas entre antas. Entrada pelos vãos da fachada e salão visitável no lote da Planta C.

@@ -751,3 +751,9 @@ Pedido do professor, com execução e publicação em `nikos-2-paridade` autoriz
 O professor autorizou testar e subir a Estoa Pintada. A entrada modular usa `modelos/agora/estoa-pintada.glb` no lote existente (X −12, Z −65, 29 × 7 u). O edifício de bancada mede 28,98 × 6,98 × 6,00 u. A fachada dórica tem 24 vãos e o interior tem 12 colunas jônicas lisas. A relação entre os vãos e os tríglifos usa a Estoa Pintada como referência. [ASCSA, relatório de escavação](https://www.ascsa.edu.gr/uploads/media/hesperia/147938.pdf#page=9)
 
 Os quatro quadros e os três escudos das funções da D-060 são reposicionados juntos, mantendo os recursos procedurais. O modelo do 0 A.D. fica como reserva em caso de falha do GLB novo. O cartão, os bancos, o colisor do lote, o oclusor de câmera e as demais estoas conservam a lógica anterior. A coluna interna e as telhas são adaptações de MMC Works, CC BY 4.0, com créditos no Livro e junto do modelo.
+
+## D-091 — Hefesteion e Estoa Real visitáveis (11/12/2026)
+
+Integração autorizada pelo professor em `nikos-2-paridade`. O Hefesteion ocupa o lote X −92, Z −38 (20 × 9 u, fachada para leste) e retoma os materiais e ornamentos do Nikos 1.0 em um períptero dórico de 6 × 13 colunas. Uma escadaria de acesso sobe a encosta existente até a porta oriental, aberta para a visita. A cela sem colunata segue a proposta de Miles e Lynch. Os temas dos murais, Atena no tear e Hefesto na forja, foram escolhidos para o jogo. [Estudo em Hesperia, 2024](https://ascsa.edu.gr/publications/hesperia/article/93/2/191-250)
+
+A Estoa Real ocupa o lote X −73, Z −65 (20 × 6 u, pórtico para sul). O modelo de estudo para 415 a.C. tem oito colunas dóricas entre duas antas e um salão coberto. Pisos, paredes e colunas recebem colisores próprios. As coberturas ficam translúcidas com Nikos por dentro. Cada construção conserva sua versão e colisão anteriores como reserva de carregamento. [Créditos dos modelos](../modelos/agora/LICENCAS.md)
