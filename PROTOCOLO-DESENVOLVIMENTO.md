@@ -25,6 +25,15 @@ Aumentar a fidelidade histórica, a riqueza visual e material e a compreensão d
 - Intervenções topográficas devem ser locais, justificadas, registradas e compatíveis com caminhos, rios, acessos, quarteirões e regiões vizinhas. Alterações cartográficas relevantes exigem aprovação e revisão versionada conforme o projeto.
 - O terreno visual e o caminhável, os colisores e a câmera precisam permanecer coerentes.
 
+## Pranchas do professor (regra permanente, 12/12/2026)
+
+Vale para qualquer IA e qualquer prédio, sala, objeto ou cenário que tenha prancha (no Nikos 2.0, o índice é `jogos/nikos-2/docs/PRANCHAS.md`).
+
+1. **Abrir a prancha antes de planejar** e informar o arquivo aberto. Se não achar ou não abrir, parar e avisar: nenhuma outra fonte a substitui sem o ok do professor.
+2. **Listar item por item** o que a prancha mostra e o que o jogo tem. "Acabamento" não autoriza manter uma forma diferente da prancha.
+3. **Comparar lado a lado antes de entregar** e marcar cada item como feito, parcial ou não feito. Teste automático não prova semelhança.
+4. **Guardar as pranchas no Git**, para aparecerem em qualquer cópia do projeto.
+
 ## 4. Arquitetura de software e manutenção
 
 - Reutilizar o motor, a arquitetura, as interações, os diálogos, a câmera, a movimentação, as colisões e o salvamento já existentes. Usar uma mecânica compartilhada para atividades semelhantes.
@@ -57,7 +66,7 @@ Ambos os modelos de teste foram aprovados visualmente. **A integração do GLB n
 
 Procedimento sempre que um jogo precisar de um modelo 3D:
 
-1. Verificar se já existe asset adequado (nos jogos, em `modelos/`, na biblioteca).
+1. Aplicar integralmente a regra "Reaproveitamento de assets 3D" do Protocolo permanente de colaboração da Memória Central. Esse protocolo é a fonte única para a busca, dependências, ordem de prioridade e catalogação; este fluxo não duplica nem substitui a regra.
 2. Consultar a Biblioteca de Skills.
 3. Escolher a skill mais apropriada.
 4. Produzir com o Blender MCP e os scripts da skill, ou enviar especificação ao Codex.
