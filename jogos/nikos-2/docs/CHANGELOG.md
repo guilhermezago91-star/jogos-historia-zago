@@ -338,3 +338,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Estoa Real mais clara e Hefesteion apoiado em talude que acompanha a escadaria.
 - Quatro pinturas novas no Pórtico Pintado. O cartão de lugar permite ampliar o painel de Maratona.
+
+## 11/12/2026 · D-093 · Interior do Bouleutério
+
+- Arquibancadas com cantaria e assentos de madeira, tribuna de pedra perfilada e mesa do escriba com tábua de cera e estilete. A cena do Conselho segue acessível na sala.

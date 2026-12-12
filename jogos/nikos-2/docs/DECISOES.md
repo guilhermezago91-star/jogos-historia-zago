@@ -763,3 +763,9 @@ A Estoa Real ocupa o lote X −73, Z −65 (20 × 6 u, pórtico para sul). O mod
 Revisão local dos pedidos do professor. O talude do Hefesteion aproxima o terreno do crepidoma e acompanha a escadaria oriental, mantendo a Planta C v1.6 e a implantação D-091. A Estoa Real ganha luz difusa nos materiais de calcário e reboco do GLB existente.
 
 Os quatro painéis da Estoa Pintada ganham ilustrações de Énoe, Amazonas, tomada de Troia e Maratona. São reconstituições modernas no estilo dos murais do Hefesteion, baseadas nos temas e na ordem de Pausânias. O cartão permite ampliar Maratona e propõe uma leitura para a aula. Os escudos e os quadros antigos de reserva permanecem. [Pausânias, 1.15](https://digmill.perseids.org/commentary/116)
+
+## D-093 — Acabamento interno do Bouleutério (11/12/2026)
+
+Acabamento na sala da Planta C, centro X −68, Z −21, lote de 13 × 15 u, frente para leste. Mantém as três fileiras retas, os doze conselheiros, o orador, o escriba, as colisões e as quatro falas da cena. Assentos de madeira sobre o escalonamento de cantaria deixam espaço para as pernas dos conselheiros. A tribuna ganhou soco, corpo e tampo de pedra. A mesa retangular do 0 A.D. já usada no Níkos (D-079) foi reaproveitada nas mesmas dimensões da reserva, com díptico de cera e estilete em cima. Um assento baixo fica na posição do escriba.
+
+As plantas publicadas mostram hipóteses distintas para a posição e o arranjo dos assentos do Novo Bouleutério. A madeira é uma escolha plausível. As dimensões da Planta C, as três fileiras, a tribuna e a mesa são a configuração didática do jogo. [Plantas de Travlos e Dinsmoor, acervo Perseus](https://perseus-aa.github.io/items/aa_57.html) · [Planta alternativa, ASCSA](https://agathe.gr/id/agora/image/1997.03.0395)

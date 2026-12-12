@@ -789,3 +789,9 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 
 - Fumaça **267/267** no Edge com Three.js r128. Percursos de ida e volta no Hefesteion e na Estoa Real em primeira e terceira pessoa. Maior diferença de altura num passo simulado de **0,252 u** e **0,23 u**, respectivamente.
 - Cotejo antes e depois nas mesmas vistas. Calcário e reboco da Estoa Real clareados. Quatro texturas carregaram no Pórtico Pintado, com o grupo dos três escudos. O cartão abre Maratona em tamanho maior. Ao bloquear o arquivo de Maratona, o quadro anterior continuou visível e os três painéis restantes carregaram.
+
+## 11/12/2026 · Acabamento interno do Bouleutério (D-093)
+
+- Comparação em Three.js r128 com a paridade `fe62bdf`. A grade de 3.705 amostras de circulação, as entradas e as posições dos 14 personagens coincidiram com a referência. Teste pelo teclado do caminho a partir da praça até a ação **Ouvir o Conselho**, das quatro falas, do registro da cena e da volta ao passeio.
+- Mesa testada com o GLB do 0 A.D. carregado e com requisição bloqueada. Na falha, a mesa procedural aparece no lugar e a matriz de circulação permanece igual. Na vista geral comparada, o contador passou de 1.558 a 1.559 desenhos e acrescentou 1.148 triângulos. Desempenho em dispositivo físico ainda precisa ser medido.
+- Fumaça da revisão final no Edge: **267/267**.
