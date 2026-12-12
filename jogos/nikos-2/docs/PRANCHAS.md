@@ -1,0 +1,24 @@
+# Pranchas de referência: qual vale para cada lugar
+
+Antes de criar, reformar ou revisar um destes lugares, abrir a imagem e seguir a regra "Pranchas" do protocolo (skill `seguir-prancha`).
+Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que chegar.
+
+| Lugar | Arquivo | Observação | Comparada com o jogo |
+|---|---|---|---|
+| Bouleutério (prédio e sala do Conselho) | `Antigo Bouleutérion — Reconstrução em Atenas.png` | principal | 12/12/2026: **não está parecido** (refazer) |
+| Bouleutério: salinha de arquivos | `Arquivos Públicos no Bouleutérion Ateniense.png` | só a salinha; a fachada dela não vale | ainda não conferida |
+| Estalagem | `Estalagem Grega_ Reconstrução e Planta.png` |  | ainda não conferida |
+| Heliaia (tribunal) | `Helieia_ Tribunal Ateniense Reconstruído.png` |  | ainda não conferida |
+| Casa da Moeda (Argyrokopeion) | `Infográfico Argyrokópeion_ Casa da Moeda Ateniense.png` |  | ainda não conferida |
+| Monumento dos Heróis Epônimos | `Infográfico do Monumento dos Heróis Epônimos.png` |  | ainda não conferida |
+| Banhos públicos | `Infográfico dos Banhos Públicos de Atenas.png` |  | ainda não conferida |
+| Tiranicidas | `Infográfico dos Tiranicidas em Atenas.png` |  | ainda não conferida |
+| Estoa de Zeus (interior) | `Interior da Stoa de Zeus Eleutherios.png` |  | ainda não conferida |
+| Strategeion | `Painel Infográfico do Strategeion em Atenas.png` |  | ainda não conferida |
+| Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | ainda não conferida |
+| Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | ainda não conferida |
+| Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | ainda não conferida |
+| Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | ainda não conferida |
+| Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` |  | ainda não conferida |
+| Taverna (kapeleion) | `taverna-kapeleion-nikos2.zip` | pacote .zip | ainda não conferida |
+| Barracas do mercado | `Ágora de Atenas_ Dez Barracas Comerciais.png` |  | ainda não conferida |
