@@ -1,7 +1,7 @@
 // Prédios e objetos da Ágora que o Nikos 1.0 tinha e a Ágora modular ainda não (Fase 7.1, lote 1B). Só o que existia no original, em volumes simples.
 //   Casa da Moeda: sala aberta na frente, forja com fogo, bigorna e moedas de prata (original: linhas 1566–1575)
 //   Prisão (desmotério): casa fechada com grade de bronze na frente e dois bancos (original: 1576–1585)
-//   Mesa do cambista, barracas de azeite e de vinho (original: 2122, 1630–1647), braseiros nas portas da Tólos e da Heliaia (original: cityProps)
+//   Mesa do cambista, barracas de azeite e de vinho (original: 2122, 1630–1647), braseiros na porta da Heliaia (original: cityProps)
 // O Nikos 1.0 punha os dois prédios nas coordenadas do original; a Planta C não tem lote para eles (só activity_reservations, ancoradas
 // em south_stoa e heliaia). Posições provisórias aqui, SEM mexer na Planta C: constantes abaixo, uma linha cada, à espera do professor.
 import { colocarPeca } from '../motor/assets.js';
@@ -132,11 +132,11 @@ function barracasExtras(B, { ref, COR, AGORA }, scene) {
   }
 }
 
-/* ---------- braseiros nas portas da Tólos e da Heliaia (do original): bacia de bronze sobre pé fino, brasas por cima ---------- */
+/* ---------- braseiros na porta da Heliaia (do original): bacia de bronze sobre pé fino, brasas por cima ---------- */
 function braseiros(B, F, { AGORA }) {
   const pontos = [];
-  const t = AGORA.entradas.tolos, h = AGORA.entradas.heliaia;
-  for (const [e, lado, avanco] of [[t, 2.2, 0], [h, 2.8, 0]]) {
+  const h = AGORA.entradas.heliaia;   // a Tólos não tem braseiros na prancha (D-096)
+  for (const [e, lado, avanco] of [[h, 2.8, 0]]) {
     const [px, pz] = e.porta, c = Math.cos(e.ry), s = Math.sin(e.ry);
     for (const k of [-1, 1]) pontos.push([px + k * lado * c + avanco * s, pz - k * lado * s + avanco * c]);
   }

@@ -588,7 +588,9 @@ export async function rodar() {
     const Wt = (e, lx, lz) => [LOC[e.id].x + lx * Math.cos(e.ry) + lz * Math.sin(e.ry), LOC[e.id].z - lx * Math.sin(e.ry) + lz * Math.cos(e.ry)];
     const eT = { id: 'tholos', ry: AGORA.entradas.tolos.ry }, RT = AGORA.entradas.tolos.R;
     { const furosT = []; for (let a = .45; a < Math.PI * 2 - .45; a += .05) if (C.canStand(...Wt(eT, Math.sin(a) * RT, Math.cos(a) * RT))) furosT.push(+a.toFixed(2));
-      ok('Tholos: a parede bloqueia em volta toda; a porta e o interior ficam livres; a mesa e a prateleira bloqueiam', furosT.length === 0 && C.canStand(...AGORA.entradas.tolos.porta) && C.canStand(...AGORA.entradas.tolos.dentro) && !C.canStand(...Wt(eT, 0, -.5)) && !C.canStand(...Wt(eT, 0, -5.0)), furosT); }
+      const T = AGORA.entradas.tolos, cols = [0, 60, 120, 180, 240, 300].map(a => [LOC.tholos.x + 2.85 * Math.cos(a * Math.PI / 180), LOC.tholos.z - 2.85 * Math.sin(a * Math.PI / 180)]);
+      ok('Tholos: a parede bloqueia em volta toda; a porta e o meio ficam livres; as mesas, a estante, a balança e as 6 colunas bloqueiam (D-096)', furosT.length === 0 && C.canStand(...T.porta) && C.canStand(...T.passo) && C.canStand(...T.dentro) && !C.canStand(...T.mesa) && !C.canStand(...Wt(eT, 0, -5.0)) && !C.canStand(...Wt(eT, 5.0, 0)) && cols.every(c => !C.canStand(...c)), furosT); }
+    ok('Tholos: porta a leste (D-096)', Math.abs(AGORA.entradas.tolos.porta[0] - LOC.tholos.x - AGORA.entradas.tolos.R) < .01 && Math.abs(AGORA.entradas.tolos.porta[1] - LOC.tholos.z) < .01, AGORA.entradas.tolos.porta);
     // bouleutério e heliaia: paredes e móveis bloqueiam, entradas livres
     { const B = AGORA.entradas.bouleuterio, H = AGORA.entradas.heliaia, eB = { id: 'bouleuterion', ry: B.ry }, eH = { id: 'heliaia', ry: H.ry };
       ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
@@ -624,7 +626,7 @@ export async function rodar() {
         modelo.updateMatrixWorld(true);
         modelo.traverse(o => { if (o.isMesh) alvo.push(o); });
       }
-      for (const c of AGORA.telhados) if (['fountain', 'south_stoa', 'heliaia'].includes(c.id)) alvo.push(c.mesh);   // D-095: coberturas também contam
+      for (const c of AGORA.telhados) if (['fountain', 'south_stoa', 'heliaia', 'tolos'].includes(c.id)) alvo.push(c.mesh);   // D-095: coberturas também contam
       for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : k === 'altar' ? .17 : .7; const dz = k === 'zeus_stoa' ? -1 : 0, hd = k === 'zeus_stoa' ? b.d / 2 - 1 : b.d / 2;   // o modelo da de Zeus ocupa z −59…−41 (o lote vai a −39)
         for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + dz + sz * (hd - ins)]); }
       for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push(['eponymous', pre.eponymous.x - .42 + sx * .55, pre.eponymous.z + sz * 4.8]);   // o pedestal
@@ -643,7 +645,8 @@ export async function rodar() {
     const eB2 = { id: 'bouleuterion', ry: AGORA.entradas.bouleuterio.ry }, eH2 = { id: 'heliaia', ry: AGORA.entradas.heliaia.ry }, ent = AGORA.entradas;
     for (const primeira of [false, true]) {
       N().CAM.first = primeira; const rot = primeira ? ' (primeira pessoa)' : '';
-      const rT = rotaA([ent.tolos.fora, ent.tolos.porta, ent.tolos.dentro, Wt(eT, 3.2, 1.8), ent.tolos.porta, ent.tolos.fora]);
+      // D-096: a coluna do leste fica diante da porta; passa-se pelo lado dela e anda-se pelo meio
+      const rT = rotaA([ent.tolos.fora, ent.tolos.porta, ent.tolos.passo, ent.tolos.dentro, Wt(eT, 0, -1.8), ent.tolos.dentro, ent.tolos.passo, ent.tolos.porta, ent.tolos.fora]);
       ok('Tholos: a pé pela porta, dentro e de volta' + rot + ' (câmera vigiada)', rT.every(Boolean), rT);
       const rB = rotaA([ent.bouleuterio.fora, ent.bouleuterio.dentro, Wt(eB2, -4.5, 2.6), ent.bouleuterio.dentro, ent.bouleuterio.fora]);
       ok('Bouleutério: a pé pela frente aberta, na sala e de volta' + rot + ' (câmera vigiada)', rB.every(Boolean), rB);
@@ -665,9 +668,12 @@ export async function rodar() {
     N().CAM.first = false;
     // telhados translúcidos só com Nikos embaixo
     { const tl = id => AGORA.telhados.find(t => t.id === id).mesh.material.opacity;
-      P.x = ent.tolos.dentro[0]; P.z = ent.tolos.dentro[1]; N().simular(25); const t1 = tl('tolos');
+      const V = THREE.Vector3, fixa = N().CAM.fixo;
+      // D-096: na sala do Tólos a cobertura fica opaca (veem-se as vigas); vista de cima, fica translúcida
+      P.x = ent.tolos.dentro[0]; P.z = ent.tolos.dentro[1]; const yT = C.groundY(P.x, P.z);
+      N().CAM.fixo = { pos: new V(P.x, yT + 16, P.z), alvo: new V(P.x - 2, yT + 1, P.z), corte: true }; N().simular(25); const t1 = tl('tolos');
       P.x = ent.bouleuterio.dentro[0]; P.z = ent.bouleuterio.dentro[1];
-      const V = THREE.Vector3, fixa = N().CAM.fixo, y = C.groundY(P.x, P.z);
+      const y = C.groundY(P.x, P.z);
       const enquadrar = h => { N().CAM.fixo = { pos: new V(P.x, y + h, P.z), alvo: new V(P.x - 2, y + 1, P.z), corte: true }; N().simular(25); };
       enquadrar(9); const b1 = tl('bouleuterio'), t2 = tl('tolos');
       enquadrar(2); const interior = tl('bouleuterio');

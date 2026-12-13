@@ -29,6 +29,7 @@ import { montarAltar } from './altar-doze.js';
 import { montarHerois } from './herois-eponimos.js';
 import { montarHeliaia, FILAS } from './heliaia.js';
 import { montarEstoaSul } from './estoa-sul.js';
+import { montarTolos, oliveirasTolos } from './tolos.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
 const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
@@ -101,7 +102,7 @@ export function construirAgora(scene) {
   fonte(B, scene);
   monumentos(B, scene);
   estoas(B, scene);
-  const m = B.mesh(); m.material.side = THREE.DoubleSide;   // o muro do Tholos é uma casca aberta: visível por dentro
+  const m = B.mesh(); m.material.side = THREE.DoubleSide;
   const t = tileMesh(m, 40); scene.add(t); OCLUSORES.push(...t.children);
   pessoasDaPraca(scene);
   const ornatosTemplo = ornamentarAgora(scene);
@@ -133,58 +134,17 @@ function hefesteion(B, reserva) {
   AGORA.predios.hephaestus = { x: L.x, z: L.z, w: f.width, d: f.depth };
 }
 
-/* ---------- Tholos: prédio redondo dos prítanes, porta para a praça; dentro, a mesa, os pesos oficiais e os prítanes ---------- */
+/* ---------- Tólos: construção em tolos.js (prancha, D-096); aqui os prítanes sentados nas mesas ---------- */
 function tolos(B, scene) {
-  const L = LOC.tholos, c = LOC.agora, R = 5.7, GAP = .6;
-  const ry = Math.atan2(c.x - L.x, c.z - L.z), y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);   // porta (+z local) olha para o centro da ágora
-  T.parte(new THREE.CylinderGeometry(6.2, 6.3, .3, 32), COR.pedra, 0, .15, 0);
-  T.parte(new THREE.CylinderGeometry(R, R + .05, 4.6, 32, 1, true, GAP / 2, Math.PI * 2 - GAP), COR.reboco, 0, 2.6, 0);   // parede com vão (a porta)
-  T.parte(new THREE.CylinderGeometry(6.4, 6.4, .35, 32), COR.marmore, 0, 4.9, 0);                                         // cornija e teto
-  for (const s of [-1, 1]) T.box(s * (Math.sin(GAP / 2) * R + .12), .3, Math.cos(GAP / 2) * R, .3, 3.9, .5, COR.madeira);   // batentes
-  T.box(0, 4.2, R, 2 * Math.sin(GAP / 2) * R + .6, .7, .5, COR.reboco);                                                   // verga
-  // mesa redonda com pão, queijo, azeitonas e taças
-  const mx = 0, mz = -.5;
-  T.parte(new THREE.CylinderGeometry(1.7, 1.7, .1, 20), COR.madeira, mx, 1.0, mz); T.col(mx, .3, mz, .18, .18, .75, COR.madeira, 8);
-  for (let i = 0; i < 4; i++) T.parte(new THREE.SphereGeometry(.24, 8, 6), 0xc99656, mx + Math.cos(i * 1.6) * .9, 1.15, mz + Math.sin(i * 1.6) * .9, { sy: .55 });
-  T.parte(new THREE.CylinderGeometry(.3, .3, .14, 10), 0xf1e7c2, mx, 1.12, mz);
-  for (let i = 0; i < 8; i++) T.parte(new THREE.SphereGeometry(.07, 5, 4), 0x4b5a2a, mx + Math.cos(i * .8) * .55, 1.1, mz + Math.sin(i * .8) * .55);
-  for (let i = 0; i < 6; i++) T.col(mx + Math.cos(i * 1.05 + .4) * 1.3, 1.05, mz + Math.sin(i * 1.05 + .4) * 1.3, .1, .13, .26, 0x6a3a28, 8);
-  // prateleira dos pesos e medidas oficiais, ao fundo; balança ao lado
-  T.box(0, 1.5, -5.0, 2.6, .08, .6, COR.madeira); T.box(0, 2.3, -5.0, 2.6, .08, .6, COR.madeira);
-  for (let i = 0; i < 5; i++) T.col(-1 + i * .5, 1.58, -5.0, .09 + i * .05, .1 + i * .05, .16 + i * .07, COR.bronze, 8);
-  for (let i = 0; i < 3; i++) T.col(-.8 + i * .8, 2.38, -5.0, .1, .16, .4, COR.barro, 8);
-  T.col(3.2, .35, -3.6, .04, .04, 1.3, COR.bronze, 6); T.box(3.2, 1.5, -3.6, 1.4, .04, .04, COR.bronze);
-  for (const s of [-.6, .6]) T.col(3.2 + s, 1.12, -3.6, .22, .16, .06, COR.bronze, 8);
-  // bancos redondos para os prítanes (e camas simples: alguns dormem aqui)
-  const lugares = [];
-  for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2; if (Math.abs(a) < .55 || Math.abs(a - Math.PI * 2) < .55) continue;   // não senta na frente da porta
-    const px = mx + Math.sin(a) * 2.5, pz = mz + Math.cos(a) * 2.5;
-    T.col(px, .3, pz, .27, .27, .5, COR.madeira, 8); lugares.push([px, pz]);
-  }
-  for (const a of [2.4, 3.4]) { const bx = Math.sin(a) * 4, bz = Math.cos(a) * 4 - .3; T.box(bx, .3, bz, 2.2, .3, .9, COR.madeira, -a); T.box(bx, .6, bz, 1.9, .1, .8, 0xe7d4b1, -a); }
-  // telhado cônico: malha à parte, fica translúcida com Nikos dentro
-  const BR = new Batch(); const Tr = ref(BR, L.x, L.z, ry, y0);
-  Tr.parte(new THREE.ConeGeometry(6.8, 2.8, 32), COR.telha, 0, 5.07 + 1.4, 0);
-  telhado(scene, BR, rect(L.x, L.z, R + .3, R + .3), 'tolos');
-  // colisões: a parede em pedaços (o vão da porta fica livre), a mesa, a prateleira e a balança
-  const N = 28;
-  for (let i = 0; i < N; i++) {
-    const a0 = GAP / 2 + (Math.PI * 2 - GAP) * i / N, a1 = GAP / 2 + (Math.PI * 2 - GAP) * (i + 1) / N;
-    const [x0, z0] = T.W(Math.sin(a0) * R, Math.cos(a0) * R), [x1, z1] = T.W(Math.sin(a1) * R, Math.cos(a1) * R);
-    addOBB((x0 + x1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2 + .08, .32, Math.atan2(z1 - z0, x1 - x0), 'tolos-parede');
-  }
-  T.circ(mx, mz, 1.9, 'tolos-mesa'); T.solid(0, -5.0, 1.4, .4, 'tolos-prateleira'); T.circ(3.2, -3.6, .45, 'tolos-balanca');
-  // os prítanes sentados à mesa
+  const L = LOC.tholos;
+  const { lugares, y0 } = montarTolos(scene, AGORA);
+  oliveirasTolos(carregarGLBLocal, scene);
   const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS, 9);
-  lugares.forEach(([px, pz], i) => {
-    const [x, z] = T.W(px, pz), yaw = ry + Math.atan2(mx - px, mz - pz);
-    const f = poe(G, pessoaSentada({ tunic: TUN[i % TUN.length], himation: i % 2 ? 0x6a3b2b : null, beard: true }, x, y0 + .5, z, yaw));
+  lugares.forEach(({ x, z, yaw }, i) => {
+    const f = poe(G, pessoaSentada({ tunic: TUN[i % TUN.length], himation: i % 2 ? 0x6a3b2b : null, beard: true }, x, y0 + .52, z, yaw));
     if (i % 3 === 0) f.gesture = i + 2;
-    addCirc(x, z, .45, 'tolos-pritane');
+    addCirc(x, z, .45, 'tolos-pritane', [-1e9, y0 + 1.6]);
   });
-  AGORA.entradas.tolos = { fora: T.W(0, R + 3), porta: T.W(0, R), dentro: T.W(0, 2.6), ry, R };
-  AGORA.predios.tolos = { x: L.x, z: L.z, w: 2 * R, d: 2 * R };
 }
 
 // telhado separado (cor por vértice): entra na lista de translúcidos (atualizarAgora). Não é oclusor da câmera.

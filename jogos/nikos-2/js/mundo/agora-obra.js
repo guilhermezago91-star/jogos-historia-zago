@@ -12,7 +12,7 @@ export const COR = {
 };
 
 // lote de geometria → textura (nome do material na Estoa Real), escala da textura em u e luz própria
-const ACABAMENTOS = {
+export const ACABAMENTOS = {
   pedra: { mapa: 'Calcário poroso', escala: 1.8, luz: 0x221910 },
   reboco: { mapa: 'Reboco claro', escala: 2.6, luz: 0x46392a },
   madeira: { mapa: 'Vigas de madeira', escala: 1.4, luz: 0x1c0f06 },
@@ -30,7 +30,7 @@ function carregarTexturas() {
   });
   return texturas;
 }
-function vestir(material, nome) {
+export function vestir(material, nome) {
   if (!nome) return;
   carregarTexturas().then(fontes => {
     const mapa = fontes.get(nome); if (!mapa) return;
@@ -154,7 +154,7 @@ export function salao(s) { SALOES.push({ ...s, dentro: false, avisoEm: -1e9 }); 
 export function atualizarSaloes(dt) {
   let atual = null;
   for (const s of SALOES) {
-    const d = P.x > s.x0 && P.x < s.x1 && P.z > s.z0 && P.z < s.z1;
+    const d = s.r ? Math.hypot(P.x - s.x, P.z - s.z) < s.r : P.x > s.x0 && P.x < s.x1 && P.z > s.z0 && P.z < s.z1;
     if (d && !s.dentro && s.aviso && performance.now() - s.avisoEm > 30000) { s.avisoEm = performance.now(); aviso(s.aviso, 6000); }
     s.dentro = d;
     if (d) atual = s;

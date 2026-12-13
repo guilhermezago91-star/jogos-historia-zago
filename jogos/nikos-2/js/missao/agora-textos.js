@@ -194,7 +194,7 @@ export const CENAS = {
   ],
   tolos: [
     ['Tólos · hora do almoço', 'Os 50 prítanes',
-     '<p>Dentro do prédio redondo, dezenas de homens comem <b>pão, queijo e azeitonas</b> em volta da mesa, pagos pela cidade. São os <b>prítanes</b>: por 35 dias, os 50 conselheiros de uma mesma tribo ficam <b>de plantão</b> aqui. Veja as camas: alguns dormem no prédio, para que Atenas nunca fique sem governo, nem de madrugada.</p>'],
+     '<p>Dentro do prédio redondo, dezenas de homens comem <b>pão, queijo e azeitonas</b> em volta das mesas, pagos pela cidade. São os <b>prítanes</b>: por 35 dias, os 50 conselheiros de uma mesma tribo ficam <b>de plantão</b> aqui. Alguns dormem no prédio, para que Atenas nunca fique sem governo, nem de madrugada.</p>'],
     ['Um problema do mercado', 'Os pesos oficiais',
      '<p>Um comerciante entra reclamando: o <b>peixeiro</b> da ágora lhe vendeu peixe com um peso "leve" demais. Um prítane vai até a prateleira onde ficam os <b>pesos e medidas oficiais</b> da cidade, guardados aqui na Tólos, e manda um fiscal <b>conferir a balança do peixeiro</b>. Se estiver errada: multa.</p>'],
     ['Hora de ir', 'Abrir a assembleia',

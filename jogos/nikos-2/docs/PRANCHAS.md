@@ -18,7 +18,7 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
 | Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
 | Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | ainda não conferida |
-| Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | ainda não conferida |
+| Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | 13/12/2026: refeito pela prancha (D-096); acabamento das texturas fica mais simples |
 | Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` |  | ainda não conferida |
 | Taverna (kapeleion) | `taverna-kapeleion-nikos2.zip` | pacote .zip | ainda não conferida |
 | Barracas do mercado | `Ágora de Atenas_ Dez Barracas Comerciais.png` |  | ainda não conferida |

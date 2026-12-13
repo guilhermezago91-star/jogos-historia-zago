@@ -1,7 +1,7 @@
 // Último lote da Ágora (Fase 7.4, auditoria de paridade com o Nikos 1.0): o que o original tinha e ainda faltava, sem depender de outra região.
 //   Marco da ágora: inscrição ΗΟΡΟΣ ΕΙΜΙ ΤΗΣ ΑΓΟΡΑΣ em canvas e a bacia de purificação com água (original, "Marco de pedra")
 //   Tiranicidas: a espada de Harmódio (os Heróis Epônimos e a cerca deles estão em herois-eponimos.js, D-095)
-//   Pedras irregulares da praça (sem colisão), bancos de mármore diante do Pórtico Pintado, taças (kylix) na mesa da Tólos
+//   Pedras irregulares da praça (sem colisão), bancos de mármore diante do Pórtico Pintado, (as taças da Tólos agora são de tolos.js)
 //   Mercado: o edifício "market" do 0 A.D., caixotes e pilhas de sacos atrás das barracas
 //   O armeiro no Cerâmico (oficina do 0 A.D., ferreiro martelando, aprendiz no fole, fogo, bigorna) e a atividade da panóplia
 //   Um cão que passeia pela praça
@@ -77,10 +77,10 @@ function objetosDaPraca(scene) {
   criarNpc(scene, { dress: true, tunic: 0x7c6a52, veil: 0xd8c6a4 }, queijoX - .45, queijoZ, [queijoX - 3, queijoZ]).gesture = 4;
   addOBB(queijoX - 1.55, queijoZ, .4, 1.2, 0, 'mesa-queijo');
 
-  for (const lugar of ['tolos', 'heliaia']) {
+  for (const lugar of ['heliaia']) {
     const e = AGORA.entradas[lugar];
     const [ex, ez] = e.fora;
-    for (const deslocamento of lugar === 'tolos' ? [2.4] : [-2.4, 2.4]) {
+    for (const deslocamento of [-2.4, 2.4]) {
       const px = ex + Math.cos(e.ry || 0) * deslocamento;
       const pz = ez - Math.sin(e.ry || 0) * deslocamento;
       if (!canStand(px, pz)) continue;
@@ -129,16 +129,6 @@ function bancos(scene) {
   for (const dx of [-6.5, 6.5]) {
     const x = L.x + dx; addOBB(x, z, 1, .35, 0, 'banco-marmore');
     colocarPeca('lowpoly/marble_bench.glb', 'marble_bench', scene, { x, y: groundY(x, z), z });
-  }
-}
-
-/* ---------- quatro taças (kylix) na mesa dos prítanes da Tólos ---------- */
-function taças(scene) {
-  const e = AGORA.entradas.tolos, c = Math.cos(e.ry), s = Math.sin(e.ry), L = LOC.tholos, y = groundY(L.x, L.z);
-  for (let i = 0; i < 4; i++) {
-    const a = i * 1.57 + .8, lx = Math.cos(a) * .95, lz = -.5 + Math.sin(a) * .95;
-    const x = L.x + lx * c + lz * s, z = L.z - lx * s + lz * c;
-    colocarPeca('lowpoly/kylix_cup.glb', null, scene, { x, y: y + 1.06, z, s: .35 });
   }
 }
 

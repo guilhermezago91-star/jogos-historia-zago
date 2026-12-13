@@ -97,10 +97,10 @@ export function ligarCartoesAgora(scene) {
   CARTOES = Object.entries(P0).map(([id, q]) => ({ id, x: q.p[0], z: q.p[1], r: q.r || R, foco: q.foco, regiao: q.regiao, ...CARTOES_TXT[id] }));
   registrarFonte(() => CARTOES.map(C => ({ id: 'lugar:' + C.id, x: C.x, z: C.z, r: C.r, texto: (lido(C.id) ? 'Reler: ' : 'Ler sobre: ') + C.t, f: () => abrirCartao(C) })), { prio: 0, vista: true });
   // as cenas ficam dentro dos prédios (o cartão de fora convida a entrar)
-  const e = AGORA.entradas, pb = AGORA.predios.bouleuterio, pt = AGORA.predios.tolos;
+  const e = AGORA.entradas, pb = AGORA.predios.bouleuterio;
   const CENA_PTS = [
     { id: 'cena:boule', x: e.bouleuterio.dentro[0], z: e.bouleuterio.dentro[1], r: 2.5, texto: 'Ouvir o Conselho', f: () => cena('boule', [pb.x - 2, pb.z, 2.2]) },
-    { id: 'cena:tolos', x: e.tolos.dentro[0], z: e.tolos.dentro[1], r: 2.2, texto: 'Ver os prítanes almoçando', f: () => cena('tolos', [pt.x, pt.z, 1.6]) }
+    { id: 'cena:tolos', x: e.tolos.dentro[0], z: e.tolos.dentro[1], r: 2.2, texto: 'Ver os prítanes almoçando', f: () => cena('tolos', [...e.tolos.mesa, 1.4]) }
   ];
   registrarFonte(() => CENA_PTS, { prio: 1, vista: true });
   // o hoplita de patrulha anda: o cartão acompanha a pessoa (descoberta manual "hoplita_patrulha" do original)

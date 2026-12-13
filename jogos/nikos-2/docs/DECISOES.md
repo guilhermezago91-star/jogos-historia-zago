@@ -784,3 +784,13 @@ Branch `nikos-2-estoa-sul-monumentos`, a partir de `nikos-2-paridade` (1073901).
 - **Fonte Sudeste, Altar dos Doze Deuses, Heróis Epônimos e Heliaia**: refeitos pelas pranchas de `docs/referencia/`, num módulo para cada um. Onde a prancha se contradiz: os leões da fonte seguem a planta e a vista interna (paredes laterais); os bancos da Heliaia seguem a planta; a base de Leagros fica a oeste, como no texto; o monumento dos heróis tem o eixo norte–sul da Planta C.
 - **Modelo novo** `modelos/agora/estatuas-agora.glb` (três heróis e a cabeça de leão), gerado por `docs/modelagem/estatuas-agora.py` no Blender 4.5. O inventário de assets não tinha peça aprovada para reaproveitar. Vasos, oliveiras, telhas e materiais já existentes no jogo foram reaproveitados.
 - **Desvios conhecidos:** abertura do altar com cerca de 1,3 u (a prancha pede 1,0; Nikos precisa passar); guirlanda e vinho derramado mantidos no altar; na Heliaia, a mesa das urnas fica um pouco ao fundo do centro e há duas tribunas baixas para acusador e acusado; a fonte tem cerca de 31 mil triângulos (a prancha pede 5 a 10 mil).
+
+## D-096 — Tólos segundo a prancha (13/12/2026)
+
+Branch `nikos-2-tolos-prancha`, a partir de `nikos-2-paridade` (073754b). Planta C v1.6 sem mudança (Ø 12 u em −64, −3). Módulo novo `js/mundo/tolos.js`; nenhum GLB ou imagem novos (reaproveitados: textura e telhas da Ágora, oliveira do 0 A.D.). Comparação em `docs/img/tolos/`.
+
+- Porta a leste, base de dois degraus, faixa ocre, friso de pedra, cobertura cônica com caibros e anel de madeira, seis colunas, cinco mesas com banquinhos, estante a oeste, balança e ânforas a norte, mato, pedras e duas oliveiras. Sete prítanes, como antes, agora sentados às mesas.
+- **Decisões do professor:** sem camas (a prancha não as mostra; saiu "Veja as camas" da fala e "da mesa" virou "das mesas"); telhas em fiadas curvas, como nos desenhos da prancha, e não em losango como no quadrinho de materiais.
+- **Saíram** os dois pares de braseiros da porta (a prancha não os mostra).
+- **Adaptações:** porta com 1,7 u de vão (Nikos tem 1,1); mesas vazias do leste a 40° (planta: 36°) e com um banquinho só, para a entrada ficar livre; parede com 4,2 u (a prancha propõe ~4,0–4,5); colunas e telhado seguram a câmera.
+- **Peso:** a prancha não dá meta. Perto do Tólos, cerca de +42 mil triângulos (+3 a +5%) e as mesmas chamadas de desenho; dentro dele, menos do que antes. FPS em celular real não medido.
