@@ -347,3 +347,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Bouleutério com lajes, rodapé de cantaria, faixa ocre, bancos com bordas trabalhadas e vigas no teto.
 - O salão da Estoa Pintada fica acessível pela colunata para observar os quatro painéis de perto.
+
+## 13/12/2026 · D-099 · Dez barracas na Ágora
+
+- Barracas novas: cereais, verduras, queijos, carne, mel, tecidos, calçados e couro, cestaria, ferramentas e perfumes, cada uma com vendedor.
+- A prensa de azeite saiu do meio do mercado.

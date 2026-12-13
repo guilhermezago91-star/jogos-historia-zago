@@ -814,3 +814,15 @@ Branch `nikos-2-tiranicidas`, a partir de `nikos-2-paridade`. Pedido do professo
 - **Escolhas:** a prancha chama a vista principal de "leste", mas a planta dela mostra o grupo avançando para leste, o que põe essa vista ao sul. Segue-se a planta. Por isso o ponto do cartão passou para o sul do monumento. As duas pranchas divergem no braço do manto: vale a principal (braço estendido).
 - **Nudez heroica**, como na prancha e nas cópias antigas, resolvida de modo discreto.
 - **Desvio conhecido:** nos desenhos da prancha as figuras parecem maiores em relação ao pedestal do que nas medidas escritas nela (cabeça a 1,8–1,9 u). Valem as medidas.
+
+## D-099 — Dez barracas na Ágora, pela prancha (13/12/2026)
+
+Branch `nikos-2-barracas-teste`, a partir de `nikos-2-paridade`. Pedido do professor. Planta C sem mudança. Prancha: `docs/referencia/Ágora de Atenas_ Dez Barracas Comerciais.png`. Comparação em `docs/img/barracas-prancha/`.
+
+- **Barracas** (`js/mundo/barracas-prancha.js`): cereais, verduras, carne, cestaria e ferramentas numa segunda fileira em X −18; queijos, mel, perfumes (X −24), tecidos e calçados (X −18) numa ruazinha ao sul da Via Panatenaica. O centro livre da praça e as vias continuam livres. Cada uma tem vendedor e colisão.
+- **Porta da Estoa Sul:** a coluna de X −24 não passa de Z 1. Mais ao sul ela tapa a entrada (a fumaça acusou isso na primeira posição).
+- **Prensa de azeite:** saiu do meio das barracas, de (1,5; −26) para (7; −40).
+- **Sem modelo novo:** peças feitas no próprio jogo, mais GLBs de comida que já existiam.
+- **O que se sabe:** a própria prancha diz que as formas exatas das barracas são hipotéticas.
+- **Ainda diferente da prancha:** trançado dos cestos pouco visível; ferramentas mais quadradas; tecidos lisos, sem estampa nem caimento; sandálias simplificadas; toldos e madeira com menos textura.
+- **Falta:** falas e cartões das barracas novas; teste em celular e no computador da escola; medir o desempenho.

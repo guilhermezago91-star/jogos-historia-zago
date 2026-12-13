@@ -42,7 +42,7 @@ export function ornamentosExtras(scene) {
 
 function objetosDaPraca(scene) {
   const M = LOC.market;
-  const x = M.x + 10.5, z = M.z - 1;
+  const x = M.x + 16, z = M.z - 15;   // afastada das barracas (ficava no meio delas), perto da barraca de azeite
   const prensa = new THREE.Group();
   prensa.position.set(x, groundY(x, z), z);
   scene.add(prensa);

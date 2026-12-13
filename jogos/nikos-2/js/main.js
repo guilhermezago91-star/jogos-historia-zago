@@ -56,6 +56,7 @@ import { atualizarDecoracaoCasa, atualizarJantar } from './mundo/casa-detalhes.j
 import { ligarCeramico } from './missao/ceramico-atividades.js';
 import { construirPassantes, atualizarPassantes } from './mundo/agora-passantes.js';
 import { construirMultidao, atualizarMultidao } from './mundo/agora-multidao.js';
+import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
@@ -193,6 +194,7 @@ async function iniciar() {
   construirPecas0ad(scene);      // santuários, armazéns, sítio e curral do 0 A.D., em chão livre (D-072)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
   construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
+  construirBarracasPrancha(scene); // D-099: as dez barracas da prancha
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
