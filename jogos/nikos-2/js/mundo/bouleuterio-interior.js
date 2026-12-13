@@ -7,7 +7,7 @@ const MADEIRAS = [0x815332, 0x895b37, 0x956541, 0x9b6d45, 0x74482d];
 const ACABAMENTO = 0xb88656, ESCURO = 0x674127, CANTARIA = 0xc1ae91;
 const VERMELHO = 0xa34b37;
 const COLUNAS = [[-4.28, 1.18], [-4.28, -2.55], [0, -2.55], [4.28, -2.55], [4.28, 1.18]];
-const TRIBUNA = [0, -.5], MESA = [4.9, 1.98], CESTO = [5.98, 2.45];
+const TRIBUNA = [0, -.5], MESA = [4.28, 1.98], CESTO = [3.18, 2.58];
 const CADEIRA_Z = 2.75;
 
 export function montarSalaConselho(T, scene, criarRef, L) {
