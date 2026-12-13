@@ -6,24 +6,68 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Lugar | Arquivo | Observação | Comparada com o jogo |
 |---|---|---|---|
 | Bouleutério (prédio e sala do Conselho) | `Antigo Bouleutérion — Reconstrução em Atenas.png` | principal | 12/12/2026: exterior comparado em perspectiva leste e nas elevações norte, oeste e sul. Exterior aprovado. Interior comparado em corte e em planta, aprovado pelo professor em 13/12/2026. |
-| Bouleutério: salinha de arquivos | `Arquivos Públicos no Bouleutérion Ateniense.png` | só a salinha; a fachada dela não vale | ainda não conferida |
+| Bouleutério: salinha de arquivos | `Arquivos Públicos no Bouleutérion Ateniense.png` | só a salinha; a fachada dela não vale | 13/12/2026: **não feita**, a sala não existe no jogo |
 | Estalagem | `Estalagem Grega_ Reconstrução e Planta.png` |  | ainda não conferida |
 | Heliaia (tribunal) | `Helieia_ Tribunal Ateniense Reconstruído.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
-| Casa da Moeda (Argyrokopeion) | `Infográfico Argyrokópeion_ Casa da Moeda Ateniense.png` |  | ainda não conferida |
+| Casa da Moeda (Argyrokopeion) | `Infográfico Argyrokópeion_ Casa da Moeda Ateniense.png` | recomendada (cabe no lugar do jogo, 9 × 7 u); professor ainda não escolheu | 13/12/2026: **parcial**, o jogo tem só uma versão simples |
 | Monumento dos Heróis Epônimos | `Infográfico do Monumento dos Heróis Epônimos.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
 | Banhos públicos | `Infográfico dos Banhos Públicos de Atenas.png` |  | ainda não conferida |
 | Tiranicidas | `Infográfico dos Tiranicidas em Atenas.png` | principal; `Tiranicidas_ bronze de Harmódio e Aristógiton.png` é complementar (pátina e rostos) | 13/12/2026: refeito pela prancha (D-098), comparado em cinco vistas. Aprovado pelo professor em 13/12/2026. |
-| Estoa de Zeus (interior) | `Interior da Stoa de Zeus Eleutherios.png` |  | ainda não conferida |
-| Strategeion | `Painel Infográfico do Strategeion em Atenas.png` |  | ainda não conferida |
+| Estoa de Zeus (interior) | `Interior da Stoa de Zeus Eleutherios.png` |  | 13/12/2026: olhada por alto: bancos e faixa feitos; colunas internas parecem caneladas (a prancha pede lisas); não vi pessoas. Falta comparar item por item |
+| Strategeion | `Painel Infográfico do Strategeion em Atenas.png` | recomendada (mesmo lugar e tamanho do jogo); professor ainda não escolheu | 13/12/2026: **parcial**, casa fechada, sem interior |
 | Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
 | Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
-| Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | ainda não conferida |
-| Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | 13/12/2026: refeito pela prancha (D-096); acabamento das texturas fica mais simples |
+| Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | 13/12/2026: no jogo é só um bloco simples, longe da praça |
+| Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | 13/12/2026: refeito pela prancha (D-096); acabamento das texturas fica mais simples; aguarda aprovação do professor |
 | Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` | fachada e localização; para o interior vale "Leis expostas" | 13/12/2026: pedra do juramento (D-097) |
 | Estoa Real (interior) | `Leis expostas na Estoa Real.png` | principal para o interior | 13/12/2026: interior refeito (D-097); aguarda aprovação do professor |
 | Estoa Real (interior, outra versão) | `Interior reconstruído da Estoa Real-1.png` | anterior à "Leis expostas" | não conferida |
-| Hefesteion (interior) | `Interior do Hefesteion_ perspectiva e planta.png` | por ora só as estátuas (decisão do professor) | 13/12/2026: estátuas postas (D-097); colunas, teto, paredes, piso e portas não seguidos |
-| Estoa Sul (interior) | `Estoa Sul I_ interior visitável-3.png` |  | ainda não conferida |
-| Estoa Pintada (interior) | `Interior da Estoa Pintada_ reconstrução plausível-2.png` |  | ainda não conferida |
+| Hefesteion (interior) | `Interior do Hefesteion_ perspectiva e planta.png` | por ora só as estátuas (decisão do professor) | 13/12/2026: estátuas postas (D-097); colunas, teto, paredes, piso e portas não seguidos; aguarda aprovação do professor |
+| Estoa Sul (interior) | `Estoa Sul I_ interior visitável-3.png` |  | 13/12/2026: olhada por alto: colunas e salas feitas; não vi a faixa vermelha com grega; não entrei nas salas. Falta comparar item por item |
+| Estoa Pintada (interior) | `Interior da Estoa Pintada_ reconstrução plausível-2.png` |  | 13/12/2026: olhada por alto: pinturas presentes; não vi bancos, faixa no alto nem pessoas; colunas muito escuras. Falta comparar item por item |
 | Taverna (kapeleion) | `taverna-kapeleion-nikos2.zip` | pacote .zip | ainda não conferida |
-| Barracas do mercado | `Ágora de Atenas_ Dez Barracas Comerciais.png` |  | ainda não conferida |
+| Barracas do mercado | `Ágora de Atenas_ Dez Barracas Comerciais.png` |  | 13/12/2026: dez barracas e falas feitas (D-099, D-100); cestos, ferramentas e tecidos mais simples; falta testar em celular e no computador da escola; aguarda aprovação do professor |
+| Casa da Moeda (outra versão) | `Casa da Moeda Ateniense_ Reconstrução Infográfica.png` | prédio bem maior (28,9 × 27,2 m); não cabe no lugar atual | não seguida |
+| Strategeion (outra versão) | `Prancha arquitetônica do Strategion Nikos 2.0.png` | fachada com colunas, diferente do "Painel" | não seguida |
+| Hermas e limites | `Infográfico da Ágora_ Hermas e Limites Atenienses.png` | propõe cerca de 20 hermas; a missão das hermas depende delas | 13/12/2026: **parcial**, há 9 hermas em uma fila |
+| Marcos da Ágora (horoi) | `Infográfico dos Marcos da Ágora Ateniense.png` | dois marcos a leste da Tólos, inscrição em L | 13/12/2026: **parcial**, há marcos, mas diferentes |
+| Entrada noroeste | `9e12ac64-d134-4114-afaa-edcf1c9ed177.png` | hermas, marco e bacia de purificação | 13/12/2026: **parcial** |
+| Culto de Afrodite Urânia (cerimônia) | `02_Afrodita_Urania.png` | cena, não prédio | 13/12/2026: **não feita** |
+| Culto no Altar dos Doze Deuses (cerimônia) | `04_Altar_dos_Doze_Deuses.png` | cena, não prédio | 13/12/2026: **não feita** |
+
+## Fora da Ágora (guardadas em 13/12/2026, ainda não comparadas com o jogo)
+
+| Lugar | Arquivo |
+|---|---|
+| Pnyx (purificação) | `01_Pnyx_Purificacao.png` |
+| Acrópole (culto a Atena) | `03_Acropole_Culto_a_Atena.png` |
+| Culto doméstico | `05_Culto_Domestico.png` |
+| Acrópole (conjunto) | `73542a26-1f50-491c-9f01-ea8a7b43e2a5.png` |
+| Partenon (corte, versão 1) | `742f2598-850f-4050-bdd2-16fd7d43d8c8.png` |
+| Partenon (corte, versão 2) | `79cc1704-364a-410d-91f4-459ec902f773.png` |
+| Partenon (planta) | `Planta Arquitetônica do Partenon em Atenas.png` |
+| Santuário de Ártemis Braurônia | `c385e2c0-70aa-4cc1-9a5e-d505cd0e20dc.png` |
+| Erecteion | `e40635e8-de35-4d0f-a0b4-d7c4b9388f91 (1).png` |
+| Teatro de Dioniso (vista geral) | `Reconstrução do Teatro de Dionísio em 415 a.C (1).png` |
+| Teatro de Dioniso (modelagem) | `Teatro de Dioniso — reconstrução em Atenas.png` |
+
+## O que falta para encerrar a Ágora por hora (13/12/2026)
+
+Levantamento feito na versão D-100. Os três interiores foram vistos por alto, não item por item.
+
+**Aprovados:** Bouleutério, Heliaia, Heróis Epônimos, Altar dos Doze Deuses, Fonte Sudeste e Tiranicidas.
+
+**Para encerrar:**
+
+1. Guardar as pranchas novas e atualizar este índice (feito).
+2. Professor olhar e aprovar: Tólos, interior da Estoa Real (a fachada tem 8 colunas; a prancha nova mostra 10), estátuas do Hefesteion e as dez barracas.
+3. Testar em celular e no computador da escola.
+
+**Próxima rodada:**
+
+- Comparar item por item os interiores da Estoa de Zeus, da Estoa Pintada e da Estoa Sul.
+- Sala de arquivos do Bouleutério.
+- Casa da Moeda e Strategeion (escolher a prancha de cada um).
+- Hermas, marcos e entrada noroeste.
+- Pritaneu.
+- Cerimônias de Afrodite Urânia e dos Doze Deuses (cenas novas; sugestão: outra etapa).
