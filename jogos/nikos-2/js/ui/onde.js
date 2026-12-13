@@ -51,7 +51,7 @@ function regiao(x, z) {
 }
 
 export function lugarEm(x, z) {
-  const area = regiao(x, z), nome = predio(x, z) || via(x, z) || area;
+  const nome0 = predio(x, z), area = nome0 === 'Hefesteion' ? 'Ágora' : regiao(x, z), nome = nome0 || via(x, z) || area;   // o templo fica na borda da Ágora
   return { nome, area: area === nome ? '' : area };
 }
 
