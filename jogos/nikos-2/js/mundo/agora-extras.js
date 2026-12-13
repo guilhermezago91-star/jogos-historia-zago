@@ -1,6 +1,6 @@
 // Último lote da Ágora (Fase 7.4, auditoria de paridade com o Nikos 1.0): o que o original tinha e ainda faltava, sem depender de outra região.
 //   Marco da ágora: inscrição ΗΟΡΟΣ ΕΙΜΙ ΤΗΣ ΑΓΟΡΑΣ em canvas e a bacia de purificação com água (original, "Marco de pedra")
-//   Tiranicidas: a espada de Harmódio (os Heróis Epônimos e a cerca deles estão em herois-eponimos.js, D-095)
+//   (Tiranicidas: tiranicidas.js, D-098; Heróis Epônimos e a cerca deles: herois-eponimos.js, D-095)
 //   Pedras irregulares da praça (sem colisão), bancos de mármore diante do Pórtico Pintado, (as taças da Tólos agora são de tolos.js)
 //   Mercado: o edifício "market" do 0 A.D., caixotes e pilhas de sacos atrás das barracas
 //   O armeiro no Cerâmico (oficina do 0 A.D., ferreiro martelando, aprendiz no fole, fogo, bigorna) e a atividade da panóplia

@@ -12,7 +12,7 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Casa da Moeda (Argyrokopeion) | `Infográfico Argyrokópeion_ Casa da Moeda Ateniense.png` |  | ainda não conferida |
 | Monumento dos Heróis Epônimos | `Infográfico do Monumento dos Heróis Epônimos.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
 | Banhos públicos | `Infográfico dos Banhos Públicos de Atenas.png` |  | ainda não conferida |
-| Tiranicidas | `Infográfico dos Tiranicidas em Atenas.png` |  | ainda não conferida |
+| Tiranicidas | `Infográfico dos Tiranicidas em Atenas.png` | principal; `Tiranicidas_ bronze de Harmódio e Aristógiton.png` é complementar (pátina e rostos) | 13/12/2026: refeito pela prancha (D-098), comparado em cinco vistas. Aprovado pelo professor em 13/12/2026. |
 | Estoa de Zeus (interior) | `Interior da Stoa de Zeus Eleutherios.png` |  | ainda não conferida |
 | Strategeion | `Painel Infográfico do Strategeion em Atenas.png` |  | ainda não conferida |
 | Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |

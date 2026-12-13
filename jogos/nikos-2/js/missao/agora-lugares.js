@@ -29,8 +29,8 @@ const R = 2.8;   // alcance padrão de um cartão (u)
 function pontos() {
   const p = AGORA.predios, e = AGORA.entradas, mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const frente = id => [MERCADO[id].frente[0], MERCADO[id].frente[1]], vend = id => [MERCADO[id].x, MERCADO[id].z, 1.5];
-  const ps = p.painted_stoa, b = p.bouleuterio, h = p.heliaia, a = p.altar, z = p.zeus_altar, t = p.tyrannicides, c = LOC.agora;
-  const tir = Math.atan2(c.x - t.x, c.z - t.z), [ox, oz] = e.ostraka;
+  const ps = p.painted_stoa, b = p.bouleuterio, h = p.heliaia, a = p.altar, z = p.zeus_altar, t = p.tyrannicides;
+  const [ox, oz] = e.ostraka;
   return {
     ...PONTOS_PNYX,   // colina, bema e prítanes (pnyx-atividades.js)
     ...PONTOS_ACRO,   // subida, Propileus, Erecteion e Atena Prómacos (acropole-atividades.js, D-057)
@@ -47,7 +47,7 @@ function pontos() {
     julgamento: { p: [h.x, h.z - .9], foco: [h.x, h.z + 3, 1.2], r: 2.4 },                        // dentro, no corredor dos bancos
     doze: { p: [a.x, a.z + a.d / 2 + 1.2], foco: [a.x, a.z, 1.5] },                              // lado da praça (sul)
     zeus: { p: [z.x + z.w / 2 + 1.5, z.z], foco: [z.x, z.z + 2, 1.8], r: 2.6 },                   // diante do altar (leste)
-    tiranicidas: { p: [t.x + Math.sin(tir) * 3.2, t.z + Math.cos(tir) * 3.2], foco: [t.x, t.z, 2.2] },   // do lado do centro da ágora
+    tiranicidas: { p: [t.x, t.z + 3.4], foco: [t.x, t.z, 1.7] },                                  // de frente para as estátuas (sul, lado da praça)
     horos: { p: [p.horos.x, p.horos.z - 1.6], foco: [p.horos.x, p.horos.z, 1], r: 2.2 },          // do lado de dentro da ágora (norte)
     ostra: { p: [ox - 1.6, oz + 1.6], foco: [ox, oz, .5], r: 2.4 },
     fonte: { p: [p.fountain.x, p.fountain.z - p.fountain.d / 2 - 3.3], foco: [p.fountain.x, p.fountain.z, 2] },   // diante do pórtico (norte)

@@ -27,6 +27,7 @@ import { atualizarSaloes } from './agora-obra.js';
 import { montarFonte, atualizarFonte } from './fonte-sudeste.js';
 import { montarAltar } from './altar-doze.js';
 import { montarHerois } from './herois-eponimos.js';
+import { montarTiranicidas } from './tiranicidas.js';
 import { montarHeliaia, FILAS } from './heliaia.js';
 import { montarEstoaSul } from './estoa-sul.js';
 import { montarTolos, oliveirasTolos } from './tolos.js';
@@ -83,7 +84,6 @@ function grupoDePessoas(scene, x, z, r, raio = 10) {   // raio: tamanho do préd
 const poe = (G, f) => { G.g.add(f.g); G.figs.push(f); f.x = G.x; f.z = G.z; return f; };
 
 // estátua: a figura humana do jogo com um material só (bronze ou pedra), junta numa malha no fim (fundirMalhas)
-const BRONZE = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, metalness: .3, roughness: .45, emissive: 0x140c04 });
 const PEDRA_BR = new THREE.MeshStandardMaterial({ color: 0xf3ecdf, roughness: .92, metalness: 0 });
 function estatua(grupo, o, mat, esc, x, y, z, rot) {
   const f = criarFigura({ ...o, skin: 0xffffff, proprio: true });
@@ -246,12 +246,7 @@ function monumentos(B, scene) {
     const e = estatua(det, { beard: true, himation: 0xffffff }, PEDRA_BR, 1.5, ax, sy + 1.75, sz, Math.PI / 2); e.arms[1].rotation.x = -2.4;
     addCirc(ax, sz, 1.1, 'zeus-estatua'); }
   montarHerois(scene, AGORA);   // Heróis Epônimos (prancha, D-095)
-  // Tiranicidas: Harmódio e Aristogíton, heróis da liberdade, em bronze sobre o pedestal
-  { const L = LOC.tyrannicides, f = FP.tyrannicides, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, 0, y0), c = LOC.agora, yaw = Math.atan2(c.x - L.x, c.z - L.z);
-    T.box(0, 0, 0, f.width - .8, 1.3, f.depth - .8, COR.pedra); T.box(0, 1.3, 0, f.width - .6, .15, f.depth - .6, COR.marmore);
-    const a = estatua(det, { beard: false }, BRONZE, 1.15, L.x - .5, y0 + 1.45, L.z, yaw + .3); a.arms[1].rotation.x = -2.7; { const esp = new THREE.Mesh(new THREE.BoxGeometry(.05, .55, .08), BRONZE); esp.position.set(0, -.85, 0); a.arms[1].add(esp); } a.legs[0].rotation.x = -.4; a.legs[1].rotation.x = .3;
-    const e = estatua(det, { beard: true, himation: 0xffffff }, BRONZE, 1.15, L.x + .6, y0 + 1.45, L.z + .2, yaw - .3); e.arms[0].rotation.x = -1.5; e.legs[0].rotation.x = .35; e.legs[1].rotation.x = -.3;
-    addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, 'tyrannicides'); AGORA.predios.tyrannicides = { x: L.x, z: L.z, w: f.width, d: f.depth }; }
+  montarTiranicidas(scene, AGORA);   // Harmódio e Aristogíton (prancha, D-098)
   // marco da ágora: pilar de pedra com a inscrição "Eu sou o limite da ágora"
   { const L = LOC.horos, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, 0, y0);
     T.box(0, 0, 0, .55, 1.3, .55, 0x8f8c84); T.box(0, 1.3, 0, .62, .1, .62, COR.pedraEscura); for (let i = 0; i < 4; i++) T.box(0, .5 + i * .2, .28, .36, .04, .02, 0x4a4640);

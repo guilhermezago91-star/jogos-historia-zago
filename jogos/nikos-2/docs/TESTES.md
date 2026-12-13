@@ -801,3 +801,9 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Edge e Three.js r128. Na base `5faa20e`, o jogador era barrado pelo lote inteiro na Estoa Pintada e na Estoa Sul. Na revisão, o percurso dirigido entrou pela colunata da Estoa Pintada, chegou aos quatro painéis e voltou pela mesma passagem. A parede dos fundos continuou bloqueando o jogador.
 - As 3.705 amostras de circulação e as posições do elenco do Bouleutério coincidiram com a base. O teste de jogo entrou pela colunata, abriu **Ouvir o Conselho**, avançou quatro falas e voltou ao passeio. As vistas internas verificaram o teto opaco com vigas e o novo acabamento.
 - Fumaça final: **268/268**, incluindo acesso à Estoa Pintada e mudança de opacidade do teto do Bouleutério conforme a posição da câmera.
+
+## 13/12/2026 · Tiranicidas (D-098)
+
+- Chrome sem janela, 1366 × 768, Three.js r128. Capturas do monumento por cinco lados e na câmera do jogo, comparadas com a prancha.
+- Fumaça: **282 de 283**. A única falha é o `favicon.ico` 404 do servidor local, já registrada antes. Expectativas mudadas por causa da prancha: o GLB novo entrou na lista de arquivos autorizados, o pedestal tem 0,8 u (o teste pedia pelo menos 1 u) e a malha de bronze do grupo antigo saiu (fica só a de Zeus).
+- FPS em aparelho físico não medido.

@@ -803,3 +803,14 @@ Pedidos do professor. Planta C v1.6 sem mudança.
 - **Estoa Real** (`js/mundo/estoa-real-interior.js`), pela prancha "Leis expostas na Estoa Real": oito painéis de leis entre as colunas da frente (texto dos dois lados), quatro colunas internas, paredes de reboco liso, lajes, vigas, bancos de madeira, mesa do escriba, duas mesinhas com rolos, o escriba e três leitores. A pedra do juramento vem da prancha geral. As colunas da frente ficaram mais claras. A fachada continua com 8 colunas (a planta da prancha nova mostra 10).
 - **Grafia dos painéis:** a da prancha (ΤΗΣ ΠΟΛΕΩΣ), que é posterior a 403 a.C. Em 415 a.C. a escrita ática seria ΤΕΣ ΠΟΛΕΟΣ. Trocar só se o professor pedir.
 - **Hefesteion:** só as estátuas de Hefesto e Atena em bronze, no fundo da cela (pedido do professor: o resto da prancha do interior fica como está, inclusive as pinturas). Modelos próprios e leves (`modelos/agora/estatuas-hefesteion.glb`, cerca de 7,8 mil triângulos). Dentro da cela a câmera chega mais perto e mais baixa, para as estátuas aparecerem. O inventário não tinha Hefesto; a Atena Prómacos do jogo passaria de 90 mil triângulos.
+
+## D-098 — Tiranicidas segundo a prancha (13/12/2026)
+
+Branch `nikos-2-tiranicidas`, a partir de `nikos-2-paridade`. Pedido do professor. Planta C v1.6 sem mudança: centro X −18, Z −43, sem rotação. Comparação em `docs/img/tiranicidas/`.
+
+- **Lugar:** o pedido citava a Acrópole. O monumento fica na **Ágora**, como na prancha, na Planta C e no cartão do jogo.
+- **Modelo próprio** `modelos/agora/tiranicidas.glb` (cerca de 1,2 MB, 19.715 triângulos), com `harmodio` e `aristogiton` como objetos separados, gerado por `docs/modelagem/tiranicidas.py` no Blender 4.5. O inventário de assets não tinha corpo humano adequado. Pedestal feito no jogo (`js/mundo/tiranicidas.js`), 3,6 × 2,6 × 0,8 u, único volume que bloqueia.
+- **O que se sabe:** grupo de bronze de Crítio e Nesiotes, 477/476 a.C., em lugar do grupo de Antenor levado pelos persas. Os originais se perderam. A forma vem das cópias romanas de Nápoles, em que braços e a cabeça de Aristogíton são restauros. [Harmodius and Aristogeiton (sculpture)](https://en.wikipedia.org/wiki/Harmodius_and_Aristogeiton_(sculpture)) · [Museu de moldes de Cambridge](https://museum.classics.cam.ac.uk/collections/casts/harmodios-and-aristogeiton-tyrant-slayers)
+- **Escolhas:** a prancha chama a vista principal de "leste", mas a planta dela mostra o grupo avançando para leste, o que põe essa vista ao sul. Segue-se a planta. Por isso o ponto do cartão passou para o sul do monumento. As duas pranchas divergem no braço do manto: vale a principal (braço estendido).
+- **Nudez heroica**, como na prancha e nas cópias antigas, resolvida de modo discreto.
+- **Desvio conhecido:** nos desenhos da prancha as figuras parecem maiores em relação ao pedestal do que nas medidas escritas nela (cabeça a 1,8–1,9 u). Valem as medidas.

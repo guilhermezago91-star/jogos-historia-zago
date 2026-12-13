@@ -61,6 +61,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/ceramico\/taverna\.glb$/, // D-080
     /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
     /\/jogos\/nikos-2\/modelos\/agora\/estatuas-(agora|hefesteion)\.glb$/, // D-095 (heróis e bicas) e D-097 (Hefesto e Atena)
+    /\/jogos\/nikos-2\/modelos\/agora\/tiranicidas\.glb$/, // D-098
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
   ];
@@ -576,6 +577,9 @@ export async function rodar() {
       const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
     }
     ok('Ágora: lotes de edifícios e monumentos sólidos bloqueiam em toda a área', furos.length === 0, furos.slice(0, 6));
+    { const g = await AGORA.tiranicidasGLB, t = pre.tyrannicides, malhas = []; if (g) g.traverse(o => { if (o.isMesh) malhas.push(o); });
+      ok('Tiranicidas: as duas estátuas de bronze sobre o pedestal de 3,6 × 2,6 u, com a frente livre (D-098)', !!g && ['harmodio', 'aristogiton'].every(n => g.getObjectByName(n)) && malhas.every(m => m.material.map && m.material.normalMap) &&
+        t.w === 3.6 && t.d === 2.6 && !C.canStand(t.x, t.z) && C.canStand(t.x, t.z + 3.4), malhas.length); }
     // D-095: Fonte, Altar dos Doze Deuses e Estoa Sul passaram a ser visitáveis
     { const F = AGORA.entradas.fonte, f = pre.fountain;
       ok('Fonte: entrada e sala central livres; bacias, paredes e colunas bloqueiam', C.canStand(...F.porta) && C.canStand(...F.dentro) &&
@@ -628,7 +632,7 @@ export async function rodar() {
       const emQuarteirao = ks.filter(k => { const b = pre[k]; return D.urban_blocks.some(u => [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].some(([sx, sz]) => pointInPoly(b.x + sx * b.w / 2, b.z + sz * b.d / 2, u.polygon))); });
       ok('Ágora: nenhum prédio sobre outro, sobre a praça central (14 u livres do centro) ou sobre um quarteirão', sobre.length === 0 && praca.length === 0 && emQuarteirao.length === 0, { sobre, praca, emQuarteirao });
     }
-    // nada flutua nem está enterrado: de baixo do chão, o primeiro raio encontra pedra encostada no chão; de cima, a pedra passa de 1 u do chão
+    // nada flutua nem está enterrado: de baixo do chão, o primeiro raio encontra pedra encostada no chão; de cima, a pedra passa de 1 u do chão (o pedestal dos Tiranicidas tem 0,8 u na prancha, D-098)
     {
       const rc = new THREE.Raycaster(), V = THREE.Vector3, pts = [], falhas = [];
       const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims, ...AGORA.conjuntosEstoa[ESTOAS.indexOf('south_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
@@ -646,7 +650,7 @@ export async function rodar() {
         rc.set(new V(x, g - 6, z), new V(0, 1, 0)); rc.far = 40; const baixo = rc.intersectObjects(alvo, false)[0];
         rc.set(new V(x, g + 40, z), new V(0, -1, 0)); rc.far = 80; const cima = rc.intersectObjects(alvo, false)[0];
         if (!baixo || baixo.point.y > g + .3) falhas.push([k, 'flutua', +x.toFixed(1), +z.toFixed(1), baixo && +(baixo.point.y - g).toFixed(2)]);
-        else if (!cima || cima.point.y < g + 1) falhas.push([k, 'enterrado', +x.toFixed(1), +z.toFixed(1), cima && +(cima.point.y - g).toFixed(2)]);
+        else if (!cima || cima.point.y < g + (k === 'tyrannicides' ? .75 : 1)) falhas.push([k, 'enterrado', +x.toFixed(1), +z.toFixed(1), cima && +(cima.point.y - g).toFixed(2)]);
       }
       ok('Ágora: nenhum prédio flutua nem fica enterrado (raios por baixo e por cima nos cantos)', falhas.length === 0, falhas.slice(0, 6));
     }
@@ -701,9 +705,9 @@ export async function rodar() {
       ok('Ágora: o Conselho só aparece perto e com o prédio na tela; longe nenhum grupo é desenhado', perto && !deCostas && !longe, { perto, deCostas, longe });
       const corpos = []; an.forEach(f => f.g.traverse(o => { if (o.isSkinnedMesh) corpos.push(o.frustumCulled); }));
       ok('Ágora: corpos animados do Conselho cortados fora da tela (esfera folgada)', an.length > 0 && cortados && corpos.length > 0 && corpos.every(Boolean), [an.length, cortados, corpos.length]); }
-    // estátuas de bronze e pedra numa malha só cada; somem de longe
+    // estátua de pedra (Zeus) numa malha só; some de longe (as de bronze têm modelo próprio: D-095 e D-098)
     { const dt = AGORA.detalhes[0]; P.x = LOC.agora.x; P.z = LOC.agora.z; N().simular(3); const perto = dt.visible; P.x = LOC.agora.x + 200; N().simular(3); const longe = dt.visible;
-      ok('Ágora: estátuas fundidas em 2 malhas (bronze e pedra); aparecem só perto da ágora', dt.children.length === 2 && dt.children.every(m => m.isMesh) && perto && !longe, [dt.children.length, perto, longe]); }
+      ok('Ágora: estátua de Zeus fundida em 1 malha; aparece só perto da ágora', dt.children.length === 1 && dt.children.every(m => m.isMesh) && perto && !longe, [dt.children.length, perto, longe]); }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 
