@@ -60,6 +60,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077
     /\/jogos\/nikos-2\/modelos\/ceramico\/taverna\.glb$/, // D-080
     /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
+    /\/jogos\/nikos-2\/modelos\/agora\/estatuas-agora\.glb$/, // D-095: heróis epônimos e bicas da fonte
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
   ];
@@ -561,10 +562,22 @@ export async function rodar() {
     }
     // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
     const furos = [];
-    for (const k of ['south_stoa', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) {
+    for (const k of ['eponymous', 'tyrannicides', 'zeus_altar']) {
       const b = pre[k]; for (let x = b.x - b.w / 2 + .3; x < b.x + b.w / 2 - .2; x += .5) for (let z = b.z - b.d / 2 + .3; z < b.z + b.d / 2 - .2; z += .5) if (!sol(x, z)) furos.push([k, +x.toFixed(1), +z.toFixed(1)]);
     }
     ok('Ágora: lotes de edifícios e monumentos sólidos bloqueiam em toda a área', furos.length === 0, furos.slice(0, 6));
+    // D-095: Fonte, Altar dos Doze Deuses e Estoa Sul passaram a ser visitáveis
+    { const F = AGORA.entradas.fonte, f = pre.fountain;
+      ok('Fonte: entrada e sala central livres; bacias, paredes e colunas bloqueiam', C.canStand(...F.porta) && C.canStand(...F.dentro) &&
+        !C.canStand(f.x - 3, f.z + .5) && !C.canStand(f.x + 3, f.z + .5) && !C.canStand(f.x, f.z + 3.3) && !C.canStand(f.x + 4.8, f.z) && !C.canStand(f.x + 1.75, f.z - 2.55) &&
+        Math.abs(C.groundY(...F.dentro) - (Hh(f.x, f.z) + .5)) < .01); }
+    { const A = AGORA.entradas.altar, a = pre.altar;
+      ok('Altar dos Doze Deuses: entra-se só pelo vão oeste; placas, altar e base de Leagros bloqueiam', C.canStand(...A.porta) && C.canStand(...A.dentro) &&
+        [[0, -2.33], [0, 2.33], [2.33, 0], [-2.33, 1.6], [-2.33, -1.6], [0, 0], [-3.13, 1.35]].every(([dx, dz]) => !C.canStand(a.x + dx, a.z + dz))); }
+    { const E = AGORA.estoaSul, S = AGORA.entradas.south_stoa, s = pre.south_stoa;
+      const portas = E.salas.every(q => C.canStand(q.porta, E.zSala + .13) && C.canStand(q.porta, E.zSala + 1.2));
+      ok('Estoa Sul: pórtico e as 8 salas com porta livres; paredes, divisórias e colunas bloqueiam', E.salas.length === 8 && portas && C.canStand(...S.porta) && C.canStand(...S.dentro) &&
+        !C.canStand(s.x, s.z + s.d / 2 - .25) && !C.canStand(s.x - s.w / 2 + .2, s.z) && !C.canStand(E.salas[3].a, E.zSala + 1.5) && !C.canStand(s.x - s.w / 2 + .55, E.zCol), [E.salas.length, portas]); }
     // Estoa de Zeus (D-088): entra-se pela colunata; paredes, bancos e colunas bloqueiam; o salão é livre e tem piso a 0,68 u
     { const { ESTOA_ZEUS, medidasEstoaZeus } = await import('../js/mundo/estoa-zeus.js'), m = medidasEstoaZeus(), E = ESTOA_ZEUS, zs = E.zsColunas || [];
       const livre = [[m.colunata, m.L.z], [m.meio + 1.3, m.L.z - 3], [m.meio - 1.2, m.L.z + 4], [m.meio, m.L.z]].every(([x, z]) => C.canStand(x, z));   // vão da colunata e o salão
@@ -579,7 +592,7 @@ export async function rodar() {
     // bouleutério e heliaia: paredes e móveis bloqueiam, entradas livres
     { const B = AGORA.entradas.bouleuterio, H = AGORA.entradas.heliaia, eB = { id: 'bouleuterion', ry: B.ry }, eH = { id: 'heliaia', ry: H.ry };
       ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
-      ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 0, -2)), [H.porta, H.dentro]); }
+      ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && !C.canStand(...Wt(eH, 0, -1.55)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 1.5, -2)), [H.porta, H.dentro]); }   // D-095: a mesa das urnas fica no meio
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
       const frente = e => { const E = AGORA.estoas.find(q => q.id === e); return [E.x + Math.sin(E.ry) * (E.prof / 2 + 2), E.z + Math.cos(E.ry) * (E.prof / 2 + 2)]; };
@@ -606,13 +619,15 @@ export async function rodar() {
     // nada flutua nem está enterrado: de baixo do chão, o primeiro raio encontra pedra encostada no chão; de cima, a pedra passa de 1 u do chão
     {
       const rc = new THREE.Raycaster(), V = THREE.Vector3, pts = [], falhas = [];
-      const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
+      const alvo = [...OCLUSORES.filter(o => o.visible), ...AGORA.conjuntosEstoa[ESTOAS.indexOf('zeus_stoa')].ims, ...AGORA.conjuntosEstoa[ESTOAS.indexOf('south_stoa')].ims];   // a de Zeus não tem mais a caixa invisível (D-088): vale o próprio modelo
       for (const modelo of [templo, real, pintada]) if (modelo) {
         modelo.updateMatrixWorld(true);
         modelo.traverse(o => { if (o.isMesh) alvo.push(o); });
       }
-      for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'eponymous', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : .7; const dz = k === 'zeus_stoa' ? -1 : 0, hd = k === 'zeus_stoa' ? b.d / 2 - 1 : b.d / 2;   // o modelo da de Zeus ocupa z −59…−41 (o lote vai a −39)
+      for (const c of AGORA.telhados) if (['fountain', 'south_stoa', 'heliaia'].includes(c.id)) alvo.push(c.mesh);   // D-095: coberturas também contam
+      for (const k of ['hephaestus', ...ESTOAS, 'bouleuterio', 'heliaia', 'fountain', 'altar', 'tyrannicides', 'zeus_altar']) { const b = pre[k]; const ins = k === 'bouleuterio' ? .25 : k === 'heliaia' ? .3 : k === 'altar' ? .17 : .7; const dz = k === 'zeus_stoa' ? -1 : 0, hd = k === 'zeus_stoa' ? b.d / 2 - 1 : b.d / 2;   // o modelo da de Zeus ocupa z −59…−41 (o lote vai a −39)
         for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push([k, b.x + sx * (b.w / 2 - ins), b.z + dz + sz * (hd - ins)]); }
+      for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) pts.push(['eponymous', pre.eponymous.x - .42 + sx * .55, pre.eponymous.z + sz * 4.8]);   // o pedestal
       for (const a of [1.5, 3.1, 4.7]) pts.push(['tolos', ...Wt(eT, Math.sin(a) * 5.0, Math.cos(a) * 5.0)]);
       for (const [k, x, z] of pts) {
         const g = Hh(x, z);
@@ -632,8 +647,16 @@ export async function rodar() {
       ok('Tholos: a pé pela porta, dentro e de volta' + rot + ' (câmera vigiada)', rT.every(Boolean), rT);
       const rB = rotaA([ent.bouleuterio.fora, ent.bouleuterio.dentro, Wt(eB2, -4.5, 2.6), ent.bouleuterio.dentro, ent.bouleuterio.fora]);
       ok('Bouleutério: a pé pela frente aberta, na sala e de volta' + rot + ' (câmera vigiada)', rB.every(Boolean), rB);
-      const rH = rotaA([ent.heliaia.fora, ent.heliaia.porta, ent.heliaia.dentro, Wt(eH2, 0, -2), ent.heliaia.porta, ent.heliaia.fora]);
+      // D-095: a mesa das urnas fica no meio do pátio; passa-se ao lado dela
+      const rH = rotaA([ent.heliaia.fora, ent.heliaia.porta, ent.heliaia.dentro, Wt(eH2, 1.5, -.5), Wt(eH2, 1.5, -2.3), Wt(eH2, 1.5, -.5), ent.heliaia.dentro, ent.heliaia.porta, ent.heliaia.fora]);
       ok('Heliaia: a pé pela porta, pelo corredor dos bancos e de volta' + rot + ' (câmera vigiada)', rH.every(Boolean), rH);
+      for (const [id, nome] of [['fonte', 'Fonte'], ['altar', 'Altar dos Doze Deuses']]) {
+        const e = ent[id], r = rotaA([e.fora, e.porta, e.dentro, e.porta, e.fora]);
+        ok(nome + ': a pé até o interior e de volta' + rot + ' (câmera vigiada)', r.every(Boolean), r);
+      }
+      { const e = ent.south_stoa, q = AGORA.estoaSul.salas[2], z = AGORA.estoaSul.zSala;
+        const r = rotaA([e.fora, e.porta, e.dentro, [q.porta, z - .8], [q.porta, z + 1.2], [q.porta, z - .8], e.dentro, e.porta, e.fora]);
+        ok('Estoa Sul: a pé pela colunata, até a sala dos pesos e medidas e de volta' + rot + ' (câmera vigiada)', r.every(Boolean), r); }
       for (const [id, nome] of [['hephaestus', 'Hefesteion'], ['royal_stoa', 'Estoa Real']]) {
         const e = ent[id], r = e ? rotaA([e.fora, e.porta, e.dentro, e.porta, e.fora]) : [];
         ok(nome + ': a pé até o interior e de volta' + rot, r.length === 4 && r.every(Boolean), r);

@@ -61,8 +61,6 @@ function guirlandas(B) {
     B.parte(new THREE.TorusGeometry(r, .07, 6, 20), 0x5f7a3a, x, topo - .5, z, { rx: Math.PI / 2, sy: .4 });
     for (let i = 0; i < 8; i++) B.parte(new THREE.SphereGeometry(.06, 5, 4), 0xe8c35a, x + Math.cos(i * .8) * r, topo - .45, z + Math.sin(i * .8) * r * .4);
   };
-  const a = LOC.altar, ya = groundY(a.x, a.z);
-  altar(a.x, a.z + 1.2, ya + 2.3 + .5, 2, 0);                                // Doze Deuses
   const zs = LOC.zeus_stoa, ax = zs.x + FP.zeus_stoa.width / 2 + 3.2;
   altar(ax, zs.z, groundY(ax, zs.z) + 1.3 + .5, 2.6, 0);                     // Zeus Libertador
 }
@@ -98,6 +96,12 @@ export const PAREDE_POIKILE = -64.98;   // face interna da parede do fundo do P�
 /* ---------- fumaça do incenso no altar dos Doze Deuses (o de Zeus só acende com a oferenda, que não está no protótipo) ---------- */
 function fumacaDoAltar(scene) {
   const a = LOC.altar, y = groundY(a.x, a.z);
-  const fum = new THREE.Mesh(new THREE.ConeGeometry(.22, 1.6, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfd4d8, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false }));
-  fum.rotation.x = Math.PI; fum.position.set(a.x + .76, y + 2.3 + 1.3, a.z + .3); scene.add(fum);
+  // fio de fumaça: bolinhas cada vez maiores e mais claras, serpenteando para cima
+  const bola = new THREE.SphereGeometry(1, 8, 6);
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Mesh(bola, new THREE.MeshBasicMaterial({ color: 0xe6e9ec, transparent: true, opacity: .34 - i * .03, depthWrite: false }));
+    m.scale.set(.035 + i * .012, .09 + i * .012, .035 + i * .012);
+    m.position.set(a.x + .12 + Math.sin(i * 1.1) * .02 * i, y + 1.0 + i * .16, a.z + .42 + Math.cos(i * .9) * .012 * i);
+    scene.add(m);
+  }
 }

@@ -775,3 +775,12 @@ As plantas publicadas mostram hipóteses distintas para a posição e o arranjo 
 O acabamento cênico do Bouleutério incorpora juntas nas lajes, rodapé de cantaria, faixa ocre, perfis dos bancos e vigas internas. O teto fica opaco para a câmera sob as vigas e translúcido quando visto de cima com Nikos na sala. A cena do Conselho usa os mesmos pontos e diálogos.
 
 O GLB da Estoa Pintada ganha pisos escalonados e colisões de paredes e colunas, medidos pelo modelo existente. O salão fica disponível depois que o GLB modular carrega. Se o modelo de reserva for usado, seu colisor continua valendo. A Estoa Sul segue com o lote sólido da montagem legada.
+
+## D-095 — Estoa Sul visitável; Fonte Sudeste, Altar, Heróis Epônimos e Heliaia segundo as pranchas (12/12/2026)
+
+Branch `nikos-2-estoa-sul-monumentos`, a partir de `nikos-2-paridade` (1073901). Planta C v1.6 sem mudança. Pedido do professor.
+
+- **Estoa Sul** (`js/mundo/estoa-sul.js`): o lote deixa de ser um bloco sólido. Colunata, colunas internas e oito salas no fundo, com refeitórios, sala dos pesos e medidas, arquivo e depósito. **Não há prancha.** A base é a Estoa Sul I (c. 430–420 a.C.). O número de salas (8, contra cerca de 16 nas reconstituições) é adaptação do jogo, assim como a distribuição dos usos. Com Nikos numa sala, a parede da frente fica transparente.
+- **Fonte Sudeste, Altar dos Doze Deuses, Heróis Epônimos e Heliaia**: refeitos pelas pranchas de `docs/referencia/`, num módulo para cada um. Onde a prancha se contradiz: os leões da fonte seguem a planta e a vista interna (paredes laterais); os bancos da Heliaia seguem a planta; a base de Leagros fica a oeste, como no texto; o monumento dos heróis tem o eixo norte–sul da Planta C.
+- **Modelo novo** `modelos/agora/estatuas-agora.glb` (três heróis e a cabeça de leão), gerado por `docs/modelagem/estatuas-agora.py` no Blender 4.5. O inventário de assets não tinha peça aprovada para reaproveitar. Vasos, oliveiras, telhas e materiais já existentes no jogo foram reaproveitados.
+- **Desvios conhecidos:** abertura do altar com cerca de 1,3 u (a prancha pede 1,0; Nikos precisa passar); guirlanda e vinho derramado mantidos no altar; na Heliaia, a mesa das urnas fica um pouco ao fundo do centro e há duas tribunas baixas para acusador e acusado; a fonte tem cerca de 31 mil triângulos (a prancha pede 5 a 10 mil).

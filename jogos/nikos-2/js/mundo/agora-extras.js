@@ -1,6 +1,6 @@
 // Último lote da Ágora (Fase 7.4, auditoria de paridade com o Nikos 1.0): o que o original tinha e ainda faltava, sem depender de outra região.
 //   Marco da ágora: inscrição ΗΟΡΟΣ ΕΙΜΙ ΤΗΣ ΑΓΟΡΑΣ em canvas e a bacia de purificação com água (original, "Marco de pedra")
-//   Heróis Epônimos: as 18 estacas de madeira dos dois lados; Tiranicidas: a espada de Harmódio
+//   Tiranicidas: a espada de Harmódio (os Heróis Epônimos e a cerca deles estão em herois-eponimos.js, D-095)
 //   Pedras irregulares da praça (sem colisão), bancos de mármore diante do Pórtico Pintado, taças (kylix) na mesa da Tólos
 //   Mercado: o edifício "market" do 0 A.D., caixotes e pilhas de sacos atrás das barracas
 //   O armeiro no Cerâmico (oficina do 0 A.D., ferreiro martelando, aprendiz no fole, fogo, bigorna) e a atividade da panóplia
@@ -36,7 +36,6 @@ export async function modelo(path, tamanho, no, { porAltura = false, inverter = 
 
 export function ornamentosExtras(scene) {
   const B = new Batch();
-  marco(scene, B); estacas(B); pedras(scene); bancos(scene); taças(scene);
   scene.add(tileMesh(B.mesh(), 40));
   mercado(scene); armeiro(scene); cao(scene); objetosDaPraca(scene);
 }
@@ -104,12 +103,6 @@ function marco(scene, B) {
   const mb = new THREE.Mesh(bacia, new THREE.MeshStandardMaterial({ color: 0xf1eadc, roughness: .6, side: THREE.DoubleSide })); mb.position.set(bx, y + .88, L.z); scene.add(mb);
   const agua = new THREE.Mesh(new THREE.CircleGeometry(.55, 24).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x6fb4d6, emissive: 0x1a3a50, roughness: .3 })); agua.position.set(bx, y + 1.13, L.z); scene.add(agua);
   addCirc(bx, L.z, .65, 'horos-bacia');
-}
-
-/* ---------- Heróis Epônimos: estacas de madeira dos dois lados (col .06 × 1,1 em z a cada 1,9) ---------- */
-function estacas(B) {
-  const L = LOC.eponymous, y = groundY(L.x, L.z);
-  for (let i = 0; i < 9; i++) for (const s of [-1, 1]) B.parte(new THREE.CylinderGeometry(.06, .06, 1.1, 6), 0x8a6a45, L.x + s * 1.8, y + .55, L.z - 7.6 + i * 1.9);
 }
 
 /* ---------- pedras irregulares na praça: uma malha instanciada, sem colisão (320 no original; aqui 260 em chão livre) ---------- */

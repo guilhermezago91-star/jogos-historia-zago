@@ -8,15 +8,15 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Bouleutério (prédio e sala do Conselho) | `Antigo Bouleutérion — Reconstrução em Atenas.png` | principal | 12/12/2026: exterior comparado em perspectiva leste e nas elevações norte, oeste e sul. Exterior aprovado. Interior comparado em corte e em planta, com aprovação pendente. |
 | Bouleutério: salinha de arquivos | `Arquivos Públicos no Bouleutérion Ateniense.png` | só a salinha; a fachada dela não vale | ainda não conferida |
 | Estalagem | `Estalagem Grega_ Reconstrução e Planta.png` |  | ainda não conferida |
-| Heliaia (tribunal) | `Helieia_ Tribunal Ateniense Reconstruído.png` |  | ainda não conferida |
+| Heliaia (tribunal) | `Helieia_ Tribunal Ateniense Reconstruído.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
 | Casa da Moeda (Argyrokopeion) | `Infográfico Argyrokópeion_ Casa da Moeda Ateniense.png` |  | ainda não conferida |
-| Monumento dos Heróis Epônimos | `Infográfico do Monumento dos Heróis Epônimos.png` |  | ainda não conferida |
+| Monumento dos Heróis Epônimos | `Infográfico do Monumento dos Heróis Epônimos.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
 | Banhos públicos | `Infográfico dos Banhos Públicos de Atenas.png` |  | ainda não conferida |
 | Tiranicidas | `Infográfico dos Tiranicidas em Atenas.png` |  | ainda não conferida |
 | Estoa de Zeus (interior) | `Interior da Stoa de Zeus Eleutherios.png` |  | ainda não conferida |
 | Strategeion | `Painel Infográfico do Strategeion em Atenas.png` |  | ainda não conferida |
-| Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | ainda não conferida |
-| Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | ainda não conferida |
+| Altar dos Doze Deuses | `Prancha arquitetônica do Altar dos Doze Deuses.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
+| Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aguarda aprovação do professor. |
 | Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | ainda não conferida |
 | Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | ainda não conferida |
 | Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` |  | ainda não conferida |

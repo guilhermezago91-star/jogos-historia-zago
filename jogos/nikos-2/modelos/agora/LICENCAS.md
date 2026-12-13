@@ -11,3 +11,7 @@ Modelos montados para o Níkos 2.0. Ambos usam a coluna dórica do kit do Níkos
 As telhas do Hefesteion e da Estoa Real derivam de *Ancient Temple Modular Kit*, de **MMC Works**, com escala e montagem adaptadas ao comprimento das coberturas. [Modelo original](https://sketchfab.com/3d-models/ancient-temple-modular-kit-89243c2c9fe2409e9297fbbe58ba32e3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 O modelo de reserva da Estoa Real pertence ao acervo Wildfire Games, CC BY-SA 3.0. A reserva do Hefesteion é a montagem procedural anterior do Níkos.
+
+# Estátuas dos heróis e cabeça de leão (D-095)
+
+`estatuas-agora.glb` é modelo próprio do Níkos 2.0, gerado por `docs/modelagem/estatuas-agora.py`. Não usa malha nem textura de terceiros.
