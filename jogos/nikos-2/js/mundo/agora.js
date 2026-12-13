@@ -21,6 +21,7 @@ import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-z
 import { substituirEstoaPintada } from './estoa-pintada.js';
 import { abrirEstoaPintada, montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
 
+import { montarSalaConselho } from './bouleuterio-interior.js';
 import { montarExteriorBouleuterio } from './bouleuterio-exterior.js';
 
 const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
@@ -186,100 +187,39 @@ function telhado(scene, Bt, area, id) {
   scene.add(m); AGORA.telhados.push({ mesh: m, ...area, id }); return m;
 }
 
-/* ---------- Bouleutério: sala do Conselho dos 500, aberta para a praça (leste), com arquibancadas de pedra ---------- */
+/* ---------- Bouleutério: sala do Conselho dos 500, com acesso a leste e bancos de madeira em U ---------- */
 function bouleuterio(B, scene) {
   const L = LOC.bouleuterion, f = FP.bouleuterion, ry = Math.PI / 2, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);
   const Wl = f.depth, Dl = f.width;   // largura da sala (lado) = 15, fundura (frente-fundo) = 13
-  const zb = -Dl / 2 + .25;
   const BR = new Batch(), Tr = ref(BR, L.x, L.z, ry, y0);
   const exterior = montarExteriorBouleuterio(scene, T, Tr, ref, L, Wl, Dl);
   AGORA.bouleuterioExterior = exterior.materiais;
   const telhadoBoule = telhado(scene, BR, { ...rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), tetoY: y0 + 6 }, 'bouleuterio');
   AGORA.telhados.at(-1).materiais = [telhadoBoule.material, exterior.telhas.material];
-  // As arquibancadas, a tribuna e a mesa ficam na posição da D-094.
-  const degraus = [[zb + 1.0, 1.5], [zb + 2.3, 1.0], [zb + 3.6, .5]];
-  acabarBouleuterio(T, scene, L, ry, y0, degraus);
-  T.solid(0, zb + 2.3, 6.6, 2.2, 'boule-degraus'); T.solid(0, 1.6, .85, .65, 'boule-tribuna'); T.solid(4.6, 2.4, .8, .5, 'boule-mesa');
-  // o Conselho nos degraus, o orador na tribuna e o escriba à mesa
+  telhadoBoule.name = 'boule-estrutura-telhado';
+  const sala = montarSalaConselho(T, scene, ref, L);
   const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS, 11);
-  degraus.forEach(([z, h], t) => {
-    for (let i = 0; i < 4; i++) {
-      const [x, zz] = T.W(-4.2 + i * 2.8, z), n = i + t * 3;
-      const f2 = poe(G, pessoaSentada({ tunic: TUN[n % TUN.length], himation: (i + t) % 2 ? TUN[(n + 4) % TUN.length] : null, beard: (i + t) % 3 !== 0 }, x, y0 + h, zz, ry));
-      if ((i + t) % 4 === 0) f2.gesture = i + t + 1;
-    }
+  sala.cadeiras.forEach(([lx, lz, h, giro], i) => {
+    const [x, z] = T.W(lx, lz);
+    const membro = poe(G, pessoaSentada({
+      tunic: TUN[i % TUN.length], himation: i % 2 ? TUN[(i + 4) % TUN.length] : null,
+      beard: i % 3 !== 0
+    }, x, y0 + h, z, ry + giro));
+    if (i % 4 === 0) membro.gesture = i % 3 + 1;
   });
-  { const [x, z] = T.W(0, 1.6); const o = poe(G, pessoaEmPe({ tunic: 0xf2ead9, himation: 0x2f4a6a, beard: true }, x, y0 + .6, z, ry + Math.PI)); o.gesture = 2; }
-  { const [x, z] = T.W(4.6, 3.2); const e = poe(G, pessoaSentada({ tunic: 0xd8c6a4, beard: false }, x, y0 + .9, z, ry + Math.PI)); e.arms[1].rotation.x = -1.4; e.tarefa = () => { e.arms[1].rotation.x = -1.4; }; }
+  const [ox, oz, altura, giro] = sala.orador;
+  const [oradorX, oradorZ] = T.W(ox, oz);
+  const o = poe(G, pessoaEmPe({ tunic: 0xf2ead9, himation: 0x2f4a6a, beard: true },
+    oradorX, y0 + altura, oradorZ, ry + giro + Math.PI));
+  o.gesture = 2;
+  const [sx, sz, assento, giroEscriba] = sala.escriba;
+  const [escribaX, escribaZ] = T.W(sx, sz);
+  const e = poe(G, pessoaSentada({ tunic: 0xd8c6a4, beard: false },
+    escribaX, y0 + assento, escribaZ, ry + giroEscriba));
+  e.arms[1].rotation.x = -1.4;
+  e.tarefa = () => { e.arms[1].rotation.x = -1.4; };
   AGORA.entradas.bouleuterio = { fora: T.W(0, Dl / 2 + 3), dentro: T.W(0, 3.8), ry };
   AGORA.predios.bouleuterio = { x: L.x, z: L.z, w: f.width, d: f.depth };
-}
-
-function acabarBouleuterio(T, scene, L, ry, y0, degraus) {
-  const cantaria = [0xb3a18a, 0xa89783, 0xb8a891, 0xae9c87];
-  const madeira = [0x7e583b, 0x8b6242];
-  const lajes = [0xb8ab95, 0xc3b49e, 0xbeb09a, 0xc1b39c];
-  for (let j = 0; j < 6; j++) for (let i = 0; i < 8; i++) {
-    T.box((i - 3.5) * 1.8, .101, (j - 2.5) * 2.02, 1.789, .005, 2.008, lajes[(i * 3 + j * 5) % lajes.length]);
-  }
-  // Rodapé de cantaria e faixa ocre contínua nas três faces internas.
-  for (let i = 0; i < 10; i++) T.box((i - 4.5) * 1.44, .1, -5.983, 1.426, 1.0, .03, cantaria[i % 4]);
-  T.box(0, 1.1, -5.98, 14.4, .075, .035, 0x854d36);
-  for (const s of [-1, 1]) {
-    for (let i = 0; i < 8; i++) T.box(s * 6.982, .1, (i - 3.5) * 1.55, .03, 1.0, 1.536, cantaria[(i + 1) % 4]);
-    T.box(s * 6.98, 1.1, 0, .035, .075, 12.4, 0x854d36);
-  }
-  for (const [z, h] of degraus) {
-    // O piso da fileira fica abaixo dos assentos, com espaço para as pernas dos conselheiros.
-    const piso = h - .32;
-    T.box(0, .1, z - .034, 13, piso - .125, 1.23, 0x948572);
-    for (let i = 0; i < 13; i++) {
-      T.box(i - 6, .1, z + .614, .981, piso - .125, .072, cantaria[i % cantaria.length]);
-    }
-    T.box(0, piso - .025, z, 13, .025, 1.3, 0xb9a990);
-    for (const x of [-4.2, -1.4, 1.4, 4.2]) {
-      for (const dx of [-1.13, 1.13]) T.box(x + dx, piso, z - .08, .16, .265, .43, 0x6c482e);
-      for (let i = 0; i < 2; i++) {
-        const bancoZ = z - .19 + i * .208;
-        T.box(x, h - .078, bancoZ, 2.70, .056, .20, madeira[i]);
-        T.box(x, h - .022, bancoZ, 2.64, .022, .171, madeira[i]);
-      }
-    }
-  }
-
-  // Três perfis, com a mesma base e o mesmo topo da tribuna anterior.
-  T.box(0, .1, 1.6, 1.6, .11, 1.2, 0xb4a389);
-  T.box(0, .21, 1.6, 1.49, .30, 1.09, 0xcebea2);
-  T.box(0, .51, 1.6, 1.6, .035, 1.2, 0x9d8b74);
-  T.box(0, .545, 1.6, 1.56, .055, 1.16, 0xd2c0a1);
-
-  const lx = 4.6, lz = 2.4;
-  // O assento fica sob o escriba, dentro da margem que o colisor da mesa já protege.
-  T.box(lx, .84, 3.12, .55, .06, .43, madeira[0]);
-  for (const a of [-.21, .21]) for (const b of [-.15, .15]) {
-    T.box(lx + a, .1, 3.12 + b, .075, .74, .075, 0x6c482e);
-  }
-  // Díptico de cera e estilete na mesa ao lado do orador.
-  for (const a of [-.18, .18]) {
-    T.box(lx + a, 1.082, lz, .345, .042, .41, 0xaf8050);
-    T.box(lx + a, 1.124, lz, .285, .005, .337, 0x56443a);
-  }
-  T.box(lx + .19, 1.132, lz + .02, .27, .025, .029, 0xe7cf9c, .47);
-
-  const B = new Batch(), R = ref(B, L.x, L.z, ry, y0);
-  R.box(lx, 1, lz, 1.4, .08, .8, COR.madeira);
-  for (const dx of [-.6, .6]) for (const dz of [-.3, .3]) {
-    R.box(lx + dx, .1, lz + dz, .08, .90, .08, COR.madeira);
-  }
-  const reserva = B.mesh(); reserva.name = 'boule-mesa-reserva'; scene.add(reserva);
-  carregarGLBLocal('modelos/0ad/props-table-rect.glb').then(gl => {
-    // O comprimento do tampo corre em Z no modelo original.
-    const k = criarKit(gl, 'table_rectangle-Pivot');
-    const [x, z] = T.W(lx, lz);
-    const mesas = instanciarKit(k, [matriz(x, y0 + .1, z, ry + Math.PI / 2, .8 / k.size.x, .98 / k.size.y, 1.4 / k.size.z)], scene);
-    for (const mesa of mesas) mesa.name = 'boule-mesa-escriba';
-    scene.remove(reserva);
-  }).catch(e => console.warn('Mesa do escriba indisponível; mantida a reserva:', e.message));
 }
 
 /* ---------- Heliaia: pátio murado do tribunal do povo; porta para a praça (norte); jurados nos bancos ---------- */

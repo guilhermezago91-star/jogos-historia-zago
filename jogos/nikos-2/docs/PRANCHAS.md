@@ -5,7 +5,7 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 
 | Lugar | Arquivo | Observação | Comparada com o jogo |
 |---|---|---|---|
-| Bouleutério (prédio e sala do Conselho) | `Antigo Bouleutérion — Reconstrução em Atenas.png` | principal | 12/12/2026: exterior comparado em perspectiva leste e nas elevações norte, oeste e sul. Aprovação pendente. Interior ainda por refazer. |
+| Bouleutério (prédio e sala do Conselho) | `Antigo Bouleutérion — Reconstrução em Atenas.png` | principal | 12/12/2026: exterior comparado em perspectiva leste e nas elevações norte, oeste e sul. Exterior aprovado. Interior comparado em corte e em planta, com aprovação pendente. |
 | Bouleutério: salinha de arquivos | `Arquivos Públicos no Bouleutérion Ateniense.png` | só a salinha; a fachada dela não vale | ainda não conferida |
 | Estalagem | `Estalagem Grega_ Reconstrução e Planta.png` |  | ainda não conferida |
 | Heliaia (tribunal) | `Helieia_ Tribunal Ateniense Reconstruído.png` |  | ainda não conferida |

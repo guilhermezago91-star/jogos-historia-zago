@@ -198,7 +198,20 @@ function montarCobertura(scene, Tr, T, R, hx, hz, xParede) {
     suporte.rotateX(lado * Math.atan(inclinacao));
     Tr.parte(suporte, MADEIRA, 0, topo - altura / 2 - .063, lado * agua / 2);
   }
-  for (const z of [-4.9, -2.8, -.7, 1.4, 3.5, 5.6]) Tr.box(0, 5.76, z, 14, .24, .17, 0x755136);
+  // Tesouras transversais e terças longitudinais sob as duas águas.
+  for (const x of [-6.82, -4.28, -2.14, 0, 2.14, 4.28, 6.82]) {
+    Tr.box(x, 5.80, 0, .23, .24, 12.48, MADEIRA);
+    Tr.box(x, 6.02, 0, .20, 1.62, .21, MADEIRA_CLARA);
+    for (const s of [-1, 1]) {
+      linha(Tr, true, x, s * 6.22, 6.00, 0, topo - .20, .19, MADEIRA_CLARA);
+      linha(Tr, true, x, s * 3.15, 6.01, s * 1.40, 7.13, .16, MADEIRA);
+    }
+  }
+  for (const z of [-5.75, -4.25, -2.85, -1.43, 0, 1.43, 2.85, 4.25, 5.75]) {
+    Tr.box(0, topo - Math.abs(z) * inclinacao - .33, z, hx * 2 - .43, .18, .14, MADEIRA);
+  }
+  Tr.box(0, 5.78, -2.55, 9.25, .25, .25, MADEIRA);
+  for (const x of [-4.28, 4.28]) Tr.box(x, 5.79, -.64, .25, .23, 4.3, MADEIRA_CLARA);
 
   const pos = [], uv = [], idx = [], col = [];
   const fiadas = 12, faixas = 40, du = (hx * 2 - .11) / faixas;
