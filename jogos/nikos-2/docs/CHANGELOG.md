@@ -352,3 +352,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Barracas novas: cereais, verduras, queijos, carne, mel, tecidos, calçados e couro, cestaria, ferramentas e perfumes, cada uma com vendedor.
 - A prensa de azeite saiu do meio do mercado.
+
+## 13/12/2026 · D-100 · Falas dos vendedores
+
+- Os dez vendedores das barracas novas conversam com Nikos.

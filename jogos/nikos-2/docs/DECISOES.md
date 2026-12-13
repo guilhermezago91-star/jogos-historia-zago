@@ -826,3 +826,12 @@ Branch `nikos-2-barracas-teste`, a partir de `nikos-2-paridade`. Pedido do profe
 - **O que se sabe:** a própria prancha diz que as formas exatas das barracas são hipotéticas.
 - **Ainda diferente da prancha:** trançado dos cestos pouco visível; ferramentas mais quadradas; tecidos lisos, sem estampa nem caimento; sandálias simplificadas; toldos e madeira com menos textura.
 - **Falta:** falas e cartões das barracas novas; teste em celular e no computador da escola; medir o desempenho.
+
+## D-100 — Falas dos vendedores das dez barracas (13/12/2026)
+
+Branch `nikos-2-barracas-teste`. Pedido do professor. Textos em `js/missao/barracas-textos.js`, no formato das outras conversas (uma ideia por tela e a comparação com hoje).
+
+- **Como funciona:** "Conversar" bem na frente de cada banca, com o selo "…" que vira "✓". Alcance curto (1,1 u), para não tomar o lugar das pessoas que já conversavam. Ficam fora de `CONVERSAS`: a contagem das 10 conversas e 6 perguntas não muda.
+- **Conferidos por busca:** os plateenses na banca de queijo fresco no último dia do mês ([Lísias 23.6](https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0540.tlg023.perseus-eng2:6/text/)); a oficina do sapateiro Simão, que é tradição posterior e discutida ([Simon the Shoemaker](https://en.wikipedia.org/wiki/Simon_the_Shoemaker), por isso a fala diz "dizem"); o corte do couro em volta do pé ([vaso do sapateiro, Ashmolean](https://ashmolean.org/node/178701)); a piada de Aristófanes com moedas na boca (achada em *Assembleia das Mulheres*, que é posterior a 415; a de *Vespas*, de 422, não foi reconferida).
+- **De conhecimento corrente, não reconferidos agora:** maza e importação de trigo; a mãe de Eurípides (*Acarnenses*); Prometeu e a divisão do sacrifício (Hesíodo); mel do Himeto; roupa tecida em casa; forjas perto do Hefesteion; perfume à base de azeite, lécitos e conversa nas perfumarias.
+- **Testes:** fumaça 282 de 283 na rodada completa (1366x768); a única falha era a contagem de selos, ajustada para 16 + 10 vendedores e conferida à parte. Não testado: celular, computador da escola e FPS.

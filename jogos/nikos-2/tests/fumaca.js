@@ -772,7 +772,8 @@ export async function rodar() {
     // custo: anéis numa malha só; selos só perto
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos.map(e => e.s);
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(o => o.visible).length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 16 selos, escondidos longe', aneis.length === 1 && selos.length === 16 && longe === 0, [aneis.length, selos.length, longe]); }
+      const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
+      ok('Ágora: anéis dos cartões numa malha instanciada; 16 selos + 10 dos vendedores, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 16 + vend && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };

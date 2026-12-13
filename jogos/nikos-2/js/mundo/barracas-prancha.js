@@ -6,7 +6,11 @@ import { Batch } from './geometria.js';
 import { colocarPeca } from '../motor/assets.js';
 import { anforaGeo } from './mercado.js';
 import { criarNpc } from '../personagens/npcs.js';
-import { cortar } from '../missao/agora-conversas.js';
+import { cortar, conversar } from '../missao/agora-conversas.js';
+import { FALAS_BARRACAS } from '../missao/barracas-textos.js';
+import { registrarFonte } from '../sistemas/interacao.js';
+import { ouvida } from '../sistemas/descobertas.js';
+import { criarSelo } from '../sistemas/marcadores.js';
 
 const MADEIRA = 0x8a6238, MADEIRA_ESC = 0x6e4b2a, MADEIRA_CLARA = 0xa87c4c;
 
@@ -399,6 +403,9 @@ function perfumes(B) {
   pote(B, -.8, 0, 1.4, .2, .46, 0xb0603a); pote(B, -.34, 0, 1.46, .12, .24, 0xe9ddc4);
 }
 
+// Conversas com os vendedores (D-100). Ficam fora de CONVERSAS (as 10 conversas do original continuam contadas à parte).
+export const VENDEDORES = [];   // {id, dados, f, x, z, ponto, r}
+
 export function construirBarracasPrancha(scene) {
   for (const def of BARRACAS_PRANCHA) {
     const y = groundY(def.x, def.z);
@@ -413,5 +420,12 @@ export function construirBarracasPrancha(scene) {
     grupo.add(B.mesh());
     addOBB(def.x, def.z, 1.2, 1.45, 0, 'barraca-' + def.id);                        // caixa da prancha: 2,4 x 2,9
     const f = criarNpc(scene, def.vendedor, def.x - .7 * lado, def.z, [def.x + 3 * lado, def.z]); cortar(f); f.longe = 55;
+    const id = 'b_' + def.id;   // alcance curto, bem na frente da banca: não toma o lugar de quem já conversava na praça
+    criarSelo(scene, def.x + .3 * lado, def.z, 3.05, 'conversa', () => ouvida(id));
+    VENDEDORES.push({ id, tipo: 'conversa', dados: FALAS_BARRACAS[def.id], f, x: def.x - .7 * lado, z: def.z, ponto: [def.x + 1.75 * lado, def.z], r: 1.1 });
   }
+  registrarFonte(() => VENDEDORES.map(c => ({
+    id: 'conversa:' + c.id, x: c.ponto[0], z: c.ponto[1], r: c.r,
+    texto: (ouvida(c.id) ? 'Conversar de novo: ' : 'Conversar: ') + c.dados.who, f: () => conversar(c)
+  })), { prio: 1, vista: true });
 }
