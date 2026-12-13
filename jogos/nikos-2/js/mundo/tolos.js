@@ -87,7 +87,7 @@ function fiada(C, cx, cz, r0, r1, ya, yb, a0, a1, n) {
 
 // vaso de barro torneado (pé em y)
 const PERFIL = [[0, 0], [.55, 0], [.85, .18], [1, .45], [.82, .72], [.45, .86], [.42, .94], [.55, 1], [.4, 1], [0, .96]];
-function vaso(obra, x, y, z, raio, alt, cor = COR.barro) {
+export function vaso(obra, x, y, z, raio, alt, cor = COR.barro) {
   obra.parte('liso', new THREE.LatheGeometry(PERFIL.map(([r, h]) => new THREE.Vector2(r * raio, h * alt)), 10), cor, x, y, z);
 }
 

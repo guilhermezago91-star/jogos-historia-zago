@@ -3,6 +3,8 @@ import { footprintBase } from './cidade.js';
 import { addCirc, addOBB, addPisoOBB, OCLUSORES, removerColisores } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLBLocal } from '../motor/assets.js';
+import { mobiliarEstoaReal } from './estoa-real-interior.js';
+import { salao } from './agora-obra.js';
 
 const achar = (modelo, nome) => modelo.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(nome));
 
@@ -75,6 +77,34 @@ function escadaHefesteion(scene, x, z, y0) {
   return inicio + .75;
 }
 
+// Estátuas de culto em bronze no fundo da cela (D-097), como na prancha do interior: Hefesto à esquerda e Atena à direita de quem entra.
+// Modelos próprios e leves (docs/modelagem/estatuas-hefesteion.py): a Atena Prómacos do jogo passaria de 90 mil triângulos.
+// As estátuas de Alcamenes para este templo foram encomendadas entre 421 e 415 a.C.
+function estatuasDeCulto(scene, x, z, y0, camera) {
+  const piso = y0 + .785, alto = .5, px = x - 5.45;
+  const bronze = new THREE.MeshStandardMaterial({ color: 0x86602f, metalness: .3, roughness: .45, emissive: 0x1a1006 });
+  const marmore = new THREE.MeshLambertMaterial({ color: 0xe9e2d2, emissive: 0x2a251c });
+  const grupo = new THREE.Group(); grupo.name = 'hefesteion-estatuas'; scene.add(grupo);
+  const caixa = new THREE.BoxGeometry(.9, 3.0, 1.05);
+  for (const s of [1, -1]) {
+    const cz = z + s * .72;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.0, alto, 1.18), marmore); base.position.set(px, piso + alto / 2, cz); grupo.add(base);
+    camera.parte(caixa, 0, px, piso + 1.5, cz);
+  }
+  addOBB(px, z, .55, 1.4, 0, 'hefesteion-estatuas', [-1e9, piso + 3]);
+  // na cela a câmera chega perto e baixa, senão o telhado esconde as estátuas
+  salao({ x0: x - 6.0, x1: x + 6.0, z0: z - 1.5, z1: z + 1.5, cam: { dist: 3.2, pitch: .2 } });
+  // cada figura é posta com os pés no alto do pedestal, na altura pedida, virada para a porta (leste)
+  const por = (nome, cz, altura) => carregarGLBLocal('./modelos/agora/estatuas-hefesteion.glb').then(({ scene: src }) => {
+    const o = src.getObjectByName(nome).clone(true);
+    o.traverse(m => { if (m.isMesh) { m.material = bronze; m.receiveShadow = true; } });
+    const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3()), k = altura / (b.max.y - b.min.y);
+    const g = new THREE.Group(); o.position.set(o.position.x - c.x, o.position.y - b.min.y, o.position.z - c.z); g.add(o);
+    g.scale.setScalar(k); g.rotation.y = Math.PI / 2; g.position.set(px, piso + alto, cz); g.name = 'culto-' + nome; grupo.add(g);
+  }).catch(e => console.warn('Estátua de culto indisponível:', nome, e.message));
+  return Promise.all([por('hefesto', z + .72, 2.3), por('atena', z - .72, 2.75)]);
+}
+
 export async function montarHefesteion(scene, reserva, agora) {
   const { x, z } = LOC.hephaestus, f = FP.hephaestus, giro = Math.PI / 2;
   const y0 = footprintBase(x, z, f.width, f.depth).hi;
@@ -111,6 +141,7 @@ export async function montarHefesteion(scene, reserva, agora) {
       for (let i = 0; i < 6; i++) coluna(-3.2 + i * 1.28, s * 8.7);
       for (let j = 1; j < 12; j++) coluna(s * 3.2, -8.7 + j * 1.45);
     }
+    agora.estatuasHefesteion = estatuasDeCulto(scene, x, z, y0, camera);
     ocluirCamera(scene, camera);
     const inicio = escadaHefesteion(scene, x, z, y0);
     agora.entradas.hephaestus = { fora: [inicio, z], porta: local(0, 6.3), dentro: local(0, 2.5) };
@@ -173,7 +204,7 @@ export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agor
       }
       o.material = materiais.get(original);
     });
-    cobertura(agora, modelo, 'royal_stoa', { x0: x - 8.53, x1: x + 8.53, z0: z - 2.19, z1: z + 2.28 }, teto);
+    cobertura(agora, modelo, 'royal_stoa', { x0: x - 8.53, x1: x + 8.53, z0: z - 2.19, z1: z + 2.28, tetoY: y0 + 4.45 }, teto);
     addPisoOBB(x, z + .05, 9.98, 2.93, 0, y0 + .23);
     addPisoOBB(x, z - .04, 9.79, 2.67, 0, y0 + .46);
     addPisoOBB(x, z - .11, 9.49, 2.50, 0, y0 + .473);
@@ -188,6 +219,7 @@ export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agor
       addCirc(cx, cz, .32, 'estoa-real-coluna');
       camera.parte(geo, 0, cx, y0 + 2.12, cz);
     }
+    mobiliarEstoaReal(scene, lote, modelo, camera, agora.gente);   // colunas internas, painéis, móveis e pessoas (D-097)
     ocluirCamera(scene, camera);
     agora.entradas.royal_stoa = { fora: local(0, 4.4), porta: local(0, 2.14), dentro: local(0, -.8) };
     removerColisores('royal_stoa');

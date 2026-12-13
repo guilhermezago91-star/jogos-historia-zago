@@ -60,7 +60,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/estatuas\/athena_promachos_nikos2\.glb$/, // D-077
     /\/jogos\/nikos-2\/modelos\/ceramico\/taverna\.glb$/, // D-080
     /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
-    /\/jogos\/nikos-2\/modelos\/agora\/estatuas-agora\.glb$/, // D-095: heróis epônimos e bicas da fonte
+    /\/jogos\/nikos-2\/modelos\/agora\/estatuas-(agora|hefesteion)\.glb$/, // D-095 (heróis e bicas) e D-097 (Hefesto e Atena)
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
   ];
@@ -560,6 +560,16 @@ export async function rodar() {
       ok('Hefesteion: cela visitável, laterais e porta posterior bloqueadas', C.canStand(...e.hephaestus.porta) && C.canStand(...e.hephaestus.dentro) && !C.canStand(x, z + 1.65) && !C.canStand(x - 6.2, z) && C.groundY(x, z) === templo.position.y + .785);
       ok('Estoa Real: vão e salão livres, colunas e paredes bloqueadas', C.canStand(...e.royal_stoa.porta) && C.canStand(...e.royal_stoa.dentro) && !C.canStand(xr + .975, zr + 2.14) && !C.canStand(xr, zr - 2.44) && C.groundY(xr, zr) === real.position.y + .473);
     }
+    // D-097: aviso de lugar no alto, interior da Estoa Real e estátuas de culto do Hefesteion
+    { const { lugarEm } = await import('../js/ui/onde.js');
+      const r = [[-35, -35], [-25, -20], [75, 88], [-130, -60], [-73, -65]].map(p => lugarEm(...p).nome);
+      ok('Onde estou: via, região e prédio pelo nome', r.join('|') === 'Via Panatenaica|Ágora|Partenon|Cerâmico|Stoa Real' && lugarEm(75, 88).area === 'Acrópole', r);
+      P.x = -35; P.z = -35; P.y = C.groundY(P.x, P.z); N().simular(2);
+      ok('Onde estou: o nome aparece no alto da tela', document.getElementById('ondeNome').textContent === 'Via Panatenaica' && !document.getElementById('onde').hidden);
+      await AGORA.estatuasHefesteion; const nomes = []; N().scene.traverse(o => { if (o.name.startsWith('culto-')) nomes.push(o.name); });
+      ok('Hefesteion: estátuas de Hefesto e Atena no fundo da cela', nomes.sort().join() === 'culto-atena,culto-hefesto' && !C.canStand(pre.hephaestus.x - 5.45, pre.hephaestus.z), nomes);
+      const zr = pre.royal_stoa.z, xr = pre.royal_stoa.x;
+      ok('Estoa Real: painéis de leis entre as colunas, entrada e corredor livres', !C.canStand(xr - 3.9, zr + 2) && !C.canStand(xr + 3.9, zr + 2) && C.canStand(xr, zr + 2.1) && C.canStand(xr, zr + 1.2) && C.canStand(xr - 2.9, zr - 1) && [-7, -3.9, 3.9, 6].every(d => C.canStand(xr + d, zr + 1.05))); }
     // cada volume sólido bloqueia em todo o lote (grade de 0,5 u)
     const furos = [];
     for (const k of ['eponymous', 'tyrannicides', 'zeus_altar']) {

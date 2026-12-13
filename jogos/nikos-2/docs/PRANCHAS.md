@@ -19,6 +19,11 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Fonte Sudeste | `Prancha da Fonte Sudeste de Atenas.png` |  | 12/12/2026: comparada em vistas externa e interna (D-095). Aprovado pelo professor em 13/12/2026. |
 | Pritaneu | `Pranchas do Pritaneu de Atenas.png` |  | ainda não conferida |
 | Tólos | `Reconstrução do Tólos de Atenas em 415 a.C.png` |  | 13/12/2026: refeito pela prancha (D-096); acabamento das texturas fica mais simples |
-| Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` |  | ainda não conferida |
+| Estoa Real | `Stoa Basileios_ Reconstrução da Ágora.png` | fachada e localização; para o interior vale "Leis expostas" | 13/12/2026: pedra do juramento (D-097) |
+| Estoa Real (interior) | `Leis expostas na Estoa Real.png` | principal para o interior | 13/12/2026: interior refeito (D-097); aguarda aprovação do professor |
+| Estoa Real (interior, outra versão) | `Interior reconstruído da Estoa Real-1.png` | anterior à "Leis expostas" | não conferida |
+| Hefesteion (interior) | `Interior do Hefesteion_ perspectiva e planta.png` | por ora só as estátuas (decisão do professor) | 13/12/2026: estátuas postas (D-097); colunas, teto, paredes, piso e portas não seguidos |
+| Estoa Sul (interior) | `Estoa Sul I_ interior visitável-3.png` |  | ainda não conferida |
+| Estoa Pintada (interior) | `Interior da Estoa Pintada_ reconstrução plausível-2.png` |  | ainda não conferida |
 | Taverna (kapeleion) | `taverna-kapeleion-nikos2.zip` | pacote .zip | ainda não conferida |
 | Barracas do mercado | `Ágora de Atenas_ Dez Barracas Comerciais.png` |  | ainda não conferida |

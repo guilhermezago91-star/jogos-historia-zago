@@ -108,6 +108,8 @@ export function construirAgora(scene) {
   const ornatosTemplo = ornamentarAgora(scene);
   const reservaTemplo = templo.mesh();
   scene.add(reservaTemplo); OCLUSORES.push(reservaTemplo);
+  // quem monta um interior depois de o modelo carregar usa as mesmas figuras da Ágora (D-097)
+  AGORA.gente = { grupo: (cena, x, z) => grupoDePessoas(cena, x, z, PERTO_PESSOAS, 10), poe, sentada: pessoaSentada, emPe: pessoaEmPe };
   AGORA.hefesteionGLB = montarHefesteion(scene, [reservaTemplo, ...ornatosTemplo], AGORA);
   construirPredios(scene, { ref, telhado, rect, COR, AGORA });   // Casa da Moeda, prisão, cambista, barracas de azeite e vinho, braseiros (Fase 7.1)
   return AGORA;

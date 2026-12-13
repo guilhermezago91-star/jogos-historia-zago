@@ -15,3 +15,5 @@ O modelo de reserva da Estoa Real pertence ao acervo Wildfire Games, CC BY-SA 3.
 # Estátuas dos heróis e cabeça de leão (D-095)
 
 `estatuas-agora.glb` é modelo próprio do Níkos 2.0, gerado por `docs/modelagem/estatuas-agora.py`. Não usa malha nem textura de terceiros.
+
+`estatuas-hefesteion.glb` é modelo próprio do Níkos 2.0, gerado por `docs/modelagem/estatuas-hefesteion.py` com as ferramentas do mesmo roteiro. Não usa malha nem textura de terceiros.

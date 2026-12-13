@@ -28,6 +28,7 @@ import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro } from './ui/hud.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
+import { atualizarOnde } from './ui/onde.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
@@ -105,6 +106,7 @@ function atualizar(dt, t) {
   atualizarCoberturaCasa(P, camera);   // telhado da Casa de Nikos some quando ele entra (D-089)
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
+  atualizarOnde();   // nome do lugar no alto da tela
   return alvo;
 }
 // altura do quadro de texto aberto (0 se fechado) → sobe a imagem

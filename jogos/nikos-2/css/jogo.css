@@ -30,7 +30,7 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #acao{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:4;font-size:22px;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #acao kbd{background:var(--ink);color:var(--bone);margin-right:6px}
 
-#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:8;background:rgba(27,19,14,.92);border:2px solid var(--olive);border-radius:6px;padding:8px 14px;font-weight:700;color:var(--bone)}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:8;background:rgba(27,19,14,.92);border:2px solid var(--olive);border-radius:6px;padding:8px 14px;font-weight:700;color:var(--bone)}
 
 #mini{position:fixed;right:12px;top:12px;width:216px;height:180px;border:2px solid var(--clay);border-radius:6px;cursor:pointer;z-index:3}
 #mapaGrande{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:96vw;max-height:90vh;border:2px solid var(--clay-lt);border-radius:6px;z-index:9;cursor:pointer}
@@ -117,3 +117,10 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .house-plan .room{border:2px solid #866a49;background:#f0d8b4;min-height:52px;display:grid;place-items:center;text-align:center;padding:7px;font-size:16px;font-weight:800}
 .house-plan .courtyard{grid-column:2;grid-row:1 / span 2;background:#8b9e69;border:2px dashed #5c6a3e}
 .house-plan .entrance{grid-column:2;background:#e7ad68}
+/* "Onde estou": nome do lugar no alto (D-097). Por enquanto só no computador */
+#onde{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:3;min-width:180px;max-width:360px;padding:5px 18px;text-align:center;pointer-events:none}
+#ondeNome{font-size:22px;font-weight:700;color:var(--bone);line-height:1.2}
+#ondeArea{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--clay-lt);font-weight:700}
+#ondeArea:empty{display:none}
+@media (max-width:1199px){#onde{left:auto;right:240px;transform:none}}
+@media (max-width:899px),(max-height:500px){#onde{display:none}#toast{top:14px}}

@@ -794,3 +794,12 @@ Branch `nikos-2-tolos-prancha`, a partir de `nikos-2-paridade` (073754b). Planta
 - **Saíram** os dois pares de braseiros da porta (a prancha não os mostra).
 - **Adaptações:** porta com 1,7 u de vão (Nikos tem 1,1); mesas vazias do leste a 40° (planta: 36°) e com um banquinho só, para a entrada ficar livre; parede com 4,2 u (a prancha propõe ~4,0–4,5); colunas e telhado seguram a câmera.
 - **Peso:** a prancha não dá meta. Perto do Tólos, cerca de +42 mil triângulos (+3 a +5%) e as mesmas chamadas de desenho; dentro dele, menos do que antes. FPS em celular real não medido.
+
+## D-097 — Aviso de lugar, interior da Estoa Real e estátuas do Hefesteion (13/12/2026)
+
+Pedidos do professor. Planta C v1.6 sem mudança.
+
+- **Aviso de lugar** (`js/ui/onde.js`): no alto da tela, sempre, o prédio em que Nikos está, ou a via histórica em que pisa (Via Panatenaica, Via Sagrada, Academia, Necrópole, Muros Longos), ou a região. Feito para computador; abaixo de 900 px de largura ou 500 de altura fica escondido, até o professor decidir o celular. O aviso rápido (toast) desceu para baixo dele.
+- **Estoa Real** (`js/mundo/estoa-real-interior.js`), pela prancha "Leis expostas na Estoa Real": oito painéis de leis entre as colunas da frente (texto dos dois lados), quatro colunas internas, paredes de reboco liso, lajes, vigas, bancos de madeira, mesa do escriba, duas mesinhas com rolos, o escriba e três leitores. A pedra do juramento vem da prancha geral. As colunas da frente ficaram mais claras. A fachada continua com 8 colunas (a planta da prancha nova mostra 10).
+- **Grafia dos painéis:** a da prancha (ΤΗΣ ΠΟΛΕΩΣ), que é posterior a 403 a.C. Em 415 a.C. a escrita ática seria ΤΕΣ ΠΟΛΕΟΣ. Trocar só se o professor pedir.
+- **Hefesteion:** só as estátuas de Hefesto e Atena em bronze, no fundo da cela (pedido do professor: o resto da prancha do interior fica como está, inclusive as pinturas). Modelos próprios e leves (`modelos/agora/estatuas-hefesteion.glb`, cerca de 7,8 mil triângulos). Dentro da cela a câmera chega mais perto e mais baixa, para as estátuas aparecerem. O inventário não tinha Hefesto; a Atena Prómacos do jogo passaria de 90 mil triângulos.
