@@ -42,7 +42,7 @@ Arquivos em `docs/referencia/`. Prancha nova entra aqui no mesmo dia em que cheg
 | Pnyx (purificação) | `01_Pnyx_Purificacao.png` |
 | Acrópole (culto a Atena) | `03_Acropole_Culto_a_Atena.png` |
 | Culto doméstico | `05_Culto_Domestico.png` |
-| Propileus | `Prancha dos Propileus de Mnésicles.png` | prancha própria (14/12/2026), com ressalvas nas alas e nas portas. Antes de construir, ler `referencia/propileus/LEIA-ME.md` (maquete do museu, modelo de hoje e o que não bate) | ainda não conferida |
+| Propileus | `Prancha dos Propileus de Mnésicles.png` | prancha própria (14/12/2026), com ressalvas nas alas e nas portas. Antes de construir, ler `referencia/propileus/LEIA-ME.md` (maquete do museu, modelo de hoje e o que não bate) | conferida em 14/12/2026 (D-103): escadaria e desnível interno parciais |
 | Acrópole (conjunto) | `73542a26-1f50-491c-9f01-ea8a7b43e2a5.png` |
 | Partenon (corte, versão 1) | `742f2598-850f-4050-bdd2-16fd7d43d8c8.png` |
 | Partenon (corte, versão 2) | `79cc1704-364a-410d-91f4-459ec902f773.png` |

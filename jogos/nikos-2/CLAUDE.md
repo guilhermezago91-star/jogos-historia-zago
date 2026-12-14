@@ -25,7 +25,7 @@ Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da rai
 3. **Armazenamento isolado**: toda chave nova do `localStorage` começa com `atenas-nikos2-` ou `nikos2`. Nunca ler nem gravar as chaves da versão estável (`atenas-nikos-*`, `atenas-qualidade`, `nikosVoz`).
 4. **Three.js fica na r128 (CDN)**. Sem build, npm, React, TypeScript, Vite ou dependência nova sem autorização.
 5. **Mudanças pequenas e identificáveis**: um assunto por commit. `index.html` usa CRLF.
-6. Planta C é a referência cartográfica: não redesenhar Atenas. O protótipo usa `data/planta-c-v1.6.json` (= v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o `map-lab.html` continua na v1.2. Ajuste local só com decisão do professor registrada.
+6. Planta C é a referência cartográfica: não redesenhar Atenas. O protótipo usa `data/planta-c-v1.7.json` (= v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o `map-lab.html` continua na v1.2. Ajuste local só com decisão do professor registrada.
 7. Não corrigir NIK-001 a NIK-007 no `index.html` "de passagem": ver `docs/BUGS.md`.
 
 ## Como testar o protótipo

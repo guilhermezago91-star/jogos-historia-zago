@@ -860,3 +860,15 @@ O professor escolheu a montanha inteira no Blender e aprovou o estilo de rocha e
 - **Hipóteses:** posição e tamanho das grutas; a grande gruta a leste segue a localização do santuário de Aglauro. Tambores em pé no muro norte: as fontes consultadas confirmam o reaproveitamento, não a posição. Contrafortes do sul ficaram de fora: data não confirmada para 415 a.C.
 - `jogo.html` ganhou um ícone de aba embutido, para o navegador não pedir um arquivo que não existe.
 - Oeste, hipótese do jogo: altura e desenho do muro da rampa, mureta em degraus e lajes. Ficaram de fora a porta Beulé, o pedestal de Agripa e a escadaria romana, posteriores a 415 a.C.
+
+## D-103 — Propileus reconstruídos, no tamanho maior (14/12/2026, branch `nikos-2-propileus`)
+
+O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tamanhos, escolheu o maior ("Quero o B"). Forma das alas pela maquete do Museu da Acrópole; o resto pela prancha própria (`referencia/propileus/LEIA-ME.md`).
+
+- **Modelo:** `docs/modelagem/propileu.py` → `modelos/acropole/propileu.glb` (35 mil triângulos, 2,7 MB). Coluna dórica do acervo (`modelos/jogo/objetos/doric-column.glb`), reduzida. Sem esculturas nem pintura na fachada; antes o jogo mostrava métopas vermelhas e tímpano azul, que o prédio não tinha.
+- **Planta C v1.7** = v1.6 + lote dos Propileus de 9 × 18 para 14,4 × 22 (mesmo centro).
+- **Colisões e pisos:** `js/mundo/acropole-propileu.js`, com as medidas do modelo. Nikos cruza a passagem do meio, passa entre as colunas e pelas cinco portas. As alas são fechadas.
+- **Mudaram de lugar:** Atena Hígia, as duas lamparinas da saída e o começo da rota dos visitantes.
+- **Volta atrás:** `?propileu=antigo`, ou sozinho se o modelo não carregar.
+- **Diferenças da prancha:** sem a escadaria (em 415 a.C. a subida era rampa; a escada de mármore é romana, séc. I d.C.), piso leste sem o desnível de 1,75 m, alas sem interior.
+- **Testes:** `acropole-teatro` 40 de 40; `fumaca` 282 de 283, a falha era a lista de GLBs autorizados, que ganhou `propileu.glb` e foi conferida à parte. Não testado: celular, computador da escola e FPS.

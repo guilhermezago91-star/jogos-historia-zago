@@ -1,7 +1,7 @@
 // Configurações compartilhadas por vários módulos. Constantes de um sistema só ficam no próprio módulo.
 
 export const ASSETS = '../nikos/';                       // D-004: assets da versão estável, somente leitura
-export const DATA_URL = 'data/planta-c-v1.6.json';       // Planta C v1.6 (= v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
+export const DATA_URL = 'data/planta-c-v1.7.json';       // Planta C v1.7 (= v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2
@@ -18,6 +18,8 @@ export const Q022_NOVO = ((location.search.match(/quarteirao=(novo|antigo)/) || 
 export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão desde 07/12/2026 (D-079): oliveiras do 0 A.D.; ?olival=antigo volta às antigas
 // Montanha da Acrópole modelada no Blender (13/12/2026): estilo aprovado pelo professor, ligada por padrão em 14/12/2026 (D-102). ?montanha=antiga volta à encosta anterior.
 export const MONTANHA_NOVA = !/montanha=antiga/.test(location.search);
+// Propileus reconstruídos, tamanho maior escolhido pelo professor (D-103). ?propileu=antigo volta à representação anterior.
+export const PROPILEU_NOVO = !/propileu=antigo/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

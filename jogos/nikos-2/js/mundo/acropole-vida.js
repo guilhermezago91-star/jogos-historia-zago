@@ -17,7 +17,7 @@ import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
-import { MONTANHA_NOVA } from '../config.js';
+import { MONTANHA_NOVA, PROPILEU_NOVO } from '../config.js';
 import { pecaAntiga } from './acropole-montanha.js';
 
 const MADEIRA = 0x6b4f30, BRONZE_C = 0x7a5a2a, PEDRA = 0xd8cfb8, MARMORE = 0xece4d0;
@@ -61,7 +61,7 @@ export function construirVidaAcropole(scene) {
   const Y = Hg(LOC.parthenon.x, LOC.parthenon.z), B = new Batch(), pr = LOC.propylaea, pa = LOC.parthenon, ni = LOC.nike;
 
   // ---------- lamparinas do Nikos 1.0 (mesmas posições relativas: 4 no Partenon, 1 na Nice, 2 na saída dos Propileus) ----------
-  const lamp = [[pa.x + 24.6, pa.z - 4.6], [pa.x + 24.6, pa.z + 4.6], [pa.x - 23.6, pa.z - 5], [pa.x - 23.6, pa.z + 5], [ni.x + 4.4, ni.z - 3.2], [pr.x + 6.2, pr.z - 5.2], [pr.x + 6.2, pr.z + 5.2]];
+  const lamp = [[pa.x + 24.6, pa.z - 4.6], [pa.x + 24.6, pa.z + 4.6], [pa.x - 23.6, pa.z - 5], [pa.x - 23.6, pa.z + 5], [ni.x + 4.4, ni.z - 3.2], ...(PROPILEU_NOVO ? [[pr.x + 9.6, pr.z - 4.5], [pr.x + 9.6, pr.z + 2.6]] : [[pr.x + 6.2, pr.z - 5.2], [pr.x + 6.2, pr.z + 5.2]])];
   for (const [x, z] of lamp) lamparina(B, x, z, Y); VIDA_ACRO.lamparinas = lamp.length;
 
   // ---------- estelas com decretos, ao longo da Via Sagrada (lado sul, antes do Partenon) ----------
@@ -80,7 +80,7 @@ export function construirVidaAcropole(scene) {
   estatuaBronze(scene, 37.2, 67.6, Math.PI, 1.05, { short: true, beard: false }, (f, b) => { f.arms[0].rotation.x = -.3; f.arms[1].rotation.x = -.5;   // um jovem atleta vencedor, com o disco
     const d = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .04, 14), b); d.rotation.x = Math.PI / 2; d.position.set(.22, 1.05, .12); f.g.add(d); });
   // Atena Hígia ("a que dá saúde"), dedicada pelos atenienses depois da peste; base assinada por Pirro, junto da coluna sul do pórtico leste
-  estatuaBronze(scene, pr.x + 6.4, pr.z + 7.4, -Math.PI / 2, 1.35, { dress: true, veil: null }, (f, b) => {
+  estatuaBronze(scene, pr.x + (PROPILEU_NOVO ? 8.7 : 6.4), pr.z + (PROPILEU_NOVO ? 6.4 : 7.4), -Math.PI / 2, 1.35, { dress: true, veil: null }, (f, b) => {
     f.arms[1].rotation.x = -.6;
     const lanca = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 2.6, 6), b); lanca.position.set(.3, 1.3, .15); f.g.add(lanca);
     const elmo = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 6, 0, Math.PI * 2, 0, Math.PI * .6), b); elmo.position.y = 1.78; f.g.add(elmo);
@@ -196,7 +196,7 @@ function sacrificio(scene, Y) {
 }
 
 /* ---------- visitantes que vão e voltam pela Via Sagrada (Propileus ↔ altar), pelo corredor livre z ≈ 74 ---------- */
-const ROTA = [[32, 75.5], [44, 73.5], [60, 73.5], [74, 72], [80, 70.5], [74, 72], [60, 73.5], [44, 73.5]];
+const ROTA = [[PROPILEU_NOVO ? 34.6 : 32, 75.5], [44, 73.5], [60, 73.5], [74, 72], [80, 70.5], [74, 72], [60, 73.5], [44, 73.5]];
 function visitantes(scene) {
   [{ tunic: 0xe4dac4, himation: 0x76764f, beard: true }, { dress: true, tunic: 0x985c44, veil: 0xd8c6a4 }].forEach((o, i) => {
     const f = criarFigura(o); scene.add(f.g);

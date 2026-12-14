@@ -9,7 +9,7 @@ Vale para qualquer conversa do Code que for construir ou revisar os Propileus.
 | [Maquete do Museu da Acrópole](https://mused.com/pt/items/155117/reconstruction-of-the-propylaia/) (fotos `museu-*.jpg`) | forma do conjunto: alas avançando para oeste, uma virada para a outra | detalhe fino |
 | [Acrópole de hoje, LibanCiel no Sketchfab](https://sketchfab.com/3d-models/acropolis-of-athens-greece-e3cc7fe53e6b41cbb2440472bba23056) (fotos `hoje-*.jpg`) | implantação real: rocha, rampa, posição das alas e de Atena Nice | estado em 415 a.C. (são ruínas) |
 
-A prancha continua sendo a referência principal. Seguir a maquete no lugar dela, nas alas, **ainda depende do ok do professor**.
+A prancha continua sendo a referência principal. Seguir a maquete no lugar dela, nas alas, foi **autorizado pelo professor** em 14/12/2026 (D-103).
 
 ## Onde a prancha não bate
 - Alas ao lado do meio do prédio; deveriam avançar para oeste e abraçar a subida.
@@ -19,7 +19,7 @@ A prancha continua sendo a referência principal. Seguir a maquete no lugar dela
 - Medidas se contradizem (18,1 m aparece como altura e como fundo): usar a escala do jogo.
 - "Conclusão c. 415 a.C.": a obra parou em 432 a.C. sem ser terminada.
 
-## Pendente de decisão do professor
-Tamanho: ficar no lote da Planta C (18 x 9) ou aumentar, avançando as alas sobre o pátio.
+## Tamanho
+O professor escolheu o maior (14,4 x 22 u) em 14/12/2026 (D-103).
 
 As fotos `museu-*` e `hoje-*` são capturas de modelos de terceiros: só consulta, **não enviar ao GitHub** e não copiar o modelo. Se não estiverem nesta cópia, procurar em `C:\Users\guilh\Documents\GitHub\jogos-historia-zago\jogos\nikos-2\docs\referencia\propileus\`.

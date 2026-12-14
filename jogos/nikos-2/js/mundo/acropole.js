@@ -12,7 +12,8 @@ import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
 import { trocarMontanha, naFace, pecaAntiga } from './acropole-montanha.js';
-import { MONTANHA_NOVA } from '../config.js';
+import { MONTANHA_NOVA, PROPILEU_NOVO } from '../config.js';
+import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null, telhado: null };
@@ -22,11 +23,15 @@ export const ALTAR = { x: 82, z: 65 };   // Grande Altar de Atena: a leste do Er
 
 export function construirAcropole(scene) {
   const B = new Batch(), F = new Faixas(), BT = new Batch(), Y = Hg(LOC.parthenon.x, LOC.parthenon.z);   // altura do platô
-  const antigo = new Batch(); recinto(B, Y, antigo); propileus(B, F, BT, Y); partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
+  const antigo = new Batch(); recinto(B, Y, antigo);
+  const PB = PROPILEU_NOVO ? new Batch() : B, PF = PROPILEU_NOVO ? new Faixas() : F; propileus(PB, PF, BT, Y);   // com o modelo novo, o desenho antigo só entra se o GLB falhar
+  if (PROPILEU_NOVO) colisoesPropileu(Y);
+  partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
-  scene.add(ACROPOLE.telhado.mesh);
+  if (!PROPILEU_NOVO) scene.add(ACROPOLE.telhado.mesh);
+  else { const velho = ACROPOLE.telhado.mesh; Object.assign(ACROPOLE.telhado, { x0: 21, x1: 33, z0: 70.4, z1: 83.6 }); trocarPropileu(scene, ACROPOLE.telhado, () => { const m = PB.mesh(); scene.add(m, velho); PF.meshes().forEach(f => scene.add(f)); }); }
   promacos(scene, Y);
   construirOliveira(scene);
   construirInterior(scene);
@@ -100,7 +105,7 @@ function propileus(B, F, BT, Y) {
     const za = zc + s * PASSA, zb = zc + s * 9;   // ala: da passagem até a borda do lote
     B.box(L.x + 1, Y, (za + zb) / 2, 7.1, H, Math.abs(zb - za), 0, PEDRA);
     for (let k = 0; k < 3; k++) coluna(B, x0 + 1, Y, zc + s * (PASSA + .9 + k * 1.6), 6.2, .5, MARMORE, .8, true);
-    addOBB(L.x, (za + zb) / 2, 4.5, Math.abs(zb - za) / 2, 0, s < 0 ? 'propylaea_n' : 'propylaea_s');
+    if (!PROPILEU_NOVO) addOBB(L.x, (za + zb) / 2, 4.5, Math.abs(zb - za) / 2, 0, s < 0 ? 'propylaea_n' : 'propylaea_s');
   }
   B.box(x0 + .9, Y + 6.7, zc, 1.8, 1.1, 18, 0, MARMORE);      // arquitrave e friso sobre as seis colunas
   F.add(T.DORIC, x0 - .02, Y + 7.3, zc, 18, .6, -Math.PI / 2, 0, 18 / 6.4);      // tríglifos e métopas na fachada oeste
@@ -110,7 +115,7 @@ function propileus(B, F, BT, Y) {
   acroterio(B, x0 + .9, Y + 10.1, zc, 1.2); for (const s of [-1, 1]) acroterio(B, x0 + .9, Y + 7.9, zc + s * 9.1, .8);
   // cobertura da passagem: laje de mármore com forro azul; malha à parte (translúcida com Nikos embaixo), sem colisão e fora dos oclusores
   BT.box(L.x, Y + 6.9, zc, 9, .5, PASSA * 2, 0, 0xcfc6ad); BT.box(L.x, Y + 6.85, zc, 8.8, .06, PASSA * 2 - .2, 0, AZUL);
-  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = L.x - 1.5 + k * 1.5, z = zc + s * 2.7; coluna(B, x, Y, z, 5.4, .38, MARMORE2, .85); addCirc(x, z, .45, 'propylaea_col'); }   // colunas jônicas da passagem
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const x = L.x - 1.5 + k * 1.5, z = zc + s * 2.7; coluna(B, x, Y, z, 5.4, .38, MARMORE2, .85); if (!PROPILEU_NOVO) addCirc(x, z, .45, 'propylaea_col'); }   // colunas jônicas da passagem
 }
 
 /* ---------- Partenon: 8 × 17 colunas dóricas, cela com a porta a leste (o interior é construído abaixo) ---------- */
