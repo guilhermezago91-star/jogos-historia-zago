@@ -50,7 +50,11 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/agora-multidao.js` | Ágora (D-059): rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (`MULTIDAO`); setores do mercado do D-060 (livros, perfumes, tecidos, barbearia, sapataria, fiscal, mapa da Sicília, adivinho; função `setores`); somem a mais de 55 u (`f.longe`) | colisao, geometria, assets, npcs, agora |
 | `js/mundo/agora-marcos.js` | Ágora (D-060): quadros de Énoe, Amazonas e Troia e escudos no Pórtico Pintado, altar de Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (copas nos `OCLUSORES`) | planta, colisao, geometria, acropole-vida, agora-ornatos |
 | `js/mundo/mercado.js` | 4 barracas do mercado (`MERCADO`: vendedor e ponto de parada) | planta, colisao, geometria |
-| `js/mundo/hermas.js` | três hermas sobre a base do lote `herms` | planta, cidade, geometria |
+| `js/mundo/hermas.js` | 20 hermas: nove em fila e onze dos dois lados da entrada noroeste (D-101); inteiras e quebradas | planta, colisao, geometria |
+| `js/mundo/agora-casa.js` | parede com vãos, piso, degraus, telhado de duas águas e sala interior (D-101) | agora-obra, colisao |
+| `js/mundo/casa-moeda.js` | oficina de cunhagem segundo a prancha (D-101) | agora-casa |
+| `js/mundo/strategeion.js` | Strategeion com três salas segundo a prancha (D-101) | agora-casa |
+| `js/mundo/pritaneu.js` | Pritaneu visitável, reconstituição hipotética (D-101) | agora-casa, assets |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
 | `js/personagens/animado.js` | troca o corpo de Nikos e dos NPCs elegíveis por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), seleciona clipes por velocidade e aplica poses; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
 | `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)`; `permitirCorte` (corpo animado cortado fora da tela) | estado, colisao, figura |

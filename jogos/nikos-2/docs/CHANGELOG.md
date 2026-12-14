@@ -356,3 +356,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 ## 13/12/2026 · D-100 · Falas dos vendedores
 
 - Os dez vendedores das barracas novas conversam com Nikos.
+
+## D-101 — 13/12/2026 (branch `nikos-2-agora-final`)
+
+- Ágora: arquivo do Bouleutério, Casa da Moeda e Strategeion com interior, Pritaneu visitável, 20 hermas, marcos com inscrição e bacia na entrada noroeste. Detalhes e limites em [DECISOES.md](DECISOES.md), comparação em `docs/img/agora-final/`.
+- Fumaça: 283 de 283 (1366x768). Sem teste em celular, no computador da escola nem de desempenho. Enviado a `nikos-2-paridade` com o ok do professor; não está no site.
