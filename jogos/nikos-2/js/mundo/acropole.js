@@ -12,7 +12,8 @@ import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
 import { trocarMontanha, naFace, pecaAntiga } from './acropole-montanha.js';
-import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO } from '../config.js';
+import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO, ERECTEION_NOVO } from '../config.js';
+import { construirErecteion, construirPandroseion } from './erecteion.js';
 import { construirPartenonAberto, atualizarPartenonAberto, dentroDoPartenon, GUARDA, ESTATUA_X } from './partenon-aberto.js';
 import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
 import { construirExteriorPartenon } from './partenon-exterior.js';
@@ -29,14 +30,19 @@ export function construirAcropole(scene) {
   const PB = PROPILEU_NOVO ? new Batch() : B, PF = PROPILEU_NOVO ? new Faixas() : F; propileus(PB, PF, BT, Y);   // com o modelo novo, o desenho antigo só entra se o GLB falhar
   if (PROPILEU_NOVO) colisoesPropileu(Y);
   if (PARTENON_NOVO) partenonNovo(scene, F, Y); else partenon(B, F, Y);
-  erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
+  if (ERECTEION_NOVO) construirErecteion(scene, Y); else { erecteion(B, Y); pandroseion(B, Y); }
+  atenaNice(B, F, Y); grandeAltar(B, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
   if (!PROPILEU_NOVO) scene.add(ACROPOLE.telhado.mesh);
   else { const velho = ACROPOLE.telhado.mesh; Object.assign(ACROPOLE.telhado, { x0: 21, x1: 33, z0: 70.4, z1: 83.6 }); trocarPropileu(scene, ACROPOLE.telhado, () => { const m = PB.mesh(); scene.add(m, velho); PF.meshes().forEach(f => scene.add(f)); }); }
   promacos(scene, Y);
-  construirOliveira(scene);
+  if (ERECTEION_NOVO) {
+    ACROPOLE.oliveira = [LOC.sacred_olive.x, LOC.sacred_olive.z];
+    construirPandroseion(scene, Y, (x0, z0, x1, z1) => addOBB((x0 + x1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2, .25, Math.atan2(z1 - z0, x1 - x0), 'pandroseion'))
+      .catch(e => { console.warn('Oliveira sagrada: fica o desenho antigo.', e); construirOliveira(scene); });
+  } else construirOliveira(scene);
   construirInterior(scene);
   if (PARTENON_NOVO) construirPartenonAberto(scene, Y);
   if (MONTANHA_NOVA) { const m = antigo.mesh(); scene.add(m); OCLUSORES.push(m); pecaAntiga(m, true); trocarMontanha(scene); }
@@ -156,7 +162,7 @@ function partenon(B, F, Y) {
   ACROPOLE.porta = [cx + 25, cz];
 }
 
-// Partenon aberto (?partenon=novo): o lado de fora está em partenon-exterior.js; aqui ficam o caminho e o ponto da porta.
+// Partenon aberto: o lado de fora está em partenon-exterior.js; aqui ficam o caminho e o ponto da porta.
 function partenonNovo(scene, F, Y) {
   const L = LOC.parthenon, T = Y + 1.4;
   construirExteriorPartenon(scene, F, texturas(), Y, () => {   // sem o arquivo das esculturas, os frontões levam as figuras antigas

@@ -95,7 +95,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
-| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.7.json` (o map-lab usa a v1.2) |
+| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.8.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
 | fachada, porta, janelas ou telhado da Casa de Nikos | `mundo/casa-nikos-exterior.js` (`TL` = medidas do telhado, `JANELAS`) |

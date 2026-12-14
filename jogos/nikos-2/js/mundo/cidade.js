@@ -162,7 +162,7 @@ function buildStructures(scene) {
   const bt = new Batch();
   D.footprints.forEach(f => {
     const L = LOC[f.id], st = STYLE[f.id]; if (!L || !st) return;
-    const cx = L.x, cz = L.z, w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
+    const cx = L.x, cz = L.z + (f.dz || 0), w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
     STRUCT[f.id] = { x: cx, z: cz, w, d };
     if (MONTADAS_FORA.has(f.id)) return;
     if (f.id === 'tholos' || f.shape === 'circle') return;

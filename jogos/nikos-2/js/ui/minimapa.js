@@ -22,7 +22,7 @@ function desenharBase(ctx, W, H) {
   const rc = { main: '#f2e8cf', secondary: '#e1d2ad', pedestrian: '#cbbd98' };
   D.roads.forEach(r => { linha(r.points); ctx.strokeStyle = rc[r.type]; ctx.lineWidth = Math.max(1, r.width * sx * 0.7); ctx.stroke(); });
   linha(D.wall); ctx.strokeStyle = '#5b4a30'; ctx.lineWidth = Math.max(2, 2.4 * sx); ctx.stroke();
-  D.footprints.forEach(f => { const l = LOC[f.id]; if (!l) return; ctx.fillStyle = '#f7f2e4'; ctx.fillRect(X(l.x - f.width / 2), Z(l.z - f.depth / 2), Math.max(2, f.width * sx), Math.max(2, f.depth * sz)); });
+  D.footprints.forEach(f => { const l = LOC[f.id]; if (!l) return; ctx.fillStyle = '#f7f2e4'; ctx.fillRect(X(l.x - f.width / 2), Z(l.z + (f.dz || 0) - f.depth / 2), Math.max(2, f.width * sx), Math.max(2, f.depth * sz)); });
   D.gates.forEach(g => { ctx.beginPath(); ctx.arc(X(g.x), Z(g.z), Math.max(3, 4 * sx), 0, 7); ctx.fillStyle = g.id === 'long_walls' ? '#c0392b' : '#ff9d4d'; ctx.fill(); });
   ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(13 * sx + 4) + 'px system-ui'; ctx.textAlign = 'center'; ctx.fillText('N ↑', W - 26 * sx - 8, 16 * sz + 6);
 }

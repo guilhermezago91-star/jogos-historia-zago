@@ -31,6 +31,16 @@ export const ACROPOLE_TXT = {
     sub: 'Oferendas no Grande Altar',
     txt: '<p>No friso norte do Partenon há animais conduzidos para o sacrifício. O Museu da Acrópole associa essa procissão às Panateneias, festa em honra de Atena, e seu sacrifício ao Grande Altar.</p><p>(P) No jogo, a sacerdotisa, o cesto e a ovelha compõem uma cena interpretativa de oferenda.</p><p class="src">Fonte — Friso norte do Partenon, bloco I, Museu da Acrópole.</p>'
   },
+  erecteion_novo: {
+    t: 'Erecteion (em obras)',
+    sub: 'As Cariátides e o templo em construção',
+    txt: '<p>Olhe para o alto: no lugar de colunas, <b>seis mulheres de pedra</b> sustentam o teto deste pórtico. São as <b>cariátides</b>. O resto do templo ainda está <b>em construção</b>, com andaimes, guindaste e blocos no chão.</p><p>Ele vai guardar a estátua mais antiga e sagrada de Atena, feita de madeira de oliveira. Ao lado, no recinto a oeste, fica a oliveira que, segundo o mito, a deusa deu de presente à cidade. Muitos trabalhadores aqui eram <b>escravizados</b> e <b>estrangeiros</b> (os metecos), lado a lado com cidadãos.</p><p>(P) Não sabemos exatamente quais partes estavam prontas em 415 a.C.</p><p class="hoje">Um <b>canteiro de obras</b> da prefeitura, com andaimes, pedreiros e muito dinheiro público.</p>'
+  },
+  construcao_erecteion_novo: {
+    t: 'Construção do Erecteion',
+    sub: 'As obras continuam',
+    txt: '<p>Em 415 a.C. as obras do <b>Erecteion</b> continuavam. Anos depois, as contas da obra de 408/7 a.C. registraram cidadãos, metecos e pessoas escravizadas entre os trabalhadores.</p><p>(P) Os andaimes, o guindaste, os pedreiros, o carregador e o supervisor com a tábua são uma reconstrução: o quanto estava pronto naquele ano é uma hipótese.</p><p class="src">Fonte — IG I³ 476, contas da construção do Erecteion.</p>'
+  },
   construcao_erecteion: {
     t: 'Construção do Erecteion',
     sub: 'O trabalho no canteiro',

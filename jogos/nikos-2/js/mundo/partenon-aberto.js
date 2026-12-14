@@ -1,4 +1,4 @@
-// Partenon aberto (peça de teste, só com ?partenon=novo): Nikos sobe os degraus, passa entre as colunas e entra.
+// Partenon aberto (D-104): Nikos sobe os degraus, passa entre as colunas e entra.
 // Disposição pela prancha do professor (partenon-planta.jpg); medidas na escala do jogo, dentro da pegada 44 × 19 da Planta C.
 // Aqui: paredes, portas, sala do tesouro, colunata em U, teto de madeira, espelho d'água, braseiros, oferendas,
 // colisões, pisos, luz e câmera. A estátua e o guarda continuam em acropole.js; degraus, colunas, friso, frontões e telhado em partenon-exterior.js.
@@ -209,6 +209,13 @@ export function construirPartenonAberto(scene, Y) {
   }
   const moveis = B.mesh(); moveis.material.emissive.set(0x17120b); mobilia.add(moveis);   // um pouco de luz própria: a sala do tesouro não fica preta
   addCirc(cx + GUARDA.x, cz + GUARDA.z, .42, 'parthenon_guarda');
+}
+
+// para onde a luz dourada aponta: primeiro a soleira da porta leste; com Nikos nela ou na sala da deusa, o guarda
+export function rumoAoGuarda() {
+  const { x: cx, z: cz } = LOC.parthenon, x = P.x - cx, z = P.z - cz, soleira = [cx + X_PORTA_L + 1.2, cz];
+  const naSala = dentroDoPartenon() && x > X_DIVISA, naPorta = Math.hypot(P.x - soleira[0], z) < 1.5;
+  return naSala || naPorta || (Math.abs(x - X_PORTA_L) < 1.5 && Math.abs(z) < VAO_L) ? [cx + GUARDA.x, cz + GUARDA.z] : soleira;
 }
 
 export function dentroDoPartenon() {

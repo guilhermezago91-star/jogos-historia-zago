@@ -1,4 +1,4 @@
-// Teste do Partenon aberto (peça de teste). Roda numa página recém-aberta com ?partenon=novo#teste, em 1366 × 768:
+// Teste do Partenon aberto . Roda numa página recém-aberta com #teste, em 1366 × 768:
 //   const t = await import('/jogos/nikos-2/tests/partenon.js?' + Date.now()); (await t.rodar()).resumo
 // Verifica: entrar a pé pelas duas portas, chegar à sala da deusa e à do tesouro, paredes e colunas sólidas, câmera,
 // luz, o lado de fora (esculturas e colunas), conversa com o guarda, a etapa de Atena e o salvamento lá dentro.
@@ -52,7 +52,7 @@ export async function rodar() {
   // lado de fora: esculturas carregadas e colunas do oeste translúcidas quando Nikos está no pórtico
   for (let i = 0; i < 80 && !N().scene.getObjectByName('Partenon: esculturas'); i++) await sleep(100);
   const esc = N().scene.getObjectByName('Partenon: esculturas');
-  const comNovas = /esculturas=novas/.test(location.search), onde = esc && (comNovas ? esc.getObjectByName('Partenon: esculturas novas') : esc);   // D-107: as novas ficam num grupo próprio
+  const comNovas = !/esculturas=antigas/.test(location.search), onde = esc && (comNovas ? esc.getObjectByName('Partenon: esculturas novas') : esc);   // D-107: as novas ficam num grupo próprio
   ok('Frontões, métopas e friso esculpidos carregam', onde && onde.children.filter(o => o.isGroup).length === 2 && onde.children.filter(o => o.isInstancedMesh).length > (comNovas ? 20 : 6), onde && onde.children.length);
   const colO = N().scene.getObjectByName('Partenon: colunas do oeste');
   em(-15.6, 0); N().simular(60);

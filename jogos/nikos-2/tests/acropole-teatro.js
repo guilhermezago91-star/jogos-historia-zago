@@ -20,7 +20,7 @@ export async function rodar() {
   const ids = ['subida', 'propileus', 'erecteion', 'atena'], ac = ids.map(i => CARTOES.find(c => c.id === i));
   ok('Acrópole: 4 cartões (subida, Propileus, Erecteion, Atena Prómacos) na região Acrópole, com texto do original',
     ac.every(c => c && c.regiao === 'Acrópole' && c.txt && c.txt.length > 150) && /Péricles/.test(ac[1].txt) && /andaimes/.test(ac[2].txt) && /Fídias/.test(ac[3].txt) && /Acrópole/.test(ac[0].txt), ac.map(c => c && c.id));
-  ok('Acrópole: cada cartão fica em chão caminhável, perto do monumento', ac.every(c => C.canStand(c.x, c.z)) && Math.hypot(ac[1].x - LOC.propylaea.x, ac[1].z - LOC.propylaea.z) < 8 && Math.hypot(ac[2].x - LOC.erechtheion.x, ac[2].z - LOC.erechtheion.z) < 12 && Math.hypot(ac[3].x - LOC.promachos.x, ac[3].z - LOC.promachos.z) < 8, ac.map(c => [c.x, c.z]));
+  ok('Acrópole: cada cartão fica em chão caminhável, perto do monumento', ac.every(c => C.canStand(c.x, c.z)) && Math.hypot(ac[1].x - LOC.propylaea.x, ac[1].z - LOC.propylaea.z) < 8 && Math.hypot(ac[2].x - LOC.erechtheion.x, ac[2].z - LOC.erechtheion.z) < (/erecteion=antigo/.test(location.search) ? 12 : 15) && Math.hypot(ac[3].x - LOC.promachos.x, ac[3].z - LOC.promachos.z) < 8, ac.map(c => [c.x, c.z]));
   // oração a Atena: só depois da oferenda a Zeus
   { const c = ac[3], ler = () => { abrirCartao(c); for (let i = 0; i < 6 && /Mais/.test(botoes().map(b => b.textContent).join('|')); i++) clicar(/^Mais/); const t = botoes().map(b => b.textContent); return t; };
     const antes = ler(); fecharTudo(); await sleep(5);

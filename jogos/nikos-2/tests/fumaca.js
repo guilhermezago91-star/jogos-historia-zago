@@ -66,7 +66,8 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
     /\/jogos\/nikos-2\/modelos\/acropole\/propileu\.glb$/, // D-103
-    /\/jogos\/nikos-2\/modelos\/acropole\/partenon-esculturas\.glb$/, // D-105 (só com ?partenon=novo)
+    /\/jogos\/nikos-2\/modelos\/acropole\/partenon-(esculturas(-teste)?|(frontoes|relevos)-(figuras|cavalos))\.glb$/, // D-105 a D-107
+    /\/jogos\/nikos-2\/modelos\/acropole\/erecteion-cariatide\.glb$/, // D-108
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -981,7 +982,8 @@ export async function rodar() {
   const chegar = (nome, re) => {
     const s0 = N().MIS.s; N().levarPerto(); N().simular(1);   // o salto é um corte de propósito: não entra na conta de saltos
     const a = N().etapa().alvo(), longe = Math.hypot(P.x - a[0], P.z - a[1]);
-    const rr = andarAte(a[0], a[1], 1.2, cam, 900); N().simular(2);
+    let rr = andarAte(a[0], a[1], 1.2, cam, 900); N().simular(2);
+    const b = N().etapa().alvo(); if (Math.hypot(b[0] - a[0], b[1] - a[1]) > .5) { rr = andarAte(b[0], b[1], 1.2, cam, 300); N().simular(2); }   // Partenon: primeiro a porta, depois o guarda
     const txt = $('acao').textContent;
     ok(nome, longe < 9 && re.test(txt), { longe: +longe.toFixed(1), rr, txt });   // o ponto pode ficar na própria pessoa (colisor): basta o aviso aparecer
     N().interagir(); return N().MIS.s === s0 && P.locked;
@@ -992,7 +994,8 @@ export async function rodar() {
   principal(); principal(); principal();
   responder('Uma oliveira');
   principal(); ok('Sacerdotisa → Partenon', N().MIS.s === 4 && !P.locked, N().MIS.s);
-  chegar('Porta leste do Partenon', /Partenon/);
+  const { PARTENON_NOVO: ABERTO } = await import('../js/config.js');   // D-104: no Partenon aberto, o ponto é o guarda, lá dentro, e Nikos sai andando
+  chegar(ABERTO ? 'Guarda do Partenon' : 'Porta leste do Partenon', ABERTO ? /guarda/ : /Partenon/);
   ok('Dentro do Partenon: interior e câmera parada', N().CAM.fixo && N().interiorVisivel(), !!N().CAM.fixo);
   principal();
   N().simular(120); N().desenhar();   // NIK-016: com a pergunta aberta, a estátua (alvo da câmera) fica acima do quadro
@@ -1001,7 +1004,7 @@ export async function rodar() {
   responder('Uma pequena Nike'); responder('Um grande escudo'); responder('Uma serpente');
   ok('Guarda manda ao olival', /olivais/.test($('dTxt').textContent));
   principal();
-  ok('Sai do Partenon: tudo de volta', !N().CAM.fixo && !N().interiorVisivel() && !P.locked && N().MIS.s === 5 && C.canStand(P.x, P.z));
+  ok('Sai do Partenon: tudo de volta', !N().CAM.fixo && N().interiorVisivel() === ABERTO && !P.locked && N().MIS.s === 5 && C.canStand(P.x, P.z));
   chegar('Olival: aviso do agricultor', /agricultor/);
   principal();
   for (let i = 0; i < 4; i++) { N().tempoAtivo().pos = 0.5; principal(); }
@@ -1063,14 +1066,14 @@ export async function rodar() {
 
   // ---------- visita livre ao Partenon (D-073) ----------
   { const V = await import('../js/missao/partenon-visita.js'), A = await import('../js/mundo/acropole.js'), { luzes } = await import('../js/motor/cena.js'), { fecharDialogo } = await import('../js/ui/dialogo.js');
-    const I = A.ACROPOLE.interior, [px, pz] = A.ACROPOLE.porta, esc = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    fecharDialogo(); P.locked = false; N().CAM.fixo = null; [P.x, P.z] = [px, pz]; P.y = C.groundY(px, pz); N().simular(2);
+    const I = A.ACROPOLE.interior, [px, pz] = ABERTO ? A.ACROPOLE.guarda : A.ACROPOLE.porta, esc = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fecharDialogo(); P.locked = false; N().CAM.fixo = null; [P.x, P.z] = [px, pz]; P.y = C.groundY(px, pz); N().simular(ABERTO ? 240 : 2);
     const guardado = { promessa: I.promessa, glb: I.glb }, s0 = N().MIS.s, luz0 = [luzes.hemi.intensity, luzes.sol.intensity];
     // (a) o ponto aparece fora da missão (missão desligada, como antes de começar) e some quando a etapa atual já é a do Partenon
     const missaoLigada = N().MIS.on; N().MIS.on = false; N().simular(2);
-    ok('Visita: o ponto "Visitar o Partenon" aparece na porta, fora da missão', /Visitar o Partenon/.test($('acao').textContent), $('acao').textContent);
+    ok('Visita: o ponto "Visitar o Partenon" aparece na porta, fora da missão', (ABERTO ? /Conversar com o guarda/ : /Visitar o Partenon/).test($('acao').textContent), $('acao').textContent);
     N().MIS.on = true; N().MIS.s = 4; N().simular(2); const naMissao = $('acao').textContent; N().MIS.s = s0; N().MIS.on = false; N().simular(2);
-    ok('Visita: na etapa do Partenon só o ponto da missão aparece (não competem)', /Entrar no Partenon/.test(naMissao) && !/Visitar/.test(naMissao), naMissao);
+    ok('Visita: na etapa do Partenon só o ponto da missão aparece (não competem)', (ABERTO ? /Falar com o guarda/ : /Entrar no Partenon/).test(naMissao) && !/Visitar|Conversar/.test(naMissao), naMissao);
     // a promessa é a mesma em chamadas repetidas
     I.promessa = null; I.glb = false;
     { const p1 = A.prepararEstatua(() => new Promise(() => { })), p2 = A.prepararEstatua(); ok('Estátua: chamadas repetidas devolvem a mesma promessa', p1 === p2 && p1 instanceof Promise); }
@@ -1079,24 +1082,24 @@ export async function rodar() {
     { let abre; const espera = new Promise(r => { abre = r; });
       const v = V.visitarPartenon({ preparar: () => espera }); await sleep(30);
       const b = botao('Carregando a estátua');
-      ok('Visita: enquanto a estátua baixa, botão "Carregando a estátua…" desativado e interior desligado', b && b.disabled && !N().interiorVisivel() && !P.locked, { b: !!b, off: b && b.disabled });
+      ok('Visita: enquanto a estátua baixa, botão "Carregando a estátua…" desativado e interior desligado', b && b.disabled && N().interiorVisivel() === ABERTO && !P.locked, { b: !!b, off: b && b.disabled });
       abre(); await v; await sleep(30);
       ok('Visita: depois da promessa o interior liga, Nikos trava e a câmera fica parada', N().interiorVisivel() && P.locked && !!N().CAM.fixo && /Dentro do Partenon/.test($('dRole').textContent), { dentro: N().interiorVisivel(), locked: P.locked });
       principal(); principal(); await sleep(10);
       ok('Visita: o guarda dá curiosidades sem perguntas e sem mexer no placar', /40 talentos/.test($('dTxt').textContent) && !$('dBtns').querySelector('[data-main]').textContent.match(/^\d\./) && N().MIS.s === s0);
       // (d) Esc sai e restaura tudo
       esc(); await sleep(10);
-      ok('Visita: Esc sai, solta a câmera, devolve a luz e destrava; a missão não muda', !N().interiorVisivel() && !N().CAM.fixo && !P.locked && luzes.hemi.intensity === luz0[0] && luzes.sol.intensity === luz0[1] && N().MIS.s === s0 && Math.hypot(P.x - px, P.z - pz) < .01 && !V.visitaAtiva(), { s: N().MIS.s, hemi: luzes.hemi.intensity }); }
+      ok('Visita: Esc sai, solta a câmera, devolve a luz e destrava; a missão não muda', N().interiorVisivel() === ABERTO && !N().CAM.fixo && !P.locked && luzes.hemi.intensity === luz0[0] && luzes.sol.intensity === luz0[1] && N().MIS.s === s0 && Math.hypot(P.x - px, P.z - pz) < .01 && !V.visitaAtiva(), { s: N().MIS.s, hemi: luzes.hemi.intensity }); }
     // o botão "Sair do Partenon" faz o mesmo
-    await V.visitarPartenon({ preparar: () => Promise.resolve() }); botao('Sair do Partenon').click(); await sleep(10);
-    ok('Visita: o botão "Sair do Partenon" também sai', !N().interiorVisivel() && !P.locked && !N().CAM.fixo && !V.visitaAtiva());
+    await V.visitarPartenon({ preparar: () => Promise.resolve() }); botao(ABERTO ? 'Voltar a passear' : 'Sair do Partenon').click(); await sleep(10);
+    ok('Visita: o botão "Sair do Partenon" também sai', N().interiorVisivel() === ABERTO && !P.locked && !N().CAM.fixo && !V.visitaAtiva());
     // (c) se o carregamento falhar, entra com a estátua simples (e a próxima visita pode tentar de novo)
     { I.promessa = null; I.glb = false; const filhos = I.st.children.length, aviso = console.warn; console.warn = () => { };
       await V.visitarPartenon({ preparar: () => A.prepararEstatua(() => Promise.reject(new Error('falha de teste'))) }); console.warn = aviso;
       ok('Visita: carregamento falhou → entra mesmo assim, com a estátua simples, e pode tentar de novo', N().interiorVisivel() && P.locked && I.st.children.length === filhos && I.promessa === null, { dentro: N().interiorVisivel(), filhos: I.st.children.length - filhos }); }
     esc(); await sleep(10); I.promessa = guardado.promessa; I.glb = guardado.glb;
     N().MIS.on = missaoLigada;
-    ok('Visita: Esc enquanto carrega cancela e não liga o interior depois', await (async () => { let abre; const e = new Promise(r => { abre = r; }); const v = V.visitarPartenon({ preparar: () => e }); await sleep(10); esc(); abre(); await v; return !N().interiorVisivel() && !P.locked && !V.visitaCarregando(); })());
+    ok('Visita: Esc enquanto carrega cancela e não liga o interior depois', await (async () => { let abre; const e = new Promise(r => { abre = r; }); const v = V.visitarPartenon({ preparar: () => e }); await sleep(10); esc(); abre(); await v; return N().interiorVisivel() === ABERTO && !P.locked && !V.visitaCarregando(); })());
   }
 
   // ---------- quarteirão experimental block_022 (padrão desde a aprovação da D-076; ?quarteirao=antigo desliga) ----------

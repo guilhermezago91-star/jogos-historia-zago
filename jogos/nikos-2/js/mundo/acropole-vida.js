@@ -17,7 +17,7 @@ import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
-import { MONTANHA_NOVA, PROPILEU_NOVO } from '../config.js';
+import { MONTANHA_NOVA, PROPILEU_NOVO, ERECTEION_NOVO } from '../config.js';
 import { pecaAntiga } from './acropole-montanha.js';
 
 const MADEIRA = 0x6b4f30, BRONZE_C = 0x7a5a2a, PEDRA = 0xd8cfb8, MARMORE = 0xece4d0;
@@ -146,23 +146,23 @@ function construirBrauronion(scene, y) {
 
 /* ---------- canteiro do Erecteion: dois pedreiros, um carregador e o supervisor com a tábua ---------- */
 function canteiroErecteion(scene, Y) {
-  const er = LOC.erechtheion, B = new Batch(), z = er.z + 7.8;
-  const blocos = [[er.x - 8.5, z - .9], [er.x + 7.8, z - .9]];   // nas duas pontas do canteiro: o cartão do Erecteion fica no meio, livre
+  const er = LOC.erechtheion, B = new Batch(), z = er.z + (ERECTEION_NOVO ? 10.4 : 7.8), NOVO = ERECTEION_NOVO;   // com o prédio novo, o canteiro fica a sudeste, sem tapar as Cariátides
+  const blocos = NOVO ? [[er.x + 1.2, z + .2], [er.x + 8.6, z + .4]] : [[er.x - 8.5, z - .9], [er.x + 7.8, z - .9]];   // nas duas pontas do canteiro: o cartão do Erecteion fica no meio, livre
   for (const [x, bz] of blocos) { B.box(x, Y, bz, 1.4, .7, .9, .1, 0xe6dfcc); addCirc(x, bz, .7, 'erecteion-bloco'); }
-  B.box(er.x + 9.4, Y, z + .3, .5, .35, .5, 0, 0x8a6a45);   // caixa de ferramentas
+  B.box(er.x + (NOVO ? 7.2 : 9.4), Y, z + .3, .5, .35, .5, 0, 0x8a6a45);   // caixa de ferramentas
   scene.add(B.mesh());
   const roupa = [{ tunic: 0x8a7a62, short: true, beard: true }, { tunic: 0x76764f, short: true, beard: false, cap: 0x8c6c4e }];
   blocos.forEach(([x, bz], i) => {
     const f = criarNpc(scene, roupa[i], x - .2, bz + 1.1, [x, bz]);   // pedreiro batendo o cinzel
     f.kneel = i === 0; if (f.kneel) f.g.position.y -= .3;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(.06, .3, .06), new THREE.MeshLambertMaterial({ color: 0x5a3a22 })); m.position.set(.2, .7, .35); f.arms[1].add(m);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(.06, .3, .06), new THREE.MeshLambertMaterial({ color: 0x5a3a22 })); m.position.set(.2, .7, .35); if (!NOVO) f.arms[1].add(m);   // no corpo animado o martelo ficava solto no ar
     f.tarefa = t => { f.arms[1].rotation.x = -1.3 + Math.sin(t * 7 + i) * .45; f.arms[0].rotation.x = -.9; };
     VIDA_ACRO.pedreiros.push(f);
   });
-  const sup = criarNpc(scene, { tunic: 0xe4dac4, himation: 0x58627a, beard: true, hair: 0x6a6a64 }, er.x + 5.2, z + .7, [er.x, er.z]);   // epistates (supervisor) com a tábua
+  const sup = criarNpc(scene, { tunic: 0xe4dac4, himation: 0x58627a, beard: true, hair: 0x6a6a64 }, er.x + (NOVO ? 6.2 : 5.2), z + .7, [er.x, er.z]);   // epistates (supervisor) com a tábua
   const tab = new THREE.Mesh(new THREE.BoxGeometry(.32, .44, .04), new THREE.MeshLambertMaterial({ color: 0xd9cfb6 })); tab.position.set(.1, 1.2, .3); tab.rotation.x = -.4; sup.g.add(tab);
   sup.tarefa = () => { sup.arms[0].rotation.x = -.9; sup.arms[1].rotation.x = -.7; };
-  const car = criarNpc(scene, { tunic: 0x985c44, short: true, beard: true }, er.x - 5.6, z + 1.3, [er.x - 8.5, z - .9]);   // carregador com o cesto de pedras no ombro
+  const car = criarNpc(scene, { tunic: 0x985c44, short: true, beard: true }, er.x + (NOVO ? 3 : -5.6), z + 1.3, NOVO ? [er.x + 3, er.z] : [er.x - 8.5, z - .9]);   // carregador com o cesto de pedras no ombro
   const ces = new THREE.Mesh(new THREE.CylinderGeometry(.26, .2, .3, 10), new THREE.MeshLambertMaterial({ color: 0xa8825a })); ces.position.set(-.25, 1.62, 0); car.g.add(ces); car.bodyItems.push(ces);
   car.tarefa = () => { car.arms[0].rotation.x = -2.6; };
   VIDA_ACRO.pedreiros.push(sup, car);

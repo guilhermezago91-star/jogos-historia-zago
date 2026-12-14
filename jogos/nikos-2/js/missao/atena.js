@@ -6,6 +6,7 @@ import { P } from '../estado.js';
 import { LOC } from '../mundo/planta.js';
 import { groundY } from '../mundo/colisao.js';
 import { ACROPOLE, quadroInterior, prepararEstatua, mostrarInterior } from '../mundo/acropole.js';
+import { rumoAoGuarda } from '../mundo/partenon-aberto.js';
 import { PARTENON_NOVO } from '../config.js';
 import { criarNpc } from '../personagens/npcs.js';
 import { virarPara } from '../jogador/nikos.js';
@@ -55,7 +56,8 @@ export function etapasAtena(scene) {
     },
     // ---------- Atena: dentro do Partenon ----------
     {
-      m: 'atena', titulo: 'Atena · dentro do Partenon', desc: () => PARTENON_NOVO ? 'Entre no Partenon pelo lado leste (do nascer do sol) e fale com o guarda.' : 'Vá até a porta do Partenon, do lado leste (do nascer do sol).', alvo: () => PARTENON_NOVO ? ACROPOLE.guarda : ACROPOLE.porta,
+      m: 'atena', titulo: 'Atena · dentro do Partenon', desc: () => PARTENON_NOVO ? 'Entre no Partenon pelo lado leste (do nascer do sol) e fale com o guarda.' : 'Vá até a porta do Partenon, do lado leste (do nascer do sol).', alvo: () => PARTENON_NOVO ? rumoAoGuarda() : ACROPOLE.porta,
+      chegada: PARTENON_NOVO ? () => ACROPOLE.porta : null,   // "Mostrar o caminho" deixa Nikos diante da porta leste, não atrás da parede
       entrar: prepararEstatua,
       pontos: () => [{ id: 'partenon', x: (PARTENON_NOVO ? ACROPOLE.guarda : ACROPOLE.porta)[0], z: (PARTENON_NOVO ? ACROPOLE.guarda : ACROPOLE.porta)[1], r: PARTENON_NOVO ? 2.4 : 3, texto: PARTENON_NOVO ? 'Falar com o guarda' : 'Entrar no Partenon', f: () => {
         P.locked = true; mostrarMissao(null); mostrarInterior(true);

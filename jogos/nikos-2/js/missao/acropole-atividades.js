@@ -9,6 +9,7 @@ import { ACOES } from './agora-atividades.js';
 import { feito, marcarFeito } from '../sistemas/descobertas.js';
 import { figuraNikos } from '../jogador/nikos.js';
 import { dlg } from '../ui/dialogo.js';
+import { ERECTEION_NOVO } from '../config.js';
 import { soltar } from './missao.js';
 
 export const PONTOS_ACRO = {};   // id → {p, foco, r, regiao}
@@ -23,6 +24,12 @@ export function ligarAcropole() {
   PONTOS_ACRO.estelas = { p: [42, 80], foco: [38.6, 81.8, 1.2], r: 2.2, regiao: 'Acrópole' };
   PONTOS_ACRO.sacrificios = { p: [88, 70.5], foco: [ALTAR.x + 2.4, ALTAR.z, 1.5], r: 2.2, regiao: 'Acrópole' };
   PONTOS_ACRO.construcao_erecteion = { p: [er.x - 10, er.z + 12], foco: [er.x - 8.5, er.z + 6.9, 1.2], r: 2.2, regiao: 'Acrópole' };
+  if (ERECTEION_NOVO) {   // prédio maior para o sul (D-108): os dois cartões recuam e o texto fala das Cariátides prontas
+    PONTOS_ACRO.erecteion = { p: [er.x - 5.2, er.z + 13.6], foco: [er.x - 5.2, er.z + 9, 3], r: 3, regiao: 'Acrópole' };
+    PONTOS_ACRO.construcao_erecteion = { p: [er.x + 11.6, er.z + 13.8], foco: [er.x + 5, er.z + 9.5, 2], r: 2.2, regiao: 'Acrópole' };
+    CARTOES_TXT.erecteion = ACROPOLE_TXT.erecteion_novo; CARTOES_TXT.construcao_erecteion = ACROPOLE_TXT.construcao_erecteion_novo;
+  }
+  delete CARTOES_TXT.erecteion_novo; delete CARTOES_TXT.construcao_erecteion_novo;
   ACOES.atena = () => feito('zeus') && !feito('atena') ? { l: 'Rezar a Atena', f: rezar } : null;
 }
 

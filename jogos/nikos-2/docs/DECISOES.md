@@ -916,3 +916,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Roteiros:** `docs/modelagem/partenon-figuras.py` e `partenon-esculturas-completas.py`.
 - **Falta antes de ligar por padrão:** crédito no Livro, teste em computador da escola e celular.
 - **Testes (1366 × 768):** com as duas chaves, `partenon` 30 de 30 e `acropole-teatro` 40 de 40. Sem chave, só foi conferido que o jogo abre sem erro; o `fumaca` foi interrompido a pedido do professor. Antes de subir, rodar o `fumaca`.
+
+## D-108 — Erecteion em obras com as Cariátides, e Acrópole nova ligada por padrão (14/12/2026)
+
+- **Aprovado pelo professor em 14/12/2026**, junto com as esculturas. O Partenon aberto (D-104, D-105), as esculturas (D-106, D-107) e o Erecteion passam a valer **por padrão**. Voltam atrás com `?partenon=antigo`, `?esculturas=antigas` e `?erecteion=antigo`. Arquivo: `js/mundo/erecteion.js`.
+- **Tamanho:** os pórticos não cabiam no lote 18 × 10 da Planta C. O professor viu duas maquetes e escolheu a **opção B**: lote 18 × 15, crescendo para o sul (z de 55 a 69,8). **Planta C v1.8** = v1.7 + esse lote; o campo `dz` desloca o centro do lote 2,5 para o sul, sem mexer no ponto do lugar.
+- **Pronto na peça:** pórtico sul com seis Cariátides; pórtico leste com 6 colunas jônicas e norte com 4; paredes altas de blocos, com o topo em degraus onde a obra segue; andaimes, guindaste, blocos e operários; Pandroseion refeito com a oliveira.
+- **Cariátides:** escaneamento de uma estátua original (Scan-the-World, CC BY-NC-SA 4.0, baixado com o ok do professor). Capitel e antebraços completados. 8 mil triângulos, 0,8 MB, repetida seis vezes.
+- **Diferenças da prancha:** as seis Cariátides estão prontas (pedido do professor; a prancha mostra uma ainda em bloco); sem telhas de barro (o telhado era de mármore); terreno plano, sem o desnível; interior só para ver de fora.
+- **Hipotético:** o estágio da obra em 415 a.C. Está dito nos dois cartões, que ganharam texto novo.
+- **Conteúdo:** o cartão "Erecteion (em obras)" deixa de dizer que as Cariátides não foram colocadas. O cartão "Construção do Erecteion" diz que as obras continuavam. A missão de Atena não mudou.
+- **Testes (modo padrão):** `partenon` 30 de 30, `erecteion` 8 de 8 (novo), `acropole-teatro` 40 de 40; Livro, mapa e aviso de lugar conferidos à parte. **Falta:** `fumaca` completo, uma vez, antes de subir (adaptado ao Partenon aberto, ainda não concluído), computador da escola, celular e FPS.
+- **Corrigido ao ligar por padrão:** na etapa do Partenon, "Mostrar o caminho" deixava Nikos atrás da parede lateral e a luz apontava através dela. Agora a luz aponta primeiro para a porta leste e depois para o guarda (`rumoAoGuarda`), e o atalho deixa Nikos diante da porta (`chegada`, opcional na etapa).

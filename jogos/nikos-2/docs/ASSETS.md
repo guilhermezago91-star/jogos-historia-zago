@@ -116,6 +116,7 @@ A branch de origem guarda os GLBs originais, o gerador Blender e o relatório. E
 | partenon-esculturas-teste | montagem de escaneamentos Scan-the-World · **CC BY-NC-SA 4.0** | Partenon, peça de teste (D-106); download autorizado pelo professor em 14/12/2026 |
 | partenon-frontoes-figuras, partenon-relevos-figuras | adaptação de escaneamentos Scan-the-World · **CC BY-NC-SA 4.0** | Partenon (D-107) |
 | partenon-frontoes-cavalos, partenon-relevos-cavalos | adaptação de Wildfire Games, 0 A.D. (CC BY-SA 3.0) · **CC BY-SA 4.0** | Partenon (D-107); não fundir com as de cima |
+| erecteion-cariatide | adaptação de escaneamento Scan-the-World · **CC BY-NC-SA 4.0** | Erecteion (D-108) |
 | Barrel, FireTorch01_Art | sem licença registrada | **não usados** (barril anacrônico; tocha é um cartão de 2 triângulos) |
 
 As medidas constam em `docs/RELATORIO-NOVOS-ASSETS.md` na branch de origem `nikos-2-novos-assets-objetos-pessoas-animais`.

@@ -43,13 +43,20 @@ O interior (fase 1) foi aprovado por ele. Ainda só com `?partenon=novo`; ligar 
 
 O professor parou o trabalho aqui para continuar em outra conversa, com o modelo Opus: **refazer as esculturas**, depois o **Erecteion com as Cariátides**. O resto do lado de fora não foi aprovado nem reprovado. Prompt da nova conversa: `entregas/PROMPT-Esculturas-Erecteion.md` (pasta principal).
 
-## Fase A das esculturas: feita, aguardando o professor ver (14/12/2026)
+## Fase A das esculturas: aprovada (14/12/2026)
 
 - Abrir `jogo.html?partenon=novo&esculturas=novas`. D-106 (peça aprovada) e D-107 (o resto). Fotos: `entregas/partenon-esculturas/` (pasta principal).
 - Refazer os arquivos: baixar `artemisio.glb` pelo endereço da `LICENCA-partenon-figuras.txt` e rodar `docs/modelagem/partenon-esculturas-completas.py` (modo `previa` gera fotos; `final` gera os GLBs, uns 8 minutos). As malhas do 0 A.D. vêm de `0ad-assets`.
 - Pequenos defeitos conhecidos: calcanhares soltos em algumas figuras, rosto do guerreiro da métopa Sul II sem boca.
 - Falta: crédito no Livro, computador da escola, celular e o ok dele para ligar por padrão.
-- A fase B (Erecteion) só começa depois do ok dele.
+- O professor aprovou em 14/12/2026.
+
+## Fase B, Erecteion: aprovada e ligada por padrão (14/12/2026)
+
+- Vale no `jogo.html` normal: Partenon aberto, esculturas e Erecteion. Voltam atrás com `?partenon=antigo`, `?esculturas=antigas`, `?erecteion=antigo`. D-108. Fotos: `entregas/erecteion-fase-b/` (pasta principal).
+- Planta C v1.8 (lote 18 × 15) e créditos no Livro: feitos. Falta testar em computador da escola e celular.
+- Pedido dele: "depois do erecteion vamos subir no nikos paridade". Juntar na `nikos-2-paridade` depois do teste completo. Push para o GitHub só com "pode subir".
+- Parcial: desnível do terreno, interior, frontões dos pórticos norte e leste.
 
 ## Próximas fases (não começadas)
-3 Erecteion com Cariátides · 4 Grande Altar e cerimônia (perguntar o tamanho: as pranchas divergem) · 5 chão do planalto · 6 Brauronion, Zeus Polieus, Arréforion e muro norte.
+4 Grande Altar e cerimônia (perguntar o tamanho: as pranchas divergem) · 5 chão do planalto · 6 Brauronion, Zeus Polieus, Arréforion e muro norte.

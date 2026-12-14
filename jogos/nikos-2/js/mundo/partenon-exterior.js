@@ -1,7 +1,7 @@
-// Lado de fora do Partenon (peça de teste, só com ?partenon=novo): colunas dóricas caneladas, friso de tríglifos e métopas
+// Lado de fora do Partenon (D-105): colunas dóricas caneladas, friso de tríglifos e métopas
 // em relevo, friso das Panateneias, cornija, dois frontões esculpidos, telhado de mármore e acrotérios.
 // Aparência pelos cortes do professor (partenon-corte-1 e 2), SEM o telhado de barro deles: o do Partenon era de mármore.
-// Esculturas: modelos/acropole/partenon-esculturas.glb (roteiro em docs/modelagem/partenon-esculturas.py); com ?esculturas=novas, as da D-107.
+// Esculturas: modelos/acropole/partenon-esculturas.glb (roteiro em docs/modelagem/partenon-esculturas.py); as da D-107 vêm de outros arquivos.
 // As colisões das colunas continuam em partenon-aberto.js.
 import { LOC } from './planta.js';
 import { OCLUSORES } from './colisao.js';
