@@ -1,0 +1,18 @@
+partenon-esculturas-teste.glb: montagem adaptada de escaneamentos de esculturas antigas.
+
+Autor dos escaneamentos: Scan-the-World (MyMiniFactory), publicados no Zenodo em 2026.
+- Parthenon South Metope II. https://doi.org/10.5281/zenodo.21679263
+- The Artemision Bronze, Museu Arqueológico Nacional de Atenas. https://doi.org/10.5281/zenodo.21172861
+- Jupiter Enthroned. https://doi.org/10.5281/zenodo.21376305
+- The Varvakeion Athena, Museu Arqueológico Nacional de Atenas. https://doi.org/10.5281/zenodo.21375907
+
+Licença dos originais e desta adaptação: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Alterações: peças cortadas, reposicionadas e unidas; malhas simplificadas, com o relevo fino gravado em textura.
+Completado por nós (reconstrução hipotética):
+- Métopa: cabeça, braço direito e pé do guerreiro; antebraço esquerdo e canela dobrada da frente do centauro.
+- Zeus: trono, pernas e manto do Jupiter Enthroned; tronco, braços e cabeça do Bronze de Artemísio; cetro novo.
+- Hefesto: Bronze de Artemísio com gorro, túnica curta e machado novos.
+- Atena: a Varvakeion sem a base, a coluna e a Nice; lança nova.
+Roteiro: docs/modelagem/partenon-esculturas-antigas.py. Uso educacional, sem fins comerciais.

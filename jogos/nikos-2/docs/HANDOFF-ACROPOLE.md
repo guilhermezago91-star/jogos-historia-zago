@@ -43,5 +43,14 @@ O interior (fase 1) foi aprovado por ele. Ainda só com `?partenon=novo`; ligar 
 
 O professor parou o trabalho aqui para continuar em outra conversa, com o modelo Opus: **refazer as esculturas**, depois o **Erecteion com as Cariátides**. O resto do lado de fora não foi aprovado nem reprovado. Prompt da nova conversa: `entregas/PROMPT-Esculturas-Erecteion.md` (pasta principal).
 
+## Fase A das esculturas: peça de teste aguardando o ok dele (14/12/2026)
+
+- Abrir `jogo.html?partenon=novo&esculturas=novas`. D-106. Fotos: `entregas/partenon-esculturas/` (pasta principal).
+- Feito: Hefesto, Zeus e Atena no frontão leste e uma métopa do centauro (lado sul, perto do canto leste).
+- Escaneamentos de origem (22,5 MB) fora do Git: baixar de novo pelos endereços da `LICENCA-esculturas-antigas.txt` e salvar como `metopa2.glb`, `artemisio.glb` e `jupiter.glb`.
+- No Zenodo, do mesmo autor e licença a conferir em cada ficha: outras métopas sul (III a IX, XXVI, XXIX a XXXI), trechos do friso, Héstia, deusa K, cavalo de Selene. Gigantes, amazonas e Troia ainda não procurados. **Pedir autorização antes de baixar.**
+- A melhorar: rosto do guerreiro da métopa (sem boca definida) e pequena mancha no joelho dele.
+- Parar aqui até o ok. A fase B (Erecteion) só começa depois.
+
 ## Próximas fases (não começadas)
 3 Erecteion com Cariátides · 4 Grande Altar e cerimônia (perguntar o tamanho: as pranchas divergem) · 5 chão do planalto · 6 Brauronion, Zeus Polieus, Arréforion e muro norte.

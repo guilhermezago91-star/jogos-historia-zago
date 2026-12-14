@@ -7,6 +7,7 @@ import { LOC } from './planta.js';
 import { OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLBLocal } from '../motor/assets.js';
+import { ESCULTURAS_NOVAS } from '../config.js';
 
 const MARMORE = 0xd9d0ba, FUSTE = 0xddd4bf, SOMBRA = 0xc9bfa6, TELHA = 0xcdc7b6, NERVURA = 0xbcb5a2;
 const AZUL = 0x2a4274, VERMELHO = 0x93392c, FUNDO = 0x8f4535;
@@ -51,6 +52,36 @@ function anel(B, cx, cz, y0, h, fx, fz, esp, hex) {
     B.box(cx, y0, cz + s * (fz - esp / 2), fx * 2, h, esp, 0, hex);
     B.box(cx + s * (fx - esp / 2), y0, cz, esp, h, (fz - esp) * 2, 0, hex);
   }
+}
+
+// tira de uma malha os triângulos entre x0 e x1 (o centro do frontão, que a peça de teste substitui)
+function semTrecho(geo, x0, x1) {
+  const g = geo.clone(), p = g.attributes.position, velho = g.index.array, novo = [];
+  for (let i = 0; i < velho.length; i += 3) {
+    const x = (p.getX(velho[i]) + p.getX(velho[i + 1]) + p.getX(velho[i + 2])) / 3;
+    if (x < x0 || x > x1) novo.push(velho[i], velho[i + 1], velho[i + 2]);
+  }
+  g.setIndex(novo); return g;
+}
+// peça de teste (D-106): Hefesto, Zeus e Atena no centro do frontão leste e uma métopa do centauro no lado sul
+function esculturasDeTeste(grupo, cx, cz, yFrontao, metopa) {
+  return carregarGLBLocal('modelos/acropole/partenon-esculturas-teste.glb').then(({ scene: m }) => {
+    const pintar = (raiz, brilho) => raiz.traverse(o => {
+      if (!o.isMesh) return;
+      const v = o.material;
+      if (v.map) {
+        v.map.encoding = THREE.LinearEncoding; v.map.anisotropy = 4;
+        o.material = new THREE.MeshPhongMaterial({ map: v.map, normalMap: v.normalMap, shininess: 8, specular: 0x111111, emissive: brilho, emissiveMap: v.map });
+        o.material.normalScale.copy(v.normalScale);
+      } else o.material = new THREE.MeshLambertMaterial({ color: v.color.clone().convertLinearToSRGB() });
+    });
+    const centro = m.getObjectByName('frontao_leste_centro').clone(true), cena = m.getObjectByName('metopa_centauro').clone(true);
+    pintar(centro, 0x383530); pintar(cena, 0x080807);   // o frontão leste fica na sombra; o lado sul, no sol
+    centro.position.set(cx + 20.5, yFrontao, cz); centro.rotation.y = Math.PI / 2;
+    cena.position.set(cx + metopa.x, metopa.y, cz + metopa.z); cena.rotation.y = metopa.ry; cena.scale.set(metopa.w * .9, .74, .9);   // abaixo dos mútulos da cornija
+    cena.name = 'Partenon: métopa de teste';
+    const teste = new THREE.Object3D(); teste.name = 'Partenon: esculturas de teste'; teste.add(centro, cena); grupo.add(teste);
+  });
 }
 
 export function construirExteriorPartenon(scene, F, O, Y, reserva) {
@@ -139,7 +170,7 @@ export function construirExteriorPartenon(scene, F, O, Y, reserva) {
   const telhado = R.mesh(); scene.add(telhado); OCLUSORES.push(telhado);
 
   /* ----- esculturas ----- */
-  carregarGLBLocal('modelos/acropole/partenon-esculturas.glb').then(({ scene: m }) => {
+  carregarGLBLocal('modelos/acropole/partenon-esculturas.glb').then(async ({ scene: m }) => {
     const mats = {};
     const lambert = velho => mats[velho.name] || (mats[velho.name] = (() => {
       const c = velho.color.clone().convertLinearToSRGB(), n = new THREE.MeshLambertMaterial({ color: c });
@@ -150,9 +181,13 @@ export function construirExteriorPartenon(scene, F, O, Y, reserva) {
       const l = []; o.traverse(c => { if (c.isMesh) l.push({ geo: c.geometry, mat: lambert(c.material) }); }); return l;
     };
     const grupo = new THREE.Group(); grupo.name = 'Partenon: esculturas';
+    const trocada = metopas.find(a => a.lado === 'sul' && a.i === 27);   // a métopa da peça de teste, perto do canto leste
+    let teste = false;
+    if (ESCULTURAS_NOVAS) teste = await esculturasDeTeste(grupo, cx, cz, T + H_FRONTAO, { x: trocada.x, y: T + H_FRISO + .02, z: trocada.z, ry: trocada.ry, w: Math.min(.95, trocada.largura) })
+      .then(() => true).catch(e => { console.warn('Peça de teste das esculturas não carregada:', e); return false; });
     for (const [nome, s] of [['frontao_leste', 1], ['frontao_oeste', -1]]) {
       const g = new THREE.Group(); g.position.set(cx + s * 20.5, T + H_FRONTAO, cz); g.rotation.y = s * Math.PI / 2;
-      pecas(nome).forEach(p => g.add(new THREE.Mesh(p.geo, p.mat))); grupo.add(g);
+      pecas(nome).forEach(p => g.add(new THREE.Mesh(teste && s > 0 ? semTrecho(p.geo, -3.3, 2.2) : p.geo, p.mat))); grupo.add(g);
     }
     const eu = new THREE.Euler(), q = new THREE.Quaternion(), M = new THREE.Matrix4();
     const repetir = (nome, lista, mat) => {   // lista: { x, y, z, ry, sx, sy, sz }; mat: troca a cor da peça
@@ -167,6 +202,7 @@ export function construirExteriorPartenon(scene, F, O, Y, reserva) {
     const temas = { leste: ['metopa_c', 'metopa_c', 'metopa_d'], oeste: ['metopa_b'], sul: ['metopa_a', 'metopa_a', 'metopa_d'], norte: ['metopa_d', 'metopa_b'] };
     const porTema = {};
     metopas.forEach(a => {
+      if (teste && a === trocada) return;
       const nome = temas[a.lado][a.i % temas[a.lado].length], w = Math.min(.95, a.largura);
       (porTema[nome] || (porTema[nome] = [])).push({ x: a.x, y: T + H_FRISO + .02, z: a.z, ry: a.ry, sx: w, sy: .86, sz: .62 });
     });

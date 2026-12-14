@@ -892,3 +892,14 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Prancha não copiada:** o telhado de barro dos cortes (o do Partenon era de mármore).
 - **Câmera:** no pórtico oeste, as colunas daquele lado ficam translúcidas.
 - **Testes:** `partenon` 30 de 30; `acropole-teatro` 40 de 40 (modo novo). Não testado: celular, computador da escola e FPS.
+
+## D-106 — Partenon: esculturas com escaneamentos antigos (peça de teste, 14/12/2026)
+
+- **Pedido do professor:** refazer as esculturas, com rostos, anatomia e panos de verdade. Ele autorizou baixar três modelos do Zenodo (Scan the World, CC BY-NC-SA 4.0, a mesma licença da Atena Varvakeion).
+- **Onde:** só com `?partenon=novo&esculturas=novas`. Sem a segunda chave, ficam as esculturas da D-105.
+- **Feito:** centro do frontão leste (Hefesto, Zeus e Atena) e uma métopa (Sul II do Partenon, a original), no lado sul, perto do canto leste.
+- **GLB:** `modelos/acropole/partenon-esculturas-teste.glb`, 2,6 MB, 33,7 mil triângulos, relevo fino em textura. Roteiro: `docs/modelagem/partenon-esculturas-antigas.py`. Fontes, licença e partes completadas: `modelos/acropole/LICENCA-esculturas-antigas.txt`.
+- **Hipotético:** o centro do frontão se perdeu; a cena é montagem de estátuas de épocas diferentes. Na métopa, cabeça, braço e pé do guerreiro e partes do centauro foram completados.
+- **Sem cor nas roupas:** segue a prancha (figuras claras sobre fundo azul). As originais eram pintadas.
+- **Falta, se ele aprovar:** o resto dos dois frontões, as outras métopas e o friso; crédito no Livro antes de ligar por padrão.
+- **Testes (14/12/2026, 1366 × 768):** `partenon` 30 de 30 (com as duas chaves); `fumaca` 283 de 283 (sem chave). `acropole-teatro` não foi rodado de novo. Não testado: celular, computador da escola e FPS.
