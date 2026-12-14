@@ -20,6 +20,8 @@ export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão 
 export const MONTANHA_NOVA = !/montanha=antiga/.test(location.search);
 // Propileus reconstruídos, tamanho maior escolhido pelo professor (D-103). ?propileu=antigo volta à representação anterior.
 export const PROPILEU_NOVO = !/propileu=antigo/.test(location.search);
+// Partenon aberto (peça de teste): Nikos entra andando. Só com ?partenon=novo, até o professor aprovar.
+export const PARTENON_NOVO = /partenon=novo/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

@@ -872,3 +872,23 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Volta atrás:** `?propileu=antigo`, ou sozinho se o modelo não carregar.
 - **Diferenças da prancha:** sem a escadaria (em 415 a.C. a subida era rampa; a escada de mármore é romana, séc. I d.C.), piso leste sem o desnível de 1,75 m, alas sem interior.
 - **Testes:** `acropole-teatro` 40 de 40; `fumaca` 282 de 283, a falha era a lista de GLBs autorizados, que ganhou `propileu.glb` e foi conferida à parte. Não testado: celular, computador da escola e FPS.
+
+## D-104 — Partenon aberto: Nikos entra andando (peça de teste, 14/12/2026)
+
+- **Pedido do professor:** o interior não estava acessível; abrir o Partenon, arrumar o interior e depois o exterior.
+- **Onde:** só com `?partenon=novo` (`js/mundo/partenon-aberto.js`). Sem a chave, o jogo não muda. Aguarda o ok dele.
+- **Disposição:** pela planta dele: pórtico leste, sala da deusa com colunata em U e espelho d'água, parede, sala do tesouro com 4 colunas jônicas, pórtico oeste.
+- **Missão e visita:** acontecem lá dentro, falando com o guarda. Três falas e três perguntas mantidas.
+- **Diferenças da prancha:** teto de madeira hipotético, sem os painéis pintados com figuras do corte, sem grades no pórtico oeste.
+- **Testes:** `partenon` 27 de 27 (modo novo); `acropole-teatro` 40 de 40 (modo novo); `fumaca` 283 de 283 (modo atual). Peso de desenho diante da estátua parecido com o do jogo atual. Não testado: celular, computador da escola e FPS.
+
+## D-105 — Partenon: lado de fora (peça de teste, 14/12/2026)
+
+- **Aprovado pelo professor:** o interior (D-104); pediu o lado de fora.
+- **Onde:** só com `?partenon=novo` (`js/mundo/partenon-exterior.js`). Sem a chave, o jogo não muda.
+- **Feito:** colunas dóricas caneladas, tríglifos em relevo, 92 métopas, friso das Panateneias, cornija, dois frontões esculpidos, telhado de mármore com telhas, acrotérios e antefixas.
+- **GLB novo:** `modelos/acropole/partenon-esculturas.glb` (35 mil triângulos, 0,7 MB), modelo próprio gerado por `docs/modelagem/partenon-esculturas.py`, sem malha nem textura de terceiros.
+- **Temas (tradição antiga):** frontão leste, nascimento de Atena; oeste, disputa com Poseidon, com a oliveira; métopas: gigantes (leste), amazonas (oeste), centauros (sul), Troia (norte). A posição de cada figura é hipotética; as métopas repetem 4 cenas e o friso, 2 trechos.
+- **Prancha não copiada:** o telhado de barro dos cortes (o do Partenon era de mármore).
+- **Câmera:** no pórtico oeste, as colunas daquele lado ficam translúcidas.
+- **Testes:** `partenon` 30 de 30; `acropole-teatro` 40 de 40 (modo novo). Não testado: celular, computador da escola e FPS.

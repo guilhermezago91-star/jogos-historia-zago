@@ -12,11 +12,13 @@ import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
 import { trocarMontanha, naFace, pecaAntiga } from './acropole-montanha.js';
-import { MONTANHA_NOVA, PROPILEU_NOVO } from '../config.js';
+import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO } from '../config.js';
+import { construirPartenonAberto, atualizarPartenonAberto, dentroDoPartenon, GUARDA, ESTATUA_X } from './partenon-aberto.js';
 import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
+import { construirExteriorPartenon } from './partenon-exterior.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
-export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null, telhado: null };
+export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], guarda: [0, 0], interior: null, telhado: null };
 const PEDRA = 0xd8cfb8, MARMORE = 0xece4d0, MARMORE2 = 0xe2d9c3, MADEIRA = 0x7a5a30, BRONZE = 0x8a6a2a, ESCURO = 0x2e2824;
 const OURO = 0xd9a93c, VERMELHO = 0xa8322a, AZUL = 0x24468f, VERDE = 0x3f6b3a, OCRE = 0xc28a3a;
 export const ALTAR = { x: 82, z: 65 };   // Grande Altar de Atena: a leste do Erecteion, com a área ritual a leste (Valavanis et al. 2022, fig. 5)
@@ -26,7 +28,8 @@ export function construirAcropole(scene) {
   const antigo = new Batch(); recinto(B, Y, antigo);
   const PB = PROPILEU_NOVO ? new Batch() : B, PF = PROPILEU_NOVO ? new Faixas() : F; propileus(PB, PF, BT, Y);   // com o modelo novo, o desenho antigo só entra se o GLB falhar
   if (PROPILEU_NOVO) colisoesPropileu(Y);
-  partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
+  if (PARTENON_NOVO) partenonNovo(scene, F, Y); else partenon(B, F, Y);
+  erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
@@ -35,6 +38,7 @@ export function construirAcropole(scene) {
   promacos(scene, Y);
   construirOliveira(scene);
   construirInterior(scene);
+  if (PARTENON_NOVO) construirPartenonAberto(scene, Y);
   if (MONTANHA_NOVA) { const m = antigo.mesh(); scene.add(m); OCLUSORES.push(m); pecaAntiga(m, true); trocarMontanha(scene); }
 }
 
@@ -150,6 +154,16 @@ function partenon(B, F, Y) {
   B.box(cx + 24.5, Y + .02, cz, 5, .06, 7, 0, 0xcdb98a);       // lajes diante da escada leste: o caminho até a porta
   addOBB(cx, cz, 22, 9.5, 0, 'parthenon');
   ACROPOLE.porta = [cx + 25, cz];
+}
+
+// Partenon aberto (?partenon=novo): o lado de fora está em partenon-exterior.js; aqui ficam o caminho e o ponto da porta.
+function partenonNovo(scene, F, Y) {
+  const L = LOC.parthenon, T = Y + 1.4;
+  construirExteriorPartenon(scene, F, texturas(), Y, () => {   // sem o arquivo das esculturas, os frontões levam as figuras antigas
+    const R = new Batch(); for (const s of [-1, 1]) estatuasFrontao(R, L.x + s * 20.4, T + 10.25, L.z, 17.2, 2.45); scene.add(R.mesh());
+  });
+  const piso = new Batch(); piso.box(L.x + 24.5, Y + .02, L.z, 5, .06, 7, 0, 0xcdb98a); scene.add(piso.mesh());
+  ACROPOLE.porta = [L.x + 25, L.z];
 }
 
 /* ---------- Erecteion em obras (415 a.C.) ---------- */
@@ -302,12 +316,15 @@ function construirInterior(scene) {
   const g = new THREE.Group(); g.visible = false;
   g.position.set(L.x + CX, b.hi + 1.4 - FL + .01, L.z); scene.add(g);
   ACROPOLE.porta = [L.x + 22 + 3, L.z];   // diante da fachada leste, fora do pódio
+  ACROPOLE.guarda = [L.x + GUARDA.x, L.z + GUARDA.z];
   const wallM = new THREE.MeshStandardMaterial({ color: 0x5e5240, roughness: .9, side: THREE.DoubleSide });
   const floorM = new THREE.MeshStandardMaterial({ color: 0x6e6452, roughness: .45, metalness: .1 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: .85, roughness: .28 });
   const ivory = new THREE.MeshStandardMaterial({ color: 0xf1e2c4, roughness: .38 });
   const darkGold = new THREE.MeshStandardMaterial({ color: 0xb5862e, metalness: .8, roughness: .35 });
   const add = (m, x, y, z, par = g) => { m.position.set(x, y, z); par.add(m); return m; };
+  const lamps = [], lampM = new THREE.MeshBasicMaterial({ color: 0xffb040 });
+  if (!PARTENON_NOVO) {
   add(new THREE.Mesh(new THREE.PlaneGeometry(D, W).rotateX(-Math.PI / 2), floorM), 0, FL + .01, 0);
   for (const s of [-1, 1]) {
     add(new THREE.Mesh(new THREE.PlaneGeometry(D, CH), wallM), 0, FL + CH / 2, s * W / 2);
@@ -329,8 +346,9 @@ function construirInterior(scene) {
   add(new THREE.Mesh(new THREE.BoxGeometry(5.2, .06, 4.2), new THREE.MeshStandardMaterial({ color: 0x1c2f3a, metalness: .6, roughness: .08 })), -2.2, FL + .02, 0);
   const borda = new THREE.MeshStandardMaterial({ color: 0x2a2420 });
   for (const z of [2.2, -2.2]) add(new THREE.Mesh(new THREE.BoxGeometry(5.6, .14, .2), borda), -2.2, FL + .07, z);
+  }
   // ----- a estátua (versão simples; troca pela escaneada quando o GLB carrega) -----
-  const st = new THREE.Group(); st.position.set(-6.4, FL, 0); st.rotation.y = Math.PI / 2; g.add(st);   // olha para a porta (leste)
+  const st = new THREE.Group(); st.position.set(PARTENON_NOVO ? ESTATUA_X - CX : -6.4, FL, 0); st.rotation.y = Math.PI / 2; g.add(st);   // olha para a porta (leste)
   const S = (geo, mat, x, y, z, par = st) => add(new THREE.Mesh(geo, mat), x, y, z, par);
   S(new THREE.BoxGeometry(3.4, 1.1, 2.4), new THREE.MeshStandardMaterial({ color: 0x3a3a40, roughness: .5 }), 0, .55, 0);
   S(new THREE.BoxGeometry(3.42, .32, 2.42), gold, 0, .86, 0);
@@ -355,21 +373,30 @@ function construirInterior(scene) {
   S(new THREE.TorusKnotGeometry(.32, .08, 64, 8, 2, 3), new THREE.MeshStandardMaterial({ color: 0x4f6b3a, roughness: .5, metalness: .2 }), -.95, B + .55, .25).scale.y = .6;
   S(new THREE.CylinderGeometry(.04, .04, 6.4, 8), gold, -1.1, B + 3.2, -.35).rotation.z = .1;
   // lamparinas e duas luzes quentes, ligadas só com Nikos lá dentro
-  const lampM = new THREE.MeshBasicMaterial({ color: 0xffb040 }), pe = lam(0x7a5a3a), lamps = [];
-  for (const [x, z] of [[-3.8, 1.6], [-3.8, -1.6], [1, 2.6], [1, -2.6], [5, 2.6], [5, -2.6]]) {
+  const pe = lam(0x7a5a3a);
+  if (!PARTENON_NOVO) for (const [x, z] of [[-3.8, 1.6], [-3.8, -1.6], [1, 2.6], [1, -2.6], [5, 2.6], [5, -2.6]]) {
     add(new THREE.Mesh(new THREE.CylinderGeometry(.12, .08, .9, 8), pe), x, FL + .45, z);
     lamps.push(add(new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 6), lampM), x, FL + 1.0, z));
   }
-  const L1 = new THREE.PointLight(0xffa860, 0, 30, 1.3); L1.position.set(-2, FL + 2.6, 0); g.add(L1);
-  const L2 = new THREE.PointLight(0xffc890, 0, 22, 1.8); L2.position.set(3, FL + 4, 0); g.add(L2);
+  const L1 = new THREE.PointLight(PARTENON_NOVO ? 0xffd2a0 : 0xffa860, 0, 30, 1.3); L1.position.set(PARTENON_NOVO ? -.5 : -2, FL + 2.6, 0); g.add(L1);
+  const L2 = new THREE.PointLight(PARTENON_NOVO ? 0xffe6c8 : 0xffc890, 0, 22, 1.8); L2.position.set(PARTENON_NOVO ? 6 : 3, FL + 4, 0); g.add(L2);
   // o guarda do templo
   const guarda = criarFigura({ tunic: 0x7a2f2f, himation: 0xcfc0a0, beard: true, hair: 0x6a6a64 });
-  guarda.g.position.set(6.6, FL, -3); guarda.g.rotation.y = -Math.PI / 2 - .4; g.add(guarda.g);
+  if (PARTENON_NOVO) { guarda.g.position.set(GUARDA.x - CX, FL, GUARDA.z); guarda.g.rotation.y = Math.PI / 5; }
+  else { guarda.g.position.set(6.6, FL, -3); guarda.g.rotation.y = -Math.PI / 2 - .4; }
+  g.add(guarda.g);
   ACROPOLE.interior = { g, st, L1, L2, lamps, guarda, glb: false, promessa: null, antes: null };
 }
 
 // ponto do interior (coordenadas locais do original) → mundo
 export function pontoInterior(lx, ly, lz) { const I = ACROPOLE.interior; I.g.updateMatrixWorld(true); return I.g.localToWorld(new THREE.Vector3(lx, ly, lz)); }
+
+// posição de câmera e alvo da missão, ajustados ao interior novo (a câmera não entra nas colunas)
+export function quadroInterior(a, b) {
+  if (!PARTENON_NOVO) return [pontoInterior(a[0], a[1], a[2]), pontoInterior(b[0], b[1], b[2])];
+  const dx = ESTATUA_X - CX + 6.4;
+  return [pontoInterior(Math.min(a[0] + (a[0] < 0 ? dx : 0), 8.6), a[1], Math.max(-1.4, Math.min(1.4, a[2]))), pontoInterior(b[0] + dx, b[1], b[2])];
+}
 
 // troca a estátua simples pela escaneada (Atena Varvakeion, Scan-the-World, CC BY-NC-SA 4.0). Só carrega quando a missão chega lá.
 const parteDaAtena = (x, y, z) => {
@@ -392,6 +419,7 @@ export function prepararEstatua(carregar = carregarGLB) {
     const mats = [new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: .85, roughness: .28 }), new THREE.MeshStandardMaterial({ color: 0xd6bf98, roughness: .5 }), new THREE.MeshStandardMaterial({ color: 0x2c2c32, roughness: .5 }), new THREE.MeshStandardMaterial({ color: 0xd8cbb0, roughness: .5 })];
     const sc = 7.6 / 125, real = new THREE.Group(); real.scale.setScalar(sc); real.position.set(-26.36 * sc, 0, 24.9 * sc);
     parts.forEach((a, i) => { if (!a.length) return; const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); bg.computeVertexNormals(); real.add(new THREE.Mesh(bg, mats[i])); });
+    if (PARTENON_NOVO) { const ouro = mats[0]; ouro.envMap = reflexoPromacos(); ouro.envMapIntensity = 1.5; ouro.metalness = .7; ouro.roughness = .34; }
     I.st.children.forEach(c => { c.visible = false; }); I.st.add(real);
   }).catch(e => { I.glb = false; I.promessa = null; console.warn('Atena escaneada não carregou; fica a versão simples.', e && e.message); });
   return minha;
@@ -399,11 +427,12 @@ export function prepararEstatua(carregar = carregarGLB) {
 
 // liga/desliga o interior: a luz do dia baixa e as lamparinas acendem
 export function mostrarInterior(on) {
+  if (PARTENON_NOVO) return;   // no Partenon aberto, luz e visibilidade seguem a posição de Nikos
   const I = ACROPOLE.interior; I.g.visible = on;
   if (on) { I.antes = [luzes.hemi.intensity, luzes.sol.intensity]; luzes.hemi.intensity = .32; luzes.sol.intensity = .08; }
   else if (I.antes) { [luzes.hemi.intensity, luzes.sol.intensity] = I.antes; I.antes = null; I.L1.intensity = I.L2.intensity = 0; }
 }
-export function interiorVisivel() { return !!(ACROPOLE.interior && ACROPOLE.interior.g.visible); }
+export function interiorVisivel() { return PARTENON_NOVO ? dentroDoPartenon() : !!(ACROPOLE.interior && ACROPOLE.interior.g.visible); }
 
 export function atualizarAcropole(dt, t) {
   const R = ACROPOLE.telhado;   // cobertura da passagem dos Propileus: translúcida com Nikos embaixo (mesma técnica dos telhados da Ágora)
@@ -414,6 +443,7 @@ export function atualizarAcropole(dt, t) {
       const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
     }
   }
+  if (PARTENON_NOVO) { atualizarPartenonAberto(dt, t, ACROPOLE.interior, prepararEstatua); return; }
   const I = ACROPOLE.interior; if (!I || !I.g.visible) return;
   const k = 1 + Math.sin(t * 9) * .05 + Math.sin(t * 23) * .03;
   I.L1.intensity = 3.2 * k; I.L2.intensity = 2.2 * k;

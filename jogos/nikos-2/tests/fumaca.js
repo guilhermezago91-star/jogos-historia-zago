@@ -66,6 +66,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
     /\/jogos\/nikos-2\/modelos\/acropole\/propileu\.glb$/, // D-103
+    /\/jogos\/nikos-2\/modelos\/acropole\/partenon-esculturas\.glb$/, // D-105 (só com ?partenon=novo)
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),

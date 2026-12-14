@@ -68,3 +68,10 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 
 - Comparar item por item os interiores da Estoa de Zeus, da Estoa Pintada e da Estoa Sul.
 - Cerimônias de Afrodite Urânia e dos Doze Deuses (cenas novas; sugestão: outra etapa).
+
+## Partenon
+
+| Lugar | Arquivo | Observação | Comparada |
+|---|---|---|---|
+| Partenon: planta | `Planta Arquitetônica do Partenon em Atenas.png` | manda na disposição (paredes, salas, colunas) | 14/12/2026: interior em teste (`?partenon=novo`) |
+| Partenon: cortes | `Partenon_corte_1.jpg`, `Partenon_corte_2.jpg` | aparência de dentro e de fora; NÃO copiar o telhado de barro nem o nome "templo de Atena Polias" | 14/12/2026: interior aprovado; exterior em teste (D-105) |
