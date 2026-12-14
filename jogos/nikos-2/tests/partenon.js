@@ -52,7 +52,8 @@ export async function rodar() {
   // lado de fora: esculturas carregadas e colunas do oeste translúcidas quando Nikos está no pórtico
   for (let i = 0; i < 80 && !N().scene.getObjectByName('Partenon: esculturas'); i++) await sleep(100);
   const esc = N().scene.getObjectByName('Partenon: esculturas');
-  ok('Frontões, métopas e friso esculpidos carregam', esc && esc.children.filter(o => o.isGroup).length === 2 && esc.children.filter(o => o.isInstancedMesh).length > 6, esc && esc.children.length);
+  const comNovas = /esculturas=novas/.test(location.search), onde = esc && (comNovas ? esc.getObjectByName('Partenon: esculturas novas') : esc);   // D-107: as novas ficam num grupo próprio
+  ok('Frontões, métopas e friso esculpidos carregam', onde && onde.children.filter(o => o.isGroup).length === 2 && onde.children.filter(o => o.isInstancedMesh).length > (comNovas ? 20 : 6), onde && onde.children.length);
   const colO = N().scene.getObjectByName('Partenon: colunas do oeste');
   em(-15.6, 0); N().simular(60);
   ok('No pórtico oeste as colunas ficam translúcidas', colO && colO.material.opacity < .3, colO && colO.material.opacity);

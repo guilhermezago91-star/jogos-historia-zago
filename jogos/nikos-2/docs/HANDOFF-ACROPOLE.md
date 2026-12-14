@@ -43,18 +43,13 @@ O interior (fase 1) foi aprovado por ele. Ainda só com `?partenon=novo`; ligar 
 
 O professor parou o trabalho aqui para continuar em outra conversa, com o modelo Opus: **refazer as esculturas**, depois o **Erecteion com as Cariátides**. O resto do lado de fora não foi aprovado nem reprovado. Prompt da nova conversa: `entregas/PROMPT-Esculturas-Erecteion.md` (pasta principal).
 
-## Fase A das esculturas: peça de teste APROVADA; falta o resto (14/12/2026)
+## Fase A das esculturas: feita, aguardando o professor ver (14/12/2026)
 
-- Abrir `jogo.html?partenon=novo&esculturas=novas`. D-106. Fotos: `entregas/partenon-esculturas/` (pasta principal).
-- Feito: Hefesto, Zeus e Atena no frontão leste e uma métopa do centauro (lado sul, perto do canto leste).
-- Escaneamentos de origem (22,5 MB) fora do Git: baixar de novo pelos endereços da `LICENCA-esculturas-antigas.txt` e salvar como `metopa2.glb`, `artemisio.glb` e `jupiter.glb`.
-- No Zenodo, do mesmo autor e licença a conferir em cada ficha: outras métopas sul (III a IX, XXVI, XXIX a XXXI), trechos do friso, Héstia, deusa K, cavalo de Selene. Gigantes, amazonas e Troia ainda não procurados. **Pedir autorização antes de baixar.**
-- A melhorar: rosto do guerreiro da métopa (sem boca definida) e pequena mancha no joelho dele.
-- **Ok dele em 14/12/2026:** terminar o resto das esculturas no mesmo estilo; "não precisa ser perfeito". Depois ele pediu para parar, porque ia para casa.
-- **Onde parou:** nada do resto foi modelado. Plano: pôr esqueleto no Bronze de Artemísio e usar o cavalo com ossos do 0 A.D. (`0ad-assets/.../art/meshes/skeletal/horse.dae`) para variar poses, sem baixar nada novo. `props/statue_aphrodite_small.dae` serve de figura feminina vestida.
-- **Ordem:** dois frontões, métopas dos quatro temas, friso, pôr no jogo, comparar com a prancha, testar.
-- Os arquivos de trabalho ficam em pasta temporária e podem sumir: refazer com o roteiro `partenon-esculturas-antigas.py`.
-- A fase B (Erecteion) só começa depois da A.
+- Abrir `jogo.html?partenon=novo&esculturas=novas`. D-106 (peça aprovada) e D-107 (o resto). Fotos: `entregas/partenon-esculturas/` (pasta principal).
+- Refazer os arquivos: baixar `artemisio.glb` pelo endereço da `LICENCA-partenon-figuras.txt` e rodar `docs/modelagem/partenon-esculturas-completas.py` (modo `previa` gera fotos; `final` gera os GLBs, uns 8 minutos). As malhas do 0 A.D. vêm de `0ad-assets`.
+- Pequenos defeitos conhecidos: calcanhares soltos em algumas figuras, rosto do guerreiro da métopa Sul II sem boca.
+- Falta: crédito no Livro, computador da escola, celular e o ok dele para ligar por padrão.
+- A fase B (Erecteion) só começa depois do ok dele.
 
 ## Próximas fases (não começadas)
 3 Erecteion com Cariátides · 4 Grande Altar e cerimônia (perguntar o tamanho: as pranchas divergem) · 5 chão do planalto · 6 Brauronion, Zeus Polieus, Arréforion e muro norte.

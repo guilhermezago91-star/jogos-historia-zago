@@ -5,10 +5,10 @@
 import { LOC } from './planta.js';
 import { OCLUSORES, addOBB, addCirc, addPisoOBB } from './colisao.js';
 import { Batch } from './geometria.js';
-import { luzes } from '../motor/cena.js';
+import { luzes, camera } from '../motor/cena.js';
 import { P } from '../estado.js';
 import { hash2 } from '../util.js';
-import { desbotarColunasOeste } from './partenon-exterior.js';
+import { desbotarColunasOeste, esconderEsculturas } from './partenon-exterior.js';
 
 // posições em relação ao centro do templo (x = leste, z = sul)
 const X_OPIST = -16.4, X_PORTA_O = -14.2, X_DIVISA = -5.2, X_PORTA_L = 15.3, X_PRONAOS = 17.5;
@@ -226,6 +226,7 @@ export function atualizarPartenonAberto(dt, t, I, carregarEstatua) {
   // no pórtico oeste as colunas ficam entre a câmera e Nikos: desbotam enquanto ele está lá
   const px = P.x - LOC.parthenon.x, pz = P.z - LOC.parthenon.z;
   desbotarColunasOeste(!dentro && px < X_PORTA_O + .2 && px > -22.5 && Math.abs(pz) < 8.5);
+  esconderEsculturas(camera);
   if (k !== alvo) {
     k = Math.abs(alvo - k) < .02 ? alvo : k + (alvo - k) * Math.min(1, dt * 3);
     luzes.hemi.intensity = base[0] + (.5 - base[0]) * k; luzes.sol.intensity = base[1] + (.14 - base[1]) * k;

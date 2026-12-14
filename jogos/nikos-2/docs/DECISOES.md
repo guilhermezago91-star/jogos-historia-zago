@@ -903,3 +903,16 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Sem cor nas roupas:** segue a prancha (figuras claras sobre fundo azul). As originais eram pintadas.
 - **Falta, se ele aprovar:** o resto dos dois frontões, as outras métopas e o friso; crédito no Livro antes de ligar por padrão.
 - **Testes (14/12/2026, 1366 × 768):** `partenon` 30 de 30 (com as duas chaves); `fumaca` 283 de 283 (sem chave). `acropole-teatro` não foi rodado de novo. Não testado: celular, computador da escola e FPS.
+
+## D-107 — Partenon: todas as esculturas refeitas (14/12/2026)
+
+- **Pedido do professor:** aprovou a peça da D-106 e pediu para terminar no mesmo estilo ("não precisa ser perfeito").
+- **Onde:** só com `?partenon=novo&esculturas=novas`. Se algum arquivo falhar, ficam as esculturas da D-105.
+- **Feito:** os dois frontões inteiros; 12 cenas de métopa (3 por lado: gigantes a leste, amazonas a oeste, centauros ao sul, Troia ao norte); 8 trechos de friso (cavaleiros, carros, homens com jarros e lira, bois, moças, entrega do manto, deuses sentados). A procissão sai do oeste pelos dois lados e termina nos deuses, a leste.
+- **Como:** corpo articulado a partir do Bronze de Artemísio e a Atena Varvakeion; cavalos, boi e mulheres vindos do 0 A.D. Nada novo foi baixado.
+- **Licenças separadas:** `partenon-*-figuras.glb` é CC BY-NC-SA 4.0; `partenon-*-cavalos.glb` é CC BY-SA 4.0. Não fundir as malhas dos dois. Textos em `modelos/acropole/LICENCA-partenon-*.txt`.
+- **Peso:** quatro GLBs, de 1,4 a 3,1 MB e até 39 mil triângulos cada (8,4 MB no total, somente com a chave ligada). O lado que a câmera não vê fica desligado, e o friso some a mais de 75 unidades. Triângulos na vista dos frontões: leste 1,06 milhão antes, 0,86 depois; oeste 0,91 antes, 0,69 depois; do chão, no canto, 2,02 antes, 2,06 depois.
+- **Hipotético:** poses e composições são reconstrução didática, não cópia das cenas originais. Cada lado repete 3 métopas; no original as 92 eram diferentes. Gigantes usam saiote para a sala de aula.
+- **Roteiros:** `docs/modelagem/partenon-figuras.py` e `partenon-esculturas-completas.py`.
+- **Falta antes de ligar por padrão:** crédito no Livro, teste em computador da escola e celular.
+- **Testes (1366 × 768):** com as duas chaves, `partenon` 30 de 30 e `acropole-teatro` 40 de 40. Sem chave, só foi conferido que o jogo abre sem erro; o `fumaca` foi interrompido a pedido do professor. Antes de subir, rodar o `fumaca`.
