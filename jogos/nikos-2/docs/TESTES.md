@@ -815,3 +815,9 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Confirmados o modo padrão e a recuperação do prisma, colisor e oclusor ao bloquear o GLB H03_A.
 - Suíte oficial com o 056 ativo: 283/283 testes no Chrome, incluindo construções, controles dos pilotos e do 022, interações e missões. Comparação dos prismas entre os modos confirmou as mesmas etiquetas e quantidades dos 102 colisores de outros blocos.
 - Pendentes avaliação do professor, FPS, dispositivo físico e contrafluxo com NPCs.
+
+## URB-02C — Fachadas do 056 (14/12/2026)
+
+- Chrome/Three.js r128: quatro travessias da viela, ambas as câmeras e ambos os sentidos, percorridas pelo controle de caminhada. 4.420 pontos amostrados na faixa caminhável, nenhum bloqueado. Soleiras da loja e da oficina acessíveis.
+- Q022 no modo padrão: 9/9 verificações, incluindo abertura do modo alternativo em iframe.
+- Suíte oficial de regressão com a URB-02C ativa: 283/283 verificações. A reexecução dirigida do Q022 no modo padrão passou 9/9.

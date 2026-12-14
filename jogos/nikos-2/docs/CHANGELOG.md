@@ -366,3 +366,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Seis casas V2 no quarteirão 056, com uma viela pública de 3 u entre as ruas norte e sul. A implantação é ativada por `?urb056=1`. Com `&inicio=056`, Nikos começa diante da entrada norte para a visita livre.
 - O modo padrão conserva o prisma. No modo experimental ele permanece até que as seis casas estejam carregadas e conferidas. Em caso de falha, o prisma continua com seu colisor e oclusor.
+
+## URB-02C — Fachadas do 056 (14/12/2026)
+
+- Cinco ligações de adobe e pedra entre casas e dois pisos baixos diante da loja e da oficina. Geometrias reaproveitadas dos GLBs de implantação dos pilotos 019 e 065.
+- `?urb056=1` mostra o acabamento. Acrescente `&fachadas056=02b` para comparar com a implantação visualmente aprovada na URB-02B.

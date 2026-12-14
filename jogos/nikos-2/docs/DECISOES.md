@@ -878,3 +878,7 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 O professor autorizou uma prova jogável em worktree próprio. O contorno da Planta C v1.7 continua com 28 × 22 u, e a faixa entre X 41,5 e 44,5 fica reservada à viela. Os centros da URB-02A foram mantidos. Os pivôs são compensados com o envelope de cada GLB V2, à escala original.
 
 P1 e P2 ficam voltadas ao norte, R1 ao sul e a loja C1 à rua leste. M1 e A1 ficam voltadas à viela. Um colisor por casa mantém os vãos cenográficos. A implantação aguarda avaliação visual do professor na opção `?urb056=1`.
+
+## URB-02C — Fachadas do 056 (14/12/2026)
+
+O professor aprovou visualmente a implantação URB-02B no commit `a3d70b2`. Para melhorar a integração, a URB-02C trata três frestas estreitas e o encontro a oeste do lote com ligações localizadas. A loja abre para o piso de pedra no recuo leste e a oficina para o piso de terra junto à viela. Permanecem as seis casas nas posições, dimensões, alturas e orientações aprovadas, com circulação pública na faixa X 41,5 a 44,5. A prévia da URB-02C aguarda avaliação visual.

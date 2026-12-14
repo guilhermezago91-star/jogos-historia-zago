@@ -3,9 +3,11 @@ import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
 import { addOBB, OCLUSORES, removerColisores } from './colisao.js';
 import { texturizarCasa } from './casas-textura.js';
 import { Hg } from './planta.js';
+import { prepararFachadas056 } from './fachadas-056.js';
 
 const PASTA = 'modelos/residencial/casas-v2/';
 const TAG = 'q056';
+const MOSTRAR_FACHADAS = new URLSearchParams(location.search).get('fachadas056') !== '02b';
 const LIMITE = { x0: 29, x1: 57, z0: -28, z1: -6 };
 const VIELA = { x0: 41.5, x1: 44.5 };
 export const INICIO_056 = [43, -30.5, 0];
@@ -21,6 +23,12 @@ const CASAS = [
 ];
 
 export const Q056_ESTADO = { ativo: Q056_EXPERIMENTAL, pronto: false, falhou: false, casas: [] };
+
+function cabeNaQuadra(caixa) {
+  return !caixa.isEmpty() && caixa.min.x >= LIMITE.x0 && caixa.max.x <= LIMITE.x1 &&
+    caixa.min.z >= LIMITE.z0 && caixa.max.z <= LIMITE.z1 &&
+    (caixa.max.x <= VIELA.x0 || caixa.min.x >= VIELA.x1);
+}
 
 function sobrepoe(a, b) {
   return a.min.x < b.max.x && a.max.x > b.min.x && a.min.z < b.max.z && a.max.z > b.min.z;
@@ -39,9 +47,7 @@ async function prepararCasa([id, nome, x, z, graus]) {
   const centro = caixa.getCenter(new THREE.Vector3());
   casa.position.set(x - centro.x, 0, z - centro.z);
   caixa.translate(casa.position);
-  if (caixa.min.x < LIMITE.x0 || caixa.max.x > LIMITE.x1 ||
-      caixa.min.z < LIMITE.z0 || caixa.max.z > LIMITE.z1 ||
-      (caixa.max.x > VIELA.x0 && caixa.min.x < VIELA.x1)) {
+  if (!cabeNaQuadra(caixa)) {
     throw new Error(id + ' invade o perímetro ou a viela');
   }
 
@@ -73,6 +79,10 @@ export async function construirQuarteirao056(scene, antigo) {
   const grupo = new THREE.Group();
   grupo.name = 'quarteirão experimental 056';
   try {
+    const acabamento = MOSTRAR_FACHADAS ? prepararFachadas056().catch(erro => {
+      console.warn('Q056: mantida a implantação aprovada sem as divisas e soleiras.', erro);
+      return null;
+    }) : null;
     const casas = await Promise.all(CASAS.map(prepararCasa));
     casas.forEach(({ id, casa, caixa }, i) => {
       if (casas.slice(0, i).some(outra => sobrepoe(caixa, outra.caixa))) {
@@ -84,6 +94,21 @@ export async function construirQuarteirao056(scene, antigo) {
     for (const { x, z, caixa } of casas) {
       const { x: largura, z: fundo } = caixa.getSize(new THREE.Vector3());
       addOBB(x, z, largura / 2, fundo / 2, 0, TAG);
+    }
+    const fachadas = await acabamento;
+    if (fachadas) {
+      if (fachadas.grupo.children.every(peca => cabeNaQuadra(new THREE.Box3().setFromObject(peca)))) {
+        grupo.add(fachadas.grupo);
+        oclusores.push(...fachadas.oclusores);
+        for (const caixa of fachadas.caixas) {
+          const centro = caixa.getCenter(new THREE.Vector3());
+          const tamanho = caixa.getSize(new THREE.Vector3());
+          addOBB(centro.x, centro.z, tamanho.x / 2, tamanho.z / 2, 0, TAG);
+        }
+        Q056_ESTADO.fachadas = fachadas;
+      } else {
+        console.warn('Q056: mantida a implantação aprovada porque o acabamento toca o limite ou a viela.');
+      }
     }
     scene.add(grupo);
     OCLUSORES.push(...oclusores);
