@@ -8,24 +8,22 @@ Branch `nikos-2-acropole-topografia`, a partir de `11a108f` (nikos-2-paridade). 
 - Adotado no plano que ele aprovou: mapa (Planta C) e altura ficam como estão; só muda a parede de pedra.
 
 ## Onde paramos
-Etapa 2 pronta, **aguardando aprovação visual**. Só aparece com `?montanha=nova`; sem isso, o jogo é o de antes.
-Registrar em DECISOES.md (próximo número livre) só depois do ok.
+Etapa 3 pronta: norte (aprovado em 13/12/2026), leste e sul (**aguardando aprovação visual**). Decisão D-102. Só aparece com `?montanha=nova`.
 
 ## Como funciona
 - `docs/modelagem/relevo-acropole.json`: altura (`Hg`) e chão andável, exportados do jogo, passo 1 u.
-- `docs/modelagem/acropole-montanha.py` (e `.blend`): gera rocha, muralha e posições do mato; exporta `modelos/acropole/montanha-norte.glb` e `mato-norte.json`.
+- `docs/modelagem/acropole-montanha.py` (e `.blend`): gera rocha, muralha e posições do mato; exporta `modelos/acropole/montanha-<lado>.glb` e `mato.json`.
 - `js/mundo/acropole-montanha.js`: carrega o GLB, rebaixa o terreno só debaixo da rocha e esconde a muralha e o memorial antigos. A muralha antiga, invisível, continua segurando a câmera.
 - Chão, inclinação e colisão não mudaram (`Hg`, `addOBB`). Se o GLB falhar, fica o visual antigo.
 
 ## Próximos passos
-1. Leste, sul e oeste, uma face por vez: acrescentar em `FACES` (JS) e generalizar `trecho()` (Python). As emendas lisas nas duas pontas da face norte são provisórias.
-2. Bastião de Nice, base dos Propileus e rampa.
-3. Acabamento e conferência geral.
+1. Oeste: bastião de Nice, base dos Propileus e rampa. As duas pontas da peça atual (perto da rampa) são emendas provisórias.
+2. Acabamento (mais verde no pé, pedra menos lisa de perto) e conferência geral.
 
 ## Pontos de atenção
-- A face norte tem 29 mil triângulos e 2,4 MB. O teto proposto no pacote é 60 mil e 5 MB para a montanha toda: as outras faces precisam de menos triângulos, ou reduzir esta.
-- O sol do jogo vem do sudoeste e a face norte fica à sombra: a claridade está pintada nos vértices (`LUZ`). Nas outras faces, rever essa direção.
-- Tambores em pé, com o lado curvo para fora, é leitura de memória do muro norte real: conferir em fonte antes de fechar. Restos de azul nos tríglifos e as posições das grutas são hipótese/composição.
+- A volta de três lados tem 60.617 triângulos e 4,8 MB: já encosta no teto proposto no pacote (60 mil e 5 MB). Para o oeste caber, reduzir `ALVO_TRI` ou a muralha.
+- O sol do jogo vem do sudoeste; a claridade pintada (`luz(u)`) acompanha cada lado.
+- Tambores em pé no muro norte: fontes confirmam o reaproveitamento, não a posição (D-102).
 
 ## Testes (13/12/2026, Chrome sem janela, 1366 × 768)
 | | Antes da tarefa | Agora, sem a peça | Agora, com `?montanha=nova` |
@@ -37,3 +35,8 @@ As duas falhas com a peça: (1) `montanha-norte.glb` não está na lista de GLBs
 Chão: 3.761 pontos andáveis conferidos, nenhuma rocha acima do pé; maior diferença entre pé e terreno na faixa da colina caiu de 0,79 para 0,58 (a meta de 0,05 não é atingida, e já não era antes).
 Desenho: +6 chamadas e +32 mil triângulos na vista da Ágora (691 → 697; 774 mil → 806 mil). FPS em computador escolar: não medido.
 Rodar uma bateria de cada vez: duas ao mesmo tempo travaram.
+
+### Volta de três lados (13/12/2026)
+Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283. As duas falhas acima foram resolvidas (GLBs autorizados pela D-102; ícone embutido).
+12.340 pontos andáveis: nenhuma rocha acima do pé; maior diferença pé/terreno 0,58 (antes 0,79). Sem furos nas 8 vistas com o terreno pintado de rosa.
+Vista da Ágora: 691 → 701 chamadas, 774 mil → 842 mil triângulos. FPS em computador escolar: não medido.

@@ -846,3 +846,14 @@ Branch `nikos-2-agora-final`, a partir de `nikos-2-paridade`. Pedido do professo
 - **Entrada noroeste** (`hermas.js`, `agora-marcos.js`): 20 hermas (9 na fila antiga e 11 dos dois lados da rua, três delas sobre uma base comum), marcos com a inscrição em L, dois marcos a leste da Tólos e uma bacia de água. A base das três não imita texto: são riscos.
 - **Pritaneu** (`pritaneu.js`): 8 × 9 u (o lote tem 15 × 12, mas a encosta da Acrópole toma o canto sudoeste e a rua passa a nordeste), entrada virada para leste, salão com quatro leitos, pátio com oliveira, fogo de Héstia e depósito. Sem cartão nem conversa novos. **Lugar e forma são hipótese.**
 - **Ainda diferente das pranchas:** sem textura de foto nem pintura; cabeças das hermas, lanças, rolos e móveis simplificados; pessoas paradas; salas menores e mais vazias que nos desenhos.
+
+## D-102 — Montanha da Acrópole modelada no Blender (13/12/2026)
+
+O professor escolheu a montanha inteira no Blender e aprovou o estilo de rocha e muralha da face norte. Em andamento: só aparece com `?montanha=nova`.
+
+- **Feito:** rocha e muralha do norte, leste e sul numa peça contínua (`modelos/acropole/montanha-{norte,leste,sul}.glb`, 60.617 triângulos, 4,8 MB), com 112 plantas que o jogo já tinha. Só o norte tem aprovação visual; leste e sul aguardam.
+- **Falta:** oeste (rampa, Propileus, bastião de Nice) e acabamento.
+- **Não muda:** Planta C v1.6, altura de 24 u, chão onde se pisa, inclinação e colisão.
+- **Teatro:** a rocha recua e sobe atrás da última fila; nenhuma arquibancada mudou.
+- **Hipóteses:** posição e tamanho das grutas; a grande gruta a leste segue a localização do santuário de Aglauro. Tambores em pé no muro norte: as fontes consultadas confirmam o reaproveitamento, não a posição. Contrafortes do sul ficaram de fora: data não confirmada para 415 a.C.
+- `jogo.html` ganhou um ícone de aba embutido, para o navegador não pedir um arquivo que não existe.

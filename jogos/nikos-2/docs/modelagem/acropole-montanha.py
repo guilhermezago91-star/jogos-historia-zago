@@ -4,16 +4,17 @@
 #   u = distância ao longo da muralha; y = altura. Volumes grandes -> fraturas -> detalhe, e só depois a redução de triângulos,
 #   que deixa planos limpos e quinas vivas, em vez de ruído.
 # O chão onde se pisa NÃO sai daqui: continua sendo Hg (planta.js). Aqui só se mexe na faixa em que Nikos não anda.
-# Uso: definir RAIZ (pasta jogos/nikos-2) e executar; FACE escolhe o trecho.
+# A volta inteira sai de uma vez (sem emenda entre os lados) e é dividida em arquivos por lado: norte, leste e sul.
+# O oeste (rampa, Propileus, bastião de Nice) é outra etapa. Uso: definir RAIZ (pasta jogos/nikos-2) e executar.
 import bpy, bmesh, math, json, os
 import numpy as np
 
 RAIZ = globals().get('RAIZ', 'C:/Users/guilh/Documents/GitHub/wt-nikos-acropole/jogos/nikos-2')
-FACE = globals().get('FACE', 'norte')
 CX, CZ, RX, RZ, TOPO = 65., 83., 61., 36., 24.
 K_MURO = .835            # face externa da muralha (o colisor do jogo fica em .81)
 PASSO = .22              # malha de trabalho, antes da redução
-ALVO_TRI = 20000
+ALVO_TRI = 42000
+COMP_N = 107.7          # fim do lado norte, medido ao longo da muralha (trecho aprovado em 13/12/2026)
 REL = json.load(open(RAIZ + '/docs/modelagem/relevo-acropole.json'))
 RAMPA = json.load(open(RAIZ + '/data/planta-c-v1.6.json', encoding='utf-8'))['acropolis_access']['western_ramp_control_points']
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -24,10 +25,10 @@ def curva(k, n=6000):
     f = k / (np.abs(c) ** 3 + np.abs(s) ** 3) ** (1 / 3); return np.stack([CX + RX * c * f, CZ + RZ * s * f], 1)
 def tval(x, z): return (np.abs((x - CX) / RX) ** 3 + np.abs((z - CZ) / RZ) ** 3) ** (1 / 3)
 def trecho():
-    # face norte: de oeste (fora da margem da rampa) para leste (depois da quina nordeste)
-    P = curva(K_MURO); P = P[(P[:, 1] < 68.5)]; P = P[np.argsort(np.arctan2(P[:, 1] - CZ, P[:, 0] - CX))]
+    # da margem norte da rampa, pelo norte, leste e sul, até o bastião de Nice
+    P = curva(K_MURO); P = P[np.argsort(np.arctan2(P[:, 1] - CZ, P[:, 0] - CX))]
     R = np.array([[r[0], r[1]] for r in RAMPA]); d = np.min(np.hypot(P[:, None, 0] - R[:, 0], P[:, None, 1] - R[:, 1]), 1)
-    ok = np.where(d > 12.5)[0]; P = P[ok[0]:]
+    ok = np.where((d > 12.5) & ((P[:, 1] < 70) | (P[:, 0] > 30) | (P[:, 1] > 97.4)))[0]; P = P[ok[0]:ok[-1] + 1]
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; return P, s
 P0, S0 = trecho(); COMP = S0[-1]
 def linha(u):
@@ -61,22 +62,38 @@ def blocos(u, y, lu, ly, amp, incl, k):
             m = d < d1; d2 = np.where(m, d1, np.minimum(d2, d)); val = np.where(m, v, val); d1 = np.where(m, d, d1)
     return val, d2 - d1
 
+# ---------- lados ----------
+def u_de(x, z): return float(S0[np.argmin(np.hypot(P0[:, 0] - x, P0[:, 1] - z))])
+U_L0, U_L1 = u_de(113.5, 66), u_de(113.5, 100)            # lado leste
+U_S0, U_S1 = u_de(106, 108), COMP                        # lado sul
+leste = lambda u: ss(U_L0 - 9, U_L0 + 6, u) * (1 - ss(U_L1 - 4, U_L1 + 8, u))
+sul = lambda u: ss(U_S0 - 8, U_S0 + 8, u)
+TEATRO = (85., 124.5, 10.3)                               # centro da orquestra e raio da arquibancada (teatro.js): a rocha para atrás dela
+def largura_teatro(u):
+    x, z, nx, nz = linha(u); w = np.full(x.shape, 99.)
+    for q in np.arange(12, 0, -.05): w = np.where(np.hypot(x + nx * q - TEATRO[0], z + nz * q - TEATRO[1]) < TEATRO[2] + .35, q, w)
+    return w
+
 # ---------- muralha: topo e pé ----------
-TRECHOS = [(0, 1.26), (.09, 2.12), (.2, 1.26), (.33, 2.98), (.42, 2.12), (.58, 2.98), (.7, 1.26), (.82, 2.12), (.93, 1.26)]   # altura acima do topo, por lance (grade de fiadas de 0,86)
+# (começo do lance, altura acima do topo), na grade de fiadas de 0,86. O sul (muro de Cimão) é mais alto embaixo e mais regular em cima.
+TRECHOS = [(f * COMP_N, h) for f, h in ((0, 1.26), (.09, 2.12), (.2, 1.26), (.33, 2.98), (.42, 2.12), (.58, 2.98), (.7, 1.26), (.82, 2.12), (.93, 1.26))]
+TRECHOS += [(U_L0 + 9, 2.12), (U_L0 + 24, 2.98), (U_L1 + 2, 2.12), (U_S0 + 14, 1.26), (U_S0 + 62, 2.12), (COMP - 14, 1.26)]
 def topo_muro(u):
     r = np.zeros_like(u) + TRECHOS[0][1]
-    for f, h in TRECHOS: r = np.where(u >= f * COMP, h, r)
+    for f, h in TRECHOS: r = np.where(u >= f, h, r)
     return TOPO + r
-def pe_muro(u): return 19.3 + 2.9 * (suave(u / 15, u * 0, 5) - .5) * 2 + 1.1 * (suave(u / 4.5, u * 0, 6) - .5) * 2
+def pe_muro(u):                                             # no leste a rocha sobe e desce em corcovas; no sul o muro desce mais
+    return -3.1 * sul(u) + leste(u) * 2.2 * np.sin((u - U_L0) / 5.6) + 19.3 + 2.9 * (suave(u / 15, u * 0, 5) - .5) * 2 + 1.1 * (suave(u / 4.5, u * 0, 6) - .5) * 2
 
-GRUTAS = [(21.5, 6.6, 3.1, 2.9), (31.5, 8.6, .8, 4.2), (76., 7.6, 1.5, 3.4)]   # (u, y da base, meia largura, altura): encosta noroeste (Pã, Apolo) e uma a nordeste
+GRUTAS = [(21.5, 6.6, 3.1, 2.9), (31.5, 8.6, .8, 4.2), (76., 7.6, 1.5, 3.4), (U_L0 + 13, 5.6, 4.6, 4.4), (U_S0 + 70, 7.4, 1.6, 2.2)]   # (u, y da base, meia largura, altura): encosta noroeste (Pã, Apolo), nordeste, a grande gruta de Aglauro a leste e uma fenda a sudoeste
 
 def relevo(u, y):
     W = largura(u[0]); W = np.broadcast_to(W, u.shape); yt = pe_muro(u) + .9
     # 1) volumes grandes: esporões e recuos do paredão, encosta de terra embaixo
     g = suave(u / 17, u * 0, 11); g2 = suave(u / 7.5, u * 0 + y / 30, 12)
-    Oc = .5 + 2.5 * g ** 1.3 + 1.1 * (g2 - .4)
-    Th = 4.4 + 4.2 * suave(u / 13 + 3, u * 0, 13) + 1.6 * (suave(u / 5, u * 0, 14) - .5)
+    LE, SU = leste(u), sul(u)
+    Oc = .5 + 2.5 * g ** 1.3 + 1.1 * (g2 - .4) + LE * (1.8 + 1.6 * np.sin((u - U_L0) / 5.6 + .6)) + SU * .5
+    Th = 4.4 + 4.2 * suave(u / 13 + 3, u * 0, 13) + 1.6 * (suave(u / 5, u * 0, 14) - .5) - 1.6 * LE + 1.2 * SU
     uw = u + 1.3 * (suave(u / 4, y / 4, 15) - .5) + .18 * y; yw = y + 1.2 * (suave(u / 5, y / 4, 16) - .5)
     pare = Oc + .10 * (yt - y)
     # 2) fraturas
@@ -99,11 +116,13 @@ def relevo(u, y):
         r = np.hypot((u - gu + .9 * (suave(u / 1.6, y / 1.3, 80) - .5) + .25 * (y - gy)) / gl, np.where(y > gy, (y - gy + .8 * (suave(u / 1.2, y / 2, 81) - .5)) / gh, (y - gy) / .35)); lab = np.exp(-((r - 1.35) / .3) ** 2); gr = np.maximum(gr, 1 - ss(.62, 1.02, r)); off = off + .1 * lab
     off = off * (1 - gr) + np.minimum(off, .15) * gr
     # limites: nunca além do pé da colina (onde Nikos anda) nem para dentro da muralha
+    wt = np.broadcast_to(largura_teatro(u[0]), u.shape); folga = wt + 1.3 * ss(3.4, 5.5, y)      # atrás do teatro a rocha é quase um corte a prumo
+    W2 = np.minimum(W + 90 * (wt < 90) * ss(3.4, 4.2, y), folga); W = np.where(wt < 90, W2, W)
+    ap = np.clip(W / 4.6, .12, 1); off = np.where(u > COMP_N, off * ap, off)
     lim = W - .02 * y; off = np.clip(np.minimum(off, lim), .05, None)
     # 4) emenda com a encosta antiga nas duas pontas (peça de teste)
     mist = np.minimum(ss(0, 9, u), ss(0, 9, COMP - u))
-    if FACE:
-        alvo = np.minimum(afast_antigo(u, y), lim); off = np.where(mist < 1, np.maximum(alvo + .28 - .9 * (1 - ss(0, .12, mist)), 0) * (1 - mist) + off * mist, off)
+    alvo = np.minimum(afast_antigo(u, y), lim); off = np.where(mist < 1, np.maximum(alvo + .28 - .9 * (1 - ss(0, .12, mist)), 0) * (1 - mist) + off * mist, off)
     terra = (1 - m) * (1 - afl) * (1 - np.clip(ped * 2, 0, 1)); return off, dict(m=m, terra=terra, fenda=np.clip(fenda, 0, 1), gruta=gr, a=a1 + a2, y=y, yt=yt, Th=Th)
 
 def afast_antigo(u, y):                                      # afastamento da encosta antiga (Hg do jogo) na mesma altura
@@ -124,7 +143,11 @@ def borrao(a, n):
             a = (np.take(c, range(2 * n + 1, c.shape[ax]), ax) - np.take(c, range(0, c.shape[ax] - 2 * n - 1), ax)) / (2 * n + 1)
     return a
 
-LUZ = np.array([.50, .58, -.64]); LUZ = LUZ / np.linalg.norm(LUZ)   # claridade pintada: a face norte fica à sombra do sol do jogo e sem isto perde o volume
+SOL = np.array([-.843, .537])                                # direção do sol do jogo no plano (cena.js: -220, 320, 140)
+def luz(u):
+    """Claridade pintada: só o sul e o oeste recebem o sol do jogo. Nos outros lados, sem isto a rocha perde o volume."""
+    x, z, nx, nz = linha(u); L = np.stack([-nz * .5 + nx * .64, np.full(len(u), .58), nx * .5 + nz * .64], 1)
+    return L / np.linalg.norm(L, axis=1)[:, None], np.clip(nx * SOL[0] + nz * SOL[1], 0, 1)[:, None]
 def pintar(u, y, n, M, oc):
     """Cor por face: calcário cinza, ocre nas manchas, escuro nas fendas, terra e capim seco na encosta."""
     c = lambda *v: np.array(v)[None, :]
@@ -134,7 +157,7 @@ def pintar(u, y, n, M, oc):
     esc = ss(.62, .85, suave(u / .9, y / 9, 63))[:, None]; r = r * (1 - .22 * esc)            # escorridos de água
     t = terra + (capim - terra) * (.75 * ss(.3, .8, .7 * suave(u / 4.2, y / 2.6, 64) + .3 * suave(u / .7, y / .7, 65)))[:, None]
     plano = ss(.62, .85, n[:, 1])[:, None]; mt = np.clip(M['terra'][:, None] * 1.1 + plano * .55 * (1 - M['terra'][:, None]), 0, 1); r = r + (t - r) * mt
-    d = np.clip(n @ LUZ, -.4, 1)[:, None]; r = r * (.80 + .40 * d) * np.clip(1 + .50 * oc[:, None], .50, 1.14)
+    L, sol = luz(u); d = np.clip((n * L).sum(1), -.4, 1)[:, None]; r = r * (.80 - .10 * sol + (.40 - .22 * sol) * d) * np.clip(1 + .50 * oc[:, None], .50, 1.14)
     r = r + (escuro * .55 - r) * np.clip(M['fenda'][:, None] * .45, 0, 1); r = r + (c(.13, .11, .11) - r) * ss(.35, .9, M['gruta'])[:, None] * .93
     return np.clip(r, 0.04, 1)
 
@@ -174,25 +197,35 @@ def rocha():
     Mf = {k: v[jv, iu] for k, v in M.items()}; C = pintar(cu[:, 0], cu[:, 1], N, Mf, oc[jv, iu])
     cc, nn = unir_planos(fv, N, C, len(co)); nn = np.stack([nn[:, 0], -nn[:, 2], nn[:, 1]], 1)
     semear(us, Y, off, M)
-    return malha('Rocha_' + FACE, co.tolist(), fv.tolist(), C, cc, nn)
+    return dividir('Rocha', co, fv.tolist(), cu[:, 0], C, cc.reshape(-1, 3, 3), nn.reshape(-1, 3, 3))
+
+LADOS = (('norte', -1, COMP_N), ('leste', COMP_N, U_S0 - 2), ('sul', U_S0 - 2, 1e9))
+def dividir(nome, V, F, uf, C, cc=None, nn=None):
+    r = []
+    for lado, a, b in LADOS:
+        k = [i for i in range(len(F)) if a <= uf[i] < b]; novo = {}; FF = []
+        for i in k: FF.append([novo.setdefault(v, len(novo)) for v in F[i]])
+        VV = [tuple(V[v]) for v in novo]
+        o = malha(nome + '_' + lado, VV, FF, np.array(C)[k], None if cc is None else cc[k].reshape(-1, 3), None if nn is None else nn[k].reshape(-1, 3)); r.append(o)
+    return r
 
 def semear(us, Y, off, M):
     """Mato nas fendas e na encosta: só posições; o jogo usa as plantas que já tem (modelos/0ad)."""
     rng = np.random.default_rng(11); L = []; nv = Y.shape[0]; LG = largura(us)
-    for passo_ in range(9000):
-        so_arvore = passo_ < 3000
+    for passo_ in range(26000):
+        so_arvore = passo_ < 9000
         i = rng.integers(40, len(us) - 40); j = rng.integers(3, nv - 4); y = Y[j, i]; t = M['terra'][j, i]; W = LG[i]
         plano = off[j - 2, i] - off[j + 2, i]                                   # quanto a pedra avança embaixo: degrau onde cabe planta
         encosta = t > .6 and 1.0 < y < 8; fresta = y > 7 and plano > .75 and M['gruta'][j, i] < .05
         if not (encosta or fresta) or off[j, i] > W - .7: continue
         x, z, nx, nz = [float(q[0]) for q in linha(us[i:i + 1])]; o = float(off[j, i]); p = (x + nx * (o - .12), z + nz * (o - .12))
-        if so_arvore and (not encosta or fresta or y > 5 or sum(q[5] != 'arbusto' for q in L) >= 9): continue
+        if so_arvore and (not encosta or fresta or y > 5 or sum(q[5] != 'arbusto' for q in L) >= 20): continue
         tipo = ('oliveira' if rng.random() < .6 else 'cipreste') if so_arvore else 'arbusto'
         dist = {'arbusto': 2.6, 'oliveira': 6.5, 'cipreste': 7}[tipo]
         if any(math.hypot(p[0] - q[0], p[1] - q[2], y - q[1]) < max(dist, 2.6 if q[5] == 'arbusto' else 5) for q in L): continue
         L.append([round(p[0], 2), round(y - .15, 2), round(p[1], 2), round(float(rng.uniform(.55, .95) if fresta else rng.uniform(.8, 1.25)), 2), round(float(rng.uniform(0, 6.28)), 2), tipo])
-        if len(L) >= 46: break
-    os.makedirs(RAIZ + '/modelos/acropole', exist_ok=True); json.dump(L, open(RAIZ + '/modelos/acropole/mato-' + FACE + '.json', 'w')); print('plantas', len(L), [sum(q[5] == k for q in L) for k in ('arbusto', 'oliveira', 'cipreste')])
+        if len(L) >= 112: break
+    os.makedirs(RAIZ + '/modelos/acropole', exist_ok=True); json.dump(L, open(RAIZ + '/modelos/acropole/mato.json', 'w')); print('plantas', len(L), [sum(q[5] == k for q in L) for k in ('arbusto', 'oliveira', 'cipreste')])
 
 # ---------- muralha de blocos ----------
 def bloco(V, F, C, u0, u1, y0, y1, o, cor, chanfro=.06, dentro=False):
@@ -208,15 +241,15 @@ def bloco(V, F, C, u0, u1, y0, y1, o, cor, chanfro=.06, dentro=False):
 DOR = (64., 88.)   # x do trecho com os tambores (junto do Erecteion); a oeste, x 36 a 52, o entablamento
 def muralha():
     V, F, C = [], [], []; rng = np.random.default_rng(7); E = 1.75; ALT = .86
-    pedra = np.array([1.0, .88, .66]); cinza = np.array([.94, .89, .78]); esc = [max(0, f * COMP) for f, _ in TRECHOS] + [COMP]
-    ua = np.linspace(0, COMP, 800); xa = linha(ua)[0]; x2u = lambda x: float(np.interp(x, xa, ua)); ud0, ud1 = x2u(DOR[0]), x2u(DOR[1]); ue0, ue1 = x2u(36), x2u(54)
+    pedra = np.array([1.0, .88, .66]); cinza = np.array([.94, .89, .78]); esc = [f for f, _ in TRECHOS] + [COMP]
+    ua = np.linspace(0, COMP_N, 800); xa = linha(ua)[0]; x2u = lambda x: float(np.interp(x, xa, ua)); ud0, ud1 = x2u(DOR[0]), x2u(DOR[1]); ue0, ue1 = x2u(36), x2u(54)
     yd0, yd1 = 22.68, 24.40; ye0, ye1 = 22.68, 24.40
     for li, (f, h) in enumerate(TRECHOS):
-        a, bb = esc[li], esc[li + 1]; top = TOPO + h; recuo = [0, .16, .04, .22, .08, .18, .0, .2, .06][li]; n = int(math.ceil((top - 14.5) / ALT)); fi = 0
+        a, bb = esc[li], esc[li + 1]; top = TOPO + h; recuo = [0, .16, .04, .22, .08, .18, .0, .2, .06][li % 9]; LB = 1.35 if a < COMP_N else 1.9; n = int(math.ceil((top - 10) / ALT)); fi = 0
         for c in range(n):
             y1 = top - c * ALT; y0 = y1 - ALT; u = a - (rng.random() * .9 if c % 2 else 0); fi += 1
             while u < bb:
-                L = rng.uniform(1.35, 2.5); v = u + L; v = bb if bb - v < .8 else v; u0, u1 = max(u, a), min(v, bb); u = v
+                L = rng.uniform(LB, LB + 1.15); v = u + L; v = bb if bb - v < .8 else v; u0, u1 = max(u, a), min(v, bb); u = v
                 if u1 - u0 < .1: continue
                 um = (u0 + u1) / 2
                 if y1 < float(pe_muro(np.array([um]))[0]) - 1.2: continue
@@ -227,7 +260,7 @@ def muralha():
                     else: continue
                 oo = -recuo + rng.uniform(-.04, .04)
                 t = rng.random(); cor = (pedra * (1 - t) + cinza * t) * rng.uniform(.84, 1.06); alt = (y0 - 17) / 9; cor = cor * (.86 + .16 * np.clip(alt, 0, 1))
-                man = float(suave(np.array([um / 3.]), np.array([y0 / 2.2]), 70)[0]); cor = cor * (.84 + .24 * man)
+                man = float(suave(np.array([um / 3.]), np.array([y0 / 2.2]), 70)[0]); cor = cor * (.84 + .24 * man) * (1 - .20 * float(luz(np.array([um]))[1][0, 0]))
                 bloco(V, F, C, u0, u1, y0, y1, oo, cor, .07)
         # topo e face de dentro do lance (Nikos vê do alto)
         k = max(1, int((bb - a) / 2.2)); g = np.linspace(a, bb, k + 1); x, z, nx, nz = linha(g); t2 = top - .02
@@ -244,14 +277,14 @@ def muralha():
                 if u1 - u0 > .1: bloco(V, F, C, u0, u1, y0, y0 + .86, -E - .05, np.array([.80, .73, .58]) * rng.uniform(.9, 1.06), .05, True)
             y0 += .86
         for uu, s in ((a, 1), (bb, -1)):                         # degraus entre os lances: tampa lateral
-            x, z, nx, nz = linha(np.array([uu])); b = len(V)
-            for (o, y) in ((.02, 14.5), (-E, 14.5), (-E, t2), (.02, t2)): V.append((x[0] + nx[0] * o, -(z[0] + nz[0] * o), y))
+            x, z, nx, nz = linha(np.array([uu])); b = len(V); pb_ = float(pe_muro(np.array([uu]))[0]) - 1.2
+            for (o, y) in ((.02, pb_), (-E, pb_), (-E, t2), (.02, t2)): V.append((x[0] + nx[0] * o, -(z[0] + nz[0] * o), y))
             F.append((b, b + 1, b + 2, b + 3) if s < 0 else (b + 3, b + 2, b + 1, b)); C.append(np.array([.60, .52, .39]))
     g = np.arange(0, COMP + 1, 1.5); x, z, nx, nz = linha(np.minimum(g, COMP))                # fundo escuro atrás das juntas
     for i in range(len(g) - 1):
         b = len(V); yt_ = min(float(topo_muro(np.array([g[i] + .01]))[0]), float(topo_muro(np.array([min(g[i + 1], COMP) - .01]))[0])) - .1
         for j in (i, i + 1):
-            for y in (14.5, yt_): V.append((x[j] - nx[j] * .36, -(z[j] - nz[j] * .36), y))
+            for y in (float(pe_muro(np.array([min(g[j], COMP)]))[0]) - 1.4, yt_): V.append((x[j] - nx[j] * .36, -(z[j] - nz[j] * .36), y))
         F.append((b + 2, b, b + 1, b + 3)); C.append(np.array([.50, .43, .32]))
     for p, q in ((ud0, ud1), (ue0, ue1)):                                                    # piso do nicho, sob os tambores e o entablamento
         g = np.linspace(p, q, 16); x, z, nx, nz = linha(g)
@@ -281,22 +314,27 @@ def muralha():
                 else: bloco(V, F, C, u, v, 23.35, 24.4, -.1, np.array([1., .96, .86]), .04)
                 bloco(V, F, C, u, v, 22.68, 23.35, .04, np.array([.98, .93, .82]), .04)
             u = v
-    Cq = np.array(C); ob = malha('Muralha_' + FACE, V, F, Cq); return ob
+    Q = np.array([[sum(V[v][0] for v in f) / len(f), -sum(V[v][1] for v in f) / len(f)] for f in F]); uf = np.empty(len(F))
+    for i in range(0, len(F), 2000): q = Q[i:i + 2000]; uf[i:i + 2000] = S0[np.argmin(np.hypot(q[:, None, 0] - P0[:, 0], q[:, None, 1] - P0[:, 1]), 1)]
+    return dividir('Muralha', V, F, uf, C)
 
 # ---------- cena própria ----------
 NOME = 'Acropole_Montanha'
 cena = bpy.data.scenes.get(NOME) or bpy.data.scenes.new(NOME); bpy.context.window.scene = cena
-COL = bpy.data.collections.get('Acropole_' + FACE)
-if COL is None: COL = bpy.data.collections.new('Acropole_' + FACE); cena.collection.children.link(COL)
-for o in list(COL.objects): me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
+COL = bpy.data.collections.get('Acropole_volta')
+if COL is None: COL = bpy.data.collections.new('Acropole_volta'); cena.collection.children.link(COL)
+for c in cena.collection.children:
+    for o in list(c.objects): me = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(me)
 MAT = bpy.data.materials.get('Pedra_Acropole') or bpy.data.materials.new('Pedra_Acropole'); MAT.use_nodes = True; nt = MAT.node_tree; nt.nodes.clear()
 o_ = nt.nodes.new('ShaderNodeOutputMaterial'); p_ = nt.nodes.new('ShaderNodeBsdfPrincipled'); v_ = nt.nodes.new('ShaderNodeVertexColor'); v_.layer_name = 'Color'
 nt.links.new(v_.outputs['Color'], p_.inputs['Base Color']); nt.links.new(p_.outputs[0], o_.inputs[0]); p_.inputs['Roughness'].default_value = 1; MAT.use_backface_culling = True
-r = rocha(); w = muralha()
-for o in (r, w): o.data.calc_loop_triangles(); print(o.name, 'triangulos', len(o.data.loop_triangles), 'tamanho', [round(v, 1) for v in o.dimensions])
+pecas = rocha() + muralha(); tot = 0
 dest = RAIZ + '/modelos/acropole'; os.makedirs(dest, exist_ok=True)
-bpy.ops.object.select_all(action='DESELECT')
-for o in (r, w): o.select_set(True)
-bpy.context.view_layer.objects.active = r
-bpy.ops.export_scene.gltf(filepath=dest + '/montanha-' + FACE + '.glb', export_format='GLB', use_selection=True, use_active_scene=True, export_yup=True, export_texcoords=False, export_normals=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False)
-print('GLB', os.path.getsize(dest + '/montanha-' + FACE + '.glb') // 1024, 'KB', 'comprimento', round(COMP, 1))
+for lado, _, _ in LADOS:
+    bpy.ops.object.select_all(action='DESELECT'); n = 0
+    for o in pecas:
+        if o.name.split('.')[0].endswith('_' + lado): o.select_set(True); o.data.calc_loop_triangles(); n += len(o.data.loop_triangles); bpy.context.view_layer.objects.active = o
+    arq = dest + '/montanha-' + lado + '.glb'; tot += n
+    bpy.ops.export_scene.gltf(filepath=arq, export_format='GLB', use_selection=True, use_active_scene=True, export_yup=True, export_texcoords=False, export_normals=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False)
+    print(lado, 'triangulos', n, os.path.getsize(arq) // 1024, 'KB')
+print('total', tot, 'comprimento', round(COMP, 1), 'leste', round(U_L0), round(U_L1), 'sul', round(U_S0)); print('angulos', [round(math.degrees(math.atan2(q[1] - CZ, q[0] - CX)), 1) for q in (P0[0], P0[-1])], P0[-1])

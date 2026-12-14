@@ -1,18 +1,19 @@
-// Montanha da Acrópole modelada no Blender (docs/modelagem/acropole-montanha.py → modelos/acropole/montanha-<face>.glb).
+// Montanha da Acrópole modelada no Blender (docs/modelagem/acropole-montanha.py → modelos/acropole/montanha-<lado>.glb).
 // Aqui só se troca o que se VÊ: o chão onde se pisa, a inclinação e a colisão continuam em planta.js e acropole.js.
 // Se o GLB falhar, a encosta e a muralha antigas ficam no lugar.
 import { D as PLANTA, Hg, slopeAt } from './planta.js';
 import { MOV } from '../config.js';
 import { carregarGLBLocal } from '../motor/assets.js';
 import { plantar } from './flora-corredor.js';
+import { TEATRO } from './teatro.js';
 
-// trecho coberto por cada arquivo: ângulo em volta do centro da colina (atan2(z, x), em graus; norte = -90)
-const FACES = { norte: [-162.7, -16.5] };
+// trecho coberto: ângulo em volta do centro da colina (atan2(z, x), em graus; norte = -90, leste = 0, sul = 90). Fica de fora o oeste: rampa, Propileus e bastião de Nice.
+const LADOS = ['norte', 'leste', 'sul'], VOLTA = [-162.7, 163.6];
 const antigas = [];
 let colina = null, trocada = false;
 const C = () => colina || (colina = PLANTA.terrain_hills.find(h => h.id === 'acropole'));
 const angulo = (x, z) => Math.atan2(z - C().z, x - C().x) * 180 / Math.PI;
-export const naFace = (x, z, folga = 0) => Object.values(FACES).some(([a, b]) => { const g = angulo(x, z); return g > a + folga && g < b - folga; });
+export const naFace = (x, z, folga = 0) => { const g = angulo(x, z); return g > VOLTA[0] + folga && g < VOLTA[1] - folga; };
 
 // peça que a montanha nova substitui. oclusor: some da tela, mas continua segurando a câmera (bem mais leve que a malha nova)
 export function pecaAntiga(mesh, oclusor = false) { antigas.push({ mesh, oclusor }); if (trocada) esconder({ mesh, oclusor }); }
@@ -29,9 +30,11 @@ function abaixarTerreno(scene) {
     if (dx >= 1 || dz >= 1) continue;
     const k = Math.cbrt(dx ** 3 + dz ** 3);
     if (!naFace(x, z, 3) || (k > .9 && pertoDePisar(x, z))) continue;   // onde Nikos pisa, nada muda
+    // atrás das arquibancadas o chão vira um terraço logo acima da última fila (2,7 u), e a rocha sobe a partir dele
+    const teatro = TEATRO.ok && Math.hypot(x - TEATRO.cx, z - TEATRO.oz) < TEATRO.R + 2.5, fundo = teatro ? 2.9 : -.8;
     const puxar = (alvo, y) => { const e = alvo / k; p.setXYZ(i, h.x + (x - h.x) * e, y, h.z + (z - h.z) * e); };
-    if (k > .9) p.setY(i, Math.min(p.getY(i), 0));        // a rua continua plana por baixo do pé da rocha: sem fresta
-    else if (k > .83 && k <= .9) puxar(.815, -.8);        // a queda do topo até o chão fica em pé, escondida atrás da muralha e da rocha
+    if (k > .9) p.setY(i, Math.min(p.getY(i), teatro ? fundo : 0));        // a rua continua plana por baixo do pé da rocha: sem fresta
+    else if (k > .83 && k <= .9) puxar(.815, fundo);        // a queda do topo até o chão fica em pé, escondida atrás da muralha e da rocha
     else if (k > .8 && k <= .83) puxar(.8, h.height);
   }
   p.needsUpdate = true;
@@ -40,14 +43,14 @@ function abaixarTerreno(scene) {
 // mato nas fendas e na encosta: posições do roteiro do Blender, plantas que o jogo já usa (0 A.D., CC BY-SA 3.0): [arquivo, altura, clareado]
 const PLANTAS = { arbusto: ['flora-bushes-medit-scrub-01', 1.3, 0x5f7a3f], oliveira: ['flora-trees-olive', 3.2, 0x3c4a2a], cipreste: ['flora-trees-mediterranean-cypress', 4.4, 0x4a6a38] };
 function plantarMato(scene) {
-  Object.keys(FACES).forEach(f => fetch('modelos/acropole/mato-' + f + '.json').then(r => r.json()).then(lista => Object.entries(PLANTAS).forEach(([tipo, [arq, alt, claro]]) => {
+  fetch('modelos/acropole/mato.json').then(r => r.json()).then(lista => Object.entries(PLANTAS).forEach(([tipo, [arq, alt, claro]]) => {
     const pts = lista.filter(p => p[5] === tipo).map(([x, y, z, s, giro]) => [x, z, s, giro, y]);
     if (pts.length) carregarGLBLocal('modelos/0ad/' + arq + '.glb').then(gl => plantar(scene, gl, pts, alt, claro));
-  })).catch(e => console.warn('Mato da Acrópole não carregado:', f, e && e.message)));
+  })).catch(e => console.warn('Mato da Acrópole não carregado:', e && e.message));
 }
 
 export function trocarMontanha(scene) {
-  return Promise.all(Object.keys(FACES).map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))).then(glbs => {
+  return Promise.all(LADOS.map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))).then(glbs => {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1) });   // cor e sombra das fendas já vêm pintadas nos vértices
     const grupo = new THREE.Group(); grupo.name = 'Montanha da Acrópole';
     glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); grupo.add(o); });
