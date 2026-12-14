@@ -821,3 +821,10 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Chrome/Three.js r128: quatro travessias da viela, ambas as câmeras e ambos os sentidos, percorridas pelo controle de caminhada. 4.420 pontos amostrados na faixa caminhável, nenhum bloqueado. Soleiras da loja e da oficina acessíveis.
 - Q022 no modo padrão: 9/9 verificações, incluindo abertura do modo alternativo em iframe.
 - Suíte oficial de regressão com a URB-02C ativa: 283/283 verificações. A reexecução dirigida do Q022 no modo padrão passou 9/9.
+
+## URB-02DE — Comércio e circulação no 056 (14/12/2026)
+
+- Oito travessias da viela pelo controle do jogo, em caminhada e corrida, nos dois sentidos e nas duas câmeras. Giros nas bocas, acesso e saída da loja e oficina, chegada e percurso diante do banco, colisões de recintos privados e mobiliário.
+- 4.420 amostras da faixa caminhável livres. Dois cruzamentos com pedestres temporários por câmera, sem contato, e conferência de remoção.
+- Chrome/SwiftShader, quatro câmeras fixas alternando os objetos na mesma cena: acréscimo de 4 a 6 chamadas e de 4.614 a 4.728 triângulos. Os tempos de software variaram conforme a vista e não são uma medição de FPS em hardware físico.
+- Suíte oficial do Níkos 2.0 com a URB-02DE ativa: 283/283 verificações, incluindo construções, missões e Q022.

@@ -882,3 +882,7 @@ P1 e P2 ficam voltadas ao norte, R1 ao sul e a loja C1 à rua leste. M1 e A1 fic
 ## URB-02C — Fachadas do 056 (14/12/2026)
 
 O professor aprovou visualmente a implantação URB-02B no commit `a3d70b2`. Para melhorar a integração, a URB-02C trata três frestas estreitas e o encontro a oeste do lote com ligações localizadas. A loja abre para o piso de pedra no recuo leste e a oficina para o piso de terra junto à viela. Permanecem as seis casas nas posições, dimensões, alturas e orientações aprovadas, com circulação pública na faixa X 41,5 a 44,5. A prévia da URB-02C aguarda avaliação visual.
+
+## URB-02DE — Comércio e circulação no 056 (14/12/2026)
+
+O professor aprovou visualmente as fachadas da URB-02C no commit `aaa8880` e autorizou executar as duas etapas em conjunto. A loja fica voltada para leste, com atendimento na sala de frente. A oficina de acabamento de cerâmica aproveita a sala voltada à viela, com a soleira disponível para circulação. No recuo de 2,5 × 4 u optou-se por um banco que deixa passagem livre. Vale o perímetro e as casas da Planta C já aprovados. Os pedestres usados no ensaio são temporários e removidos ao final da sessão de teste. A prévia aguarda avaliação do professor.

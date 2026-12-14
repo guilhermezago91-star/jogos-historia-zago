@@ -1,13 +1,16 @@
 import { Q056_EXPERIMENTAL } from '../config.js';
 import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
-import { addOBB, OCLUSORES, removerColisores } from './colisao.js';
+import { addOBB, addPiso, OCLUSORES, removerColisores } from './colisao.js';
 import { texturizarCasa } from './casas-textura.js';
 import { Hg } from './planta.js';
 import { prepararFachadas056 } from './fachadas-056.js';
+import { prepararUsos056 } from './usos-056.js';
 
 const PASTA = 'modelos/residencial/casas-v2/';
 const TAG = 'q056';
-const MOSTRAR_FACHADAS = new URLSearchParams(location.search).get('fachadas056') !== '02b';
+const OPCOES = new URLSearchParams(location.search);
+const MOSTRAR_FACHADAS = OPCOES.get('fachadas056') !== '02b';
+const MOSTRAR_USOS = MOSTRAR_FACHADAS && OPCOES.get('uso056') !== '02c';
 const LIMITE = { x0: 29, x1: 57, z0: -28, z1: -6 };
 const VIELA = { x0: 41.5, x1: 44.5 };
 export const INICIO_056 = [43, -30.5, 0];
@@ -73,6 +76,26 @@ async function prepararCasa([id, nome, x, z, graus]) {
   return { id, nome, casa, caixa, oclusores, graus, x, z, baixa, alta };
 }
 
+function caixaColisao(x0, x1, z0, z1) {
+  addOBB((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, TAG);
+}
+
+function colisaoDaCasa(caixa, acesso) {
+  const { min, max } = caixa;
+  if (!acesso) {
+    caixaColisao(min.x, max.x, min.z, max.z);
+    return;
+  }
+  // Recorta somente o vão e o trecho visitável da sala da frente. A moradia permanece privada.
+  const { x, z0, z1, lado } = acesso;
+  const [x0, x1] = lado === 'leste' ? [x, max.x] : [min.x, x];
+  const [fundo0, fundo1] = lado === 'leste' ? [min.x, x] : [x, max.x];
+  caixaColisao(fundo0, fundo1, min.z, max.z);
+  caixaColisao(x0, x1, min.z, z0);
+  caixaColisao(x0, x1, z1, max.z);
+  addPiso(x0, x1, z0, z1, .045);
+}
+
 export async function construirQuarteirao056(scene, antigo) {
   if (!Q056_EXPERIMENTAL || !antigo) return false;
   Q056_ESTADO.antigo = antigo;
@@ -83,6 +106,10 @@ export async function construirQuarteirao056(scene, antigo) {
       console.warn('Q056: mantida a implantação aprovada sem as divisas e soleiras.', erro);
       return null;
     }) : null;
+    const usosPendente = MOSTRAR_USOS ? prepararUsos056().catch(erro => {
+      console.warn('Q056: mantida a arquitetura aprovada sem ambientação.', erro);
+      return null;
+    }) : null;
     const casas = await Promise.all(CASAS.map(prepararCasa));
     casas.forEach(({ id, casa, caixa }, i) => {
       if (casas.slice(0, i).some(outra => sobrepoe(caixa, outra.caixa))) {
@@ -91,10 +118,7 @@ export async function construirQuarteirao056(scene, antigo) {
       grupo.add(casa);
     });
     const oclusores = casas.flatMap(c => c.oclusores);
-    for (const { x, z, caixa } of casas) {
-      const { x: largura, z: fundo } = caixa.getSize(new THREE.Vector3());
-      addOBB(x, z, largura / 2, fundo / 2, 0, TAG);
-    }
+
     const fachadas = await acabamento;
     if (fachadas) {
       if (fachadas.grupo.children.every(peca => cabeNaQuadra(new THREE.Box3().setFromObject(peca)))) {
@@ -109,6 +133,16 @@ export async function construirQuarteirao056(scene, antigo) {
       } else {
         console.warn('Q056: mantida a implantação aprovada porque o acabamento toca o limite ou a viela.');
       }
+    }
+    const usos = Q056_ESTADO.fachadas ? await usosPendente : null;
+    const emUso = usos && usos.objetos.every(peca => cabeNaQuadra(peca.limites));
+    for (const { id, caixa } of casas) {
+      colisaoDaCasa(caixa, emUso ? usos.acessos.find(a => a.id === id) : null);
+    }
+    if (emUso) {
+      for (const { min, max } of usos.solidos) caixaColisao(min.x, max.x, min.z, max.z);
+      grupo.add(usos.grupo);
+      Q056_ESTADO.usos = usos;
     }
     scene.add(grupo);
     OCLUSORES.push(...oclusores);

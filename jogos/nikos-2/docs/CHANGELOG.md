@@ -371,3 +371,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Cinco ligações de adobe e pedra entre casas e dois pisos baixos diante da loja e da oficina. Geometrias reaproveitadas dos GLBs de implantação dos pilotos 019 e 065.
 - `?urb056=1` mostra o acabamento. Acrescente `&fachadas056=02b` para comparar com a implantação visualmente aprovada na URB-02B.
+
+## URB-02DE — Comércio e circulação no 056 (14/12/2026)
+
+- O 056 experimental recebe balcão de venda, oficina de acabamento de cerâmica e banco no recuo leste, com objetos reaproveitados. As salas de frente da loja e da oficina tornam-se acessíveis.
+- `?urb056=1` ativa a prova. `&uso056=02c` mostra as fachadas aprovadas antes da ambientação.
