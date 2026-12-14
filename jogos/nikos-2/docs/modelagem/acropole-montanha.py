@@ -13,7 +13,7 @@ RAIZ = globals().get('RAIZ', 'C:/Users/guilh/Documents/GitHub/wt-nikos-acropole/
 CX, CZ, RX, RZ, TOPO = 65., 83., 61., 36., 24.
 K_MURO = .835            # face externa da muralha (o colisor do jogo fica em .81)
 PASSO = .22              # malha de trabalho, antes da redução
-ALVO_TRI = 40000
+ALVO_TRI = 37000
 COMP_N = 107.7          # fim do lado norte, medido ao longo da muralha (trecho aprovado em 13/12/2026)
 REL = json.load(open(RAIZ + '/docs/modelagem/relevo-acropole.json'))
 RAMPA = json.load(open(RAIZ + '/data/planta-c-v1.6.json', encoding='utf-8'))['acropolis_access']['western_ramp_control_points']
@@ -265,19 +265,19 @@ def dividir(nome, V, F, uf, C, cc=None, nn=None):
 def semear(us, Y, off, M):
     """Mato nas fendas e na encosta: só posições; o jogo usa as plantas que já tem (modelos/0ad)."""
     rng = np.random.default_rng(11); L = []; nv = Y.shape[0]; LG = largura(us); SP = sope(us)
-    for passo_ in range(34000):
-        so_arvore = passo_ < 12000
+    for passo_ in range(60000):
+        so_arvore = passo_ < 30000
         i = rng.integers(40, len(us) - 40); j = rng.integers(3, nv - 4); y = Y[j, i]; t = M['terra'][j, i]; W = LG[i]
         plano = off[j - 2, i] - off[j + 2, i]                                   # quanto a pedra avança embaixo: degrau onde cabe planta
         encosta = t > .6 and 1.0 < y - SP[i] < 8; fresta = y - SP[i] > (7 if 0 < us[i] < CM else 3) and plano > .75 and M['gruta'][j, i] < .05
         if not (encosta or fresta) or off[j, i] > W - .7: continue
         x, z, nx, nz = [float(q[0]) for q in linha(us[i:i + 1])]; o = float(off[j, i]); p = (x + nx * (o - .12), z + nz * (o - .12))
-        if so_arvore and (not encosta or fresta or y - SP[i] > 5 or sum(q[5] != 'arbusto' for q in L) >= 26): continue
-        tipo = ('oliveira' if rng.random() < .6 else 'cipreste') if so_arvore else 'arbusto'
-        dist = {'arbusto': 2.6, 'oliveira': 6.5, 'cipreste': 7}[tipo]
-        if any(math.hypot(p[0] - q[0], p[1] - q[2], y - q[1]) < max(dist, 2.6 if q[5] == 'arbusto' else 5) for q in L): continue
-        L.append([round(p[0], 2), round(y - .15, 2), round(p[1], 2), round(float(rng.uniform(.55, .95) if fresta else rng.uniform(.8, 1.25)), 2), round(float(rng.uniform(0, 6.28)), 2), tipo])
-        if len(L) >= 140: break
+        if so_arvore and (not encosta or fresta or y - SP[i] > 6 or off[j, i] > W - 1 or sum(q[5] != 'arbusto' for q in L) >= 66 or any(abs(us[i] - g_[0]) < g_[2] + 1.2 for g_ in GRUTAS)): continue
+        tipo = ('oliveira' if rng.random() < .62 else 'cipreste') if so_arvore else 'arbusto'
+        dist = {'arbusto': 2.6, 'oliveira': 3.9, 'cipreste': 4.2}[tipo]
+        if any(math.hypot(p[0] - q[0], p[1] - q[2], y - q[1]) < max(dist, 2.4 if q[5] == 'arbusto' else 2.6 if not so_arvore else 3.9) for q in L): continue
+        L.append([round(p[0], 2), round(y - .15, 2), round(p[1], 2), round(float(rng.uniform(.55, .95) if fresta else rng.uniform(1.15, 1.75) if so_arvore else rng.uniform(.85, 1.4)), 2), round(float(rng.uniform(0, 6.28)), 2), tipo])
+        if len(L) >= 200: break
     os.makedirs(RAIZ + '/modelos/acropole', exist_ok=True); json.dump(L, open(RAIZ + '/modelos/acropole/mato.json', 'w')); print('plantas', len(L), [sum(q[5] == k for q in L) for k in ('arbusto', 'oliveira', 'cipreste')])
 
 # ---------- muralha de blocos ----------
@@ -380,33 +380,26 @@ def muralha():
                 else: bloco(V, F, C, u, v, 23.35, 24.4, -.1, np.array([1., .96, .86]), .04)
                 bloco(V, F, C, u, v, 22.68, 23.35, .04, np.array([.98, .93, .82]), .04)
             u = v
-    calcada(V, F, C, rng)
     Q = np.array([[sum(V[v][0] for v in f) / len(f), -sum(V[v][1] for v in f) / len(f)] for f in F]); uf = np.empty(len(F))
     for i in range(0, len(F), 2000): q = Q[i:i + 2000]; uf[i:i + 2000] = S0[np.argmin(np.hypot(q[:, None, 0] - P0[:, 0], q[:, None, 1] - P0[:, 1]), 1)]
     return dividir('Muralha', V, F, uf, C)
 
-def desenhado(x, z):                                         # altura da malha do terreno na tela (triângulos de 2 u, como em cidade.js)
-    u, v = x / 2, z / 2; i, j = math.floor(u), math.floor(v); f, g = u - i, v - j; h = lambda a, b: float(chao(a * 2, b * 2)); b_, c_ = h(i + 1, j), h(i, j + 1)
-    if f + g <= 1: a_ = h(i, j); return a_ + (b_ - a_) * f + (c_ - a_) * g
-    d_ = h(i + 1, j + 1); return d_ + (c_ - d_) * (1 - f) + (b_ - d_) * (1 - g)
-def calcada(V, F, C, rng):
-    """Fiada de lajes por dentro da mureta: borda do piso da rampa e do pátio. Acompanha o chão (Hg) de perto."""
-    for a, b in ((UMIN + .3, -.3), (CM + 3.5, COMP - .2)):      # chão contínuo até a mureta (o terreno do jogo recua para trás dela)
-        g = np.linspace(a, b, int((b - a) / .8)); x, z, nx, nz = linha(g); B0 = len(V); os_ = (.3, 1.0, 1.8, 2.7)
+def calcada():
+    """Borda do piso da rampa e do pátio, do caminho de terra até a mureta: uma superfície só, com duas fiadas de lajes e as juntas na cor. Acompanha o Hg."""
+    V, F, C = [], [], []; rng = np.random.default_rng(9)
+    terra, junta, laje = np.array([.655, .59, .455]), np.array([.45, .39, .29]), np.array([.66, .61, .51])
+    os_ = (.3, .66, .72, 1.56, 1.62, 2.4, 2.46, 2.9, 3.6)
+    for a, b in ((UMIN + .3, -.3), (CM + 3.5, COMP - .2)):
+        g = [a]
+        while g[-1] < b - 1.2: v = min(g[-1] + rng.uniform(1.0, 1.6), b - .06); g += [v, v + .06]
+        g = np.array(g); x, z, nx, nz = linha(g); B0 = len(V); n = len(os_)
         for k in range(len(g)):
-            for o in os_: X, Z = float(x[k] - nx[k] * o), float(z[k] - nz[k] * o); V.append((X, -Z, float(chao(X, Z)) + (.01 if o < 2 else -.06)))
+            for o in os_: X, Z = float(x[k] - nx[k] * o), float(z[k] - nz[k] * o); V.append((X, -Z, float(chao(X, Z)) + (.02 if o < 3 else -.06)))
         for k in range(len(g) - 1):
-            for m in range(3): q = B0 + k * 4 + m; F.append((q, q + 1, q + 5, q + 4)); C.append(np.array([.655, .59, .455]))
-    for a, b in ((UMIN + 1, -1.5), (CM + 5.5, COMP - 1)):
-        u = a
-        while u < b:
-            v = min(u + rng.uniform(1.1, 1.9), b); q = u
-            for lar, e0 in ((.95, .66), (.85, 1.63)):
-                x, z, nx, nz = linha(np.array([u + .03, v - .03])); m = np.array([.70, .60, .44]) * rng.uniform(.88, 1.06); B_ = len(V)
-                for k in (0, 1):
-                    for o in (e0, e0 + lar - .05): X, Z = float(x[k] - nx[k] * o), float(z[k] - nz[k] * o); V.append((X, -Z, min(max(float(chao(X, Z)), desenhado(X, Z)), float(chao(X, Z)) + .3) + .05))
-                F.append((B_, B_ + 1, B_ + 3, B_ + 2)); C.append(m)
-            u = v
+            for m in range(n - 1):
+                q = B0 + k * n + m; F.append((q, q + 1, q + n + 1, q + n)); t = rng.uniform(.9, 1.08)
+                C.append(terra if m > 5 else junta if k % 2 or m in (1, 3, 5) else laje * t)
+    return [malha('Piso_oeste', V, F, np.array(C))]           # à parte: no jogo o piso não leva o grão da rocha
 
 def parede_reta(V, F, C, rng, p, q, y0, y1, pedra):
     """Pano de blocos em fiadas, de p a q (x, z), com a face à direita de quem vai de p a q."""
@@ -443,6 +436,7 @@ def mover_terreno():
             if d[i] > abs(q) + .6: continue                   # fora das pontas da linha
             w, tb, sp = float(np.interp(u, _g, _w)), float(borda(u)), float(sope(u)); h = float(chao(X, Z))
             if -.5 < q < -.05 and tb - sp >= 1.2: R.append([X, Z, round(x - nx * .55, 2), round(float(chao(x - nx * .55, z - nz * .55)), 2), round(z - nz * .55, 2)]); continue
+            if -2.5 < q < -.05 and (UMIN + .8 < u < -.8 or CM + 4 < u < COMP - .8): R.append([X, Z, X, round(h - .45, 2), Z]); continue   # ali o chão que se vê é o da calçada
             if q < -.05 or q > w + .4 or tb - sp < 1.2: continue
             if q < 2.9: R.append([X, Z, round(x - nx * .33, 2), round(min(sp, h), 2), round(z - nz * .33, 2)])
             elif not anda(X, Z): R.append([X, Z, X, round(min(sp + .1, h), 2), Z])
@@ -479,7 +473,7 @@ def aliviar(arq):
     for c in ('extensionsUsed', 'extensionsRequired'): j[c] = sorted(set(j.get(c, [])) | {'KHR_mesh_quantization'})
     t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(arq, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + bytes(out))
 
-pecas = rocha() + muralha() + bastiao(); tot = 0; mover_terreno()
+pecas = rocha() + muralha() + bastiao() + calcada(); tot = 0; mover_terreno()
 dest = RAIZ + '/modelos/acropole'; os.makedirs(dest, exist_ok=True)
 for lado, _, _ in LADOS:
     bpy.ops.object.select_all(action='DESELECT'); n = 0

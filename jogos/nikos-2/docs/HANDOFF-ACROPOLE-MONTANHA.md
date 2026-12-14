@@ -8,7 +8,7 @@ Branch `nikos-2-acropole-topografia`, a partir de `11a108f` (nikos-2-paridade). 
 - Adotado no plano que ele aprovou: mapa (Planta C) e altura ficam como estão; só muda a parede de pedra.
 
 ## Onde paramos
-Etapa 4 pronta: oeste (**aguardando aprovação visual**). Norte, leste e sul aprovados em 13/12/2026. Decisão D-102. Só aparece com `?montanha=nova`.
+Acabamento pronto (**aguardando aprovação visual**). Os quatro lados estão aprovados (13 e 14/12/2026). Decisão D-102. Só aparece com `?montanha=nova`.
 
 ## Como funciona
 - `docs/modelagem/relevo-acropole.json`: altura (`Hg`) e chão andável, exportados do jogo, passo 1 u.
@@ -17,11 +17,10 @@ Etapa 4 pronta: oeste (**aguardando aprovação visual**). Norte, leste e sul ap
 - Chão, inclinação e colisão não mudaram (`Hg`, `addOBB`). Se o GLB falhar, fica o visual antigo.
 
 ## Próximos passos
-1. Acabamento: mais verde no pé, pedra menos lisa de perto, lajes da rampa meio enterradas pela malha do terreno.
-2. Com o ok final, ligar por padrão (`MONTANHA_NOVA` em `js/config.js`) e medir em computador escolar.
+1. Com o ok final, ligar por padrão (`MONTANHA_NOVA` em `js/config.js`) e medir em computador escolar.
 
 ## Pontos de atenção
-- 65.439 triângulos (teto proposto no pacote: 60 mil) e 4,2 MB (teto: 5 MB). `aliviar()` regrava normais e cores em 8 bits.
+- 63.124 triângulos (teto proposto no pacote: 60 mil) e 4,1 MB (teto: 5 MB). `aliviar()` regrava normais e cores em 8 bits.
 - Oeste: a linha da muralha continua com u < 0 (arrimo do pátio) e u > CM (borda da rampa). `livrar()` afasta a mureta do chão andável; `mover_terreno()` gera `chao-oeste.json`.
 - A mureta não tem colisão própria: fica onde a inclinação já impede Nikos de andar.
 - O sol do jogo vem do sudoeste; a claridade pintada (`luz(u)`) acompanha cada lado.
@@ -47,3 +46,9 @@ Vista da Ágora: 691 → 701 chamadas, 774 mil → 842 mil triângulos. FPS em c
 Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283.
 13.983 pontos andáveis, rampa incluída: 17 têm piso novo acima do pé, no máximo 0,15 u (lajes); nenhuma rocha ou mureta. Maior diferença pé/terreno 0,68 (antes 0,96).
 Vista da Ágora: 691 → 704 chamadas, 774 mil → 850 mil triângulos. FPS em computador escolar: não medido.
+
+### Acabamento (14/12/2026)
+Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283.
+`comGrao()` (acropole-montanha.js) desenha o grão da pedra num canvas e o projeta pelos três lados; o piso (`Piso_oeste`) fica sem ele. `calcada()` é uma superfície só, com as juntas na cor.
+13.983 pontos andáveis: piso no máximo 0,09 u acima do pé; nenhuma rocha ou mureta. Maior diferença pé/malha do terreno 0,72 (antes 0,96).
+Vista da Ágora: 691 → 705 chamadas, 774 mil → 854 mil triângulos. FPS em computador escolar: não medido.

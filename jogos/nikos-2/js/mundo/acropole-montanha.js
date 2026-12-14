@@ -52,11 +52,39 @@ function plantarMato(scene) {
   })).catch(e => console.warn('Mato da Acrópole não carregado:', e && e.message));
 }
 
+// Grão da pedra visto de perto: um desenho cinza repetível (relevo miúdo iluminado de lado), feito aqui mesmo. Só clareia e escurece a cor pintada nos vértices.
+function graoDaPedra() {
+  const N = 256, h = new Float32Array(N * N), cv = document.createElement('canvas'); cv.width = cv.height = N;
+  const r = (i, j, s) => { const v = Math.sin(i * 127.1 + j * 311.7 + s * 74.7) * 43758.5453; return v - Math.floor(v); };
+  for (const [n, peso] of [[4, 1], [9, .8], [21, .55], [48, .3], [100, .16]]) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const a = x / N * n, b = y / N * n, i = Math.floor(a), j = Math.floor(b), f = a - i, g = b - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), q = (p, o) => r(p % n, o % n, n);
+    const w = (q(i, j) * (1 - u) + q(i + 1, j) * u) * (1 - v) + (q(i, j + 1) * (1 - u) + q(i + 1, j + 1) * u) * v;
+    h[y * N + x] += peso * (1 - Math.abs(2 * w - 1)) ** 1.5;                   // cristas e rachas, em vez de manchas moles
+  }
+  const c = cv.getContext('2d'), im = c.createImageData(N, N), H = (x, y) => h[((y + N) % N) * N + (x + N) % N];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const k = Math.max(40, Math.min(225, 128 + (H(x - 1, y - 1) - H(x + 1, y + 1)) * 210 + (H(x, y) - 1.15) * 26)), i = (y * N + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255;
+  }
+  c.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+function comGrao(mat) {   // projeta o grão pelos três lados (a malha não tem coordenadas de textura), em dois tamanhos
+  const grao = { value: graoDaPedra() };
+  mat.onBeforeCompile = s => {
+    s.uniforms.grao = grao;
+    s.vertexShader = 'varying vec3 vPed; varying vec3 vLado;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPed = (modelMatrix * vec4(position, 1.)).xyz; vLado = mat3(modelMatrix) * normal;');
+    s.fragmentShader = 'uniform sampler2D grao; varying vec3 vPed; varying vec3 vLado;\n' + s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      vec3 pl = pow(abs(normalize(vLado)), vec3(4.)); pl /= pl.x + pl.y + pl.z;
+      #define GR(e) (texture2D(grao, vPed.zy * e).r * pl.x + texture2D(grao, vPed.xz * e).r * pl.y + texture2D(grao, vPed.xy * e).r * pl.z)
+      diffuseColor.rgb *= 1. + (GR(.19) - .48) * .75 + (GR(.71) - .48) * .6;`);
+  };
+  return mat;
+}
+
 export function trocarMontanha(scene) {
   return Promise.all([fetch('modelos/acropole/chao-oeste.json').then(r => r.json()), ...LADOS.map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))]).then(([oeste, ...glbs]) => {
-    const mat = new THREE.MeshLambertMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1) });   // cor e sombra das fendas já vêm pintadas nos vértices
+    const piso = new THREE.MeshLambertMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1) }), mat = comGrao(piso.clone());   // cor e sombra das fendas já vêm pintadas nos vértices
     const grupo = new THREE.Group(); grupo.name = 'Montanha da Acrópole';
-    glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); grupo.add(o); });
+    glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = /^Piso/.test(m.name) ? piso : mat; }); grupo.add(o); });
     scene.add(grupo); abaixarTerreno(scene, oeste); plantarMato(scene);
     trocada = true; antigas.forEach(esconder);
   }).catch(erro => console.warn('Montanha da Acrópole: relevo antigo em uso.', erro && erro.message));
