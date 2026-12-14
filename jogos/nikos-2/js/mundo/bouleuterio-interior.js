@@ -9,10 +9,14 @@ const VERMELHO = 0xa34b37;
 const COLUNAS = [[-4.28, 1.18], [-4.28, -2.55], [0, -2.55], [4.28, -2.55], [4.28, 1.18]];
 const TRIBUNA = [0, -.5], MESA = [4.28, 1.98], CESTO = [3.18, 2.58];
 const CADEIRA_Z = 2.75;
+// Sala de arquivos (prancha "Arquivos Públicos no Bouleutérion Ateniense", D-101): canto sudoeste da sala do Conselho.
+// Em coordenadas locais ocupa x de -LIMITE a ARQ_X e z de FUNDO a ARQ_Z; a porta fica na parede ARQ_X.
+const ARQ_X = -4.6, ARQ_Z = -3.1, PORTA_ARQ = -4.45, FUNDO_OESTE = -2.75;
 
 export function montarSalaConselho(T, scene, criarRef, L) {
   pisoEPintura(T);
   const cadeiras = bancos(T);
+  salaDeArquivos(T);
   for (const [x, z] of COLUNAS) {
     T.box(x, CHAO, z, .71, .105, .71, CANTARIA);
     T.col(x, .215, z, .35, .37, .10, 0xe0caac, 18);
@@ -74,24 +78,93 @@ function bancos(T) {
     const profundidade = .63;
     const larguraFundo = 2 * (nivel < 2 ? xDentro + .63 : xExt);
     const centroFundo = zDentro - profundidade / 2;
-    banco(T, 0, centroFundo, larguraFundo, profundidade, y, false);
-    const comprimento = zFrente - zDentro;
+    const leste = larguraFundo / 2;                       // o banco do fundo para antes da porta do arquivo
+    banco(T, (leste + FUNDO_OESTE) / 2, centroFundo, leste - FUNDO_OESTE, profundidade, y, false);
+    const inicio = lado => lado < 0 ? ARQ_Z + .08 : zDentro;   // e o lateral sul começa depois da parede do arquivo
     for (const lado of [-1, 1]) {
-      banco(T, lado * (xDentro + profundidade / 2), (zDentro + zFrente) / 2, comprimento, profundidade, y, true);
+      banco(T, lado * (xDentro + profundidade / 2), (inicio(lado) + zFrente) / 2, zFrente - inicio(lado), profundidade, y, true);
     }
     if (nivel === 0) {
-      T.solid(0, (zExt + zDentro) / 2, xExt, (zDentro - zExt) / 2, 'boule-banco-oeste');
+      T.solid((xExt + FUNDO_OESTE) / 2, (zExt + zDentro) / 2, (xExt - FUNDO_OESTE) / 2, (zDentro - zExt) / 2, 'boule-banco-oeste');
       for (const lado of [-1, 1]) {
-        T.solid(lado * (xDentro + xExt) / 2, (zDentro + zFrente) / 2,
-          (xExt - xDentro) / 2, comprimento / 2, 'boule-banco-lateral');
+        T.solid(lado * (xDentro + xExt) / 2, (inicio(lado) + zFrente) / 2,
+          (xExt - xDentro) / 2, (zFrente - inicio(lado)) / 2, 'boule-banco-lateral');
       }
     }
     const xAssento = xDentro + .10, zAssento = zDentro - .10, hAssento = y + .065;
-    cadeiras.push([-2.7 + nivel * .29, zAssento, hAssento, 0], [2.65 - nivel * .3, zAssento, hAssento, 0]);
+    cadeiras.push([-2.45 + nivel * .29, zAssento, hAssento, 0], [2.65 - nivel * .3, zAssento, hAssento, 0]);
     cadeiras.push([-xAssento, -.97 + .88 * nivel, hAssento, Math.PI / 2],
       [xAssento, .93 - .92 * nivel, hAssento, -Math.PI / 2]);
   }
   return cadeiras;
+}
+
+/* ---------- sala de arquivos: rolos de papiro nas estantes, tabuinhas de cera, mesa do arquivista, arca e ânfora ---------- */
+function salaDeArquivos(T) {
+  const REBOCO_ARQ = 0xd9c6a0, PAPIRO = [0xe6d3a2, 0xd8bd85, 0xeedfb6], ALT = 2.7;
+  const parede = (x, z, w, d, tag) => {
+    T.box(x, CHAO, z, w, ALT, d, REBOCO_ARQ);
+    T.box(x, CHAO, z, w + .02, .8, d + .02, VERMELHO);
+    if (tag) T.solid(x, z, w / 2, d / 2, tag);
+  };
+  const a = PORTA_ARQ - .75, b = PORTA_ARQ + .75;
+  parede(ARQ_X, (FUNDO + a) / 2, .15, a - FUNDO, 'boule-arquivo-parede');
+  parede(ARQ_X, (b + ARQ_Z) / 2, .15, ARQ_Z - b, 'boule-arquivo-parede');
+  parede((ARQ_X - LIMITE) / 2, ARQ_Z, ARQ_X + LIMITE + .15, .15, 'boule-arquivo-parede');
+  T.box(ARQ_X, CHAO + 2.25, PORTA_ARQ, .15, ALT - 2.25, 1.5, REBOCO_ARQ);       // verga sobre a porta
+  for (const z of [a, b]) T.box(ARQ_X, CHAO, z, .21, 2.25, .09, ESCURO);
+  T.box(ARQ_X, CHAO + 2.2, PORTA_ARQ, .21, .11, 1.6, ESCURO);
+
+  const rolo = new THREE.CylinderGeometry(.055, .055, .27, 9), miolo = new THREE.CylinderGeometry(.02, .02, .29, 6);
+  const noX = [rolo.clone().rotateZ(Math.PI / 2), miolo.clone().rotateZ(Math.PI / 2)];
+  const noZ = [rolo.clone().rotateX(Math.PI / 2), miolo.clone().rotateX(Math.PI / 2)];
+  const estante = (x0, x1, z0, z1) => {
+    const aoLongoX = x1 - x0 > z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, comp = aoLongoX ? x1 - x0 : z1 - z0;
+    const geos = aoLongoX ? noZ : noX;
+    for (const h of [.42, .92, 1.42, 1.92]) T.box(cx, CHAO + h, cz, x1 - x0, .045, z1 - z0, MADEIRAS[1]);
+    for (const t of [0, .5, 1]) {
+      const p = .03 + (comp - .06) * t - comp / 2;
+      T.box(cx + (aoLongoX ? p : 0), CHAO, cz + (aoLongoX ? 0 : p), aoLongoX ? .06 : x1 - x0, 2.2, aoLongoX ? z1 - z0 : .06, ESCURO);
+    }
+    [.42, .92, 1.42, 1.92].forEach((h, andar) => {
+      for (let i = 0, p = .12; p < comp - .1; i++, p += .13) {
+        if (Math.abs(p - comp / 2) < .09 || (i * 7 + andar * 3) % 11 === 0) continue;   // falhas, para não parecer carimbado
+        const px = aoLongoX ? x0 + p : cx, pz = aoLongoX ? cz : z0 + p, alto = (i + andar) % 4 === 0;
+        T.parte(geos[0], PAPIRO[(i + andar) % 3], px, CHAO + h + .1, pz);
+        T.parte(geos[1], ESCURO, px, CHAO + h + .1, pz);
+        if (alto) { T.parte(geos[0], PAPIRO[(i + 1) % 3], px + (aoLongoX ? .06 : 0), CHAO + h + .2, pz + (aoLongoX ? 0 : .06)); }
+      }
+    });
+    T.solid(cx, cz, (x1 - x0) / 2, (z1 - z0) / 2, 'boule-arquivo-estante');
+  };
+  estante(-LIMITE + .06, -5.05, FUNDO + .04, FUNDO + .36);                   // parede oeste
+  estante(-LIMITE + .04, -LIMITE + .36, FUNDO + .42, ARQ_Z - .12);           // parede sul
+
+  // mesa do arquivista junto da parede leste, com um rolo aberto, uma tabuinha e o tinteiro
+  const mx = -5.55, mz = ARQ_Z - .33;
+  T.box(mx, CHAO + .74, mz, 1.15, .07, .46, MADEIRAS[3]);
+  for (const dx of [-.5, .5]) for (const dz of [-.17, .17]) T.box(mx + dx, CHAO, mz + dz, .07, .74, .07, ESCURO);
+  T.box(mx - .18, CHAO + .81, mz, .46, .008, .3, PAPIRO[2]);
+  for (const dx of [-.42, .06]) T.parte(noZ[0], PAPIRO[0], mx + dx, CHAO + .85, mz);
+  T.box(mx + .34, CHAO + .81, mz, .24, .025, .18, ACABAMENTO);
+  T.col(mx + .5, CHAO + .81, mz - .12, .03, .04, .07, 0x2a1c14, 8);
+  T.solid(mx, mz, .58, .23, 'boule-arquivo-mesa');
+
+  // tabuinhas de cera penduradas acima da mesa
+  for (let i = 0; i < 4; i++) {
+    const x = -6.05 + i * .34, y = CHAO + 1.45 + (i % 2) * .1, z = ARQ_Z - .1;
+    T.box(x, y, z, .25, .34, .035, ACABAMENTO);
+    T.box(x, y + .04, z - .022, .18, .26, .008, 0x4a3b2e);
+    T.box(x, y + .34, z, .012, .1, .012, ESCURO);
+  }
+  // arca e ânfora
+  T.box(-4.92, CHAO, ARQ_Z - .34, .46, .38, .4, ESCURO);
+  T.box(-4.92, CHAO + .38, ARQ_Z - .34, .5, .08, .44, MADEIRAS[2]);
+  T.solid(-4.92, ARQ_Z - .34, .25, .22, 'boule-arquivo-arca');
+  T.col(-4.82, CHAO, FUNDO + .26, .19, .11, .34, 0xb0663c, 12);
+  T.col(-4.82, CHAO + .34, FUNDO + .26, .09, .19, .22, 0xb0663c, 12);
+  T.col(-4.82, CHAO + .56, FUNDO + .26, .06, .06, .14, 0xb0663c, 10);
+  T.circ(-4.82, FUNDO + .26, .2, 'boule-arquivo-anfora');
 }
 
 function banco(T, x, z, comprimento, profundidade, y, lateral) {
