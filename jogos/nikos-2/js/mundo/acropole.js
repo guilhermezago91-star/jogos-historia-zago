@@ -87,7 +87,7 @@ function recinto(B, Y, antigo) {   // antigo: trechos que a montanha nova substi
     const a = P[i], b = P[(i + 1) % N], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
     if (mx < 22.5 && mz > 68.5 && mz < 87.5) continue;   // pátio dos Propileus
     const base = Math.min(Hg(a[0], a[1]), Hg(b[0], b[1]), Hg(mx, mz)) - 1.5;
-    parede(MONTANHA_NOVA && naFace(mx, mz) ? antigo : B, a[0], a[1], b[0], b[1], base, Y + 1.9 - base, 1.1, 0xcfc2a0, 'recinto');
+    parede(MONTANHA_NOVA && (naFace(mx, mz) || mz > 87) ? antigo : B, a[0], a[1], b[0], b[1], base, Y + 1.9 - base, 1.1, 0xcfc2a0, 'recinto');
   }
   parede(B, 17.9, 68.4, 20.5, 68.4, Y - .5, 2.4, 1, 0xcfc2a0, 'recinto');   // liga o recinto à ala norte dos Propileus
 }

@@ -8,7 +8,7 @@ Branch `nikos-2-acropole-topografia`, a partir de `11a108f` (nikos-2-paridade). 
 - Adotado no plano que ele aprovou: mapa (Planta C) e altura ficam como estão; só muda a parede de pedra.
 
 ## Onde paramos
-Etapa 3 pronta: norte (aprovado em 13/12/2026), leste e sul (**aguardando aprovação visual**). Decisão D-102. Só aparece com `?montanha=nova`.
+Etapa 4 pronta: oeste (**aguardando aprovação visual**). Norte, leste e sul aprovados em 13/12/2026. Decisão D-102. Só aparece com `?montanha=nova`.
 
 ## Como funciona
 - `docs/modelagem/relevo-acropole.json`: altura (`Hg`) e chão andável, exportados do jogo, passo 1 u.
@@ -17,11 +17,13 @@ Etapa 3 pronta: norte (aprovado em 13/12/2026), leste e sul (**aguardando aprova
 - Chão, inclinação e colisão não mudaram (`Hg`, `addOBB`). Se o GLB falhar, fica o visual antigo.
 
 ## Próximos passos
-1. Oeste: bastião de Nice, base dos Propileus e rampa. As duas pontas da peça atual (perto da rampa) são emendas provisórias.
-2. Acabamento (mais verde no pé, pedra menos lisa de perto) e conferência geral.
+1. Acabamento: mais verde no pé, pedra menos lisa de perto, lajes da rampa meio enterradas pela malha do terreno.
+2. Com o ok final, ligar por padrão (`MONTANHA_NOVA` em `js/config.js`) e medir em computador escolar.
 
 ## Pontos de atenção
-- A volta de três lados tem 60.617 triângulos e 4,8 MB: já encosta no teto proposto no pacote (60 mil e 5 MB). Para o oeste caber, reduzir `ALVO_TRI` ou a muralha.
+- 65.439 triângulos (teto proposto no pacote: 60 mil) e 4,2 MB (teto: 5 MB). `aliviar()` regrava normais e cores em 8 bits.
+- Oeste: a linha da muralha continua com u < 0 (arrimo do pátio) e u > CM (borda da rampa). `livrar()` afasta a mureta do chão andável; `mover_terreno()` gera `chao-oeste.json`.
+- A mureta não tem colisão própria: fica onde a inclinação já impede Nikos de andar.
 - O sol do jogo vem do sudoeste; a claridade pintada (`luz(u)`) acompanha cada lado.
 - Tambores em pé no muro norte: fontes confirmam o reaproveitamento, não a posição (D-102).
 
@@ -40,3 +42,8 @@ Rodar uma bateria de cada vez: duas ao mesmo tempo travaram.
 Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283. As duas falhas acima foram resolvidas (GLBs autorizados pela D-102; ícone embutido).
 12.340 pontos andáveis: nenhuma rocha acima do pé; maior diferença pé/terreno 0,58 (antes 0,79). Sem furos nas 8 vistas com o terreno pintado de rosa.
 Vista da Ágora: 691 → 701 chamadas, 774 mil → 842 mil triângulos. FPS em computador escolar: não medido.
+
+### Montanha completa (13/12/2026)
+Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283.
+13.983 pontos andáveis, rampa incluída: 17 têm piso novo acima do pé, no máximo 0,15 u (lajes); nenhuma rocha ou mureta. Maior diferença pé/terreno 0,68 (antes 0,96).
+Vista da Ágora: 691 → 704 chamadas, 774 mil → 850 mil triângulos. FPS em computador escolar: não medido.

@@ -851,9 +851,11 @@ Branch `nikos-2-agora-final`, a partir de `nikos-2-paridade`. Pedido do professo
 
 O professor escolheu a montanha inteira no Blender e aprovou o estilo de rocha e muralha da face norte. Em andamento: só aparece com `?montanha=nova`.
 
-- **Feito:** rocha e muralha do norte, leste e sul numa peça contínua (`modelos/acropole/montanha-{norte,leste,sul}.glb`, 60.617 triângulos, 4,8 MB), com 112 plantas que o jogo já tinha. Só o norte tem aprovação visual; leste e sul aguardam.
-- **Falta:** oeste (rampa, Propileus, bastião de Nice) e acabamento.
+- **Aprovados pelo professor:** norte, leste e sul (13/12/2026). **Oeste feito, aguarda aprovação:** arrimo do pátio dos Propileus, muro e mureta na borda de fora da rampa, torre de Atena Nice em blocos, lajes na borda do piso.
+- **Arquivos:** `modelos/acropole/montanha-{norte,leste,sul,oeste}.glb` (65.439 triângulos, 4,2 MB), `mato.json` (140 plantas que o jogo já tinha) e `chao-oeste.json` (76 vértices do terreno que recuam para trás do arrimo).
+- **Falta:** acabamento (verde no pé, pedra vista de perto, lajes meio enterradas).
 - **Não muda:** Planta C v1.6, altura de 24 u, chão onde se pisa, inclinação e colisão.
 - **Teatro:** a rocha recua e sobe atrás da última fila; nenhuma arquibancada mudou.
 - **Hipóteses:** posição e tamanho das grutas; a grande gruta a leste segue a localização do santuário de Aglauro. Tambores em pé no muro norte: as fontes consultadas confirmam o reaproveitamento, não a posição. Contrafortes do sul ficaram de fora: data não confirmada para 415 a.C.
 - `jogo.html` ganhou um ícone de aba embutido, para o navegador não pedir um arquivo que não existe.
+- Oeste, hipótese do jogo: altura e desenho do muro da rampa, mureta em degraus e lajes. Ficaram de fora a porta Beulé, o pedestal de Agripa e a escadaria romana, posteriores a 415 a.C.

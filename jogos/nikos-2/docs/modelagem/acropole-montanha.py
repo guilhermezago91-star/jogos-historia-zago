@@ -5,7 +5,7 @@
 #   que deixa planos limpos e quinas vivas, em vez de ruído.
 # O chão onde se pisa NÃO sai daqui: continua sendo Hg (planta.js). Aqui só se mexe na faixa em que Nikos não anda.
 # A volta inteira sai de uma vez (sem emenda entre os lados) e é dividida em arquivos por lado: norte, leste e sul.
-# O oeste (rampa, Propileus, bastião de Nice) é outra etapa. Uso: definir RAIZ (pasta jogos/nikos-2) e executar.
+# Oeste: a mesma linha continua, com u < 0 no arrimo do pátio dos Propileus e u > CM na borda de fora da rampa, até o pé dela. Uso: definir RAIZ (pasta jogos/nikos-2) e executar.
 import bpy, bmesh, math, json, os
 import numpy as np
 
@@ -13,7 +13,7 @@ RAIZ = globals().get('RAIZ', 'C:/Users/guilh/Documents/GitHub/wt-nikos-acropole/
 CX, CZ, RX, RZ, TOPO = 65., 83., 61., 36., 24.
 K_MURO = .835            # face externa da muralha (o colisor do jogo fica em .81)
 PASSO = .22              # malha de trabalho, antes da redução
-ALVO_TRI = 42000
+ALVO_TRI = 40000
 COMP_N = 107.7          # fim do lado norte, medido ao longo da muralha (trecho aprovado em 13/12/2026)
 REL = json.load(open(RAIZ + '/docs/modelagem/relevo-acropole.json'))
 RAMPA = json.load(open(RAIZ + '/data/planta-c-v1.6.json', encoding='utf-8'))['acropolis_access']['western_ramp_control_points']
@@ -30,20 +30,57 @@ def trecho():
     R = np.array([[r[0], r[1]] for r in RAMPA]); d = np.min(np.hypot(P[:, None, 0] - R[:, 0], P[:, None, 1] - R[:, 1]), 1)
     ok = np.where((d > 12.5) & ((P[:, 1] < 70) | (P[:, 0] > 30) | (P[:, 1] > 97.4)))[0]; P = P[ok[0]:ok[-1] + 1]
     s = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; return P, s
-P0, S0 = trecho(); COMP = S0[-1]
+ANDA = np.array(list(REL['andavel'])).reshape(REL['nz'], REL['nx']) == '1'; ALT_ = np.array(REL['altura'], float).reshape(REL['nz'], REL['nx'])
+def chao(x, z):                                              # Hg do jogo, interpolado
+    a = np.clip(np.asarray(x, float) - REL['x0'], 0, REL['nx'] - 1.001); b = np.clip(np.asarray(z, float) - REL['z0'], 0, REL['nz'] - 1.001); i, j = a.astype(int), b.astype(int); f, g = a - i, b - j
+    return (ALT_[j, i] * (1 - f) + ALT_[j, i + 1] * f) * (1 - g) + (ALT_[j + 1, i] * (1 - f) + ALT_[j + 1, i + 1] * f) * g
+def anda(x, z): return ANDA[np.clip(np.round(np.asarray(z) - REL['z0']).astype(int), 0, REL['nz'] - 1), np.clip(np.round(np.asarray(x) - REL['x0']).astype(int), 0, REL['nx'] - 1)]
+def reamostra(P, passo=.04, n=0):
+    P = np.array(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; g = np.arange(0, d[-1], passo); Q = np.stack([np.interp(g, d, P[:, 0]), np.interp(g, d, P[:, 1])], 1)
+    if n: k = np.hanning(2 * n + 3)[1:-1]; k /= k.sum(); E0 = 2 * Q[0] - Q[n:0:-1]; E1 = 2 * Q[-1] - Q[-2:-n - 2:-1]; W = np.vstack([E0, Q, E1]); Q = np.stack([np.convolve(W[:, c], k, 'valid') for c in (0, 1)], 1)
+    return Q
+RC = reamostra([r[:2] for r in RAMPA], .25, 8)
+def linhas_oeste(P):
+    # arrimo do pátio dos Propileus: borda do chão alto, do encontro com a rampa até o começo do muro norte
+    A = []
+    for z in np.arange(80., 70.5, -1.):
+        x = next(q for q in np.arange(14., 20, .1) if anda(q, z))
+        while anda(x, z) and x > 11.5: x -= .1
+        A.append([x - .25, z])
+    A = reamostra(A + [list(P[0])], n=60)
+    # borda de fora da rampa, de cima (bastião de Nice) para baixo
+    T = np.gradient(RC, axis=0); T /= np.hypot(T[:, 0], T[:, 1])[:, None]; L = []
+    for c, t in zip(RC, T):
+        if c[1] < 62.5 or c[0] > 12.5: continue
+        n = np.array([t[1], -t[0]]); n = -n if np.dot(n, c - np.array([14., 70.])) < 0 else n; d = 3.
+        while anda(*(c + n * d)) and d < 7.6: d += .1
+        L.append(c + n * (d + .3))
+    B = reamostra([list(P[-1]), [15.6, 95.2], [14.6, 93.4]] + [list(q) for q in L[::-1]], n=95)
+    return A, B
+def livrar(L, fora, folga=.72):                              # a mureta fica toda fora do chão em que Nikos anda
+    for _ in range(6):
+        T = np.gradient(L, axis=0); T /= np.hypot(T[:, 0], T[:, 1])[:, None]; N_ = np.stack([T[:, 1], -T[:, 0]], 1) * fora; e = np.zeros(len(L))
+        for q in np.arange(-folga, .4, .06):
+            for t in (-.3, 0, .3): X = L + N_ * q + T * t; e = np.where(anda(X[:, 0], X[:, 1]), np.maximum(e, q + folga), e)
+        if e.max() < .04: break
+        n = 60; e = np.max([np.roll(np.pad(e, n, 'edge'), k)[n:-n] for k in range(-n, n + 1, 4)], 0); k = np.hanning(2 * n + 3)[1:-1]; k /= k.sum(); e = np.convolve(np.pad(e, n, 'edge'), k, 'valid'); L = L + N_ * e[:, None]
+    return L
+Pm, Sm = trecho(); CM = Sm[-1]; LA, LB_ = linhas_oeste(Pm); LA = livrar(LA, 1); LB_ = livrar(LB_, 1); LA = reamostra(np.vstack([LA[:-25], Pm[:1]]), n=40); LB_ = reamostra(np.vstack([Pm[-1:], LB_[25:]]), n=40)
+P0 = np.vstack([LA[:-25], Pm, LB_[12:]]); S0 = np.r_[0, np.cumsum(np.hypot(*np.diff(P0, axis=0).T))]; S0 = S0 - S0[len(LA) - 25]; UMIN, COMP = S0[0], S0[-1]
+oeste = lambda u: np.maximum(1 - ss(-2.5, 0, u), ss(CM, CM + 2.5, u))     # 1 na rampa e no pátio, 0 na volta já aprovada
 def linha(u):
     x = np.interp(u, S0, P0[:, 0]); z = np.interp(u, S0, P0[:, 1]); e = .4
     tx = np.interp(u + e, S0, P0[:, 0]) - np.interp(u - e, S0, P0[:, 0]); tz = np.interp(u + e, S0, P0[:, 1]) - np.interp(u - e, S0, P0[:, 1])
     l = np.hypot(tx, tz); return x, z, tz / l, -tx / l       # normal para fora (norte)
-ANDA = np.array(list(REL['andavel'])).reshape(REL['nz'], REL['nx']) == '1'
 def largura(u):                                              # da muralha até o pé (t = .995), pela normal, sem entrar no chão em que Nikos anda
     x, z, nx, nz = linha(u); w = np.zeros_like(x)
-    for q in np.arange(0, 16, .05): w = np.where(tval(x + nx * q, z + nz * q) < .995, q, w)
+    for q in np.arange(0, 16, .05): w = np.where((tval(x + nx * q, z + nz * q) < .995) | (oeste(u) > .5), q, w)
     for q in np.arange(15.9, 1.5, -.1):
         X, Z = x + nx * q, z + nz * q; perto = np.zeros(len(x), bool)
         for ox in (-.35, .35):
             for oz in (-.35, .35): perto |= ANDA[np.clip((Z + oz - REL['z0']).round().astype(int), 0, REL['nz'] - 1), np.clip((X + ox - REL['x0']).round().astype(int), 0, REL['nx'] - 1)]
         w = np.where(perto, np.minimum(w, q - .1), w)
+    w = np.where(oeste(u) > .5, np.clip(w, .3, 11), w)
     if len(w) > 20: n = 8; w = np.min([np.roll(np.pad(w, n, 'edge'), k)[n:-n] for k in range(-n, n + 1)], 0); w = np.convolve(np.pad(w, n, 'edge'), np.ones(2 * n + 1) / (2 * n + 1), 'valid')
     return w
 
@@ -65,7 +102,7 @@ def blocos(u, y, lu, ly, amp, incl, k):
 # ---------- lados ----------
 def u_de(x, z): return float(S0[np.argmin(np.hypot(P0[:, 0] - x, P0[:, 1] - z))])
 U_L0, U_L1 = u_de(113.5, 66), u_de(113.5, 100)            # lado leste
-U_S0, U_S1 = u_de(106, 108), COMP                        # lado sul
+U_S0, U_S1 = u_de(106, 108), CM                        # lado sul
 leste = lambda u: ss(U_L0 - 9, U_L0 + 6, u) * (1 - ss(U_L1 - 4, U_L1 + 8, u))
 sul = lambda u: ss(U_S0 - 8, U_S0 + 8, u)
 TEATRO = (85., 124.5, 10.3)                               # centro da orquestra e raio da arquibancada (teatro.js): a rocha para atrás dela
@@ -74,16 +111,31 @@ def largura_teatro(u):
     for q in np.arange(12, 0, -.05): w = np.where(np.hypot(x + nx * q - TEATRO[0], z + nz * q - TEATRO[1]) < TEATRO[2] + .35, q, w)
     return w
 
+_g = np.arange(UMIN, COMP + .2, .2); _x, _z, _nx, _nz = linha(_g); _w = largura(_g)
+_suav = lambda a, n=7: np.convolve(np.pad(a, n, 'edge'), np.ones(2 * n + 1) / (2 * n + 1), 'valid')
+_tb = np.where(oeste(_g) > 0, chao(_x - _nx * .4, _z - _nz * .4), TOPO); _tb = _suav(np.where(_g < -11, np.minimum(_tb, 24), _tb), 3)
+_pe = _suav(np.where(oeste(_g) > 0, chao(_x + _nx * (_w + .2), _z + _nz * (_w + .2)), 0.)); _pe = np.where(oeste(_g) > 0, np.minimum(_pe, _tb - .3), 0)
+_pb = np.where(oeste(_g) > 0, np.min([np.roll(np.pad(_pe, 18, 'edge'), k)[18:-18] for k in range(-18, 19)], 0), _pe)
+borda = lambda u: np.interp(u, _g, _tb)                     # altura do chão na borda (24 na volta)
+sope = lambda u: np.interp(u, _g, _pe)                      # altura do chão ao pé da rocha (0 na volta)
+
 # ---------- muralha: topo e pé ----------
 # (começo do lance, altura acima do topo), na grade de fiadas de 0,86. O sul (muro de Cimão) é mais alto embaixo e mais regular em cima.
 TRECHOS = [(f * COMP_N, h) for f, h in ((0, 1.26), (.09, 2.12), (.2, 1.26), (.33, 2.98), (.42, 2.12), (.58, 2.98), (.7, 1.26), (.82, 2.12), (.93, 1.26))]
-TRECHOS += [(U_L0 + 9, 2.12), (U_L0 + 24, 2.98), (U_L1 + 2, 2.12), (U_S0 + 14, 1.26), (U_S0 + 62, 2.12), (COMP - 14, 1.26)]
+TRECHOS += [(U_L0 + 9, 2.12), (U_L0 + 24, 2.98), (U_L1 + 2, 2.12), (U_S0 + 14, 1.26), (U_S0 + 62, 2.12), (CM - 14, 1.26)]
+TRECHOS = [(u, TOPO + h, 1.75) for u, h in TRECHOS]         # (começo, topo, espessura)
+def degraus(a, b, passo):                                    # mureta baixa que acompanha a subida em degraus de uma fiada
+    n = max(1, round((b - a) / passo)); g = np.linspace(a, b, n + 1); return [(g[i], math.ceil((float(borda(np.linspace(g[i], g[i + 1], 9)).max()) + .25) / .86) * .86, .62) for i in range(n)]
+TRECHOS = degraus(UMIN, 0, 2.4) + TRECHOS + degraus(CM, COMP, 2.0)
 def topo_muro(u):
     r = np.zeros_like(u) + TRECHOS[0][1]
-    for f, h in TRECHOS: r = np.where(u >= f, h, r)
-    return TOPO + r
-def pe_muro(u):                                             # no leste a rocha sobe e desce em corcovas; no sul o muro desce mais
+    for f, h, _ in TRECHOS: r = np.where(u >= f, h, r)
+    return r
+def pe_volta(u):                                             # no leste a rocha sobe e desce em corcovas; no sul o muro desce mais
     return -3.1 * sul(u) + leste(u) * 2.2 * np.sin((u - U_L0) / 5.6) + 19.3 + 2.9 * (suave(u / 15, u * 0, 5) - .5) * 2 + 1.1 * (suave(u / 4.5, u * 0, 6) - .5) * 2
+
+def pe_muro(u):                                             # no oeste, o arrimo de blocos ocupa a parte de cima do barranco e a rocha, a de baixo
+    o = oeste(u); d = borda(u) - sope(u); a = borda(u) - np.clip(.42 * d, .5, 5.2) * (.72 + .56 * suave(u / 5.5, u * 0, 7)); return pe_volta(u) * (1 - o) + a * o - 4.2 * np.exp(-((u - CM - 1.5) / 4.2) ** 2)
 
 GRUTAS = [(21.5, 6.6, 3.1, 2.9), (31.5, 8.6, .8, 4.2), (76., 7.6, 1.5, 3.4), (U_L0 + 13, 5.6, 4.6, 4.4), (U_S0 + 70, 7.4, 1.6, 2.2)]   # (u, y da base, meia largura, altura): encosta noroeste (Pã, Apolo), nordeste, a grande gruta de Aglauro a leste e uma fenda a sudoeste
 
@@ -94,6 +146,7 @@ def relevo(u, y):
     LE, SU = leste(u), sul(u)
     Oc = .5 + 2.5 * g ** 1.3 + 1.1 * (g2 - .4) + LE * (1.8 + 1.6 * np.sin((u - U_L0) / 5.6 + .6)) + SU * .5
     Th = 4.4 + 4.2 * suave(u / 13 + 3, u * 0, 13) + 1.6 * (suave(u / 5, u * 0, 14) - .5) - 1.6 * LE + 1.2 * SU
+    OE, SP = oeste(u), sope(u); Th = Th * (1 - OE) + (SP + np.minimum(Th * .55, .42 * (yt - SP))) * OE; Oc = Oc * (1 - .35 * OE)
     uw = u + 1.3 * (suave(u / 4, y / 4, 15) - .5) + .18 * y; yw = y + 1.2 * (suave(u / 5, y / 4, 16) - .5)
     pare = Oc + .10 * (yt - y)
     # 2) fraturas
@@ -105,7 +158,7 @@ def relevo(u, y):
     d_ = np.maximum(yt - y, 0)
     pare = np.minimum(pare, .12 + 1.9 * d_ + .35 * g + np.maximum(roc, -.3) * ss(.1, 1.4, d_))   # ombro: a rocha recua até o pé da muralha
     # 3) encosta de terra e pedras
-    q = np.clip((Th - y) / (Th + .6), 0, 1); base = Oc + .10 * (yt - Th)
+    q = np.clip((Th - y) / (Th - SP + .6), 0, 1); base = Oc + .10 * (yt - Th)
     tal = base + (W - base) * (q ** .92) + .55 * (suave(u / 3.2, y / 2.2, 18) - .5)
     pb, fb = blocos(u, y * 1.2, 1.9, 1.5, .55, .2, 50); ped = np.maximum(pb, 0) * ss(.05, .3, fb) * 1.3
     afl = ss(.52, .68, suave(u / 6, y / 3.5, 19))                                             # afloramentos no meio da encosta
@@ -118,10 +171,10 @@ def relevo(u, y):
     # limites: nunca além do pé da colina (onde Nikos anda) nem para dentro da muralha
     wt = np.broadcast_to(largura_teatro(u[0]), u.shape); folga = wt + 1.3 * ss(3.4, 5.5, y)      # atrás do teatro a rocha é quase um corte a prumo
     W2 = np.minimum(W + 90 * (wt < 90) * ss(3.4, 4.2, y), folga); W = np.where(wt < 90, W2, W)
-    ap = np.clip(W / 4.6, .12, 1); off = np.where(u > COMP_N, off * ap, off)
-    lim = W - .02 * y; off = np.clip(np.minimum(off, lim), .05, None)
-    # 4) emenda com a encosta antiga nas duas pontas (peça de teste)
-    mist = np.minimum(ss(0, 9, u), ss(0, 9, COMP - u))
+    ap = np.clip(W / 4.6, .12, 1); off = np.where((u > COMP_N) | (u < 2), off * ap, off)
+    lim = W - .02 * (y - SP) - OE * np.clip(.45 - .8 * (a2 + a3), 0, 1.3) * np.clip(W / 4, .2, 1); off = np.clip(np.minimum(off, lim), .05, None)
+    # 4) emenda com a encosta antiga nas duas pontas, onde o barranco da rampa acaba
+    mist = np.minimum(ss(0, 2, u - UMIN), ss(0, 6, COMP - u))
     alvo = np.minimum(afast_antigo(u, y), lim); off = np.where(mist < 1, np.maximum(alvo + .28 - .9 * (1 - ss(0, .12, mist)), 0) * (1 - mist) + off * mist, off)
     terra = (1 - m) * (1 - afl) * (1 - np.clip(ped * 2, 0, 1)); return off, dict(m=m, terra=terra, fenda=np.clip(fenda, 0, 1), gruta=gr, a=a1 + a2, y=y, yt=yt, Th=Th)
 
@@ -179,8 +232,8 @@ def malha(nome, V, F, C, cantos=None, normais=None):
     ob = bpy.data.objects.new(nome, me); COL.objects.link(ob); me.materials.append(MAT); return ob
 
 def rocha():
-    us = np.arange(0, COMP + PASSO, PASSO); ys = np.arange(-.6, 25.4, PASSO); nu, nv = len(us), len(ys)
-    s = np.linspace(0, 1, nv); U = np.tile(us, (nv, 1)); YT = pe_muro(U) + .9; Y = -.6 + (YT + .6) * s[:, None]
+    us = np.arange(UMIN, COMP, PASSO); ys = np.arange(-.6, 25.4, PASSO); nu, nv = len(us), len(ys)
+    s = np.linspace(0, 1, nv); U = np.tile(us, (nv, 1)); YT = pe_muro(U) + .9; YB = np.interp(U, _g, _pb) - .6; Y = YB + (YT - YB) * s[:, None]
     off, M = relevo(U, Y); off = alisar(off); x, z, nx, nz = linha(us); X = x + nx * off; Z = z + nz * off
     oc = np.clip((off - borrao(off, 4)) * .9, -1, .5) + np.clip((off - borrao(off, 11)) * .45, -.8, .4)
     V = np.stack([X, -Z, Y], -1).reshape(-1, 3)
@@ -193,17 +246,17 @@ def rocha():
     co = np.empty(len(m2.vertices) * 3); m2.vertices.foreach_get('co', co); co = co.reshape(-1, 3); fv = np.empty(nf * 3, int); m2.loops.foreach_get('vertex_index', fv); fv = fv.reshape(-1, 3)
     no = np.empty(nf * 3); m2.polygons.foreach_get('normal', no); no = no.reshape(-1, 3); N = np.stack([no[:, 0], no[:, 2], -no[:, 1]], 1)
     q = np.empty(nf * 6); m2.uv_layers['UY'].data.foreach_get('uv', q); cu = q.reshape(nf, 3, 2).mean(1); bpy.data.objects.remove(ob); bpy.data.meshes.remove(m2)
-    iu = np.clip((cu[:, 0] / PASSO).round().astype(int), 0, nu - 1); jv = np.clip(((cu[:, 1] + .6) / (YT[0, iu] + .6) * (nv - 1)).round().astype(int), 0, nv - 1)
+    iu = np.clip(((cu[:, 0] - UMIN) / PASSO).round().astype(int), 0, nu - 1); jv = np.clip(((cu[:, 1] - YB[0, iu]) / (YT[0, iu] - YB[0, iu]) * (nv - 1)).round().astype(int), 0, nv - 1)
     Mf = {k: v[jv, iu] for k, v in M.items()}; C = pintar(cu[:, 0], cu[:, 1], N, Mf, oc[jv, iu])
     cc, nn = unir_planos(fv, N, C, len(co)); nn = np.stack([nn[:, 0], -nn[:, 2], nn[:, 1]], 1)
     semear(us, Y, off, M)
     return dividir('Rocha', co, fv.tolist(), cu[:, 0], C, cc.reshape(-1, 3, 3), nn.reshape(-1, 3, 3))
 
-LADOS = (('norte', -1, COMP_N), ('leste', COMP_N, U_S0 - 2), ('sul', U_S0 - 2, 1e9))
+LADOS = (('norte', 0, COMP_N), ('leste', COMP_N, U_S0 - 2), ('sul', U_S0 - 2, CM), ('oeste', None, None))
 def dividir(nome, V, F, uf, C, cc=None, nn=None):
     r = []
     for lado, a, b in LADOS:
-        k = [i for i in range(len(F)) if a <= uf[i] < b]; novo = {}; FF = []
+        k = [i for i in range(len(F)) if (a <= uf[i] < b if a is not None else not 0 <= uf[i] < CM)]; novo = {}; FF = []
         for i in k: FF.append([novo.setdefault(v, len(novo)) for v in F[i]])
         VV = [tuple(V[v]) for v in novo]
         o = malha(nome + '_' + lado, VV, FF, np.array(C)[k], None if cc is None else cc[k].reshape(-1, 3), None if nn is None else nn[k].reshape(-1, 3)); r.append(o)
@@ -211,20 +264,20 @@ def dividir(nome, V, F, uf, C, cc=None, nn=None):
 
 def semear(us, Y, off, M):
     """Mato nas fendas e na encosta: só posições; o jogo usa as plantas que já tem (modelos/0ad)."""
-    rng = np.random.default_rng(11); L = []; nv = Y.shape[0]; LG = largura(us)
-    for passo_ in range(26000):
-        so_arvore = passo_ < 9000
+    rng = np.random.default_rng(11); L = []; nv = Y.shape[0]; LG = largura(us); SP = sope(us)
+    for passo_ in range(34000):
+        so_arvore = passo_ < 12000
         i = rng.integers(40, len(us) - 40); j = rng.integers(3, nv - 4); y = Y[j, i]; t = M['terra'][j, i]; W = LG[i]
         plano = off[j - 2, i] - off[j + 2, i]                                   # quanto a pedra avança embaixo: degrau onde cabe planta
-        encosta = t > .6 and 1.0 < y < 8; fresta = y > 7 and plano > .75 and M['gruta'][j, i] < .05
+        encosta = t > .6 and 1.0 < y - SP[i] < 8; fresta = y - SP[i] > (7 if 0 < us[i] < CM else 3) and plano > .75 and M['gruta'][j, i] < .05
         if not (encosta or fresta) or off[j, i] > W - .7: continue
         x, z, nx, nz = [float(q[0]) for q in linha(us[i:i + 1])]; o = float(off[j, i]); p = (x + nx * (o - .12), z + nz * (o - .12))
-        if so_arvore and (not encosta or fresta or y > 5 or sum(q[5] != 'arbusto' for q in L) >= 20): continue
+        if so_arvore and (not encosta or fresta or y - SP[i] > 5 or sum(q[5] != 'arbusto' for q in L) >= 26): continue
         tipo = ('oliveira' if rng.random() < .6 else 'cipreste') if so_arvore else 'arbusto'
         dist = {'arbusto': 2.6, 'oliveira': 6.5, 'cipreste': 7}[tipo]
         if any(math.hypot(p[0] - q[0], p[1] - q[2], y - q[1]) < max(dist, 2.6 if q[5] == 'arbusto' else 5) for q in L): continue
         L.append([round(p[0], 2), round(y - .15, 2), round(p[1], 2), round(float(rng.uniform(.55, .95) if fresta else rng.uniform(.8, 1.25)), 2), round(float(rng.uniform(0, 6.28)), 2), tipo])
-        if len(L) >= 112: break
+        if len(L) >= 140: break
     os.makedirs(RAIZ + '/modelos/acropole', exist_ok=True); json.dump(L, open(RAIZ + '/modelos/acropole/mato.json', 'w')); print('plantas', len(L), [sum(q[5] == k for q in L) for k in ('arbusto', 'oliveira', 'cipreste')])
 
 # ---------- muralha de blocos ----------
@@ -241,12 +294,13 @@ def bloco(V, F, C, u0, u1, y0, y1, o, cor, chanfro=.06, dentro=False):
 DOR = (64., 88.)   # x do trecho com os tambores (junto do Erecteion); a oeste, x 36 a 52, o entablamento
 def muralha():
     V, F, C = [], [], []; rng = np.random.default_rng(7); E = 1.75; ALT = .86
-    pedra = np.array([1.0, .88, .66]); cinza = np.array([.94, .89, .78]); esc = [f for f, _ in TRECHOS] + [COMP]
+    pedra = np.array([1.0, .88, .66]); cinza = np.array([.94, .89, .78]); esc = [t[0] for t in TRECHOS] + [COMP]
     ua = np.linspace(0, COMP_N, 800); xa = linha(ua)[0]; x2u = lambda x: float(np.interp(x, xa, ua)); ud0, ud1 = x2u(DOR[0]), x2u(DOR[1]); ue0, ue1 = x2u(36), x2u(54)
     yd0, yd1 = 22.68, 24.40; ye0, ye1 = 22.68, 24.40
-    for li, (f, h) in enumerate(TRECHOS):
-        a, bb = esc[li], esc[li + 1]; top = TOPO + h; recuo = [0, .16, .04, .22, .08, .18, .0, .2, .06][li % 9]; LB = 1.35 if a < COMP_N else 1.9; n = int(math.ceil((top - 10) / ALT)); fi = 0
-        for c in range(n):
+    for li, (f, top, E) in enumerate(TRECHOS):
+        a, bb = esc[li], esc[li + 1]; O_ = a < -.01 or a >= CM - .01; lv = li - sum(t[0] < -.01 for t in TRECHOS); recuo = [0, .05][li % 2] if O_ else [0, .16, .04, .22, .08, .18, .0, .2, .06][lv % 9]; LB = 1.2 if O_ else 1.35 if a < COMP_N else 1.9
+        chao_min = float(borda(np.linspace(a, bb, 5)).min()) if O_ else TOPO; n = int(math.ceil((top - float(pe_muro(np.linspace(a, bb, 9)).min()) + 1.4) / ALT)); fi = 0
+        for c in range(0 if O_ else n):
             y1 = top - c * ALT; y0 = y1 - ALT; u = a - (rng.random() * .9 if c % 2 else 0); fi += 1
             while u < bb:
                 L = rng.uniform(LB, LB + 1.15); v = u + L; v = bb if bb - v < .8 else v; u0, u1 = max(u, a), min(v, bb); u = v
@@ -259,7 +313,7 @@ def muralha():
                     elif u1 > nicho[1] + .15: u0 = nicho[1]
                     else: continue
                 oo = -recuo + rng.uniform(-.04, .04)
-                t = rng.random(); cor = (pedra * (1 - t) + cinza * t) * rng.uniform(.84, 1.06); alt = (y0 - 17) / 9; cor = cor * (.86 + .16 * np.clip(alt, 0, 1))
+                t = rng.random(); cor = (pedra * (1 - t) + cinza * t) * rng.uniform(.84, 1.06); alt = (y0 - 17) / 9 if not O_ else .7; cor = cor * (.86 + .16 * np.clip(alt, 0, 1))
                 man = float(suave(np.array([um / 3.]), np.array([y0 / 2.2]), 70)[0]); cor = cor * (.84 + .24 * man) * (1 - .20 * float(luz(np.array([um]))[1][0, 0]))
                 bloco(V, F, C, u0, u1, y0, y1, oo, cor, .07)
         # topo e face de dentro do lance (Nikos vê do alto)
@@ -267,9 +321,9 @@ def muralha():
         for i in range(k):
             b = len(V)
             for j in (i, i + 1):
-                for (o, y) in ((-recuo, t2), (-E, t2), (-E, TOPO - .6)): V.append((x[j] + nx[j] * o, -(z[j] + nz[j] * o), y))
+                for (o, y) in ((-recuo, t2), (-E, t2), (-E, chao_min - .6)): V.append((x[j] + nx[j] * o, -(z[j] + nz[j] * o), y))
             m = rng.uniform(.94, 1.04); F += [(b, b + 1, b + 4, b + 3), (b + 1, b + 2, b + 5, b + 4)]; C += [np.array([.83, .76, .62]) * m, np.array([.76, .68, .53]) * m]
-        y0 = TOPO - 1.32 + .86; c = 0                              # fiadas do lado de dentro
+        y0 = (top - .86 * math.ceil((top - chao_min) / .86)) if O_ else TOPO - 1.32 + .86; c = 0                              # fiadas do lado de dentro
         while y0 < top - .05:
             u = a - (.8 if c % 2 else 0); c += 1
             while u < bb:
@@ -278,9 +332,21 @@ def muralha():
             y0 += .86
         for uu, s in ((a, 1), (bb, -1)):                         # degraus entre os lances: tampa lateral
             x, z, nx, nz = linha(np.array([uu])); b = len(V); pb_ = float(pe_muro(np.array([uu]))[0]) - 1.2
-            for (o, y) in ((.02, pb_), (-E, pb_), (-E, t2), (.02, t2)): V.append((x[0] + nx[0] * o, -(z[0] + nz[0] * o), y))
-            F.append((b, b + 1, b + 2, b + 3) if s < 0 else (b + 3, b + 2, b + 1, b)); C.append(np.array([.60, .52, .39]))
-    g = np.arange(0, COMP + 1, 1.5); x, z, nx, nz = linha(np.minimum(g, COMP))                # fundo escuro atrás das juntas
+            fr = -.12 if O_ else .02
+            for (o, y) in ((fr, pb_), (-E, pb_), (-E, t2), (fr, t2)): V.append((x[0] + nx[0] * o, -(z[0] + nz[0] * o), y))
+            F.append((b, b + 1, b + 2, b + 3) if (s < 0) != O_ else (b + 3, b + 2, b + 1, b)); C.append(np.array([.60, .52, .39]))
+    for grupo in ([i for i, t in enumerate(TRECHOS) if t[0] < -.01], [i for i, t in enumerate(TRECHOS) if t[0] >= CM - .01]):     # oeste: as fiadas correm inteiras por baixo dos degraus
+        for k in range(int(max(TRECHOS[i][1] for i in grupo) / ALT + .5), 0, -1):
+            y1 = k * ALT; tem = [i for i in grupo if TRECHOS[i][1] > y1 - .1]
+            while tem:
+                f = 1
+                while f < len(tem) and tem[f] == tem[f - 1] + 1: f += 1
+                a, bb = esc[tem[0]], esc[tem[f - 1] + 1]; tem = tem[f:]; u = a - (rng.random() * .9 if k % 2 else 0)
+                while u < bb:
+                    v = u + rng.uniform(1.25, 2.3); v = bb if bb - v < .7 else v; u0, u1 = max(u, a), min(v, bb); u = v; um = np.array([(u0 + u1) / 2])
+                    if u1 - u0 < .1 or y1 < float(pe_muro(um)[0]) - 1.2: continue
+                    t = rng.random(); cor = (pedra * (1 - t) + cinza * t) * rng.uniform(.82, 1.04) * (.86 + .22 * float(suave(um / 3., np.array([y1 / 2.2]), 70)[0])) * (1 - .20 * float(luz(um)[1][0, 0])); bloco(V, F, C, u0, u1, y1 - ALT, y1, rng.uniform(-.04, .04), cor, .07)
+    g = np.arange(UMIN, COMP + 1, 1.5); x, z, nx, nz = linha(np.minimum(g, COMP))                # fundo escuro atrás das juntas
     for i in range(len(g) - 1):
         b = len(V); yt_ = min(float(topo_muro(np.array([g[i] + .01]))[0]), float(topo_muro(np.array([min(g[i + 1], COMP) - .01]))[0])) - .1
         for j in (i, i + 1):
@@ -314,9 +380,73 @@ def muralha():
                 else: bloco(V, F, C, u, v, 23.35, 24.4, -.1, np.array([1., .96, .86]), .04)
                 bloco(V, F, C, u, v, 22.68, 23.35, .04, np.array([.98, .93, .82]), .04)
             u = v
+    calcada(V, F, C, rng)
     Q = np.array([[sum(V[v][0] for v in f) / len(f), -sum(V[v][1] for v in f) / len(f)] for f in F]); uf = np.empty(len(F))
     for i in range(0, len(F), 2000): q = Q[i:i + 2000]; uf[i:i + 2000] = S0[np.argmin(np.hypot(q[:, None, 0] - P0[:, 0], q[:, None, 1] - P0[:, 1]), 1)]
     return dividir('Muralha', V, F, uf, C)
+
+def desenhado(x, z):                                         # altura da malha do terreno na tela (triângulos de 2 u, como em cidade.js)
+    u, v = x / 2, z / 2; i, j = math.floor(u), math.floor(v); f, g = u - i, v - j; h = lambda a, b: float(chao(a * 2, b * 2)); b_, c_ = h(i + 1, j), h(i, j + 1)
+    if f + g <= 1: a_ = h(i, j); return a_ + (b_ - a_) * f + (c_ - a_) * g
+    d_ = h(i + 1, j + 1); return d_ + (c_ - d_) * (1 - f) + (b_ - d_) * (1 - g)
+def calcada(V, F, C, rng):
+    """Fiada de lajes por dentro da mureta: borda do piso da rampa e do pátio. Acompanha o chão (Hg) de perto."""
+    for a, b in ((UMIN + .3, -.3), (CM + 3.5, COMP - .2)):      # chão contínuo até a mureta (o terreno do jogo recua para trás dela)
+        g = np.linspace(a, b, int((b - a) / .8)); x, z, nx, nz = linha(g); B0 = len(V); os_ = (.3, 1.0, 1.8, 2.7)
+        for k in range(len(g)):
+            for o in os_: X, Z = float(x[k] - nx[k] * o), float(z[k] - nz[k] * o); V.append((X, -Z, float(chao(X, Z)) + (.01 if o < 2 else -.06)))
+        for k in range(len(g) - 1):
+            for m in range(3): q = B0 + k * 4 + m; F.append((q, q + 1, q + 5, q + 4)); C.append(np.array([.655, .59, .455]))
+    for a, b in ((UMIN + 1, -1.5), (CM + 5.5, COMP - 1)):
+        u = a
+        while u < b:
+            v = min(u + rng.uniform(1.1, 1.9), b); q = u
+            for lar, e0 in ((.95, .66), (.85, 1.63)):
+                x, z, nx, nz = linha(np.array([u + .03, v - .03])); m = np.array([.70, .60, .44]) * rng.uniform(.88, 1.06); B_ = len(V)
+                for k in (0, 1):
+                    for o in (e0, e0 + lar - .05): X, Z = float(x[k] - nx[k] * o), float(z[k] - nz[k] * o); V.append((X, -Z, min(max(float(chao(X, Z)), desenhado(X, Z)), float(chao(X, Z)) + .3) + .05))
+                F.append((B_, B_ + 1, B_ + 3, B_ + 2)); C.append(m)
+            u = v
+
+def parede_reta(V, F, C, rng, p, q, y0, y1, pedra):
+    """Pano de blocos em fiadas, de p a q (x, z), com a face à direita de quem vai de p a q."""
+    L = math.hypot(q[0] - p[0], q[1] - p[1]); t = ((q[0] - p[0]) / L, (q[1] - p[1]) / L); n = (t[1], -t[0]); fi = 0; y = y1
+    while y > y0:
+        h = .62; u = -(rng.random() * .8 if fi % 2 else 0); fi += 1
+        while u < L:
+            v = u + rng.uniform(1.3, 2.1); v = L if L - v < .7 else v; a, b = max(u, 0), min(v, L); u = v
+            if b - a < .1: continue
+            o = rng.uniform(.10, .16); c = .05; B_ = len(V); cor = pedra * rng.uniform(.88, 1.06)
+            for (uu, yy, oo) in ((a, y - h, o - c), (b, y - h, o - c), (b, y, o - c), (a, y, o - c), (a + c, y - h + c, o), (b - c, y - h + c, o), (b - c, y - c, o), (a + c, y - c, o)): V.append((p[0] + t[0] * uu + n[0] * oo, -(p[1] + t[1] * uu + n[1] * oo), yy))
+            F.append((B_ + 7, B_ + 6, B_ + 5, B_ + 4)); C.append(cor)
+            for k, f in enumerate((.70, .88, 1.10, .88)): l = (k + 1) % 4; F.append((B_ + k, B_ + 4 + k, B_ + 4 + l, B_ + l)); C.append(np.clip(cor * f, 0, 1))
+        y -= h
+    B_ = len(V); V.extend([(a[0] + n[0] * .03, -(a[1] + n[1] * .03), yy) for yy in (y0, y1) for a in (p, q)]); F.append((B_ + 2, B_ + 3, B_ + 1, B_)); C.append(pedra * .55)      # fundo escuro atrás das juntas
+def bastiao():
+    """Torre de Atena Nice: reveste em blocos o volume que o jogo já tem (x 15,5 a 28,5; z 86,4 a 96) e desce até a rocha."""
+    V, F, C = [], [], []; rng = np.random.default_rng(5); cor = np.array([.82, .73, .57]); T = TOPO + 1.8; x0, x1, z0, z1 = 15.5, 28.5, 86.4, 96.
+    parede_reta(V, F, C, rng, (x0, z1), (x0, z0), 17.2, T - .3, cor); parede_reta(V, F, C, rng, (x0, z0), (x1, z0), 19, T - .3, cor); parede_reta(V, F, C, rng, (x1, z1), (x0, z1), 22, T - .3, cor); parede_reta(V, F, C, rng, (x1, z0), (x1, z1), 23.4, T - .3, cor)
+    def caixa(a, b, c, d, e, f, k):                          # cornija e piso
+        B_ = len(V); V.extend([(x, -z, y) for y in (c, d) for x, z in ((a, e), (b, e), (b, f), (a, f))])
+        for q, m in (((4, 7, 6, 5), 1.04), ((0, 1, 2, 3), .7), ((0, 4, 5, 1), .9), ((1, 5, 6, 2), .9), ((2, 6, 7, 3), .9), ((3, 7, 4, 0), .9)): F.append(tuple(B_ + i for i in q)); C.append(np.clip(k * m, 0, 1))
+    caixa(x0 - .32, x1 + .2, T - .3, T + .03, z0 - .32, z1 + .32, np.array([.86, .79, .66]))
+    return [malha('Muralha_bastiao_oeste', V, F, np.array(C))]
+
+# ---------- chão do jogo debaixo da rocha do oeste: vértices da malha do terreno (a cada 2 u) que precisam sair da frente ----------
+def mover_terreno():
+    R = []
+    for X in range(-12, 34, 2):
+        for Z in range(46, 106, 2):
+            g = math.degrees(math.atan2(Z - CZ, X - CX))
+            if -159.7 < g < 160.6: continue                  # a volta é tratada no jogo (acropole-montanha.js)
+            d = np.hypot(P0[:, 0] - X, P0[:, 1] - Z); i = int(np.argmin(d)); u = float(S0[i]); x, z, nx, nz = [float(q[0]) for q in linha(np.array([u]))]; q = (X - x) * nx + (Z - z) * nz
+            if d[i] > abs(q) + .6: continue                   # fora das pontas da linha
+            w, tb, sp = float(np.interp(u, _g, _w)), float(borda(u)), float(sope(u)); h = float(chao(X, Z))
+            if -.5 < q < -.05 and tb - sp >= 1.2: R.append([X, Z, round(x - nx * .55, 2), round(float(chao(x - nx * .55, z - nz * .55)), 2), round(z - nz * .55, 2)]); continue
+            if q < -.05 or q > w + .4 or tb - sp < 1.2: continue
+            if q < 2.9: R.append([X, Z, round(x - nx * .33, 2), round(min(sp, h), 2), round(z - nz * .33, 2)])
+            elif not anda(X, Z): R.append([X, Z, X, round(min(sp + .1, h), 2), Z])
+    json.dump(R, open(RAIZ + '/modelos/acropole/chao-oeste.json', 'w')); print('vertices do chao', len(R))
 
 # ---------- cena própria ----------
 NOME = 'Acropole_Montanha'
@@ -328,7 +458,28 @@ for c in cena.collection.children:
 MAT = bpy.data.materials.get('Pedra_Acropole') or bpy.data.materials.new('Pedra_Acropole'); MAT.use_nodes = True; nt = MAT.node_tree; nt.nodes.clear()
 o_ = nt.nodes.new('ShaderNodeOutputMaterial'); p_ = nt.nodes.new('ShaderNodeBsdfPrincipled'); v_ = nt.nodes.new('ShaderNodeVertexColor'); v_.layer_name = 'Color'
 nt.links.new(v_.outputs['Color'], p_.inputs['Base Color']); nt.links.new(p_.outputs[0], o_.inputs[0]); p_.inputs['Roughness'].default_value = 1; MAT.use_backface_culling = True
-pecas = rocha() + muralha(); tot = 0
+def aliviar(arq):
+    """Regrava o GLB com normais em 8 bits e cores em 8 bits (mesma malha, cerca de um terço menor)."""
+    import struct
+    d = open(arq, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20 + n]); bi = d[20 + n + 8:]; out = bytearray(); bv = []
+    papel = {}
+    for m in j['meshes']:
+        for q in m['primitives']:
+            for k, i in q['attributes'].items(): papel[i] = k
+    for i, a in enumerate(j['accessors']):
+        v = j['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); T = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}[a['componentType']]; w = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}[a['type']]
+        x = np.frombuffer(bi, T, a['count'] * w, o).reshape(-1, w); k = papel.get(i, '')
+        if k == 'NORMAL': x = np.c_[np.round(x * 127), np.zeros(len(x))].astype(np.int8); a.update(componentType=5120, normalized=True); tam = 4
+        elif k.startswith('COLOR') and T is np.uint16: x = np.round(x / 257).astype(np.uint8); a.update(componentType=5121, normalized=True); tam = 4
+        else: tam = None
+        a.pop('byteOffset', None); a.pop('min' if k != 'POSITION' else '', None); a.pop('max' if k != 'POSITION' else '', None); b = x.tobytes(); e = dict(buffer=0, byteOffset=len(out), byteLength=len(b), target=v.get('target', 34962 if k else 34963))
+        if tam: e['byteStride'] = tam
+        a['bufferView'] = len(bv); bv.append(e); out += b + b'\0' * (-len(b) % 4)
+    j['bufferViews'] = bv; j['buffers'] = [dict(byteLength=len(out))]
+    for c in ('extensionsUsed', 'extensionsRequired'): j[c] = sorted(set(j.get(c, [])) | {'KHR_mesh_quantization'})
+    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(arq, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + bytes(out))
+
+pecas = rocha() + muralha() + bastiao(); tot = 0; mover_terreno()
 dest = RAIZ + '/modelos/acropole'; os.makedirs(dest, exist_ok=True)
 for lado, _, _ in LADOS:
     bpy.ops.object.select_all(action='DESELECT'); n = 0
@@ -336,5 +487,5 @@ for lado, _, _ in LADOS:
         if o.name.split('.')[0].endswith('_' + lado): o.select_set(True); o.data.calc_loop_triangles(); n += len(o.data.loop_triangles); bpy.context.view_layer.objects.active = o
     arq = dest + '/montanha-' + lado + '.glb'; tot += n
     bpy.ops.export_scene.gltf(filepath=arq, export_format='GLB', use_selection=True, use_active_scene=True, export_yup=True, export_texcoords=False, export_normals=True, export_vertex_color='ACTIVE', export_all_vertex_colors=False, export_animations=False)
-    print(lado, 'triangulos', n, os.path.getsize(arq) // 1024, 'KB')
+    aliviar(arq); print(lado, 'triangulos', n, os.path.getsize(arq) // 1024, 'KB')
 print('total', tot, 'comprimento', round(COMP, 1), 'leste', round(U_L0), round(U_L1), 'sul', round(U_S0)); print('angulos', [round(math.degrees(math.atan2(q[1] - CZ, q[0] - CX)), 1) for q in (P0[0], P0[-1])], P0[-1])

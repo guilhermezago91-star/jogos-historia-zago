@@ -7,8 +7,8 @@ import { carregarGLBLocal } from '../motor/assets.js';
 import { plantar } from './flora-corredor.js';
 import { TEATRO } from './teatro.js';
 
-// trecho coberto: ângulo em volta do centro da colina (atan2(z, x), em graus; norte = -90, leste = 0, sul = 90). Fica de fora o oeste: rampa, Propileus e bastião de Nice.
-const LADOS = ['norte', 'leste', 'sul'], VOLTA = [-162.7, 163.6];
+// trecho coberto: ângulo em volta do centro da colina (atan2(z, x), em graus; norte = -90, leste = 0, sul = 90). O oeste (rampa, pátio dos Propileus e bastião de Nice) tem o chão tratado à parte, por chao-oeste.json.
+const LADOS = ['norte', 'leste', 'sul', 'oeste'], VOLTA = [-162.7, 163.6];
 const antigas = [];
 let colina = null, trocada = false;
 const C = () => colina || (colina = PLANTA.terrain_hills.find(h => h.id === 'acropole'));
@@ -23,8 +23,8 @@ const PERTO = [[0, 0], [1.2, 0], [-1.2, 0], [0, 1.2], [0, -1.2]];
 const pertoDePisar = (x, z) => PERTO.some(([a, b]) => { const h = Hg(x + a, z + b); return h > .04 && h < 12 && slopeAt(x + a, z + b) <= MOV.INCLINACAO_MAX; });
 
 // Rebaixa o terreno só debaixo da rocha nova. As normais antigas ficam: o chão em volta não muda de luz.
-function abaixarTerreno(scene) {
-  const t = scene.getObjectByName('terreno'), p = t.geometry.attributes.position, h = C();
+function abaixarTerreno(scene, oeste) {
+  const t = scene.getObjectByName('terreno'), p = t.geometry.attributes.position, p0 = p.array.slice(), h = C();
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), z = p.getZ(i), dx = Math.abs(x - h.x) / h.rx, dz = Math.abs(z - h.z) / h.rz;
     if (dx >= 1 || dz >= 1) continue;
@@ -37,6 +37,9 @@ function abaixarTerreno(scene) {
     else if (k > .83 && k <= .9) puxar(.815, fundo);        // a queda do topo até o chão fica em pé, escondida atrás da muralha e da rocha
     else if (k > .8 && k <= .83) puxar(.8, h.height);
   }
+  // oeste: vértices que ficariam na frente do arrimo vão para trás dele: [x, z] de origem -> [x, y, z]
+  const onde = new Map(); for (let i = 0; i < p.count; i++) { const x = p0[i * 3], z = p0[i * 3 + 2]; if (x > -16 && x < 36 && z > 40 && z < 110) onde.set(x + ',' + z, i); }
+  for (const [X, Z, x, y, z] of oeste) { const i = onde.get(X + ',' + Z); if (i !== undefined) p.setXYZ(i, x, y, z); }
   p.needsUpdate = true;
 }
 
@@ -50,11 +53,11 @@ function plantarMato(scene) {
 }
 
 export function trocarMontanha(scene) {
-  return Promise.all(LADOS.map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))).then(glbs => {
+  return Promise.all([fetch('modelos/acropole/chao-oeste.json').then(r => r.json()), ...LADOS.map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))]).then(([oeste, ...glbs]) => {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1) });   // cor e sombra das fendas já vêm pintadas nos vértices
     const grupo = new THREE.Group(); grupo.name = 'Montanha da Acrópole';
     glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = mat; }); grupo.add(o); });
-    scene.add(grupo); abaixarTerreno(scene); plantarMato(scene);
+    scene.add(grupo); abaixarTerreno(scene, oeste); plantarMato(scene);
     trocada = true; antigas.forEach(esconder);
   }).catch(erro => console.warn('Montanha da Acrópole: relevo antigo em uso.', erro && erro.message));
 }
