@@ -827,7 +827,7 @@ export async function rodar() {
         clica(/Continuar/); await sleep(5); const pista1 = $('dRole').textContent; clica(/porque a maior frota|Porque a maior frota/i) || botoes()[1].click(); await sleep(5); const fb1 = $('dTxt').textContent; clica(/Continuar/); await sleep(5);
         botoes()[1].click(); await sleep(5); clica(/Continuar/); await sleep(5); botoes()[1].click(); await sleep(5); clica(/Continuar/); await sleep(5);
         const fimM = $('dWho').textContent; clica(/Voltar ao dia da assembleia/); await sleep(5);
-        ok('Ágora: mistério das hermas (nove hermas viram quebradas, três pistas com pergunta, desfecho e as hermas voltam inteiras)',
+        ok('Ágora: mistério das hermas (as hermas viram quebradas, três pistas com pergunta, desfecho e as hermas voltam inteiras)',
           quebradas && /acorda assustada/.test(abre1) && /Pista 1 de 3/.test(pista1) && /Boa pista/.test(fb1) && /nunca foi resolvido/.test(fimM) && H.HERMAS.inteiras.visible && !H.HERMAS.quebradas.visible && $('dlg').hidden && Dsc.feito('misterio'), [quebradas, abre1, pista1, fb1, fimM]);
         const { ARMEIRO } = await import('../js/mundo/agora-extras.js');
         const oficinasArmeiro = C.COLLIDERS.filter(c => c.tag === 'armeiro');

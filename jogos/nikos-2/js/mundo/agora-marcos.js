@@ -102,17 +102,31 @@ function afrodite(B) {
 }
 
 /* ---------- marcos de limite (horoi): pedra baixa com a inscrição ΗΟΡΟΣ ΕΙΜΙ ΤΕΣ ΑΓΟΡΑΣ ("sou o limite da ágora") ---------- */
+export function texHoros() {   // a inscrição corre no alto e desce pelo lado direito, como na prancha (D-101)
+  const cv = document.createElement('canvas'); cv.width = 128; cv.height = 256; const c = cv.getContext('2d');
+  c.fillStyle = '#efe6d4'; c.fillRect(0, 0, 128, 256); c.fillStyle = '#5a3a2a'; c.font = 'bold 19px serif';
+  c.fillText('ΗΟΡΟΣ ΕΙΜΙ', 6, 30, 116);
+  c.textAlign = 'center'; [...'ΤΕΣΑΓΟΡΑΣ'].forEach((t, i) => c.fillText(t, 108, 56 + i * 21));
+  return new THREE.CanvasTexture(cv);
+}
 function marcos(scene, B) {
-  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 128; const c = cv.getContext('2d');
-  c.fillStyle = '#efe6d4'; c.fillRect(0, 0, 64, 128); c.fillStyle = '#5a3a2a'; c.font = 'bold 13px serif';
-  ['ΗΟΡΟΣ', 'ΕΙΜΙ', 'ΤΕΣ', 'ΑΓΟ', 'ΡΑΣ'].forEach((t, i) => c.fillText(t, 6, 22 + i * 22));
-  const mat = new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv) }), geo = new THREE.PlaneGeometry(.45, .95);
-  for (const [x, z, ry] of [[-72.5, 9.5, Math.PI / 2], [-58, -72, Math.PI / 4]]) {   // virados para quem entra na praça
+  const mat = new THREE.MeshStandardMaterial({ map: texHoros() }), geo = new THREE.PlaneGeometry(.45, .95);
+  for (const [x, z, ry] of [[-72.5, 9.5, Math.PI / 2], [-58, -72, Math.PI / 4], [-56.3, -9, Math.PI / 2], [-56.3, 4, Math.PI / 2]]) {   // virados para quem entra na praça
     const y = groundY(x, z);
     B.box(x, y, z, .55, 1.2, .5, ry, PEDRA);
     const p = new THREE.Mesh(geo, mat); p.position.set(x + Math.sin(ry) * .26, y + .7, z + Math.cos(ry) * .26); p.rotation.y = ry; scene.add(p);
     addCirc(x, z, .4, 'horos');
   }
+  // a mesma inscrição no marco do sul da praça (a pedra é de agora.js)
+  { const L = LOC.horos, p = new THREE.Mesh(geo, mat); p.position.set(L.x, groundY(L.x, L.z) + .68, L.z + .285); scene.add(p); }
+  // perirrantério (bacia de água para se purificar) na entrada noroeste, junto das hermas (prancha, D-101)
+  const bx = -57.5, bz = -77, y = groundY(bx, bz), pedra = new THREE.MeshStandardMaterial({ color: 0xf1eadc, roughness: .6, side: THREE.DoubleSide });
+  B.parte(new THREE.CylinderGeometry(.13, .18, .9, 12), 0xbfb7a3, bx, y + .45, bz);
+  const perfil = [[0, 0], [.2, 0], [.36, .07], [.48, .21], [.52, .25], [.47, .25], [.33, .1], [0, .07]].map(([r, h]) => new THREE.Vector2(r, h));
+  const bacia = new THREE.Mesh(new THREE.LatheGeometry(perfil, 24), pedra); bacia.position.set(bx, y + .88, bz); scene.add(bacia);
+  const agua = new THREE.Mesh(new THREE.CircleGeometry(.46, 24).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x6fb4d6, emissive: 0x1a3a50, roughness: .3 }));
+  agua.position.set(bx, y + 1.09, bz); scene.add(agua);
+  addCirc(bx, bz, .52, 'horos-bacia');
 }
 
 /* ---------- estelas com leis e decretos diante da Estoa Real (leis) e do Bouleutério (decretos do Conselho) ---------- */
