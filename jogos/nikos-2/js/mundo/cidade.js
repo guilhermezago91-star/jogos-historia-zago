@@ -28,6 +28,7 @@ const MONTADAS_FORA = new Set(['house',
   'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos',   // Ágora: agora.js (Fase 6.1)
   'propylaea', 'parthenon', 'erechtheion', 'nike', 'promachos', 'sacred_olive',   // Acrópole: acropole.js (Fase 6.3)
   'theatre', 'dionysus',   // Teatro de Dioniso: teatro.js (D-058); templo antigo de Dioniso: teatro-santuario.js (D-060)
+  'prytaneion',   // Pritaneu: pritaneu.js (D-101)
   'academy']);   // ginásio da Academia: academia.js (D-062)
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }

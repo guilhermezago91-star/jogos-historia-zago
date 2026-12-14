@@ -12,7 +12,7 @@ const CAMPOS = { olival: 'Olival sagrado', vinhedo: 'Vinhas', trigal: 'Trigais',
 const NOMES = { herms: 'Hermas', sacred_olive: 'Oliveira sagrada', demosion_sema: 'Demósion Sema', dionysus: 'Santuário de Dioniso', theatre: 'Teatro de Dionísio' };
 const SEM_AVISO = new Set(['horos']);
 // construções que não têm lote na Planta C (posições dos próprios módulos: D-060, D-080, D-087)
-const EXTRAS = [['Strategeion', -82, -4, 8, 10], ['Casa da Moeda', 6.5, -11.5, 7, 9], ['Prisão', -77, 16, 10, 8],
+const EXTRAS = [['Strategeion', -82, -4, 10, 8], ['Casa da Moeda', 6.5, -11.5, 7, 9], ['Prisão', -77, 16, 10, 8],
   ['Taverna', -131, -67, 12, 10], ['Padaria e moinho', -199.17, -131.13, 12, 12], ['Estalagem', -152.58, -167.13, 12, 12], ['Banhos', -206.96, -147.84, 12, 12]];
 
 const limpo = nome => nome.replace(/\*+$/, '');

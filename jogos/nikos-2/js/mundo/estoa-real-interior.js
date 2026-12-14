@@ -44,7 +44,7 @@ function texLei() {
 }
 
 // mesa do 0 A.D. (a mesma do Bouleutério), no tamanho pedido; se não carregar, fica uma mesa de caixas
-function mesa(scene, x, y, z, larg, alt, fundo) {
+export function mesaDeMadeira(scene, x, y, z, larg, alt, fundo) {
   carregarGLBLocal('./modelos/0ad/props-table-rect.glb').then(({ scene: src }) => {
     const g = new THREE.Group(), o = src.clone(true);
     o.updateMatrixWorld(true);
@@ -137,7 +137,7 @@ export function mobiliarEstoaReal(scene, { x: X, z: Z, y0 }, modelo, camera, gen
   /* ---------- mesa do escriba, no canto nordeste ---------- */
   {
     const x = X + 7.1, z = Z - 1.2, xc = X + 7.82;
-    mesa(scene, x, C, z, .72, .78, 1.3);
+    mesaDeMadeira(scene, x, C, z, .72, .78, 1.3);
     M.box('madeira', x, C + .78, z - .15, .3, .035, .4, MAD);
     M.box('liso', x, C + .815, z - .15, .24, .008, .32, 0x6b5638);
     vaso(M, x - .12, C + .78, z + .42, .09, .22, 0x2a1c14);
@@ -152,7 +152,7 @@ export function mobiliarEstoaReal(scene, { x: X, z: Z, y0 }, modelo, camera, gen
   const rolo = new THREE.CylinderGeometry(.055, .055, .5, 10).rotateZ(Math.PI / 2);
   for (const lx of [-3.9, 3.9]) {
     const x = X + lx, z = Z - .02;
-    mesa(scene, x, C, z, 1.05, .72, .52);
+    mesaDeMadeira(scene, x, C, z, 1.05, .72, .52);
     vaso(M, x - .3, C + .72, z, .13, .46, 0x2a1c14);
     for (const [a, b, h] of [[.18, -.1, 0], [.2, .04, 0], [.19, -.03, .09]]) M.parte('liso', rolo, 0xd9c394, x + a, C + .775 + h, z + b);
     addOBB(x, z, .55, .29, 0, 'estoa-real-mesa', [-1e9, C + 1.1]);

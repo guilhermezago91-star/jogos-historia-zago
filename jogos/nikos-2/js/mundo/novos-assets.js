@@ -130,7 +130,7 @@ function strategeion(g) {
   const E = AGORA.entradas && AGORA.entradas.strategeion; if (!E || !E.fora) return;
   const [fx, fz] = E.fora, P0 = AGORA.predios.strategeion;
   const ang = Math.atan2(fx - P0.x, fz - P0.z);   // a frente do prédio aponta para fora
-  [-1, 1].forEach(k => objeto('hoplite-shield', g, fx + Math.cos(ang) * k * 3.4, fz - Math.sin(ang) * k * 3.4, { rot: ang, rx: -.22, s: 1, col: .0, via: 0, max: 3, onde: 'Strategeion' }));
+  E.escudos.forEach(([x, z]) => objeto('hoplite-shield', g, x, z, { fixo: true, rot: ang, rx: -.22, s: 1, col: .0, onde: 'Strategeion' }));
 }
 
 /* ---------- Cerâmico: um tear de pesos ao ar livre, ao lado da segunda oficina (tecelagem doméstica de bairro; fora das casas do 019, onde ninguém o veria) ---------- */
