@@ -17,6 +17,8 @@ import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
+import { MONTANHA_NOVA } from '../config.js';
+import { pecaAntiga } from './acropole-montanha.js';
 
 const MADEIRA = 0x6b4f30, BRONZE_C = 0x7a5a2a, PEDRA = 0xd8cfb8, MARMORE = 0xece4d0;
 export const VIDA_ACRO = { fogo: null, fumaca: null, pedreiros: [], visitantes: [], altar: [], lamparinas: 0 };
@@ -85,17 +87,18 @@ export function construirVidaAcropole(scene) {
   });
 
   // ---------- memorial das Guerras Médicas: tambores de coluna e blocos do templo queimado pelos persas, na face externa da muralha norte ----------
-  const h = PLANTA.terrain_hills.find(o => o.id === 'acropole'), N = 84, Pts = [];
+  const h = PLANTA.terrain_hills.find(o => o.id === 'acropole'), N = 84, Pts = [], M = MONTANHA_NOVA ? new Batch() : B;   // na montanha nova, o memorial faz parte da muralha modelada
   for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = .81 / Math.pow(Math.abs(c) ** 3 + Math.abs(s) ** 3, 1 / 3); Pts.push([h.x + h.rx * c * k, h.z + h.rz * s * k]); }
   for (let i = 0; i < N; i++) {
     const a = Pts[i], b = Pts[(i + 1) % N], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
     if (mz > h.z - 20 || mx < 36 || mx > 88) continue;                       // só o trecho norte, de frente para a Ágora
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = (b[0] - a[0]) / L, tz = (b[1] - a[1]) / L, nx = tz, nz = -tx;   // normal para fora (norte)
     const ang = Math.atan2(tx, tz);
-    if (mx < 52) { for (let k = -1; k <= 1; k += 2) B.box(mx + tx * k * L / 4 + nx * .58, Y - .2, mz + tz * k * L / 4 + nz * .58, L / 2 - .1, .7, .1, ang + Math.PI / 2, k > 0 ? 0x2f4f8f : 0xd6ccb4); continue; }   // tríglifos e métopas
-    for (const k of [-.25, .25]) B.parte(new THREE.CylinderGeometry(.75, .75, .2, 16), 0xd6ccb4, mx + tx * k * L + nx * .6, Y - .3, mz + tz * k * L + nz * .6, { rx: Math.PI / 2, ry: Math.atan2(nx, nz) });   // tambores
+    if (mx < 52) { for (let k = -1; k <= 1; k += 2) M.box(mx + tx * k * L / 4 + nx * .58, Y - .2, mz + tz * k * L / 4 + nz * .58, L / 2 - .1, .7, .1, ang + Math.PI / 2, k > 0 ? 0x2f4f8f : 0xd6ccb4); continue; }   // tríglifos e métopas
+    for (const k of [-.25, .25]) M.parte(new THREE.CylinderGeometry(.75, .75, .2, 16), 0xd6ccb4, mx + tx * k * L + nx * .6, Y - .3, mz + tz * k * L + nz * .6, { rx: Math.PI / 2, ry: Math.atan2(nx, nz) });   // tambores
   }
 
+  if (MONTANHA_NOVA) { const m = M.mesh(); scene.add(m); pecaAntiga(m); }
   scene.add(B.mesh());
   canteiroErecteion(scene, Y);
   sacrificio(scene, Y);

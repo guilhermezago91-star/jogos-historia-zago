@@ -13,8 +13,8 @@ function carregar(url) {
   return new Promise((res, rej) => THREE.GLTFLoader ? new THREE.GLTFLoader().load(url, res, undefined, rej) : rej(new Error('GLTFLoader ausente')));
 }
 
-// Instancia todas as malhas do GLB nos pontos dados: [x, z, escala, giro]. Altura final de referência: alvo.
-function plantar(scene, gl, pts, alvo, claro) {
+// Instancia todas as malhas do GLB nos pontos dados: [x, z, escala, giro, altura do chão (opcional; sem ela, Hg)]. Altura final de referência: alvo.
+export function plantar(scene, gl, pts, alvo, claro) {
   const raiz = gl.scene; raiz.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(raiz), k = alvo / (b.max.y - b.min.y), o = new THREE.Object3D(), mo = new THREE.Matrix4();
   let n = 0;
@@ -23,8 +23,8 @@ function plantar(scene, gl, pts, alvo, claro) {
     const mat = m.material.clone(); mat.alphaTest = .35; mat.transparent = false; mat.side = THREE.DoubleSide;
     if (claro && mat.emissive) { mat.emissive.setHex(claro); mat.emissiveIntensity = 1; }   // a textura é muito escura: um brilho verde-oliva a clareia
     const im = new THREE.InstancedMesh(m.geometry, mat, pts.length); im.castShadow = true; im.frustumCulled = false;
-    pts.forEach(([x, z, s, giro], i) => {
-      o.position.set(x, Hg(x, z) - b.min.y * k * s, z); o.rotation.set(0, giro, 0); o.scale.setScalar(k * s); o.updateMatrix();
+    pts.forEach(([x, z, s, giro, y = Hg(x, z)], i) => {
+      o.position.set(x, y - b.min.y * k * s, z); o.rotation.set(0, giro, 0); o.scale.setScalar(k * s); o.updateMatrix();
       im.setMatrixAt(i, mo.multiplyMatrices(o.matrix, m.matrixWorld));
     });
     scene.add(im); n++;

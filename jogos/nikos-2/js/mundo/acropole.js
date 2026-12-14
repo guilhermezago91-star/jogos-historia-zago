@@ -11,6 +11,8 @@ import { luzes } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
+import { trocarMontanha, naFace, pecaAntiga } from './acropole-montanha.js';
+import { MONTANHA_NOVA } from '../config.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 export const ACROPOLE = { oliveira: [0, 0], porta: [0, 0], altar: [0, 0], interior: null, telhado: null };
@@ -20,7 +22,7 @@ export const ALTAR = { x: 82, z: 65 };   // Grande Altar de Atena: a leste do Er
 
 export function construirAcropole(scene) {
   const B = new Batch(), F = new Faixas(), BT = new Batch(), Y = Hg(LOC.parthenon.x, LOC.parthenon.z);   // altura do platô
-  recinto(B, Y); propileus(B, F, BT, Y); partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
+  const antigo = new Batch(); recinto(B, Y, antigo); propileus(B, F, BT, Y); partenon(B, F, Y); erecteion(B, Y); pandroseion(B, Y); atenaNice(B, F, Y); grandeAltar(B, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
@@ -28,6 +30,7 @@ export function construirAcropole(scene) {
   promacos(scene, Y);
   construirOliveira(scene);
   construirInterior(scene);
+  if (MONTANHA_NOVA) { const m = antigo.mesh(); scene.add(m); OCLUSORES.push(m); pecaAntiga(m, true); trocarMontanha(scene); }
 }
 
 /* ---------- peças ---------- */
@@ -77,14 +80,14 @@ function parede(B, x0, z0, x1, z1, y0, h, esp, hex, tag) {   // segmento reto, c
 
 /* ---------- muralha do recinto sagrado ---------- */
 // Segue a borda do platô (superelipse da Planta C), com um vão no oeste: o pátio diante dos Propileus, onde a rampa chega.
-function recinto(B, Y) {
+function recinto(B, Y, antigo) {   // antigo: trechos que a montanha nova substitui na tela (a colisão é a mesma)
   const h = PLANTA.terrain_hills.find(o => o.id === 'acropole'), N = 84, P = [];
   for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = .81 / Math.pow(Math.abs(c) ** 3 + Math.abs(s) ** 3, 1 / 3); P.push([h.x + h.rx * c * k, h.z + h.rz * s * k]); }
   for (let i = 0; i < N; i++) {
     const a = P[i], b = P[(i + 1) % N], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2;
     if (mx < 22.5 && mz > 68.5 && mz < 87.5) continue;   // pátio dos Propileus
     const base = Math.min(Hg(a[0], a[1]), Hg(b[0], b[1]), Hg(mx, mz)) - 1.5;
-    parede(B, a[0], a[1], b[0], b[1], base, Y + 1.9 - base, 1.1, 0xcfc2a0, 'recinto');
+    parede(MONTANHA_NOVA && naFace(mx, mz) ? antigo : B, a[0], a[1], b[0], b[1], base, Y + 1.9 - base, 1.1, 0xcfc2a0, 'recinto');
   }
   parede(B, 17.9, 68.4, 20.5, 68.4, Y - .5, 2.4, 1, 0xcfc2a0, 'recinto');   // liga o recinto à ala norte dos Propileus
 }

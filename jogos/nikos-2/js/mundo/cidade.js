@@ -97,7 +97,8 @@ function buildTerrain(scene) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeVertexNormals();
-  add(scene, new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  const terreno = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })); terreno.name = 'terreno';
+  add(scene, terreno);
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: new THREE.Color(0.58, 0.60, 0.38) }));
   far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
 }
