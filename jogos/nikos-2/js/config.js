@@ -16,8 +16,8 @@ export const INICIO_PILOTO = (location.search.match(/inicio=(019|065|067)/) || [
 const Q022_PADRAO = 'novo';
 export const Q022_NOVO = ((location.search.match(/quarteirao=(novo|antigo)/) || [])[1] || Q022_PADRAO) === 'novo';
 export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão desde 07/12/2026 (D-079): oliveiras do 0 A.D.; ?olival=antigo volta às antigas
-// Montanha da Acrópole modelada no Blender (13/12/2026): estilo aprovado na face norte (D-102); a volta inteira aguarda aprovação. Só aparece com ?montanha=nova.
-export const MONTANHA_NOVA = /montanha=nova/.test(location.search);
+// Montanha da Acrópole modelada no Blender (13/12/2026): estilo aprovado pelo professor, ligada por padrão em 14/12/2026 (D-102). ?montanha=antiga volta à encosta anterior.
+export const MONTANHA_NOVA = !/montanha=antiga/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

@@ -8,7 +8,7 @@ Branch `nikos-2-acropole-topografia`, a partir de `11a108f` (nikos-2-paridade). 
 - Adotado no plano que ele aprovou: mapa (Planta C) e altura ficam como estão; só muda a parede de pedra.
 
 ## Onde paramos
-Acabamento pronto (**aguardando aprovação visual**). Os quatro lados estão aprovados (13 e 14/12/2026). Decisão D-102. Só aparece com `?montanha=nova`.
+Montanha aprovada pelo professor e ligada por padrão em 14/12/2026 (D-102). `?montanha=antiga` volta à encosta anterior.
 
 ## Como funciona
 - `docs/modelagem/relevo-acropole.json`: altura (`Hg`) e chão andável, exportados do jogo, passo 1 u.
@@ -17,7 +17,8 @@ Acabamento pronto (**aguardando aprovação visual**). Os quatro lados estão ap
 - Chão, inclinação e colisão não mudaram (`Hg`, `addOBB`). Se o GLB falhar, fica o visual antigo.
 
 ## Próximos passos
-1. Com o ok final, ligar por padrão (`MONTANHA_NOVA` em `js/config.js`) e medir em computador escolar.
+1. Medir em computador escolar.
+2. Juntar na `nikos-2-paridade` (só `--ff-only`, com o ok do professor).
 
 ## Pontos de atenção
 - 63.124 triângulos (teto proposto no pacote: 60 mil) e 4,1 MB (teto: 5 MB). `aliviar()` regrava normais e cores em 8 bits.
@@ -52,3 +53,6 @@ Com `?montanha=nova` e sem: `acropole-teatro` 40 de 40, `fumaca` 283 de 283.
 `comGrao()` (acropole-montanha.js) desenha o grão da pedra num canvas e o projeta pelos três lados; o piso (`Piso_oeste`) fica sem ele. `calcada()` é uma superfície só, com as juntas na cor.
 13.983 pontos andáveis: piso no máximo 0,09 u acima do pé; nenhuma rocha ou mureta. Maior diferença pé/malha do terreno 0,72 (antes 0,96).
 Vista da Ágora: 691 → 705 chamadas, 774 mil → 854 mil triângulos. FPS em computador escolar: não medido.
+
+### Ligada por padrão (14/12/2026)
+Jogo normal e com `?montanha=antiga`: `acropole-teatro` 40 de 40, `fumaca` 283 de 283.

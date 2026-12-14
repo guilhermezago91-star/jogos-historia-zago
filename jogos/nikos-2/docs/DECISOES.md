@@ -849,12 +849,12 @@ Branch `nikos-2-agora-final`, a partir de `nikos-2-paridade`. Pedido do professo
 
 ## D-102 — Montanha da Acrópole modelada no Blender (13/12/2026)
 
-O professor escolheu a montanha inteira no Blender e aprovou o estilo de rocha e muralha da face norte. Em andamento: só aparece com `?montanha=nova`.
+O professor escolheu a montanha inteira no Blender e aprovou o estilo de rocha e muralha da face norte. Aprovada inteira em 14/12/2026 e ligada por padrão; `?montanha=antiga` volta à encosta anterior.
 
 - **Aprovados pelo professor:** norte, leste e sul (13/12/2026) e oeste (14/12/2026): arrimo do pátio dos Propileus, muro e mureta na borda de fora da rampa, torre de Atena Nice em blocos, lajes na borda do piso.
 - **Arquivos:** `modelos/acropole/montanha-{norte,leste,sul,oeste}.glb` (63.124 triângulos, 4,1 MB), `mato.json` (200 plantas que o jogo já tinha) e `chao-oeste.json` (101 vértices do terreno que recuam para trás do arrimo).
-- **Acabamento feito em 14/12/2026, aguarda aprovação:** grão da pedra desenhado no próprio jogo (sem arquivo novo), 200 plantas (eram 140) e lajes refeitas.
-- **Falta:** ligar por padrão (ainda só com `?montanha=nova`) e medir em computador escolar.
+- **Acabamento aprovado em 14/12/2026:** grão da pedra desenhado no próprio jogo (sem arquivo novo), 200 plantas (eram 140) e lajes refeitas.
+- **Falta:** medir em computador escolar.
 - **Não muda:** Planta C v1.6, altura de 24 u, chão onde se pisa, inclinação e colisão.
 - **Teatro:** a rocha recua e sobe atrás da última fila; nenhuma arquibancada mudou.
 - **Hipóteses:** posição e tamanho das grutas; a grande gruta a leste segue a localização do santuário de Aglauro. Tambores em pé no muro norte: as fontes consultadas confirmam o reaproveitamento, não a posição. Contrafortes do sul ficaram de fora: data não confirmada para 415 a.C.
