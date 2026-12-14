@@ -807,3 +807,11 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Chrome sem janela, 1366 × 768, Three.js r128. Capturas do monumento por cinco lados e na câmera do jogo, comparadas com a prancha.
 - Fumaça: **282 de 283**. A única falha é o `favicon.ico` 404 do servidor local, já registrada antes. Expectativas mudadas por causa da prancha: o GLB novo entrou na lista de arquivos autorizados, o pedestal tem 0,8 u (o teste pedia pelo menos 1 u) e a malha de bronze do grupo antigo saiu (fica só a de Zeus).
 - FPS em aparelho físico não medido.
+
+## URB-02B — Verificação local do 056 (14/12/2026)
+
+- Chrome headless com Three.js r128 e SwiftShader. Seis GLBs dentro do perímetro, sem interseção de envelopes e assentados na cota 0. Mantidos os 3 u reservados à viela e os acessos a ambas as ruas.
+- Travessia norte–sul e sul–norte em primeira e terceira pessoa, pelo controle de caminhada do jogo, e troca pela tecla V. Prédio sem acesso ao interior na prova.
+- Confirmados o modo padrão e a recuperação do prisma, colisor e oclusor ao bloquear o GLB H03_A.
+- Suíte oficial com o 056 ativo: 283/283 testes no Chrome, incluindo construções, controles dos pilotos e do 022, interações e missões. Comparação dos prismas entre os modos confirmou as mesmas etiquetas e quantidades dos 102 colisores de outros blocos.
+- Pendentes avaliação do professor, FPS, dispositivo físico e contrafluxo com NPCs.

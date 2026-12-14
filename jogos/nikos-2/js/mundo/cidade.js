@@ -1,7 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, OLIVAL_NOVO } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, OLIVAL_NOVO } from '../config.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
@@ -41,6 +41,7 @@ export function construirCidade(scene) {
   buildWallAndGates(scene);
   buildBlocks(scene);
   if (Q022_NOVO) BLOCO_022 = buildBlocks(scene, separado022);
+  if (Q056_EXPERIMENTAL) BLOCO_056 = buildBlocks(scene, separado056);
   construirFloraCorredor(scene, { distToRoads, nearFootprint, arvores: buildRural(scene) });   // D-064
 }
 
@@ -249,8 +250,9 @@ function buildWallAndGates(scene) {
 // ou falha ao carregar), reconstruirBlocosPiloto devolve o envelope de sempre.
 // Quarteirão experimental (?quarteirao=novo): o block_022 vira uma malha própria, para sumir só depois que as casas novas carregarem.
 const separado022 = b => Q022_NOVO && b.id === 'block_022';
-const ehPiloto = b => (RESIDENCIAL && BLOCOS_PILOTO.includes(b.id)) || separado022(b);
-export let BLOCO_022 = null;
+const ehPiloto = b => (RESIDENCIAL && BLOCOS_PILOTO.includes(b.id)) || separado022(b) || separado056(b);
+const separado056 = b => Q056_EXPERIMENTAL && b.id === 'block_056';
+export let BLOCO_022 = null, BLOCO_056 = null;
 export function reconstruirBlocosPiloto(scene) { buildBlocks(scene, b => BLOCOS_PILOTO.includes(b.id)); }
 function buildBlocks(scene, quais = b => !ehPiloto(b)) {
   const bt = new Batch();

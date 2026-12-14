@@ -4,8 +4,9 @@ import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
-import { construirCidade, BLOCO_022 } from './mundo/cidade.js';
+import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
+import { construirQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
 import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
@@ -172,6 +173,7 @@ async function iniciar() {
   construirCeramico(scene);
   construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
   construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022, só com ?quarteirao=novo (aguarda aprovação)
+  const quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
   construirAgora(scene);
   construirRotulos(scene);
   const nikos = criarNikos(scene);
@@ -215,12 +217,18 @@ async function iniciar() {
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
+  const inicio056 = new URLSearchParams(location.search).get('inicio') === '056' && await quarteirao056;
   $('carregando').hidden = true;
   const visita = new URLSearchParams(location.search).get('visita');
   if (visita) await edificiosCeramico;
   const inicioVisita = visita && inicioEdificioCeramico(visita);
   if (inicioVisita && colisao.canStand(inicioVisita[0], inicioVisita[1])) {
     [P.x, P.z, P.face] = inicioVisita;
+    P.y = colisao.groundY(P.x, P.z);
+    reiniciarCamera();
+    fecharTelaInicial();
+  } else if (inicio056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) {
+    [P.x, P.z, P.face] = INICIO_056;
     P.y = colisao.groundY(P.x, P.z);
     reiniciarCamera();
     fecharTelaInicial();
@@ -241,7 +249,7 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

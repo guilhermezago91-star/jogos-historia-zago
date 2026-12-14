@@ -872,3 +872,9 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Volta atrás:** `?propileu=antigo`, ou sozinho se o modelo não carregar.
 - **Diferenças da prancha:** sem a escadaria (em 415 a.C. a subida era rampa; a escada de mármore é romana, séc. I d.C.), piso leste sem o desnível de 1,75 m, alas sem interior.
 - **Testes:** `acropole-teatro` 40 de 40; `fumaca` 282 de 283, a falha era a lista de GLBs autorizados, que ganhou `propileu.glb` e foi conferida à parte. Não testado: celular, computador da escola e FPS.
+
+## URB-02B — Implantação experimental do 056 (14/12/2026)
+
+O professor autorizou uma prova jogável em worktree próprio. O contorno da Planta C v1.7 continua com 28 × 22 u, e a faixa entre X 41,5 e 44,5 fica reservada à viela. Os centros da URB-02A foram mantidos. Os pivôs são compensados com o envelope de cada GLB V2, à escala original.
+
+P1 e P2 ficam voltadas ao norte, R1 ao sul e a loja C1 à rua leste. M1 e A1 ficam voltadas à viela. Um colisor por casa mantém os vãos cenográficos. A implantação aguarda avaliação visual do professor na opção `?urb056=1`.

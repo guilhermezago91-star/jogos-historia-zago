@@ -361,3 +361,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Ágora: arquivo do Bouleutério, Casa da Moeda e Strategeion com interior, Pritaneu visitável, 20 hermas, marcos com inscrição e bacia na entrada noroeste. Detalhes e limites em [DECISOES.md](DECISOES.md), comparação em `docs/img/agora-final/`.
 - Fumaça: 283 de 283 (1366x768). Sem teste em celular, no computador da escola nem de desempenho. Enviado a `nikos-2-paridade` com o ok do professor; não está no site.
+
+## URB-02B — Implantação experimental do 056 (14/12/2026)
+
+- Seis casas V2 no quarteirão 056, com uma viela pública de 3 u entre as ruas norte e sul. A implantação é ativada por `?urb056=1`. Com `&inicio=056`, Nikos começa diante da entrada norte para a visita livre.
+- O modo padrão conserva o prisma. No modo experimental ele permanece até que as seis casas estejam carregadas e conferidas. Em caso de falha, o prisma continua com seu colisor e oclusor.
