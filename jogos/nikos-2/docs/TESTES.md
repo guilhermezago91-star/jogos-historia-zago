@@ -807,3 +807,7 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Chrome sem janela, 1366 × 768, Three.js r128. Capturas do monumento por cinco lados e na câmera do jogo, comparadas com a prancha.
 - Fumaça: **282 de 283**. A única falha é o `favicon.ico` 404 do servidor local, já registrada antes. Expectativas mudadas por causa da prancha: o GLB novo entrou na lista de arquivos autorizados, o pedestal tem 0,8 u (o teste pedia pelo menos 1 u) e a malha de bronze do grupo antigo saiu (fica só a de Zeus).
 - FPS em aparelho físico não medido.
+
+## D-109 e D-110 — Partenon sem botão de visita e caminho até a porta leste (14/12/2026)
+
+Chromium sem janela, 1366 × 768, Three.js r128: `partenon` 30 de 30; `erecteion` 8 de 8; `acropole-teatro` 40 de 40; `fumaca` 283 de 283. Não testado: celular, computador da escola e FPS.

@@ -1,7 +1,7 @@
 // Teste do Partenon aberto . Roda numa página recém-aberta com #teste, em 1366 × 768:
 //   const t = await import('/jogos/nikos-2/tests/partenon.js?' + Date.now()); (await t.rodar()).resumo
 // Verifica: entrar a pé pelas duas portas, chegar à sala da deusa e à do tesouro, paredes e colunas sólidas, câmera,
-// luz, o lado de fora (esculturas e colunas), conversa com o guarda, a etapa de Atena e o salvamento lá dentro.
+// luz, o lado de fora (esculturas e colunas), o caminho até a porta leste, a etapa de Atena e o salvamento lá dentro.
 const N = () => window.__nikos2, $ = id => document.getElementById(id), sleep = ms => new Promise(r => setTimeout(r, ms));
 const botao = re => [...$('dBtns').querySelectorAll('button')].find(b => re.test(b.textContent));
 const clicar = re => { const b = botao(re); if (!b) throw new Error('sem botão ' + re + ' em: ' + $('dBtns').textContent); b.click(); };
@@ -60,17 +60,17 @@ export async function rodar() {
   em(-25, 0); N().simular(60);
   ok('Fora do pórtico, as colunas voltam ao normal', colO && colO.material.opacity === 1 && !colO.material.transparent, colO && colO.material.opacity);
 
-  // conversa com o guarda, fora da missão
+  // sem botão de visita: entra-se andando (D-109)
   em(11.5, -.6);
-  ok('Perto do guarda aparece "Conversar com o guarda"', /Conversar com o guarda/.test($('acao').textContent), $('acao').textContent);
-  const antes = [P.x, P.z];
-  N().interagir(); await sleep(60);
-  for (let i = 0; i < 80 && !/Dentro do Partenon/.test($('dRole').textContent); i++) await sleep(100);
-  ok('O guarda conta as curiosidades com a câmera parada', P.locked && !!CAM.fixo && /braseiros/.test($('dTxt').textContent), $('dTxt').textContent.slice(0, 80));
-  clicar(/Continuar/); await sleep(10); clicar(/Continuar/); await sleep(10);
-  ok('Fala das placas de ouro continua igual', /40 talentos/.test($('dTxt').textContent));
-  clicar(/Voltar a passear/); await sleep(10); N().simular(5);
-  ok('Ao terminar, Nikos continua onde estava, solto', !P.locked && !CAM.fixo && Math.hypot(P.x - antes[0], P.z - antes[1]) < .01);
+  ok('Perto do guarda, fora da missão, não há botão', !/Conversar com o guarda|Visitar o Partenon/.test($('acao').textContent), $('acao').textContent);
+
+  // caminho de pedras dos Propileus até a porta leste, com o aviso do lado oeste (D-110)
+  const { CAMINHO_LESTE } = await import('../js/mundo/partenon-aberto.js');
+  ok('O caminho de pedras existe', !!N().scene.getObjectByName('Partenon: caminho até a porta leste'));
+  em(-23, 0);
+  ok('Do lado oeste aparece o aviso sobre a entrada', /nascer do sol/.test($('toast').textContent), $('toast').textContent);
+  em(CAMINHO_LESTE[0][0] - cx, CAMINHO_LESTE[0][1] - cz);
+  ok('Seguindo as pedras a pé, chega à porta leste e entra', andar([CAMINHO_LESTE[1], [75, CAMINHO_LESTE[1][1]], ...CAMINHO_LESTE.slice(2)].map(([x, z]) => [x - cx, z - cz]).concat([[21, 0], [18.6, 0], [16.3, 0], [14, 0], [11, 0]])) && !!P.interior, [P.x - cx, P.z - cz]);
 
   // a etapa de Atena no Partenon (etapa 4 do capítulo)
   MIS.on = true; MIS.s = 4; const placar0 = MIS.total;

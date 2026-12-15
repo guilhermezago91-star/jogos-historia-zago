@@ -928,3 +928,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Conteúdo:** o cartão "Erecteion (em obras)" deixa de dizer que as Cariátides não foram colocadas. O cartão "Construção do Erecteion" diz que as obras continuavam. A missão de Atena não mudou.
 - **Testes (modo padrão):** `partenon` 30 de 30, `erecteion` 8 de 8 (novo), `acropole-teatro` 40 de 40; Livro, mapa e aviso de lugar conferidos à parte. `fumaca` 283 de 283 (adaptado ao Partenon aberto, 1366 × 768). **Falta:** computador da escola, celular e FPS.
 - **Corrigido ao ligar por padrão:** na etapa do Partenon, "Mostrar o caminho" deixava Nikos atrás da parede lateral e a luz apontava através dela. Agora a luz aponta primeiro para a porta leste e depois para o guarda (`rumoAoGuarda`), e o atalho deixa Nikos diante da porta (`chegada`, opcional na etapa).
+
+## D-109 — Partenon: entrar só andando, sem botão de visita (14/12/2026)
+
+- **Pedido do professor:** tirar a entrada que se abre com Enter; quer entrar no Partenon andando.
+- **Feito:** no Partenon aberto, o ponto "Conversar com o guarda" (visita livre, D-073) não aparece mais. A etapa da missão da Atena ("Falar com o guarda", com as perguntas) continua.
+- **Deixa de aparecer:** as três falas de curiosidades do guarda na visita livre. O código fica, usado por `?partenon=antigo`.
+
+## D-110 — Partenon: caminho até a porta leste (14/12/2026)
+
+- **Aprovado pelo professor:** guiar até a porta leste, mantendo a planta (a entrada em frente aos Propileus leva só à sala do tesouro).
+- **Feito:** pedras no chão dos Propileus, pelo lado norte, até a porta leste; ramal até o lado oeste, onde aparece o aviso "A deusa olha para o nascer do sol". Sem colisão e sem Planta C nova.
+- **Hipotético:** o caminho é sinalização do jogo, não um piso documentado.

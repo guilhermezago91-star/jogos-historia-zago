@@ -1071,7 +1071,7 @@ export async function rodar() {
     const guardado = { promessa: I.promessa, glb: I.glb }, s0 = N().MIS.s, luz0 = [luzes.hemi.intensity, luzes.sol.intensity];
     // (a) o ponto aparece fora da missão (missão desligada, como antes de começar) e some quando a etapa atual já é a do Partenon
     const missaoLigada = N().MIS.on; N().MIS.on = false; N().simular(2);
-    ok('Visita: o ponto "Visitar o Partenon" aparece na porta, fora da missão', (ABERTO ? /Conversar com o guarda/ : /Visitar o Partenon/).test($('acao').textContent), $('acao').textContent);
+    ok('Visita: no Partenon aberto não há botão fora da missão (D-109); no antigo, o ponto aparece na porta', ABERTO ? !/Conversar com o guarda|Visitar o Partenon/.test($('acao').textContent) : /Visitar o Partenon/.test($('acao').textContent), $('acao').textContent);
     N().MIS.on = true; N().MIS.s = 4; N().simular(2); const naMissao = $('acao').textContent; N().MIS.s = s0; N().MIS.on = false; N().simular(2);
     ok('Visita: na etapa do Partenon só o ponto da missão aparece (não competem)', (ABERTO ? /Falar com o guarda/ : /Entrar no Partenon/).test(naMissao) && !/Visitar|Conversar/.test(naMissao), naMissao);
     // a promessa é a mesma em chamadas repetidas

@@ -3,7 +3,8 @@
 // Aqui: paredes, portas, sala do tesouro, colunata em U, teto de madeira, espelho d'água, braseiros, oferendas,
 // colisões, pisos, luz e câmera. A estátua e o guarda continuam em acropole.js; degraus, colunas, friso, frontões e telhado em partenon-exterior.js.
 import { LOC } from './planta.js';
-import { OCLUSORES, addOBB, addCirc, addPisoOBB } from './colisao.js';
+import { OCLUSORES, addOBB, addCirc, addPisoOBB, groundY } from './colisao.js';
+import { aviso } from '../ui/dialogo.js';
 import { Batch } from './geometria.js';
 import { luzes, camera } from '../motor/cena.js';
 import { P } from '../estado.js';
@@ -19,6 +20,22 @@ const FOLGA = .2;                                 // entre as colunas Nikos pass
 
 const caixa = (x0, x1, z0, z1, tag) => addOBB((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, tag);
 let mobilia = null, chamas = [], perto = false, k = 0, base = null;
+
+// caminho de pedras dos Propileus até a porta leste, por fora do lado norte (D-110). Pontos no mapa do jogo (x, z).
+export const CAMINHO_LESTE = [[34, 77], [50, 76.6], [101, 76.6], [101, 88], [97.6, 88]];
+const RAMAL_OESTE = [[50, 76.6], [50.6, 88], [52.6, 88]];   // até os degraus do lado oeste, onde aparece o aviso
+let avisoEm = -1e9;
+function caminhoDePedras(scene) {
+  const B = new Batch();
+  for (const pontos of [CAMINHO_LESTE, RAMAL_OESTE]) for (let i = 1; i < pontos.length; i++) {
+    const [ax, az] = pontos[i - 1], [bx, bz] = pontos[i], L = Math.hypot(bx - ax, bz - az), ang = Math.atan2(bz - az, bx - ax);
+    for (let d = .6; d < L; d += 1.45) {
+      const x = ax + (bx - ax) * d / L, z = az + (bz - az) * d / L;
+      B.box(x, groundY(x, z) + .01, z, 1.15, .07, 1.5, -ang, hash2(x, z) > .5 ? 0x9c7f5e : 0xae9270);
+    }
+  }
+  const m = B.mesh(); m.name = 'Partenon: caminho até a porta leste'; scene.add(m);
+}
 
 /* ---------- texturas ---------- */
 function tela(w, h, pintar) {
@@ -79,6 +96,7 @@ const MARMORE = 0xe6ddc6, INTERNO = 0xc9bd9f, PEDRA = 0xc9bea2, OURO = 0xd9a93c,
 
 export function construirPartenonAberto(scene, Y) {
   const cx = LOC.parthenon.x, cz = LOC.parthenon.z, T = Y + 1.4;
+  caminhoDePedras(scene);
   const tBlocos = blocos(), parede = new THREE.MeshLambertMaterial({ map: tBlocos });
   const folha = new THREE.MeshLambertMaterial({ color: MAD }), dourado = new THREE.MeshLambertMaterial({ color: OURO });
 
@@ -234,6 +252,11 @@ export function atualizarPartenonAberto(dt, t, I, carregarEstatua) {
   const px = P.x - LOC.parthenon.x, pz = P.z - LOC.parthenon.z;
   desbotarColunasOeste(!dentro && px < X_PORTA_O + .2 && px > -22.5 && Math.abs(pz) < 8.5);
   esconderEsculturas(camera);
+  // do lado oeste (o primeiro que se vê dos Propileus): avisa onde é a entrada da deusa
+  if (!dentro && px < X_PORTA_O && px > -27 && Math.abs(pz) < 8 && performance.now() - avisoEm > 30000) {
+    avisoEm = performance.now();
+    aviso('A deusa olha para o nascer do sol. A entrada da Atena é do outro lado: siga as pedras do chão.', 8000);
+  }
   if (k !== alvo) {
     k = Math.abs(alvo - k) < .02 ? alvo : k + (alvo - k) * Math.min(1, dt * 3);
     luzes.hemi.intensity = base[0] + (.5 - base[0]) * k; luzes.sol.intensity = base[1] + (.14 - base[1]) * k;

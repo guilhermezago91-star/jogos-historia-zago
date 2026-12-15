@@ -22,6 +22,7 @@ const camInterior = (a, b, corte) => fixar(...quadroInterior(a, b), corte);
 
 // O ponto da visita livre some quando a etapa atual já oferece "Entrar no Partenon" (a da missão), para os dois não competirem.
 function pontoVisita() {
+  if (PARTENON_NOVO) return [];   // Partenon aberto: entra-se andando, sem botão (pedido do professor, 14/12/2026). A visita com botão só vale com ?partenon=antigo
   if (dentro || carregando || (!PARTENON_NOVO && interiorVisivel())) return [];
   const st = MIS.on ? etapa() : null;
   if (st && st.pontos && st.pontos().some(p => p.id === 'partenon')) return [];
