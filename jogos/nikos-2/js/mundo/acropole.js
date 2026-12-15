@@ -7,7 +7,7 @@ import { footprintBase } from './cidade.js';
 import { addCirc, addOBB, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { carregarGLB, carregarGLBLocal, fundirMalhas } from '../motor/assets.js';
-import { luzes } from '../motor/cena.js';
+import { luzes, camera } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
@@ -16,6 +16,7 @@ import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO, ERECTEION_NOVO } from '../
 import { construirErecteion, construirPandroseion } from './erecteion.js';
 import { construirPartenonAberto, atualizarPartenonAberto, dentroDoPartenon, GUARDA, ESTATUA_X } from './partenon-aberto.js';
 import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
+import { construirAtenaNice, esconderFrisoNice } from './atena-nice.js';
 import { montarGrandeAltar } from './grande-altar.js';
 import { construirChaoAcropole } from './acropole-chao.js';
 import { construirExteriorPartenon } from './partenon-exterior.js';
@@ -33,7 +34,7 @@ export function construirAcropole(scene) {
   if (PROPILEU_NOVO) colisoesPropileu(Y);
   if (PARTENON_NOVO) partenonNovo(scene, F, Y); else partenon(B, F, Y);
   if (ERECTEION_NOVO) construirErecteion(scene, Y); else { erecteion(B, Y); pandroseion(B, Y); }
-  atenaNice(B, F, Y); grandeAltar(scene, Y);
+  atenaNice(scene, MONTANHA_NOVA ? antigo : B, Y); grandeAltar(scene, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
@@ -199,32 +200,11 @@ function pandroseion(B, Y) {
 }
 
 /* ---------- Templo de Atena Nice, no bastião sudoeste ---------- */
-function atenaNice(B, F, Y) {
-  const L = LOC.nike, T = Y + 1.8, O = texturas(), cxT = L.x - .2;
-  B.box(L.x, Y - 1.2, L.z + .2, 13, 3, 9.6, 0, 0xc9bfa5);    // bastião, ligado à ala sul dos Propileus e ao recinto
+function atenaNice(scene, M, Y) {
+  const L = LOC.nike;
+  M.box(L.x, Y - 1.2, L.z + .2, 13, 3, 9.6, 0, 0xc9bfa5);    // bastião antigo: com a montanha modelada (D-102), que já traz a torre de blocos, fica escondido e só segura a câmera
   addOBB(L.x, L.z + .2, 6.5, 4.8, 0, 'bastiao');
-  B.box(L.x, T, L.z, 6.6, .3, 4.6, 0, 0xe2d9c3);
-  // cela aberta para leste (a fachada), com a estátua de culto de madeira: Atena Nice sem asas, com o elmo numa mão e a romã na outra
-  B.box(L.x - 1.65, T + .3, L.z, .3, 3, 2.8, 0, MARMORE);                                  // parede do fundo
-  for (const s of [-1, 1]) B.box(cxT, T + .3, L.z + s * 1.25, 3.2, 3, .3, 0, MARMORE);      // paredes laterais
-  B.box(cxT, T + .3, L.z, 3, .1, 2.2, 0, 0xcfc6ad);                                          // piso da cela
-  B.box(L.x - .9, T + .4, L.z, .8, .5, .8, 0, 0xc2b79d);                                      // pedestal
-  B.parte(new THREE.CylinderGeometry(.2, .3, 1.5, 8), 0x9a7a4a, L.x - .9, T + 1.4, L.z);     // corpo, de madeira (xoanon)
-  B.parte(new THREE.SphereGeometry(.17, 8, 6), 0xb08a5a, L.x - .9, T + 2.3, L.z);            // cabeça
-  B.parte(new THREE.SphereGeometry(.19, 8, 5, 0, Math.PI * 2, 0, Math.PI * .55), OURO, L.x - .9, T + 2.35, L.z);   // elmo
-  B.parte(new THREE.SphereGeometry(.09, 6, 5), OURO, L.x - .6, T + 1.9, L.z - .3);           // elmo na mão estendida
-  B.parte(new THREE.SphereGeometry(.07, 6, 5), VERMELHO, L.x - .6, T + 1.9, L.z + .3);       // romã
-  for (const fx of [L.x + 2.4, L.x - 2.8]) for (let k = 0; k < 4; k++) {   // quatro colunas jônicas à frente (leste) e quatro atrás, com volutas azuis nos dois lados
-    const z = L.z - 1.5 + k; coluna(B, fx, T + .3, z, 3, .24, MARMORE, .85);
-    for (const v of [-1, 1]) B.parte(new THREE.CylinderGeometry(.11, .11, .14, 8), AZUL, fx, T + 3.2, z + v * .2, { rz: Math.PI / 2 });
-  }
-  B.box(cxT, T + 3.3, L.z, 6.2, .6, 3.6, 0, MARMORE);                                        // entablamento
-  F.add(O.NICE, cxT + 3.12, T + 3.6, L.z, 3.6, .5, Math.PI / 2, 0, .5);                       // leste: assembleia dos deuses
-  F.add(O.NICE, cxT - 3.12, T + 3.6, L.z, 3.6, .5, -Math.PI / 2, .5, 1);                      // oeste: combate
-  F.add(O.NICE, cxT, T + 3.6, L.z + 1.82, 6.2, .5, 0, .5, 1); F.add(O.NICE, cxT, T + 3.6, L.z - 1.82, 6.2, .5, Math.PI, .5, 1);   // lados: combate
-  B.box(cxT, T + 3.9, L.z, 6.4, .12, 3.8, 0, 0xd9cfb6); F.quatro(O.MEANDER, cxT, L.z, 6.4, 3.8, T + 3.96, .12, 2.56, .02);
-  prisma(B, cxT, T + 4.02, L.z, 3.6, 6.2, 1.1, MARMORE2);
-  for (const s of [-1, 1]) { prisma(B, cxT + s * 3.1, T + 4.02, L.z, 3.4, .06, 1.0, AZUL); acroterio(B, cxT + s * 3.1, T + 5.1, L.z, .8); for (const k of [-1, 1]) acroterio(B, cxT + s * 3.1, T + 4.1, L.z + k * 1.8, .5); }   // tímpano azul e acrotérios
+  construirAtenaNice(scene, Y);   // D-115
 }
 
 /* ---------- Atena Prómacos ---------- */
@@ -450,6 +430,7 @@ export function atualizarAcropole(dt, t) {
       const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
     }
   }
+  esconderFrisoNice(camera);
   if (PARTENON_NOVO) { atualizarPartenonAberto(dt, t, ACROPOLE.interior, prepararEstatua); return; }
   const I = ACROPOLE.interior; if (!I || !I.g.visible) return;
   const k = 1 + Math.sin(t * 9) * .05 + Math.sin(t * 23) * .03;

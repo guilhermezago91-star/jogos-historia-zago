@@ -978,3 +978,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Não muda:** lugar e colisão do altar, pessoas e animais do sacrifício e área livre para andar.
 - **Hipotético:** forma, medidas e decoração do altar.
 - **Não feito:** o altar de Zeus, na Ágora, continua com o fogo em cone.
+
+## D-115 — Templo de Atena Nice com o acabamento dos Propileus novos (15/12/2026, branch `nikos-2-atena-nike`)
+
+- **Pedido do professor:** dar ao templo, que era de caixas, o acabamento dos Propileus. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 3. Comparação em `docs/img/atena-nice/`.
+- **Feito, em `js/mundo/atena-nice.js`:** três degraus, 4 + 4 colunas jônicas caneladas, cela de blocos com dois pilares na entrada, arquitrave em três faixas, friso em relevo nos quatro lados, frontões lisos, telhas, acrotérios dourados, estátua refeita e piso de lajes no bastião. Saíram o tímpano azul, a faixa de meandro e o friso pintado.
+- **Sem GLB novo:** a coluna é a do Erecteion (`erecteion.js`); as figuras são as de `partenon-relevos-figuras.glb` (crédito já no Livro). Se esse arquivo falhar, o friso fica liso.
+- **Bastião:** a caixa antiga duplicava a torre de blocos da montanha (D-102). Agora fica escondida, só para a câmera, e volta se a montanha nova não carregar ou com `?montanha=antiga`.
+- **Não muda:** lugar do templo e colisão do bastião. Nikos continua sem subir nele.
+- **Diferenças para a prancha:** plataforma de 6,6 × 4,5 u (prancha: 8,27 × 5,44 m); estátua de madeira sem asas, com romã e elmo, em vez da figura dourada alada (D-042); piso de lajes em vez de rocha; sem meias-colunas nas paredes.
+- **Fora:** a mureta das Vitórias, posterior a 415 a.C.
+- **Hipotético:** aparência da estátua, azul do friso, disposição das figuras, forma dos acrotérios e piso do bastião. As cenas são adaptadas das do Partenon, não cópias do friso original.

@@ -29,7 +29,7 @@ function fuste(rt, rb, h) {   // 24 caneluras com filete, como nas colunas jôni
   const s = g.toNonIndexed(); s.computeVertexNormals(); return s;
 }
 // coluna jônica inteira, com a base em y = 0 e as volutas viradas para +z e -z
-function colunaJonica(h, r) {
+export function colunaJonica(h, r) {
   const B = new Batch(), rt = r * .85, yc = h - r * 1.05;
   const base = [[1.42, 0], [1.46, .1], [1.42, .2], [1.2, .24], [1.14, .36], [1.2, .46], [1.3, .52], [1.3, .62], [1.08, .7], [1, .74]].map(([a, b]) => new THREE.Vector2(a * r, b * r));
   B.parte(new THREE.LatheGeometry(base, 24), MARMORE, 0, 0, 0);

@@ -838,3 +838,10 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - Duas execuções do `fumaca` foram interrompidas pelo limite de tempo do roteiro de teste (o navegador fechado aparece como "Target crashed"); a suíte leva cerca de 4,5 min, então não usar limite menor que 10 min. Na comparação de abertura, 6 vezes sem a mudança e 5 com ela, nenhuma falhou antes do limite.
 - Imagens: `docs/img/grande-altar/`.
 - Não testado: celular, computador da escola e FPS.
+
+## D-115 — Templo de Atena Nice (15/12/2026)
+
+- Altura, inclinação e "pode pisar" em 43.065 pontos da Acrópole: nenhum diferente da versão anterior; 2.512 colisores nas duas.
+- `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283.
+- Custo do templo com ele na tela: 9 a 12 desenhos por quadro e cerca de 50 mil triângulos.
+- Não testado: celular, computador da escola e FPS.
