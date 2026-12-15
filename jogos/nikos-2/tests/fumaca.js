@@ -62,6 +62,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
     /\/jogos\/nikos-2\/modelos\/agora\/estatuas-(agora|hefesteion)\.glb$/, // D-095 (heróis e bicas) e D-097 (Hefesto e Atena)
     /\/jogos\/nikos-2\/modelos\/agora\/tiranicidas\.glb$/, // D-098
+    /\/jogos\/nikos-2\/modelos\/agora\/zeus-eleutherios\.glb$/, // D-111
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
@@ -709,9 +710,11 @@ export async function rodar() {
       ok('Ágora: o Conselho só aparece perto e com o prédio na tela; longe nenhum grupo é desenhado', perto && !deCostas && !longe, { perto, deCostas, longe });
       const corpos = []; an.forEach(f => f.g.traverse(o => { if (o.isSkinnedMesh) corpos.push(o.frustumCulled); }));
       ok('Ágora: corpos animados do Conselho cortados fora da tela (esfera folgada)', an.length > 0 && cortados && corpos.length > 0 && corpos.every(Boolean), [an.length, cortados, corpos.length]); }
-    // estátua de pedra (Zeus) numa malha só; some de longe (as de bronze têm modelo próprio: D-095 e D-098)
-    { const dt = AGORA.detalhes[0]; P.x = LOC.agora.x; P.z = LOC.agora.z; N().simular(3); const perto = dt.visible; P.x = LOC.agora.x + 200; N().simular(3); const longe = dt.visible;
-      ok('Ágora: estátua de Zeus fundida em 1 malha; aparece só perto da ágora', dt.children.length === 1 && dt.children.every(m => m.isMesh) && perto && !longe, [dt.children.length, perto, longe]); }
+    // estátua de Zeus (D-111): modelo próprio numa malha só, sobre o pedestal; some de longe; lugar e colisão de antes
+    { const g = await AGORA.zeusGLB, malhas = []; if (g) g.traverse(o => { if (o.isMesh) malhas.push(o); }); const za = pre.zeus_altar;
+      P.x = LOC.agora.x; P.z = LOC.agora.z; N().simular(3); const perto = !!g && g.visible; P.x = LOC.agora.x + 200; N().simular(3); const longe = !!g && g.visible;
+      ok('Ágora: estátua de Zeus em 1 malha com textura e relevo; aparece só perto; altar e pedestal bloqueiam no lugar de antes', malhas.length === 1 && !!malhas[0].material.map && !!malhas[0].material.normalMap && perto && !longe &&
+        g.position.x === za.x && g.position.z === za.z + 5.5 && za.w === 1.8 && za.d === 2.6 && !C.canStand(za.x, za.z + 5.5) && C.canStand(za.x + 2, za.z + 5.5) && C.canStand(za.x + 2, za.z), [malhas.length, perto, longe]); }
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);
   }
 

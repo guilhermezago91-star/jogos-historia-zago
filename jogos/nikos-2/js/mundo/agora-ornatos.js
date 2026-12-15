@@ -3,7 +3,7 @@
 //   Hefesteion: friso dórico (tríglifos e métopas), meandro dourado, estátuas coloridas nos dois frontões, acrotérios,
 //               anéis vermelho e azul nos capitéis, portas de bronze da cela (Nikos 1.0, "paintTemple")
 //   Stoa Pintada: os quadros da batalha de Maratona (canvas do original)
-//   Altares: guirlanda de folhas e flores; fumaça do incenso no altar dos Doze Deuses
+//   Altar: fumaça do incenso no altar dos Doze Deuses
 // Nada de modelo novo: caixas, cilindros e texturas de canvas, numa malha só por material (poucas chamadas de desenho).
 import { LOC, FP } from './planta.js';
 import { footprintBase } from './cidade.js';
@@ -20,9 +20,6 @@ export function ornamentarAgora(scene) {
   hefesteion(B, F, T);
   const templo = [tileMesh(B.mesh(), 40), ...F.meshes()];
   scene.add(...templo);
-  const altares = new Batch();
-  guirlandas(altares);
-  scene.add(tileMesh(altares.mesh(), 40));
   maratona(arteEstoaPintada(scene));
   fumacaDoAltar(scene);
   return templo;
@@ -52,17 +49,6 @@ function hefesteion(B, F, T) {
   // portas de madeira com verga dourada, nas duas pontas da cela
   const xd = (Dl - 7.4) / 2 + .06;
   for (const s of [-1, 1]) { B.box(L.x + s * xd, y0 + y, L.z, .1, ch * .55, 2.6, 0, MADEIRA); B.box(L.x + s * xd, y0 + y + ch * .55, L.z, .12, .12, 2.8, 0, OURO); }
-}
-
-/* ---------- altares: guirlanda de folhas e flores (toro achatado) na frente do bloco de mármore ---------- */
-function guirlandas(B) {
-  const altar = (x, z, topo, w, ry) => {
-    const r = w * .5, c = Math.cos(ry), s = Math.sin(ry);
-    B.parte(new THREE.TorusGeometry(r, .07, 6, 20), 0x5f7a3a, x, topo - .5, z, { rx: Math.PI / 2, sy: .4 });
-    for (let i = 0; i < 8; i++) B.parte(new THREE.SphereGeometry(.06, 5, 4), 0xe8c35a, x + Math.cos(i * .8) * r, topo - .45, z + Math.sin(i * .8) * r * .4);
-  };
-  const zs = LOC.zeus_stoa, ax = zs.x + FP.zeus_stoa.width / 2 + 3.2;
-  altar(ax, zs.z, groundY(ax, zs.z) + 1.3 + .5, 2.6, 0);                     // Zeus Libertador
 }
 
 /* ---------- a batalha de Maratona: dois quadros pintados na parede do fundo da Stoa Pintada ---------- */

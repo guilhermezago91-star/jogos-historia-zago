@@ -811,3 +811,7 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 ## D-109 e D-110 — Partenon sem botão de visita e caminho até a porta leste (14/12/2026)
 
 Chromium sem janela, 1366 × 768, Three.js r128: `partenon` 30 de 30; `erecteion` 8 de 8; `acropole-teatro` 40 de 40; `fumaca` 283 de 283. Não testado: celular, computador da escola e FPS.
+
+## D-111 — Zeus Libertador e o altar (15/12/2026)
+
+Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificação da estátua de Zeus foi refeita para o modelo novo (malha única com textura e relevo, só perto, mesmo lugar e mesma colisão), e o GLB entrou na lista de arquivos autorizados. Capturas antes e depois em `img/zeus-agora/`, inclusive com a oferenda acesa. Não testado: celular, computador da escola e FPS.

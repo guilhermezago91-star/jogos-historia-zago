@@ -940,3 +940,12 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Aprovado pelo professor:** guiar até a porta leste, mantendo a planta (a entrada em frente aos Propileus leva só à sala do tesouro).
 - **Feito:** pedras no chão dos Propileus, pelo lado norte, até a porta leste; ramal até o lado oeste, onde aparece o aviso "A deusa olha para o nascer do sol". Sem colisão e sem Planta C nova.
 - **Hipotético:** o caminho é sinalização do jogo, não um piso documentado.
+
+## D-111 — Zeus Libertador e o altar, diante da Estoa de Zeus (15/12/2026, branch `nikos-2-zeus-agora`)
+
+- **Pedido do professor:** trocar o boneco pintado de branco por modelo próprio e melhorar o altar. Imagens aprovadas pelo professor em 15/12/2026.
+- **Reaproveitamento:** o INVENTARIO-ASSETS não tem Zeus; o altar de lá (`marble-altar`) é pequeno e de outro formato. O modelo adapta `docs/modelagem/tiranicidas.py` (corpo, cabeça, redução e cozimento).
+- **Feito:** `modelos/agora/zeus-eleutherios.glb` (12.946 triângulos, 1 malha, 1 material, 0,9 MB): barba, himácion, cetro na mão esquerda e raio na direita (o cartão do lugar diz que a estátua segura um raio). Altar de calcário com degraus, placas, cornija, muretas e leito de cinzas; as oferendas do cartão continuam. Pedestal novo. Tudo em `js/mundo/zeus-agora.js`.
+- **Mantido:** lugar e colisão da estátua e do altar, altura do tampo (1,3 u), oferenda da missão e textos. A guirlanda que ficava em volta do altar (`agora-ornatos.js`) passou para a frente dele.
+- **Documentado:** Pausânias (1.3.2) cita, junto à estoa, uma estátua de Zeus chamado da Liberdade.
+- **Hipotético:** aparência, pose, tamanho, data e material (bronze com raio e cetro dourados) da estátua; forma e decoração do altar e do pedestal. Bronze também porque a estátua clara sumia contra as colunas brancas.
