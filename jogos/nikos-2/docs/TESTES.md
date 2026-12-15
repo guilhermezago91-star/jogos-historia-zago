@@ -876,3 +876,9 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `fumaca`: 283 de 283 (cartões: 63 para 65; lugares descobertos: 65 para 67). Rodado antes de tirar a coluna e de ajustar uma frase do cartão das estelas.
 - Custo olhando para o santuário: 344 → 371 desenhos por quadro; 880 mil → 941 mil triângulos.
 - Não testado: celular, computador da escola e FPS.
+
+## Conferência das branches da padaria e dos modelos novos; lista de arquivos dos testes (15/12/2026)
+
+- `nikos-2-padaria-moinho` (`57021aa`) e `nikos-2-novos-assets-objetos-pessoas-animais` (`70287e6`): tudo o que é do jogo já estava na paridade (D-079, D-081, D-085 a D-087). Só nas branches ficam os GLBs originais, o gerador, o relatório, as fotos e os `.blend1`. Não apagar essas branches.
+- O navegador guarda só 250 arquivos em `performance.getEntriesByType('resource')` e o jogo já carrega 280. `pecas-0ad` acusava falta de `bairros.glb` (27 de 28), e `fumaca` e `residencial` conferiam uma lista cortada. `jogo.html` agora aumenta o limite para 3.000 quando o endereço tem `#teste`; no jogo normal nada muda.
+- Depois do conserto: `pecas-0ad` 28 de 28, `novos-assets` 20 de 20, `residencial` 28 de 28, `fumaca` 283 de 283 (já com a versão final da D-119).
