@@ -823,3 +823,10 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - Uma vista do lado sul: 1.243 → 1.244 chamadas de desenho; 1.302.465 → 1.313.975 triângulos.
 - Imagens: `docs/img/acropole-chao/`.
 - Não testado: celular, computador da escola e FPS.
+
+## D-113 — Muralha norte (15/12/2026)
+
+- `acropole-teatro` 40 de 40; `fumaca` 283 de 283, cada suíte em página recém-aberta.
+- `montanha-norte.glb`: 25.165 triângulos, 1.635 KB. `montanha-leste`, `sul` e `oeste`: SHA-1 iguais antes e depois.
+- Imagens de perto e da Ágora: `docs/img/muralha-norte/`.
+- Não testado: celular, computador da escola e FPS.

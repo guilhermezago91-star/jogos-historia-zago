@@ -958,3 +958,13 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Não muda:** Planta C, onde se pisa, inclinação e colisão (D-102). O relevo novo tem no máximo 6 cm e é só aparência.
 - **Documentado:** o topo da Acrópole é rocha calcária natural, irregular. **Hipotético:** o desenho das rachas, os tons e o aspecto dos caminhos.
 - **Fica para outra tarefa:** o quadrado claro junto do Grande Altar.
+
+## D-113 — Muralha norte: tambores e friso reconhecíveis (15/12/2026, branch `nikos-2-muralha-norte`)
+
+- **Pedido do professor:** os blocos dos templos destruídos pelos persas pareciam janelas. Imagens aprovadas pelo professor em 15/12/2026.
+- **Causa:** o próprio modelo `montanha-norte.glb`. Os tambores saíam pouco do muro e pareciam quadrados; os tríglifos eram blocos azulados soltos. As peças desenhadas em `acropole-vida.js` não apareciam: ficam escondidas com a montanha nova e só voltam com `?montanha=antiga`.
+- **Feito, em `docs/modelagem/acropole-montanha.py`:** 11 tambores (eram 14) mais largos e salientes, com sombra na curva, alturas diferentes e ressalto de içamento; entablamento em três fiadas (eram duas), com arquitrave, filete, tríglifos de três barras, métopas lisas e cornija. Fundo das caneluras azul-escuro.
+- **Não muda:** lugar das peças, altura da muralha e colisão. Os arquivos leste, sul e oeste saíram idênticos byte a byte.
+- **Documentado:** tambores do templo inacabado anterior ao Partenon e entablamento do templo antigo de Atena reaproveitados na muralha norte; o entablamento, na ordem em que ficava no templo.
+- **Hipotético:** quantidade, medidas e posição exata das peças; tambores em pé (as fontes divergem entre em pé e deitados); restos de azul.
+- **Fontes:** https://en.wikipedia.org/wiki/Older_Parthenon e https://en.wikipedia.org/wiki/Old_Temple_of_Athena (consulta por resumo de busca); Hurwit 1999, já citado na D-059.

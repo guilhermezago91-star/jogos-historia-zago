@@ -296,7 +296,7 @@ def muralha():
     V, F, C = [], [], []; rng = np.random.default_rng(7); E = 1.75; ALT = .86
     pedra = np.array([1.0, .88, .66]); cinza = np.array([.94, .89, .78]); esc = [t[0] for t in TRECHOS] + [COMP]
     ua = np.linspace(0, COMP_N, 800); xa = linha(ua)[0]; x2u = lambda x: float(np.interp(x, xa, ua)); ud0, ud1 = x2u(DOR[0]), x2u(DOR[1]); ue0, ue1 = x2u(36), x2u(54)
-    yd0, yd1 = 22.68, 24.40; ye0, ye1 = 22.68, 24.40
+    yd0, yd1 = 22.68, 24.40; ye0, ye1 = 21.82, 24.40           # tambores: duas fiadas; entablamento: três (D-113)
     for li, (f, top, E) in enumerate(TRECHOS):
         a, bb = esc[li], esc[li + 1]; O_ = a < -.01 or a >= CM - .01; lv = li - sum(t[0] < -.01 for t in TRECHOS); recuo = [0, .05][li % 2] if O_ else [0, .16, .04, .22, .08, .18, .0, .2, .06][lv % 9]; LB = 1.2 if O_ else 1.35 if a < COMP_N else 1.9
         chao_min = float(borda(np.linspace(a, bb, 5)).min()) if O_ else TOPO; n = int(math.ceil((top - float(pe_muro(np.linspace(a, bb, 9)).min()) + 1.4) / ALT)); fi = 0
@@ -315,6 +315,10 @@ def muralha():
                 oo = -recuo + rng.uniform(-.04, .04)
                 t = rng.random(); cor = (pedra * (1 - t) + cinza * t) * rng.uniform(.84, 1.06); alt = (y0 - 17) / 9 if not O_ else .7; cor = cor * (.86 + .16 * np.clip(alt, 0, 1))
                 man = float(suave(np.array([um / 3.]), np.array([y0 / 2.2]), 70)[0]); cor = cor * (.84 + .24 * man) * (1 - .20 * float(luz(np.array([um]))[1][0, 0]))
+                if ye0 - .01 < y0 < yd0 - .01 and u1 > ue0 and u0 < ue1:                      # fiada de baixo do entablamento (cortada aqui para não mudar o sorteio dos outros blocos)
+                    if u0 < ue0 - .15: u1 = ue0
+                    elif u1 > ue1 + .15: u0 = ue1
+                    else: continue
                 bloco(V, F, C, u0, u1, y0, y1, oo, cor, .07)
         # topo e face de dentro do lance (Nikos vê do alto)
         k = max(1, int((bb - a) / 2.2)); g = np.linspace(a, bb, k + 1); x, z, nx, nz = linha(g); t2 = top - .02
@@ -352,34 +356,43 @@ def muralha():
         for j in (i, i + 1):
             for y in (float(pe_muro(np.array([min(g[j], COMP)]))[0]) - 1.4, yt_): V.append((x[j] - nx[j] * .36, -(z[j] - nz[j] * .36), y))
         F.append((b + 2, b, b + 1, b + 3)); C.append(np.array([.50, .43, .32]))
-    for p, q in ((ud0, ud1), (ue0, ue1)):                                                    # piso do nicho, sob os tambores e o entablamento
+    for p, q, yn in ((ud0, ud1, yd0), (ue0, ue1, ye0)):                                                    # piso do nicho, sob os tambores e o entablamento
         g = np.linspace(p, q, 16); x, z, nx, nz = linha(g)
         for i in range(15):
             b = len(V)
             for j in (i, i + 1):
-                for o in (.02, -.4): V.append((x[j] + nx[j] * o, -(z[j] + nz[j] * o), yd0))
+                for o in (.02, -.4): V.append((x[j] + nx[j] * o, -(z[j] + nz[j] * o), yn))
             F.append((b, b + 1, b + 3, b + 2)); C.append(np.array([.8, .7, .54]))
-    # memória da guerra: tambores inacabados do templo queimado pelos persas, em pé e lado a lado, meio para fora do muro
-    R = .83; n = int((ud1 - ud0) / (2 * R + .04)); lado = 9
+    def caixa(u0, u1, y0, y1, o0, o1, cor):                      # pedra que sai do muro: frente, topo, baixo e lados
+        b = len(V); x, z, nx, nz = linha(np.array([u0, u1])); cor = np.array(cor)
+        for o in (o0, o1):
+            for k, y in ((0, y0), (1, y0), (1, y1), (0, y1)): V.append((x[k] + nx[k] * o, -(z[k] + nz[k] * o), y))
+        F.append((b + 7, b + 6, b + 5, b + 4)); C.append(cor)
+        for k, f in enumerate((.50, .78, 1.12, .78)): l = (k + 1) % 4; F.append((b + k, b + 4 + k, b + 4 + l, b + l)); C.append(np.clip(cor * f, 0, 1))
+    # memória da guerra (D-113): tambores inacabados do templo que os persas destruíram, em pé e lado a lado. Saem .52 do muro, com a sombra
+    # da curva pintada, e levam o ressalto de içamento (a saliência que os pedreiros deixavam para levantar a pedra)
+    R = .97; n = int((ud1 - ud0) / (2 * R + .10)); lado = 14
     for i in range(n):
-        uc = ud0 + (i + .5) * (ud1 - ud0) / n; x, z, nx, nz = [float(q[0]) for q in linha(np.array([uc]))]; b = len(V); cx, cz = x - nx * .50, z - nz * .50; tx, tz = -nz, nx; m = rng.uniform(.92, 1.05)
-        for y, r in ((yd0, R * .95), (yd0 + .12, R), (yd1 - .12, R), (yd1, R * .95)):
+        uc = ud0 + (i + .5) * (ud1 - ud0) / n; x, z, nx, nz = [float(q[0]) for q in linha(np.array([uc]))]; b = len(V); cx, cz = x - nx * .45, z - nz * .45; tx, tz = -nz, nx; m = rng.uniform(.92, 1.); yt = yd1 - (.05, .24, .12, .30)[i % 4]
+        for y, r in ((yd0, R * .93), (yd0 + .10, R), (yt - .10, R), (yt, R * .93)):
             for k in range(lado + 1): a = math.pi * k / lado; V.append((cx + (tx * math.cos(a) + nx * math.sin(a)) * r, -(cz + (tz * math.cos(a) + nz * math.sin(a)) * r), y))
         for j in range(3):
             for k in range(lado):
-                p = b + j * (lado + 1) + k; s = math.sin(math.pi * (k + .5) / lado); F.append((p + 1, p + lado + 2, p + lado + 1, p)); C.append(np.array([1.06, 1.02, .93]) * m * (.66 + .36 * s) * (1 if j == 1 else .85))
-        p = b + 3 * (lado + 1); F.append(tuple(p + k for k in range(lado + 1))); C.append(np.array([.9, .87, .8]) * m)
-    # entablamento do mesmo templo: arquitrave lisa embaixo, tríglifos de pedra (restos de azul, bem gastos) e métopas claras
-    u = ue0
-    while u < ue1 - .4:
-        for larg, trig in ((.95, 1), (1.25, 0)):
-            v = min(u + larg, ue1)
-            if v - u > .3:
-                if trig:
-                    for k in range(3): w = (v - u) / 3; bloco(V, F, C, u + k * w, u + (k + 1) * w, 23.35, 24.4, .1, np.array([.74, .77, .80]), .07)
-                else: bloco(V, F, C, u, v, 23.35, 24.4, -.1, np.array([1., .96, .86]), .04)
-                bloco(V, F, C, u, v, 22.68, 23.35, .04, np.array([.98, .93, .82]), .04)
-            u = v
+                p = b + j * (lado + 1) + k; a = math.pi * (k + .5) / lado; s = max(0., math.cos(a - 1.35)); F.append((p + 1, p + lado + 2, p + lado + 1, p)); C.append(np.clip(np.array([1.06, 1.02, .94]) * m * (.40 + .66 * s ** 1.3) * (1 if j == 1 else .72), 0, 1))
+        p = b + 3 * (lado + 1); F.append(tuple(p + k for k in range(lado + 1))); C.append(np.array([.9, .87, .8]) * m); F.append(tuple(b + k for k in range(lado, -1, -1))); C.append(np.array([.36, .33, .28]))
+        caixa(uc - .13, uc + .13, (yd0 + yt) / 2 - .12, (yd0 + yt) / 2 + .14, .44, .64, np.array([.97, .94, .87]) * m)
+    # entablamento do templo antigo de Atena, na ordem em que ficava no templo: arquitrave, filete, tríglifos e métopas, cornija
+    poro = np.array([1.06, 1.0, .88]); n = int(round((ue1 - ue0 - .95) / 2.2)); mod = (ue1 - ue0 - .95) / n
+    for i in range(n + 1):
+        a = ue0 + i * mod; b1 = a + .95; fim = a + mod if i < n else b1; t = poro * rng.uniform(.93, 1.04)
+        bloco(V, F, C, a, fim, ye0, 22.60, .08, t, .04)                                                      # arquitrave
+        caixa(a, fim, 22.60, 22.74, 0, .22, t * 1.03); caixa(a, fim, 22.52, 22.60, 0, .10, t * .62); caixa(a, b1, 22.49, 22.60, .04, .19, t * .95)         # filete e régua
+        caixa(a, b1, 22.74, 23.94, -.3, .05, (.27, .31, .40))                                                # fundo das caneluras
+        for k in range(3): caixa(a + k * .35, a + .25 + k * .35, 22.74, 23.80, .05, .21, np.array([.97, .97, .93]) * rng.uniform(.95, 1.03))   # as três barras do tríglifo
+        caixa(a, b1, 23.80, 23.94, .05, .23, (.97, .96, .91))
+        if i < n: bloco(V, F, C, b1, fim, 22.74, 23.82, .0, np.array([1.04, .97, .84]) * rng.uniform(.94, 1.), .04); caixa(b1, fim, 23.82, 23.94, -.3, .0, (.70, .63, .52))   # métopa lisa, com a sombra da cornija pintada
+        caixa(a, fim, 24.03, 24.40, -.3, .52, t * 1.04); caixa(a + .04, b1 - .04, 23.94, 24.03, 0, .46, t * .55)     # cornija e mútulos
+        if i < n: caixa(b1 + .18, fim - .18, 23.94, 24.03, 0, .46, t * .55)
     Q = np.array([[sum(V[v][0] for v in f) / len(f), -sum(V[v][1] for v in f) / len(f)] for f in F]); uf = np.empty(len(F))
     for i in range(0, len(F), 2000): q = Q[i:i + 2000]; uf[i:i + 2000] = S0[np.argmin(np.hypot(q[:, None, 0] - P0[:, 0], q[:, None, 1] - P0[:, 1]), 1)]
     return dividir('Muralha', V, F, uf, C)
