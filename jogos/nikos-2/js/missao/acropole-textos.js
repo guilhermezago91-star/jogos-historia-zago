@@ -31,6 +31,11 @@ export const ACROPOLE_TXT = {
     sub: 'As meninas a serviço de Atena',
     txt: '<p>Aqui moravam as <b>arréforas</b>: meninas de 7 a 11 anos, de famílias importantes, escolhidas para servir a deusa <b>Atena</b> por um tempo. Elas ajudavam no começo do <b>peplo</b>, o manto novo tecido para a deusa. Também brincavam: um autor antigo cita o <b>campo de bola das arréforas</b>.</p><p>Numa noite de festa, a sacerdotisa entregava cestos fechados. As meninas os levavam na cabeça por uma descida e voltavam com outra coisa coberta. Ninguém dizia o que havia dentro. Depois disso, outras meninas ocupavam o lugar delas.</p><p>(P) Neste ponto foram achados alicerces de uma casa quadrada. Que ela fosse a casa das arréforas é uma hipótese. Paredes, cores e móveis são uma reconstrução.</p><p class="hoje">Seria como ser escolhida para um papel importante na maior <b>festa da cidade</b>: uma honra para a família inteira.</p><p class="src">Fontes — Pausânias, Descrição da Grécia 1.27.3; Harpocrácio, verbete «arreforeîn»; Pseudo-Plutarco, Vida de Isócrates (campo de bola); alicerces junto da muralha norte.</p>'
   },
+  zeus_polieu: {
+    t: 'Zeus Polieu',
+    sub: 'O Zeus da cidade',
+    txt: '<p><b>Polieu</b> quer dizer «da cidade». Aqui Zeus era honrado como deus da cidade inteira, num espaço aberto, com um altar.</p><p>Uma vez por ano, na festa dele, punham <b>cevada e trigo</b> sobre o altar, e um boi se aproximava e comia. Depois, o animal era sacrificado. O sacerdote largava o machado e fugia. Os outros, como se não soubessem quem tinha sido, levavam <b>o machado a julgamento</b>!</p><p>Os estudiosos discordam sobre o sentido disso. Uma explicação: matar um boi, companheiro do trabalho no campo, era coisa séria, e alguém precisava responder pela morte.</p><p>(P) Neste lado da Acrópole há cortes na rocha ligados ao santuário. O muro, a casa, o cercado e a oliveira são uma reconstrução.</p><p class="hoje">Lembra uma pergunta de hoje: quando algo grave acontece, <b>de quem é a responsabilidade</b>?</p><p class="src">Fonte — Pausânias, Descrição da Grécia 1.24.4 e 1.28.10.</p>'
+  },
   sacrificios: {
     t: 'Sacrifícios',
     sub: 'Oferendas no Grande Altar',

@@ -860,3 +860,11 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `fumaca`: 283 de 283 (a conta de cartões passou de 61 para 62 e a de lugares descobertos, de 63 para 64).
 - Custo olhando para a casa: 368 → 404 desenhos por quadro.
 - Não testado: celular, computador da escola e FPS.
+
+## D-118 — Santuário de Zeus Polieu (15/12/2026)
+
+- 43.065 pontos da Acrópole: 446 mudaram, todos no recinto (x 94–108; z 60–73). Colisores: 2.532 → 2.555.
+- `acropole-teatro`: 50 de 50, com cinco testes novos (entrada, sólidos, boi e pessoas, Via Sagrada livre, cartão).
+- `fumaca`: 283 de 283 (cartões: 62 para 63; lugares descobertos: 64 para 65).
+- Custo olhando para o recinto: 275 → 299 desenhos por quadro.
+- Não testado: celular, computador da escola e FPS.

@@ -128,6 +128,35 @@ export function cumeeira(obra, a, b, r = .17) {
   }
 }
 
+/* ---------- casas simples da Acrópole (D-117, D-118): parede de pedra em fiadas e telhado de quatro águas ---------- */
+// fiadas de 0,38 u em três tons de calcário, com a junta escura entre elas; y é a altura do chão, de onde as fiadas são contadas
+const TONS_PEDRA = [0xc9bca2, 0xbfb196, 0xd2c6ad];
+export function paredeFiadas(O, x0, x1, ya, yb, z0, z1, y) {
+  O.cx('liso', x0 + .015, x1 - .015, ya, yb, z0 + .015, z1 - .015, 0x8d8068);
+  const eixoX = x1 - x0 > z1 - z0, L = eixoX ? x1 - x0 : z1 - z0, a0 = eixoX ? x0 : z0;
+  for (let k = Math.floor((ya - y) / .38); y + k * .38 < yb - .02; k++) {
+    const h0 = Math.max(ya, y + k * .38 + .012), h1 = Math.min(yb, y + (k + 1) * .38 - .012); if (h1 - h0 < .03) continue;
+    for (let u = k % 2 ? -.4 : 0, i = 0; u < L - .02; u += .8, i++) {
+      const p = a0 + Math.max(0, u) + .01, q = a0 + Math.min(L, u + .8) - .01; if (q - p < .03) continue;
+      const cor = TONS_PEDRA[Math.abs(k * 5 + i * 7 + Math.round(x0 + z0)) % 3];
+      if (eixoX) O.cx('liso', p, q, h0, h1, z0, z1, cor); else O.cx('liso', x0, x1, h0, h1, p, q, cor);
+    }
+  }
+}
+// x0..z1: beiral; y: topo das paredes; alto: altura da cumeeira; ra, rb [x, z]: pontas da cumeeira (oeste e leste, ou norte e sul)
+export function telhadoQuatroAguas(O, scene, nome, { x0, x1, z0, z1, y, alto, ra, rb }) {
+  const yb = y + .06, A = [ra[0], y + alto, ra[1]], B = [rb[0], y + alto, rb[1]], no = [x0, yb, z0], ne = [x1, yb, z0], so = [x0, yb, z1], se = [x1, yb, z1];
+  O.cx('madeira', x0 + .06, x1 - .06, y, y + .07, z0 + .05, z1 - .06, COR.madeiraEsc);
+  const aguas = ra[1] === rb[1] ? [[A, B, so, se], [B, A, ne, no], [A, A, no, so], [B, B, se, ne]] : [[A, B, ne, se], [B, A, so, no], [A, A, no, ne], [B, B, se, so]];
+  const teto = telhas(scene, nome, aguas);
+  for (const [r0, r1, e0, e1] of aguas) for (const tri of [[r0, e0, e1], [r0, e1, r1]]) {   // fundo de barro sob as telhas
+    O.parte('liso', new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tri.flat(), 3)), 0x9a4226, 0, -.05, 0);
+  }
+  for (const [a, c] of [[A, B], ...aguas.slice(0, 2).flatMap(([r0, r1, e0, e1]) => [[r0, e0], [r1, e1]])]) cumeeira(O, [a[0], a[1] + .1, a[2]], [c[0], c[1] + .07, c[2]], .1);
+  OCLUSORES.push(teto);
+  return teto;
+}
+
 /* ---------- coluna dórica canelada: base em y, altura total h, raio r no pé ---------- */
 export function colunaDorica(obra, x, y, z, h, r, cor = COR.marmore, faixaPe = null) {
   const capitel = r * 1.05, fuste = h - capitel;

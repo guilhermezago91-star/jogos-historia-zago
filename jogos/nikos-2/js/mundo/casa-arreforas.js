@@ -3,8 +3,8 @@
 // (Pausânias 1.27.3). Hipótese: a ligação entre os dois, as paredes, as cores, o telhado e os móveis.
 // Planta reduzida, como o resto da Acrópole do jogo. Usa as mesmas ferramentas das casas públicas da Ágora (agora-obra.js).
 import { Hg, LOC } from './planta.js';
-import { addOBB, addCirc, addPiso, OCLUSORES } from './colisao.js';
-import { novaObra, telhas, cumeeira, colunaDorica, salao, COR } from './agora-obra.js';
+import { addOBB, addCirc, addPiso } from './colisao.js';
+import { novaObra, paredeFiadas, telhadoQuatroAguas, colunaDorica, salao, COR } from './agora-obra.js';
 import { texPano } from './familia.js';
 import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
@@ -14,26 +14,13 @@ import { P } from '../estado.js';
 const X0 = 36, X1 = 43, Z0 = 57.5, Z1 = 63.7;      // casa: 7 × 6,2 u
 const ZP = 61.3, E = .28, ALT = 3.1, PISO = .1;     // parede da porta, espessura, altura das paredes, degrau
 const XP = 32.6, ZA = 60.3;                        // pátio: canto noroeste
-const VERMELHO = 0x93392e, REBOCO = 0xd6c6a8, MURO = 0xc9bca2, CHAO = 0x948059;
+const VERMELHO = 0x93392e, REBOCO = 0xd6c6a8, CHAO = 0x948059;
 export const ARREFORAS = { x: (X0 + X1) / 2, z: (Z0 + Z1) / 2, porta: [(X0 + X1) / 2, ZP], pessoas: [], teto: [] };
 
 export function construirCasaArreforas(scene) {
   const y = Hg(LOC.parthenon.x, LOC.parthenon.z), yp = y + PISO, topo = y + ALT, xc = ARREFORAS.x, O = novaObra(), C = novaObra(), T = 'casa-arreforas';
   const solido = (x0, x1, z0, z1) => addOBB((x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, T);
-  // pedra aparente: fiadas de 0,38 u em três tons de calcário, com a junta escura entre elas
-  const TONS = [MURO, 0xbfb196, 0xd2c6ad];
-  const fiadas = (x0, x1, ya, yb, z0, z1) => {
-    O.cx('liso', x0 + .015, x1 - .015, ya, yb, z0 + .015, z1 - .015, 0x8d8068);
-    const eixoX = x1 - x0 > z1 - z0, L = eixoX ? x1 - x0 : z1 - z0, a0 = eixoX ? x0 : z0;
-    for (let k = Math.floor((ya - y) / .38); y + k * .38 < yb - .02; k++) {
-      const h0 = Math.max(ya, y + k * .38 + .012), h1 = Math.min(yb, y + (k + 1) * .38 - .012); if (h1 - h0 < .03) continue;
-      for (let u = k % 2 ? -.4 : 0, i = 0; u < L - .02; u += .8, i++) {
-        const p = a0 + Math.max(0, u) + .01, q = a0 + Math.min(L, u + .8) - .01; if (q - p < .03) continue;
-        const cor = TONS[Math.abs(k * 5 + i * 7 + Math.round(x0 + z0)) % 3];
-        if (eixoX) O.cx('liso', p, q, h0, h1, z0, z1, cor); else O.cx('liso', x0, x1, h0, h1, p, q, cor);
-      }
-    }
-  };
+  const fiadas = (...p) => paredeFiadas(O, ...p, y);
   // parede inteira: pedra aparente por fora, reboco com barra vermelha por dentro (dentro: 'x+', 'x-', 'z+' ou 'z-')
   const parede = (x0, x1, z0, z1, ya, yb, dentro) => {
     fiadas(x0, x1, ya, yb, z0, z1);
@@ -86,14 +73,7 @@ export function construirCasaArreforas(scene) {
   for (let z = Z0 + .6; z < Z1; z += .72) C.box('madeira', xc, topo - .2, z, X1 - X0 - .3, .16, .13, COR.madeiraEsc);
   for (const x of [X0 + 1.9, X1 - 1.9]) C.box('madeira', x, topo - .36, (Z0 + ZP) / 2, .18, .17, ZP - Z0 - .2, COR.madeira);
   C.cx('madeira', X0 + .1, X1 - .1, topo - .04, topo, Z0 + .1, Z1 - .1, COR.madeira);
-  const b = .42, bx0 = X0 - b, bx1 = X1 + b, bz0 = Z0 - .2, bz1 = Z1 + b, yb = topo + .06, yc = topo + 1.35, zm = (Z0 + Z1) / 2;
-  const ra = [xc - .7, yc, zm], rb = [xc + .7, yc, zm], no = [bx0, yb, bz0], ne = [bx1, yb, bz0], so = [bx0, yb, bz1], se = [bx1, yb, bz1];
-  C.cx('madeira', bx0 + .06, bx1 - .06, topo, topo + .07, bz0 + .05, bz1 - .06, COR.madeiraEsc);
-  const teto = telhas(scene, T, [[ra, rb, so, se], [rb, ra, ne, no], [ra, ra, no, so], [rb, rb, se, ne]]);
-  const forro = (...p) => C.parte('liso', new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(p.flat(), 3)), 0x9a4226, 0, -.05, 0);
-  forro(ra, so, se); forro(ra, se, rb); forro(rb, ne, no); forro(rb, no, ra); forro(ra, no, so); forro(rb, se, ne);   // fundo de barro sob as telhas
-  OCLUSORES.push(teto);
-  for (const [a, c] of [[ra, rb], [ra, no], [ra, so], [rb, ne], [rb, se]]) cumeeira(C, [a[0], a[1] + .1, a[2]], [c[0], c[1] + .07, c[2]], .1);
+  const teto = telhadoQuatroAguas(C, scene, T, { x0: X0 - .42, x1: X1 + .42, z0: Z0 - .2, z1: Z1 + .42, y: topo, alto: 1.35, ra: [xc - .7, (Z0 + Z1) / 2], rb: [xc + .7, (Z0 + Z1) / 2] });
   ARREFORAS.teto = [teto, ...C.fechar(scene, T + '-teto')];
 
   // ---------- sala: banco com vasos, mesa com o cesto fechado, cesto de lã ----------

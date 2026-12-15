@@ -86,6 +86,16 @@ export async function rodar() {
     ok('D-117: dentro da sala a câmera usa o modo de interior e o telhado some; fora, ele volta', dentro && some && ARREFORAS.teto.every(m => m.visible), [dentro, some]);
     em(c.x, c.z); N().interagir(); await sleep(5); ok('D-117: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('arreforas')); fecharTudo(); await sleep(5); N().simular(3); }
 
+  // ---------- D-118: santuário de Zeus Polieu ----------
+  { const c = CARTOES.find(o => o.id === 'zeus_polieu'), { ZEUS_POLIEU: Z } = await import('../js/mundo/zeus-polieu.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-118: entra-se a pé pelo portão oeste e chega-se ao cartão e à pedra do machado', anda(93.2, 64.5, 96.6, 64.5) && anda(96.6, 64.5, c.x, c.z) && C.canStand(99.6, 71.2) && anda(103, 68.6, 103, 69.4));
+    ok('D-118: muro, altar, casa, cercado e boi são sólidos', !anda(93.6, 69, 96, 69) && !anda(100, 73.6, 100, 71.4) && !anda(108.6, 66.6, 106, 66.2) && !C.canStand(...Z.altar) && !C.canStand(97, 70) && !C.canStand(103.9, 65) && !C.canStand(101.9, 65.4));
+    ok('D-118: boi vivo, duas pessoas e cartão com hipótese e fonte', !!Z.boi && Z.pessoas.length === 2 && c.regiao === 'Acrópole' && /\(P\)/.test(c.txt) && /Pausânias/.test(c.txt) && /machado a julgamento/.test(c.txt) &&
+      CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
+    ok('D-118: a Via Sagrada e a volta do Partenon continuam livres', anda(90, 74.5, 104, 74.5) && anda(104, 74.5, 106, 80));
+    em(c.x, c.z); N().interagir(); await sleep(5); ok('D-118: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('zeus_polieu')); fecharTudo(); await sleep(5); N().simular(3); }
+
   // ---------- Teatro: arquitetura, relevo e colisões ----------
   const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;
   ok('Teatro: montado dentro da pegada de 26 × 18 da Planta C (nada de arquibancada, skené ou ala fora dela)', T.ok && T.cx - T.R >= xW && T.cx + T.R <= xE && T.oz - T.R >= zN - .01 && T.zk + .8 <= zS + .01, { R: T.R, oz: T.oz, zk: T.zk, xW, xE, zN, zS });

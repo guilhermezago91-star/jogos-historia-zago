@@ -59,6 +59,7 @@ import { construirMultidao, atualizarMultidao } from './mundo/agora-multidao.js'
 import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
+import { construirZeusPolieu } from './mundo/zeus-polieu.js';
 import { construirCasaArreforas, atualizarCasaArreforas } from './mundo/casa-arreforas.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
 import { construirSantuario } from './mundo/teatro-santuario.js';
@@ -199,6 +200,7 @@ async function iniciar() {
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirCasaArreforas(scene); // casa das arréforas, junto da muralha norte (D-117)
+  construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)

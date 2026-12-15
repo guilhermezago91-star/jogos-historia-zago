@@ -1013,3 +1013,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Hipotético:** que o prédio fosse a casa delas; paredes, cores, telhado, móveis, as roupas e as cores do peplo no tear.
 - **Planta C:** não mudou. A casa é cenário acrescentado, como o recinto de Ártemis (D-060).
 - **Acervo:** o `greco-roman_loom.glb` traz uma parede de exposição junto, por isso o tear foi montado com peças simples.
+
+## D-118 — Santuário de Zeus Polieu na Acrópole (15/12/2026, branch `nikos-2-zeus-polieu`)
+
+- **Pedido do professor:** segundo dos três lugares novos (ver D-117). Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 8.
+- **Feito:** `js/mundo/zeus-polieu.js`: recinto irregular de cerca de 13 × 12 u, com o canto sudeste em degraus como na planta da prancha, muro baixo, portão a oeste (de frente para o Grande Altar), altar com cevada e trigo, casa de culto com duas colunas a sudoeste, oliveira, cercado com cocho. Boi vivo diante do altar, sacerdote e moça com cesto. O machado repousa sobre uma pedra. Cartão "Zeus Polieu".
+- **Cuidado para a sala de aula:** a morte do boi é contada em uma frase e não é encenada.
+- **Diferenças da prancha:** tamanho reduzido (ela estima 42 × 35 m); muro mais baixo, para ver o altar de fora; sem os ciprestes; a casa de culto só se olha de fora.
+- **Documentado:** o culto, o rito do boi e do machado (Pausânias 1.24.4 e 1.28.10); os cortes na rocha a nordeste do Partenon.
+- **Hipotético:** forma e altura do muro, portão, altar, casa, cercado, oliveira, aparência do machado. O sentido do rito é discutido; o cartão dá uma explicação e avisa da discordância.
+- **Planta C:** não mudou; cenário acrescentado, como em D-060 e D-117.
+- **Código:** a parede de pedra em fiadas e o telhado de quatro águas da D-117 passaram para `agora-obra.js` (`paredeFiadas`, `telhadoQuatroAguas`) e servem aos dois prédios. A casa das arréforas ficou igual.

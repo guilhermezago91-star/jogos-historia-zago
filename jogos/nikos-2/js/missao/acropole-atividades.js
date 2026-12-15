@@ -25,6 +25,7 @@ export function ligarAcropole() {
   PONTOS_ACRO.sacrificios = { p: [88, 70.5], foco: [ALTAR.x + 2.4, ALTAR.z, 1.5], r: 2.2, regiao: 'Acrópole' };
   PONTOS_ACRO.construcao_erecteion = { p: [er.x - 10, er.z + 12], foco: [er.x - 8.5, er.z + 6.9, 1.2], r: 2.2, regiao: 'Acrópole' };
   PONTOS_ACRO.arreforas = { p: [37.8, 65.2], foco: [39.5, 61, 1.5], r: 1.9, regiao: 'Acrópole' };                 // diante do pórtico da casa (D-117)
+  PONTOS_ACRO.zeus_polieu = { p: [97.4, 65.9], foco: [101.4, 66.8, 1.2], r: 1.7, regiao: 'Acrópole' };              // dentro do recinto, diante do altar (D-118)
   if (ERECTEION_NOVO) {   // prédio maior para o sul (D-108): os dois cartões recuam e o texto fala das Cariátides prontas
     PONTOS_ACRO.erecteion = { p: [er.x - 5.2, er.z + 13.6], foco: [er.x - 5.2, er.z + 9, 3], r: 3, regiao: 'Acrópole' };
     PONTOS_ACRO.construcao_erecteion = { p: [er.x + 11.6, er.z + 13.8], foco: [er.x + 5, er.z + 9.5, 2], r: 2.2, regiao: 'Acrópole' };
