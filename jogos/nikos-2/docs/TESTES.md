@@ -852,3 +852,11 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283, com `bronzes.glb` na lista de autorizados.
 - Com `bronzes.glb` bloqueado, as figuras simples aparecem sobre as bases.
 - Não testado: celular, computador da escola e FPS.
+
+## D-117 — Casa das arréforas (15/12/2026)
+
+- 43.065 pontos da Acrópole: 291 mudaram, todos dentro da casa e do pátio (x 32,5–43,5; z 57–64). Colisores: 2.512 → 2.532.
+- `acropole-teatro`: 45 de 45, com cinco testes novos (entrar a pé, paredes sólidas, pessoas e cartão, telhado que some, cartão registrado).
+- `fumaca`: 283 de 283 (a conta de cartões passou de 61 para 62 e a de lugares descobertos, de 63 para 64).
+- Custo olhando para a casa: 368 → 404 desenhos por quadro.
+- Não testado: celular, computador da escola e FPS.

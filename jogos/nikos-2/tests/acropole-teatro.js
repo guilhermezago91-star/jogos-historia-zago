@@ -75,6 +75,17 @@ export async function rodar() {
     }
   }
 
+  // ---------- D-117: casa das arréforas ----------
+  { const c = CARTOES.find(o => o.id === 'arreforas'), { ARREFORAS } = await import('../js/mundo/casa-arreforas.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-117: do anel do cartão entra-se a pé no pórtico, na sala e no pátio', anda(37.8, 65.2, 39.5, 64.6) && anda(39.5, 64.6, 39.5, 60) && anda(34.4, 65.2, 34.4, 62.6));
+    ok('D-117: paredes, colunas e muro do pátio são sólidos', !anda(39.5, 60, 39.5, 56.6) && !anda(38.2, 60, 34.4, 60.8) && !anda(44, 62, 42, 62) && !anda(38.45, 65, 38.45, 63.46) && !anda(31.9, 62, 33.3, 62));
+    ok('D-117: mulher no tear, duas meninas, e o cartão diz o que é hipótese e a fonte', ARREFORAS.pessoas.length === 3 && c && c.regiao === 'Acrópole' && C.canStand(c.x, c.z) && /\(P\)/.test(c.txt) && /Pausânias/.test(c.txt) &&
+      CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
+    em(39.2, 60.2); N().simular(60); const some = ARREFORAS.teto.length > 1 && ARREFORAS.teto.every(m => !m.visible), dentro = P.interior; em(37.8, 66); N().simular(60);
+    ok('D-117: dentro da sala a câmera usa o modo de interior e o telhado some; fora, ele volta', dentro && some && ARREFORAS.teto.every(m => m.visible), [dentro, some]);
+    em(c.x, c.z); N().interagir(); await sleep(5); ok('D-117: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('arreforas')); fecharTudo(); await sleep(5); N().simular(3); }
+
   // ---------- Teatro: arquitetura, relevo e colisões ----------
   const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;
   ok('Teatro: montado dentro da pegada de 26 × 18 da Planta C (nada de arquibancada, skené ou ala fora dela)', T.ok && T.cx - T.R >= xW && T.cx + T.R <= xE && T.oz - T.R >= zN - .01 && T.zk + .8 <= zS + .01, { R: T.R, oz: T.oz, zk: T.zk, xW, xE, zN, zS });

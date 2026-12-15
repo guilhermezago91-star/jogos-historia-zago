@@ -1001,3 +1001,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Volta atrás:** se o modelo não carregar, aparecem as figuras simples de antes.
 - **Documentado:** a base de Atena Hígia, assinada por Pirro, junto da coluna sul do pórtico leste (D-059).
 - **Hipotético:** a aparência das três estátuas. O cidadão e o atleta são tipos genéricos, não obras conhecidas. Atletas costumavam ser representados nus; o pano na cintura é escolha para uso em sala de aula.
+
+## D-117 — Casa das arréforas na Acrópole (15/12/2026, branch `nikos-2-espacos-vazios`)
+
+- **Pedido do professor:** nos espaços vazios da Acrópole, fazer a casa das arréforas, Zeus Polieu e Ártemis Braurônia mais completa, com o sentido de cada lugar explicado. Ruínas do templo antigo e Pandíon ficam de fora. Um lugar por vez; este é o primeiro. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 7. Mapa da proposta em `docs/img/espacos-acropole/mapa-proposta.jpg`.
+- **Feito:** `js/mundo/casa-arreforas.js`: casa de 7 × 6,2 u com pórtico de quatro colunas ao sul, sala com tear, banco com vasos, mesa com cesto fechado e cesto de lã, pátio murado a oeste. Uma mulher tece, uma menina ajuda e outra joga bola no pátio. Cartão "Casa das arréforas" diante do pórtico.
+- **Diferenças da prancha:** uma sala só, sem as divisões internas da planta; quatro colunas, como na planta (o desenho da fachada mostra duas); janelas com grade de madeira, sem vidro; pórtico revestido por dentro e pedra aparente por fora; tamanho reduzido (a prancha dá cerca de 11 × 11 m).
+- **Câmera:** com Nikos na sala, o telhado e o forro somem para a câmera ver de cima, como nas casas do Cerâmico. Em primeira pessoa, ficam.
+- **Documentado:** alicerces de prédio quadrado com colunata e pátio junto da muralha norte; as arréforas e o rito dos cestos (Pausânias 1.27.3); a participação delas no peplo (Harpocrácio); o campo de bola das arréforas na Acrópole (Pseudo-Plutarco, Vida de Isócrates, https://www.attalus.org/translate/orators1.html).
+- **Hipotético:** que o prédio fosse a casa delas; paredes, cores, telhado, móveis, as roupas e as cores do peplo no tear.
+- **Planta C:** não mudou. A casa é cenário acrescentado, como o recinto de Ártemis (D-060).
+- **Acervo:** o `greco-roman_loom.glb` traz uma parede de exposição junto, por isso o tear foi montado com peças simples.

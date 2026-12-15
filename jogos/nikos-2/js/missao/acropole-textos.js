@@ -26,6 +26,11 @@ export const ACROPOLE_TXT = {
     sub: 'Decisões gravadas em pedra',
     txt: '<p>As <b>estelas</b> eram placas de pedra. Algumas registravam decisões públicas. Um decreto ateniense de 409/8 a.C. manda gravar o texto numa estela e começa com a fórmula «o Conselho e o povo decidiram». Nele, as letras foram alinhadas em grade.</p><p>Ao sul das estelas está o <b>Brauronion</b>, santuário de Ártemis Braurônia, associada à proteção das crianças e das mulheres no parto. (P) Pátio, pórtico e posição no jogo são uma representação reduzida.</p><p class="src">Fontes — IG I³ 104 e Museu da Acrópole, Santuário de Ártemis Braurônia.</p>'
   },
+  arreforas: {
+    t: 'Casa das arréforas',
+    sub: 'As meninas a serviço de Atena',
+    txt: '<p>Aqui moravam as <b>arréforas</b>: meninas de 7 a 11 anos, de famílias importantes, escolhidas para servir a deusa <b>Atena</b> por um tempo. Elas ajudavam no começo do <b>peplo</b>, o manto novo tecido para a deusa. Também brincavam: um autor antigo cita o <b>campo de bola das arréforas</b>.</p><p>Numa noite de festa, a sacerdotisa entregava cestos fechados. As meninas os levavam na cabeça por uma descida e voltavam com outra coisa coberta. Ninguém dizia o que havia dentro. Depois disso, outras meninas ocupavam o lugar delas.</p><p>(P) Neste ponto foram achados alicerces de uma casa quadrada. Que ela fosse a casa das arréforas é uma hipótese. Paredes, cores e móveis são uma reconstrução.</p><p class="hoje">Seria como ser escolhida para um papel importante na maior <b>festa da cidade</b>: uma honra para a família inteira.</p><p class="src">Fontes — Pausânias, Descrição da Grécia 1.27.3; Harpocrácio, verbete «arreforeîn»; Pseudo-Plutarco, Vida de Isócrates (campo de bola); alicerces junto da muralha norte.</p>'
+  },
   sacrificios: {
     t: 'Sacrifícios',
     sub: 'Oferendas no Grande Altar',

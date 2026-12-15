@@ -11,7 +11,7 @@ const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const MADEIRA = 0x9c7a58, PEDRA = 0xc8bba2;
 const Y = .2;   // altura dos pés, como no original (crianças e moleira: ajustadas ao piso desta casa, .18 nos cômodos e .24 no pátio)
 
-function texPano(base, faixa) {
+export function texPano(base, faixa) {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const c = cv.getContext('2d');
   c.fillStyle = base; c.fillRect(0, 0, 256, 160); c.globalAlpha = .18; c.fillStyle = '#000';
   for (let x = 0; x < 256; x += 3) c.fillRect(x, 0, 1, 160);

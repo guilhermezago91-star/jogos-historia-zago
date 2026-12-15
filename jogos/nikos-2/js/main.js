@@ -59,6 +59,7 @@ import { construirMultidao, atualizarMultidao } from './mundo/agora-multidao.js'
 import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
+import { construirCasaArreforas, atualizarCasaArreforas } from './mundo/casa-arreforas.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
 import { construirSantuario } from './mundo/teatro-santuario.js';
 import { ligarConversasAgora, atualizarConversasAgora, CONVERSAS } from './missao/agora-conversas.js';
@@ -94,7 +95,7 @@ function atualizar(dt, t) {
   atualizarConversasAgora();
   atualizarPassantes(dt);
   atualizarMultidao(dt);
-  atualizarVidaAcropole(dt, t);
+  atualizarVidaAcropole(dt, t); atualizarCasaArreforas();
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
@@ -197,6 +198,7 @@ async function iniciar() {
   construirBarracasPrancha(scene); // D-099: as dez barracas da prancha
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
+  construirCasaArreforas(scene); // casa das arréforas, junto da muralha norte (D-117)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
