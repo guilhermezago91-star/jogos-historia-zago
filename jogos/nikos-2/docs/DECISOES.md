@@ -1025,3 +1025,15 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Hipotético:** forma e altura do muro, portão, altar, casa, cercado, oliveira, aparência do machado. O sentido do rito é discutido; o cartão dá uma explicação e avisa da discordância.
 - **Planta C:** não mudou; cenário acrescentado, como em D-060 e D-117.
 - **Código:** a parede de pedra em fiadas e o telhado de quatro águas da D-117 passaram para `agora-obra.js` (`paredeFiadas`, `telhadoQuatroAguas`) e servem aos dois prédios. A casa das arréforas ficou igual.
+
+## D-119 — Ártemis Braurônia e o cavalo de Troia de bronze na Acrópole (15/12/2026, branch `nikos-2-artemis-brauronia`)
+
+- **Pedido do professor:** terceiro dos três lugares novos (ver D-117), mais completo que o recinto da D-060, com o cavalo de Troia de bronze. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 5.
+- **Feito:** `js/mundo/brauronion.js` substitui o recinto de 12 × 8 u da D-060 por um pórtico em U de 17,8 × 10,2 u, aberto para o norte: colunas com o pé vermelho, estuque com barra vermelha, madeiramento à vista, telhado de telhas com as águas unidas nas quinas. No pátio, altar e cavalo de bronze sobre base. Roupas penduradas e dobradas, caixas, espelhos e figurinhas de barro. Sacerdotisa, mãe e filha. Cartões "Ártemis Braurônia" e "O cavalo de Troia"; o parágrafo sobre o santuário saiu do cartão das estelas.
+- **Modelo novo:** `modelos/acropole/cavalo-troia.glb` (15.911 triângulos, 1,5 MB), próprio, gerado por `docs/modelagem/cavalo-troia.py`. Não havia cavalo parado aproveitável no inventário. Se não carregar, fica só a base.
+- **Diferenças da prancha:** tamanho reduzido (ela dá 39,4 × 16,9 m); 5 colunas no fundo, uma a menos que na planta dela, para passar com folga; parede fechada do lado de fora das alas; sem os arbustos. O cavalo não está na prancha.
+- **Documentado:** pórtico com duas alas, sem templo; culto; cavalo de Estrongilião oferecido por Queredemo (IG I³ 895, c. 420–415 a.C.); Menesteu, Teucro e os filhos de Teseu espiando (Pausânias 1.23.8). As listas de roupas (IG II² 1514–1531) são do século IV a.C., posteriores ao jogo; o cartão avisa.
+- **Hipotético:** cores, telhado, móveis, objetos expostos, altar, forma do cavalo e das portinholas, lugar exato do cavalo no pátio.
+- **Planta C:** não mudou.
+- **Código:** `cobrirAguas` em `agora-obra.js` faz telhado, fundo e cumeeiras de qualquer conjunto de águas; `telhadoQuatroAguas` passou a usá-la.

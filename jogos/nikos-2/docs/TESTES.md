@@ -868,3 +868,11 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `fumaca`: 283 de 283 (cartões: 62 para 63; lugares descobertos: 64 para 65).
 - Custo olhando para o recinto: 275 → 299 desenhos por quadro.
 - Não testado: celular, computador da escola e FPS.
+
+## D-119 — Ártemis Braurônia e cavalo de Troia (15/12/2026)
+
+- 43.065 pontos da Acrópole: 776 mudaram, todos no santuário (x 31,5–49,5; z 86,5–99). Colisores: 2.555 → 2.573. Medido antes de tirar uma coluna do fundo.
+- `acropole-teatro`: 57 de 57, com sete testes novos (entrada, pórtico inteiro a pé, sólidos, volta por fora, cavalo e pessoas, dois cartões).
+- `fumaca`: 283 de 283 (cartões: 63 para 65; lugares descobertos: 65 para 67). Rodado antes de tirar a coluna e de ajustar uma frase do cartão das estelas.
+- Custo olhando para o santuário: 344 → 371 desenhos por quadro; 880 mil → 941 mil triângulos.
+- Não testado: celular, computador da escola e FPS.

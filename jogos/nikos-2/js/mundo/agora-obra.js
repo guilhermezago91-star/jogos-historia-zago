@@ -148,11 +148,15 @@ export function telhadoQuatroAguas(O, scene, nome, { x0, x1, z0, z1, y, alto, ra
   const yb = y + .06, A = [ra[0], y + alto, ra[1]], B = [rb[0], y + alto, rb[1]], no = [x0, yb, z0], ne = [x1, yb, z0], so = [x0, yb, z1], se = [x1, yb, z1];
   O.cx('madeira', x0 + .06, x1 - .06, y, y + .07, z0 + .05, z1 - .06, COR.madeiraEsc);
   const aguas = ra[1] === rb[1] ? [[A, B, so, se], [B, A, ne, no], [A, A, no, so], [B, B, se, ne]] : [[A, B, ne, se], [B, A, so, no], [A, A, no, ne], [B, B, se, so]];
+  return cobrirAguas(O, scene, nome, aguas, [[A, B], ...aguas.slice(0, 2).flatMap(([r0, r1, e0, e1]) => [[r0, e0], [r1, e1]])]);
+}
+// telhas, fundo de barro e capas das cristas para qualquer conjunto de águas (usado também no pórtico em U, D-119)
+export function cobrirAguas(O, scene, nome, aguas, cristas) {
   const teto = telhas(scene, nome, aguas);
   for (const [r0, r1, e0, e1] of aguas) for (const tri of [[r0, e0, e1], [r0, e1, r1]]) {   // fundo de barro sob as telhas
     O.parte('liso', new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tri.flat(), 3)), 0x9a4226, 0, -.05, 0);
   }
-  for (const [a, c] of [[A, B], ...aguas.slice(0, 2).flatMap(([r0, r1, e0, e1]) => [[r0, e0], [r1, e1]])]) cumeeira(O, [a[0], a[1] + .1, a[2]], [c[0], c[1] + .07, c[2]], .1);
+  for (const [a, c] of cristas) cumeeira(O, [a[0], a[1] + .1, a[2]], [c[0], c[1] + .07, c[2]], .1);
   OCLUSORES.push(teto);
   return teto;
 }

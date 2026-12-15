@@ -59,6 +59,7 @@ import { construirMultidao, atualizarMultidao } from './mundo/agora-multidao.js'
 import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
+import { atualizarBrauronion } from './mundo/brauronion.js';
 import { construirZeusPolieu } from './mundo/zeus-polieu.js';
 import { construirCasaArreforas, atualizarCasaArreforas } from './mundo/casa-arreforas.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
@@ -96,7 +97,7 @@ function atualizar(dt, t) {
   atualizarConversasAgora();
   atualizarPassantes(dt);
   atualizarMultidao(dt);
-  atualizarVidaAcropole(dt, t); atualizarCasaArreforas();
+  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion();
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);

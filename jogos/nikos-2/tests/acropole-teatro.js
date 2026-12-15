@@ -50,9 +50,9 @@ export async function rodar() {
         CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r)));
     ok('D-060: Brauronion tem entrada caminhável, pátio e muros sólidos',
       C.canStand(42, 86) && C.canStand(42, 90) &&
-      C.solidHit(38, 87, .1)?.tag === 'brauronion' &&
-      C.solidHit(42, 95, .1)?.tag === 'brauronion');
-    const recinto = N().scene.getObjectByName('Brauronion');
+      C.solidHit(31.7, 92, .1)?.tag === 'brauronion' &&
+      C.solidHit(42, 98.5, .1)?.tag === 'brauronion');
+    const recinto = N().scene.getObjectByName('Brauronion-liso');
     const cobertura = N().scene.getObjectByName('Pórtico do Brauronion');
     ok('D-061: recinto montado e cobertura entre os oclusores da câmera',
       recinto?.isMesh && cobertura?.isMesh && C.OCLUSORES.includes(cobertura));
@@ -95,6 +95,18 @@ export async function rodar() {
       CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
     ok('D-118: a Via Sagrada e a volta do Partenon continuam livres', anda(90, 74.5, 104, 74.5) && anda(104, 74.5, 106, 80));
     em(c.x, c.z); N().interagir(); await sleep(5); ok('D-118: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('zeus_polieu')); fecharTudo(); await sleep(5); N().simular(3); }
+
+  // ---------- D-119: Ártemis Braurônia e o cavalo de Troia ----------
+  { const c = CARTOES.find(o => o.id === 'brauronion'), q = CARTOES.find(o => o.id === 'cavalo_troia'), { BRAURONION: B } = await import('../js/mundo/brauronion.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-119: do norte entra-se no pátio, passa-se ao lado do cavalo e chega-se aos dois cartões', anda(37, 85, 37, 94.1) && anda(37, 94.1, c.x, c.z) && anda(37, 87, q.x, q.z));
+    ok('D-119: anda-se sob todo o pórtico, do pátio até a ponta das duas alas', anda(37.6, 94.1, 37.6, 96.3) && anda(37.6, 96.3, 33.7, 96.3) && anda(33.7, 96.3, 33.7, 89.6) && anda(43.4, 94.1, 43.4, 96.3) && anda(43.4, 96.3, 47.3, 96.3) && anda(47.3, 96.3, 47.3, 89.6));
+    ok('D-119: paredes, pontas das alas, base do cavalo e altar são sólidos', !anda(40.5, 101, 40.5, 97) && !anda(30.6, 93, 33, 93) && !anda(50.6, 93, 48, 93) && !anda(33.5, 87, 33.5, 90) && !C.canStand(...B.cavalo) && !C.canStand(44.6, 89.6));
+    ok('D-119: a volta por fora continua livre (entrada, sul e oeste do Partenon)', anda(33, 86.4, 50, 86.4) && anda(50.3, 86.4, 50.3, 100.5) && anda(50.3, 100.5, 31, 100.5));
+    for (let i = 0; i < 200 && !B.modelo; i++) await sleep(50);
+    ok('D-119: cavalo de bronze carregado, três pessoas e dois cartões com hipótese e fonte', !!B.modelo && B.pessoas.length === 3 && [c, q].every(k => k.regiao === 'Acrópole' && /\(P\)/.test(k.txt) && /Pausânias/.test(k.txt) &&
+      CARTOES.every(o => o === k || Math.hypot(o.x - k.x, o.z - k.z) > o.r + k.r)));
+    for (const k of [c, q]) { em(k.x, k.z); N().interagir(); await sleep(5); ok('D-119: o cartão abre e fica registrado: ' + k.id, !$('dlg').hidden && Dsc.lido(k.id)); fecharTudo(); await sleep(5); N().simular(3); } }
 
   // ---------- Teatro: arquitetura, relevo e colisões ----------
   const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;
