@@ -845,3 +845,10 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283.
 - Custo do templo com ele na tela: 9 a 12 desenhos por quadro e cerca de 50 mil triângulos.
 - Não testado: celular, computador da escola e FPS.
+
+## D-116 — Três bronzes da Acrópole (15/12/2026)
+
+- Altura, inclinação e "pode pisar" em 43.065 pontos da Acrópole: nenhum diferente da versão anterior; 2.512 colisores nas duas.
+- `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283, com `bronzes.glb` na lista de autorizados.
+- Com `bronzes.glb` bloqueado, as figuras simples aparecem sobre as bases.
+- Não testado: celular, computador da escola e FPS.

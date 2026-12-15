@@ -990,3 +990,14 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Diferenças para a prancha:** plataforma de 6,6 × 4,5 u (prancha: 8,27 × 5,44 m); estátua de madeira sem asas, com romã e elmo, em vez da figura dourada alada (D-042); piso de lajes em vez de rocha; sem meias-colunas nas paredes.
 - **Fora:** a mureta das Vitórias, posterior a 415 a.C.
 - **Hipotético:** aparência da estátua, azul do friso, disposição das figuras, forma dos acrotérios e piso do bastião. As cenas são adaptadas das do Partenon, não cópias do friso original.
+
+## D-116 — Três bronzes da Acrópole com modelos próprios (15/12/2026, branch `nikos-2-bronzes`)
+
+- **Pedido do professor:** trocar os bonecos pintados de bronze por estátuas de verdade. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Acervo e pranchas:** nada que servisse no inventário; não há prancha destas três estátuas.
+- **Feito:** `docs/modelagem/bronzes-acropole.py` → `modelos/acropole/bronzes.glb` (24 mil triângulos, 1,9 MB), com as ferramentas de `tiranicidas.py` e o manto de `zeus-eleutherios.py`. Cidadão de barba, com manto e bastão, mão erguida em oração; jovem atleta com coroa de folhas, disco e pano na cintura; Atena Hígia com peplo, égide, elmo, lança e tigela de oferendas. Montagem em `js/mundo/bronzes-acropole.js`.
+- **Bases:** com degrau e borda; a de Atena Hígia passou a ser redonda.
+- **Não muda:** lugar, altura das bases e colisão. **Mudou a direção:** o cidadão e o atleta olham para a Via Sagrada; Atena fica de costas para a coluna.
+- **Volta atrás:** se o modelo não carregar, aparecem as figuras simples de antes.
+- **Documentado:** a base de Atena Hígia, assinada por Pirro, junto da coluna sul do pórtico leste (D-059).
+- **Hipotético:** a aparência das três estátuas. O cidadão e o atleta são tipos genéricos, não obras conhecidas. Atletas costumavam ser representados nus; o pano na cintura é escolha para uso em sala de aula.

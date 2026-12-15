@@ -16,6 +16,7 @@ import { criarFigura } from '../personagens/figura.js';
 import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
 import { BRASAS } from './grande-altar.js';
+import { montarBronzes } from './bronzes-acropole.js';
 import { criarFogo } from './fogo.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
@@ -46,17 +47,18 @@ export function texEstela() {   // também usada nas estelas da Ágora (agora-ma
   return (TEX_ESTELA = new THREE.CanvasTexture(cv));
 }
 
-// estátua votiva de bronze (figura do jogo fundida numa malha), sobre uma base de pedra
-function estatuaBronze(scene, x, z, rot, escala, o, pose) {
-  const y = groundY(x, z), g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; scene.add(g);
+// figuras simples dos bronzes (as de antes da D-116): só aparecem se modelos/acropole/bronzes.glb não carregar
+const SIMPLES = {
+  cidadao: [{ tunic: 0xffffff, himation: 0xffffff, beard: true }, f => { f.arms[1].rotation.x = -.9; }],
+  atleta: [{ short: true, beard: false }, f => { f.arms[0].rotation.x = -.3; f.arms[1].rotation.x = -.5; }],
+  atena: [{ dress: true, veil: null }, f => { f.arms[1].rotation.x = -.6; }],
+};
+function bronzeSimples(scene, { nome, x, z, rot, escala }, y) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; scene.add(g);
   const bronze = new THREE.MeshStandardMaterial({ color: 0x8a6a3c, metalness: .3, roughness: .45, emissive: 0x140c04 });
-  const base = new THREE.Mesh(new THREE.BoxGeometry(1, 1.1, 1), new THREE.MeshStandardMaterial({ color: 0xc2b79d, roughness: .9 })); base.position.y = .55; g.add(base);
-  const f = criarFigura({ ...o, skin: 0xffffff, cap: o.cap, proprio: true });
-  f.g.traverse(m => { if (m.isMesh) m.material = bronze; });
-  f.g.scale.setScalar(escala); f.g.position.y = 1.1; g.add(f.g);
-  if (pose) pose(f, bronze);
-  fundirMalhas(g); addCirc(x, z, .7, 'votiva');
-  return f;
+  const [o, pose] = SIMPLES[nome], f = criarFigura({ ...o, skin: 0xffffff, proprio: true });
+  f.g.traverse(m => { if (m.isMesh) m.material = bronze; }); f.g.scale.setScalar(escala * 1.05); g.add(f.g); pose(f);
+  fundirMalhas(g);
 }
 
 export function construirVidaAcropole(scene) {
@@ -78,15 +80,12 @@ export function construirVidaAcropole(scene) {
   }
 
   // ---------- estátuas votivas de bronze (lado norte da Via Sagrada, entre os Propileus e a Prómacos) ----------
-  estatuaBronze(scene, 33.2, 68.4, Math.PI * .85, 1.05, { tunic: 0xffffff, himation: 0xffffff, beard: true }, f => { f.arms[1].rotation.x = -.9; });   // um cidadão que agradece
-  estatuaBronze(scene, 37.2, 67.6, Math.PI, 1.05, { short: true, beard: false }, (f, b) => { f.arms[0].rotation.x = -.3; f.arms[1].rotation.x = -.5;   // um jovem atleta vencedor, com o disco
-    const d = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .04, 14), b); d.rotation.x = Math.PI / 2; d.position.set(.22, 1.05, .12); f.g.add(d); });
-  // Atena Hígia ("a que dá saúde"), dedicada pelos atenienses depois da peste; base assinada por Pirro, junto da coluna sul do pórtico leste
-  estatuaBronze(scene, pr.x + (PROPILEU_NOVO ? 8.7 : 6.4), pr.z + (PROPILEU_NOVO ? 6.4 : 7.4), -Math.PI / 2, 1.35, { dress: true, veil: null }, (f, b) => {
-    f.arms[1].rotation.x = -.6;
-    const lanca = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 2.6, 6), b); lanca.position.set(.3, 1.3, .15); f.g.add(lanca);
-    const elmo = new THREE.Mesh(new THREE.SphereGeometry(.15, 10, 6, 0, Math.PI * 2, 0, Math.PI * .6), b); elmo.position.y = 1.78; f.g.add(elmo);
-  });
+  // e Atena Hígia ("a que dá saúde"), dedicada pelos atenienses; base assinada por Pirro, junto da coluna sul do pórtico leste
+  montarBronzes(scene, [
+    { nome: 'cidadao', x: 33.2, z: 68.4, rot: .25, escala: 1 },             // os dois olham para a Via Sagrada
+    { nome: 'atleta', x: 37.2, z: 67.6, rot: -.15, escala: 1 },
+    { nome: 'atena', x: pr.x + (PROPILEU_NOVO ? 8.7 : 6.4), z: pr.z + (PROPILEU_NOVO ? 6.4 : 7.4), rot: Math.PI * .68, escala: 1.2, redonda: true },   // de costas para a coluna
+  ], (b, y) => bronzeSimples(scene, b, y));
 
   // ---------- memorial das Guerras Médicas: tambores de coluna e blocos do templo queimado pelos persas, na face externa da muralha norte ----------
   const h = PLANTA.terrain_hills.find(o => o.id === 'acropole'), N = 84, Pts = [], M = MONTANHA_NOVA ? new Batch() : B;   // na montanha nova, o memorial faz parte da muralha modelada

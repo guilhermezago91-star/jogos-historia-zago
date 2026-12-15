@@ -44,6 +44,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/tiranicidas.js` | Tiranicidas segundo a prancha (D-098): pedestal de calcário e o GLB de Harmódio e Aristogíton | planta, colisao, agora-obra, assets |
 | `js/mundo/acropole-chao.js` | Chão do alto da Acrópole (D-112): rocha e caminhos de terra batida; só aparência | planta, partenon-aberto (pontos do caminho), util, config |
 | `js/mundo/grande-altar.js` | Grande Altar de Atena (D-114): blocos, cinzas e guirlanda | agora-obra, util |
+| `js/mundo/bronzes-acropole.js` | Três estátuas votivas de bronze (D-116) e suas bases | colisao, assets |
 | `js/mundo/atena-nice.js` | Templo de Atena Nice (D-115): degraus, colunas, cela, friso em relevo e telhado | erecteion, colisao, assets |
 | `js/mundo/fogo.js` | Fogo e fumaça de altar animados (D-114), reutilizáveis; só aparência | util |
 | `js/mundo/zeus-agora.js` | Altar e estátua de Zeus Libertador (D-111): altar e pedestal de calcário e o GLB da estátua | planta, colisao, agora-obra, assets |
