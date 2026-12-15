@@ -949,3 +949,12 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Mantido:** lugar e colisão da estátua e do altar, altura do tampo (1,3 u), oferenda da missão e textos. A guirlanda que ficava em volta do altar (`agora-ornatos.js`) passou para a frente dele.
 - **Documentado:** Pausânias (1.3.2) cita, junto à estoa, uma estátua de Zeus chamado da Liberdade.
 - **Hipotético:** aparência, pose, tamanho, data e material (bronze com raio e cetro dourados) da estátua; forma e decoração do altar e do pedestal. Bronze também porque a estátua clara sumia contra as colunas brancas.
+
+## D-112 — Chão do alto da Acrópole: rocha irregular e caminhos de terra (15/12/2026, branch `nikos-2-acropole-chao`)
+
+- **Pedido do professor:** tirar o topo liso e as faixas amarelas; rocha irregular e caminhos de terra batida. Imagens aprovadas pelo professor em 15/12/2026.
+- **Causa das faixas:** os caminhos `acropole_topo` e `acesso_oliveira` da Planta C, desenhados por `buildRoads` (`cidade.js`) como fita de uma cor só. Havia ainda um retângulo da mesma família diante da escada leste do Partenon (`acropole.js`).
+- **Feito:** `js/mundo/acropole-chao.js`, uma malha fina (11.620 triângulos, uma chamada de desenho) com textura gerada no próprio jogo, sem arquivo novo. Os dois caminhos têm o mesmo traçado, agora em terra batida com borda irregular. A terra passa também por baixo das pedras que levam à porta leste (D-110), que continuam.
+- **Não muda:** Planta C, onde se pisa, inclinação e colisão (D-102). O relevo novo tem no máximo 6 cm e é só aparência.
+- **Documentado:** o topo da Acrópole é rocha calcária natural, irregular. **Hipotético:** o desenho das rachas, os tons e o aspecto dos caminhos.
+- **Fica para outra tarefa:** o quadrado claro junto do Grande Altar.

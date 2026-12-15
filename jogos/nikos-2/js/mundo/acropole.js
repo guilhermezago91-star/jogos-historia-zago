@@ -16,6 +16,7 @@ import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO, ERECTEION_NOVO } from '../
 import { construirErecteion, construirPandroseion } from './erecteion.js';
 import { construirPartenonAberto, atualizarPartenonAberto, dentroDoPartenon, GUARDA, ESTATUA_X } from './partenon-aberto.js';
 import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
+import { construirChaoAcropole } from './acropole-chao.js';
 import { construirExteriorPartenon } from './partenon-exterior.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
@@ -43,6 +44,7 @@ export function construirAcropole(scene) {
     construirPandroseion(scene, Y, (x0, z0, x1, z1) => addOBB((x0 + x1) / 2, (z0 + z1) / 2, Math.hypot(x1 - x0, z1 - z0) / 2, .25, Math.atan2(z1 - z0, x1 - x0), 'pandroseion'))
       .catch(e => { console.warn('Oliveira sagrada: fica o desenho antigo.', e); construirOliveira(scene); });
   } else construirOliveira(scene);
+  construirChaoAcropole(scene);   // rocha e caminhos de terra do platô (D-112): só aparência
   construirInterior(scene);
   if (PARTENON_NOVO) construirPartenonAberto(scene, Y);
   if (MONTANHA_NOVA) { const m = antigo.mesh(); scene.add(m); OCLUSORES.push(m); pecaAntiga(m, true); trocarMontanha(scene); }
@@ -168,7 +170,7 @@ function partenonNovo(scene, F, Y) {
   construirExteriorPartenon(scene, F, texturas(), Y, () => {   // sem o arquivo das esculturas, os frontões levam as figuras antigas
     const R = new Batch(); for (const s of [-1, 1]) estatuasFrontao(R, L.x + s * 20.4, T + 10.25, L.z, 17.2, 2.45); scene.add(R.mesh());
   });
-  const piso = new Batch(); piso.box(L.x + 24.5, Y + .02, L.z, 5, .06, 7, 0, 0xcdb98a); scene.add(piso.mesh());
+  // diante da escada leste o chão é terra batida, desenhada em acropole-chao.js (D-112)
   ACROPOLE.porta = [L.x + 25, L.z];
 }
 

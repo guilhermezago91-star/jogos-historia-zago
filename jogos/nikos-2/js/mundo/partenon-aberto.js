@@ -23,7 +23,7 @@ let mobilia = null, chamas = [], perto = false, k = 0, base = null;
 
 // caminho de pedras dos Propileus até a porta leste, por fora do lado norte (D-110). Pontos no mapa do jogo (x, z).
 export const CAMINHO_LESTE = [[34, 77], [50, 76.6], [101, 76.6], [101, 88], [97.6, 88]];
-const RAMAL_OESTE = [[50, 76.6], [50.6, 88], [52.6, 88]];   // até os degraus do lado oeste, onde aparece o aviso
+export const RAMAL_OESTE = [[50, 76.6], [50.6, 88], [52.6, 88]];   // até os degraus do lado oeste, onde aparece o aviso
 let avisoEm = -1e9;
 function caminhoDePedras(scene) {
   const B = new Batch();

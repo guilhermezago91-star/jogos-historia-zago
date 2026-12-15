@@ -815,3 +815,11 @@ Chromium sem janela, 1366 × 768, Three.js r128: `partenon` 30 de 30; `erecteion
 ## D-111 — Zeus Libertador e o altar (15/12/2026)
 
 Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificação da estátua de Zeus foi refeita para o modelo novo (malha única com textura e relevo, só perto, mesmo lugar e mesma colisão), e o GLB entrou na lista de arquivos autorizados. Capturas antes e depois em `img/zeus-agora/`, inclusive com a oferenda acesa. Não testado: celular, computador da escola e FPS.
+
+## D-112 — Chão do alto da Acrópole (15/12/2026)
+
+- Antes e depois numa grade de 43.065 pontos (x 0 a 130, z 42 a 124, a cada 0,5 u): altura do chão, inclinação e "pode pisar" iguais em todos. Colisões: 2.512 antes e depois.
+- Suítes, cada uma em página recém-aberta: `partenon` 30 de 30; `erecteion` 8 de 8; `acropole-teatro` 40 de 40; `fumaca` 283 de 283.
+- Uma vista do lado sul: 1.243 → 1.244 chamadas de desenho; 1.302.465 → 1.313.975 triângulos.
+- Imagens: `docs/img/acropole-chao/`.
+- Não testado: celular, computador da escola e FPS.
