@@ -15,6 +15,8 @@ import { fundirMalhas, colocarPeca } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { criarNpc, registrarNpc } from '../personagens/npcs.js';
 import { ALTAR } from './acropole.js';
+import { BRASAS } from './grande-altar.js';
+import { criarFogo } from './fogo.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { P } from '../estado.js';
 import { MONTANHA_NOVA, PROPILEU_NOVO, ERECTEION_NOVO } from '../config.js';
@@ -170,11 +172,8 @@ function canteiroErecteion(scene, Y) {
 
 /* ---------- Grande Altar: fogo, sacerdotisa, jovem com o cesto, homem com a ovelha e fiéis (sem colisor: a área ritual fica livre) ---------- */
 function sacrificio(scene, Y) {
-  const { x, z } = ALTAR, top = Y + 2.1;
-  const fogo = new THREE.Mesh(new THREE.ConeGeometry(.45, 1.1, 8), new THREE.MeshBasicMaterial({ color: 0xffa040 })); fogo.position.set(x, top + .5, z); scene.add(fogo);
-  const fumaca = new THREE.Mesh(new THREE.ConeGeometry(.7, 3.2, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfd4d8, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false }));
-  fumaca.position.set(x, top + 2.6, z); fumaca.rotation.x = Math.PI; scene.add(fumaca);
-  Object.assign(VIDA_ACRO, { fogo, fumaca });
+  const { x, z } = ALTAR, F = criarFogo({ lx: 1.5, lz: .6 }); F.g.position.set(x, Y + BRASAS + .1, z); F.g.name = 'fogo do Grande Altar'; scene.add(F.g);   // D-114
+  Object.assign(VIDA_ACRO, { fogo: F.fogo, fumaca: F.fumaca, atualizarFogo: F.atualizar });
   const pessoa = (o, px, pz, olhar, extra) => {
     const f = criarFigura(o); f.g.position.set(px, groundY(px, pz), pz); f.g.rotation.y = Math.atan2(olhar[0] - px, olhar[1] - pz);
     scene.add(f.g); f.x = px; f.z = pz; registrarNpc(f); if (extra) extra(f); VIDA_ACRO.altar.push(f); return f;
@@ -208,7 +207,7 @@ function visitantes(scene) {
 
 export function atualizarVidaAcropole(dt, t) {
   const perto = Math.hypot(P.x - ALTAR.x, P.z - ALTAR.z) < 95;
-  if (VIDA_ACRO.fogo) { VIDA_ACRO.fogo.visible = VIDA_ACRO.fumaca.visible = perto; if (perto) { VIDA_ACRO.fogo.scale.set(1 + Math.sin(t * 9) * .08, 1 + Math.sin(t * 13) * .15, 1); VIDA_ACRO.fumaca.rotation.y = t * .3; } }
+  if (VIDA_ACRO.fogo) { VIDA_ACRO.fogo.visible = VIDA_ACRO.fumaca.visible = perto; if (perto) VIDA_ACRO.atualizarFogo(t); }
   for (const w of VIDA_ACRO.visitantes) {
     w.f.g.visible = perto; if (!perto) continue;
     const [tx, tz] = ROTA[w.i], ax = tx + w.dx, d = Math.hypot(ax - w.x, tz - w.z); let sp = 0;

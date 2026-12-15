@@ -968,3 +968,13 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Documentado:** tambores do templo inacabado anterior ao Partenon e entablamento do templo antigo de Atena reaproveitados na muralha norte; o entablamento, na ordem em que ficava no templo.
 - **Hipotético:** quantidade, medidas e posição exata das peças; tambores em pé (as fontes divergem entre em pé e deitados); restos de azul.
 - **Fontes:** https://en.wikipedia.org/wiki/Older_Parthenon e https://en.wikipedia.org/wiki/Old_Temple_of_Athena (consulta por resumo de busca); Hurwit 1999, já citado na D-059.
+
+## D-114 — Grande Altar assentado na rocha, com fogo e fumaça naturais (15/12/2026, branch `nikos-2-grande-altar`)
+
+- **Pedido do professor:** tirar o quadrado claro do chão, assentar o altar na rocha e trocar o fogo em cone. Imagens enviadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/03_Acropole_Culto_a_Atena.png`.
+- **Feito:** saíram as lajes de 14 × 14 u; a área ritual é a própria rocha (D-112). `js/mundo/grande-altar.js`: degrau, três fiadas de blocos, borda saliente, leito de cinzas afundado com carvão e lenha, guirlanda de folhas nos lados sul e leste. `js/mundo/fogo.js`: línguas de fogo e rolos de fumaça animados, calculados no jogo, sem arquivo novo; dá para usar em outros altares.
+- **Diferenças para a prancha:** o degrau continua com 7 × 4,6 u, para manter a colisão; o corpo tem 5,84 × 3,44 u (prancha: cerca de 6 × 4). Altura de 1,55 u (prancha: cerca de 1,5).
+- **Não muda:** lugar e colisão do altar, pessoas e animais do sacrifício e área livre para andar.
+- **Hipotético:** forma, medidas e decoração do altar.
+- **Não feito:** o altar de Zeus, na Ágora, continua com o fogo em cone.

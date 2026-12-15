@@ -830,3 +830,11 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `montanha-norte.glb`: 25.165 triângulos, 1.635 KB. `montanha-leste`, `sul` e `oeste`: SHA-1 iguais antes e depois.
 - Imagens de perto e da Ágora: `docs/img/muralha-norte/`.
 - Não testado: celular, computador da escola e FPS.
+
+## D-114 — Grande Altar (15/12/2026)
+
+- Grade de 43.065 pontos da Acrópole: altura, inclinação e "pode pisar" iguais antes e depois; 2.512 colisões nas duas versões.
+- `acropole-teatro` 40 de 40; `fumaca` 283 de 283.
+- Duas execuções do `fumaca` foram interrompidas pelo limite de tempo do roteiro de teste (o navegador fechado aparece como "Target crashed"); a suíte leva cerca de 4,5 min, então não usar limite menor que 10 min. Na comparação de abertura, 6 vezes sem a mudança e 5 com ela, nenhuma falhou antes do limite.
+- Imagens: `docs/img/grande-altar/`.
+- Não testado: celular, computador da escola e FPS.

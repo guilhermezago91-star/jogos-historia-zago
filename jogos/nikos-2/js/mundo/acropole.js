@@ -16,6 +16,7 @@ import { MONTANHA_NOVA, PROPILEU_NOVO, PARTENON_NOVO, ERECTEION_NOVO } from '../
 import { construirErecteion, construirPandroseion } from './erecteion.js';
 import { construirPartenonAberto, atualizarPartenonAberto, dentroDoPartenon, GUARDA, ESTATUA_X } from './partenon-aberto.js';
 import { trocarPropileu, colisoesPropileu } from './acropole-propileu.js';
+import { montarGrandeAltar } from './grande-altar.js';
 import { construirChaoAcropole } from './acropole-chao.js';
 import { construirExteriorPartenon } from './partenon-exterior.js';
 
@@ -32,7 +33,7 @@ export function construirAcropole(scene) {
   if (PROPILEU_NOVO) colisoesPropileu(Y);
   if (PARTENON_NOVO) partenonNovo(scene, F, Y); else partenon(B, F, Y);
   if (ERECTEION_NOVO) construirErecteion(scene, Y); else { erecteion(B, Y); pandroseion(B, Y); }
-  atenaNice(B, F, Y); grandeAltar(B, Y);
+  atenaNice(B, F, Y); grandeAltar(scene, Y);
   const g = tileMesh(B.mesh(), 60); scene.add(g); OCLUSORES.push(...g.children);
   F.meshes().forEach(m => scene.add(m));   // faixas pintadas: uma malha por textura (não são oclusoras)
   ACROPOLE.telhado = { mesh: BT.mesh(), x0: 19, x1: 31, z0: 72, z1: 82 };   // cobertura da passagem dos Propileus: fica translúcida com Nikos embaixo, como os telhados da Ágora
@@ -295,11 +296,9 @@ function promacosProcedural(scene, Y) {
 }
 
 /* ---------- Grande Altar de Atena e a área ritual (reservada, sem obstáculos) ---------- */
-function grandeAltar(B, Y) {
+function grandeAltar(scene, Y) {
   const { x, z } = ALTAR; ACROPOLE.altar = [x, z];
-  B.box(x + 8, Y + .02, z + 1, 14, .06, 14, 0, 0xdcd1b4);        // lajes da área ritual, x de 83 a 97, z de 58 a 72 (≈ 200 u², sem colisão)
-  B.box(x, Y, z, 7, .4, 4.6, 0, 0xcfc6ad); B.box(x, Y + .4, z, 5.6, 1.4, 3.2, 0, 0xd8cfb8); B.box(x, Y + 1.8, z, 5.2, .3, 2.8, 0, 0x3a302a);
-  for (const sx of [-2.6, 2.6]) for (const sz of [-1.4, 1.4]) B.box(x + sx, Y + 1.8, z + sz, .5, .5, .5, 0, 0xd8cfb8);
+  montarGrandeAltar(scene, x, Y, z);   // D-114: sem lajes em volta; a área ritual (x de 83 a 97, z de 58 a 72) é a própria rocha e continua sem colisão
   addOBB(x, z, 3.5, 2.3, 0, 'grande_altar');
 }
 

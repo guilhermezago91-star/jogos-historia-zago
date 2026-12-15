@@ -43,6 +43,8 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/tolos.js` | Tólos segundo a prancha (D-096): parede redonda, porta a leste, colunas, mesas, estante, balança, cobertura cônica e entorno; `agora.js` senta os prítanes | planta, colisao, agora-obra |
 | `js/mundo/tiranicidas.js` | Tiranicidas segundo a prancha (D-098): pedestal de calcário e o GLB de Harmódio e Aristogíton | planta, colisao, agora-obra, assets |
 | `js/mundo/acropole-chao.js` | Chão do alto da Acrópole (D-112): rocha e caminhos de terra batida; só aparência | planta, partenon-aberto (pontos do caminho), util, config |
+| `js/mundo/grande-altar.js` | Grande Altar de Atena (D-114): blocos, cinzas e guirlanda | agora-obra, util |
+| `js/mundo/fogo.js` | Fogo e fumaça de altar animados (D-114), reutilizáveis; só aparência | util |
 | `js/mundo/zeus-agora.js` | Altar e estátua de Zeus Libertador (D-111): altar e pedestal de calcário e o GLB da estátua | planta, colisao, agora-obra, assets |
 | `js/mundo/estoa-real-interior.js` | interior da Estoa Real (D-097): painéis de leis, colunas internas, paredes, lajes, bancos, escriba e leitores; montado por `agora-monumentos.js` depois do GLB | colisao, agora-obra, tolos |
 | `js/mundo/estoa-zeus.js` | interior visitável da Estoa de Zeus (D-088): cópia do modelo sem o miolo, colunas jônicas internas tiradas do próprio modelo, paredes, madeiramento, bancos, pisos, colisões e câmera do salão (`ESTOA_ZEUS`) | planta, colisao, geometria, estado |
