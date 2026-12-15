@@ -76,3 +76,9 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 | Partenon: planta | `Planta Arquitetônica do Partenon em Atenas.png` | manda na disposição (paredes, salas, colunas) | 14/12/2026: interior em teste (`?partenon=novo`) |
 | Partenon: cortes | `Partenon_corte_1.jpg`, `Partenon_corte_2.jpg` | aparência de dentro e de fora; NÃO copiar o telhado de barro nem o nome "templo de Atena Polias" | 14/12/2026: interior aprovado; exterior em teste (D-105) |
 | Erecteion e Pandroseion | `Erecteion.jpg` | não copiar as telhas de barro; as seis Cariátides ficam prontas (pedido do professor) | 14/12/2026: aprovado e ligado por padrão (D-108) |
+
+## Areópago (15/12/2026)
+
+| Lugar | Arquivo | Observação | Comparada |
+|---|---|---|---|
+| Areópago | `NIKOS-2-Areopago-Prancha-2026-12-15.png` | Proposta hipotética, **não aprovada para implementação**. Planta C v1.8: colina existente 48 × 32 u, centro (-25, 62), altura 10 u, trilha 2 u. Patamar sugerido de 12 × 8 u (y ≈ 8,3 u), bancos, pedras do julgamento e pequeno altar; localização histórica do tribunal debatida. | 15/12/2026: medidas conferidas no código; comparação visual em execução e testes de circulação pendentes. |
