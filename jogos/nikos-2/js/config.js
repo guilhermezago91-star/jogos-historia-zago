@@ -17,7 +17,8 @@ export const INICIO_PILOTO = (location.search.match(/inicio=(019|065|067)/) || [
 // Q022_PADRAO diz o que vale sem nada no endereço; 'novo' desde a aprovação da D-076 (06/12/2026); ?quarteirao=antigo volta ao bloco simples.
 const Q022_PADRAO = 'novo';
 export const Q022_NOVO = ((location.search.match(/quarteirao=(novo|antigo)/) || [])[1] || Q022_PADRAO) === 'novo';
-export const Q056_EXPERIMENTAL = new URLSearchParams(location.search).get('urb056') === '1';
+// Quarteirão 056 (seis casas, loja, oficina e gente), aprovado pelo professor e ligado por padrão (D-123). ?urb056=0 volta ao bloco simples.
+export const Q056_EXPERIMENTAL = new URLSearchParams(location.search).get('urb056') !== '0';
 // Muralha da cidade com as peças do 0 A.D. do Nikos 1.0, aprovada pelo professor (D-122). ?muralha=antiga volta aos volumes simples.
 export const MURALHA_NOVA = !/muralha=antiga/.test(location.search);
 export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão desde 07/12/2026 (D-079): oliveiras do 0 A.D.; ?olival=antigo volta às antigas

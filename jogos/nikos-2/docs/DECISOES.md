@@ -1091,3 +1091,9 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Conferido no navegador:** sem furos ao longo do muro (amostra de 0,5 u), portões Norte, Leste e Sagrado atravessáveis, saída do Pireu continua fechada, as duas passagens do Dípilo e o corredor do muro de proteção livres, sem erro no console.
 - **Teste completo antes de subir:** `tests/fumaca.js` 283 de 283 (1440 × 900, página recém-aberta). Envio autorizado pelo professor em 16/12/2026.
 - **Não feito:** FPS no computador da escola, celular. As Muralhas Longas até o Pireu não entram nesta decisão.
+
+## D-123 — Quarteirão 056 ligado por padrão (16/12/2026, branch `nikos-2-liga-056`)
+
+- **Pedido do professor:** ligar no jogo o quarteirão que ele já tinha aprovado (URB-02B a URB-02FG).
+- **O que muda:** só o padrão em `js/config.js`. `?urb056=0` volta ao bloco simples; se as casas não carregarem, o bloco simples continua no lugar.
+- **Teste completo antes de subir:** `tests/fumaca.js` 283 de 283 (1440 × 900, página recém-aberta). Envio autorizado pelo professor em 16/12/2026. FPS no computador da escola e celular não testados.
