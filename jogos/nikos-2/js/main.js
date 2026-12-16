@@ -173,7 +173,7 @@ async function iniciar() {
     console.error(err); return;
   }
   criarCena($('c'));
-  iniciarCeu(scene);   // céu e passar do dia, em teste (?ceu=teste)
+  iniciarCeu(scene);   // céu e passar do dia (D-125); ?ceu=antigo desliga
   reservarAcademia();           // chão da palestra e da pista, antes de a cidade plantar o bosque (D-062)
   construirCidade(scene);
   construirCasa(scene);

@@ -1,11 +1,11 @@
-// Céu e passar do dia, trazidos do Nikos 1.0 (pedido do professor, 16/12/2026). Teste, só com ?ceu=teste.
+// Céu e passar do dia, trazidos do Nikos 1.0 (pedido do professor, 16/12/2026). Aprovado e ligado por padrão (D-125); ?ceu=antigo volta ao azul parado.
 // A hora é um número: -1 amanhecer, 0 dia, 1 entardecer, 2 noite. A missão define a hora; o botão troca à mão
 // até a história mudar de hora. Só a COR das luzes muda aqui: a intensidade continua com quem já mandava nela
 // (o Partenon baixa a luz por dentro).
 import { luzes } from '../motor/cena.js';
 import { MIS, etapa } from '../missao/missao.js';
 
-const LIGADO = new URLSearchParams(location.search).get('ceu') === 'teste';
+const LIGADO = new URLSearchParams(location.search).get('ceu') !== 'antigo';
 
 const HORAS = [
   { d: -1, nome: '🌅 Amanhecer', alto: 0x8c9fd0, baixo: 0xf6c3a8, neblina: 0xe7c9b8, ceuLuz: 0xe4d8e6, chaoLuz: 0x80706a, sol: 0xffbf9a, de: [330, 110, 90], nuvem: 0xffd9c9 },
