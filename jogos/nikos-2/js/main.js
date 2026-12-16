@@ -4,6 +4,7 @@ import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
 import { iniciarCeu, atualizarCeu, porHora } from './mundo/ceu.js';
+import { vestirChao } from './mundo/chao.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
 import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
@@ -227,6 +228,7 @@ async function iniciar() {
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
+  vestirChao(scene);   // terra, cascalho, capim e pedra, em teste (?chao=teste)
   definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));
   ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };

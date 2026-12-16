@@ -1110,3 +1110,10 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **O que muda:** com `?tochas=teste`, `js/mundo/tochas.js` põe 12 tochas fracas presas na parede, só ao lado das portas (casa de Nikos e prédios públicos da Ágora e o Pritaneu); acendem com o anoitecer do céu (D-125). A primeira versão, com 113 postes pelas ruas, o professor pediu para trocar. Sem o parâmetro, nada muda. Casas comuns e portões da muralha ficaram sem: os modelos não dão a posição da porta.
 - **Nota histórica:** Atenas clássica não tinha iluminação pública; as tochas de rua são liberdade do jogo, herdada do 1.0.
 - **Situação:** aguarda o professor ver as imagens. Não enviado. Teste completo, celular e computador da escola não rodados.
+
+## D-127 — Chão da cidade e dos arredores, em teste (16/12/2026)
+
+- **Pedido do professor:** fazer o chão, pensando bem para ficar bom.
+- **O que muda:** só com `?chao=teste`. `js/mundo/chao.js` troca a aparência do terreno: terra batida na cidade, ruas de cascalho desenhadas no próprio chão (saem as fitas lisas), praça da Ágora de cascalho claro (em 415 a.C. não era calçada de laje), capim seco fora da muralha, calcário nas encostas, margem verde no rio, sombra no pé das paredes, tufos e pedras soltas. Texturas feitas na hora, nenhum arquivo novo.
+- **O que não muda:** relevo, altura em que se pisa e colisão. Sem o parâmetro, o jogo fica igual.
+- **Falta:** aprovação do professor, teste completo antes de subir, ver o desempenho no computador da escola e no celular.

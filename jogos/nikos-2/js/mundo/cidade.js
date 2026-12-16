@@ -3,6 +3,7 @@
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
 import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
 import * as MURALHA from './muralha.js';
+import { CHAO_NOVO, corChao } from './chao.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
@@ -49,6 +50,7 @@ export function construirCidade(scene) {
 
 /* ---------- terreno ---------- */
 export function groundColor(x, z, h) {
+  if (CHAO_NOVO) return corChao(x, z, h);
   let c = [0.60, 0.62, 0.37];
   if (pointInPoly(x, z, D.wall)) c = [0.78, 0.69, 0.50];
   if (h > 22.5) c = [0.80, 0.76, 0.66];   // platô da Acrópole: laje clara
@@ -103,7 +105,7 @@ function buildTerrain(scene) {
   const terreno = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })); terreno.name = 'terreno';
   add(scene, terreno);
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: new THREE.Color(0.58, 0.60, 0.38) }));
-  far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
+  far.name = 'terreno-longe'; far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
 }
 
 /* ---------- rio e pontes ---------- */
@@ -152,7 +154,7 @@ function buildRoads(scene) {
     return Hg(x, z) + stv.y - (stv.y - .005) * faixa;
   };
   add(scene, construirViaPanatenaica({ pontos: via.points, altura, chao: Hg, solo: corTerreno }));
-  add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })).name = 'ruas-fitas';
 }
 
 /* ---------- estruturas (volumes simples) ---------- */
