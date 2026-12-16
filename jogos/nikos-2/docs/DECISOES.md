@@ -1103,3 +1103,10 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Pedido do professor:** trazer o céu e o passar do dia, como já havia no Nikos 1.0, antes das fachadas do resto da cidade.
 - **O que muda:** com `?ceu=teste`, `js/mundo/ceu.js` põe céu em degradê, sol, nuvens, lua e estrelas, e muda a cor da luz e da neblina. A etapa da missão define a hora (amanhecer em casa, dia na Acrópole, entardecer na volta ao avô, noite no passeio livre); um botão troca à mão. Sem o parâmetro, nada muda.
 - **Situação:** o professor viu as imagens e autorizou o envio em 16/12/2026; ligado por padrão (`?ceu=antigo` desliga). `tests/fumaca.js` 283 de 283 (1440 × 900). Sem lamparinas de rua ainda. Celular e computador da escola não testados.
+
+## D-126 — Tochas e lamparinas de rua, teste (16/12/2026, branch `nikos-2-tochas-teste`)
+
+- **Pedido do professor:** trazer as tochas e lamparinas de rua do Nikos 1.0.
+- **O que muda:** com `?tochas=teste`, `js/mundo/tochas.js` põe 113 postes com chama ao longo das ruas, na Ágora e na porta de casa; acendem com o anoitecer do céu (D-125). Sem colisão. Sem o parâmetro, nada muda.
+- **Nota histórica:** Atenas clássica não tinha iluminação pública; as tochas de rua são liberdade do jogo, herdada do 1.0.
+- **Situação:** aguarda o professor ver as imagens. Não enviado. Teste completo, celular e computador da escola não rodados.

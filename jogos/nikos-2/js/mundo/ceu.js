@@ -4,6 +4,7 @@
 // (o Partenon baixa a luz por dentro).
 import { luzes } from '../motor/cena.js';
 import { MIS, etapa } from '../missao/missao.js';
+import { atualizarTochas } from './tochas.js';
 
 const LIGADO = new URLSearchParams(location.search).get('ceu') !== 'antigo';
 
@@ -84,6 +85,7 @@ const maisPerto = d => HORAS.reduce((m, h) => Math.abs(h.d - d) < Math.abs(m.d -
 function aplicar(camera, interior) {
   const d = Math.max(-1, Math.min(2, hora)), i = Math.min(2, Math.floor(d + 1)), a = HORAS[i], b = HORAS[i + 1], k = d - a.d;
   const noite = Math.max(0, d - 1);
+  atualizarTochas(cena, d);
   misturar(U.alto.value, a.alto, b.alto, k); misturar(U.baixo.value, a.baixo, b.baixo, k);
   misturar(cena.fog.color, a.neblina, b.neblina, k); cena.background.copy(cena.fog.color);
   const L = interior ? HORAS[1] : null;   // dentro do Partenon a luz é a de sempre
