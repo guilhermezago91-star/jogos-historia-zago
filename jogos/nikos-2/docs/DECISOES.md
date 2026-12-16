@@ -886,3 +886,7 @@ O professor aprovou visualmente a implantação URB-02B no commit `a3d70b2`. Par
 ## URB-02DE — Comércio e circulação no 056 (14/12/2026)
 
 O professor aprovou visualmente as fachadas da URB-02C no commit `aaa8880` e autorizou executar as duas etapas em conjunto. A loja fica voltada para leste, com atendimento na sala de frente. A oficina de acabamento de cerâmica aproveita a sala voltada à viela, com a soleira disponível para circulação. No recuo de 2,5 × 4 u optou-se por um banco que deixa passagem livre. Vale o perímetro e as casas da Planta C já aprovados. Os pedestres usados no ensaio são temporários e removidos ao final da sessão de teste. A prévia aguarda avaliação do professor.
+
+## URB-02FG — Vida cotidiana no 056 (15/12/2026)
+
+O professor informou a conclusão da URB-02DE e pediu para prosseguir com a população. Quatro pessoas ficam paradas em atividade e duas caminham: a mulher com hídria pela viela e o freguês pela rua leste, com parada no balcão. Quem caminha contorna Nikos pelo lado com espaço, aceita uma esquina ocupada como alcançada e desiste da loja se Nikos ocupar a entrada por 3 s. Não há agenda, missão nem modelo novo. A quantidade é experimental. A avaliação visual do professor está pendente.

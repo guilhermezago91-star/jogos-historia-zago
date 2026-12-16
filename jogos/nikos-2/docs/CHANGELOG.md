@@ -376,3 +376,9 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - O 056 experimental recebe balcão de venda, oficina de acabamento de cerâmica e banco no recuo leste, com objetos reaproveitados. As salas de frente da loja e da oficina tornam-se acessíveis.
 - `?urb056=1` ativa a prova. `&uso056=02c` mostra as fachadas aprovadas antes da ambientação.
+
+## URB-02FG — Vida cotidiana no 056 (15/12/2026)
+
+- Seis pessoas no 056 experimental: comerciante, artesão, dois moradores no recuo do banco, mulher com hídria e freguês. Figuras, animações e hídria já existentes. Nenhuma abre diálogo.
+- O piso das salas de frente da loja e da oficina passa a coincidir com o piso visível. Os pés de Nikos afundavam 12 cm.
+- `?urb056=1` ativa a prova. `&gente056=02de` mostra o quarteirão sem as pessoas. O modo padrão não muda.

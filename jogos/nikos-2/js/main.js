@@ -6,7 +6,7 @@ import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.j
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
 import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
-import { construirQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
+import { construirQuarteirao056, atualizarQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
 import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
@@ -99,6 +99,7 @@ function atualizar(dt, t) {
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
+  atualizarQuarteirao056(dt);
   atualizarPecas0ad();
   atualizarPnyxPovo(dt);
   atualizarTeatro(dt);

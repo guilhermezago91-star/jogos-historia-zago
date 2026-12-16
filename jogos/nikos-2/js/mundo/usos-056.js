@@ -1,8 +1,8 @@
 import { carregarGLB, carregarGLBLocal, corrigirMateriais, fundirMalhas } from '../motor/assets.js';
 import { CERAMICO } from './ceramico.js';
 
-const LOJA = { id: 'C1', lado: 'leste', x: 51.64, z0: -24.54, z1: -22.35 };
-const OFICINA = { id: 'A1', lado: 'oeste', x: 47.26, z0: -10.67, z1: -9.04 };
+const LOJA = { id: 'C1', lado: 'leste', x: 51.64, z0: -24.54, z1: -22.35, porta: 53.58 };
+const OFICINA = { id: 'A1', lado: 'oeste', x: 47.26, z0: -10.67, z1: -9.04, porta: 45.33 };
 const MODELOS = {
   mesa: [true, 'modelos/0ad/props-table-rect.glb'],
   anfora: [false, 'gregos/classical-pottery-set.glb', 'Amphora_Lidded'],

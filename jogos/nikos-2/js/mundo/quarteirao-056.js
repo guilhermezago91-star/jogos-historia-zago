@@ -5,12 +5,14 @@ import { texturizarCasa } from './casas-textura.js';
 import { Hg } from './planta.js';
 import { prepararFachadas056 } from './fachadas-056.js';
 import { prepararUsos056 } from './usos-056.js';
+import { PISO_SALA, criarGente056, ativarGente056, atualizarGente056 } from './gente-056.js';
 
 const PASTA = 'modelos/residencial/casas-v2/';
 const TAG = 'q056';
 const OPCOES = new URLSearchParams(location.search);
 const MOSTRAR_FACHADAS = OPCOES.get('fachadas056') !== '02b';
 const MOSTRAR_USOS = MOSTRAR_FACHADAS && OPCOES.get('uso056') !== '02c';
+const MOSTRAR_GENTE = MOSTRAR_USOS && OPCOES.get('gente056') !== '02de';
 const LIMITE = { x0: 29, x1: 57, z0: -28, z1: -6 };
 const VIELA = { x0: 41.5, x1: 44.5 };
 export const INICIO_056 = [43, -30.5, 0];
@@ -87,12 +89,15 @@ function colisaoDaCasa(caixa, acesso) {
     return;
   }
   // Recorta somente o vão e o trecho visitável da sala da frente. A moradia permanece privada.
-  const { x, z0, z1, lado } = acesso;
+  const { x, z0, z1, lado, porta } = acesso;
   const [x0, x1] = lado === 'leste' ? [x, max.x] : [min.x, x];
   const [fundo0, fundo1] = lado === 'leste' ? [min.x, x] : [x, max.x];
   caixaColisao(fundo0, fundo1, min.z, max.z);
   caixaColisao(x0, x1, min.z, z0);
   caixaColisao(x0, x1, z1, max.z);
+  // Da porta para dentro vale o piso da sala; vem antes porque o primeiro piso que contém o ponto prevalece.
+  if (lado === 'leste') addPiso(x0, porta, z0, z1, PISO_SALA);
+  else addPiso(porta, x1, z0, z1, PISO_SALA);
   addPiso(x0, x1, z0, z1, .045);
 }
 
@@ -101,6 +106,7 @@ export async function construirQuarteirao056(scene, antigo) {
   Q056_ESTADO.antigo = antigo;
   const grupo = new THREE.Group();
   grupo.name = 'quarteirão experimental 056';
+  const gente = MOSTRAR_GENTE ? criarGente056() : null;   // já aqui, para animarPessoas() encontrar as figuras
   try {
     const acabamento = MOSTRAR_FACHADAS ? prepararFachadas056().catch(erro => {
       console.warn('Q056: mantida a implantação aprovada sem as divisas e soleiras.', erro);
@@ -143,6 +149,10 @@ export async function construirQuarteirao056(scene, antigo) {
       for (const { min, max } of usos.solidos) caixaColisao(min.x, max.x, min.z, max.z);
       grupo.add(usos.grupo);
       Q056_ESTADO.usos = usos;
+      if (gente) {
+        ativarGente056(gente, grupo, TAG);
+        Q056_ESTADO.gente = gente;
+      }
     }
     scene.add(grupo);
     OCLUSORES.push(...oclusores);
@@ -166,3 +176,5 @@ export async function construirQuarteirao056(scene, antigo) {
     return false;
   }
 }
+
+export const atualizarQuarteirao056 = dt => atualizarGente056(Q056_ESTADO.gente, dt);

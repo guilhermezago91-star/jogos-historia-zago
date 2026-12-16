@@ -828,3 +828,12 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - 4.420 amostras da faixa caminhável livres. Dois cruzamentos com pedestres temporários por câmera, sem contato, e conferência de remoção.
 - Chrome/SwiftShader, quatro câmeras fixas alternando os objetos na mesma cena: acréscimo de 4 a 6 chamadas e de 4.614 a 4.728 triângulos. Os tempos de software variaram conforme a vista e não são uma medição de FPS em hardware físico.
 - Suíte oficial do Níkos 2.0 com a URB-02DE ativa: 283/283 verificações, incluindo construções, missões e Q022.
+
+## URB-02FG — Vida cotidiana no 056 (15/12/2026)
+
+- Chrome sem janela, Three.js r128, SwiftShader. Oito travessias da viela pelo controle do jogo (duas câmeras, andando e correndo, dois sentidos) com a mulher da hídria em sentido contrário: nenhuma parada, distância mínima de 1,00 u entre centros, câmera traseira a pelo menos 5,08 u.
+- Loja, oficina e banco: entrada e saída nas duas câmeras, pés na altura do piso visível (0,165 u).
+- Nikos parado em 16 pontos das rotas: as duas pessoas sempre completaram a volta, sem chegar a menos de 0,73 u. Simulação de 5 min sem toque em paredes (18.000 amostras). Faixa da viela: 4.400 pontos livres.
+- Três carregamentos seguidos: sempre seis pessoas. Modo padrão e `gente056=02de`: nenhuma. Com a falha forçada de H03_A, voltam o prisma e seu colisor, sem pessoas.
+- Custo das seis: 35 malhas, 25.008 triângulos; de 5 a 26 chamadas a mais por vista. FPS em aparelho físico não medido.
+- Suíte oficial: 283/283 com o 056 ativo e 283/283 no modo padrão.
