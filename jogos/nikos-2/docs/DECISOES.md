@@ -1097,3 +1097,9 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Pedido do professor:** ligar no jogo o quarteirão que ele já tinha aprovado (URB-02B a URB-02FG).
 - **O que muda:** só o padrão em `js/config.js`. `?urb056=0` volta ao bloco simples; se as casas não carregarem, o bloco simples continua no lugar.
 - **Teste completo antes de subir:** `tests/fumaca.js` 283 de 283 (1440 × 900, página recém-aberta). Envio autorizado pelo professor em 16/12/2026. FPS no computador da escola e celular não testados.
+
+## D-125 — Céu e passar do dia, teste (16/12/2026, branch `nikos-2-ceu-teste`)
+
+- **Pedido do professor:** trazer o céu e o passar do dia, como já havia no Nikos 1.0, antes das fachadas do resto da cidade.
+- **O que muda:** com `?ceu=teste`, `js/mundo/ceu.js` põe céu em degradê, sol, nuvens, lua e estrelas, e muda a cor da luz e da neblina. A etapa da missão define a hora (amanhecer em casa, dia na Acrópole, entardecer na volta ao avô, noite no passeio livre); um botão troca à mão. Sem o parâmetro, nada muda.
+- **Situação:** aguarda o professor ver as imagens. Não enviado. Sem lamparinas de rua ainda. Teste completo, celular e computador da escola não rodados.

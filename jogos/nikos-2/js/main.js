@@ -3,6 +3,7 @@ import { DATA_URL, TESTE, INICIO_PILOTO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
+import { iniciarCeu, atualizarCeu, porHora } from './mundo/ceu.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
 import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
@@ -130,6 +131,7 @@ function quadro(now) {
   if (perfLog) perfLog.push(dtRaw * 1000);
   const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
   atualizarRotulos(camera, interiorVisivel());
+  atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
   renderer.render(scene, camera);
   medirQuadro(dtRaw, renderer.info.render);
   desenharMinimapa(alvo);
@@ -171,6 +173,7 @@ async function iniciar() {
     console.error(err); return;
   }
   criarCena($('c'));
+  iniciarCeu(scene);   // céu e passar do dia, em teste (?ceu=teste)
   reservarAcademia();           // chão da palestra e da pista, antes de a cidade plantar o bosque (D-062)
   construirCidade(scene);
   construirCasa(scene);
@@ -261,11 +264,11 @@ async function iniciar() {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar() { vista(); atualizarRotulos(camera, interiorVisivel()); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); atualizarRotulos(camera, interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {
