@@ -61,6 +61,8 @@ import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
 import { atualizarBrauronion } from './mundo/brauronion.js';
+import { construirAsclepio, atualizarAsclepio } from './mundo/asclepio.js';
+import { ligarAsclepio } from './missao/asclepio-atividades.js';
 import { construirZeusPolieu } from './mundo/zeus-polieu.js';
 import { construirCasaArreforas, atualizarCasaArreforas } from './mundo/casa-arreforas.js';
 import { construirVidaTeatro } from './mundo/teatro-vida.js';
@@ -98,7 +100,7 @@ function atualizar(dt, t) {
   atualizarConversasAgora();
   atualizarPassantes(dt);
   atualizarMultidao(dt);
-  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion();
+  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion(); atualizarAsclepio(t);
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
@@ -207,11 +209,13 @@ async function iniciar() {
   construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
+  construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
   const edificiosCeramico = construirEdificiosCeramico(scene);
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
+  ligarAsclepio(scene);   // cartão e três falas do santuário de Asclépio
   ligarVisitaPartenon();         // visita livre ao interior do Partenon, fora da missão de Atena (D-073)
   ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
   ligarCeramico();               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)

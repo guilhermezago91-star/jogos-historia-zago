@@ -1055,3 +1055,15 @@ O professor aprovou visualmente as fachadas da URB-02C no commit `aaa8880` e aut
 ## URB-02FG — Vida cotidiana no 056 (15/12/2026)
 
 O professor informou a conclusão da URB-02DE e pediu para prosseguir com a população. Quatro pessoas ficam paradas em atividade e duas caminham: a mulher com hídria pela viela e o freguês pela rua leste, com parada no balcão. Quem caminha contorna Nikos pelo lado com espaço, aceita uma esquina ocupada como alcançada e desiste da loja se Nikos ocupar a entrada por 3 s. Não há agenda, missão nem modelo novo. A quantidade é experimental. Visual aprovado pelo professor em 15/12/2026 (commit `3a7d1bc`).
+
+## D-120 — Santuário de Asclépio, a oeste do Teatro de Dioniso (15/12/2026, branch `nikos-2-asclepio`)
+
+- **Pedido do professor:** santuário pequeno na encosta sul da Acrópole. Plano e imagens aprovados por ele em 15/12/2026 (`docs/img/asclepio/`). Envio ainda não autorizado.
+- **Feito:** `js/mundo/asclepio.js`: recinto de 21 × 14,6 u (x 45 a 66, z 118,4 a 133) junto à rocha, muro pela metade, portão de madeira ao sul, templo pequeno com telhas, Asclépio e Higeia, altar, bica, abrigo com esteiras, ex-votos, andaime e onze pessoas. `js/missao/asclepio-atividades.js`: cartão "Santuário de Asclépio" e três falas.
+- **Documentado:** inscrição de Telêmaco, IG II³ 4, 665, com trechos restaurados: fundação e altar em 420/19 a.C., muro a partir do portão de madeira em 415/4, portões em 414/3.
+- **Hipotético:** medidas de tudo, forma do templo, da fonte e do abrigo, aparência e posição das estátuas e dos objetos. Os ex-votos datados que encontramos são do século IV a.C. A ligação entre a chegada do culto e a peste é contestada (Wickkiser); o cartão não a afirma e a fala do velho só lembra a peste.
+- **Estela de Telêmaco:** a pedra é de cerca de 400 a.C., posterior ao jogo. Em vez dela pronta, um escultor começa a talhar. É uma hipótese, aprovada pelo professor.
+- **Fora:** a estoa dórica de dois andares (cerca de 300 a.C.) e o poço sagrado (data discutida).
+- **Planta C:** não mudou; cenário acrescentado, como em D-060 e D-118. Nenhum quarteirão, rua ou peça do teatro foi alterado.
+- **Código:** `andaime` de `erecteion.js` passou a ser exportada. Nenhum modelo novo.
+- **Limite conhecido:** no abrigo, a câmera de trás fica sobre o telhado do templo e Nikos aparece em silhueta.

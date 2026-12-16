@@ -73,7 +73,7 @@ const pau = (B, a, b, r, cor = MADEIRA) => {
   B.parte(new THREE.CylinderGeometry(r * .9, r, L, 6), cor, A.x + D.x / 2, A.y + D.y / 2, A.z + D.z / 2, { rx: e.x, ry: e.y, rz: e.z });
 };
 // andaime encostado numa parede ao longo de x: montantes, travessas, pranchas, diagonais, guarda-corpo e escada
-function andaime(B, x0, x1, z0, z1, y, niveis, fora) {
+export function andaime(B, x0, x1, z0, z1, y, niveis, fora) {
   const n = Math.max(2, Math.round((x1 - x0) / 1.9)), topo = y + niveis[niveis.length - 1] + 1.1, zf = fora > 0 ? z1 : z0;
   for (let i = 0; i <= n; i++) {
     const x = x0 + (x1 - x0) * i / n;

@@ -198,6 +198,14 @@ export async function rodar() {
     ok('D-059: quem anda pela ágora (vias principais incluídas) nunca entra em muro ou prédio', presos.size === 0, [...presos]); }
 
   ok('Sem erro de JavaScript', errosJS.length === 0, errosJS);
+  // ---------- D-120: santuário de Asclépio, a oeste do teatro ----------
+  { const c = CARTOES.find(o => o.id === 'asclepio'), { ASCLEPIO: A } = await import('../js/mundo/asclepio.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-120: entra-se a pé pelo portão sul e o caminho da rua ao teatro continua livre', anda(49, 138, 49, 129.4) && anda(42, 138, 66, 138));
+    ok('D-120: muro, templo, altar e fonte são sólidos', !anda(43, 126, 47, 126) && !anda(58, 135, 58, 131) && !C.canStand(51.5, 126.2) && !C.canStand(...A.altar) && !C.canStand(61.6, 119.6));
+    ok('D-120: onze pessoas e cartão com hipótese e fonte', Object.keys(A.pessoas).length === 11 && /\(P\)/.test(c.txt) && /IG II³ 4, 665/.test(c.txt) && CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
+    em(c.x, c.z); N().interagir(); await sleep(5); ok('D-120: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('asclepio')); fecharTudo(); await sleep(5); N().simular(3);
+    const f = A.pessoas.velho; em(f.x, f.z + 1.6); N().interagir(); await sleep(5); ok('D-120: o velho fala da peste e a fala fecha', /peste/.test($('dlg').textContent) && !$('dlg').hidden); fecharTudo(); await sleep(5); N().simular(3); }
   removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr);
   R.falhas = R.passos.filter(p => !p.ok); R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';
   return R;

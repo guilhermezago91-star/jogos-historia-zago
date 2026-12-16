@@ -382,3 +382,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 - Seis pessoas no 056 experimental: comerciante, artesão, dois moradores no recuo do banco, mulher com hídria e freguês. Figuras, animações e hídria já existentes. Nenhuma abre diálogo.
 - O piso das salas de frente da loja e da oficina passa a coincidir com o piso visível. Os pés de Nikos afundavam 12 cm.
 - `?urb056=1` ativa a prova. `&gente056=02de` mostra o quarteirão sem as pessoas. O modo padrão não muda.
+
+## D-120 — Santuário de Asclépio (15/12/2026, branch `nikos-2-asclepio`)
+
+- Santuário de Asclépio em obras, a oeste do Teatro de Dioniso, com cartão e três falas. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/asclepio/`. Teatro, ruas e quarteirões não mudaram.

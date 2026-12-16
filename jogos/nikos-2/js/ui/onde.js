@@ -13,7 +13,7 @@ const NOMES = { herms: 'Hermas', sacred_olive: 'Oliveira sagrada', demosion_sema
 const SEM_AVISO = new Set(['horos']);
 // construções que não têm lote na Planta C (posições dos próprios módulos: D-060, D-080, D-087)
 const EXTRAS = [['Strategeion', -82, -4, 10, 8], ['Casa da Moeda', 6.5, -11.5, 7, 9], ['Prisão', -77, 16, 10, 8],
-  ['Taverna', -131, -67, 12, 10], ['Padaria e moinho', -199.17, -131.13, 12, 12], ['Estalagem', -152.58, -167.13, 12, 12], ['Banhos', -206.96, -147.84, 12, 12]];
+  ['Taverna', -131, -67, 12, 10], ['Padaria e moinho', -199.17, -131.13, 12, 12], ['Estalagem', -152.58, -167.13, 12, 12], ['Banhos', -206.96, -147.84, 12, 12], ['Santuário de Asclépio', 55.5, 125.7, 22, 15.4]];
 
 const limpo = nome => nome.replace(/\*+$/, '');
 

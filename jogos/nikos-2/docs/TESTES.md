@@ -914,3 +914,9 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - Suíte oficial: 283/283 com o 056 ativo e 283/283 no modo padrão.
 
 - Integração à `nikos-2-paridade` (15/12/2026, com o ok do professor), sobre `4795c8c`: suíte oficial 283/283 nos dois modos e bateria do 056 repetida sem falhas.
+
+## D-120 — Santuário de Asclépio (15/12/2026)
+
+- Chrome sem janela, 1366 × 768, Three.js r128. `acropole-teatro`, com cinco verificações novas do santuário, todas aprovadas: 62 de 62 numa rodada e 61 de 62 em outras. A falha intermitente é "o coro dança em roda" e já existia: aparece também na `nikos-2-paridade` sem o santuário (56 de 57), quando a medição pega o coro trocando de sentido. O teste não foi alterado.
+- Nikos anda da rua ao portão, ao altar, ao templo, ao abrigo, à fonte, aos ex-votos e ao teatro. Cartão e três falas abrem e fecham.
+- `fumaca`: conta de cartões passou de 65 para 66 e a de lugares, de 67 para 68. Suíte ainda **não rodada** com o santuário; fica para antes do envio. Celular, computador da escola e FPS não testados.
