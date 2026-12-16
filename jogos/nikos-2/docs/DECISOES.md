@@ -1070,7 +1070,7 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 
 ## D-121 — Colina das Musas mais alta, com a muralha subindo e trilha (15/12/2026, branch `nikos-2-asclepio`)
 
-- **Pedido do professor:** a colina era um cone liso de altura 13, sem caminho. Peça de teste e imagens aprovadas por ele em 15/12/2026 (`docs/img/musas/`). Envio ainda não autorizado.
+- **Pedido do professor:** a colina era um cone liso de altura 13, sem caminho. Peça de teste e imagens aprovadas por ele em 15/12/2026 (`docs/img/musas/`). Envio à `nikos-2-paridade` autorizado por ele em 16/12/2026.
 - **Relevo:** `js/mundo/musas-relevo.js`, usado por `Hg` em `planta.js`. Cume de cerca de 20 (a Acrópole tem 24), crista de (-91; 143) a (-69; 151) na direção da Pnyx, contorno `PE` traçado para não encostar em quarteirão nem na elipse da Pnyx. Fora do contorno e da trilha, o chão é exatamente o de antes.
 - **Muralha:** traçado em planta igual. A base acompanha o relevo, em degraus de até 4 u no trecho da colina (antes, 6 u), e a encosta continua do lado de fora.
 - **Trilha:** sai da rua ao norte, em (-71,5; 104,5), sobe em zigue-zague por cerca de 90 u, cortada na encosta, e termina num mirante ao lado da muralha, em (-79,5; 155,5). Inclinação máxima medida de 0,37 (cerca de 20°).
