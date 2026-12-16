@@ -21,7 +21,7 @@ const crista = (x, z, e) => 1 - Math.abs(2 * ruido(x, z, e) - 1);
 const rocha = (x, z) => { const a = x * .94 + z * .34, b = z * .94 - x * .34; return .50 * crista(a * .6 + 31, b * 1.25 + 7, 4.6) + .32 * crista(a + 5, b * 1.2 - 9, 2.1) + .18 * ruido(x, z, 1.1); };
 
 // lajedo rachado, repetível: placas irregulares (Voronoi com volta nas bordas) iluminadas de lado; em cinza, só clareia e escurece
-function texturaLajedo() {
+export function texturaLajedo() {
   const N = 384, G = 6, h = new Float32Array(N * N), m = (a, n) => ((a % n) + n) % n;
   const val = (x, y, n) => { const i = Math.floor(x * n), j = Math.floor(y * n), f = smooth(0, 1, x * n - i), g = smooth(0, 1, y * n - j), q = (a, b) => hash2(m(i + a, n) + n * 3, m(j + b, n)); return (q(0, 0) * (1 - f) + q(1, 0) * f) * (1 - g) + (q(0, 1) * (1 - f) + q(1, 1) * f) * g; };
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {

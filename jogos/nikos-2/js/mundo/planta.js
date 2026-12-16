@@ -1,6 +1,7 @@
 // Planta C: carregamento do JSON e relevo (altura do terreno, rio, inclinação).
 // Coordenadas: x leste, z sul, y altura. Lógica idêntica ao map-lab.html.
 import { smooth, segNearest, pointInPoly } from '../util.js';
+import { musasAlt } from './musas-relevo.js';
 
 export let D = null;          // dados da planta
 export const LOC = {};        // locations por id
@@ -131,6 +132,7 @@ export function Hg(x, z) {
   let h = 0;
   const H = D.terrain_hills;
   for (let i = 0; i < H.length; i++) { const v = hillH(H[i], x, z); if (v > h) h = v; }
+  h = musasAlt(x, z, h);   // Colina das Musas (D-121)
   const r = rampNearest(x, z);
   if (r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
   if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }

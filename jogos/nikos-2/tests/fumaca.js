@@ -779,10 +779,10 @@ export async function rodar() {
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
     // custo: anéis numa malha só; selos só perto
-    { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos.map(e => e.s);
-      P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(o => o.visible).length;
+    { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
+      P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 16 selos + 10 dos vendedores, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 16 + vend && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };

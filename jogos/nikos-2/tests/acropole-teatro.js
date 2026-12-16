@@ -37,7 +37,7 @@ export async function rodar() {
     const longe = (x, z) => rampa.every(p => Math.hypot(x - p[0], z - p[1]) > 7.5);
     const bfs = (livre) => { const st = new Uint8Array(W * H), q0 = [Math.round((LOC.agora.x - X0) / S), Math.round((LOC.agora.z - Z0) / S)]; let q = [q0]; st[I(...q0)] = 1;
       while (q.length) { const nq = []; for (const [i, j] of q) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= W || v >= H || st[I(u, v)]) continue; const x = X0 + u * S, z = Z0 + v * S; st[I(u, v)] = C.canStand(x, z) && livre(x, z) ? 1 : 2; if (st[I(u, v)] === 1) nq.push([u, v]); } q = nq; } return st; };
-    const alto = (st) => { let n = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (st[I(i, j)] === 1 && Hg(X0 + i * S, Z0 + j * S) > 15) n++; return n; };
+    const alto = (st) => { let n = 0; for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) if (st[I(i, j)] === 1 && X0 + i * S > 0 && Hg(X0 + i * S, Z0 + j * S) > 15) n++; return n; };   // x > 0: só a Acrópole (a Colina das Musas, a oeste, também passa de 15 desde a D-121)
     const com = bfs(() => true), sem = bfs(longe), chega = (st, x, z) => st[I(Math.round((x - X0) / S), Math.round((z - Z0) / S))] === 1;
     ok('Acesso: a pé, da Ágora chega-se ao alto da Acrópole, ao Partenon e ao teatro', alto(com) > 4000 && chega(com, ...ACROPOLE.porta) && chega(com, TEATRO.cx, TEATRO.oz + 2) && chega(com, ac[3].x, ac[3].z) && ['estelas', 'sacrificios', 'construcao_erecteion'].every(id => CARTOES.some(c => c.id === id && chega(com, c.x, c.z))), [alto(com)]);
     ok('Acesso: sem a rampa dos Propileus nenhuma célula do alto da Acrópole é alcançável (escarpas e muralha bloqueiam; o teatro não dá acesso)', alto(sem) === 0 && !chega(sem, ...ACROPOLE.porta) && chega(sem, TEATRO.cx, TEATRO.oz + 2), [alto(sem)]); }
@@ -206,6 +206,13 @@ export async function rodar() {
     ok('D-120: onze pessoas e cartão com hipótese e fonte', Object.keys(A.pessoas).length === 11 && /\(P\)/.test(c.txt) && /IG II³ 4, 665/.test(c.txt) && CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
     em(c.x, c.z); N().interagir(); await sleep(5); ok('D-120: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('asclepio')); fecharTudo(); await sleep(5); N().simular(3);
     const f = A.pessoas.velho; em(f.x, f.z + 1.6); N().interagir(); await sleep(5); ok('D-120: o velho fala da peste e a fala fecha', /peste/.test($('dlg').textContent) && !$('dlg').hidden); fecharTudo(); await sleep(5); N().simular(3); }
+  // ---------- D-121: Colina das Musas, muralha e trilha ----------
+  { const { TRILHA, musasAlt } = await import('../js/mundo/musas-relevo.js'), { pointInPoly } = await import('../js/util.js');
+    const vai = T => { em(T[0][0], T[0][1]); for (const [x, z] of T.slice(1)) { for (let n = 0; n < 400 && Math.hypot(x - P.x, z - P.z) > .15; n++) { const l = Math.hypot(x - P.x, z - P.z), k = Math.min(.1, l); C.tryMove(P, (x - P.x) / l * k, (z - P.z) / l * k); } if (Math.hypot(x - P.x, z - P.z) > .3) return false; } return true; };
+    ok('D-121: Nikos sobe e desce a trilha inteira a pé', vai(TRILHA) && vai(TRILHA.slice().reverse()));
+    let cume = 0, casas = 0, pnyx = 0; for (let x = -116; x <= -44; x++) for (let z = 102; z <= 196; z++) { const h = Hg(x, z), d = Math.abs(musasAlt(x, z, 0)); cume = Math.max(cume, h); if (d > .01 && D.urban_blocks.some(b => pointInPoly(x, z, b.polygon))) casas++; if (d > .01 && ((x + 110) / 33) ** 2 + ((z - 80) / 46) ** 2 < 1) pnyx++; }
+    ok('D-121: cume perto de 20, abaixo da Acrópole; nenhuma casa nem a Pnyx mudam de chão', cume > 19 && cume < 21 && casas === 0 && pnyx === 0, [cume, casas, pnyx]);
+    ok('D-121: a encosta continua fora da muralha e a muralha segue fechada', Hg(-78, 172) > 5 && [-100, -90, -80, -70, -60].every(x => { const z = 180 + (x + 35) / 3; return !C.canStand(x, z); })); }
   removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr);
   R.falhas = R.passos.filter(p => !p.ok); R.resumo = (R.passos.length - R.falhas.length) + ' de ' + R.passos.length + ' passaram';
   return R;

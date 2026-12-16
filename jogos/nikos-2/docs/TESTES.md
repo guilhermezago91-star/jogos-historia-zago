@@ -920,3 +920,10 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - Chrome sem janela, 1366 × 768, Three.js r128. `acropole-teatro`, com cinco verificações novas do santuário, todas aprovadas: 62 de 62 numa rodada e 61 de 62 em outras. A falha intermitente é "o coro dança em roda" e já existia: aparece também na `nikos-2-paridade` sem o santuário (56 de 57), quando a medição pega o coro trocando de sentido. O teste não foi alterado.
 - Nikos anda da rua ao portão, ao altar, ao templo, ao abrigo, à fonte, aos ex-votos e ao teatro. Cartão e três falas abrem e fecham.
 - `fumaca`: conta de cartões passou de 65 para 66 e a de lugares, de 67 para 68. Suíte ainda **não rodada** com o santuário; fica para antes do envio. Celular, computador da escola e FPS não testados.
+
+## D-121 — Colina das Musas, com o santuário de Asclépio (15/12/2026)
+
+- Chrome sem janela, 1366 × 768, Three.js r128. `fumaca`: **283 de 283**, já com o santuário (D-120) e a colina (D-121). Expectativa mudada: selos de conversa de 16 para 19, por causa das três falas do santuário.
+- `acropole-teatro`: 64 de 65 na última rodada, com três verificações novas da colina aprovadas. A falha é a da dança do coro, intermitente e anterior a este trabalho (ver D-120). A verificação de acesso à Acrópole passou a olhar só x > 0, porque a colina também passa de 15 u.
+- Nikos sobe e desce a trilha inteira. Nenhum ponto do lado de fora da muralha é alcançável a partir da trilha. Diferença máxima entre o chão pisado e o desenhado na trilha: 0,08 u.
+- Custo na vista de fora: de 200 para 204 chamadas de desenho; a encosta tem 18.277 triângulos, fora pedras e plantas. Celular, computador da escola e FPS não testados.

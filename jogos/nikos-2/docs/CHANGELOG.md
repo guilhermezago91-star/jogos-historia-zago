@@ -386,3 +386,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 ## D-120 — Santuário de Asclépio (15/12/2026, branch `nikos-2-asclepio`)
 
 - Santuário de Asclépio em obras, a oeste do Teatro de Dioniso, com cartão e três falas. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/asclepio/`. Teatro, ruas e quarteirões não mudaram.
+
+## D-121 — Colina das Musas (15/12/2026, branch `nikos-2-asclepio`)
+
+- Colina das Musas com cume de cerca de 20, rocha à mostra, muralha subindo em degraus e trilha até um mirante. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/musas/`. Pnyx, Areópago, Hefesteion e casas não mudaram.

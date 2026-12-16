@@ -47,7 +47,7 @@ export function construirCidade(scene) {
 }
 
 /* ---------- terreno ---------- */
-function groundColor(x, z, h) {
+export function groundColor(x, z, h) {
   let c = [0.60, 0.62, 0.37];
   if (pointInPoly(x, z, D.wall)) c = [0.78, 0.69, 0.50];
   if (h > 22.5) c = [0.80, 0.76, 0.66];   // platô da Acrópole: laje clara
@@ -216,7 +216,7 @@ function buildWallAndGates(scene) {
     if (cur < L) solid.push([cur, L]);
     solid.forEach(sg => {
       const len = sg[1] - sg[0]; if (len < 0.4) return;
-      const n = Math.ceil(len / 6), st = len / n;
+      const n = Math.ceil(len / (a[1] > 150 && b[1] > 150 ? 4 : 6)), st = len / n;   // na Colina das Musas, degraus mais curtos (D-121)
       for (let k = 0; k < n; k++) {
         const mid = sg[0] + k * st + st / 2, cx = a[0] + ux * mid, cz = a[1] + uz * mid;
         const h0 = Hg(cx - ux * st / 2, cz - uz * st / 2), h1 = Hg(cx + ux * st / 2, cz + uz * st / 2), lo = Math.min(h0, h1, Hg(cx, cz)) - 1.2, hi = Math.max(h0, h1, Hg(cx, cz));

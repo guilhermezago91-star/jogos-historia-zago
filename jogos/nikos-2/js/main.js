@@ -61,6 +61,7 @@ import { construirBarracasPrancha } from './mundo/barracas-prancha.js';
 import { construirMarcos } from './mundo/agora-marcos.js';
 import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-vida.js';
 import { atualizarBrauronion } from './mundo/brauronion.js';
+import { construirMusas } from './mundo/musas.js';
 import { construirAsclepio, atualizarAsclepio } from './mundo/asclepio.js';
 import { ligarAsclepio } from './missao/asclepio-atividades.js';
 import { construirZeusPolieu } from './mundo/zeus-polieu.js';
@@ -209,6 +210,7 @@ async function iniciar() {
   construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
+  construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
   construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
   const edificiosCeramico = construirEdificiosCeramico(scene);
