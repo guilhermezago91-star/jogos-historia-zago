@@ -1,7 +1,9 @@
 // Configurações compartilhadas por vários módulos. Constantes de um sistema só ficam no próprio módulo.
 
 export const ASSETS = '../nikos/';                       // D-004: assets da versão estável, somente leitura
-export const DATA_URL = 'data/planta-c-v1.7.json';       // Planta C v1.7 (= v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
+// Erecteion em obras com as Cariátides, ligado por padrão desde 14/12/2026 (D-108). ?erecteion=antigo volta ao anterior, com a planta v1.7.
+export const ERECTEION_NOVO = !/erecteion=antigo/.test(location.search);
+export const DATA_URL = ERECTEION_NOVO ? 'data/planta-c-v1.8.json' : 'data/planta-c-v1.7.json';   // Planta C v1.8 (= v1.7 + lote maior do Erecteion, D-108; v1.7 = v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2
@@ -21,6 +23,10 @@ export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão 
 export const MONTANHA_NOVA = !/montanha=antiga/.test(location.search);
 // Propileus reconstruídos, tamanho maior escolhido pelo professor (D-103). ?propileu=antigo volta à representação anterior.
 export const PROPILEU_NOVO = !/propileu=antigo/.test(location.search);
+// Partenon aberto: Nikos entra andando (D-104, D-105). Ligado por padrão desde 14/12/2026; ?partenon=antigo volta ao anterior.
+export const PARTENON_NOVO = !/partenon=antigo/.test(location.search);
+// Esculturas do Partenon feitas com escaneamentos antigos (D-106, D-107). ?esculturas=antigas volta às figuras simples.
+export const ESCULTURAS_NOVAS = !/esculturas=antigas/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

@@ -1,5 +1,5 @@
 // Motor de missão: etapas em sequência, luz dourada no destino, seta sobre Nikos, pontos de interação e salvamento.
-// Uma etapa é {m, titulo, desc(), alvo() → [x,z] | null, pontos() → [{id,x,z,r,texto,f}], entrar()}.
+// Uma etapa é {m, titulo, desc(), alvo() → [x,z] | null, pontos() → [{id,x,z,r,texto,f}], entrar(), chegada()}; chegada (opcional) diz onde "Mostrar o caminho" deixa Nikos.
 import { KEY_MISSAO } from '../config.js';
 import { P } from '../estado.js';
 import { groundY, canStand } from '../mundo/colisao.js';
@@ -66,6 +66,7 @@ export function levarPerto() {
   const t = st.alvo(); if (!t) return;
   const d = Math.hypot(P.x - t[0], P.z - t[1]);
   if (d < 12) { aviso('Você já está pertinho. Siga a luz dourada!'); return; }
+  if (st.chegada) { const [x, z] = st.chegada(); P.x = x; P.z = z; P.y = groundY(x, z); P.face = Math.atan2(t[0] - x, t[1] - z); reiniciarCamera(); return; }
   const a0 = Math.atan2(P.x - t[0], P.z - t[1]);
   for (const r of [5, 4, 6, 3, 7]) for (const da of [0, .4, -.4, .8, -.8, 1.4, -1.4, 2.2, -2.2, Math.PI]) {
     const x = t[0] + Math.sin(a0 + da) * r, z = t[1] + Math.cos(a0 + da) * r;

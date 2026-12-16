@@ -873,6 +873,171 @@ O professor autorizou a peça de teste ("Sim, pode fazer") e, vendo os dois tama
 - **Diferenças da prancha:** sem a escadaria (em 415 a.C. a subida era rampa; a escada de mármore é romana, séc. I d.C.), piso leste sem o desnível de 1,75 m, alas sem interior.
 - **Testes:** `acropole-teatro` 40 de 40; `fumaca` 282 de 283, a falha era a lista de GLBs autorizados, que ganhou `propileu.glb` e foi conferida à parte. Não testado: celular, computador da escola e FPS.
 
+## D-104 — Partenon aberto: Nikos entra andando (peça de teste, 14/12/2026)
+
+- **Pedido do professor:** o interior não estava acessível; abrir o Partenon, arrumar o interior e depois o exterior.
+- **Onde:** só com `?partenon=novo` (`js/mundo/partenon-aberto.js`). Sem a chave, o jogo não muda. Aguarda o ok dele.
+- **Disposição:** pela planta dele: pórtico leste, sala da deusa com colunata em U e espelho d'água, parede, sala do tesouro com 4 colunas jônicas, pórtico oeste.
+- **Missão e visita:** acontecem lá dentro, falando com o guarda. Três falas e três perguntas mantidas.
+- **Diferenças da prancha:** teto de madeira hipotético, sem os painéis pintados com figuras do corte, sem grades no pórtico oeste.
+- **Testes:** `partenon` 27 de 27 (modo novo); `acropole-teatro` 40 de 40 (modo novo); `fumaca` 283 de 283 (modo atual). Peso de desenho diante da estátua parecido com o do jogo atual. Não testado: celular, computador da escola e FPS.
+
+## D-105 — Partenon: lado de fora (peça de teste, 14/12/2026)
+
+- **Aprovado pelo professor:** o interior (D-104); pediu o lado de fora.
+- **Onde:** só com `?partenon=novo` (`js/mundo/partenon-exterior.js`). Sem a chave, o jogo não muda.
+- **Feito:** colunas dóricas caneladas, tríglifos em relevo, 92 métopas, friso das Panateneias, cornija, dois frontões esculpidos, telhado de mármore com telhas, acrotérios e antefixas.
+- **GLB novo:** `modelos/acropole/partenon-esculturas.glb` (35 mil triângulos, 0,7 MB), modelo próprio gerado por `docs/modelagem/partenon-esculturas.py`, sem malha nem textura de terceiros.
+- **Temas (tradição antiga):** frontão leste, nascimento de Atena; oeste, disputa com Poseidon, com a oliveira; métopas: gigantes (leste), amazonas (oeste), centauros (sul), Troia (norte). A posição de cada figura é hipotética; as métopas repetem 4 cenas e o friso, 2 trechos.
+- **Prancha não copiada:** o telhado de barro dos cortes (o do Partenon era de mármore).
+- **Câmera:** no pórtico oeste, as colunas daquele lado ficam translúcidas.
+- **Testes:** `partenon` 30 de 30; `acropole-teatro` 40 de 40 (modo novo). Não testado: celular, computador da escola e FPS.
+
+## D-106 — Partenon: esculturas com escaneamentos antigos (peça de teste, 14/12/2026)
+
+- **Pedido do professor:** refazer as esculturas, com rostos, anatomia e panos de verdade. Ele autorizou baixar três modelos do Zenodo (Scan the World, CC BY-NC-SA 4.0, a mesma licença da Atena Varvakeion).
+- **Onde:** só com `?partenon=novo&esculturas=novas`. Sem a segunda chave, ficam as esculturas da D-105.
+- **Feito:** centro do frontão leste (Hefesto, Zeus e Atena) e uma métopa (Sul II do Partenon, a original), no lado sul, perto do canto leste.
+- **GLB:** `modelos/acropole/partenon-esculturas-teste.glb`, 2,6 MB, 33,7 mil triângulos, relevo fino em textura. Roteiro: `docs/modelagem/partenon-esculturas-antigas.py`. Fontes, licença e partes completadas: `modelos/acropole/LICENCA-esculturas-antigas.txt`.
+- **Hipotético:** o centro do frontão se perdeu; a cena é montagem de estátuas de épocas diferentes. Na métopa, cabeça, braço e pé do guerreiro e partes do centauro foram completados.
+- **Sem cor nas roupas:** segue a prancha (figuras claras sobre fundo azul). As originais eram pintadas.
+- **Falta, se ele aprovar:** o resto dos dois frontões, as outras métopas e o friso; crédito no Livro antes de ligar por padrão.
+- **Testes (14/12/2026, 1366 × 768):** `partenon` 30 de 30 (com as duas chaves); `fumaca` 283 de 283 (sem chave). `acropole-teatro` não foi rodado de novo. Não testado: celular, computador da escola e FPS.
+
+## D-107 — Partenon: todas as esculturas refeitas (14/12/2026)
+
+- **Pedido do professor:** aprovou a peça da D-106 e pediu para terminar no mesmo estilo ("não precisa ser perfeito").
+- **Onde:** só com `?partenon=novo&esculturas=novas`. Se algum arquivo falhar, ficam as esculturas da D-105.
+- **Feito:** os dois frontões inteiros; 12 cenas de métopa (3 por lado: gigantes a leste, amazonas a oeste, centauros ao sul, Troia ao norte); 8 trechos de friso (cavaleiros, carros, homens com jarros e lira, bois, moças, entrega do manto, deuses sentados). A procissão sai do oeste pelos dois lados e termina nos deuses, a leste.
+- **Como:** corpo articulado a partir do Bronze de Artemísio e a Atena Varvakeion; cavalos, boi e mulheres vindos do 0 A.D. Nada novo foi baixado.
+- **Licenças separadas:** `partenon-*-figuras.glb` é CC BY-NC-SA 4.0; `partenon-*-cavalos.glb` é CC BY-SA 4.0. Não fundir as malhas dos dois. Textos em `modelos/acropole/LICENCA-partenon-*.txt`.
+- **Peso:** quatro GLBs, de 1,4 a 3,1 MB e até 39 mil triângulos cada (8,4 MB no total, somente com a chave ligada). O lado que a câmera não vê fica desligado, e o friso some a mais de 75 unidades. Triângulos na vista dos frontões: leste 1,06 milhão antes, 0,86 depois; oeste 0,91 antes, 0,69 depois; do chão, no canto, 2,02 antes, 2,06 depois.
+- **Hipotético:** poses e composições são reconstrução didática, não cópia das cenas originais. Cada lado repete 3 métopas; no original as 92 eram diferentes. Gigantes usam saiote para a sala de aula.
+- **Roteiros:** `docs/modelagem/partenon-figuras.py` e `partenon-esculturas-completas.py`.
+- **Falta antes de ligar por padrão:** crédito no Livro, teste em computador da escola e celular.
+- **Testes (1366 × 768):** com as duas chaves, `partenon` 30 de 30 e `acropole-teatro` 40 de 40. Sem chave, só foi conferido que o jogo abre sem erro; o `fumaca` foi interrompido a pedido do professor. Antes de subir, rodar o `fumaca`.
+
+## D-108 — Erecteion em obras com as Cariátides, e Acrópole nova ligada por padrão (14/12/2026)
+
+- **Aprovado pelo professor em 14/12/2026**, junto com as esculturas. O Partenon aberto (D-104, D-105), as esculturas (D-106, D-107) e o Erecteion passam a valer **por padrão**. Voltam atrás com `?partenon=antigo`, `?esculturas=antigas` e `?erecteion=antigo`. Arquivo: `js/mundo/erecteion.js`.
+- **Tamanho:** os pórticos não cabiam no lote 18 × 10 da Planta C. O professor viu duas maquetes e escolheu a **opção B**: lote 18 × 15, crescendo para o sul (z de 55 a 69,8). **Planta C v1.8** = v1.7 + esse lote; o campo `dz` desloca o centro do lote 2,5 para o sul, sem mexer no ponto do lugar.
+- **Pronto na peça:** pórtico sul com seis Cariátides; pórtico leste com 6 colunas jônicas e norte com 4; paredes altas de blocos, com o topo em degraus onde a obra segue; andaimes, guindaste, blocos e operários; Pandroseion refeito com a oliveira.
+- **Cariátides:** escaneamento de uma estátua original (Scan-the-World, CC BY-NC-SA 4.0, baixado com o ok do professor). Capitel e antebraços completados. 8 mil triângulos, 0,8 MB, repetida seis vezes.
+- **Diferenças da prancha:** as seis Cariátides estão prontas (pedido do professor; a prancha mostra uma ainda em bloco); sem telhas de barro (o telhado era de mármore); terreno plano, sem o desnível; interior só para ver de fora.
+- **Hipotético:** o estágio da obra em 415 a.C. Está dito nos dois cartões, que ganharam texto novo.
+- **Conteúdo:** o cartão "Erecteion (em obras)" deixa de dizer que as Cariátides não foram colocadas. O cartão "Construção do Erecteion" diz que as obras continuavam. A missão de Atena não mudou.
+- **Testes (modo padrão):** `partenon` 30 de 30, `erecteion` 8 de 8 (novo), `acropole-teatro` 40 de 40; Livro, mapa e aviso de lugar conferidos à parte. `fumaca` 283 de 283 (adaptado ao Partenon aberto, 1366 × 768). **Falta:** computador da escola, celular e FPS.
+- **Corrigido ao ligar por padrão:** na etapa do Partenon, "Mostrar o caminho" deixava Nikos atrás da parede lateral e a luz apontava através dela. Agora a luz aponta primeiro para a porta leste e depois para o guarda (`rumoAoGuarda`), e o atalho deixa Nikos diante da porta (`chegada`, opcional na etapa).
+
+## D-109 — Partenon: entrar só andando, sem botão de visita (14/12/2026)
+
+- **Pedido do professor:** tirar a entrada que se abre com Enter; quer entrar no Partenon andando.
+- **Feito:** no Partenon aberto, o ponto "Conversar com o guarda" (visita livre, D-073) não aparece mais. A etapa da missão da Atena ("Falar com o guarda", com as perguntas) continua.
+- **Deixa de aparecer:** as três falas de curiosidades do guarda na visita livre. O código fica, usado por `?partenon=antigo`.
+
+## D-110 — Partenon: caminho até a porta leste (14/12/2026)
+
+- **Aprovado pelo professor:** guiar até a porta leste, mantendo a planta (a entrada em frente aos Propileus leva só à sala do tesouro).
+- **Feito:** pedras no chão dos Propileus, pelo lado norte, até a porta leste; ramal até o lado oeste, onde aparece o aviso "A deusa olha para o nascer do sol". Sem colisão e sem Planta C nova.
+- **Hipotético:** o caminho é sinalização do jogo, não um piso documentado.
+
+## D-111 — Zeus Libertador e o altar, diante da Estoa de Zeus (15/12/2026, branch `nikos-2-zeus-agora`)
+
+- **Pedido do professor:** trocar o boneco pintado de branco por modelo próprio e melhorar o altar. Imagens aprovadas pelo professor em 15/12/2026.
+- **Reaproveitamento:** o INVENTARIO-ASSETS não tem Zeus; o altar de lá (`marble-altar`) é pequeno e de outro formato. O modelo adapta `docs/modelagem/tiranicidas.py` (corpo, cabeça, redução e cozimento).
+- **Feito:** `modelos/agora/zeus-eleutherios.glb` (12.946 triângulos, 1 malha, 1 material, 0,9 MB): barba, himácion, cetro na mão esquerda e raio na direita (o cartão do lugar diz que a estátua segura um raio). Altar de calcário com degraus, placas, cornija, muretas e leito de cinzas; as oferendas do cartão continuam. Pedestal novo. Tudo em `js/mundo/zeus-agora.js`.
+- **Mantido:** lugar e colisão da estátua e do altar, altura do tampo (1,3 u), oferenda da missão e textos. A guirlanda que ficava em volta do altar (`agora-ornatos.js`) passou para a frente dele.
+- **Documentado:** Pausânias (1.3.2) cita, junto à estoa, uma estátua de Zeus chamado da Liberdade.
+- **Hipotético:** aparência, pose, tamanho, data e material (bronze com raio e cetro dourados) da estátua; forma e decoração do altar e do pedestal. Bronze também porque a estátua clara sumia contra as colunas brancas.
+
+## D-112 — Chão do alto da Acrópole: rocha irregular e caminhos de terra (15/12/2026, branch `nikos-2-acropole-chao`)
+
+- **Pedido do professor:** tirar o topo liso e as faixas amarelas; rocha irregular e caminhos de terra batida. Imagens aprovadas pelo professor em 15/12/2026.
+- **Causa das faixas:** os caminhos `acropole_topo` e `acesso_oliveira` da Planta C, desenhados por `buildRoads` (`cidade.js`) como fita de uma cor só. Havia ainda um retângulo da mesma família diante da escada leste do Partenon (`acropole.js`).
+- **Feito:** `js/mundo/acropole-chao.js`, uma malha fina (11.620 triângulos, uma chamada de desenho) com textura gerada no próprio jogo, sem arquivo novo. Os dois caminhos têm o mesmo traçado, agora em terra batida com borda irregular. A terra passa também por baixo das pedras que levam à porta leste (D-110), que continuam.
+- **Não muda:** Planta C, onde se pisa, inclinação e colisão (D-102). O relevo novo tem no máximo 6 cm e é só aparência.
+- **Documentado:** o topo da Acrópole é rocha calcária natural, irregular. **Hipotético:** o desenho das rachas, os tons e o aspecto dos caminhos.
+- **Fica para outra tarefa:** o quadrado claro junto do Grande Altar.
+
+## D-113 — Muralha norte: tambores e friso reconhecíveis (15/12/2026, branch `nikos-2-muralha-norte`)
+
+- **Pedido do professor:** os blocos dos templos destruídos pelos persas pareciam janelas. Imagens aprovadas pelo professor em 15/12/2026.
+- **Causa:** o próprio modelo `montanha-norte.glb`. Os tambores saíam pouco do muro e pareciam quadrados; os tríglifos eram blocos azulados soltos. As peças desenhadas em `acropole-vida.js` não apareciam: ficam escondidas com a montanha nova e só voltam com `?montanha=antiga`.
+- **Feito, em `docs/modelagem/acropole-montanha.py`:** 11 tambores (eram 14) mais largos e salientes, com sombra na curva, alturas diferentes e ressalto de içamento; entablamento em três fiadas (eram duas), com arquitrave, filete, tríglifos de três barras, métopas lisas e cornija. Fundo das caneluras azul-escuro.
+- **Não muda:** lugar das peças, altura da muralha e colisão. Os arquivos leste, sul e oeste saíram idênticos byte a byte.
+- **Documentado:** tambores do templo inacabado anterior ao Partenon e entablamento do templo antigo de Atena reaproveitados na muralha norte; o entablamento, na ordem em que ficava no templo.
+- **Hipotético:** quantidade, medidas e posição exata das peças; tambores em pé (as fontes divergem entre em pé e deitados); restos de azul.
+- **Fontes:** https://en.wikipedia.org/wiki/Older_Parthenon e https://en.wikipedia.org/wiki/Old_Temple_of_Athena (consulta por resumo de busca); Hurwit 1999, já citado na D-059.
+
+## D-114 — Grande Altar assentado na rocha, com fogo e fumaça naturais (15/12/2026, branch `nikos-2-grande-altar`)
+
+- **Pedido do professor:** tirar o quadrado claro do chão, assentar o altar na rocha e trocar o fogo em cone. Imagens enviadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/03_Acropole_Culto_a_Atena.png`.
+- **Feito:** saíram as lajes de 14 × 14 u; a área ritual é a própria rocha (D-112). `js/mundo/grande-altar.js`: degrau, três fiadas de blocos, borda saliente, leito de cinzas afundado com carvão e lenha, guirlanda de folhas nos lados sul e leste. `js/mundo/fogo.js`: línguas de fogo e rolos de fumaça animados, calculados no jogo, sem arquivo novo; dá para usar em outros altares.
+- **Diferenças para a prancha:** o degrau continua com 7 × 4,6 u, para manter a colisão; o corpo tem 5,84 × 3,44 u (prancha: cerca de 6 × 4). Altura de 1,55 u (prancha: cerca de 1,5).
+- **Não muda:** lugar e colisão do altar, pessoas e animais do sacrifício e área livre para andar.
+- **Hipotético:** forma, medidas e decoração do altar.
+- **Não feito:** o altar de Zeus, na Ágora, continua com o fogo em cone.
+
+## D-115 — Templo de Atena Nice com o acabamento dos Propileus novos (15/12/2026, branch `nikos-2-atena-nike`)
+
+- **Pedido do professor:** dar ao templo, que era de caixas, o acabamento dos Propileus. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 3. Comparação em `docs/img/atena-nice/`.
+- **Feito, em `js/mundo/atena-nice.js`:** três degraus, 4 + 4 colunas jônicas caneladas, cela de blocos com dois pilares na entrada, arquitrave em três faixas, friso em relevo nos quatro lados, frontões lisos, telhas, acrotérios dourados, estátua refeita e piso de lajes no bastião. Saíram o tímpano azul, a faixa de meandro e o friso pintado.
+- **Sem GLB novo:** a coluna é a do Erecteion (`erecteion.js`); as figuras são as de `partenon-relevos-figuras.glb` (crédito já no Livro). Se esse arquivo falhar, o friso fica liso.
+- **Bastião:** a caixa antiga duplicava a torre de blocos da montanha (D-102). Agora fica escondida, só para a câmera, e volta se a montanha nova não carregar ou com `?montanha=antiga`.
+- **Não muda:** lugar do templo e colisão do bastião. Nikos continua sem subir nele.
+- **Diferenças para a prancha:** plataforma de 6,6 × 4,5 u (prancha: 8,27 × 5,44 m); estátua de madeira sem asas, com romã e elmo, em vez da figura dourada alada (D-042); piso de lajes em vez de rocha; sem meias-colunas nas paredes.
+- **Fora:** a mureta das Vitórias, posterior a 415 a.C.
+- **Hipotético:** aparência da estátua, azul do friso, disposição das figuras, forma dos acrotérios e piso do bastião. As cenas são adaptadas das do Partenon, não cópias do friso original.
+
+## D-116 — Três bronzes da Acrópole com modelos próprios (15/12/2026, branch `nikos-2-bronzes`)
+
+- **Pedido do professor:** trocar os bonecos pintados de bronze por estátuas de verdade. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Acervo e pranchas:** nada que servisse no inventário; não há prancha destas três estátuas.
+- **Feito:** `docs/modelagem/bronzes-acropole.py` → `modelos/acropole/bronzes.glb` (24 mil triângulos, 1,9 MB), com as ferramentas de `tiranicidas.py` e o manto de `zeus-eleutherios.py`. Cidadão de barba, com manto e bastão, mão erguida em oração; jovem atleta com coroa de folhas, disco e pano na cintura; Atena Hígia com peplo, égide, elmo, lança e tigela de oferendas. Montagem em `js/mundo/bronzes-acropole.js`.
+- **Bases:** com degrau e borda; a de Atena Hígia passou a ser redonda.
+- **Não muda:** lugar, altura das bases e colisão. **Mudou a direção:** o cidadão e o atleta olham para a Via Sagrada; Atena fica de costas para a coluna.
+- **Volta atrás:** se o modelo não carregar, aparecem as figuras simples de antes.
+- **Documentado:** a base de Atena Hígia, assinada por Pirro, junto da coluna sul do pórtico leste (D-059).
+- **Hipotético:** a aparência das três estátuas. O cidadão e o atleta são tipos genéricos, não obras conhecidas. Atletas costumavam ser representados nus; o pano na cintura é escolha para uso em sala de aula.
+
+## D-117 — Casa das arréforas na Acrópole (15/12/2026, branch `nikos-2-espacos-vazios`)
+
+- **Pedido do professor:** nos espaços vazios da Acrópole, fazer a casa das arréforas, Zeus Polieu e Ártemis Braurônia mais completa, com o sentido de cada lugar explicado. Ruínas do templo antigo e Pandíon ficam de fora. Um lugar por vez; este é o primeiro. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 7. Mapa da proposta em `docs/img/espacos-acropole/mapa-proposta.jpg`.
+- **Feito:** `js/mundo/casa-arreforas.js`: casa de 7 × 6,2 u com pórtico de quatro colunas ao sul, sala com tear, banco com vasos, mesa com cesto fechado e cesto de lã, pátio murado a oeste. Uma mulher tece, uma menina ajuda e outra joga bola no pátio. Cartão "Casa das arréforas" diante do pórtico.
+- **Diferenças da prancha:** uma sala só, sem as divisões internas da planta; quatro colunas, como na planta (o desenho da fachada mostra duas); janelas com grade de madeira, sem vidro; pórtico revestido por dentro e pedra aparente por fora; tamanho reduzido (a prancha dá cerca de 11 × 11 m).
+- **Câmera:** com Nikos na sala, o telhado e o forro somem para a câmera ver de cima, como nas casas do Cerâmico. Em primeira pessoa, ficam.
+- **Documentado:** alicerces de prédio quadrado com colunata e pátio junto da muralha norte; as arréforas e o rito dos cestos (Pausânias 1.27.3); a participação delas no peplo (Harpocrácio); o campo de bola das arréforas na Acrópole (Pseudo-Plutarco, Vida de Isócrates, https://www.attalus.org/translate/orators1.html).
+- **Hipotético:** que o prédio fosse a casa delas; paredes, cores, telhado, móveis, as roupas e as cores do peplo no tear.
+- **Planta C:** não mudou. A casa é cenário acrescentado, como o recinto de Ártemis (D-060).
+- **Acervo:** o `greco-roman_loom.glb` traz uma parede de exposição junto, por isso o tear foi montado com peças simples.
+
+## D-118 — Santuário de Zeus Polieu na Acrópole (15/12/2026, branch `nikos-2-zeus-polieu`)
+
+- **Pedido do professor:** segundo dos três lugares novos (ver D-117). Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 8.
+- **Feito:** `js/mundo/zeus-polieu.js`: recinto irregular de cerca de 13 × 12 u, com o canto sudeste em degraus como na planta da prancha, muro baixo, portão a oeste (de frente para o Grande Altar), altar com cevada e trigo, casa de culto com duas colunas a sudoeste, oliveira, cercado com cocho. Boi vivo diante do altar, sacerdote e moça com cesto. O machado repousa sobre uma pedra. Cartão "Zeus Polieu".
+- **Cuidado para a sala de aula:** a morte do boi é contada em uma frase e não é encenada.
+- **Diferenças da prancha:** tamanho reduzido (ela estima 42 × 35 m); muro mais baixo, para ver o altar de fora; sem os ciprestes; a casa de culto só se olha de fora.
+- **Documentado:** o culto, o rito do boi e do machado (Pausânias 1.24.4 e 1.28.10); os cortes na rocha a nordeste do Partenon.
+- **Hipotético:** forma e altura do muro, portão, altar, casa, cercado, oliveira, aparência do machado. O sentido do rito é discutido; o cartão dá uma explicação e avisa da discordância.
+- **Planta C:** não mudou; cenário acrescentado, como em D-060 e D-117.
+- **Código:** a parede de pedra em fiadas e o telhado de quatro águas da D-117 passaram para `agora-obra.js` (`paredeFiadas`, `telhadoQuatroAguas`) e servem aos dois prédios. A casa das arréforas ficou igual.
+
+## D-119 — Ártemis Braurônia e o cavalo de Troia de bronze na Acrópole (15/12/2026, branch `nikos-2-artemis-brauronia`)
+
+- **Pedido do professor:** terceiro dos três lugares novos (ver D-117), mais completo que o recinto da D-060, com o cavalo de Troia de bronze. Imagens aprovadas e subida autorizada pelo professor em 15/12/2026.
+- **Prancha:** `docs/referencia/73542a26-1f50-491c-9f01-ea8a7b43e2a5.png`, quadro 5.
+- **Feito:** `js/mundo/brauronion.js` substitui o recinto de 12 × 8 u da D-060 por um pórtico em U de 17,8 × 10,2 u, aberto para o norte: colunas com o pé vermelho, estuque com barra vermelha, madeiramento à vista, telhado de telhas com as águas unidas nas quinas. No pátio, altar e cavalo de bronze sobre base. Roupas penduradas e dobradas, caixas, espelhos e figurinhas de barro. Sacerdotisa, mãe e filha. Cartões "Ártemis Braurônia" e "O cavalo de Troia"; o parágrafo sobre o santuário saiu do cartão das estelas.
+- **Modelo novo:** `modelos/acropole/cavalo-troia.glb` (15.911 triângulos, 1,5 MB), próprio, gerado por `docs/modelagem/cavalo-troia.py`. Não havia cavalo parado aproveitável no inventário. Se não carregar, fica só a base.
+- **Diferenças da prancha:** tamanho reduzido (ela dá 39,4 × 16,9 m); 5 colunas no fundo, uma a menos que na planta dela, para passar com folga; parede fechada do lado de fora das alas; sem os arbustos. O cavalo não está na prancha.
+- **Documentado:** pórtico com duas alas, sem templo; culto; cavalo de Estrongilião oferecido por Queredemo (IG I³ 895, c. 420–415 a.C.); Menesteu, Teucro e os filhos de Teseu espiando (Pausânias 1.23.8). As listas de roupas (IG II² 1514–1531) são do século IV a.C., posteriores ao jogo; o cartão avisa.
+- **Hipotético:** cores, telhado, móveis, objetos expostos, altar, forma do cavalo e das portinholas, lugar exato do cavalo no pátio.
+- **Planta C:** não mudou.
+- **Código:** `cobrirAguas` em `agora-obra.js` faz telhado, fundo e cumeeiras de qualquer conjunto de águas; `telhadoQuatroAguas` passou a usá-la.
+
 ## URB-02B — Implantação experimental do 056 (14/12/2026)
 
 O professor autorizou uma prova jogável em worktree próprio. O contorno da Planta C v1.7 continua com 28 × 22 u, e a faixa entre X 41,5 e 44,5 fica reservada à viela. Os centros da URB-02A foram mantidos. Os pivôs são compensados com o envelope de cada GLB V2, à escala original.

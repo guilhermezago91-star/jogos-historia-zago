@@ -42,6 +42,15 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/agora.js` | Ágora: 4 estoas (0 A.D., instanciadas), Hefesteion, Tholos, Bouleutério, Heliaia, fonte, altares, Epônimos, Tiranicidas, marco, ostracismo; pessoas dos prédios por distância e pela tela (`AGORA`, `atualizarAgora`) | planta, cidade, colisao, geometria, assets, figura, npcs, cena, estado |
 | `js/mundo/tolos.js` | Tólos segundo a prancha (D-096): parede redonda, porta a leste, colunas, mesas, estante, balança, cobertura cônica e entorno; `agora.js` senta os prítanes | planta, colisao, agora-obra |
 | `js/mundo/tiranicidas.js` | Tiranicidas segundo a prancha (D-098): pedestal de calcário e o GLB de Harmódio e Aristogíton | planta, colisao, agora-obra, assets |
+| `js/mundo/acropole-chao.js` | Chão do alto da Acrópole (D-112): rocha e caminhos de terra batida; só aparência | planta, partenon-aberto (pontos do caminho), util, config |
+| `js/mundo/grande-altar.js` | Grande Altar de Atena (D-114): blocos, cinzas e guirlanda | agora-obra, util |
+| `js/mundo/zeus-polieu.js` | Santuário de Zeus Polieu (D-118): muro, altar, casa de culto, cercado, boi e pessoas | agora-obra, colisao, flora-corredor, vivos-novos, npcs |
+| `js/mundo/brauronion.js` | Santuário de Ártemis Braurônia (D-119): pórtico em U, oferendas, cavalo de Troia de bronze e pessoas | agora-obra, colisao, figura |
+| `js/mundo/casa-arreforas.js` | Casa das arréforas (D-117): pórtico, sala do tear, pátio e as três pessoas | agora-obra, colisao, familia, npcs |
+| `js/mundo/bronzes-acropole.js` | Três estátuas votivas de bronze (D-116) e suas bases | colisao, assets |
+| `js/mundo/atena-nice.js` | Templo de Atena Nice (D-115): degraus, colunas, cela, friso em relevo e telhado | erecteion, colisao, assets |
+| `js/mundo/fogo.js` | Fogo e fumaça de altar animados (D-114), reutilizáveis; só aparência | util |
+| `js/mundo/zeus-agora.js` | Altar e estátua de Zeus Libertador (D-111): altar e pedestal de calcário e o GLB da estátua | planta, colisao, agora-obra, assets |
 | `js/mundo/estoa-real-interior.js` | interior da Estoa Real (D-097): painéis de leis, colunas internas, paredes, lajes, bancos, escriba e leitores; montado por `agora-monumentos.js` depois do GLB | colisao, agora-obra, tolos |
 | `js/mundo/estoa-zeus.js` | interior visitável da Estoa de Zeus (D-088): cópia do modelo sem o miolo, colunas jônicas internas tiradas do próprio modelo, paredes, madeiramento, bancos, pisos, colisões e câmera do salão (`ESTOA_ZEUS`) | planta, colisao, geometria, estado |
 | `js/mundo/acropole-vida.js` | Acrópole (D-059): lamparinas do 1.0, estelas, votivas, Atena Hígia, memorial persa na muralha norte, canteiro do Erecteion, sacrifício no altar, visitantes (`VIDA_ACRO`, `lamparina`) | planta, colisao, geometria, assets, figura, npcs, acropole |
@@ -95,7 +104,7 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
 | teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
-| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.7.json` (o map-lab usa a v1.2) |
+| algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.8.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |
 | fachada, porta, janelas ou telhado da Casa de Nikos | `mundo/casa-nikos-exterior.js` (`TL` = medidas do telhado, `JANELAS`) |

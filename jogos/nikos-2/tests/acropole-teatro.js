@@ -20,7 +20,7 @@ export async function rodar() {
   const ids = ['subida', 'propileus', 'erecteion', 'atena'], ac = ids.map(i => CARTOES.find(c => c.id === i));
   ok('Acrópole: 4 cartões (subida, Propileus, Erecteion, Atena Prómacos) na região Acrópole, com texto do original',
     ac.every(c => c && c.regiao === 'Acrópole' && c.txt && c.txt.length > 150) && /Péricles/.test(ac[1].txt) && /andaimes/.test(ac[2].txt) && /Fídias/.test(ac[3].txt) && /Acrópole/.test(ac[0].txt), ac.map(c => c && c.id));
-  ok('Acrópole: cada cartão fica em chão caminhável, perto do monumento', ac.every(c => C.canStand(c.x, c.z)) && Math.hypot(ac[1].x - LOC.propylaea.x, ac[1].z - LOC.propylaea.z) < 8 && Math.hypot(ac[2].x - LOC.erechtheion.x, ac[2].z - LOC.erechtheion.z) < 12 && Math.hypot(ac[3].x - LOC.promachos.x, ac[3].z - LOC.promachos.z) < 8, ac.map(c => [c.x, c.z]));
+  ok('Acrópole: cada cartão fica em chão caminhável, perto do monumento', ac.every(c => C.canStand(c.x, c.z)) && Math.hypot(ac[1].x - LOC.propylaea.x, ac[1].z - LOC.propylaea.z) < 8 && Math.hypot(ac[2].x - LOC.erechtheion.x, ac[2].z - LOC.erechtheion.z) < (/erecteion=antigo/.test(location.search) ? 12 : 15) && Math.hypot(ac[3].x - LOC.promachos.x, ac[3].z - LOC.promachos.z) < 8, ac.map(c => [c.x, c.z]));
   // oração a Atena: só depois da oferenda a Zeus
   { const c = ac[3], ler = () => { abrirCartao(c); for (let i = 0; i < 6 && /Mais/.test(botoes().map(b => b.textContent).join('|')); i++) clicar(/^Mais/); const t = botoes().map(b => b.textContent); return t; };
     const antes = ler(); fecharTudo(); await sleep(5);
@@ -50,9 +50,9 @@ export async function rodar() {
         CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r)));
     ok('D-060: Brauronion tem entrada caminhável, pátio e muros sólidos',
       C.canStand(42, 86) && C.canStand(42, 90) &&
-      C.solidHit(38, 87, .1)?.tag === 'brauronion' &&
-      C.solidHit(42, 95, .1)?.tag === 'brauronion');
-    const recinto = N().scene.getObjectByName('Brauronion');
+      C.solidHit(31.7, 92, .1)?.tag === 'brauronion' &&
+      C.solidHit(42, 98.5, .1)?.tag === 'brauronion');
+    const recinto = N().scene.getObjectByName('Brauronion-liso');
     const cobertura = N().scene.getObjectByName('Pórtico do Brauronion');
     ok('D-061: recinto montado e cobertura entre os oclusores da câmera',
       recinto?.isMesh && cobertura?.isMesh && C.OCLUSORES.includes(cobertura));
@@ -74,6 +74,39 @@ export async function rodar() {
       fecharTudo(); await sleep(5); N().simular(3);
     }
   }
+
+  // ---------- D-117: casa das arréforas ----------
+  { const c = CARTOES.find(o => o.id === 'arreforas'), { ARREFORAS } = await import('../js/mundo/casa-arreforas.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-117: do anel do cartão entra-se a pé no pórtico, na sala e no pátio', anda(37.8, 65.2, 39.5, 64.6) && anda(39.5, 64.6, 39.5, 60) && anda(34.4, 65.2, 34.4, 62.6));
+    ok('D-117: paredes, colunas e muro do pátio são sólidos', !anda(39.5, 60, 39.5, 56.6) && !anda(38.2, 60, 34.4, 60.8) && !anda(44, 62, 42, 62) && !anda(38.45, 65, 38.45, 63.46) && !anda(31.9, 62, 33.3, 62));
+    ok('D-117: mulher no tear, duas meninas, e o cartão diz o que é hipótese e a fonte', ARREFORAS.pessoas.length === 3 && c && c.regiao === 'Acrópole' && C.canStand(c.x, c.z) && /\(P\)/.test(c.txt) && /Pausânias/.test(c.txt) &&
+      CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
+    em(39.2, 60.2); N().simular(60); const some = ARREFORAS.teto.length > 1 && ARREFORAS.teto.every(m => !m.visible), dentro = P.interior; em(37.8, 66); N().simular(60);
+    ok('D-117: dentro da sala a câmera usa o modo de interior e o telhado some; fora, ele volta', dentro && some && ARREFORAS.teto.every(m => m.visible), [dentro, some]);
+    em(c.x, c.z); N().interagir(); await sleep(5); ok('D-117: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('arreforas')); fecharTudo(); await sleep(5); N().simular(3); }
+
+  // ---------- D-118: santuário de Zeus Polieu ----------
+  { const c = CARTOES.find(o => o.id === 'zeus_polieu'), { ZEUS_POLIEU: Z } = await import('../js/mundo/zeus-polieu.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-118: entra-se a pé pelo portão oeste e chega-se ao cartão e à pedra do machado', anda(93.2, 64.5, 96.6, 64.5) && anda(96.6, 64.5, c.x, c.z) && C.canStand(99.6, 71.2) && anda(103, 68.6, 103, 69.4));
+    ok('D-118: muro, altar, casa, cercado e boi são sólidos', !anda(93.6, 69, 96, 69) && !anda(100, 73.6, 100, 71.4) && !anda(108.6, 66.6, 106, 66.2) && !C.canStand(...Z.altar) && !C.canStand(97, 70) && !C.canStand(103.9, 65) && !C.canStand(101.9, 65.4));
+    ok('D-118: boi vivo, duas pessoas e cartão com hipótese e fonte', !!Z.boi && Z.pessoas.length === 2 && c.regiao === 'Acrópole' && /\(P\)/.test(c.txt) && /Pausânias/.test(c.txt) && /machado a julgamento/.test(c.txt) &&
+      CARTOES.every(o => o === c || Math.hypot(o.x - c.x, o.z - c.z) > o.r + c.r));
+    ok('D-118: a Via Sagrada e a volta do Partenon continuam livres', anda(90, 74.5, 104, 74.5) && anda(104, 74.5, 106, 80));
+    em(c.x, c.z); N().interagir(); await sleep(5); ok('D-118: o cartão abre e fica registrado', !$('dlg').hidden && Dsc.lido('zeus_polieu')); fecharTudo(); await sleep(5); N().simular(3); }
+
+  // ---------- D-119: Ártemis Braurônia e o cavalo de Troia ----------
+  { const c = CARTOES.find(o => o.id === 'brauronion'), q = CARTOES.find(o => o.id === 'cavalo_troia'), { BRAURONION: B } = await import('../js/mundo/brauronion.js');
+    const anda = (x0, z0, x1, z1) => { em(x0, z0); const n = 60; for (let i = 0; i < n; i++) C.tryMove(P, (x1 - x0) / n, (z1 - z0) / n); return Math.hypot(P.x - x1, P.z - z1) < .1; };
+    ok('D-119: do norte entra-se no pátio, passa-se ao lado do cavalo e chega-se aos dois cartões', anda(37, 85, 37, 94.1) && anda(37, 94.1, c.x, c.z) && anda(37, 87, q.x, q.z));
+    ok('D-119: anda-se sob todo o pórtico, do pátio até a ponta das duas alas', anda(37.6, 94.1, 37.6, 96.3) && anda(37.6, 96.3, 33.7, 96.3) && anda(33.7, 96.3, 33.7, 89.6) && anda(43.4, 94.1, 43.4, 96.3) && anda(43.4, 96.3, 47.3, 96.3) && anda(47.3, 96.3, 47.3, 89.6));
+    ok('D-119: paredes, pontas das alas, base do cavalo e altar são sólidos', !anda(40.5, 101, 40.5, 97) && !anda(30.6, 93, 33, 93) && !anda(50.6, 93, 48, 93) && !anda(33.5, 87, 33.5, 90) && !C.canStand(...B.cavalo) && !C.canStand(44.6, 89.6));
+    ok('D-119: a volta por fora continua livre (entrada, sul e oeste do Partenon)', anda(33, 86.4, 50, 86.4) && anda(50.3, 86.4, 50.3, 100.5) && anda(50.3, 100.5, 31, 100.5));
+    for (let i = 0; i < 200 && !B.modelo; i++) await sleep(50);
+    ok('D-119: cavalo de bronze carregado, três pessoas e dois cartões com hipótese e fonte', !!B.modelo && B.pessoas.length === 3 && [c, q].every(k => k.regiao === 'Acrópole' && /\(P\)/.test(k.txt) && /Pausânias/.test(k.txt) &&
+      CARTOES.every(o => o === k || Math.hypot(o.x - k.x, o.z - k.z) > o.r + k.r)));
+    for (const k of [c, q]) { em(k.x, k.z); N().interagir(); await sleep(5); ok('D-119: o cartão abre e fica registrado: ' + k.id, !$('dlg').hidden && Dsc.lido(k.id)); fecharTudo(); await sleep(5); N().simular(3); } }
 
   // ---------- Teatro: arquitetura, relevo e colisões ----------
   const T = TEATRO, F = D.footprints.find(f => f.id === 'theatre'), zN = LOC.theatre.z - F.depth / 2, zS = LOC.theatre.z + F.depth / 2, xW = LOC.theatre.x - F.width / 2, xE = LOC.theatre.x + F.width / 2;

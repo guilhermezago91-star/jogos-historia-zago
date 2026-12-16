@@ -21,3 +21,7 @@ O modelo de reserva da Estoa Real pertence ao acervo Wildfire Games, CC BY-SA 3.
 # Tiranicidas (D-098)
 
 `tiranicidas.glb` é modelo próprio do Níkos 2.0, gerado por `docs/modelagem/tiranicidas.py`. Não usa malha nem textura de terceiros.
+
+# Zeus Libertador (D-111)
+
+`zeus-eleutherios.glb` é modelo próprio do Níkos 2.0, gerado por `docs/modelagem/zeus-eleutherios.py` com as ferramentas de `tiranicidas.py`. Não usa malha nem textura de terceiros.

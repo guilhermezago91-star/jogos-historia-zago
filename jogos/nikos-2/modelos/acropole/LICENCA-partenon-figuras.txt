@@ -1,0 +1,12 @@
+partenon-frontoes-figuras.glb e partenon-relevos-figuras.glb: homens, deuses e Atena do Partenon, adaptados de escaneamentos de esculturas antigas.
+
+Autor dos escaneamentos: Scan-the-World (MyMiniFactory).
+- The Artemision Bronze, Museu Arqueológico Nacional de Atenas. https://doi.org/10.5281/zenodo.21172861
+- The Varvakeion Athena, Museu Arqueológico Nacional de Atenas. https://doi.org/10.5281/zenodo.21375907
+
+Licença dos originais e desta adaptação: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Alterações: corpos articulados em novas poses; roupas, elmos, gorros, armas, escudos e assentos novos; malhas simplificadas,
+com o relevo fino gravado em textura. As cenas são reconstruções didáticas, não cópias do original.
+Roteiros: docs/modelagem/partenon-figuras.py e partenon-esculturas-completas.py. Uso educacional, sem fins comerciais.

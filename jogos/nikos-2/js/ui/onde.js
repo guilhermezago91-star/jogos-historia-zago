@@ -21,7 +21,7 @@ function predio(x, z) {
   for (const f of D.footprints) {
     if (SEM_AVISO.has(f.id)) continue;
     const l = LOC[f.id], p = AGORA.predios[f.id];
-    const cx = p?.x ?? l?.x ?? f.x, cz = p?.z ?? l?.z ?? f.z;
+    const cx = p?.x ?? l?.x ?? f.x, cz = (p?.z ?? l?.z ?? f.z) + (f.dz || 0);   // dz: lote deslocado do ponto do lugar (Erecteion, D-108)
     if (cx === undefined) continue;
     const dentro = f.shape === 'circle' ? Math.hypot(x - cx, z - cz) < f.width / 2 + .6
       : Math.abs(x - cx) < f.width / 2 + .6 && Math.abs(z - cz) < f.depth / 2 + .6;

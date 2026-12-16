@@ -4,7 +4,7 @@ import { smooth, segNearest, pointInPoly } from '../util.js';
 
 export let D = null;          // dados da planta
 export const LOC = {};        // locations por id
-export const FP = {};         // footprints por id
+export const FP = {};         // footprints por id (dz: centro do lote deslocado do ponto do lugar)
 export let RIVER = null;      // pontos do Erídano
 export let LIC = null;        // Licabeto (não explorável)
 let RAMP = null;              // rampa oeste da Acrópole [{x,z,y}]

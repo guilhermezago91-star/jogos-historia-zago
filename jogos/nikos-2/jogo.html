@@ -58,6 +58,7 @@
   </div>
 </div>
 
+<script>if(/teste/.test(location.hash))performance.setResourceTimingBufferSize(3000);/* só nos testes: o navegador guarda 250 arquivos e o jogo carrega mais */</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>

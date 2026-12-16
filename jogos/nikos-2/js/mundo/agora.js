@@ -10,7 +10,7 @@ import { LOC, FP } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
-import { carregarGLB, carregarGLBLocal, criarKit, instanciarKit, matriz, fundirMalhas } from '../motor/assets.js';
+import { carregarGLB, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { permitirCorte } from '../personagens/npcs.js';
 import { camera } from '../motor/cena.js';
@@ -28,6 +28,7 @@ import { montarFonte, atualizarFonte } from './fonte-sudeste.js';
 import { montarAltar } from './altar-doze.js';
 import { montarHerois } from './herois-eponimos.js';
 import { montarTiranicidas } from './tiranicidas.js';
+import { montarZeus } from './zeus-agora.js';
 import { montarHeliaia, FILAS } from './heliaia.js';
 import { montarEstoaSul } from './estoa-sul.js';
 import { montarTolos, oliveirasTolos } from './tolos.js';
@@ -82,14 +83,6 @@ function grupoDePessoas(scene, x, z, r, raio = 10) {   // raio: tamanho do préd
   const g = new THREE.Group(), G = { g, x, z, r, raio, figs: [] }; scene.add(g); AGORA.grupos.push(G); return G;
 }
 const poe = (G, f) => { G.g.add(f.g); G.figs.push(f); f.x = G.x; f.z = G.z; return f; };
-
-// estátua: a figura humana do jogo com um material só (bronze ou pedra), junta numa malha no fim (fundirMalhas)
-const PEDRA_BR = new THREE.MeshStandardMaterial({ color: 0xf3ecdf, roughness: .92, metalness: 0 });
-function estatua(grupo, o, mat, esc, x, y, z, rot) {
-  const f = criarFigura({ ...o, skin: 0xffffff, proprio: true });
-  f.g.traverse(m => { if (m.isMesh) m.material = mat; });
-  f.g.scale.setScalar(esc); f.g.position.set(x, y, z); f.g.rotation.y = rot; grupo.add(f.g); return f;
-}
 
 /* ---------- construção ---------- */
 export function construirAgora(scene) {
@@ -228,23 +221,9 @@ function fonte(B, scene) {
 }
 
 /* ---------- monumentos: altares, heróis epônimos, tiranicidas, marco, cacos de ostracismo ---------- */
-function oferendas(B, T, topo, w) {   // bolos de mel, frutas, jarro de vinho e incensário num altar
-  for (let i = 0; i < 3; i++) T.col(-w * .3 + i * .28, topo, .35, .16, .18, .07, 0xc98a3a, 10);
-  for (let i = 0; i < 5; i++) T.parte(new THREE.SphereGeometry(.07, 6, 5), 0x5a3550, w * .25 + Math.cos(i * 1.3) * .16, topo + .06, -.3 + Math.sin(i * 1.3) * .14);
-  T.col(-w * .35, topo, -.35, .12, .09, .35, COR.barro, 8);
-  T.col(w * .38, topo, .3, .08, .08, .35, COR.bronze, 6); T.parte(new THREE.ConeGeometry(.12, .18, 8), COR.bronze, w * .38, topo + .45, .3);
-}
 function monumentos(B, scene) {
-  const det = new THREE.Group(); scene.add(det); AGORA.detalhes.push(det);   // estátuas (somem de longe)
   montarAltar(scene, AGORA);   // Altar dos Doze Deuses (prancha, D-095)
-  // Altar de Zeus Libertador e a estátua, diante da estoa de Zeus (que olha para leste)
-  { const z0 = LOC.zeus_stoa, ax = z0.x + FP.zeus_stoa.width / 2 + 3.2, y0 = groundY(ax, z0.z), T = ref(B, ax, z0.z, 0, y0);
-    T.box(0, 0, 0, 1.8, 1.1, 2.6, COR.pedra); T.box(0, 1.1, 0, 2.0, .2, 2.8, COR.marmore); oferendas(B, T, 1.3, 2.6);
-    addOBB(ax, z0.z, .9, 1.3, 0, 'zeus-altar'); AGORA.predios.zeus_altar = { x: ax, z: z0.z, w: 1.8, d: 2.6 };
-    const sz = z0.z + 5.5, sy = groundY(ax, sz), P2 = ref(B, ax, sz, 0, sy);
-    P2.box(0, 0, 0, 1.4, 1.6, 1.4, COR.pedra); P2.box(0, 1.6, 0, 1.6, .15, 1.6, COR.marmore);
-    const e = estatua(det, { beard: true, himation: 0xffffff }, PEDRA_BR, 1.5, ax, sy + 1.75, sz, Math.PI / 2); e.arms[1].rotation.x = -2.4;
-    addCirc(ax, sz, 1.1, 'zeus-estatua'); }
+  montarZeus(scene, AGORA);   // altar e estátua de Zeus Libertador (D-111)
   montarHerois(scene, AGORA);   // Heróis Epônimos (prancha, D-095)
   montarTiranicidas(scene, AGORA);   // Harmódio e Aristogíton (prancha, D-098)
   // marco da ágora: pilar de pedra com a inscrição "Eu sou o limite da ágora"
@@ -255,8 +234,6 @@ function monumentos(B, scene) {
   { const ox = LOC.agora.x + 9, oz = LOC.agora.z - 9, y0 = groundY(ox, oz), T = ref(B, ox, oz, 0, y0);
     for (let i = 0; i < 26; i++) { const a = i * 2.4, r = .3 + i * .03; T.box(Math.cos(a) * r, 0, Math.sin(a) * r, .35, .05 + (i % 3) * .02, .25, 0xa4552f, a); }
     T.col(1.0, 0, .7, .3, .22, .8, COR.barro, 10); addCirc(ox + 1.0, oz + .7, .35, 'ostraka-anfora'); AGORA.entradas.ostraka = [ox, oz]; }
-  // junta as estátuas numa malha (bronze), como os vasos da oficina
-  fundirMalhas(det);
 }
 
 /* ---------- estoas: o modelo do 0 A.D. (agora0ad.glb, nó "stoa") instanciado nos quatro lotes ---------- */

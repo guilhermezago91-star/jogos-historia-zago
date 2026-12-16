@@ -1,6 +1,6 @@
 // Ornamentos pintados da Acrópole (Fase 6.3B): texturas de canvas portadas do Nikos 1.0 (index.html, "RODADA 3": relief, horse,
-// DORIC, PROCESSION, MEANDER, band4) e o friso novo de Atena Nice. As faixas de uma mesma textura saem numa malha só (Faixas):
-// quatro texturas = quatro chamadas de desenho para o Partenon, Propileus e Nice juntos.
+// DORIC, PROCESSION, MEANDER, band4). As faixas de uma mesma textura saem numa malha só (Faixas):
+// três texturas = três chamadas de desenho para o Partenon e os Propileus antigos juntos.
 const MARM = '#efe6d4';
 
 function canvasTex(w, h, desenho) {
@@ -62,17 +62,7 @@ export function texturas() {
     for (let x = 0; x < w; x += 32) { c.beginPath(); c.moveTo(x + 2, 28); c.lineTo(x + 2, 4); c.lineTo(x + 26, 4); c.lineTo(x + 26, 22); c.lineTo(x + 12, 22); c.lineTo(x + 12, 12); c.lineTo(x + 18, 12); c.stroke(); }
     c.fillStyle = '#24468f'; c.fillRect(0, 0, w, 2); c.fillRect(0, h - 2, w, 2);
   });
-  // friso de Atena Nice (hipótese, baseada no templo real): metade esquerda = assembleia dos deuses sentados (fachada leste),
-  // metade direita = combate de gregos (lados e fundo). Não reaproveita a procissão do Partenon.
-  const NICE = canvasTex(2048, 128, (c, w, h) => {
-    c.fillStyle = '#2b4f9a'; c.fillRect(0, 0, w, h);
-    const cl = ['#a8322a', '#3f6b3a', '#c28a3a', '#7a2f5a', '#e8e0d0'];
-    for (let i = 0; i < 6; i++) relief(c, 90 + i * 150, h - 20, 1.25, { robe: true, cloth: cl[i % 5], armB: i === 2 ? 26 : 8, shield: i === 2, spear: i === 4 });   // deuses; Atena (escudo) ao centro
-    relief(c, 960, h - 14, 1.15, { robe: true, cloth: '#e8e0d0', wings: true, armB: 24 });   // a Vitória alada, no fim da assembleia
-    for (let i = 0; i < 5; i++) { const x = 1100 + i * 190; relief(c, x, h - 14, 1.3, { shield: true, spear: i % 2 === 0, step: 12, armB: 18 }); relief(c, x + 70, h - 14, 1.3, { spear: true, step: 8, cloth: cl[(i + 1) % 4], armB: 10 }); }
-    c.fillStyle = '#d9a93c'; c.fillRect(0, 0, w, 4); c.fillRect(0, h - 4, w, 4);
-  });
-  T = { DORIC, PROCESSION, MEANDER, NICE };
+  T = { DORIC, PROCESSION, MEANDER };
   return T;
 }
 

@@ -808,6 +808,81 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Fumaça: **282 de 283**. A única falha é o `favicon.ico` 404 do servidor local, já registrada antes. Expectativas mudadas por causa da prancha: o GLB novo entrou na lista de arquivos autorizados, o pedestal tem 0,8 u (o teste pedia pelo menos 1 u) e a malha de bronze do grupo antigo saiu (fica só a de Zeus).
 - FPS em aparelho físico não medido.
 
+## D-109 e D-110 — Partenon sem botão de visita e caminho até a porta leste (14/12/2026)
+
+Chromium sem janela, 1366 × 768, Three.js r128: `partenon` 30 de 30; `erecteion` 8 de 8; `acropole-teatro` 40 de 40; `fumaca` 283 de 283. Não testado: celular, computador da escola e FPS.
+
+## D-111 — Zeus Libertador e o altar (15/12/2026)
+
+Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificação da estátua de Zeus foi refeita para o modelo novo (malha única com textura e relevo, só perto, mesmo lugar e mesma colisão), e o GLB entrou na lista de arquivos autorizados. Capturas antes e depois em `img/zeus-agora/`, inclusive com a oferenda acesa. Não testado: celular, computador da escola e FPS.
+
+## D-112 — Chão do alto da Acrópole (15/12/2026)
+
+- Antes e depois numa grade de 43.065 pontos (x 0 a 130, z 42 a 124, a cada 0,5 u): altura do chão, inclinação e "pode pisar" iguais em todos. Colisões: 2.512 antes e depois.
+- Suítes, cada uma em página recém-aberta: `partenon` 30 de 30; `erecteion` 8 de 8; `acropole-teatro` 40 de 40; `fumaca` 283 de 283.
+- Uma vista do lado sul: 1.243 → 1.244 chamadas de desenho; 1.302.465 → 1.313.975 triângulos.
+- Imagens: `docs/img/acropole-chao/`.
+- Não testado: celular, computador da escola e FPS.
+
+## D-113 — Muralha norte (15/12/2026)
+
+- `acropole-teatro` 40 de 40; `fumaca` 283 de 283, cada suíte em página recém-aberta.
+- `montanha-norte.glb`: 25.165 triângulos, 1.635 KB. `montanha-leste`, `sul` e `oeste`: SHA-1 iguais antes e depois.
+- Imagens de perto e da Ágora: `docs/img/muralha-norte/`.
+- Não testado: celular, computador da escola e FPS.
+
+## D-114 — Grande Altar (15/12/2026)
+
+- Grade de 43.065 pontos da Acrópole: altura, inclinação e "pode pisar" iguais antes e depois; 2.512 colisões nas duas versões.
+- `acropole-teatro` 40 de 40; `fumaca` 283 de 283.
+- Duas execuções do `fumaca` foram interrompidas pelo limite de tempo do roteiro de teste (o navegador fechado aparece como "Target crashed"); a suíte leva cerca de 4,5 min, então não usar limite menor que 10 min. Na comparação de abertura, 6 vezes sem a mudança e 5 com ela, nenhuma falhou antes do limite.
+- Imagens: `docs/img/grande-altar/`.
+- Não testado: celular, computador da escola e FPS.
+
+## D-115 — Templo de Atena Nice (15/12/2026)
+
+- Altura, inclinação e "pode pisar" em 43.065 pontos da Acrópole: nenhum diferente da versão anterior; 2.512 colisores nas duas.
+- `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283.
+- Custo do templo com ele na tela: 9 a 12 desenhos por quadro e cerca de 50 mil triângulos.
+- Não testado: celular, computador da escola e FPS.
+
+## D-116 — Três bronzes da Acrópole (15/12/2026)
+
+- Altura, inclinação e "pode pisar" em 43.065 pontos da Acrópole: nenhum diferente da versão anterior; 2.512 colisores nas duas.
+- `acropole-teatro`: 40 de 40. `fumaca`: 283 de 283, com `bronzes.glb` na lista de autorizados.
+- Com `bronzes.glb` bloqueado, as figuras simples aparecem sobre as bases.
+- Não testado: celular, computador da escola e FPS.
+
+## D-117 — Casa das arréforas (15/12/2026)
+
+- 43.065 pontos da Acrópole: 291 mudaram, todos dentro da casa e do pátio (x 32,5–43,5; z 57–64). Colisores: 2.512 → 2.532.
+- `acropole-teatro`: 45 de 45, com cinco testes novos (entrar a pé, paredes sólidas, pessoas e cartão, telhado que some, cartão registrado).
+- `fumaca`: 283 de 283 (a conta de cartões passou de 61 para 62 e a de lugares descobertos, de 63 para 64).
+- Custo olhando para a casa: 368 → 404 desenhos por quadro.
+- Não testado: celular, computador da escola e FPS.
+
+## D-118 — Santuário de Zeus Polieu (15/12/2026)
+
+- 43.065 pontos da Acrópole: 446 mudaram, todos no recinto (x 94–108; z 60–73). Colisores: 2.532 → 2.555.
+- `acropole-teatro`: 50 de 50, com cinco testes novos (entrada, sólidos, boi e pessoas, Via Sagrada livre, cartão).
+- `fumaca`: 283 de 283 (cartões: 62 para 63; lugares descobertos: 64 para 65).
+- Custo olhando para o recinto: 275 → 299 desenhos por quadro.
+- Não testado: celular, computador da escola e FPS.
+
+## D-119 — Ártemis Braurônia e cavalo de Troia (15/12/2026)
+
+- 43.065 pontos da Acrópole: 776 mudaram, todos no santuário (x 31,5–49,5; z 86,5–99). Colisores: 2.555 → 2.573. Medido antes de tirar uma coluna do fundo.
+- `acropole-teatro`: 57 de 57, com sete testes novos (entrada, pórtico inteiro a pé, sólidos, volta por fora, cavalo e pessoas, dois cartões).
+- `fumaca`: 283 de 283 (cartões: 63 para 65; lugares descobertos: 65 para 67). Rodado antes de tirar a coluna e de ajustar uma frase do cartão das estelas.
+- Custo olhando para o santuário: 344 → 371 desenhos por quadro; 880 mil → 941 mil triângulos.
+- Não testado: celular, computador da escola e FPS.
+
+## Conferência das branches da padaria e dos modelos novos; lista de arquivos dos testes (15/12/2026)
+
+- `nikos-2-padaria-moinho` (`57021aa`) e `nikos-2-novos-assets-objetos-pessoas-animais` (`70287e6`): tudo o que é do jogo já estava na paridade (D-079, D-081, D-085 a D-087). Só nas branches ficam os GLBs originais, o gerador, o relatório, as fotos e os `.blend1`. Não apagar essas branches.
+- O navegador guarda só 250 arquivos em `performance.getEntriesByType('resource')` e o jogo já carrega 280. `pecas-0ad` acusava falta de `bairros.glb` (27 de 28), e `fumaca` e `residencial` conferiam uma lista cortada. `jogo.html` agora aumenta o limite para 3.000 quando o endereço tem `#teste`; no jogo normal nada muda.
+- Depois do conserto: `pecas-0ad` 28 de 28, `novos-assets` 20 de 20, `residencial` 28 de 28, `fumaca` 283 de 283 (já com a versão final da D-119).
+
 ## URB-02B — Verificação local do 056 (14/12/2026)
 
 - Chrome headless com Three.js r128 e SwiftShader. Seis GLBs dentro do perímetro, sem interseção de envelopes e assentados na cota 0. Mantidos os 3 u reservados à viela e os acessos a ambas as ruas.
@@ -837,3 +912,5 @@ Painel do navegador do app (Chromium, Three.js r128), janela 1366 × 768, branch
 - Três carregamentos seguidos: sempre seis pessoas. Modo padrão e `gente056=02de`: nenhuma. Com a falha forçada de H03_A, voltam o prisma e seu colisor, sem pessoas.
 - Custo das seis: 35 malhas, 25.008 triângulos; de 5 a 26 chamadas a mais por vista. FPS em aparelho físico não medido.
 - Suíte oficial: 283/283 com o 056 ativo e 283/283 no modo padrão.
+
+- Integração à `nikos-2-paridade` (15/12/2026, com o ok do professor), sobre `4795c8c`: suíte oficial 283/283 nos dois modos e bateria do 056 repetida sem falhas.

@@ -1,0 +1,10 @@
+erecteion-cariatide.glb: Cariátide do Erecteion, adaptada do escaneamento de uma estátua original (hoje no Museu Britânico, Londres).
+
+Autor do escaneamento: Scan-the-World. Caryatid from the Erechtheion. https://doi.org/10.5281/zenodo.21376100
+Arquivo usado: 419bcf861527f644bf6178ac47ad8a85.glb (6,7 MB, md5 43ed04093ed1dd8315e61e7751bc9337)
+Licença do original e desta adaptação: Creative Commons Atribuição-NãoComercial-CompartilhaIgual 4.0 (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Alterações: capitel refeito (quebrado atrás no original); antebraços, mãos e tigela de libação completados; malha simplificada,
+com o relevo fino gravado em textura. No jogo, a mesma estátua aparece seis vezes, três delas espelhadas; as originais são parecidas, mas não iguais.
+Roteiro: docs/modelagem/erecteion-cariatide.py. Uso educacional, sem fins comerciais.

@@ -9,6 +9,7 @@ import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '
 import { construirFloraCorredor } from './flora-corredor.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 import { construirViaPanatenaica } from './via-panatenaica.js';
+import { CAMINHOS_PLATO } from './acropole-chao.js';   // os caminhos do alto da Acrópole são desenhados lá (D-112)
 
 const WALL_H = 6.5, WALL_T = 3;
 const RIO_VAO = 4, RIO_ARCO = 1.8;   // passagem do Erídano sob a muralha: largura perpendicular ao rio e altura livre sobre o chão
@@ -138,7 +139,7 @@ function buildRiverAndBridges(scene) {
 /* ---------- ruas ---------- */
 const ROAD_STYLE = { main: { c: 0xe6d6a8, y: 0.14 }, secondary: { c: 0xd8c692, y: 0.11 }, pedestrian: { c: 0xc9b685, y: 0.08 } };
 function buildRoads(scene) {
-  const parts = D.roads.filter(r => r.id !== 'panatenaica').map(r => {
+  const parts = D.roads.filter(r => r.id !== 'panatenaica' && !CAMINHOS_PLATO.includes(r.id)).map(r => {
     const st = ROAD_STYLE[r.type];
     return ribbon(r.points, r.width / 2, st.y, Hg, st.c);
   });
@@ -163,7 +164,7 @@ function buildStructures(scene) {
   const bt = new Batch();
   D.footprints.forEach(f => {
     const L = LOC[f.id], st = STYLE[f.id]; if (!L || !st) return;
-    const cx = L.x, cz = L.z, w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
+    const cx = L.x, cz = L.z + (f.dz || 0), w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
     STRUCT[f.id] = { x: cx, z: cz, w, d };
     if (MONTADAS_FORA.has(f.id)) return;
     if (f.id === 'tholos' || f.shape === 'circle') return;
