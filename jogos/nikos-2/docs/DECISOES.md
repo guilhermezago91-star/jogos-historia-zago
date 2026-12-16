@@ -1107,6 +1107,6 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 ## D-126 — Tochas e lamparinas de rua, teste (16/12/2026, branch `nikos-2-tochas-teste`)
 
 - **Pedido do professor:** trazer as tochas e lamparinas de rua do Nikos 1.0.
-- **O que muda:** com `?tochas=teste`, `js/mundo/tochas.js` põe 113 postes com chama ao longo das ruas, na Ágora e na porta de casa; acendem com o anoitecer do céu (D-125). Sem colisão. Sem o parâmetro, nada muda.
+- **O que muda:** com `?tochas=teste`, `js/mundo/tochas.js` põe 12 tochas fracas presas na parede, só ao lado das portas (casa de Nikos e prédios públicos da Ágora e o Pritaneu); acendem com o anoitecer do céu (D-125). A primeira versão, com 113 postes pelas ruas, o professor pediu para trocar. Sem o parâmetro, nada muda. Casas comuns e portões da muralha ficaram sem: os modelos não dão a posição da porta.
 - **Nota histórica:** Atenas clássica não tinha iluminação pública; as tochas de rua são liberdade do jogo, herdada do 1.0.
 - **Situação:** aguarda o professor ver as imagens. Não enviado. Teste completo, celular e computador da escola não rodados.
