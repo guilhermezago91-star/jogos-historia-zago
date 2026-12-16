@@ -10,7 +10,8 @@ import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
-import { RESID_V2 } from '../config.js';
+import { RESID_V2, MURALHA_NOVA } from '../config.js';
+import * as MURALHA from './muralha.js';
 
 const MADEIRA = 0x9c7a58, TELHA = 0x9a6c5a, ARGILA = 0xb4643c;
 const PECA = 'gregos/classical-pottery-set.glb';
@@ -223,10 +224,13 @@ function construirDipilo(scene) {
   Object.assign(DIPILO, { x: gate.x, z: gate.z, t, n, c: C });
   const W = (d, h) => [gate.x + t[0] * d + n[0] * h, gate.z + t[1] * d + n[1] * h];
   const ang = Math.atan2(t[1], t[0]), B = new Batch();
+  const pedra = MURALHA_NOVA ? MURALHA.conjunto() : null, BP = pedra ? new Batch() : B;   // muros e torres vestem a pedra da muralha (D-122); as portas ficam
   // peça retangular: centro (d, h), comprimento ao longo da muralha (cd) e para dentro (ch)
   const peca = (d, h, cd, ch, alt, cor, tag) => {
     const [x, z] = W(d, h), y0 = groundY(x, z) - 1.2;
-    B.box(x, y0, z, cd, alt + 1.2, ch, -ang, cor);
+    BP.box(x, y0, z, cd, alt + 1.2, ch, -ang, cor);
+    if (pedra && cor === COR_TORRE) pedra.torre(x, y0, z, ang, cd, alt + 1.2);
+    else if (pedra) pedra.muro(x, y0, z, Math.max(cd, ch), alt + 1.2, cd >= ch ? ang : ang + Math.PI / 2, Math.min(cd, ch));
     if (tag) { addOBB(x, z, cd / 2, ch / 2, ang, tag); DIPILO.pecas.push({ d, h, cd, ch, tag }); }
   };
   const L = C.largura_interna / 2, P = C.profundidade, ml = C.muro_lateral, mf = C.muro_fundo, pa = C.passagem, pi = C.pilar, ti = C.torre_interna;
@@ -244,8 +248,9 @@ function construirDipilo(scene) {
   }
   peca(0, hFundo, pi, mf, ALTURA_MURO, COR_MURO, 'dipilo-pilar');                                                     // pilar entre as passagens
   // verga sobre as duas passagens (só visual: fica acima da cabeça)
-  { const [x, z] = W(0, hFundo); B.box(x, groundY(x, z) + 4.3, z, 2 * borda, ALTURA_MURO - 4.3, mf, -ang, COR_MURO); }
+  { const [x, z] = W(0, hFundo); BP.box(x, groundY(x, z) + 4.3, z, 2 * borda, ALTURA_MURO - 4.3, mf, -ang, COR_MURO); if (pedra) pedra.muro(x, groundY(x, z) + 4.3, z, 2 * borda, ALTURA_MURO - 4.3, ang, mf); }
   const m = B.mesh(); scene.add(m); OCLUSORES.push(m);
+  if (pedra) { const r = BP.mesh(); scene.add(r); OCLUSORES.push(r); pedra.vestir(scene, r, 'dipilo-0ad'); }
   construirProteichisma(scene, gate, t, n);
 }
 
@@ -255,10 +260,13 @@ export const PROTEICHISMA = { x: 0, z: 0, hx: 0, hz: 0, ang: 0, alt: 0 };
 function construirProteichisma(scene, gate, t, n) {
   const O = gate.outworks && gate.outworks.proteichisma; if (!O) return;
   const out = [-n[0], -n[1]], dc = (O.d_de + O.d_ate) / 2, len = O.d_ate - O.d_de, ang = Math.atan2(t[1], t[0]);
+  let reservaDepois = null;
   const x = gate.x + t[0] * dc + out[0] * O.distancia, z = gate.z + t[1] * dc + out[1] * O.distancia, B = new Batch(), y0 = groundY(x, z) - 1.2;
   B.box(x, y0, z, len, O.altura + 1.2, O.espessura, -ang, COR_MURO);
-  B.box(x, y0 + O.altura + 1.2, z, len + .3, .22, O.espessura + .3, -ang, COR_TORRE);   // capa de pedra por cima
+  if (MURALHA_NOVA) { const pedra = MURALHA.conjunto(), n6 = Math.ceil(len / 5); for (let k = 0; k < n6; k++) { const u = (k + .5) * len / n6 - len / 2; pedra.muro(x + t[0] * u, y0, z + t[1] * u, len / n6, O.altura + 1.2, ang, O.espessura); } reservaDepois = pedra; }
+  else B.box(x, y0 + O.altura + 1.2, z, len + .3, .22, O.espessura + .3, -ang, COR_TORRE);   // capa de pedra por cima
   addOBB(x, z, len / 2, O.espessura / 2, ang, 'proteichisma');
   Object.assign(PROTEICHISMA, { x, z, hx: len / 2, hz: O.espessura / 2, ang, alt: O.altura });
   const m = B.mesh(); scene.add(m); OCLUSORES.push(m);
+  if (reservaDepois) reservaDepois.vestir(scene, m, 'proteichisma-0ad');
 }

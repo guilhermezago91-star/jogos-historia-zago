@@ -1,7 +1,8 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, OLIVAL_NOVO } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
+import * as MURALHA from './muralha.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
@@ -189,7 +190,7 @@ function buildStructures(scene) {
 }
 /* ---------- muralha com vãos ---------- */
 function buildWallAndGates(scene) {
-  const bt = new Batch(), W = D.wall, gates = D.gates;
+  const bt = new Batch(), btNova = new Batch(), W = D.wall, gates = D.gates, pedra = MURALHA_NOVA ? MURALHA.conjunto() : null, btPedra = pedra ? btNova : bt;
   for (let i = 0; i < W.length - 1; i++) {
     const a = W[i], b = W[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, ang = Math.atan2(uz, ux), cuts = [];
     gates.forEach(g => {
@@ -206,7 +207,8 @@ function buildWallAndGates(scene) {
       const vao = RIO_VAO / Math.max(.35, Math.abs(den) / Math.hypot(dx, dz));   // cruzamento oblíquo: vão mais largo ao longo da muralha
       cuts.push([t - vao / 2, t + vao / 2]);
       const cx = a[0] + ux * t, cz = a[1] + uz * t, lo = Hg(cx, cz) - 1.2, hi = Math.max(Hg(cx - ux * vao / 2, cz - uz * vao / 2), Hg(cx + ux * vao / 2, cz + uz * vao / 2), Hg(cx, cz));
-      bt.box(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.35, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, WALL_T, -ang, 0xd0c19c);   // verga sobre a água
+      btPedra.box(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.35, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, WALL_T, -ang, 0xd0c19c);   // verga sobre a água
+      if (pedra) pedra.muro(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.2, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, ang, WALL_T);
       bt.box(cx, lo, cz, vao + 0.35, 1.2 - 0.5, WALL_T, -ang, 0xb8a984);                                               // soleira sob a água
       addOBB(cx, cz, (vao + 0.35) / 2, WALL_T / 2, ang, 'wall');
     }
@@ -220,7 +222,8 @@ function buildWallAndGates(scene) {
       for (let k = 0; k < n; k++) {
         const mid = sg[0] + k * st + st / 2, cx = a[0] + ux * mid, cz = a[1] + uz * mid;
         const h0 = Hg(cx - ux * st / 2, cz - uz * st / 2), h1 = Hg(cx + ux * st / 2, cz + uz * st / 2), lo = Math.min(h0, h1, Hg(cx, cz)) - 1.2, hi = Math.max(h0, h1, Hg(cx, cz));
-        bt.box(cx, lo, cz, st + 0.35, (hi - lo) + WALL_H, WALL_T, -ang, 0xd0c19c);
+        if (pedra) pedra.muro(cx, lo, cz, st, (hi - lo) + WALL_H, ang, WALL_T);
+        btPedra.box(cx, lo, cz, st + 0.35, (hi - lo) + WALL_H, WALL_T, -ang, 0xd0c19c);
         addOBB(cx, cz, (st + 0.35) / 2, WALL_T / 2, ang, 'wall');
       }
     });
@@ -234,7 +237,8 @@ function buildWallAndGates(scene) {
     const ang = Math.atan2(dir[1], dir[0]), gy = Hg(g.x, g.z), off = g.width / 2 + 2.2;
     [-1, 1].forEach(sd => {
       const tx = g.x + dir[0] * off * sd, tz = g.z + dir[1] * off * sd;
-      bt.box(tx, Hg(tx, tz) - 1.2, tz, 4.6, 12.2, 4.6, -ang, 0xbfae84);
+      btPedra.box(tx, Hg(tx, tz) - 1.2, tz, 4.6, 12.2, 4.6, -ang, 0xbfae84);
+      if (pedra && g.id === 'dipylon') pedra.torre(tx, Hg(tx, tz) - 1.2, tz, ang, 4.6, 14);   // nos outros portões, o arco e as torres dele cobrem esta
       addOBB(tx, tz, 2.3, 2.3, ang, 'tower');
     });
     if (g.id === 'long_walls') { // saída sudoeste apenas indicativa: barreira
@@ -244,6 +248,10 @@ function buildWallAndGates(scene) {
     }
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
+  if (pedra) {
+    MURALHA.planejar(pedra, btNova);
+    pedra.vestir(scene, add(scene, tileMesh(btNova.mesh(), 80), true), 'muralha-0ad');
+  }
 }
 
 /* ---------- quarteirões (envelopes) ---------- */

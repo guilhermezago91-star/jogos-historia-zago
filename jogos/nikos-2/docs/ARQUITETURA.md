@@ -18,6 +18,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/colisao.js` | colisores em grade, `canStand` (também bloqueia o fosso do Dípilo, `emFosso`), `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas (`ribbon`, `ribbonMesh`; `ribbonSecao` com seção de vários vértices, D-078) | — |
 | `js/mundo/cidade.js` | terreno, rio/pontes, ruas, estruturas, muralha, quarteirões, árvores (igual ao map-lab) | planta, colisao, geometria |
+| `js/mundo/muralha.js` | muralha da cidade em pedra, com ameias, torres e arcos (peças do 0 A.D., D-122); `?muralha=antiga` volta aos volumes simples | planta, colisao, assets, util |
 | `js/mundo/casa-nikos.js` | Casa de Nikos no lote `house`, móveis, GLBs, avô, objetos da missão (`CASA`) |
 | `js/mundo/casa-nikos-exterior.js` | exterior da Casa de Nikos (D-089): embasamento, reboco, janelas, porta e telhado que some com Nikos em casa (`EXTERIOR`, `atualizarCoberturaCasa`); só desenho, sem colisão | motor/assets |
 | `js/mundo/familia.js` | família e trabalhadoras da casa (mãe, avó, filha, crianças, menino, moleira, cozinheira), teares, mó, roca | colisao, geometria, figura, npcs | planta, cidade, colisao, assets, figura |

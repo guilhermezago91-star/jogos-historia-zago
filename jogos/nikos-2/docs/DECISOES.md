@@ -1080,3 +1080,14 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Fora, por serem posteriores a 415 a.C.:** monumento de Filopapo, fortaleza de Demétrio e diateíchisma. Casas na rocha e estrada de Koile ficam para etapas futuras.
 - **Planta C:** o JSON (v1.8) não mudou. A entrada `musas` continua com altura 13 e serve de base; o ajuste local fica no código.
 - **Limites conhecidos:** a muralha segue lisa, como no resto da cidade. No mirante ela é mais alta que Nikos; o campo aparece pela câmera de trás.
+
+## D-122 — Muralha da cidade com as peças do 0 A.D. (16/12/2026, branch `nikos-2-muralhas`)
+
+**Pedido do professor:** trazer as muralhas do Nikos 1.0. Aprovou o trecho de teste do Portão Norte (antes e depois) e pediu a muralha inteira.
+
+- **O que muda:** a volta inteira da muralha veste o modelo `../nikos/modelos/0ad/muralha.glb` (muro com ameias, torres, arco de portão). Arco nos portões Norte, Leste, Porta Sagrada e na saída para o Pireu. O Dípilo continua portão de pátio (D-033), com muros e torres de pedra e as portas de antes; o muro de proteção (D-050) também. A verga sobre o Erídano (D-037) é de pedra.
+- **Código:** `js/mundo/muralha.js`, chamado por `cidade.js` e `ceramico.js`. `?muralha=antiga` volta aos volumes simples; se o GLB falhar, eles também ficam.
+- **Colisão:** traçado e colisores do muro sem mudança. Entram colisores nas torres novas, que avançam para fora da cidade.
+- **Conferido no navegador:** sem furos ao longo do muro (amostra de 0,5 u), portões Norte, Leste e Sagrado atravessáveis, saída do Pireu continua fechada, as duas passagens do Dípilo e o corredor do muro de proteção livres, sem erro no console.
+- **Teste completo antes de subir:** `tests/fumaca.js` 283 de 283 (1440 × 900, página recém-aberta). Envio autorizado pelo professor em 16/12/2026.
+- **Não feito:** FPS no computador da escola, celular. As Muralhas Longas até o Pireu não entram nesta decisão.
