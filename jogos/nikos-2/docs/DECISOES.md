@@ -889,4 +889,4 @@ O professor aprovou visualmente as fachadas da URB-02C no commit `aaa8880` e aut
 
 ## URB-02FG — Vida cotidiana no 056 (15/12/2026)
 
-O professor informou a conclusão da URB-02DE e pediu para prosseguir com a população. Quatro pessoas ficam paradas em atividade e duas caminham: a mulher com hídria pela viela e o freguês pela rua leste, com parada no balcão. Quem caminha contorna Nikos pelo lado com espaço, aceita uma esquina ocupada como alcançada e desiste da loja se Nikos ocupar a entrada por 3 s. Não há agenda, missão nem modelo novo. A quantidade é experimental. A avaliação visual do professor está pendente.
+O professor informou a conclusão da URB-02DE e pediu para prosseguir com a população. Quatro pessoas ficam paradas em atividade e duas caminham: a mulher com hídria pela viela e o freguês pela rua leste, com parada no balcão. Quem caminha contorna Nikos pelo lado com espaço, aceita uma esquina ocupada como alcançada e desiste da loja se Nikos ocupar a entrada por 3 s. Não há agenda, missão nem modelo novo. A quantidade é experimental. Visual aprovado pelo professor em 15/12/2026 (commit `3a7d1bc`).
