@@ -1,4 +1,4 @@
-// Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Teste, só com ?tochas=teste.
+// Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Ligadas por padrão; ?tochas=antigo desliga.
 // Só nas portas e fracas (segundo pedido dele): presas na parede, ao lado da porta da casa de Nikos e das portas dos prédios públicos da Ágora.
 // São montadas na primeira vez que anoitece; quem manda nelas é a hora do céu (ceu.js). Sem luzes de verdade, para não pesar.
 import { Hg } from './planta.js';
@@ -6,7 +6,7 @@ import { OCLUSORES } from './colisao.js';
 import { pontoCasa } from './casa-nikos.js';
 import { AGORA } from './agora.js';
 
-const LIGADO = new URLSearchParams(location.search).get('tochas') === 'teste';
+const LIGADO = new URLSearchParams(location.search).get('tochas') !== 'antigo';
 let g = null, chama, brilho, poca;
 
 // Cada porta vira [ponto de fora, direção para dentro, afastamentos laterais]. A parede se acha com um raio.

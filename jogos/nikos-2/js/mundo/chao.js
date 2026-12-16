@@ -1,4 +1,4 @@
-// Chão da cidade e dos arredores (pedido do professor, 16/12/2026). Teste, só com ?chao=teste.
+// Chão da cidade e dos arredores (pedido do professor, 16/12/2026). Ligado por padrão; ?chao=antigo volta ao chão anterior.
 // Só aparência: Hg, inclinação e colisão não mudam. O terreno continua sendo a mesma malha; muda o material.
 //   - cor de base por vértice (corChao, usada por cidade.js; a Via Panatenaica se funde a ela nos ombros);
 //   - um mapa desenhado uma vez a partir da Planta C diz onde é cidade (vermelho), rua (verde) e pé de parede (azul);
@@ -10,7 +10,7 @@ import { D, LOC, FP, Hg, riverDist, slopeAt, pnyxMasc, fossoProf } from './plant
 import { canStand, groundY } from './colisao.js';
 import { CAMINHOS_PLATO } from './acropole-chao.js';
 
-export const CHAO_NOVO = new URLSearchParams(location.search).get('chao') === 'teste';
+export const CHAO_NOVO = new URLSearchParams(location.search).get('chao') !== 'antigo';
 
 const mistura = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 function ruido(x, z, esc) {

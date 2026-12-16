@@ -1104,16 +1104,16 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **O que muda:** com `?ceu=teste`, `js/mundo/ceu.js` põe céu em degradê, sol, nuvens, lua e estrelas, e muda a cor da luz e da neblina. A etapa da missão define a hora (amanhecer em casa, dia na Acrópole, entardecer na volta ao avô, noite no passeio livre); um botão troca à mão. Sem o parâmetro, nada muda.
 - **Situação:** o professor viu as imagens e autorizou o envio em 16/12/2026; ligado por padrão (`?ceu=antigo` desliga). `tests/fumaca.js` 283 de 283 (1440 × 900). Sem lamparinas de rua ainda. Celular e computador da escola não testados.
 
-## D-126 — Tochas e lamparinas de rua, teste (16/12/2026, branch `nikos-2-tochas-teste`)
+## D-126 — Tochas nas portas (16/12/2026)
 
 - **Pedido do professor:** trazer as tochas e lamparinas de rua do Nikos 1.0.
-- **O que muda:** com `?tochas=teste`, `js/mundo/tochas.js` põe 12 tochas fracas presas na parede, só ao lado das portas (casa de Nikos e prédios públicos da Ágora e o Pritaneu); acendem com o anoitecer do céu (D-125). A primeira versão, com 113 postes pelas ruas, o professor pediu para trocar. Sem o parâmetro, nada muda. Casas comuns e portões da muralha ficaram sem: os modelos não dão a posição da porta.
+- **O que muda:** `js/mundo/tochas.js` põe 12 tochas fracas presas na parede, só ao lado das portas (casa de Nikos e prédios públicos da Ágora e o Pritaneu); acendem com o anoitecer do céu (D-125). A primeira versão, com 113 postes pelas ruas, o professor pediu para trocar. `?tochas=antigo` desliga. Casas comuns e portões da muralha ficaram sem: os modelos não dão a posição da porta.
 - **Nota histórica:** Atenas clássica não tinha iluminação pública; as tochas de rua são liberdade do jogo, herdada do 1.0.
-- **Situação:** aguarda o professor ver as imagens. Não enviado. Teste completo, celular e computador da escola não rodados.
+- **Situação:** o professor viu as imagens e autorizou testar e subir (16/12/2026); ligadas por padrão. Falta ver no celular e no computador da escola.
 
-## D-127 — Chão da cidade e dos arredores, em teste (16/12/2026)
+## D-127 — Chão da cidade e dos arredores (16/12/2026)
 
 - **Pedido do professor:** fazer o chão, pensando bem para ficar bom.
-- **O que muda:** só com `?chao=teste`. `js/mundo/chao.js` troca a aparência do terreno: terra batida na cidade, ruas de cascalho desenhadas no próprio chão (saem as fitas lisas), praça da Ágora de cascalho claro (em 415 a.C. não era calçada de laje), capim seco fora da muralha, calcário nas encostas, margem verde no rio, sombra no pé das paredes, tufos e pedras soltas. Texturas feitas na hora, nenhum arquivo novo.
-- **O que não muda:** relevo, altura em que se pisa e colisão. Sem o parâmetro, o jogo fica igual.
-- **Falta:** aprovação do professor, teste completo antes de subir, ver o desempenho no computador da escola e no celular.
+- **O que muda:** `js/mundo/chao.js` troca a aparência do terreno: terra batida na cidade, ruas de cascalho desenhadas no próprio chão (saem as fitas lisas), praça da Ágora de cascalho claro (em 415 a.C. não era calçada de laje), capim seco fora da muralha, calcário nas encostas, margem verde no rio, sombra no pé das paredes, tufos e pedras soltas. Texturas feitas na hora, nenhum arquivo novo.
+- **O que não muda:** relevo, altura em que se pisa e colisão. `?chao=antigo` volta ao chão anterior.
+- **Situação:** o professor viu o antes e depois e autorizou testar e subir (16/12/2026); ligado por padrão. Falta ver o desempenho no computador da escola e no celular.

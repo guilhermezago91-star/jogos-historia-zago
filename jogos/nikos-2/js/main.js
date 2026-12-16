@@ -228,7 +228,7 @@ async function iniciar() {
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
-  vestirChao(scene);   // terra, cascalho, capim e pedra, em teste (?chao=teste)
+  vestirChao(scene);   // terra, cascalho, capim e pedra (?chao=antigo desliga)
   definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));
   ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
