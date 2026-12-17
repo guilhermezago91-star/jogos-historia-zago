@@ -449,3 +449,7 @@ Estas decisões já estavam em `DECISOES.md` e no jogo, mas não tinham entrada 
 ## D-129 — Areópago, etapa 1: relevo (16/12/2026, branch `nikos-2-areopago-relevo`)
 
 - O cone liso virou uma colina de calcário com patamar, rochas na beirada, trilha com degraus, oliveiras e mato. Sem bancos, altar, pedras, pessoas ou falas. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/areopago/`. Fora da elipse da colina, o chão não mudou. Aguarda aprovação do professor.
+
+## D-130 — Areópago, etapa 2: o tribunal sem falas (17/12/2026, branch `nikos-2-areopago-relevo`)
+
+- No alto da colina há bancos, duas pedras, o altar de Atena Areia com fogo, nove conselheiros, o acusador e o acusado. Ao pé, o lugar das Veneráveis. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/areopago/`. Aguarda aprovação do professor.

@@ -1008,3 +1008,10 @@ Estas decisões não tinham seção neste arquivo. O que se sabe de cada teste e
 - Erros do jogo no console: nenhum. Os pedidos interrompidos (`net::ERR_ABORTED`) durante o teste geral não são arquivos faltando.
 - Chão fora da elipse: 1.197.396 pontos comparados com a versão anterior, 0 diferentes.
 - Feito no Edge sem janela, a 1440 × 900. **Não testado:** celular, computador da escola e fluidez (FPS) real.
+
+## D-130 — Areópago, etapa 2 (17/12/2026)
+
+- `tests/areopago.js`: 12 de 12 (as 8 da etapa 1, com a caminhada entrando e saindo do tribunal, mais conjunto completo, dentro do patamar, barrando Nikos, e pessoas desenhadas só de perto). Console sem erros.
+- Teclado de verdade: sobe, dá a volta no tribunal, entra e desce, em 3ª e em 1ª pessoa.
+- Custo na vista do tribunal: as pessoas somam 77 chamadas de desenho em 2.575 (o resto é a cidade e a Ágora ao fundo).
+- **Não rodado nesta etapa:** teste geral (`fumaca.js`); fica para antes de subir. **Não testado:** celular, computador da escola e fluidez real.

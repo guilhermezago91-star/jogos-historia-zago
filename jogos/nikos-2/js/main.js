@@ -68,6 +68,7 @@ import { construirVidaAcropole, atualizarVidaAcropole } from './mundo/acropole-v
 import { atualizarBrauronion } from './mundo/brauronion.js';
 import { construirMusas } from './mundo/musas.js';
 import { construirAreopago } from './mundo/areopago.js';
+import { atualizarTribunal } from './mundo/areopago-tribunal.js';
 import { construirAsclepio, atualizarAsclepio } from './mundo/asclepio.js';
 import { ligarAsclepio } from './missao/asclepio-atividades.js';
 import { construirZeusPolieu } from './mundo/zeus-polieu.js';
@@ -107,7 +108,7 @@ function atualizar(dt, t) {
   atualizarConversasAgora();
   atualizarPassantes(dt);
   atualizarMultidao(dt);
-  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion(); atualizarAsclepio(t);
+  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion(); atualizarAsclepio(t); atualizarTribunal(t);
   atualizarExtrasAgora(dt, t);
   atualizarCeramicoPovo(dt);
   atualizarCeramicoGente(dt);
@@ -252,7 +253,7 @@ async function iniciar() {
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
-  construirAreopago(scene);   // Areópago, etapa 1: rocha, trilha e patamar vazio (D-129)
+  construirAreopago(scene);   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-130)
   construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
   await faseCarga(.86, 'Preparando o santuário de Asclépio…');
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)

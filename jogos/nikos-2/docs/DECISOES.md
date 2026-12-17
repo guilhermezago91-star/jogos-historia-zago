@@ -1259,3 +1259,13 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 - **Faixa preta no topo do muro (Portas Triásias, ruas do Cerâmico):** a textura do muro do 0 A.D. (`muralha.glb`) tem uma faixa de 8 linhas transparente com RGB preto no meio da pedra, e o topo do muro cai nela. `js/mundo/muralha.js` ganhou `repararTextura`: cada trecho transparente da imagem é preenchido com a mistura da pedra de cima e da de baixo, uma vez. O arquivo `.glb` em `jogos/nikos/` não foi alterado.
 - **Medido:** pixels pretos na faixa da vista das Portas Triásias, 1366 × 768: 13.317 antes, 2 depois. A vista do vendedor de vasos não tem mais a ânfora e a prensa pretas.
 - **Não verificado:** o interior do Partenon (ouro) não foi aberto; celular e computador da escola. Os outros itens da varredura (Odeão de Péricles, cachorro preto, câmera dos Propileus, peso da Acrópole) seguem sem correção.
+
+## D-145 — Areópago, etapa 2: bancos, pedras, altar, santuário e pessoas (17/12/2026, branch `nikos-2-areopago-relevo`)
+
+- **Pedido do professor:** relevo da D-129 aprovado em 17/12/2026 ("Aprovo, siga"). Etapa 2 conforme o estudo. Julgamento, conversas e cartão são da etapa 3. **Aguarda aprovação; nada enviado.**
+- **O que entrou:** `js/mundo/areopago-tribunal.js`: três bancos baixos em U aberto para o sul, duas pedras brutas, altar de Atena Areia com coruja riscada, bacia de bronze e fogo; nove conselheiros sentados, acusador (manto vermelho, braço estendido) e acusado, de pé ao lado das pedras. Ninguém fala ainda.
+- **Semnai Theai (as Veneráveis):** só o lugar, ao pé da encosta nordeste, com uma oliveira, mato e o nome "Santuário das Veneráveis (lugar incerto)", visível só de perto. Sem construção.
+- **Diferenças em relação à prancha:** conjunto 0,8 u mais a oeste, para dar passagem a quem chega pela trilha do nordeste; altar dentro do patamar (a planta o põe fora e o esquema, dentro); nove conselheiros em vez de três, para representar um conselho maior; bancos sem encosto, como no detalhe da prancha (a vista em perspectiva mostra encosto).
+- **Hipótese:** bancos, medidas, posições, coruja no altar e número de conselheiros. Pausânias (1.28.5-6), uns seis séculos depois, cita as pedras, o altar e o santuário, e diz que as partes ficavam sobre as pedras; o jogo segue a prancha.
+- **Sem arquivo novo:** tudo feito no próprio jogo ou com plantas do 0 A.D. já usadas.
+- **Visto de passagem, não mexido:** cabelo e barba de todas as pessoas do jogo ficam de 3 a 8 cm fora do lugar depois da troca de corpo (`animado.js`). Aqui só as 11 figuras do Areópago foram acertadas.

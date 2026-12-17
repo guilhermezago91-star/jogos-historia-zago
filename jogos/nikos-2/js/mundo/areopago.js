@@ -1,7 +1,7 @@
 // Areópago (D-129, etapa 1: só o relevo): desenho do que areopago-relevo.js calcula. Uma malha fina cobre a colina e a trilha (o terreno da
 // cidade, de 2 em 2 u, desce por baixo dela); por cima, rochas, degraus naturais, oliveiras e mato. Nikos pisa em Hg, a altura desta malha.
 // Rochas: forma de gray_rock1 e highland2; plantas: as mesmas das outras colinas. Tudo do 0 A.D. (Wildfire Games, CC BY-SA 3.0).
-// Tribunal, bancos, altar e pessoas ficam para as próximas etapas.
+// Bancos, pedras, altar e pessoas (etapa 2) ficam em areopago-tribunal.js.
 import { D, Hg, slopeAt } from './planta.js';
 import { C, TRILHA, TOPO, MEIA, noPe, doPatamar, daRua, ladoRua, naTrilha, blocos, quebra } from './areopago-relevo.js';
 import { ruido } from './musas-relevo.js';
@@ -11,6 +11,7 @@ import { texturaLajedo } from './acropole-chao.js';
 import { addCirc } from './colisao.js';
 import { carregarGLBLocal } from '../motor/assets.js';
 import { plantar } from './flora-corredor.js';
+import { construirTribunal } from './areopago-tribunal.js';
 
 export const AREOPAGO = { ok: false, rochas: 0, plantas: {} };
 const PASSO = .42, FOLGA = 1;
@@ -144,4 +145,5 @@ export function construirAreopago(scene) {
   const lajedo = { value: texturaLajedo() }, L = lugares();
   AREOPAGO.triangulos = malha(scene, lajedo); AREOPAGO.degraus = degraus(scene, lajedo); AREOPAGO.rochas = L.length;
   AREOPAGO.pronto = Promise.all([rochas(scene, lajedo, L), ...verde(scene, L)]); AREOPAGO.ok = true;
+  construirTribunal(scene, material(lajedo, true));
 }
