@@ -1128,6 +1128,18 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Quarteirão 067:** a casa `H03_A_Intermediaria` encurta 0,2 u no fundo (`kz` em `pilotos.json`, aplicado ao modelo, às colisões e aos pisos) e deixa de entrar nas duas vizinhas.
 - **Situação:** testado em Edge no notebook, antes e depois; `tests/residencial.js` 28 de 28 e `tests/residencial-interiores.js` 52 de 52. `tests/fumaca.js` 283 de 283 (o teste de Zeus passou a achar o fogo pelo nome). O professor viu o antes e depois e autorizou o envio em 16/12/2026. Falta ver no celular e no computador da escola.
 
+## D-129 — Areópago, etapa 1: só o relevo (16/12/2026, branch `nikos-2-areopago-relevo`)
+
+- **Pedido do professor:** trocar o cone liso por uma colina de calcário, com patamar, rochas na borda, trilha e plantas. Caminho escolhido no estudo: B (Nikos assiste a um julgamento de homicídio). O julgamento, os bancos, o altar, as pedras e as pessoas **não** entram nesta etapa. **Aguarda aprovação dele; nada enviado.**
+- **Relevo:** `js/mundo/areopago-relevo.js`, usado por `Hg` em `planta.js`. Patamar plano de 12 × 8 em y = 8,3, centrado em (-25; 62); blocos de calcário com fendas; rochas na beirada sudoeste, com a mais alta em y = 10. Fora da elipse da Planta C o chão é exatamente o de antes (1,2 milhão de pontos comparados, nenhuma diferença).
+- **Trilha:** segue o traçado `areopago` da Planta C, com a quina arredondada, 2 u de largura. Sai da Via Panatenaica, passa pela baixada que já existia entre as duas colinas e sobe até o patamar. Inclinação na subida: 0,56; na descida da sela, 0,68 (já era assim). Limite do jogo: 0,78.
+- **Desenho:** `js/mundo/areopago.js`: malha fina, 11 degraus naturais (só desenho: Nikos anda na rampa), 62 rochas, 8 oliveiras, 46 arbustos e 120 tufos. Plantas do 0 A.D. que o jogo já usava.
+- **Arquivo novo:** `modelos/0ad/geology-rocks.glb` (5,6 KB, 117 triângulos), a forma de `gray_rock1` e `highland2` do 0 A.D., CC BY-SA 3.0, sem textura. `gray1` foi examinada e ficou de fora por ser simples demais. Roteiro: `docs/modelagem/rochas-0ad.py`.
+- **Planta C:** o JSON (v1.8) não mudou.
+- **Muda para o jogador:** a encosta quebrada é mais íngreme, então sobe-se pela trilha. A parte da colina por onde dá para andar cai de cerca de 91% para cerca de 58%.
+- **Documentado:** colina de calcário nu, separada da Acrópole por uma sela. **Hipotético:** patamar, forma das rochas, degraus e posição das plantas. A escada antiga conhecida fica a sudeste; a trilha do jogo vem do nordeste, como na Planta C.
+- **Imagens:** `docs/img/areopago/`.
+
 ## D-130 — Nikos com rosto, corpo e roupa novos (17/12/2026, branch `nikos-2-nikos-novo`)
 
 - **Pedido do professor:** os personagens estavam feios, "parecem bonecos". Ele viu o rosto em peça de teste ("ficou melhor"), depois o corpo, e autorizou pôr no jogo e enviar ao GitHub.

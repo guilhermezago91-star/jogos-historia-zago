@@ -2,6 +2,7 @@
 // Coordenadas: x leste, z sul, y altura. Lógica idêntica ao map-lab.html.
 import { smooth, segNearest, pointInPoly } from '../util.js';
 import { musasAlt } from './musas-relevo.js';
+import { areopagoAlt, montarAreopago } from './areopago-relevo.js';
 
 export let D = null;          // dados da planta
 export const LOC = {};        // locations por id
@@ -22,6 +23,7 @@ export async function carregarPlanta(url) {
   LIC = D.terrain_hills.find(h => h.id === 'licabeto');
   montarFosso();
   montarPnyx();
+  montarAreopago(D, Hg);
   return D;
 }
 
@@ -135,6 +137,7 @@ export function Hg(x, z) {
   h = musasAlt(x, z, h);   // Colina das Musas (D-121)
   const r = rampNearest(x, z);
   if (r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
+  h = areopagoAlt(x, z, h);   // Areópago (D-129): depois da rampa, porque a trilha chega pela sela com a Acrópole
   if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }
   return h;
 }

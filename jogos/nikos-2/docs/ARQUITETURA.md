@@ -46,6 +46,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/acropole-chao.js` | Chão do alto da Acrópole (D-112): rocha e caminhos de terra batida; só aparência | planta, partenon-aberto (pontos do caminho), util, config |
 | `js/mundo/grande-altar.js` | Grande Altar de Atena (D-114): blocos, cinzas e guirlanda | agora-obra, util |
 | `js/mundo/zeus-polieu.js` | Santuário de Zeus Polieu (D-118): muro, altar, casa de culto, cercado, boi e pessoas | agora-obra, colisao, flora-corredor, vivos-novos, npcs |
+| `js/mundo/areopago-relevo.js` · `js/mundo/areopago.js` | Areópago (D-129): números do relevo, do patamar e da trilha (usados por `Hg`) · malha de rocha e trilha, degraus, rochas e plantas | util, musas-relevo · planta, cidade, acropole-chao, colisao, flora-corredor |
 | `js/mundo/musas-relevo.js` · `js/mundo/musas.js` | Colina das Musas (D-121): números do relevo e da trilha (usados por `Hg`) · malha de rocha e trilha, pedras e plantas | util · planta, cidade, acropole-chao, colisao, flora-corredor |
 | `js/mundo/asclepio.js` · `js/missao/asclepio-atividades.js` | Santuário de Asclépio (D-120): muro em obra, templo, altar, fonte, abrigo, ex-votos e onze pessoas; cartão e três falas | agora-obra, fogo, erecteion, novos-assets, colisao, figura, npcs |
 | `js/mundo/brauronion.js` | Santuário de Ártemis Braurônia (D-119): pórtico em U, oferendas, cavalo de Troia de bronze e pessoas | agora-obra, colisao, figura |

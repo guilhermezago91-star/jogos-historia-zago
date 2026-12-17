@@ -12,3 +12,5 @@ ovelha, porco, burro e cão.
 
 Acrescentados em D-079 (07/12/2026): mesa (props-table-rect), poço (props-well), enxada (props-hoe),
 picareta (props-pick), oliveira (flora-trees-olive) e alfarrobeira (flora-trees-carob).
+
+Acrescentado em D-129 (16/12/2026): rochas (geology-rocks: geology/gray_rock1 e geology/highland2), só a forma, sem a textura.

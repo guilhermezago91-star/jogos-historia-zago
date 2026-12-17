@@ -999,3 +999,12 @@ Estas decisões não tinham seção neste arquivo. O que se sabe de cada teste e
 - **D-136** — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026)
 - **D-137** — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026)
 - **D-138** — Chão mais rápido (19/12/2026)
+
+## D-129 — Areópago, etapa 1: relevo (16 e 17/12/2026)
+
+- `tests/areopago.js`: 8 de 8 (patamar plano e livre, rocha em 10 a sudoeste, inclinação da trilha até 0,68, largura livre, subida e descida nas duas câmeras).
+- Teclado de verdade (setas e V): sobe e desce em 3ª e em 1ª pessoa, sem parar.
+- `tests/fumaca.js`: 283 de 283, com `geology-rocks.glb` na lista de arquivos permitidos. `tests/acropole-teatro.js`: 65 de 65.
+- Erros do jogo no console: nenhum. Os pedidos interrompidos (`net::ERR_ABORTED`) durante o teste geral não são arquivos faltando.
+- Chão fora da elipse: 1.197.396 pontos comparados com a versão anterior, 0 diferentes.
+- Feito no Edge sem janela, a 1440 × 900. **Não testado:** celular, computador da escola e fluidez (FPS) real.

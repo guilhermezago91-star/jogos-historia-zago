@@ -445,3 +445,7 @@ Estas decisões já estavam em `DECISOES.md` e no jogo, mas não tinham entrada 
 - **D-136** — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026)
 - **D-137** — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026)
 - **D-138** — Chão mais rápido (19/12/2026)
+
+## D-129 — Areópago, etapa 1: relevo (16/12/2026, branch `nikos-2-areopago-relevo`)
+
+- O cone liso virou uma colina de calcário com patamar, rochas na beirada, trilha com degraus, oliveiras e mato. Sem bancos, altar, pedras, pessoas ou falas. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/areopago/`. Fora da elipse da colina, o chão não mudou. Aguarda aprovação do professor.
