@@ -14,6 +14,7 @@ import { figuraNikos, virarPara } from '../jogador/nikos.js';
 import { prender, soltar } from './missao.js';
 import { quebrarHermas } from '../mundo/hermas.js';
 import { ARMEIRO } from '../mundo/agora-extras.js';
+import { criarFogo } from '../mundo/fogo.js';
 import { CARTOES_TXT } from './agora-textos.js';
 import { MISTERIO } from './agora-misterio-textos.js';
 import { $ } from '../util.js';
@@ -96,10 +97,11 @@ function julgamento() {
 /* ---------- oferenda a Zeus: bolo de mel e incenso; fogo, fumaça e bolo de Nikos no altar. Só depois da assembleia (na Pnyx) ---------- */
 function zeus(scene) {
   const a = AGORA.predios.zeus_altar, topo = groundY(a.x, a.z) + 1.3;
-  const chama = new THREE.Mesh(new THREE.ConeGeometry(.25, .6, 8), new THREE.MeshBasicMaterial({ color: 0xffa040 })); chama.position.set(a.x, topo + .3, a.z);
-  const fumaca = new THREE.Mesh(new THREE.ConeGeometry(.22, 1.6, 8, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfd4d8, transparent: true, opacity: .35, side: THREE.DoubleSide, depthWrite: false })); fumaca.rotation.x = Math.PI; fumaca.position.set(a.x + .6, topo + 1.3, a.z + .3);
+  const F = criarFogo({ lx: .24, lz: .33, alt: .62, linguas: 8, rolos: 14, subida: 3.2, abre: .5 });   // o mesmo fogo dos outros altares (D-114)
+  F.g.position.set(a.x, topo + .07, a.z); F.g.name = 'fogo do altar de Zeus';
+  F.fogo.onBeforeRender = () => F.atualizar(performance.now() / 1000);
   const bolo = new THREE.Mesh(new THREE.CylinderGeometry(.17, .19, .07, 12), new THREE.MeshLambertMaterial({ color: 0xd9a04a })); bolo.position.set(a.x + .55, topo + .04, a.z - .1);
-  const g = new THREE.Group(); g.add(chama, fumaca, bolo); scene.add(g);
+  const g = new THREE.Group(); g.add(F.g, bolo); scene.add(g);
   const mostrar = () => { g.visible = feito('zeus'); }; mostrar(); quandoMudar(mostrar);
   ACOES.zeus = () => feito('assembleia') && !feito('zeus') ? { l: 'Fazer a oferenda a Zeus', f: () => { marcarFeito('zeus');
     fimDe('Altar de Zeus', 'A oferenda', '<p>Nikos deixa um <b>bolo de mel</b> e queima um pouco de <b>incenso</b> no altar. Ele pede a Zeus que proteja os soldados e os remadores que vão partir para a Sicília.</p><p><b>Agora suba à Acrópole</b>, a leste, pela rua larga: entre pelos Propileus e procure a grande estátua de Atena.</p>'); } } : null;

@@ -819,7 +819,7 @@ export async function rodar() {
       // oferenda a Zeus: só depois da assembleia (Pnyx, ainda ausente); depois, fogo, fumaça e bolo no altar
       Dsc.importarDescobertas(null);
       const antes = await abre('zeus'); await fecha(); Dsc.marcarFeito('assembleia');
-      const depois = await abre('zeus'); const altar = N().scene.children.find(g => g.isGroup && g.children.length === 3 && g.children[0].material && g.children[0].material.color && g.children[0].material.color.getHex() === 0xffa040), apagado = altar && !altar.visible;
+      const depois = await abre('zeus'); const altar = N().scene.children.find(g => g.isGroup && g.children.some(c => c.name === 'fogo do altar de Zeus')), apagado = altar && !altar.visible;
       clica(/Fazer a oferenda a Zeus/); await sleep(5); const txtZ = $('dTxt').textContent; await fecha();
       const deNovo = await abre('zeus'); await fecha();
       ok('Ágora: oferenda a Zeus só depois da assembleia (Pnyx); acende fogo, fumaça e bolo; some a ação depois',
