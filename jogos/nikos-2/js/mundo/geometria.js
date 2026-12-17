@@ -81,6 +81,32 @@ export function ribbon(pts, halfW, yOff, hFn, color, flatY) {
   }
   return { pos, idx, col };
 }
+// Fita com seção transversal de vários vértices (Via Panatenaica, D-078): cada vértice tem altura e cor próprias, então os ombros
+// descem e se fundem ao chão sem transparência. UV planar no mundo (u = x / uvEscala, v = z / uvEscala), para uma textura repetível.
+// altura(x, z, d) e cor(x, z, d, s) recebem o deslocamento lateral d (negativo à direita, positivo à esquerda) e a distância s ao longo da linha.
+export function ribbonSecao(pts, { offsets, passo = 1.5, uvEscala = 6, altura, cor }) {
+  const rs = polyResample(pts, passo), n = rs.length, m = offsets.length, pos = [], uv = [], col = [], idx = [];
+  let s = 0;
+  for (let i = 0; i < n; i++) {
+    const a = rs[Math.max(0, i - 1)], b = rs[Math.min(n - 1, i + 1)], p = rs[i];
+    if (i > 0) s += Math.hypot(p.x - rs[i - 1].x, p.z - rs[i - 1].z);
+    let tx = b.x - a.x, tz = b.z - a.z; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    const nx = -tz, nz = tx;
+    for (let k = 0; k < m; k++) {
+      const d = offsets[k], x = p.x + nx * d, z = p.z + nz * d, c = cor(x, z, d, s);
+      pos.push(x, altura(x, z, d), z); uv.push(x / uvEscala, z / uvEscala); col.push(c[0], c[1], c[2]);
+    }
+    if (i < n - 1) for (let k = 0; k < m - 1; k++) { const o = i * m + k; idx.push(o + 1, o + m + 1, o, o, o + m + 1, o + m); }   // mesma orientação da `ribbon` (face de cima para cima)
+  }
+  const g = new THREE.BufferGeometry(), nrm = [];
+  for (let i = 0; i < pos.length / 3; i++) nrm.push(0, 1, 0);
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3));
+  g.setIndex(idx);
+  return { geo: g, secoes: n, vertices: m };
+}
 export function ribbonMesh(parts, opts) {
   const pos = [], idx = [], col = []; let base = 0;
   parts.forEach(r => {

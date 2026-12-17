@@ -1,0 +1,167 @@
+{
+ "raio": 0.55,
+ "malha": 0.05,
+ "terreo": {
+  "banheira_1": {
+   "alcancado": true,
+   "ponto": [
+    -0.011,
+    1.528
+   ],
+   "comprimento": 9.9,
+   "folga_minima": 0.55
+  },
+  "banheira_2": {
+   "alcancado": true,
+   "ponto": [
+    -0.786,
+    2.429
+   ],
+   "comprimento": 10.93,
+   "folga_minima": 0.55
+  },
+  "banheira_3": {
+   "alcancado": true,
+   "ponto": [
+    -1.918,
+    2.793
+   ],
+   "comprimento": 11.61,
+   "folga_minima": 0.55
+  },
+  "banheira_4": {
+   "alcancado": true,
+   "ponto": [
+    -3.074,
+    2.514
+   ],
+   "comprimento": 11.0,
+   "folga_minima": 0.55
+  },
+  "banheira_5": {
+   "alcancado": true,
+   "ponto": [
+    -3.914,
+    1.674
+   ],
+   "comprimento": 9.8,
+   "folga_minima": 0.55
+  },
+  "banheira_6": {
+   "alcancado": true,
+   "ponto": [
+    -4.193,
+    0.518
+   ],
+   "comprimento": 8.36,
+   "folga_minima": 0.55
+  },
+  "banheira_7": {
+   "alcancado": true,
+   "ponto": [
+    -3.829,
+    -0.614
+   ],
+   "comprimento": 7.08,
+   "folga_minima": 0.55
+  },
+  "banheira_8": {
+   "alcancado": true,
+   "ponto": [
+    -2.928,
+    -1.389
+   ],
+   "comprimento": 5.84,
+   "folga_minima": 0.55
+  },
+  "banheira_9": {
+   "alcancado": true,
+   "ponto": [
+    -0.902,
+    -1.301
+   ],
+   "comprimento": 6.14,
+   "folga_minima": 0.55
+  },
+  "banheira_10": {
+   "alcancado": true,
+   "ponto": [
+    -0.099,
+    -0.497
+   ],
+   "comprimento": 7.27,
+   "folga_minima": 0.55
+  },
+  "fora_porta_servico": {
+   "alcancado": true,
+   "ponto": [
+    3.9499999999999997,
+    6.2
+   ],
+   "comprimento": 17.01,
+   "folga_minima": 0.55
+  },
+  "servico_fornalha": {
+   "alcancado": true,
+   "ponto": [
+    3.85,
+    0.6
+   ],
+   "comprimento": 12.15,
+   "folga_minima": 0.55
+  },
+  "reservatorio": {
+   "alcancado": true,
+   "ponto": [
+    4.3,
+    -1.69
+   ],
+   "comprimento": 13.7,
+   "folga_minima": 0.55
+  },
+  "cisterna": {
+   "alcancado": true,
+   "ponto": [
+    3.75,
+    3.2
+   ],
+   "comprimento": 13.39,
+   "folga_minima": 0.55
+  },
+  "deposito_jarros": {
+   "alcancado": true,
+   "ponto": [
+    3.9,
+    3.8
+   ],
+   "comprimento": 14.09,
+   "folga_minima": 0.55
+  },
+  "saida_drenagem": {
+   "alcancado": true,
+   "ponto": [
+    -7.614,
+    -1.213
+   ],
+   "comprimento": 7.92,
+   "folga_minima": 0.919
+  }
+ },
+ "bloqueios_no_centro_dos_obstaculos": {
+  "terreo: parede circular": true,
+  "terreo: portal": true,
+  "terreo: Anexo · parede leste": true,
+  "terreo: Anexo · parede sul": true,
+  "terreo: Anexo · parede norte": true,
+  "terreo: Anexo · parede oeste": true,
+  "terreo: Anexo · divisória sul": true,
+  "terreo: Anexo · divisória norte": true,
+  "terreo: banheira": true,
+  "terreo: fornalha": true,
+  "terreo: reservatório": true,
+  "terreo: cisterna": true,
+  "terreo: jarro": true,
+  "terreo: lenha": true
+ },
+ "aprovado": true
+}

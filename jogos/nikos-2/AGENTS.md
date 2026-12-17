@@ -10,6 +10,8 @@ Projeto: versão nova do jogo **O dia de Nikos (Atenas, 415 a.C.)**, em `jogos/n
 
 Leia o [PROTOCOLO-DESENVOLVIMENTO.md](../../PROTOCOLO-DESENVOLVIMENTO.md) da raiz antes de iniciar. Preserve paridade de conteúdo, Planta C, arquitetura modular, testes anteriores e a versão estável. Não aceite perdas sem aprovação, não refatore sem necessidade, não crie clones/worktrees/branches desnecessários e não antecipe otimizações. As regras específicas abaixo continuam valendo.
 
+**Modelos 3D novos:** vale a diretriz "Modelagem 3D com Blender" do protocolo (consultar `Memoria-Central/13-IA/13-Biblioteca-de-Skills.md`, aprovação do professor, GLB validado no Three.js r128 antes de integrar). Importar modelo novo continua exigindo decisão em `docs/DECISOES.md`. Nenhuma modelagem começa sem pedido.
+
 ## Limites
 
 - Não modificar `jogos/nikos/` nem outros jogos do repositório.
@@ -33,4 +35,4 @@ python -m http.server 8765
 # abrir http://127.0.0.1:8765/jogos/nikos-2/jogo.html#teste
 ```
 
-No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "68 de 68 passaram". `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.
+No console da página: `const t = await import('/jogos/nikos-2/tests/fumaca.js?' + Date.now()); (await t.rodar()).resumo` → deve dar "240 de 240 passaram" (contagem de 04/12/2026; cresce quando entram testes novos) (janela de 1366 × 768 ou maior). `window.__nikos2` (só com `#teste`) expõe estado, colisões, `simular(n)` e `perf()`.

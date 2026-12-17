@@ -17,6 +17,27 @@ export function criarNpc(scene, o, x, z, olhar) {
   return f;
 }
 
+// pessoa já criada (a família da casa): segue a mesma regra de distância; f.tarefa(t) mexe nos braços (tecer, fiar...)
+export function registrarNpc(f) { NPCS.push(f); }
+
 export function atualizarNpcs(dt) {
-  for (const f of NPCS) { f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < LONGE; if (f.g.visible) f.anim(dt, 0); }
+  const t = performance.now() / 1000;
+  for (const f of NPCS) {
+    f.g.visible = Math.hypot(f.x - P.x, f.z - P.z) < (f.longe || LONGE);   // f.longe: distância própria (multidão da ágora, D-059)
+    if (f.g.visible) { f.anim(dt, 0); if (f.tarefa) f.tarefa(t); }   // a tarefa vem depois: o corpo procedural zeraria os braços
+  }
+}
+
+// Corpos animados vêm com frustumCulled = false (seriam desenhados mesmo fora da tela). Para quem fica parado num lugar, uma esfera de corte
+// 1,6 vez maior permite cortar o corpo fora da tela sem sumir nas bordas (marca em geometry.userData.esferaFolgada: aplicada uma vez só,
+// e só para quem pede). Chamar quando f.man (o corpo animado) já existir; devolve true quando aplicou.
+export function permitirCorte(f) {
+  if (!f || !f.man || f.cortavel) return false;
+  f.g.traverse(o => {
+    if (!o.isSkinnedMesh) return;
+    const geo = o.geometry;
+    if (!geo.userData.esferaFolgada) { if (!geo.boundingSphere) geo.computeBoundingSphere(); geo.boundingSphere.radius *= 1.6; geo.userData.esferaFolgada = true; }
+    o.frustumCulled = true;
+  });
+  f.cortavel = true; return true;
 }

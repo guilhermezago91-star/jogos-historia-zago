@@ -1,0 +1,351 @@
+// Ágora de Atenas (Fase 6.1): os prédios e monumentos do núcleo público, nos lugares e tamanhos da Planta C v1.3.
+// Peças e proporções do original (index.html, "prédios da ágora"); posição, tamanho e orientação adaptados à Planta C.
+// Antes, cidade.js desenhava só caixas nesses lotes: agora ela os pula (MONTADAS_FORA) e este módulo põe o prédio de verdade.
+//   estoas (Real, Pintada, de Zeus, Sul I) · Hefesteion · Tholos · Bouleutério · Heliaia (tribunal) · Fonte pública
+//   altares dos Doze Deuses e de Zeus · Heróis Epônimos · Tiranicidas · marco da ágora · klerotério · cacos de ostracismo
+// As barracas do mercado ficam em mercado.js e as hermas em hermas.js (não mexem aqui).
+// Custo: tudo o que é parado vai numa malha só (tileMesh, para a câmera), as estoas são o modelo do 0 A.D. instanciado e as
+// pessoas de dentro (conselho, prítanes, jurados) só aparecem quando Nikos está perto (como a oficina do Cerâmico, D-036).
+import { LOC, FP } from './planta.js';
+import { footprintBase } from './cidade.js';
+import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
+import { Batch, tileMesh } from './geometria.js';
+import { carregarGLB, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
+import { criarFigura } from '../personagens/figura.js';
+import { permitirCorte } from '../personagens/npcs.js';
+import { camera } from '../motor/cena.js';
+import { P } from '../estado.js';
+import { ornamentarAgora } from './agora-ornatos.js';
+import { construirPredios } from './agora-predios.js';
+import { cascaEstoaZeus, interiorEstoaZeus, atualizarEstoaZeus } from './estoa-zeus.js';
+import { substituirEstoaPintada } from './estoa-pintada.js';
+import { abrirEstoaPintada, montarHefesteion, montarEstoaReal } from './agora-monumentos.js';
+
+import { montarSalaConselho } from './bouleuterio-interior.js';
+import { montarExteriorBouleuterio } from './bouleuterio-exterior.js';
+import { atualizarSaloes } from './agora-obra.js';
+import { montarFonte, atualizarFonte } from './fonte-sudeste.js';
+import { montarAltar } from './altar-doze.js';
+import { montarHerois } from './herois-eponimos.js';
+import { montarTiranicidas } from './tiranicidas.js';
+import { montarZeus } from './zeus-agora.js';
+import { montarHeliaia, FILAS } from './heliaia.js';
+import { montarEstoaSul } from './estoa-sul.js';
+import { montarTolos, oliveirasTolos } from './tolos.js';
+
+const COR = { marmore: 0xece4d2, pedra: 0xbfb7a3, pedraEscura: 0xa9a79f, reboco: 0xe6d9bb, telha: 0xb5623a, azul: 0x3f6b9a, madeira: 0x8a6a45, bronze: 0x9a7a3a, agua: 0x6fb4d6, barro: 0xb4643c, vinho: 0x5a1f2a };
+const TUN = [0xe4dac4, 0xcfc0a0, 0x985c44, 0x76764f, 0x58627a, 0xb99a68, 0x8c6c4e];   // roupas das pessoas, do original
+const PERTO_PESSOAS = 38;       // u: o conselho, os prítanes e os jurados só aparecem (e se mexem) a menos disto, e só com o prédio na tela
+const CAM_BOULE = { dist: 3.35, pitch: .60, aproximacao: 0 };
+const PERTO_DETALHE = 80;       // u: estátuas e objetos pequenos somem além disto
+
+export const AGORA = {
+  estoas: [],          // {id, x, z, w, d, ry}
+  conjuntosEstoa: [],  // malhas instanciadas de cada estoa, cortadas fora da tela {ims, x, y, z, r}
+  grupos: [],          // pessoas de dentro dos prédios, ligadas por distância {g, x, z, r, figs}
+  telhados: [],        // telhados que ficam translúcidos com Nikos embaixo {mesh, x0, x1, z0, z1}
+  detalhes: [],        // estátuas e objetos pequenos, escondidos de longe
+  entradas: {},        // por prédio: {fora, dentro, ...} em coordenadas do mundo (para o teste de circulação)
+  predios: {},         // id → {x, z, w, d} do volume sólido
+  rodas: [],           // rodas de conversa da praça {x, z, pontos, figs}
+  pessoas: 0,
+  bouleuterioExterior: null,
+  estoasGLB: false
+};
+
+/* ---------- ajudantes ---------- */
+// Referencial de um prédio: coordenadas locais (x ao lado, z para a frente, y para cima a partir de y0) → mundo. ry gira o prédio.
+function ref(B, cx, cz, ry, y0) {
+  const c = Math.cos(ry), s = Math.sin(ry), W = (lx, lz) => [cx + lx * c + lz * s, cz - lx * s + lz * c];
+  return {
+    W, ry, y0,
+    box: (lx, y, lz, w, h, d, hex, rr = 0) => { const [x, z] = W(lx, lz); B.box(x, y0 + y, z, w, h, d, ry + rr, hex); },
+    parte: (geo, hex, lx, y, lz, o = {}) => { const [x, z] = W(lx, lz); B.parte(geo, hex, x, y0 + y, z, { ...o, ry: (o.ry || 0) + ry }); },
+    col: (lx, y, lz, r0, r1, h, hex, seg = 10) => { const [x, z] = W(lx, lz); B.parte(new THREE.CylinderGeometry(r0, r1, h, seg), hex, x, y0 + y + h / 2, z); },
+    solid: (lx, lz, hx, hz, tag) => { const [x, z] = W(lx, lz); addOBB(x, z, hx, hz, -ry, tag); },
+    circ: (lx, lz, r, tag) => { const [x, z] = W(lx, lz); addCirc(x, z, r, tag); }
+  };
+}
+// frontão (empena): triângulo de largura span e altura h, estendido ao longo de z (a cumeeira corre de frente a fundo)
+function empena(len, span, h) {
+  const s = new THREE.Shape(); s.moveTo(-span / 2, 0); s.lineTo(span / 2, 0); s.lineTo(0, h); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false }); g.translate(0, 0, -len / 2); return g;
+}
+const dentro = (x, z, r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1;
+const rect = (cx, cz, hx, hz) => ({ x0: cx - hx, x1: cx + hx, z0: cz - hz, z1: cz + hz });
+// pessoa parada de pé, de frente para (ox, oz); registra a figura na lista do grupo (ou cria o NPC solto)
+const pessoaSentada = (o, x, seatY, z, yaw) => {
+  const f = criarFigura(o); f.seated = true; f.legs.forEach(l => { l.visible = false; });
+  f.g.position.set(x, seatY - .72, z); f.g.rotation.y = yaw; AGORA.pessoas++; return f;
+};
+const pessoaEmPe = (o, x, y, z, yaw) => { const f = criarFigura(o); f.g.position.set(x, y, z); f.g.rotation.y = yaw; AGORA.pessoas++; return f; };
+function grupoDePessoas(scene, x, z, r, raio = 10) {   // raio: tamanho do prédio, para o corte fora da tela
+  const g = new THREE.Group(), G = { g, x, z, r, raio, figs: [] }; scene.add(g); AGORA.grupos.push(G); return G;
+}
+const poe = (G, f) => { G.g.add(f.g); G.figs.push(f); f.x = G.x; f.z = G.z; return f; };
+
+/* ---------- construção ---------- */
+export function construirAgora(scene) {
+  const B = new Batch();
+  const templo = new Batch();
+  hefesteion(B, templo);
+  tolos(B, scene);
+  bouleuterio(B, scene);
+  heliaia(B, scene);
+  fonte(B, scene);
+  monumentos(B, scene);
+  estoas(B, scene);
+  const m = B.mesh(); m.material.side = THREE.DoubleSide;
+  const t = tileMesh(m, 40); scene.add(t); OCLUSORES.push(...t.children);
+  pessoasDaPraca(scene);
+  const ornatosTemplo = ornamentarAgora(scene);
+  const reservaTemplo = templo.mesh();
+  scene.add(reservaTemplo); OCLUSORES.push(reservaTemplo);
+  // quem monta um interior depois de o modelo carregar usa as mesmas figuras da Ágora (D-097)
+  AGORA.gente = { grupo: (cena, x, z) => grupoDePessoas(cena, x, z, PERTO_PESSOAS, 10), poe, sentada: pessoaSentada, emPe: pessoaEmPe };
+  AGORA.hefesteionGLB = montarHefesteion(scene, [reservaTemplo, ...ornatosTemplo], AGORA);
+  construirPredios(scene, { ref, telhado, rect, COR, AGORA });   // Casa da Moeda, prisão, cambista, barracas de azeite e vinho, braseiros (Fase 7.1)
+  return AGORA;
+}
+
+/* ---------- Hefesteion: templo dórico (6 × 13 colunas) na colina a oeste da ágora; frente para leste, para a praça ---------- */
+function hefesteion(B, reserva) {
+  const L = LOC.hephaestus, f = FP.hephaestus, b = footprintBase(L.x, L.z, f.width, f.depth), T = ref(reserva, L.x, L.z, Math.PI / 2, b.hi);
+  const Wl = f.depth, Dl = f.width;   // girado 90°: o lado largo do lote (x, 20) é o comprimento do templo
+  B.box(L.x, b.lo - .6, L.z, Dl, b.hi - b.lo + .6, Wl, 0, COR.pedra); // fundação comum aos dois modelos
+  T.box(0, 0, 0, Wl, .25, Dl, COR.pedra);
+  T.box(0, .25, 0, Wl - .6, .25, Dl - .6, COR.marmore); T.box(0, .5, 0, Wl - 1.2, .25, Dl - 1.2, COR.marmore);   // três degraus
+  const y = .75, ch = 4.2, ax = 3.2, az = Dl / 2 - 1.3;   // piso, altura das colunas, eixo das colunas (lado e frente)
+  for (let i = 0; i < 6; i++) for (const s of [-1, 1]) T.col(-ax + i * (2 * ax / 5), y, s * az, .27, .34, ch, COR.marmore, 10);
+  for (let j = 1; j < 12; j++) for (const s of [-1, 1]) T.col(s * ax, y, -az + j * (2 * az / 12), .27, .34, ch, COR.marmore, 10);
+  T.box(0, y, 0, 3.6, ch, Dl - 7.4, COR.reboco);                                                   // cela
+  const yt = y + ch;
+  for (const s of [-1, 1]) { T.box(0, yt, s * az, 2 * ax + .8, .5, .7, COR.marmore); T.box(s * ax, yt, 0, .7, .5, 2 * az + .7, COR.marmore); }   // arquitrave
+  for (const s of [-1, 1]) { T.box(0, yt + .5, s * (az + .02), 2 * ax + .9, .45, .72, COR.azul); T.box(s * (ax + .02), yt + .5, 0, .72, .45, 2 * az + .8, COR.azul); }   // friso
+  T.box(0, yt + .95, 0, Wl - 1.2, .25, Dl - 1.2, COR.marmore);                                      // cornija
+  T.parte(empena(Dl - 1.0, Wl - 1.0, 1.7), COR.marmore, 0, yt + 1.2, 0);                            // frontão de mármore (as pontas aparecem)
+  T.parte(empena(Dl - 1.4, Wl - .6, 1.7), COR.telha, 0, yt + 1.32, 0);                               // telhas
+  addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, 'hephaestus');
+  AGORA.predios.hephaestus = { x: L.x, z: L.z, w: f.width, d: f.depth };
+}
+
+/* ---------- Tólos: construção em tolos.js (prancha, D-096); aqui os prítanes sentados nas mesas ---------- */
+function tolos(B, scene) {
+  const L = LOC.tholos;
+  const { lugares, y0 } = montarTolos(scene, AGORA);
+  oliveirasTolos(carregarGLBLocal, scene);
+  const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS, 9);
+  lugares.forEach(({ x, z, yaw }, i) => {
+    const f = poe(G, pessoaSentada({ tunic: TUN[i % TUN.length], himation: i % 2 ? 0x6a3b2b : null, beard: true }, x, y0 + .52, z, yaw));
+    if (i % 3 === 0) f.gesture = i + 2;
+    addCirc(x, z, .45, 'tolos-pritane', [-1e9, y0 + 1.6]);
+  });
+}
+
+// telhado separado (cor por vértice): entra na lista de translúcidos (atualizarAgora). Não é oclusor da câmera.
+function telhado(scene, Bt, area, id) {
+  const m = Bt.mesh(); m.material = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  scene.add(m); AGORA.telhados.push({ mesh: m, ...area, id }); return m;
+}
+
+/* ---------- Bouleutério: sala do Conselho dos 500, com acesso a leste e bancos de madeira em U ---------- */
+function bouleuterio(B, scene) {
+  const L = LOC.bouleuterion, f = FP.bouleuterion, ry = Math.PI / 2, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);
+  const Wl = f.depth, Dl = f.width;   // largura da sala (lado) = 15, fundura (frente-fundo) = 13
+  const BR = new Batch(), Tr = ref(BR, L.x, L.z, ry, y0);
+  const exterior = montarExteriorBouleuterio(scene, T, Tr, ref, L, Wl, Dl);
+  AGORA.bouleuterioExterior = exterior.materiais;
+  const telhadoBoule = telhado(scene, BR, { ...rect(L.x, L.z, Dl / 2 + .3, Wl / 2 + .3), tetoY: y0 + 6 }, 'bouleuterio');
+  AGORA.telhados.at(-1).materiais = [telhadoBoule.material, exterior.telhas.material];
+  telhadoBoule.name = 'boule-estrutura-telhado';
+  const sala = montarSalaConselho(T, scene, ref, L);
+  const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS, 11);
+  sala.cadeiras.forEach(([lx, lz, h, giro], i) => {
+    const [x, z] = T.W(lx, lz);
+    const membro = poe(G, pessoaSentada({
+      tunic: TUN[i % TUN.length], himation: i % 2 ? TUN[(i + 4) % TUN.length] : null,
+      beard: i % 3 !== 0
+    }, x, y0 + h, z, ry + giro));
+    if (i % 4 === 0) membro.gesture = i % 3 + 1;
+  });
+  const [ox, oz, altura, giro] = sala.orador;
+  const [oradorX, oradorZ] = T.W(ox, oz);
+  const o = poe(G, pessoaEmPe({ tunic: 0xf2ead9, himation: 0x2f4a6a, beard: true },
+    oradorX, y0 + altura, oradorZ, ry + giro + Math.PI));
+  o.gesture = 2;
+  const [sx, sz, assento, giroEscriba] = sala.escriba;
+  const [escribaX, escribaZ] = T.W(sx, sz);
+  const e = poe(G, pessoaSentada({ tunic: 0xd8c6a4, beard: false },
+    escribaX, y0 + assento, escribaZ, ry + giroEscriba));
+  e.arms[1].rotation.x = -1.4;
+  e.tarefa = () => { e.arms[1].rotation.x = -1.4; };
+  AGORA.entradas.bouleuterio = { fora: T.W(0, Dl / 2 + 3), dentro: T.W(0, 3.8), ry };
+  AGORA.predios.bouleuterio = { x: L.x, z: L.z, w: f.width, d: f.depth };
+}
+
+/* ---------- Heliaia: construção em heliaia.js (prancha, D-095); aqui o klerotério e as pessoas ---------- */
+function heliaia(B, scene) {
+  const L = LOC.heliaia, f = FP.heliaia, ry = Math.PI, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);
+  const hz = f.depth / 2;
+  montarHeliaia(scene, AGORA);
+  // klerotério (máquina de sorteio dos jurados): lajota de mármore com fileiras de plaquinhas de bronze, fora da porta
+  const KX = 5.2, KZ = hz + 2.2, kb = ref(B, ...T.W(KX, KZ), ry + .25, y0);
+  kb.box(0, 0, 0, 1.4, 2.2, .35, COR.marmore);
+  AGORA.kleroterio = kb;   // as 40 plaquinhas de bronze são desenhadas por missao/agora-atividades.js (uma malha instanciada, para o sorteio acender uma de cada vez)
+  kb.col(.6, 0, .22, .06, .06, 2, COR.bronze, 6); kb.solid(0, 0, .75, .3, 'kleroterion');
+  // jurados nos bancos (de costas para a porta, de frente para os magistrados), acusador, acusado e magistrado
+  const G = grupoDePessoas(scene, L.x, L.z, PERTO_PESSOAS - 8, 10);
+  [1, 3].forEach((fila, r) => { for (const s of [-1, 1]) for (let i = 0; i < 2; i++) {
+    const [x, z] = T.W(s * (2.9 + i * 1.9), -FILAS[fila]), n = i * 2 + r + (s > 0 ? 3 : 0);
+    poe(G, pessoaSentada({ tunic: TUN[n % TUN.length], himation: (i + r) % 3 ? TUN[(n + 2) % TUN.length] : null, beard: (i + r) % 4 !== 1 }, x, y0 + .49, z, ry + Math.PI));
+  } });
+  { const [x, z] = T.W(-2.9, -hz + 2.55); const a = poe(G, pessoaEmPe({ tunic: 0xe9e1cf, himation: 0x9e2f25, beard: true }, x, y0 + .16, z, ry + Math.PI * .15)); a.gesture = 3; }
+  { const [x, z] = T.W(2.9, -hz + 2.55); const d = poe(G, pessoaEmPe({ tunic: 0xd8c6a4, beard: true, hair: 0x6a6a64 }, x, y0 + .16, z, ry - Math.PI * .15)); d.arms[1].rotation.x = -.9; d.tarefa = () => { d.arms[1].rotation.x = -.9; }; }
+  { const [x, z] = T.W(0, -hz + 1.08); poe(G, pessoaSentada({ tunic: 0xf2ead9, himation: 0x2f4a6a, beard: true, hair: 0x8a8a84 }, x, y0 + .83, z, ry)); }
+  AGORA.entradas.heliaia = { fora: T.W(0, hz + 3), porta: T.W(0, hz), dentro: T.W(0, 1.5), ry };
+  AGORA.predios.heliaia = { x: L.x, z: L.z, w: f.width, d: f.depth };
+}
+
+/* ---------- Fonte pública: construção em fonte-sudeste.js (prancha, D-095); aqui as mulheres que buscam água ---------- */
+function fonte(B, scene) {
+  const L = LOC.fountain, f = FP.fountain, ry = Math.PI, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, ry, y0);
+  const Dl = f.depth;
+  montarFonte(scene, AGORA);
+  // as mulheres que buscam água, na frente (norte) da fonte, sem tapar a entrada do meio
+  const G = grupoDePessoas(scene, L.x, L.z + f.depth / 2 + 2, PERTO_PESSOAS, 8);
+  [[-2.7, 1.7, 0x6a4a3a, 1], [2.5, 1.9, 0xd8c6a4, 0], [-3.9, 2.6, 0x4f5f7a, 1]].forEach(([lx, lz, veil, gesto], i) => {   // [lado, frente, véu, gesticula]
+    const [x, z] = T.W(lx, Dl / 2 + 1.0 + lz * .3);
+    const m = poe(G, pessoaEmPe({ dress: true, tunic: TUN[(i * 3 + 1) % TUN.length], veil }, x, y0, z, Math.atan2(L.x - x, L.z - z)));
+    if (gesto) m.gesture = i * 2 + 2; addCirc(x, z, .4, 'npc');
+  });
+}
+
+/* ---------- monumentos: altares, heróis epônimos, tiranicidas, marco, cacos de ostracismo ---------- */
+function monumentos(B, scene) {
+  montarAltar(scene, AGORA);   // Altar dos Doze Deuses (prancha, D-095)
+  montarZeus(scene, AGORA);   // altar e estátua de Zeus Libertador (D-111)
+  montarHerois(scene, AGORA);   // Heróis Epônimos (prancha, D-095)
+  montarTiranicidas(scene, AGORA);   // Harmódio e Aristogíton (prancha, D-098)
+  // marco da ágora: pilar de pedra com a inscrição "Eu sou o limite da ágora"
+  { const L = LOC.horos, y0 = groundY(L.x, L.z), T = ref(B, L.x, L.z, 0, y0);
+    T.box(0, 0, 0, .55, 1.3, .55, 0x8f8c84); T.box(0, 1.3, 0, .62, .1, .62, COR.pedraEscura); for (let i = 0; i < 4; i++) T.box(0, .5 + i * .2, .28, .36, .04, .02, 0x4a4640);
+    addCirc(L.x, L.z, .5, 'horos'); AGORA.predios.horos = { x: L.x, z: L.z, w: 1, d: 1 }; }
+  // cacos de ostracismo (ostraka) e a ânfora, num canto da praça: pequenos e rasos, sem colisão (a praça fica livre)
+  { const ox = LOC.agora.x + 9, oz = LOC.agora.z - 9, y0 = groundY(ox, oz), T = ref(B, ox, oz, 0, y0);
+    for (let i = 0; i < 26; i++) { const a = i * 2.4, r = .3 + i * .03; T.box(Math.cos(a) * r, 0, Math.sin(a) * r, .35, .05 + (i % 3) * .02, .25, 0xa4552f, a); }
+    T.col(1.0, 0, .7, .3, .22, .8, COR.barro, 10); addCirc(ox + 1.0, oz + .7, .35, 'ostraka-anfora'); AGORA.entradas.ostraka = [ox, oz]; }
+}
+
+/* ---------- estoas: o modelo do 0 A.D. (agora0ad.glb, nó "stoa") instanciado nos quatro lotes ---------- */
+const ESTOAS = [   // id, lado da frente (colunata), altura; ry: a frente do modelo é +z local; girar para olhar a praça
+  { id: 'royal_stoa', ry: 0, h: 6.5 },               // lado norte, frente para o sul
+  { id: 'painted_stoa', ry: 0, h: 7 },               // lado norte, frente para o sul
+  { id: 'zeus_stoa', ry: Math.PI / 2, h: 7 },        // lado oeste, frente para o leste
+  { id: 'south_stoa', ry: Math.PI, h: 7.5 }          // lado sul, frente para o norte
+];
+function estoas(B, scene) {
+  const blocos = new Batch();
+  for (const s of ESTOAS) {
+    const L = LOC[s.id], f = FP[s.id], y0 = groundY(L.x, L.z);
+    const ao = Math.abs(Math.sin(s.ry)) > .5, comp = ao ? f.depth : f.width, prof = ao ? f.width : f.depth;   // comprimento e fundura no modelo
+    if (s.id !== 'south_stoa') blocos.box(L.x, y0 - .2, L.z, f.width, s.h + .2, f.depth, 0, 0xd8cfb4);   // enquanto o modelo não chega (e se falhar)
+    if (s.id !== 'zeus_stoa' && s.id !== 'south_stoa') addOBB(L.x, L.z, f.width / 2, f.depth / 2, 0, s.id);   // a estoa é sólida (a colunata fica só para ver, como no original)
+    AGORA.estoas.push({ id: s.id, x: L.x, z: L.z, w: f.width, d: f.depth, ry: s.ry, comp, prof, y0 });   // y0: chão antes do piso do salão de Zeus
+    AGORA.predios[s.id] = { x: L.x, z: L.z, w: f.width, d: f.depth };
+  }
+  const mb = blocos.mesh(); scene.add(mb);
+  // a câmera não entra nas estoas: caixa invisível do tamanho de cada uma
+  interiorEstoaZeus(scene);   // a de Zeus tem salão visitável (D-088): paredes, bancos, colunata e piso com colisão própria
+  const reservasCamera = new Map();
+  const sul = AGORA.estoas.find(e => e.id === 'south_stoa'), malhasSul = montarEstoaSul(scene, AGORA);   // visitável (D-095)
+  for (const e of AGORA.estoas) {
+    if (e.id === 'zeus_stoa' || e.id === 'south_stoa') continue;
+    const B = new Batch(); B.box(e.x, e.y0, e.z, e.w, ESTOAS.find(s => s.id === e.id).h, e.d, 0, 0);
+    const reserva = B.mesh(); reserva.material.visible = false;
+    scene.add(reserva); OCLUSORES.push(reserva); reservasCamera.set(e.id, reserva);
+  }
+  carregarGLB('0ad/agora0ad.glb').then(g => {
+    const kit = criarKit(g, 'stoa', true);
+    for (const e of AGORA.estoas) {   // um conjunto por estoa: o que está fora da tela não é desenhado (atualizarAgora)
+      if (e.id === 'south_stoa') continue;   // construção própria (estoa-sul.js)
+      const h = ESTOAS.find(s => s.id === e.id).h, n = Math.max(1, Math.round(e.comp / e.prof / (kit.size.x / kit.size.z))), mod = e.comp / n;   // módulos de proporção parecida com a do modelo
+      const c = Math.cos(e.ry), sn = Math.sin(e.ry), mats = [];
+      for (let i = 0; i < n; i++) {
+        const lx = -e.comp / 2 + (i + .5) * mod, x = e.x + lx * c, z = e.z - lx * sn;
+        mats.push(matriz(x, (e.id === 'zeus_stoa' ? e.y0 : groundY(x, z)) + .05, z, e.ry, mod / kit.size.x, h / kit.size.y, e.prof / kit.size.z));
+      }
+      const ims = e.id === 'zeus_stoa' ? cascaEstoaZeus(kit, mats[0], scene) : instanciarKit(kit, mats, scene);   // um módulo só (20 : 8)
+      const conjunto = { ims, x: e.x, y: groundY(e.x, e.z) + h / 2, z: e.z, r: Math.hypot(e.w / 2, e.d / 2, h / 2) + 1 };
+      AGORA.conjuntosEstoa.push(conjunto);
+      if (e.id === 'painted_stoa') AGORA.estoaPintadaGLB = substituirEstoaPintada(scene, e, conjunto).then(modelo => {
+        if (modelo) abrirEstoaPintada(scene, e, modelo, reservasCamera.get(e.id), AGORA);
+        return modelo;
+      });
+      if (e.id === 'royal_stoa') AGORA.estoaRealGLB = montarEstoaReal(scene, e, conjunto, reservasCamera.get(e.id), AGORA);
+    }
+    AGORA.conjuntosEstoa.push({ ims: malhasSul, x: sul.x, y: sul.y0 + 3, z: sul.z, r: Math.hypot(sul.w / 2, sul.d / 2, 4) + 1 });   // por último: os outros mantêm a ordem
+    mb.visible = false; AGORA.estoasGLB = true;
+  }).catch(err => console.warn('Estoas do 0 A.D. não carregadas (ficam os blocos):', err && err.message));
+}
+
+/* ---------- gente da praça: grupos conversando junto das estoas e do altar (figura parada, como as outras pessoas da cidade) ---------- */
+// A primeira roda são os "dois cidadãos" que falam de Olímpia (TALKS do original, roupas de lá); a conversa é de missao/agora-conversas.js.
+const RODAS = [   // cada roda: pessoas [x, z] de frente uma para a outra; roupa opcional (senão, a da lista TUN)
+  [[-58, -56], [-56.6, -55.4], [{ tunic: 0xe4dac4, himation: 0x58627a, beard: true }, { tunic: 0xb99a68, beard: true }]],
+  [[-8, -57], [-6.6, -56.2]], [[-45, 2], [-43.8, 1.2]]
+];
+function pessoasDaPraca(scene) {
+  let k = 0;
+  AGORA.rodas = RODAS.map(([a, b, roupas]) => {
+    const roda = [a, b], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, G = grupoDePessoas(scene, mx, mz, PERTO_PESSOAS, 5);
+    const figs = roda.map(([x, z], j) => {
+      const o = roda[1 - j], roupa = roupas ? roupas[j] : { tunic: TUN[k % TUN.length], himation: k % 2 ? TUN[(k + 3) % TUN.length] : null, beard: k % 3 !== 0 };
+      const f = poe(G, pessoaEmPe(roupa, x, groundY(x, z), z, Math.atan2(o[0] - x, o[1] - z)));
+      if (j === 0) f.gesture = k + 1; addCirc(x, z, .4, 'npc'); k++;
+      return f;
+    });
+    return { x: mx, z: mz, pontos: roda, figs };
+  });
+}
+
+/* ---------- por quadro: telhados translúcidos com Nikos dentro; pessoas e estátuas por distância ---------- */
+const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _esf = new THREE.Sphere(), _c = new THREE.Vector3();
+export function atualizarAgora(dt, t) {
+  camera.updateMatrixWorld(); _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv);
+  for (const r of AGORA.telhados) {
+    const sobOTeto = Number.isFinite(r.tetoY) && camera.position.y < r.tetoY && dentro(camera.position.x, camera.position.z, r);
+    const alvo = dentro(P.x, P.z, r) && !sobOTeto ? r.opacidade ?? .25 : 1;
+    for (const m of r.materiais || [r.mesh.material]) {
+      if (m.opacity === alvo) continue;
+      m.opacity += Math.sign(alvo - m.opacity) * Math.min(.08, Math.abs(alvo - m.opacity));
+      const transp = m.opacity < 1; if (m.transparent !== transp) { m.transparent = transp; m.depthWrite = !transp; m.needsUpdate = true; }
+    }
+  }
+  // pessoas de dentro dos prédios: só perto de Nikos e só com o prédio na tela (cada corpo animado custa ~5 desenhos)
+  for (const G of AGORA.grupos) {
+    const perto = Math.hypot(P.x - G.x, P.z - G.z) < G.r && _fr.intersectsSphere(_esf.set(_c.set(G.x, 2, G.z), G.raio));
+    if (G.g.visible !== perto) G.g.visible = perto;
+    if (perto) for (const f of G.figs) { permitirCorte(f); f.anim(dt, 0); if (f.tarefa) f.tarefa(t); }
+  }
+  // as estoas do 0 A.D. são instanciadas (sem corte automático): cada uma só é desenhada na tela
+  for (const c of AGORA.conjuntosEstoa) {
+    const v = _fr.intersectsSphere(_esf.set(_c.set(c.x, c.y, c.z), c.r));
+    if (c.ims[0].visible !== v) for (const im of c.ims) im.visible = v;
+  }
+  atualizarEstoaZeus();
+  atualizarSaloes(dt);
+  atualizarFonte(t);
+  const boule = AGORA.predios.bouleuterio;
+  // A aproximação começa na praça e atinge a distância de interior ao cruzar as colunas.
+  const margemLeste = boule.x + boule.w / 2 + 5 - P.x;
+  const margemOeste = P.x - (boule.x - boule.w / 2 - .5);
+  const margemLateral = boule.d / 2 - Math.abs(P.z - boule.z);
+  const aproximacao = THREE.MathUtils.clamp(Math.min(margemLeste / 5.5, margemOeste / 2.8, margemLateral / 1.6), 0, 1);
+  if (aproximacao > 0) {
+    CAM_BOULE.aproximacao = aproximacao;
+    P.interior = true;
+    P.interiorCam = CAM_BOULE;
+  }
+  const longe = Math.hypot(P.x - LOC.agora.x, P.z - LOC.agora.z) >= PERTO_DETALHE;
+  for (const d of AGORA.detalhes) if (d.visible === longe) d.visible = !longe;
+}

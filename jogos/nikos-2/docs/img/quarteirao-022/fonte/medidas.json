@@ -1,0 +1,552 @@
+{
+ "casas/H01_A_Popular": {
+  "tri": 7688,
+  "L": 5.0,
+  "P": 7.0,
+  "H": 3.27,
+  "piso": 0.17,
+  "beiral": 2.15,
+  "cumeeira": 3.27,
+  "parede_topo": 3.13,
+  "portas": [
+   [
+    0.15,
+    2.11,
+    0.93
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H01_B_Popular": {
+  "tri": 6404,
+  "L": 7.0,
+  "P": 5.0,
+  "H": 3.27,
+  "piso": 0.17,
+  "beiral": 2.14,
+  "cumeeira": 3.27,
+  "parede_topo": 3.13,
+  "portas": [
+   [
+    0.15,
+    2.11,
+    0.93
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H01_C_Popular": {
+  "tri": 7888,
+  "L": 5.0,
+  "P": 7.0,
+  "H": 3.44,
+  "piso": 0.49,
+  "beiral": 2.29,
+  "cumeeira": 3.44,
+  "parede_topo": 3.29,
+  "portas": [
+   [
+    0.47,
+    2.29,
+    0.93
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H02_A_PatioPopular": {
+  "tri": 10208,
+  "L": 6.0,
+  "P": 8.0,
+  "H": 3.29,
+  "piso": 0.17,
+  "beiral": 2.03,
+  "cumeeira": 3.29,
+  "parede_topo": 3.16,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H02_B_PatioPopular": {
+  "tri": 9128,
+  "L": 8.0,
+  "P": 6.0,
+  "H": 3.39,
+  "piso": 0.17,
+  "beiral": 2.08,
+  "cumeeira": 3.39,
+  "parede_topo": 3.26,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H02_C_PatioPopular": {
+  "tri": 10336,
+  "L": 6.0,
+  "P": 8.0,
+  "H": 3.31,
+  "piso": 0.17,
+  "beiral": 2.04,
+  "cumeeira": 3.31,
+  "parede_topo": 3.18,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H03_A_Intermediaria": {
+  "tri": 12588,
+  "L": 8.0,
+  "P": 9.0,
+  "H": 3.73,
+  "piso": 0.17,
+  "beiral": 2.45,
+  "cumeeira": 3.73,
+  "parede_topo": 3.59,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H03_B_Intermediaria": {
+  "tri": 16492,
+  "L": 9.0,
+  "P": 10.0,
+  "H": 3.7,
+  "piso": 0.17,
+  "beiral": 2.42,
+  "cumeeira": 3.7,
+  "parede_topo": 3.57,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H03_C_Intermediaria": {
+  "tri": 12652,
+  "L": 8.0,
+  "P": 9.0,
+  "H": 4.03,
+  "piso": 0.47,
+  "beiral": 2.43,
+  "cumeeira": 4.03,
+  "parede_topo": 3.9,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H04_A_Abastada": {
+  "tri": 22460,
+  "L": 12.0,
+  "P": 13.0,
+  "H": 4.37,
+  "piso": 0.17,
+  "beiral": 2.48,
+  "cumeeira": 4.37,
+  "parede_topo": 2.59,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H04_B_Abastada": {
+  "tri": 19216,
+  "L": 14.0,
+  "P": 11.0,
+  "H": 4.3,
+  "piso": 0.17,
+  "beiral": 2.49,
+  "cumeeira": 4.3,
+  "parede_topo": 2.59,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H04_C_Abastada": {
+  "tri": 23160,
+  "L": 12.0,
+  "P": 13.0,
+  "H": 5.6,
+  "piso": 0.17,
+  "beiral": 2.49,
+  "cumeeira": 5.6,
+  "parede_topo": 2.59,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H05_A_Artesao": {
+  "tri": 12476,
+  "L": 8.0,
+  "P": 9.0,
+  "H": 3.64,
+  "piso": 0.17,
+  "beiral": 2.25,
+  "cumeeira": 3.64,
+  "parede_topo": 3.51,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H05_B_Artesao": {
+  "tri": 9392,
+  "L": 6.0,
+  "P": 7.0,
+  "H": 3.36,
+  "piso": 0.17,
+  "beiral": 2.26,
+  "cumeeira": 3.36,
+  "parede_topo": 3.19,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H05_C_Artesao": {
+  "tri": 14412,
+  "L": 9.0,
+  "P": 10.0,
+  "H": 3.74,
+  "piso": 0.17,
+  "beiral": 2.25,
+  "cumeeira": 3.74,
+  "parede_topo": 3.6,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H06_A_Comerciante": {
+  "tri": 13620,
+  "L": 7.0,
+  "P": 9.0,
+  "H": 3.54,
+  "piso": 0.17,
+  "beiral": 2.22,
+  "cumeeira": 3.54,
+  "parede_topo": 3.41,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H06_B_Comerciante": {
+  "tri": 13512,
+  "L": 9.0,
+  "P": 8.0,
+  "H": 3.71,
+  "piso": 0.17,
+  "beiral": 2.26,
+  "cumeeira": 3.71,
+  "parede_topo": 3.57,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H06_C_Comerciante": {
+  "tri": 16132,
+  "L": 9.0,
+  "P": 9.0,
+  "H": 3.56,
+  "piso": 0.17,
+  "beiral": 2.24,
+  "cumeeira": 3.56,
+  "parede_topo": 3.42,
+  "portas": [],
+  "janelas": []
+ },
+ "casas/H07_A_Periferica": {
+  "tri": 14620,
+  "L": 11.0,
+  "P": 12.0,
+  "H": 3.53,
+  "piso": 0.17,
+  "beiral": 1.92,
+  "cumeeira": 3.53,
+  "parede_topo": 3.39,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ],
+   [
+    0.15,
+    1.88,
+    1.11
+   ],
+   [
+    0.15,
+    2.11,
+    1.0
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H07_B_Periferica": {
+  "tri": 17736,
+  "L": 12.0,
+  "P": 12.0,
+  "H": 3.53,
+  "piso": 0.17,
+  "beiral": 1.89,
+  "cumeeira": 3.53,
+  "parede_topo": 3.39,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ],
+   [
+    0.15,
+    1.88,
+    1.11
+   ],
+   [
+    0.15,
+    2.11,
+    1.0
+   ]
+  ],
+  "janelas": []
+ },
+ "casas/H07_C_Periferica": {
+  "tri": 15132,
+  "L": 10.0,
+  "P": 14.0,
+  "H": 3.54,
+  "piso": 0.17,
+  "beiral": 1.95,
+  "cumeeira": 3.54,
+  "parede_topo": 3.39,
+  "portas": [
+   [
+    0.07,
+    1.94,
+    0.6
+   ],
+   [
+    0.15,
+    1.88,
+    1.11
+   ],
+   [
+    0.15,
+    2.11,
+    1.0
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H01_A_Popular": {
+  "tri": 6332,
+  "L": 5.0,
+  "P": 7.0,
+  "H": 3.13,
+  "piso": 0.17,
+  "beiral": 2.17,
+  "cumeeira": 3.13,
+  "parede_topo": 3.0,
+  "portas": [
+   [
+    0.07,
+    1.68,
+    0.69
+   ],
+   [
+    0.15,
+    2.13,
+    1.33
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H01_B_Popular": {
+  "tri": 4776,
+  "L": 7.0,
+  "P": 5.0,
+  "H": 3.1,
+  "piso": 0.17,
+  "beiral": 2.16,
+  "cumeeira": 3.1,
+  "parede_topo": 2.96,
+  "portas": [
+   [
+    0.15,
+    2.13,
+    1.33
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H01_C_Popular": {
+  "tri": 6024,
+  "L": 5.0,
+  "P": 7.0,
+  "H": 3.41,
+  "piso": 0.49,
+  "beiral": 2.33,
+  "cumeeira": 3.41,
+  "parede_topo": 3.28,
+  "portas": [
+   [
+    0.07,
+    1.68,
+    0.69
+   ],
+   [
+    0.47,
+    2.29,
+    1.33
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H02_A_PatioPopular": {
+  "tri": 8136,
+  "L": 6.0,
+  "P": 8.0,
+  "H": 3.0,
+  "piso": 0.17,
+  "beiral": 2.08,
+  "cumeeira": 3.0,
+  "parede_topo": 2.86,
+  "portas": [
+   [
+    0.07,
+    1.78,
+    0.69
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H02_B_PatioPopular": {
+  "tri": 7864,
+  "L": 8.0,
+  "P": 6.0,
+  "H": 3.06,
+  "piso": 0.17,
+  "beiral": 2.11,
+  "cumeeira": 3.06,
+  "parede_topo": 2.92,
+  "portas": [
+   [
+    0.07,
+    1.78,
+    0.69
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H02_C_PatioPopular": {
+  "tri": 8808,
+  "L": 6.0,
+  "P": 8.0,
+  "H": 5.01,
+  "piso": 0.17,
+  "beiral": 2.1,
+  "cumeeira": 5.01,
+  "parede_topo": 4.88,
+  "portas": [
+   [
+    0.07,
+    1.78,
+    0.69
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H03_A_Intermediaria": {
+  "tri": 10296,
+  "L": 8.0,
+  "P": 9.29,
+  "H": 3.4,
+  "piso": 0.17,
+  "beiral": 2.29,
+  "cumeeira": 3.4,
+  "parede_topo": 3.26,
+  "portas": [],
+  "janelas": []
+ },
+ "casas-v2/H03_C_Intermediaria": {
+  "tri": 10280,
+  "L": 8.0,
+  "P": 9.29,
+  "H": 3.7,
+  "piso": 0.47,
+  "beiral": 2.29,
+  "cumeeira": 3.7,
+  "parede_topo": 3.56,
+  "portas": [],
+  "janelas": []
+ },
+ "casas-v2/H04_C_Abastada": {
+  "tri": 19372,
+  "L": 12.0,
+  "P": 13.55,
+  "H": 5.25,
+  "piso": 0.17,
+  "beiral": 2.37,
+  "cumeeira": 5.25,
+  "parede_topo": 2.36,
+  "portas": [],
+  "janelas": []
+ },
+ "casas-v2/H05_A_Artesao": {
+  "tri": 10110,
+  "L": 8.0,
+  "P": 9.34,
+  "H": 3.26,
+  "piso": 0.17,
+  "beiral": 2.24,
+  "cumeeira": 3.26,
+  "parede_topo": 3.13,
+  "portas": [
+   [
+    0.07,
+    1.93,
+    0.72
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H05_B_Artesao": {
+  "tri": 7708,
+  "L": 6.0,
+  "P": 7.36,
+  "H": 3.36,
+  "piso": 0.17,
+  "beiral": 2.24,
+  "cumeeira": 3.36,
+  "parede_topo": 3.2,
+  "portas": [
+   [
+    0.07,
+    1.93,
+    0.72
+   ]
+  ],
+  "janelas": []
+ },
+ "casas-v2/H06_A_Comerciante": {
+  "tri": 11336,
+  "L": 7.0,
+  "P": 9.39,
+  "H": 3.2,
+  "piso": 0.17,
+  "beiral": 2.3,
+  "cumeeira": 3.2,
+  "parede_topo": 3.06,
+  "portas": [],
+  "janelas": []
+ },
+ "casas-v2/H06_C_Comerciante": {
+  "tri": 14696,
+  "L": 9.0,
+  "P": 9.28,
+  "H": 5.16,
+  "piso": 0.17,
+  "beiral": 2.3,
+  "cumeeira": 5.16,
+  "parede_topo": 5.03,
+  "portas": [],
+  "janelas": []
+ }
+}

@@ -1,14 +1,19 @@
 // Casa de Nikos (ambiente-piloto) no lote "house" da Planta C. Planta e móveis vêm da moradia do Nikos original
-// (index.html, "uma moradia ateniense visitável"): 18 × 16, pátio central, portão a leste, sem telhado.
+// (index.html, "uma moradia ateniense visitável"): 18 × 16, pátio central, portão a leste.
+// Por fora (paredes, porta, telhado): casa-nikos-exterior.js.
 // Coordenadas locais: x leste, z sul, a partir do centro da casa.
 import { LOC } from './planta.js';
 import { footprintBase } from './cidade.js';
 import { addOBB, addCirc, addPiso, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
+import { ceramicaPintada } from './ceramica-pintada.js';
 import { colocarGLB } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
+import { construirFamilia } from './familia.js';
+import { detalhesDaCasa } from './casa-detalhes.js';
+import { construirExteriorCasa } from './casa-nikos-exterior.js';
 
-const C = { mud: 0xd4c4a3, piso: 0xb9a186, patio: 0xc4b99f, pedra: 0xc8bba2, madeira: 0x9c7a58, ocre: 0xb47a53, linho: 0xe7d4b1, brasa: 0x6d3826, barro: 0xb4643c, preto: 0x2a1d15, telha: 0x9a6c5a };
+const C = { mud: 0xd4c4a3, piso: 0xb9a186, patio: 0xc4b99f, pedra: 0xc8bba2, madeira: 0x9c7a58, ocre: 0xb47a53, linho: 0xe7d4b1, brasa: 0x6d3826, barro: 0xb4643c, preto: 0x2a1d15 };
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const lathe = pts => new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), 14);
 const AMPH = [[0, 0], [.06, .02], [.16, .25], [.22, .55], [.2, .8], [.1, .9], [.07, 1.05], [.1, 1.08], [0, 1.08]];
@@ -36,8 +41,6 @@ export function construirCasa(scene) {
   // paredes externas: portão de 4,6 m a leste, para a rua
   parede(18, .55, 0, -8); parede(18, .55, 0, 8); parede(.55, 16, -9, 0);
   parede(.55, 5.7, 9, -5.15); parede(.55, 5.7, 9, 5.15);
-  caixa(bt, .8, .55, 4.6, 9, 3.125, 0, C.madeira);                           // verga (não bloqueia a câmera: evita corte brusco no portão)
-  for (const z of [-2.3, 2.3]) caixa(bt, .7, 3.2, .25, 9, 0, z, C.madeira);  // batentes
   // divisões internas (portas abertas para o pátio)
   parede(.48, 2.65, -3.4, -2.35, 2.6); parede(.48, 2.65, -3.4, 2.35, 2.6);
   parede(8, .48, -5.0, -4.0, 2.5); parede(5.3, .48, 6.2, -4.0, 2.5);
@@ -69,12 +72,11 @@ export function construirCasa(scene) {
   const amph = lathe(AMPH);
   add(amph, C.barro, 7, .3, -5.9, 1.3);                                  // pote de água da cozinha
   add(amph, C.barro, 5.3, .28, 6.2, 1.7); add(amph, C.preto, 7, .28, 6.0, 1.4); add(amph, C.ocre, 3.8, .28, 6.4, 1.6); // despensa
-  add(amph, C.barro, 1.65, .3, 5.7, .85); add(amph, C.ocre, 10.45, .1, 3.2, 1.45);                                      // pátio e portão
+  add(amph, C.barro, 1.65, .3, 5.7, .85); add(amph, C.ocre, 10.45, .1, 3.2, 1.45).material = ceramicaPintada();                                      // pátio e portão
   add(new THREE.CylinderGeometry(.92, 1.0, .45, 20), C.pedra, .5, .49, .1);
   add(new THREE.CylinderGeometry(.8, .8, .06, 24), 0x6fa8c9, .5, .73, .1);
   add(new THREE.CylinderGeometry(.45, .37, .10, 18), C.barro, 3.97, 1.17, -1.52);
   add(new THREE.SphereGeometry(.16, 10, 8), 0xc99656, 4.83, 1.28, -1.55).scale.set(1.67, .70, 1.18); // pão
-  const telhado = add(new THREE.BoxGeometry(6.0, .22, 2.6), C.telha, -6.0, 3.0, -6.2); telhado.rotation.x = .22;
   // modelos da versão estável (D-004), como no Nikos original
   colocarGLB('lowpoly/pithos_jar.glb', g, { x: 7.7, z: 4.2, y: .2, s: .75 }); addCirc(CASA.x + 7.7, CASA.z + 4.2, .6, 'pithos');
   colocarGLB('comida/cheese.glb', g, { x: 4.3, z: -1.95, y: 1.11, s: .32 });
@@ -85,6 +87,10 @@ export function construirCasa(scene) {
   avo.g.position.set(3.2, .29, -1.6); avo.g.rotation.y = Math.atan2(9 - 3.2, 0 + 1.6); g.add(avo.g);
   addCirc(...W(3.2, -1.6), .4, 'avo');
   CASA.avo = avo;
+
+  construirExteriorCasa(g, CASA.x, CASA.z, CASA.y);   // fachadas, porta, janelas e telhado (D-089); só desenho, sem colisão
+  detalhesDaCasa(g, CASA.x, CASA.z);   // azeitonas, lamparina, esteira, banquinhos e a mesa do jantar (Fase 8.1)
+  construirFamilia(g, CASA.x, CASA.z);   // mãe, avó, filha, crianças e trabalhadoras (do original)
 
   // objetos da missão de Héstia (aparecem só na etapa de coleta)
   CASA.itens = [

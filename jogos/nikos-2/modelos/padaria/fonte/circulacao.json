@@ -1,0 +1,92 @@
+{
+ "raio": 0.55,
+ "malha": 0.05,
+ "rotas": {
+  "boca_do_forno": {
+   "alcancado": true,
+   "ponto": [
+    3.45,
+    0.95
+   ],
+   "comprimento": 12.62,
+   "folga_minima": 0.55,
+   "pontos": 200
+  },
+  "moinho_de_sela": {
+   "alcancado": true,
+   "ponto": [
+    -2.725,
+    -0.2
+   ],
+   "comprimento": 7.91,
+   "folga_minima": 0.551,
+   "pontos": 121
+  },
+  "moinho_de_olinto": {
+   "alcancado": true,
+   "ponto": [
+    0.264,
+    1.328
+   ],
+   "comprimento": 10.35,
+   "folga_minima": 0.552,
+   "pontos": 152
+  },
+  "balcao_lado_de_dentro": {
+   "alcancado": true,
+   "ponto": [
+    1.65,
+    -2.28
+   ],
+   "comprimento": 8.68,
+   "folga_minima": 0.552,
+   "pontos": 137
+  },
+  "venda_lado_de_fora": {
+   "alcancado": true,
+   "ponto": [
+    1.65,
+    -4.7
+   ],
+   "comprimento": 5.14,
+   "folga_minima": 0.7,
+   "pontos": 74
+  },
+  "mesa_de_amassar": {
+   "alcancado": true,
+   "ponto": [
+    1.55,
+    -1.16
+   ],
+   "comprimento": 8.9,
+   "folga_minima": 0.552,
+   "pontos": 135
+  }
+ },
+ "bloqueios": {
+  "forno": true,
+  "moinho_de_sela": true,
+  "moinho_de_olinto": true,
+  "pino_da_alavanca": true,
+  "balcao_de_venda": true,
+  "mesa_de_amassar": true,
+  "prateleira": true,
+  "banqueta_do_forno": true,
+  "banqueta_do_balcao": true,
+  "sacos_de_grao": true,
+  "jarro_1": true,
+  "jarro_2": true,
+  "cesto_de_cevada": true,
+  "lenha": true,
+  "jarro_fachada_1": true,
+  "jarro_fachada_2": true,
+  "parede_norte": true,
+  "peitoril_de_venda": true
+ },
+ "eixo_principal": {
+  "x": -2.0,
+  "largura_minima": 3.9,
+  "amostras": 45
+ },
+ "aprovado": true
+}

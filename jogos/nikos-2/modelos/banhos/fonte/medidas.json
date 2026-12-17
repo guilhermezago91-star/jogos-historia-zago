@@ -1,0 +1,952 @@
+{
+ "colisores": {
+  "terreo": [
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.777,
+    "y": 1.345,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.721,
+    "y": 1.589,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.649,
+    "y": 1.828,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.561,
+    "y": 2.062,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.459,
+    "y": 2.29,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.342,
+    "y": 2.511,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.211,
+    "y": 2.724,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.066,
+    "y": 2.928,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.909,
+    "y": 3.122,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.739,
+    "y": 3.305,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.558,
+    "y": 3.478,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.366,
+    "y": 3.637,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.164,
+    "y": 3.785,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.048,
+    "y": 3.918,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.267,
+    "y": 4.038,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.494,
+    "y": 4.143,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.727,
+    "y": 4.233,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.965,
+    "y": 4.308,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -1.208,
+    "y": 4.368,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -1.454,
+    "y": 4.411,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -1.703,
+    "y": 4.439,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -1.952,
+    "y": 4.45,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -2.202,
+    "y": 4.445,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -2.451,
+    "y": 4.423,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -2.699,
+    "y": 4.386,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -2.943,
+    "y": 4.333,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.183,
+    "y": 4.264,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.418,
+    "y": 4.179,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.647,
+    "y": 4.08,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.87,
+    "y": 3.965,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.084,
+    "y": 3.837,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.29,
+    "y": 3.695,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.486,
+    "y": 3.54,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.671,
+    "y": 3.372,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.846,
+    "y": 3.193,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.008,
+    "y": 3.003,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.158,
+    "y": 2.803,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.294,
+    "y": 2.593,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.416,
+    "y": 2.375,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.524,
+    "y": 2.15,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.617,
+    "y": 1.918,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.695,
+    "y": 1.68,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.758,
+    "y": 1.438,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.804,
+    "y": 1.193,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.835,
+    "y": 0.945,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.849,
+    "y": 0.695,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.847,
+    "y": 0.445,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.829,
+    "y": 0.196,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.794,
+    "y": -0.052,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.744,
+    "y": -0.297,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.678,
+    "y": -0.538,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.597,
+    "y": -0.774,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.5,
+    "y": -1.004,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.388,
+    "y": -1.228,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.263,
+    "y": -1.444,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -5.123,
+    "y": -1.652,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.97,
+    "y": -1.849,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.805,
+    "y": -2.037,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.628,
+    "y": -2.213,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.44,
+    "y": -2.378,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.242,
+    "y": -2.53,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -4.034,
+    "y": -2.669,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.817,
+    "y": -2.794,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.593,
+    "y": -2.905,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.363,
+    "y": -3.001,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -3.126,
+    "y": -3.082,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -2.885,
+    "y": -3.147,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -1.15,
+    "y": -3.155,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.908,
+    "y": -3.092,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.671,
+    "y": -3.013,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.439,
+    "y": -2.919,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": -0.214,
+    "y": -2.811,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.004,
+    "y": -2.688,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.213,
+    "y": -2.551,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.413,
+    "y": -2.4,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.602,
+    "y": -2.237,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.781,
+    "y": -2.063,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 0.948,
+    "y": -1.877,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.102,
+    "y": -1.68,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.244,
+    "y": -1.474,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.371,
+    "y": -1.259,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.485,
+    "y": -1.036,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.584,
+    "y": -0.807,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.667,
+    "y": -0.571,
+    "r": 0.18
+   },
+   {
+    "nome": "parede circular",
+    "tipo": "circulo",
+    "x": 1.736,
+    "y": -0.331,
+    "r": 0.18
+   },
+   {
+    "nome": "portal",
+    "tipo": "caixa",
+    "x": -2.85,
+    "y": -3.725,
+    "sx": 0.5,
+    "sy": 1.35,
+    "rot": 0
+   },
+   {
+    "nome": "portal",
+    "tipo": "caixa",
+    "x": -1.15,
+    "y": -3.725,
+    "sx": 0.5,
+    "sy": 1.35,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede leste",
+    "tipo": "caixa",
+    "x": 5.85,
+    "y": 0.6,
+    "sx": 0.3,
+    "sy": 8.3,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede sul",
+    "tipo": "caixa",
+    "x": 4.0,
+    "y": -3.4,
+    "sx": 4.0,
+    "sy": 0.3,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede norte",
+    "tipo": "caixa",
+    "x": 2.65,
+    "y": 4.6,
+    "sx": 1.3,
+    "sy": 0.3,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede norte",
+    "tipo": "caixa",
+    "x": 5.3,
+    "y": 4.6,
+    "sx": 1.4,
+    "sy": 0.3,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede oeste",
+    "tipo": "caixa",
+    "x": 2.15,
+    "y": -1.805,
+    "sx": 0.3,
+    "sy": 3.49,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · parede oeste",
+    "tipo": "caixa",
+    "x": 2.15,
+    "y": 3.005,
+    "sx": 0.3,
+    "sy": 3.49,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · divisória sul",
+    "tipo": "caixa",
+    "x": 2.375,
+    "y": -0.9,
+    "sx": 0.15,
+    "sy": 0.2,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · divisória sul",
+    "tipo": "caixa",
+    "x": 4.725,
+    "y": -0.9,
+    "sx": 1.95,
+    "sy": 0.2,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · divisória norte",
+    "tipo": "caixa",
+    "x": 2.375,
+    "y": 2.0,
+    "sx": 0.15,
+    "sy": 0.2,
+    "rot": 0
+   },
+   {
+    "nome": "Anexo · divisória norte",
+    "tipo": "caixa",
+    "x": 4.725,
+    "y": 2.0,
+    "sx": 1.95,
+    "sy": 0.2,
+    "rot": 0
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": 0.941,
+    "y": 1.971,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -0.206,
+    "y": 3.304,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -1.879,
+    "y": 3.843,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -3.587,
+    "y": 3.43,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -4.83,
+    "y": 2.187,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -5.243,
+    "y": 0.479,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -4.704,
+    "y": -1.194,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -3.371,
+    "y": -2.341,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": -0.377,
+    "y": -2.21,
+    "r": 0.42
+   },
+   {
+    "nome": "banheira",
+    "tipo": "circulo",
+    "x": 0.81,
+    "y": -1.023,
+    "r": 0.42
+   },
+   {
+    "nome": "fornalha",
+    "tipo": "caixa",
+    "x": 5.125,
+    "y": 0.6,
+    "sx": 1.15,
+    "sy": 1.2,
+    "rot": 0
+   },
+   {
+    "nome": "reservatório",
+    "tipo": "caixa",
+    "x": 4.34,
+    "y": -2.805,
+    "sx": 2.68,
+    "sy": 0.85,
+    "rot": 0
+   },
+   {
+    "nome": "cisterna",
+    "tipo": "circulo",
+    "x": 4.95,
+    "y": 3.35,
+    "r": 0.419
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -1.45,
+    "y": 1.15,
+    "r": 0.294
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": -2.05,
+    "y": 1.45,
+    "r": 0.238
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 2.75,
+    "y": 4.05,
+    "r": 0.35
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 2.75,
+    "y": 3.25,
+    "r": 0.315
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 2.75,
+    "y": -2.9,
+    "r": 0.252
+   },
+   {
+    "nome": "jarro",
+    "tipo": "circulo",
+    "x": 5.4,
+    "y": 1.55,
+    "r": 0.238
+   },
+   {
+    "nome": "lenha",
+    "tipo": "caixa",
+    "x": 5.18,
+    "y": -0.38,
+    "sx": 0.95,
+    "sy": 0.686,
+    "rot": 0
+   }
+  ]
+ },
+ "pontos": {
+  "terreo": {
+   "banheira_1": [
+    -0.011,
+    1.528
+   ],
+   "banheira_2": [
+    -0.786,
+    2.429
+   ],
+   "banheira_3": [
+    -1.918,
+    2.793
+   ],
+   "banheira_4": [
+    -3.074,
+    2.514
+   ],
+   "banheira_5": [
+    -3.914,
+    1.674
+   ],
+   "banheira_6": [
+    -4.193,
+    0.518
+   ],
+   "banheira_7": [
+    -3.829,
+    -0.614
+   ],
+   "banheira_8": [
+    -2.928,
+    -1.389
+   ],
+   "banheira_9": [
+    -0.902,
+    -1.301
+   ],
+   "banheira_10": [
+    -0.099,
+    -0.497
+   ],
+   "rua": [
+    -2.0,
+    -6.2
+   ],
+   "fora_porta_servico": [
+    3.9499999999999997,
+    6.2
+   ],
+   "servico_fornalha": [
+    3.85,
+    0.6
+   ],
+   "reservatorio": [
+    4.3,
+    -1.69
+   ],
+   "cisterna": [
+    3.75,
+    3.2
+   ],
+   "deposito_jarros": [
+    3.9,
+    3.8
+   ],
+   "saida_drenagem": [
+    -7.614,
+    -1.213
+   ]
+  }
+ },
+ "casca": {
+  "envelope": "sala circular de 8 u de diâmetro + anexo de 4.0 x 8.3 u",
+  "parede": 0.3,
+  "piso": 0.2,
+  "topo_paredes": 3.0,
+  "cumeeira": 4.64,
+  "porta": {
+   "largura": 1.2,
+   "altura_livre": 2.1
+  },
+  "banheiras": 10
+ },
+ "eixos": "Blender: X leste, Y norte, Z alto. No three.js: x = X, z = -Y.",
+ "triangulos": {
+  "corpo": 3494,
+  "cobertura": 1390,
+  "equipamentos": 1424,
+  "utensilios": 1382
+ },
+ "triangulos_total": 7690,
+ "extensao": [
+  13.169,
+  9.4,
+  4.782
+ ]
+}

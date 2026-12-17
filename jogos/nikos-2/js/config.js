@@ -1,10 +1,37 @@
 // Configurações compartilhadas por vários módulos. Constantes de um sistema só ficam no próprio módulo.
 
 export const ASSETS = '../nikos/';                       // D-004: assets da versão estável, somente leitura
-export const DATA_URL = 'data/planta-c-v1.2.json';       // Planta C (referência cartográfica oficial)
+// Erecteion em obras com as Cariátides, ligado por padrão desde 14/12/2026 (D-108). ?erecteion=antigo volta ao anterior, com a planta v1.7.
+export const ERECTEION_NOVO = !/erecteion=antigo/.test(location.search);
+export const DATA_URL = ERECTEION_NOVO ? 'data/planta-c-v1.8.json' : 'data/planta-c-v1.7.json';   // Planta C v1.8 (= v1.7 + lote maior do Erecteion, D-108; v1.7 = v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2
+export const RESIDENCIAL = !/semresidencial/.test(location.search);   // ?semresidencial: volta aos quarteirões 019, 065 e 067 como blocos simples (D-074)
+export const BLOCOS_PILOTO = ['block_019', 'block_065', 'block_067'];
+// Interiores 06/12/2026: casas revisadas (casas-v2, interiores percorríveis) e, no 019, as duas casas do 0 A.D. trocadas por casas da
+// biblioteca nova nos mesmos lotes da Planta C. ?casasv1 volta às casas do Opus e às casas do 0 A.D.
+export const RESID_V2 = RESIDENCIAL && !/casasv1/.test(location.search);   // pilotos residenciais (Cerâmico, Melite, Kydathenaion)
+export const INICIO_PILOTO = (location.search.match(/inicio=(019|065|067)/) || [])[1] || null;   // ?inicio=019|065|067: Nikos começa na rua daquele quarteirão-piloto (D-074)
+// Quarteirão experimental block_022 (06/12/2026, aguarda aprovação): ?quarteirao=novo mostra as casas novas; ?quarteirao=antigo, o bloco simples.
+// Q022_PADRAO diz o que vale sem nada no endereço; 'novo' desde a aprovação da D-076 (06/12/2026); ?quarteirao=antigo volta ao bloco simples.
+const Q022_PADRAO = 'novo';
+export const Q022_NOVO = ((location.search.match(/quarteirao=(novo|antigo)/) || [])[1] || Q022_PADRAO) === 'novo';
+// Quarteirão 056 (seis casas, loja, oficina e gente), aprovado pelo professor e ligado por padrão (D-123). ?urb056=0 volta ao bloco simples.
+export const Q056_EXPERIMENTAL = new URLSearchParams(location.search).get('urb056') !== '0';
+// Muralha da cidade com as peças do 0 A.D. do Nikos 1.0, aprovada pelo professor (D-122). ?muralha=antiga volta aos volumes simples.
+export const MURALHA_NOVA = !/muralha=antiga/.test(location.search);
+export const OLIVAL_NOVO = !/olival=antigo/.test(location.search);   // padrão desde 07/12/2026 (D-079): oliveiras do 0 A.D.; ?olival=antigo volta às antigas
+// Montanha da Acrópole modelada no Blender (13/12/2026): estilo aprovado pelo professor, ligada por padrão em 14/12/2026 (D-102). ?montanha=antiga volta à encosta anterior.
+export const MONTANHA_NOVA = !/montanha=antiga/.test(location.search);
+// Propileus reconstruídos, tamanho maior escolhido pelo professor (D-103). ?propileu=antigo volta à representação anterior.
+export const PROPILEU_NOVO = !/propileu=antigo/.test(location.search);
+// Partenon aberto: Nikos entra andando (D-104, D-105). Ligado por padrão desde 14/12/2026; ?partenon=antigo volta ao anterior.
+export const PARTENON_NOVO = !/partenon=antigo/.test(location.search);
+// Esculturas do Partenon feitas com escaneamentos antigos (D-106, D-107). ?esculturas=antigas volta às figuras simples.
+export const ESCULTURAS_NOVAS = !/esculturas=antigas/.test(location.search);
+// Nikos com corpo, roupa e rosto modelados no Blender (D-130). ?nikos=antigo volta ao boneco anterior.
+export const NIKOS_NOVO = !/[?&]nikos=antigo/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

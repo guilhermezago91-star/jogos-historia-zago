@@ -1,11 +1,20 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt } from './planta.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
+import * as MURALHA from './muralha.js';
+import { CHAO_NOVO, corChao } from './chao.js';
+import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
+import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
+import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
+import { construirFloraCorredor } from './flora-corredor.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
+import { construirViaPanatenaica } from './via-panatenaica.js';
+import { CAMINHOS_PLATO } from './acropole-chao.js';   // os caminhos do alto da Acrópole são desenhados lá (D-112)
 
 const WALL_H = 6.5, WALL_T = 3;
+const RIO_VAO = 4, RIO_ARCO = 1.8;   // passagem do Erídano sob a muralha: largura perpendicular ao rio e altura livre sobre o chão
 export const STRUCT = Object.create(null); // pegadas construídas {x,z,w,d}
 export const RURAL_COLORS = { olive: [0.52, 0.58, 0.30], vine: [0.55, 0.52, 0.28], grain: [0.78, 0.68, 0.33], farm: [0.66, 0.58, 0.36], cemetery: [0.64, 0.62, 0.56], grove: [0.40, 0.52, 0.28] };
 export const STYLE = {
@@ -18,7 +27,12 @@ export const STYLE = {
   heliaia: { h: 5, c: 0xcdbb93 }, horos: { h: 1.3, c: 0x8f8c84 }, demosion_sema: { h: 0.9, c: 0xc4c0b6, walkable: true }
 };
 // pegadas montadas por outro módulo (não viram caixa aqui)
-const MONTADAS_FORA = new Set(['house']);
+const MONTADAS_FORA = new Set(['house',
+  'hephaestus', 'tholos', 'bouleuterion', 'royal_stoa', 'painted_stoa', 'zeus_stoa', 'south_stoa', 'altar', 'eponymous', 'tyrannicides', 'fountain', 'heliaia', 'horos',   // Ágora: agora.js (Fase 6.1)
+  'propylaea', 'parthenon', 'erechtheion', 'nike', 'promachos', 'sacred_olive',   // Acrópole: acropole.js (Fase 6.3)
+  'theatre', 'dionysus',   // Teatro de Dioniso: teatro.js (D-058); templo antigo de Dioniso: teatro-santuario.js (D-060)
+  'prytaneion',   // Pritaneu: pritaneu.js (D-101)
+  'academy']);   // ginásio da Academia: academia.js (D-062)
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
@@ -29,22 +43,47 @@ export function construirCidade(scene) {
   buildStructures(scene);
   buildWallAndGates(scene);
   buildBlocks(scene);
-  buildRural(scene);
+  if (Q022_NOVO) BLOCO_022 = buildBlocks(scene, separado022);
+  if (Q056_EXPERIMENTAL) BLOCO_056 = buildBlocks(scene, separado056);
+  construirFloraCorredor(scene, { distToRoads, nearFootprint, arvores: buildRural(scene) });   // D-064
 }
 
 /* ---------- terreno ---------- */
-function groundColor(x, z, h) {
+export function groundColor(x, z, h) {
+  if (CHAO_NOVO) return corChao(x, z, h);
   let c = [0.60, 0.62, 0.37];
   if (pointInPoly(x, z, D.wall)) c = [0.78, 0.69, 0.50];
+  if (h > 22.5) c = [0.80, 0.76, 0.66];   // platô da Acrópole: laje clara
   const ac = D.agora_core.bounds;
   if (x >= ac[0] && x <= ac[2] && z >= ac[1] && z <= ac[3]) c = [0.87, 0.80, 0.62];
   for (const r of D.rural_plots) if (Math.abs(x - r.x) <= r.w / 2 && Math.abs(z - r.z) <= r.h / 2) { c = RURAL_COLORS[r.kind].slice(); break; }
   if (h > 0.6) { const k = Math.min(h / 22, 1) * 0.55; c = [c[0] + (0.62 - c[0]) * k, c[1] + (0.58 - c[1]) * k, c[2] + (0.50 - c[2]) * k]; }
   const n = (hash2(Math.floor(x / 3), Math.floor(z / 3)) - 0.5) * 0.06;
+  const pm = pnyxMasc(x, z); if (pm > 0) { const k = pm * .8; c = [c[0] + (.76 - c[0]) * k, c[1] + (.66 - c[1]) * k, c[2] + (.47 - c[2]) * k]; }   // terra batida da Pnyx
+  const dg = LOC.dipylon; if (dg) { const dd = Math.hypot(x - dg.x, z - dg.z); if (dd < 12) { const k = (1 - Math.max(0, (dd - 6) / 6)) * .75; c = [c[0] + (.80 - c[0]) * k, c[1] + (.71 - c[1]) * k, c[2] + (.52 - c[2]) * k]; } }   // terra batida na saída do Dípilo
+  const f = fossoProf(x, z); if (f > .05) { const k = Math.min(f / 1.2, 1) * .45; c = [c[0] + (.50 - c[0]) * k, c[1] + (.40 - c[1]) * k, c[2] + (.28 - c[2]) * k]; }   // fundo do fosso: terra escura
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n, 0, 1)];
 }
+const TERRENO = { STEP: 2, X0: -300, Z0: -250 };
+let COR_TERRENO = null;   // cores dos vértices da malha do terreno: a Via Panatenaica (D-078) se funde a elas, que é o que aparece na tela
+// cor do terreno num ponto, interpolada nos mesmos triângulos da malha de buildTerrain (diagonal de b a c2)
+function corTerreno(x, z) {
+  const { STEP, X0, Z0 } = TERRENO, NX = 300, NZ = 250, u = clamp((x - X0) / STEP, 0, NX - 1e-6), v = clamp((z - Z0) / STEP, 0, NZ - 1e-6);
+  const i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, c = COR_TERRENO, g = (a, b, q) => c[(b * (NX + 1) + a) * 3 + q];
+  return [0, 1, 2].map(q => fu + fv <= 1 ? g(i, j, q) + (g(i + 1, j, q) - g(i, j, q)) * fu + (g(i, j + 1, q) - g(i, j, q)) * fv
+    : g(i + 1, j + 1, q) + (g(i + 1, j, q) - g(i + 1, j + 1, q)) * (1 - fv) + (g(i, j + 1, q) - g(i + 1, j + 1, q)) * (1 - fu));
+}
+// altura do chão como ele aparece na tela: os mesmos triângulos da malha de buildTerrain (vértices em Hv a cada 2 u).
+// Entre os vértices, a malha pode ficar acima de Hv/Hg (ex.: na escarpa da Acrópole junto do teatro, D-068).
+export function alturaDesenhada(x, z) {
+  const { STEP, X0, Z0 } = TERRENO, u = (x - X0) / STEP, v = (z - Z0) / STEP, i = Math.floor(u), j = Math.floor(v), fx = u - i, fz = v - j;
+  const h = (a, b) => Hv(X0 + a * STEP, Z0 + b * STEP), ha = h(i, j), hb = h(i + 1, j), hc = h(i, j + 1);
+  if (fx + fz <= 1) return ha + (hb - ha) * fx + (hc - ha) * fz;          // triângulo a, c2, b
+  const hd = h(i + 1, j + 1); return hd + (hc - hd) * (1 - fx) + (hb - hd) * (1 - fz);   // triângulo b, c2, d
+}
+
 function buildTerrain(scene) {
-  const STEP = 2, X0 = -300, Z0 = -250, NX = 300, NZ = 250;
+  const { STEP, X0, Z0 } = TERRENO, NX = 300, NZ = 250;
   const pos = new Float32Array((NX + 1) * (NZ + 1) * 3), col = new Float32Array((NX + 1) * (NZ + 1) * 3), idx = new Uint32Array(NX * NZ * 6);
   let k = 0;
   for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
@@ -57,14 +96,16 @@ function buildTerrain(scene) {
     const a = j * (NX + 1) + i, b = a + 1, c2 = a + NX + 1, d = c2 + 1;
     idx[q++] = a; idx[q++] = c2; idx[q++] = b; idx[q++] = b; idx[q++] = c2; idx[q++] = d;
   }
+  COR_TERRENO = col;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setIndex(new THREE.BufferAttribute(idx, 1));
   g.computeVertexNormals();
-  add(scene, new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+  const terreno = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })); terreno.name = 'terreno';
+  add(scene, terreno);
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: new THREE.Color(0.58, 0.60, 0.38) }));
-  far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
+  far.name = 'terreno-longe'; far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
 }
 
 /* ---------- rio e pontes ---------- */
@@ -101,8 +142,19 @@ function buildRiverAndBridges(scene) {
 /* ---------- ruas ---------- */
 const ROAD_STYLE = { main: { c: 0xe6d6a8, y: 0.14 }, secondary: { c: 0xd8c692, y: 0.11 }, pedestrian: { c: 0xc9b685, y: 0.08 } };
 function buildRoads(scene) {
-  const parts = D.roads.map(r => { const st = ROAD_STYLE[r.type]; return ribbon(r.points, r.width / 2, st.y, Hg, st.c); });
-  add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  const parts = D.roads.filter(r => r.id !== 'panatenaica' && !CAMINHOS_PLATO.includes(r.id)).map(r => {
+    const st = ROAD_STYLE[r.type];
+    return ribbon(r.points, r.width / 2, st.y, Hg, st.c);
+  });
+  // Via Panatenaica (D-078): malha própria, com textura e cor por vértice. Na praça plana a faixa acompanha o nível em que os
+  // personagens pisam; a transição de 6 u em cada ponta preserva a altura nas outras regiões (igual ao que já era).
+  const via = D.roads.find(r => r.id === 'panatenaica'), stv = ROAD_STYLE[via.type];
+  const altura = (x, z) => {
+    const faixa = clamp(Math.min((z + 55) / 6, (13 - z) / 6), 0, 1);
+    return Hg(x, z) + stv.y - (stv.y - .005) * faixa;
+  };
+  add(scene, construirViaPanatenaica({ pontos: via.points, altura, chao: Hg, solo: corTerreno }));
+  add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })).name = 'ruas-fitas';
 }
 
 /* ---------- estruturas (volumes simples) ---------- */
@@ -115,18 +167,10 @@ function buildStructures(scene) {
   const bt = new Batch();
   D.footprints.forEach(f => {
     const L = LOC[f.id], st = STYLE[f.id]; if (!L || !st) return;
-    const cx = L.x, cz = L.z, w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
+    const cx = L.x, cz = L.z + (f.dz || 0), w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
     STRUCT[f.id] = { x: cx, z: cz, w, d };
     if (MONTADAS_FORA.has(f.id)) return;
-    if (f.id === 'theatre') { buildTheatre(bt, cx, cz, w, d, b); addOBB(cx, cz, w / 2, d / 2, 0, 'theatre'); return; }
-    if (f.id === 'propylaea') { buildPropylaea(bt, cx, cz, w, d, b, st); return; }
     if (f.id === 'tholos' || f.shape === 'circle') return;
-    if (f.id === 'sacred_olive') {
-      const by = b.hi;
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.7, 2.4, 8), new THREE.MeshLambertMaterial({ color: 0x6e5a3a })); trunk.position.set(cx, by + 1.2, cz);
-      const crown = new THREE.Mesh(new THREE.SphereGeometry(2.6, 10, 8), new THREE.MeshLambertMaterial({ color: 0x8aa05c })); crown.position.set(cx, by + 4.2, cz);
-      add(scene, trunk, true); add(scene, crown, true); addCirc(cx, cz, 2.2, 'sacred_olive'); return;
-    }
     let y0 = b.lo - 0.25, h = (b.hi - b.lo) + st.h + 0.25;
     if (st.plinth) { bt.box(cx, y0, cz, w + 1.6, (b.hi - b.lo) + 0.25 + st.plinth, d + 1.6, 0, 0xbfb7a3); y0 += st.plinth; h = (b.hi - b.lo) + st.h + 0.25 - st.plinth; }
     bt.box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
@@ -134,13 +178,8 @@ function buildStructures(scene) {
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(o => bt.box(cx + o[0] * (w / 2 + 0.5), b.lo, cz + o[1] * (d / 2 + 0.5), 0.35, st.h + (b.hi - b.lo) + 1.8, 0.35, 0, 0x7a5a30));
     if (!st.walkable) addOBB(cx, cz, w / 2, d / 2, 0, f.id);
   });
-  // Tholos (cilindro)
-  const th = LOC.tholos, tb = footprintBase(th.x, th.z, 12, 12);
-  const tm = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, (tb.hi - tb.lo) + 6, 16), new THREE.MeshLambertMaterial({ color: 0xcfa36f }));
-  tm.position.set(th.x, tb.lo + ((tb.hi - tb.lo) + 6) / 2, th.z); add(scene, tm, true);
-  const tr = new THREE.Mesh(new THREE.ConeGeometry(6.6, 2.6, 16), new THREE.MeshLambertMaterial({ color: 0xa8704a }));
-  tr.position.set(th.x, tb.hi + 7.3, th.z); scene.add(tr);
-  addCirc(th.x, th.z, 6, 'tholos'); STRUCT.tholos = { x: th.x, z: th.z, w: 12, d: 12 };
+  // Tholos: o prédio (parede, telhado, mesa) é de agora.js; aqui só fica a pegada, para as árvores e os rótulos
+  STRUCT.tholos = { x: LOC.tholos.x, z: LOC.tholos.z, w: 12, d: 12 };
   // Demosion Sema: estelas (não sólidas)
   const ds = LOC.demosion_sema;
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) bt.box(ds.x - 3.4 + i * 3.4, Hg(ds.x, ds.z), ds.z - 1.8 + j * 3.6, 0.9, 1.6, 0.5, 0, 0xd2cec4);
@@ -151,42 +190,42 @@ function buildStructures(scene) {
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
 }
-function buildPropylaea(bt, cx, cz, w, d, b, st) {
-  // duas alas com passagem central no eixo leste-oeste (rota da Acrópole)
-  const gapH = 3, zN = cz - d / 2, zS = cz + d / 2, gz0 = 80 - gapH, gz1 = 80 + gapH, y0 = b.lo - 0.3, top = b.hi + st.h;
-  bt.box(cx, y0, (zN + gz0) / 2, w, top - y0, gz0 - zN, 0, st.c);
-  bt.box(cx, y0, (gz1 + zS) / 2, w, top - y0, zS - gz1, 0, st.c);
-  bt.box(cx, top - 1.6, 80, w, 1.6, gapH * 2, 0, 0xd9d2c0);
-  addOBB(cx, (zN + gz0) / 2, w / 2, (gz0 - zN) / 2, 0, 'propylaea_n');
-  addOBB(cx, (gz1 + zS) / 2, w / 2, (zS - gz1) / 2, 0, 'propylaea_s');
-}
-function buildTheatre(bt, cx, cz, w, d, b) {
-  const zN = cz - d / 2, zS = cz + d / 2, y0 = b.lo - 0.3;
-  for (let k = 0; k < 5; k++) { const zz = zN + k * 2.4; bt.box(cx, y0, zz + 1.2, w, (b.hi - b.lo) + 0.3 + 1.1 + (4 - k) * 1.1, 2.4, 0, 0xdcd3ba); }
-  bt.box(cx, y0, zN + 12 + 3, w, (b.lo - y0) + 0.9, 6, 0, 0xc9bc9a);
-  bt.box(cx, y0, zS - 0.8, w, (b.lo - y0) + 5, 1.6, 0, 0xd3c8a8);
-}
-
 /* ---------- muralha com vãos ---------- */
 function buildWallAndGates(scene) {
-  const bt = new Batch(), W = D.wall, gates = D.gates;
+  const bt = new Batch(), btNova = new Batch(), W = D.wall, gates = D.gates, pedra = MURALHA_NOVA ? MURALHA.conjunto() : null, btPedra = pedra ? btNova : bt;
   for (let i = 0; i < W.length - 1; i++) {
     const a = W[i], b = W[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L, ang = Math.atan2(uz, ux), cuts = [];
     gates.forEach(g => {
       const gx = g.x - a[0], gz = g.z - a[1], t = gx * ux + gz * uz, perp = Math.abs(-gx * uz + gz * ux);
       if (perp < 2 && t > -g.width / 2 - 0.1 && t < L + g.width / 2 + 0.1) cuts.push([t - g.width / 2, t + g.width / 2]);
     });
+    // onde o Erídano cruza a muralha, a água passa por baixo de um arco (antes, entrava na pedra maciça):
+    // vão só visual, com verga por cima; a colisão da muralha continua inteira ali
+    for (let r = 0; r < RIVER.length - 1; r++) {
+      const p = RIVER[r], q = RIVER[r + 1], dx = q[0] - p[0], dz = q[1] - p[1], den = ux * dz - uz * dx;
+      if (Math.abs(den) < 1e-6) continue;
+      const wx = p[0] - a[0], wz = p[1] - a[1], t = (wx * dz - wz * dx) / den, s = (wx * uz - wz * ux) / den;
+      if (t < 0 || t > L || s < 0 || s > 1) continue;
+      const vao = RIO_VAO / Math.max(.35, Math.abs(den) / Math.hypot(dx, dz));   // cruzamento oblíquo: vão mais largo ao longo da muralha
+      cuts.push([t - vao / 2, t + vao / 2]);
+      const cx = a[0] + ux * t, cz = a[1] + uz * t, lo = Hg(cx, cz) - 1.2, hi = Math.max(Hg(cx - ux * vao / 2, cz - uz * vao / 2), Hg(cx + ux * vao / 2, cz + uz * vao / 2), Hg(cx, cz));
+      btPedra.box(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.35, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, WALL_T, -ang, 0xd0c19c);   // verga sobre a água
+      if (pedra) pedra.muro(cx, Hg(cx, cz) + RIO_ARCO, cz, vao + 0.2, hi + WALL_H - Hg(cx, cz) - RIO_ARCO, ang, WALL_T);
+      bt.box(cx, lo, cz, vao + 0.35, 1.2 - 0.5, WALL_T, -ang, 0xb8a984);                                               // soleira sob a água
+      addOBB(cx, cz, (vao + 0.35) / 2, WALL_T / 2, ang, 'wall');
+    }
     cuts.sort((p, q) => p[0] - q[0]);
     const solid = []; let cur = 0;
     cuts.forEach(c => { if (c[0] > cur) solid.push([cur, Math.min(c[0], L)]); cur = Math.max(cur, c[1]); });
     if (cur < L) solid.push([cur, L]);
     solid.forEach(sg => {
       const len = sg[1] - sg[0]; if (len < 0.4) return;
-      const n = Math.ceil(len / 6), st = len / n;
+      const n = Math.ceil(len / (a[1] > 150 && b[1] > 150 ? 4 : 6)), st = len / n;   // na Colina das Musas, degraus mais curtos (D-121)
       for (let k = 0; k < n; k++) {
         const mid = sg[0] + k * st + st / 2, cx = a[0] + ux * mid, cz = a[1] + uz * mid;
         const h0 = Hg(cx - ux * st / 2, cz - uz * st / 2), h1 = Hg(cx + ux * st / 2, cz + uz * st / 2), lo = Math.min(h0, h1, Hg(cx, cz)) - 1.2, hi = Math.max(h0, h1, Hg(cx, cz));
-        bt.box(cx, lo, cz, st + 0.35, (hi - lo) + WALL_H, WALL_T, -ang, 0xd0c19c);
+        if (pedra) pedra.muro(cx, lo, cz, st, (hi - lo) + WALL_H, ang, WALL_T);
+        btPedra.box(cx, lo, cz, st + 0.35, (hi - lo) + WALL_H, WALL_T, -ang, 0xd0c19c);
         addOBB(cx, cz, (st + 0.35) / 2, WALL_T / 2, ang, 'wall');
       }
     });
@@ -200,7 +239,8 @@ function buildWallAndGates(scene) {
     const ang = Math.atan2(dir[1], dir[0]), gy = Hg(g.x, g.z), off = g.width / 2 + 2.2;
     [-1, 1].forEach(sd => {
       const tx = g.x + dir[0] * off * sd, tz = g.z + dir[1] * off * sd;
-      bt.box(tx, Hg(tx, tz) - 1.2, tz, 4.6, 12.2, 4.6, -ang, 0xbfae84);
+      btPedra.box(tx, Hg(tx, tz) - 1.2, tz, 4.6, 12.2, 4.6, -ang, 0xbfae84);
+      if (pedra && g.id === 'dipylon') pedra.torre(tx, Hg(tx, tz) - 1.2, tz, ang, 4.6, 14);   // nos outros portões, o arco e as torres dele cobrem esta
       addOBB(tx, tz, 2.3, 2.3, ang, 'tower');
     });
     if (g.id === 'long_walls') { // saída sudoeste apenas indicativa: barreira
@@ -210,12 +250,25 @@ function buildWallAndGates(scene) {
     }
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
+  if (pedra) {
+    MURALHA.planejar(pedra, btNova);
+    pedra.vestir(scene, add(scene, tileMesh(btNova.mesh(), 80), true), 'muralha-0ad');
+  }
 }
 
 /* ---------- quarteirões (envelopes) ---------- */
-function buildBlocks(scene) {
+// Os três quarteirões-piloto residenciais (D-074) não ganham o envelope: as casas vêm de mundo/residencial.js. Sem ele (?semresidencial
+// ou falha ao carregar), reconstruirBlocosPiloto devolve o envelope de sempre.
+// Quarteirão experimental (?quarteirao=novo): o block_022 vira uma malha própria, para sumir só depois que as casas novas carregarem.
+const separado022 = b => Q022_NOVO && b.id === 'block_022';
+const ehPiloto = b => (RESIDENCIAL && BLOCOS_PILOTO.includes(b.id)) || separado022(b) || separado056(b);
+const separado056 = b => Q056_EXPERIMENTAL && b.id === 'block_056';
+export let BLOCO_022 = null, BLOCO_056 = null;
+export function reconstruirBlocosPiloto(scene) { buildBlocks(scene, b => BLOCOS_PILOTO.includes(b.id)); }
+function buildBlocks(scene, quais = b => !ehPiloto(b)) {
   const bt = new Batch();
   D.urban_blocks.forEach((b, ix) => {
+    if (!quais(b)) return;
     const poly = b.polygon.slice(), pts = poly.slice(0, poly.length - 1);
     let lo = 1e9, hi = -1e9;
     pts.forEach(p => { const h = Hg(p[0], p[1]); lo = Math.min(lo, h); hi = Math.max(hi, h); });
@@ -228,7 +281,7 @@ function buildBlocks(scene) {
     bt.geom(g, col.getHex()); g.dispose();
     addPoly(poly, 'block:' + b.id);
   });
-  add(scene, tileMesh(bt.mesh(), 80), true);
+  return add(scene, tileMesh(bt.mesh(), 80), true);
 }
 
 /* ---------- arredores: árvores e pomares (instanciados) ---------- */
@@ -246,23 +299,64 @@ function nearFootprint(x, z, pad) {
   for (const id in STRUCT) { const s = STRUCT[id]; if (Math.abs(x - s.x) < s.w / 2 + pad && Math.abs(z - s.z) < s.d / 2 + pad) return true; }
   return false;
 }
+// olival (D-079; ?olival=antigo desliga): mesmas posições, oliveira do 0 A.D.; as antigas só saem depois que o modelo carrega
+function olivalNovo(scene, locais, antigas) {
+  carregarGLBLocal('modelos/0ad/flora-trees-olive.glb').then(gl => {
+    gl.scene.name = 'olival-0ad';
+    const kit = criarKit(gl, 'olival-0ad');
+    instanciarKit(kit, locais.map(([x, z, s]) => { const e = s * .33; return matriz(x, Hg(x, z), z, hash2(x, z) * Math.PI * 2, e, e, e); }), scene);
+    antigas.forEach(m => scene.remove(m));
+  }).catch(e => console.warn('Olival novo não carregado:', e && e.message));
+}
 function buildRural(scene) {
-  const spots = { olive: [], grove: [] };
+  // bosque da Academia: oliveiras sagradas e plátanos (Aristófanes, Nuvens 1005–1008); o cipreste fica só no Demosion Sema (P)
+  const spots = { olive: [], grove: [], plane: [] };
   D.rural_plots.forEach(r => {
     if (r.kind !== 'olive' && r.kind !== 'grove') return;
+    const academia = r.id === 'bosque_academia';
     const sp = r.kind === 'olive' ? 6 : 8.5, x0 = r.x - r.w / 2 + sp / 2, z0 = r.z - r.h / 2 + sp / 2;
     for (let x = x0; x < r.x + r.w / 2; x += sp) for (let z = z0; z < r.z + r.h / 2; z += sp) {
       const jx = x + (hash2(x, z) - 0.5) * (r.kind === 'grove' ? 3 : 1), jz = z + (hash2(z, x) - 0.5) * (r.kind === 'grove' ? 3 : 1);
       if (distToRoads(jx, jz) < 3.2 || nearFootprint(jx, jz, 3) || riverDist(jx, jz) < 4) continue;
       if (slopeAt(jx, jz) > 0.5) continue;
-      spots[r.kind].push([jx, jz, 0.8 + hash2(jz, jx) * 0.6]);
+      const tipo = !academia ? r.kind : hash2(jx + 7, jz) < .3 ? 'plane' : 'olive';
+      spots[tipo].push([jx, jz, 0.8 + hash2(jz, jx) * 0.6]);
     }
   });
-  const geo = new THREE.SphereGeometry(1, 7, 5);
-  [['olive', 0x7f9660, 1.9], ['grove', 0x4f7a3c, 2.6]].forEach(def => {
-    const L = spots[def[0]]; if (!L.length) return;
-    const im = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: def[1] }), L.length), m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3();
-    L.forEach((p, i) => { const sc = def[2] * p[2]; s.set(sc, sc * 1.1, sc); m.compose(new THREE.Vector3(p[0], Hg(p[0], p[1]) + sc * 1.25, p[1]), q, s); im.setMatrixAt(i, m); });
-    scene.add(im);
-  });
+  // ciprestes nos cantos do Demosion Sema, fora das estelas e do acesso
+  const ds = LOC.demosion_sema;
+  if (ds) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
+  const o = new THREE.Object3D(), oliveirasAntigas = [];
+  for (const [geo, cor, locais, escala] of [
+    [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],
+    [OLIVE_CROWN, 0x7a8455, spots.olive, 1],
+    [OLIVE_TRUNK, 0x9a907a, spots.plane, [1.5, 2.1]],   // plátano: tronco claro, alto, copa larga (mesmas geometrias, outra escala)
+    [OLIVE_CROWN, 0x5f8a3c, spots.plane, [1.6, 1.9]],
+    [CYPRESS, 0x4f6d37, spots.grove, .72]
+  ]) {
+    if (!locais.length) continue;
+    const arvores = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: cor, roughness: .95 }), locais.length);
+    locais.forEach(([x, z, s], i) => {
+      o.position.set(x, Hg(x, z), z);
+      o.rotation.y = hash2(x, z) * Math.PI * 2;
+      if (Array.isArray(escala)) o.scale.set(s * escala[0], s * escala[1], s * escala[0]); else o.scale.setScalar(s * escala);
+      o.updateMatrix();
+      arvores.setMatrixAt(i, o.matrix);
+    });
+    scene.add(arvores);
+    if (locais === spots.olive) oliveirasAntigas.push(arvores);
+  }
+  if (OLIVAL_NOVO) olivalNovo(scene, spots.olive, oliveirasAntigas);
+  const modelos = [
+    ['gregos/olive-grove-set.glb', 'OliveTree_A', spots.olive[3], .3],
+    ['gregos/olive-grove-set.glb', 'OliveTree_B', spots.olive[12], .3],
+    ['lowpoly/laurel_bush.glb', null, spots.grove[4], 1.1],
+    ['lowpoly/dry_grass_rock.glb', null, spots.grove[9], 1]
+  ];
+  for (const [arquivo, no, local, s] of modelos) {
+    if (!local || (OLIVAL_NOVO && arquivo.includes('olive-grove'))) continue;
+    const [x, z] = local;
+    colocarPeca(arquivo, no, scene, { x: x + 1.8, y: Hg(x + 1.8, z), z, s });
+  }
+  return [...spots.olive, ...spots.plane, ...spots.grove];   // posições já plantadas (a flora do corredor evita)
 }

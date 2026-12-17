@@ -1,0 +1,11 @@
+partenon-frontoes-cavalos.glb e partenon-relevos-cavalos.glb: cavalos, boi e mulheres de vestido do Partenon, adaptados do jogo 0 A.D.
+
+Autor dos originais: Wildfire Games, 0 A.D. (https://play0ad.com), CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+- art/meshes/skeletal/horse.dae, art/meshes/skeletal/cattle_male_a.dae, art/meshes/props/statue_aphrodite_small.dae
+Licença desta adaptação: Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Alterações: novas poses; crina e cauda novas no cavalo; carro, rodas, oliveira, rochas, bancos e manto novos; malhas refeitas
+e simplificadas, com o relevo fino gravado em textura.
+Arquivos separados dos partenon-*-figuras.glb, que têm outra licença. Não fundir as malhas dos dois.
+Roteiros: docs/modelagem/partenon-figuras.py e partenon-esculturas-completas.py.

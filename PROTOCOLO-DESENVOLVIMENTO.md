@@ -25,6 +25,15 @@ Aumentar a fidelidade histórica, a riqueza visual e material e a compreensão d
 - Intervenções topográficas devem ser locais, justificadas, registradas e compatíveis com caminhos, rios, acessos, quarteirões e regiões vizinhas. Alterações cartográficas relevantes exigem aprovação e revisão versionada conforme o projeto.
 - O terreno visual e o caminhável, os colisores e a câmera precisam permanecer coerentes.
 
+## Pranchas do professor (regra permanente, 12/12/2026)
+
+Vale para qualquer IA e qualquer prédio, sala, objeto ou cenário que tenha prancha (no Nikos 2.0, o índice é `jogos/nikos-2/docs/PRANCHAS.md`).
+
+1. **Abrir a prancha antes de planejar** e informar o arquivo aberto. Se não achar ou não abrir, parar e avisar: nenhuma outra fonte a substitui sem o ok do professor.
+2. **Listar item por item** o que a prancha mostra e o que o jogo tem. "Acabamento" não autoriza manter uma forma diferente da prancha.
+3. **Comparar lado a lado antes de entregar** e marcar cada item como feito, parcial ou não feito. Teste automático não prova semelhança.
+4. **Guardar as pranchas no Git**, para aparecerem em qualquer cópia do projeto.
+
 ## 4. Arquitetura de software e manutenção
 
 - Reutilizar o motor, a arquitetura, as interações, os diálogos, a câmera, a movimentação, as colisões e o salvamento já existentes. Usar uma mecânica compartilhada para atividades semelhantes.
@@ -40,6 +49,33 @@ Aumentar a fidelidade histórica, a riqueza visual e material e a compreensão d
 - Considerar densidade, distribuição e rotas dos NPCs quando ampliar espaços. Priorizar redistribuição em polos de atividade antes de aumentar ou reduzir quantidades. Não reduzir população nem conteúdo automaticamente para otimizar.
 - Preservar a direção artística aprovada de cada projeto. Representar funções sociais dos lugares, não só sua aparência.
 - Perguntas devem avaliar compreensão e relações históricas, não apenas fatos isolados; alternativas plausíveis, posições das respostas corretas variadas. Não confundir escolhas políticas em simulações com perguntas de resposta única. Identificar simulações fictícias e resultados históricos documentados.
+
+### Modelagem 3D com Blender (diretriz permanente, registrada em 06/12/2026)
+
+Existe infraestrutura funcional para criar modelos 3D históricos próprios: Blender 4.5 LTS + Blender MCP + Codex. Não é preciso depender só de modelos externos nem montar tudo com primitivas do Three.js; **primitivas simples continuam preferíveis quando bastam**. Esta diretriz registra a capacidade: **não autoriza** iniciar modelagem, trocar assets existentes nem ampliar o escopo de nenhum projeto.
+
+Fonte de consulta: `Memoria-Central/13-IA/13-Biblioteca-de-Skills.md` (catálogo, matriz de escolha e status de cada skill). As skills testadas estão instaladas globalmente em `C:\Users\guilh\.agents\skills`.
+
+| Skill | Uso principal | Status |
+|---|---|---|
+| Ozan Zengin — `blender-lpm-skill` (prioritária) | arquitetura, templos, colunas, monumentos, mobiliário, objetos cotidianos, peças modulares | testada: coluna dórica, 484 triângulos, 248 vértices, 1 material, validação PASS, zero avisos |
+| Arthur Pedro — Blender Object Bundle (`object-modeling`, `vegetation-modeling`, `vehicle-modeling`) | vegetação, casas, objetos artesanais, construções estilizadas | testada: ânfora ática, 720 triângulos, 366 vértices, 1 material |
+| Arjun988 — Blender Skills | personagens, animação, rigging, materiais, otimização, exportação | **ainda não validada**; consultar, não depender |
+
+Ambos os modelos de teste foram aprovados visualmente. **A integração do GLB no Three.js ainda não foi validada.**
+
+Procedimento sempre que um jogo precisar de um modelo 3D:
+
+1. Aplicar integralmente a regra "Reaproveitamento de assets 3D" do Protocolo permanente de colaboração da Memória Central. Esse protocolo é a fonte única para a busca, dependências, ordem de prioridade e catalogação; este fluxo não duplica nem substitui a regra.
+2. Consultar a Biblioteca de Skills.
+3. Escolher a skill mais apropriada.
+4. Produzir com o Blender MCP e os scripts da skill, ou enviar especificação ao Codex.
+5. Priorizar referência histórica, fidelidade visual e geometria otimizada.
+6. Apresentar o resultado ao professor para aprovação.
+7. Exportar em GLB e validar compatibilidade com o Three.js (escala, pivô, orientação, materiais) **antes** de integrar ao jogo.
+8. Registrar o resultado na Memória Central (e, no Nikos 2.0, em `docs/DECISOES.md`).
+
+Cuidados: produzir em cena/pasta de experimento independente; preservar `.blend` e script gerador; não chamar serviços externos pagos (gerar 3D, imagem, vídeo) sem aprovação; no Nikos 2.0, importar modelo novo continua exigindo decisão registrada.
 
 ## 6. Testes, desempenho e fechamento
 
