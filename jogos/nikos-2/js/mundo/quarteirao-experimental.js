@@ -66,6 +66,7 @@ export function construirQuarteirao022(scene, blocoAntigo) {
         g.position.set(x, hi + .02, z); g.rotation.y = r; g.name = id + ' ' + nome; corrigirMateriais(g); grupo.add(g);
         Q022_ESTADO.casas.push({ id, glb: nome, x, z, rot, cota: +(hi + .02).toFixed(3), desnivel: +(hi - lo).toFixed(3) });
       }
+      Q022_ESTADO.raizes = grupo.children.slice();   // as casas antes de juntar as malhas: as tochas procuram a porta nelas
       // paredes, telhados e andar de cima barram a câmera; móveis, escadas e objetos dos pátios não
       const barra = o => /^(Alvenaria|Cobert|Pavimento)/.test(o.name) || /^(Alvenaria|Cobert|Pavimento)/.test(o.parent.name);
       const final = FUNDIR ? fundir(grupo, barra) : grupo, ocl = [];
