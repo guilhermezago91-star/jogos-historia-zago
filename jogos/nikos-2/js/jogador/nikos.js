@@ -1,8 +1,9 @@
 // Nikos: figura, movimento pelo teclado (W/S andam, A/D/Q/E/setas viram, Shift corre), animação e silhueta.
-import { MOV } from '../config.js';
+import { MOV, NIKOS_NOVO } from '../config.js';
 import { P } from '../estado.js';
 import { tryMove, groundY } from '../mundo/colisao.js';
 import { criarFigura } from '../personagens/figura.js';
+import { carregarCorpoNovo, vestir } from '../personagens/nikos-corpo.js';
 import { eixos } from './entrada.js';
 import { CAM, retomarAcompanhamento } from './camera.js';
 
@@ -43,7 +44,10 @@ function criarSilhueta(raiz) {
 export function criarNikos(scene) {
   fig = criarFigura({ tunic: 0xf2ead9, himation: 0x8c3b2a, skin: 0xc08a62, proprio: true });
   criarSilhueta(fig.g);
+  let novo = null;
+  if (NIKOS_NOVO) fig.preparar = carregarCorpoNovo().then(r => { novo = r; });   // animado.js espera antes de trocar o corpo
   fig.aoAnimar = () => {
+    if (novo) try { vestir(fig, novo); } catch (e) { console.warn('Nikos novo não encaixou:', e); }
     criarSilhueta(fig.man);
     setFade(CAM.foco ? 1 : CAM.fade);
   };

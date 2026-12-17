@@ -1126,3 +1126,11 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Abrigo do Asclépio:** a palha é uma malha à parte e some em 3ª pessoa enquanto Nikos está debaixo dela.
 - **Quarteirão 067:** a casa `H03_A_Intermediaria` encurta 0,2 u no fundo (`kz` em `pilotos.json`, aplicado ao modelo, às colisões e aos pisos) e deixa de entrar nas duas vizinhas.
 - **Situação:** testado em Edge no notebook, antes e depois; `tests/residencial.js` 28 de 28 e `tests/residencial-interiores.js` 52 de 52. `tests/fumaca.js` 283 de 283 (o teste de Zeus passou a achar o fogo pelo nome). O professor viu o antes e depois e autorizou o envio em 16/12/2026. Falta ver no celular e no computador da escola.
+
+## D-130 — Nikos com rosto, corpo e roupa novos (17/12/2026, branch `nikos-2-nikos-novo`)
+
+- **Pedido do professor:** os personagens estavam feios, "parecem bonecos". Ele viu o rosto em peça de teste ("ficou melhor"), depois o corpo, e autorizou pôr no jogo e enviar ao GitHub.
+- **O que muda:** só Nikos. Cabeça com cabelo em cachos, mãos com dedos, pés, túnica com dobras, cinto e manto sobre o ombro esquerdo, modelados no Blender (cerca de 23 mil triângulos). Módulo `js/personagens/nikos-corpo.js`; arquivos em `modelos/jogo/pessoas/nikos/`.
+- **O que não muda:** esqueleto, animações, movimento, colisão e missão. As outras pessoas continuam com o boneco anterior. `?nikos=antigo` volta ao Nikos anterior, que também aparece se os arquivos não carregarem.
+- **Nota histórica:** Nikos sem barba, cerca de 20 anos. A base histórica dos cachos não foi conferida; pés descalços e idade podem mudar por decisão do professor.
+- **Situação:** `tests/fumaca.js` 282 de 283 no notebook (1366 × 768); a única falha era a lista de GLBs autorizados, que ainda não tinha os dois arquivos de Nikos; foram acrescentados e conferidos contra a lista, sem repetir o teste inteiro. Depois do teste só mudou essa lista. Tempo de desenho medido com e sem Nikos na tela: sem diferença perceptível (Intel UHD 620). Defeitos conhecidos: na corrida rápida o joelho ainda pode aparecer um pouco pelo manto. Não testado: celular e computador da escola.

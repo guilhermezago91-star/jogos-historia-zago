@@ -64,6 +64,7 @@ export async function rodar() {
     /\/jogos\/nikos-2\/modelos\/agora\/tiranicidas\.glb$/, // D-098
     /\/jogos\/nikos-2\/modelos\/agora\/zeus-eleutherios\.glb$/, // D-111
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
+    /\/jogos\/nikos-2\/modelos\/jogo\/pessoas\/nikos\/(corpo|cabeca)\.glb$/, // D-130
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
     /\/jogos\/nikos-2\/modelos\/acropole\/propileu\.glb$/, // D-103

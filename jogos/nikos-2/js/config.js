@@ -30,6 +30,8 @@ export const PROPILEU_NOVO = !/propileu=antigo/.test(location.search);
 export const PARTENON_NOVO = !/partenon=antigo/.test(location.search);
 // Esculturas do Partenon feitas com escaneamentos antigos (D-106, D-107). ?esculturas=antigas volta às figuras simples.
 export const ESCULTURAS_NOVAS = !/esculturas=antigas/.test(location.search);
+// Nikos com corpo, roupa e rosto modelados no Blender (D-130). ?nikos=antigo volta ao boneco anterior.
+export const NIKOS_NOVO = !/[?&]nikos=antigo/.test(location.search);
 export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)

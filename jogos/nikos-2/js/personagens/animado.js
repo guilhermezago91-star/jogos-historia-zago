@@ -107,6 +107,7 @@ export async function animarPessoas(nikos) {
     ANIM.base = g.scene; ANIM.clips = {}; g.animations.forEach(c => { ANIM.clips[c.name] = c; });
     ANIM.sitPelvis = alturaPelve('Sitting_Idle_Loop');
     if (!ANIM.clips.Idle_Loop) throw new Error('Animação de repouso ausente');
+    if (nikos.preparar) await nikos.preparar;   // corpo modelado de Nikos (D-130)
     const lista = [nikos, ...FIGURAS];
     ESTADO.total = lista.length;
     let i = 0;
