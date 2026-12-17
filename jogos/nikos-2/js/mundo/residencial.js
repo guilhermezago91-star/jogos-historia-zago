@@ -94,21 +94,23 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
 
     // casas
     pil.casas.forEach((cs, i) => {
-      const g = glbCasas[cs.glb].scene.clone(true), dono = id + ':' + i;
-      g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.name = cs.glb; corrigirMateriais(g); texturizarCasa(g); grupo.add(g);
+      const g = glbCasas[cs.glb].scene.clone(true), dono = id + ':' + i, kz = cs.kz || 1;   // kz: casa encurtada no fundo para caber no lote (RES-03)
+      g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.scale.z = kz;
+      g.name = cs.glb; corrigirMateriais(g); texturizarCasa(g); grupo.add(g);
+      const noLote = r => (kz === 1 ? r : [r[0], r[1], r[2] * kz, r[3] * kz, ...r.slice(4)]);   // o mesmo encurtamento nas colisões e nos pisos
       const no = ini => g.children.find(n => n.name.startsWith(ini));
       const paredes = no('Alvenaria'), telhado = no('Cobert'), vida = no('Vida'), sup = no('Pavimento'), escadas = no('Escadas');
       for (const o of [paredes, telhado, sup]) if (o) o.traverse(m => { if (m.isMesh) { m.userData.residencial = true; OCLUSORES.push(m); } });
       const cc = colisoes.casas[cs.glb] || [], niv = (colisoes.niveis || {})[cs.glb] || { pisos: [], guardas: [], altos: [] };
       const corte = niv.altos.length ? cs.cota + niv.altos[0].corte : null, F = v => (v === null ? null : cs.cota + v);
-      (Array.isArray(cc) ? cc : cc.r).forEach(r => rect(r, cs.x, cs.z, cs.rot, dono, corte === null ? undefined : [-1e9, corte]));
-      (cc.alto || []).forEach(r => rect(r, cs.x, cs.z, cs.rot, dono + ':alto', [corte, 1e9]));
+      (Array.isArray(cc) ? cc : cc.r).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono, corte === null ? undefined : [-1e9, corte]));
+      (cc.alto || []).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono + ':alto', [corte, 1e9]));
       // chão próprio da casa (pisos dos cômodos, soleiras, degraus da escada e laje do sobrado) e guardas da escada
-      for (const p of niv.pisos) {
+      for (const p of niv.pisos.map(noLote)) {
         const [wx, wz] = girar(cs.rot, (p[0] + p[1]) / 2, (p[2] + p[3]) / 2);
         addPisoOBB(cs.x + wx, cs.z + wz, (p[1] - p[0]) / 2, (p[3] - p[2]) / 2, -cs.rot, cs.cota + p[4], p[5] === null ? -1e9 : cs.cota + p[5]); info.pisos++;
       }
-      for (const g of niv.guardas) {
+      for (const g of niv.guardas.map(noLote)) {
         const [wx, wz] = girar(cs.rot, (g[0] + g[1]) / 2, (g[2] + g[3]) / 2);
         addOBB(cs.x + wx, cs.z + wz, (g[1] - g[0]) / 2, (g[3] - g[2]) / 2, -cs.rot, 'residencial-guarda', [g[4] === null ? -1e9 : F(g[4]), g[5] === null ? 1e9 : F(g[5])]); info.colisores++;
       }

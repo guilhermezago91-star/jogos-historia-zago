@@ -24,6 +24,10 @@ for pid, bloco in BAIRRO.items():
         } for l in d['lotes']],
         'espaco_aberto': d['espaço_aberto']
     }
+# RES-03: a H03_A do 067 entrava até 0,19 u nas casas da fileira da frente. Fica 0,2 u mais curta, com a fachada sul no lugar.
+for c in saida['067']['casas']:
+    if c['glb'] == 'H03_A_Intermediaria':
+        c.update(z=16.6, d=8.8, kz=0.9778)
 destino = Path(__file__).resolve().parent.parent.parent / 'data' / 'residencial' / 'pilotos.json'
 destino.parent.mkdir(parents=True, exist_ok=True)
 destino.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding='utf-8')
