@@ -1117,3 +1117,12 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **O que muda:** `js/mundo/chao.js` troca a aparência do terreno: terra batida na cidade, ruas de cascalho desenhadas no próprio chão (saem as fitas lisas), praça da Ágora de cascalho claro (em 415 a.C. não era calçada de laje), capim seco fora da muralha, calcário nas encostas, margem verde no rio, sombra no pé das paredes, tufos e pedras soltas. Texturas feitas na hora, nenhum arquivo novo.
 - **O que não muda:** relevo, altura em que se pisa e colisão. `?chao=antigo` volta ao chão anterior.
 - **Situação:** o professor viu o antes e depois e autorizou testar e subir (16/12/2026); ligado por padrão. Falta ver o desempenho no computador da escola e no celular.
+
+## D-128 — Quatro acertos: fogo de Zeus, tochas, abrigo do Asclépio e quarteirão 067 (16/12/2026)
+
+- **Pedido do professor:** arrumar as quatro pendências abaixo.
+- **Fogo do altar de Zeus:** o cone laranja e o cone de fumaça dão lugar ao fogo de `js/mundo/fogo.js`.
+- **Tochas:** `js/mundo/tochas.js` passa de 12 para 70, ainda só em portas e fracas: casas comuns com fachada (a porta se acha com raios na frente do modelo), casas do Cerâmico e os cinco portões da muralha, por dentro e por fora. Sem postes de rua.
+- **Abrigo do Asclépio:** a palha é uma malha à parte e some em 3ª pessoa enquanto Nikos está debaixo dela.
+- **Quarteirão 067:** a casa `H03_A_Intermediaria` encurta 0,2 u no fundo (`kz` em `pilotos.json`, aplicado ao modelo, às colisões e aos pisos) e deixa de entrar nas duas vizinhas.
+- **Situação:** testado em Edge no notebook, antes e depois; `tests/residencial.js` 28 de 28 e `tests/residencial-interiores.js` 52 de 52. `tests/fumaca.js` 283 de 283 (o teste de Zeus passou a achar o fogo pelo nome). O professor viu o antes e depois e autorizou o envio em 16/12/2026. Falta ver no celular e no computador da escola.
