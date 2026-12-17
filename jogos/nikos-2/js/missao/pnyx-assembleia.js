@@ -5,7 +5,7 @@ import { P } from '../estado.js';
 import { PNYX } from '../mundo/pnyx.js';
 import { POVO, falar, levantarMaos } from '../mundo/pnyx-povo.js';
 import { groundY } from '../mundo/colisao.js';
-import { CAM } from '../jogador/camera.js';
+import { CAM, fixar, soltarFixo } from '../jogador/camera.js';
 import { figuraNikos, virarPara } from '../jogador/nikos.js';
 import { dlg, sequencia, aviso, fecharDialogo } from '../ui/dialogo.js';
 import { prender, soltar } from './missao.js';
@@ -31,10 +31,17 @@ export function abrirMenu() {
     [...DEBATES.map(d => ({ t: (d.principal ? '★ ' : '') + d.nome + (feito('assembleia_' + d.id) ? ' ✓' : ''), main: !!d.principal, f: () => entrar(d) })), { t: 'Voltar a passear', ghost: true, f: soltar }]);
 }
 
+// Câmeras da assembleia (estudo da Pnyx, 17/12/2026): a câmera comum, atrás de Nikos no meio da multidão, só mostrava cabeças vistas de cima.
+// Orador: parada na encosta, 11,2 u acima da bema, 1,5 para o lado e 2,7 u sobre o chão, mirando o orador (Nikos fica atrás dela).
+// Votação: passa para o lado da bema (o lado da estrada, sem público) e olha a encosta, onde as mãos se erguem.
+const ponto = (lx, lz, dy) => { const [x, z] = PNYX.bema.L(lx, lz); return new THREE.Vector3(x, groundY(x, z) + dy, z); };
+function camOrador(corte) { const T = PNYX.tribuna; fixar(ponto(1.5, 11.2, 2.7), new THREE.Vector3(T.x, T.y + 1.45, T.z), corte); }
+function camVotacao(corte) { fixar(ponto(-9, 3, 3.4), ponto(3, 13, 1.1), corte); }
+
 export function entrar(D) {
   const bm = PNYX.bema; salvo = { x: P.x, z: P.z, face: P.face };
   ASSEMBLEIA.ativa = true; ASSEMBLEIA.debate = D.id; ASSEMBLEIA.escolha = null; ASSEMBLEIA.contagem = null; semente = 415 + D.id.length * 7;
-  P.x = POVO.vaga[0]; P.z = POVO.vaga[1]; P.y = groundY(P.x, P.z); virarPara(bm.x, bm.z); CAM.snap = true; prender(bm.x, bm.z, 1.8);
+  P.x = POVO.vaga[0]; P.z = POVO.vaga[1]; P.y = groundY(P.x, P.z); virarPara(bm.x, bm.z); CAM.snap = true; prender(bm.x, bm.z, 1.8); camOrador(true);
   const f = p => () => { falar(p.fala || null); dlg(p.papel, p.quem, p.html); };
   const votar = () => { falar(D.voto.fala); dlg(D.voto.papel, D.voto.quem, D.voto.html, D.voto.opcoes.map((o, i) => ({ t: o.t, f: () => contar(D, i) }))); };
   sequencia([...D.passos.map(f), votar]);
@@ -45,7 +52,7 @@ async function contar(D, escolha) {
   // cada cidadão fica de um lado (ou não levanta a mão: cerca de 4%); o placar sai das mãos
   const lado = cs.map(() => { if (rnd() < .04) return -1; const r = rnd(); let a = 0; for (let k = 0; k < V.opcoes.length; k++) { a += V.opcoes[k].pct; if (r < a) return k; } return V.opcoes.length - 1; });
   const cont = V.opcoes.map((_, k) => lado.filter(l => l === k).length), mostra = V.opcoes.map(() => null), espera = [{ t: 'Contando as mãos…', ghost: true, f: () => { } }];
-  ASSEMBLEIA.escolha = escolha; ASSEMBLEIA.contagem = cont;
+  ASSEMBLEIA.escolha = escolha; ASSEMBLEIA.contagem = cont; camVotacao(false);
   for (let k = 0; k < V.opcoes.length; k++) {
     falar('arauto'); dlg('Votação dos cidadãos', 'O arauto chama: ' + V.opcoes[k].chamada, placar(V.opcoes, mostra, n), espera);
     await esperar(900); levantarMaos(lado.map(l => l === k)); if (nik) nik.raiseT = escolha === k ? 1 : 0;
@@ -64,7 +71,7 @@ async function contar(D, escolha) {
 }
 
 export function sair() {
-  falar(null); levantarMaos(null); const nik = figuraNikos(); if (nik) nik.raiseT = 0;
+  falar(null); levantarMaos(null); soltarFixo(); const nik = figuraNikos(); if (nik) nik.raiseT = 0;
   if (salvo) { P.x = salvo.x; P.z = salvo.z; P.face = salvo.face; P.y = groundY(P.x, P.z); CAM.snap = true; salvo = null; }
   ASSEMBLEIA.ativa = false; soltar();
 }

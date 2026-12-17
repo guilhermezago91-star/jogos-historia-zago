@@ -1126,3 +1126,12 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Abrigo do Asclépio:** a palha é uma malha à parte e some em 3ª pessoa enquanto Nikos está debaixo dela.
 - **Quarteirão 067:** a casa `H03_A_Intermediaria` encurta 0,2 u no fundo (`kz` em `pilotos.json`, aplicado ao modelo, às colisões e aos pisos) e deixa de entrar nas duas vizinhas.
 - **Situação:** testado em Edge no notebook, antes e depois; `tests/residencial.js` 28 de 28 e `tests/residencial-interiores.js` 52 de 52. `tests/fumaca.js` 283 de 283 (o teste de Zeus passou a achar o fogo pelo nome). O professor viu o antes e depois e autorizou o envio em 16/12/2026. Falta ver no celular e no computador da escola.
+
+## D-129 — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026, branch `nikos-2-pnyx-camera`)
+
+- **Origem:** etapa 1 do "estudo da Pnyx" (17/12/2026); o professor mandou fazer ("Sim, faça"). Só esta etapa: purificação, público sentado, muro e tribuna ficam para depois, cada uma com a aprovação dele.
+- **Câmera do orador:** durante a assembleia a câmera fica parada na encosta (11,2 u acima da bema, 1,5 u de lado, 2,7 u sobre o chão), mirando o orador. Nikos fica atrás dela. Usa o `fixar()` que o Partenon já usava (`js/missao/pnyx-assembleia.js`).
+- **Câmera da votação:** na contagem passa para o lado da bema (o lado da estrada, sem público) e olha a encosta. Ao sair, `soltarFixo()` devolve a câmera a Nikos.
+- **Braços:** o braço da multidão (`js/mundo/pnyx-povo.js`) gira no ombro, de pendurado a erguido, em vez de esticar de um ponto (que visto de cima ou de trás era um disco). Em repouso o braço fica pendurado e visível.
+- **Contagem:** a multidão tem 253 cidadãos (o handoff dizia 254; 253 é o número real no jogo).
+- **Situação:** `tests/fumaca.js` 283 de 283 (1366 × 768, página recém-aberta). Conferido à mão: orador visível na tribuna e mãos erguidas visíveis na votação. Não testado: celular, computador da escola e FPS. Nenhum teste novo foi acrescentado. Nada enviado ao GitHub.

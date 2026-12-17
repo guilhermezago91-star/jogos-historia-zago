@@ -89,14 +89,17 @@ export function construirPnyxPovo(scene) {
 // quem fala agora (null = ninguém): só um orador aparece; o do original fica na bema quando não há debate
 export function falar(id) { POVO.ativo = id || 'geral'; for (const [k, f] of Object.entries(POVO.oradores)) { f.g.visible = k === POVO.ativo; f.gesture = k === POVO.ativo && id ? 1 : 0; } }
 
-// braços da multidão: raise → 0..1 (escala em y). Só recalcula enquanto algum braço se move.
-const _o = new THREE.Object3D();
+// braços da multidão: raise → 0..1. O braço gira no ombro, de pendurado ao lado do corpo (0) até erguido (1), em vez de esticar
+// de um ponto no ombro (que, visto de cima ou de trás, virava um disco). Só recalcula enquanto algum braço se move.
+const _o = new THREE.Object3D(), _qy = new THREE.Quaternion(), _qz = new THREE.Quaternion(), EIXO_Y = new THREE.Vector3(0, 1, 0), EIXO_Z = new THREE.Vector3(0, 0, 1);
 export function atualizarBracos(dt) {
   const m = POVO.bracos; if (!m || !POVO.sujo) return;
   let mexe = false;
   POVO.cidadaos.forEach((p, i) => {
     const d = p.target - p.raise; if (Math.abs(d) > .002) { p.raise += d * Math.min(1, dt * (4 + (i % 5))); mexe = true; } else p.raise = p.target;
-    _o.position.set(p.x + Math.cos(p.rot) * .22, p.y + 1.42, p.z - Math.sin(p.rot) * .22); _o.rotation.set(0, p.rot, 0); _o.scale.set(1, Math.max(.001, p.raise), 1); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix);
+    // ângulo medido a partir do braço erguido: 0 = para cima (levemente aberto, -0,2), π = pendurado; passa pela horizontal no meio do gesto
+    _qy.setFromAxisAngle(EIXO_Y, p.rot); _qz.setFromAxisAngle(EIXO_Z, -(Math.PI * (1 - p.raise) + .2 * p.raise));
+    _o.position.set(p.x + Math.cos(p.rot) * .22, p.y + 1.42, p.z - Math.sin(p.rot) * .22); _o.quaternion.copy(_qy).multiply(_qz); _o.scale.set(1, 1, 1); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix);
   });
   m.instanceMatrix.needsUpdate = true; POVO.sujo = mexe;
 }
