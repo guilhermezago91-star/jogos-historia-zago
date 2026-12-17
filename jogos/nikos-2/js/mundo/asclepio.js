@@ -13,22 +13,29 @@ import { colocarNovo } from '../motor/novos-modelos.js';
 import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
 import { hash2 } from '../util.js';
+import { P } from '../estado.js';
+import { CAM } from '../jogador/camera.js';
 
 const X0 = 45, X1 = 66, Z0 = 118.4, Z1 = 133, T = 'asclepio', VERMELHO = 0x93392e, REBOCO = 0xd9c8a6;
 const PEDRA = [0xc9bca2, 0xbfb196, 0xd2c6ad, 0xb8a98c], BARRO = [0xb5653c, 0xc07a4c, 0xa85a36];
 export const PORTAO = { x0: 47.6, x1: 50.4, z: Z1 };
-export const ASCLEPIO = { ok: false, pessoas: {}, altar: [58.7, 126.2], cartao: [56.5, 128.2], fogo: null };
+export const ASCLEPIO = { ok: false, pessoas: {}, altar: [58.7, 126.2], cartao: [56.5, 128.2], fogo: null, tetoAbrigo: [] };
 
 export function construirAsclepio(scene) {
-  const O = novaObra(), C = novaObra();
-  chao(scene); muro(O); portao(O); templo(scene, O, C); altar(scene, O); fonte(scene, O); abrigo(O, C); oferendas(scene, O); obra(O); estela(O);
+  const O = novaObra(), C = novaObra(), A = novaObra();
+  chao(scene); muro(O); portao(O); templo(scene, O, C); altar(scene, O); fonte(scene, O); abrigo(O, A); oferendas(scene, O); obra(O); estela(O);
   for (const m of O.fechar(scene, 'Santuário de Asclépio', { oclui: false })) if (!/madeira/.test(m.name)) OCLUSORES.push(m);
   C.fechar(scene, 'Santuário de Asclépio: coberturas');
+  ASCLEPIO.tetoAbrigo = A.fechar(scene, 'Santuário de Asclépio: palha do abrigo');
   pessoas(scene);
   ASCLEPIO.ok = true;
   return ASCLEPIO;
 }
-export function atualizarAsclepio(t) { if (ASCLEPIO.fogo) ASCLEPIO.fogo.atualizar(t); }
+export function atualizarAsclepio(t) {
+  if (ASCLEPIO.fogo) ASCLEPIO.fogo.atualizar(t);
+  const dentro = !CAM.first && P.x > 45.4 && P.x < 56.6 && P.z > 117.5 && P.z < 122.3;   // debaixo do abrigo, a cobertura some para Nikos não virar silhueta
+  for (const m of ASCLEPIO.tetoAbrigo) m.visible = !dentro;
+}
 
 /* ---------- chão pisado: da rua ao portão e dentro do recinto; some aos poucos na borda ---------- */
 function chao(scene) {
