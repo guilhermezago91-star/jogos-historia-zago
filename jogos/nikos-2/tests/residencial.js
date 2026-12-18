@@ -8,7 +8,12 @@
 // NÃO mede desempenho (use tests/custo.js) nem desenho: a avaliação visual é à parte.
 const N = () => window.__nikos2, sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// D-131: Nikos passou a andar a 1,9 u/s; as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 export async function rodar() {
+  const { MOV } = await import('../js/config.js'), v = MOV.ANDAR; MOV.ANDAR = 6;
+  try { return await rodarTudo(); } finally { MOV.ANDAR = v; }
+}
+async function rodarTudo() {
   const R = { passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
   const errosJS = [], onErr = e => errosJS.push(String(e.message || e.reason || e)); addEventListener('error', onErr); addEventListener('unhandledrejection', onErr);
   const errosConsole = [], ce = console.error; console.error = (...a) => { errosConsole.push(a.map(String).join(' ')); ce.apply(console, a); };

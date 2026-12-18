@@ -43,7 +43,12 @@ const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.text
 // clica a alternativa certa e depois Continuar
 const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
+// D-131: Nikos passou a andar a 1,9 u/s; as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 export async function rodar() {
+  const { MOV } = await import('../js/config.js'), v = MOV.ANDAR; MOV.ANDAR = 6;
+  try { return await rodarTudo(); } finally { MOV.ANDAR = v; }
+}
+async function rodarTudo() {
   const R = window.__passosTeste = { erros: [], passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
   const errosJS = []; const onErr = e => errosJS.push(String(e.message || e.reason || e)); window.addEventListener('error', onErr); window.addEventListener('unhandledrejection', onErr);
   const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
@@ -106,7 +111,7 @@ export async function rodar() {
     });
     ok('Paridade: Nikos usa o corpo original e sua silhueta acompanha o esqueleto', corpo && silhueta?.skeleton === corpo.skeleton, nikos.cur);
     const clipes = [0, 1.4, 6, 11, 0].map(vel => { nikos.anim(1 / 60, vel); return nikos.cur; });
-    ok('Paridade: Nikos distingue repouso, caminhada, trote e corrida', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Sprint_Loop,Idle_Loop', clipes);
+    ok('Nikos distingue repouso, caminhada e trote; a corrida também é trote (D-131)', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Jog_Fwd_Loop,Idle_Loop', clipes);
     const { HOPLITA } = await import('../js/missao/agora-povo.js');
     await HOPLITA.equipamento;
     const f = HOPLITA.f.f, pais = ['helmet', 'shield', 'spear'].map(nome => f.g.getObjectByName('0ad/' + nome + '.glb')?.parent?.name);

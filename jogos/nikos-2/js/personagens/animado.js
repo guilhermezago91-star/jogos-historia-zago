@@ -71,13 +71,13 @@ function trocarCorpo(f) {
     if (f.forceAnim) st = f.forceAnim;
     else if (f.seated) st = f.gesture ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop';
     else if (f.kneel) st = 'Crouch_Idle_Loop';
-    else if (speed > 7) st = 'Sprint_Loop';
     else if (speed > 3.2) st = 'Jog_Fwd_Loop';
     else if (speed > .2) st = 'Walk_Loop';
     else st = f.gesture ? 'Idle_Talking_Loop' : 'Idle_Loop';
     tocar(f, st);
-    const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.3)
-      : st === 'Jog_Fwd_Loop' ? speed / 3.4 : st === 'Sprint_Loop' ? speed / 5.6 : 1;
+    // ritmo das pernas: a caminhada natural do GLB anda ~1 m/s; o trote fica no máximo 1,45 vez mais rápido, para as pernas não "girarem" (D-131)
+    const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2)
+      : st === 'Jog_Fwd_Loop' ? Math.min(1.45, speed / 3.4) : 1;
     if (f.curA) f.curA.setEffectiveTimeScale(cadencia);
     f.mixer.update(dt);
 
