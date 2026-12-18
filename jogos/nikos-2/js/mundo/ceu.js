@@ -17,7 +17,7 @@ const HORAS = [
 // O capítulo 1 é um dia só: começa cedo em casa, sobe à Acrópole de dia, volta ao avô no fim da tarde.
 const DA_MISSAO = { intro: -1, hestia: -.55, atena: 0, hermes: .45, fim: 1, livre: 2 };
 
-let ceu = null, hora = 0, escolhida = null, daHistoria = 0, botao = null;
+let ceu = null, hora = 0, escolhida = null, daHistoria = 0, botao = null, fixa = null;   // fixa: hora presa pela abertura e pelo menu (D-132)
 let cena, abobada, estrelas, astro, halo, nuvens, matNuvem, U;
 const v1 = new THREE.Vector3(), c2 = new THREE.Color();
 const misturar = (cor, a, b, k) => cor.set(a).lerp(c2.set(b), k);
@@ -114,13 +114,15 @@ export function atualizarCeu(dt, camera, interior) {
   if (!ceu) return;
   const st = MIS.on && etapa(), h = st ? (DA_MISSAO[st.m] ?? 0) : 0;
   if (h !== daHistoria) { daHistoria = h; escolhida = null; }   // a história andou: ela volta a mandar na hora
-  const alvo = escolhida === null ? daHistoria : escolhida;
+  const alvo = fixa !== null ? fixa : escolhida === null ? daHistoria : escolhida;
   hora += (alvo - hora) * Math.min(1, dt * .8);
   aplicar(camera, interior);
   const nome = maisPerto(alvo).nome;
   if (botao.textContent !== nome) botao.textContent = nome;
-  botao.hidden = !MIS.on;
+  botao.hidden = !MIS.on || fixa !== null;
 }
 
+// abertura e menu (D-132): prende a hora (ex.: -1 amanhecer) até receber null
+export function prenderHora(h) { fixa = h; if (h !== null) hora = h; }   // entra já no amanhecer; ao soltar, volta aos poucos
 // para os testes e as fotos: põe a hora na marra, sem transição
 export function porHora(d, camera) { if (!ceu) return; hora = d; aplicar(camera, false); }

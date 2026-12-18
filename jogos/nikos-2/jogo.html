@@ -12,7 +12,7 @@
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
-<div id="carregando">Carregando Atenas…</div>
+<div id="carregando" role="status"><div class="car-tit">O dia de <span>Nikos</span></div><div class="car-barra" aria-hidden="true"><i></i></div><div class="car-txt">Carregando Atenas…</div></div>
 
 <div id="missao" class="panel" hidden>
   <div class="lbl" id="mCab"></div>
@@ -44,17 +44,38 @@
   <div class="btns" id="dBtns"></div>
 </div>
 
+<!-- abertura e menu principal (D-132, js/ui/menu.js). #inicio visível = jogo parado -->
 <div id="inicio">
-  <div class="panel caixa">
-    <div class="meander"></div>
-    <div class="eyebrow">Atenas, 415 a.C. · protótipo modular</div>
-    <h1>O dia de <span>Nikos</span></h1>
-    <p>Nikos mora com a família no bairro do Cerâmico. Hoje o avô tem um presente para ele.</p>
-    <p class="dim">Esta é a versão em construção do Nikos 2.0: o capítulo 1, o Livro dos Deuses (Héstia, Atena e Hermes), na nova planta de Atenas. A versão completa continua no endereço de sempre.</p>
-    <div class="btns">
-      <button id="btContinuar" hidden>⟳ Continuar a missão</button>
-      <button id="btComecar">Começar a missão ▸</button>
+  <div id="abertura" hidden>
+    <div class="ab-texto">
+      <div class="eyebrow">Atenas · 415 a.C.</div>
+      <h1>O dia de <span>Nikos</span></h1>
+      <p id="abLegenda" aria-live="polite"></p>
     </div>
+    <button id="btPular" class="ghost">Pular ▸ <kbd>Enter</kbd></button>
+  </div>
+  <div id="abFade" aria-hidden="true"></div>
+  <nav id="menuPrincipal" aria-label="Menu principal" hidden>
+    <div class="eyebrow">Atenas · 415 a.C.</div>
+    <h1>O dia de <span>Nikos</span></h1>
+    <div class="menu-lista">
+      <button id="btComecar"><span class="ic">▸</span> Iniciar aventura</button>
+      <button id="btContinuar" hidden><span class="ic">⟳</span> Continuar aventura <small>capítulo 1</small></button>
+      <button id="btExplorar"><span class="ic">🧭</span> Explorar Atenas <small>sem missão</small></button>
+      <button id="btAulas"><span class="ic">🎓</span> Aulas de História <small>em breve</small></button>
+      <button id="btEnciclopedia"><span class="ic">📜</span> Enciclopédia <small>em breve</small></button>
+      <button id="btConfig"><span class="ic">⚙</span> Configurações</button>
+      <button id="btCreditos"><span class="ic">✦</span> Créditos</button>
+    </div>
+    <p class="menu-dica"><kbd>↑</kbd> <kbd>↓</kbd> escolhem · <kbd>Enter</kbd> confirma · <kbd>Esc</kbd> volta</p>
+    <p class="menu-versao">Versão em construção do Nikos 2.0. A versão completa continua no endereço de sempre.</p>
+  </nav>
+  <div id="menuSub" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="subTit">
+    <div class="meander"></div>
+    <div class="eyebrow" id="subOlho"></div>
+    <h2 id="subTit"></h2>
+    <div id="subCorpo"></div>
+    <button id="btVoltarMenu">◂ Voltar ao menu <kbd>Esc</kbd></button>
   </div>
 </div>
 

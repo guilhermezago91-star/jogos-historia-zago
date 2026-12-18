@@ -32,7 +32,10 @@ export const PARTENON_NOVO = !/partenon=antigo/.test(location.search);
 export const ESCULTURAS_NOVAS = !/esculturas=antigas/.test(location.search);
 // Nikos com corpo, roupa e rosto modelados no Blender (D-130). ?nikos=antigo volta ao boneco anterior.
 export const NIKOS_NOVO = !/[?&]nikos=antigo/.test(location.search);
-export const BAIXO = /baixo/.test(location.search);      // ?baixo: sem antialias, pixel ratio 1
+// Configurações escolhidas no menu (D-132). Chave própria do Nikos 2.0.
+export const KEY_CONFIG = 'nikos2-config-v1';
+export function lerConfig() { try { return JSON.parse(localStorage.getItem(KEY_CONFIG)) || {}; } catch (e) { return {}; } }
+export const BAIXO = /baixo/.test(location.search) || lerConfig().qualidade === 'leve';   // ?baixo ou "Leve" no menu: sem antialias, pixel ratio 1
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)
 export const MOV = {

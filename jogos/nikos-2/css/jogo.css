@@ -62,14 +62,68 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .tbar .tz{display:block;position:absolute;top:0;bottom:0;background:rgba(159,174,92,.55);border-left:2px solid var(--olive);border-right:2px solid var(--olive)}
 .tbar .tm{display:block;position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:var(--bone);box-shadow:0 0 8px #fff}
 
-/* tela inicial */
-#inicio{position:fixed;inset:0;display:grid;place-items:center;background:rgba(20,14,10,.72);z-index:10;padding:16px}
-#inicio .caixa{width:min(640px,100%);padding:0 22px 18px}
-#inicio .eyebrow{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--clay-lt);font-weight:700}
-#inicio h1{font:48px var(--f-display);margin:4px 0 8px}
-#inicio h1 span{color:var(--clay)}
-#inicio .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-#inicio .btns button{flex:1 1 220px}
+/* abertura e menu principal (D-132, js/ui/menu.js): a cidade aparece atrás, o painel do jogo some */
+#inicio{position:fixed;inset:0;z-index:10;pointer-events:none}
+#inicio>*{pointer-events:auto}
+#inicio .eyebrow{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-lt);font-weight:800;text-shadow:0 1px 3px #000}
+#inicio h1{font:clamp(38px,5vw,62px)/1.05 var(--f-display);margin:4px 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+#inicio h1 span{color:var(--clay-lt)}
+.em-menu #mini,.em-menu #ajuda,.em-menu #bolsa,.em-menu #relogio,.em-menu #onde,.em-menu #missao,.em-menu #btHora,.em-menu #btLivro,.em-menu #btVoz,.em-menu #acao,.em-menu #mapaGrande{display:none!important}
+#abertura{position:absolute;inset:0;pointer-events:none}
+#abertura .ab-texto{position:absolute;left:0;right:0;bottom:0;height:48vh;padding:0 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(20,14,10,.8),rgba(20,14,10,0))}
+#abertura h1{font-size:clamp(42px,7vw,86px)}
+#abLegenda{font-size:clamp(18px,2.2vw,25px);margin:0;max-width:34em;text-shadow:0 1px 4px #000;min-height:1.4em}
+#btPular{position:absolute;right:20px;bottom:20px;pointer-events:auto;background:rgba(27,19,14,.85);font-size:18px}
+#btPular kbd{margin-left:4px}
+#abFade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+#menuPrincipal h1{font-size:clamp(36px,4.2vw,56px)}
+#menuPrincipal{position:absolute;left:0;top:0;bottom:0;width:min(470px,100%);padding:4vh 34px;display:flex;flex-direction:column;justify-content:center;overflow:auto;
+  background:linear-gradient(to right,rgba(20,14,10,.92) 0,rgba(20,14,10,.85) 75%,rgba(20,14,10,0) 100%)}
+.menu-lista{display:flex;flex-direction:column;gap:8px}
+.menu-lista button{display:flex;align-items:center;gap:10px;text-align:left;font-size:21px;min-height:48px;padding:9px 16px;color:var(--bone);background:rgba(27,19,14,.6);border:2px solid rgba(200,105,58,.6)}
+.menu-lista button:hover{border-color:var(--clay-lt);background:rgba(200,105,58,.25)}
+.menu-lista button:focus-visible,.menu-lista button:focus{background:var(--clay-lt);color:var(--ink);border-color:var(--bone);outline:3px solid var(--bone);outline-offset:2px}
+.menu-lista .ic{width:1.3em;text-align:center;font-family:"Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
+.menu-lista small{margin-left:auto;font-weight:400;font-size:15px;opacity:.8}
+.menu-dica{margin:14px 0 0;font-size:14px;opacity:.85}
+.menu-versao{margin:6px 0 0;font-size:13px;opacity:.65;max-width:30em}
+#menuSub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:0 22px 18px;box-shadow:0 0 0 100vmax rgba(20,14,10,.55),0 6px 24px rgba(0,0,0,.45)}
+#subTit{font:34px var(--f-display);color:var(--clay-lt);margin:4px 0 8px}
+#subCorpo p{margin:0 0 10px}
+#btVoltarMenu{margin-top:8px}
+.cfg{margin:0 0 12px}
+.cfg-nome{display:block;font-weight:800;color:var(--clay-lt);margin-bottom:4px}
+.cfg-opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.cfg-opcoes button{flex:1 1 140px;font-size:18px;min-height:44px}
+.cfg-opcoes button[aria-pressed="true"]{background:var(--clay-lt);color:var(--ink);border-color:var(--bone)}
+.cfg small{display:block;font-size:15px;opacity:.8;margin-top:3px}
+.cfg-teclas{font-size:16px;line-height:1.8}
+/* carregando (D-132): barrinha que corre; parada para quem pede menos movimento */
+#carregando{flex-direction:column;gap:16px}
+.car-tit{font:clamp(30px,5vw,48px) var(--f-display)}
+.car-tit span{color:var(--clay-lt)}
+.car-barra{width:min(360px,70vw);height:10px;border:2px solid var(--clay);border-radius:6px;overflow:hidden;background:rgba(0,0,0,.3)}
+.car-barra i{display:block;height:100%;width:35%;background:var(--clay-lt);animation:carregar 1.4s ease-in-out infinite alternate}
+@keyframes carregar{from{transform:translateX(-10%)}to{transform:translateX(195%)}}
+.car-txt{font-size:18px;opacity:.85}
+@media (prefers-reduced-motion:reduce){.car-barra i{animation:none;width:100%;opacity:.6}}
+@media (max-width:600px){
+  #menuPrincipal{top:auto;width:100%;padding:60px 18px 18px;justify-content:flex-end;background:linear-gradient(to top,rgba(20,14,10,.94) 80%,rgba(20,14,10,0))}
+  .menu-lista{gap:6px}.menu-lista button{font-size:18px;min-height:44px;padding:7px 12px}
+  .menu-dica{display:none}
+  #abertura .ab-texto{padding-bottom:15vh}
+  #btPular{left:50%;right:auto;transform:translateX(-50%)}
+  #btPular kbd{display:none}
+}
+@media (max-height:500px){
+  #menuPrincipal{width:min(540px,100%);padding:10px 22px;justify-content:center}
+  #inicio #menuPrincipal h1{font-size:32px;margin:0 0 6px}
+  .menu-lista{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .menu-lista button{font-size:17px;min-height:42px;padding:5px 10px;white-space:nowrap}
+  .menu-lista small,.menu-dica,.menu-versao{display:none}
+  #abertura .ab-texto{height:60vh;padding-bottom:6vh}
+  #subTit{font-size:26px}
+}
 
 /* Livro dos Deuses (do Nikos original) */
 #btLivro{position:fixed;right:12px;top:200px;z-index:3;font-size:18px;min-height:42px;padding:6px 12px}

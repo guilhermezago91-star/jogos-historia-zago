@@ -927,3 +927,13 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `acropole-teatro`: 64 de 65 na última rodada, com três verificações novas da colina aprovadas. A falha é a da dança do coro, intermitente e anterior a este trabalho (ver D-120). A verificação de acesso à Acrópole passou a olhar só x > 0, porque a colina também passa de 15 u.
 - Nikos sobe e desce a trilha inteira. Nenhum ponto do lado de fora da muralha é alcançável a partir da trilha. Diferença máxima entre o chão pisado e o desenhado na trilha: 0,08 u.
 - Custo na vista de fora: de 200 para 204 chamadas de desenho; a encosta tem 18.277 triângulos, fora pedras e plantas. Celular, computador da escola e FPS não testados.
+
+## D-132 — Abertura e menu principal (18/12/2026)
+
+Navegador do app (Chromium), servidor local, branch `nikos-2-abertura-menu`.
+
+- `tests/fumaca.js` em 1366 × 768, página recém-aberta com `#teste`: **283 de 283**. O modo `#teste` vai direto ao menu (sem abertura) e o teste clica em `#btComecar` como antes.
+- À mão (computador 1366 × 768): abertura com as duas cenas e legenda; Pular; menu sem jogo salvo (Continuar escondido); setas ↑ ↓ e Enter; "Aulas de História" abre "em breve" e Esc volta; Configurações grava `nikos2-config-v1` e marca o botão escolhido; Créditos; abertura parada (5 s e menu); Iniciar liga a missão (`MIS.on`, etapa 0) e destrava Nikos; Esc no jogo abre o menu com "Continuar" visível e focado; Continuar retoma; Explorar entra sem painel de missão; Esc com o Livro aberto fecha só o Livro.
+- Celular em pé (375 × 812) e deitado (844 × 390), emulados: abertura, menu e configurações; ângulo próprio de câmera para cada posição.
+- Limite: nesta janela de teste o jogo rodava a ~3 quadros por segundo (também no jogo normal), então a abertura não foi vista na velocidade real. **Não testado:** celular físico, notebook da escola, teclado físico com o menu.
+
