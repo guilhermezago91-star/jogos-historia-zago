@@ -1154,3 +1154,12 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Arquivos:** `js/ui/menu.js` (novo), `jogo.html` (bloco `#inicio` e carregamento), `css/jogo.css`, `js/main.js` (`telaInicial`), `js/mundo/ceu.js` (`prenderHora`), `js/config.js` (`KEY_CONFIG`, `lerConfig`, `BAIXO` também pela configuração).
 - **Acessibilidade (itens Básicos do checklist que cabem aqui):** menu inteiro por teclado e por toque (A5); botões grandes (A3); começar o jogo em um toque (A12); letra grande e com contraste (A14, A15); configurações guardadas (A25); a abertura não pisca e pode ser pulada ou parada.
 
+
+## D-134 — Frases e barra de carregamento de verdade (18/12/2026, branch `nikos-2-carregamento`)
+
+- **Pedido do professor:** "crie frases na abertura do jogo igual tem em Piratininga, uma barrinha de carregamento etc."
+- **O que muda:** a tela de carregamento (antes da abertura) ganha (1) barra que enche conforme a cidade é montada (10% a 95%, em oito etapas), com o texto da etapa ("Erguendo as ruas e as muralhas…", "Subindo a Acrópole…" etc.); (2) uma frase de curiosidade sobre Atenas de 415 a.C., sorteada, que troca no tempo de leitura (2 s + 0,4 s por palavra, entre 5 e 14 s) e passa para a próxima ao tocar; 18 frases, sem "Você sabia", com cena e gente.
+- **Como:** frases num script dentro do `jogo.html` (roda antes dos módulos, como no Piratininga); `faseCarga(frac, texto)` em `js/main.js` enche a barra e espera um quadro para o navegador desenhar entre os trechos pesados; CSS `.car-*` em `css/jogo.css`. Nenhum módulo novo.
+- **Cuidado histórico:** cada frase usa fato conferível (Pnyx e voto de mão erguida, ostracismo com óstraca, relógio de água nos tribunais, jurados sorteados, Hermes mutilados e frota da Sicília em 415 a.C., As Troianas em 415 a.C., Muros Longos, moeda da coruja, pedagogo, ágora = "lugar de reunião", ânforas panatenaicas, mito da oliveira, casas de tijolo de barro, Cerâmico). A de Sócrates (cerca de 55 anos) é aproximação; revisar se o professor quiser outro texto.
+- **Acessibilidade:** `aria-live` na frase; com "menos movimento" a barra não tem listras andando.
+- **O que não muda:** ordem de construção da cidade, abertura, menu, missão. Custo: oito esperas de um quadro durante a carga.
