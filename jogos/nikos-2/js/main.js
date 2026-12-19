@@ -33,6 +33,7 @@ import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } 
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { atualizarOnde } from './ui/onde.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
+import { iniciarCarregando, passo, fimCarregando } from './ui/carregando.js';   // tela de carregamento com animação e curiosidades (D-131)
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
@@ -168,24 +169,34 @@ function atalhos() {
 }
 
 async function iniciar() {
+  iniciarCarregando(19);   // número de chamadas de passo() abaixo
+  await passo('Lendo a planta da cidade');
   try { await carregarPlanta(DATA_URL); }
   catch (err) {
+    fimCarregando();
     $('carregando').innerHTML = 'Não foi possível carregar a Planta C (' + err.message + ').<br>Abra por um servidor local, por exemplo <code>python -m http.server 8765</code> na raiz do repositório.';
     console.error(err); return;
   }
+  await passo('Preparando o terreno e o céu');
   criarCena($('c'));
   iniciarCeu(scene);   // céu e passar do dia (D-125); ?ceu=antigo desliga
   reservarAcademia();           // chão da palestra e da pista, antes de a cidade plantar o bosque (D-062)
+  await passo('Levantando as muralhas e os quarteirões');
   construirCidade(scene);
+  await passo('Arrumando a casa de Nikos');
   construirCasa(scene);
+  await passo('Erguendo a Acrópole');
   construirAcropole(scene);
+  await passo('Abrindo as ruas do Cerâmico');
   construirMercado(scene);
   construirHermas(scene);
   construirCeramico(scene);
   construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
   construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022, só com ?quarteirao=novo (aguarda aprovação)
   const quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
+  await passo('Montando a Ágora');
   construirAgora(scene);
+  await passo('Chamando Nikos e o Livro dos Deuses');
   construirRotulos(scene);
   const nikos = criarNikos(scene);
   construirMinimapa();
@@ -194,30 +205,39 @@ async function iniciar() {
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
+  await passo('Chamando o povo para as ruas');
   construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
   ornamentosExtras(scene);      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
   construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
+  await passo('Preparando a Pnyx');
   construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
   construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
+  await passo('Armando o Teatro de Dioniso');
   construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
+  await passo('Aquecendo a Academia');
   construirAcademia(scene);      // ginásio da Academia (0 A.D. do Nikos 1.0), palestra e pista (D-062)
   construirAcademiaSagrada(scene); // horos, água e altares (D-070)
   construirAtletas(scene);       // lutadores e discóbolo na palestra (D-070)
+  await passo('Pondo gente para trabalhar');
   construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
   construirPecas0ad(scene);      // santuários, armazéns, sítio e curral do 0 A.D., em chão livre (D-072)
   construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
   construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
   construirBarracasPrancha(scene); // D-099: as dez barracas da prancha
+  await passo('Acendendo lamparinas e altares');
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirCasaArreforas(scene); // casa das arréforas, junto da muralha norte (D-117)
   construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
+  await passo('Subindo a Colina das Musas');
   construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
+  await passo('Abrindo o santuário de Asclépio');
   construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
   const edificiosCeramico = construirEdificiosCeramico(scene);
+  await passo('Preparando as conversas e atividades');
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
   ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
   ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
@@ -228,13 +248,17 @@ async function iniciar() {
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
+  await passo('Espalhando terra, capim e pedras');
   vestirChao(scene);   // terra, cascalho, capim e pedra (?chao=antigo desliga)
   definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));
   ligarVoz();
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
+  await passo('Preparando a primeira imagem');
+  renderer.render(scene, camera);   // aquece: compila os materiais e sobe as texturas agora, com a tela de carregamento ainda visível
   const inicio056 = new URLSearchParams(location.search).get('inicio') === '056' && await quarteirao056;
+  fimCarregando();
   $('carregando').hidden = true;
   const visita = new URLSearchParams(location.search).get('visita');
   if (visita) await edificiosCeramico;

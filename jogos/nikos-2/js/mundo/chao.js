@@ -86,10 +86,18 @@ function desenharDetalhe() {
     const out = new Float32Array(N * N); let soma = 0;
     oitavas.forEach(([n, amp]) => {
       soma += amp;
-      const passo = N / n, q = (i, j) => hash2(m(i, n) + semente + n, m(j, n) + semente * 3);
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const i = Math.floor(x / passo), j = Math.floor(y / passo), f = smooth(0, 1, x / passo - i), g = smooth(0, 1, y / passo - j);
-        out[y * N + x] += amp * ((q(i, j) * (1 - f) + q(i + 1, j) * f) * (1 - g) + (q(i, j + 1) * (1 - f) + q(i + 1, j + 1) * f) * g);
+      // mesma conta de antes, mas o valor de cada canto da grade, o índice e a suavização de cada coluna e de cada linha
+      // são calculados uma vez só (antes eram refeitos em todo pixel): o resultado sai idêntico, bem mais rápido (D-131)
+      const passo = N / n, W = n + 1, grade = new Float64Array(W * W);
+      for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) grade[j * W + i] = hash2(m(i, n) + semente + n, m(j, n) + semente * 3);
+      const ind = new Int32Array(N), supe = new Float64Array(N);
+      for (let t = 0; t < N; t++) { ind[t] = Math.floor(t / passo); supe[t] = smooth(0, 1, t / passo - ind[t]); }
+      for (let y = 0; y < N; y++) {
+        const j = ind[y], g = supe[y], l0 = j * W, l1 = l0 + W;
+        for (let x = 0; x < N; x++) {
+          const i = ind[x], f = supe[x];
+          out[y * N + x] += amp * ((grade[l0 + i] * (1 - f) + grade[l0 + i + 1] * f) * (1 - g) + (grade[l1 + i] * (1 - f) + grade[l1 + i + 1] * f) * g);
+        }
       }
     });
     for (let t = 0; t < out.length; t++) out[t] /= soma;

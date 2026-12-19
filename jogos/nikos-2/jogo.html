@@ -12,7 +12,17 @@
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
-<div id="carregando">Carregando Atenas…</div>
+<div id="carregando" role="status" aria-live="polite">
+  <div class="car-miolo">
+    <div class="car-sobre">Atenas, 415 a.C.</div>
+    <h1 class="car-titulo">Carregando Atenas<span class="car-pontos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></h1>
+    <div class="car-faixa" aria-hidden="true"><i></i></div>
+    <div class="car-barra" aria-hidden="true"><span id="carBarra"></span></div>
+    <div class="car-etapa" id="carEtapa">Abrindo o jogo…</div>
+    <div class="car-fato entra" id="carFato"><div class="car-tag">Você sabia?</div><p>Em 415 a.C., Atenas preparava uma enorme frota para navegar até a Sicília.</p></div>
+  </div>
+</div>
+<script src="js/ui/carregando-fatos.js"></script>
 
 <div id="missao" class="panel" hidden>
   <div class="lbl" id="mCab"></div>
