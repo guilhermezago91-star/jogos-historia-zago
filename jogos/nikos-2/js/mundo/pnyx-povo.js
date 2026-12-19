@@ -1,5 +1,5 @@
 // Pnyx I, vida política (D-053, lote 2): a multidão de cidadãos (malhas instanciadas, como no Nikos 1.0, com os braços que se levantam na votação),
-// o arco decorativo de espectadores mais ao fundo, o orador na bema (e Nícias, Alcibíades, o arauto e dois oradores dos debates, que se revezam no mesmo
+// a borda rala da multidão mais ao fundo (antes um arco de cones, trocado em 19/12/2026), o orador na bema (e Nícias, Alcibíades, o arauto e dois oradores dos debates, que se revezam no mesmo
 // lugar), os seis prítanes sentados no banco e o escriba com a tábua. Do original: bloco "multidão na Pnyx", "orador na bema e prítanes" e o escriba.
 // A multidão não bloqueia o caminho: deixa um corredor livre ao longo da estrada da Ágora e da estrada das Muralhas Longas e uma vaga para Nikos.
 import { P } from '../estado.js';
@@ -37,16 +37,31 @@ export function construirPnyxPovo(scene) {
   { const [x, z] = bema.L(6.7, 2.8), e = criarNpc(scene, { tunic: 0xd4c3a3, beard: true, himation: 0x8c6c4e }, x, z, [x + up[0] * 5, z + up[1] * 5]); POVO.escriba = e; cortar(e);
     const [tx, tz] = bema.L(6.7, 3.0), tab = new THREE.Mesh(new THREE.BoxGeometry(.38, .53, .06), new THREE.MeshLambertMaterial({ color: 0xe8e0cc })); tab.position.set(tx, groundY(tx, tz) + 1.31, tz); tab.rotation.set(0, giro, .22); scene.add(tab); }
 
-  // ---------- multidão: fileiras em arco em volta da bema, de 6 a 21 u, de frente para ela ----------
-  const lista = [];
-  for (let r = 6, fila = 0; r <= 21; r += 1.6, fila++) {
+  // ---------- multidão: fileiras em arco em volta da bema, de 6 a 25 u, de frente para ela ----------
+  // As fileiras são só a base: cada pessoa sai um pouco do lugar (para a multidão não parecer um desfile) e a borda de cima, de 21 u para fora,
+  // é mais rala, como o fim de uma multidão de verdade. Isso substitui o "arco decorativo" de 34 cones do Nikos 1.0, que ao lado das pessoas
+  // parecia cone de trânsito (visto pelo professor em 19/12/2026).
+  const rp = (() => { let s = 90210; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();   // sorteio só da posição: as cores da multidão não mudam
+  const cru = [];
+  for (let r = 6, fila = 0; r <= 25.2; r += 1.6, fila++) {
     const n = Math.floor(r * 2.5 / 1.05);
     for (let k = 0; k < n; k++) {
       const a = -1.25 + 2.5 * (k + .5 * (fila % 2)) / n, x = bx + r * (up[0] * Math.cos(a) + vv[0] * Math.sin(a)), z = bz + r * (up[1] * Math.cos(a) + vv[1] * Math.sin(a));
-      if (fila === 4 && k === Math.floor(n * .62)) { POVO.vaga = [x, z]; POVO.vagaRot = Math.atan2(bx - x, bz - z); continue; }   // o lugar de Nikos
-      if (!canStand(x, z) || distEstrada(x, z) < 2.4) continue;                                                         // corredores livres e nada dentro de muro
-      lista.push({ x, z, y: groundY(x, z), rot: Math.atan2(bx - x, bz - z), raise: 0, target: 0 });
+      cru.push({ r, x, z, vaga: fila === 4 && k === Math.floor(n * .62), borda: r > 21 });
     }
+  }
+  const lista = [], lugar = cru.find(c => c.vaga);
+  for (const c of cru) {
+    let { x, z } = c;
+    if (c.vaga) { POVO.vaga = [x, z]; POVO.vagaRot = Math.atan2(bx - x, bz - z); continue; }   // o lugar de Nikos
+    const sorteio = [rp(), rp(), rp()];
+    if (c.borda && sorteio[0] < .6) continue;                                                  // a borda de cima é rala
+    if (Math.hypot(x - lugar.x, z - lugar.z) > 2.4) {                                           // ninguém se mexe junto da vaga de Nikos
+      const ur = [(x - bx) / c.r, (z - bz) / c.r], dr = (sorteio[1] - .5) * .9, dt = (sorteio[2] - .5) * .5;   // um pouco para frente/trás e para o lado
+      x += ur[0] * dr - ur[1] * dt; z += ur[1] * dr + ur[0] * dt;
+    }
+    if (!canStand(x, z) || distEstrada(x, z) < 2.4) continue;                                   // corredores livres e nada dentro de muro
+    lista.push({ x, z, y: groundY(x, z), rot: Math.atan2(bx - x, bz - z), raise: 0, target: 0 });
   }
   const N = POVO.n = lista.length; POVO.cidadaos = lista;
   const perfil = [[.25, .02], [.24, .4], [.21, .9], [.2, 1.12], [.215, 1.32], [.2, 1.45], [.09, 1.53]];
@@ -65,14 +80,6 @@ export function construirPnyxPovo(scene) {
   for (const m of [corpo, cabeca, cabelo, bracos]) { m.frustumCulled = false; scene.add(m); }
   corpo.castShadow = cabeca.castShadow = true; POVO.bracos = bracos;
   POVO.sujo = true; atualizarBracos(1);
-
-  // ---------- arco decorativo de espectadores ao fundo (original: 34 cones a 24,2 u da bema) ----------
-  const fundo = []; for (let i = 0; i < 34; i++) { const a = -1.12 + 2.24 * i / 33, x = bx + 24.2 * (up[0] * Math.cos(a) + vv[0] * Math.sin(a)), z = bz + 24.2 * (up[1] * Math.cos(a) + vv[1] * Math.sin(a)); if (canStand(x, z) && distEstrada(x, z) > 2.4) fundo.push([x, z, i]); }
-  if (fundo.length) {
-    const cones = new THREE.InstancedMesh(new THREE.ConeGeometry(.27, 1.28, 7), new THREE.MeshLambertMaterial({ color: 0xffffff }), fundo.length);
-    fundo.forEach(([x, z, i], k) => { o.position.set(x, groundY(x, z) + .8, z); o.rotation.set(0, 0, 0); o.scale.set(1, 1, 1); o.updateMatrix(); cones.setMatrixAt(k, o.matrix); cones.setColorAt(k, cor.setHex(i % 4 ? 0x9c8867 : 0x7a6758)); });
-    cones.frustumCulled = false; scene.add(cones);
-  }
 
   // ---------- oradores: um por vez na bema (o do original é o "geral"; Nícias, Alcibíades e o arauto vêm da assembleia da Sicília) ----------
   const T = PNYX.tribuna;

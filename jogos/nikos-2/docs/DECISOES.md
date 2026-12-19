@@ -1136,6 +1136,14 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Contagem:** a multidão tem 253 cidadãos (o handoff dizia 254; 253 é o número real no jogo).
 - **Situação:** `tests/fumaca.js` 283 de 283 (1366 × 768, página recém-aberta). Conferido à mão: orador visível na tribuna e mãos erguidas visíveis na votação. Não testado: celular, computador da escola e FPS. Nenhum teste novo foi acrescentado. Nada enviado ao GitHub.
 
+## D-130 — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026, branch `nikos-2-pnyx-camera`)
+
+- **Origem:** o professor viu o jogo e disse que os cones da Pnyx "não estão legais"; depois autorizou a troca ("Pode trocar").
+- **O que havia:** 34 cones marrons lisos no alto da colina (o "arco decorativo de espectadores" do Nikos 1.0), da altura de uma pessoa mas sem corpo nem rosto; ao lado da multidão pareciam cones de trânsito. A multidão em si estava em fileiras muito certinhas (parecia desfile).
+- **O que mudou** (`js/mundo/pnyx-povo.js`): o arco de cones foi tirado. As fileiras agora vão até 25 u da bema e a borda de cima (mais de 21 u) é rala: só 40% das posições recebem gente. Cada pessoa sai um pouco do lugar (até ±0,45 u para frente ou para trás e ±0,25 u para o lado); ninguém se mexe junto da vaga de Nikos. Todos continuam virados para a bema, em chão livre e fora dos corredores das estradas. As cores da multidão não mudaram (o sorteio da posição é separado).
+- **Números:** 253 cidadãos antes (a D-129 corrigiu o 254 do handoff), 290 agora. Menor distância entre duas pessoas 0,68 u. Uma chamada de desenho a menos (os cones) e cerca de 9 mil triângulos a mais, na vista que medi. Os cidadãos novos também levantam a mão na votação (são da mesma lista).
+- **Situação:** `tests/fumaca.js` 282 de 283 numa janela de 209 × 622; a única falha é a NIK-014 (quadro da cozinha), já documentada como falha em janela pequena e sem ligação com a Pnyx; sem erros de JavaScript. As regras da multidão foram conferidas à parte (todos em chão livre, fora dos corredores, de frente para a bema, vaga de Nikos livre). Conferido à mão em duas vistas, antes e depois. Não testado: celular, computador da escola, FPS e a votação inteira jogada à mão com a multidão nova. Nada enviado ao GitHub e nada commitado.
+
 ## D-131 — Abertura: tela de carregamento animada e chão mais rápido (19/12/2026, branch `nikos-2-pnyx-camera`)
 
 - **Pedido do professor:** conferir se a abertura trava; depois, "começar pelo chão" e "coloque a mensagem carregando com alguma animação, com frases, perguntas, curiosidades".
