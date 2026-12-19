@@ -150,3 +150,11 @@ Nenhum arquivo novo. `js/mundo/casa-nikos-exterior.js` usa, como grão sobre o r
 `modelos/agora/hefesteion-cela.glb` e `modelos/agora/estoa-real.glb` são os modelos locais da D-091. A textura das duas pinturas do Hefesteion está embutida no GLB. As coberturas são malhas separadas para a vista interna. [Créditos](../modelos/agora/LICENCAS.md)
 
 `imagens/agora/poikile-*.webp` reúne as quatro ilustrações geradas para a D-092. O jogo aplica cada painel sobre o quadro correspondente quando a imagem carrega e mantém o canvas anterior como reserva individual. O cartão do Pórtico reutiliza a imagem de Maratona.
+
+## Pnyx — D-132 (19/12/2026)
+
+Modelos próprios do Níkos 2.0 em `modelos/pnyx-pessoas/`, sem novos modelos externos. Cores por vértice, Three.js r128.
+
+- `assembleia-v2/assembleia.glb` contém seis corpos, dez cabeças, suas variantes distantes e o braço Voto. As peças partilham a origem para a montagem por `js/mundo/pnyx-assembleia-3d.js`. Gerador `assembleia.py`.
+- `v2/orador.glb` (3.895 triângulos) e `v2/distancia.glb` (1.181) vêm de `orador.py` com o gerador de cabeça do projeto `modelar.py` ao lado. O braço usa a chave Discurso.
+- Para gerar em processo separado com Blender 4.5, use `blender -b --factory-startup -P assembleia.py` ou `blender -b --factory-startup -P orador.py` na pasta respectiva. Os scripts limpam a cena do processo e regravam os arquivos gerados.

@@ -1,3 +1,5 @@
+import { carregarGLBLocal } from '../motor/assets.js';
+import { montarAssembleia } from './pnyx-assembleia-3d.js';
 // Pnyx I, vida política (D-053, lote 2): a multidão de cidadãos (malhas instanciadas, como no Nikos 1.0, com os braços que se levantam na votação),
 // a borda rala da multidão mais ao fundo (antes um arco de cones, trocado em 19/12/2026), o orador na bema (e Nícias, Alcibíades, o arauto e dois oradores dos debates, que se revezam no mesmo
 // lugar), os seis prítanes sentados no banco e o escriba com a tábua. Do original: bloco "multidão na Pnyx", "orador na bema e prítanes" e o escriba.
@@ -23,7 +25,7 @@ const distEstrada = (x, z) => {
   return m;
 };
 
-export function construirPnyxPovo(scene) {
+export async function construirPnyxPovo(scene) {
   if (!PNYX.ok) return POVO;
   const { bema, up, v: vv } = PNYX, bx = bema.x, bz = bema.z;
   const giro = PNYX.rot;   // para onde a encosta sobe (os cidadãos)
@@ -90,7 +92,46 @@ export function construirPnyxPovo(scene) {
   };
   for (const [id, o2] of Object.entries(figs)) { const f = criarFigura(o2); f.g.position.set(T.x, T.y, T.z); f.g.rotation.y = giro; f.g.visible = id === 'geral'; scene.add(f.g); f.x = T.x; f.z = T.z; POVO.oradores[id] = f; }
 
+  // As figuras originais permanecem se o download falhar.
+  const pasta = 'modelos/pnyx-pessoas/';
+  await Promise.all([
+    carregarGLBLocal(pasta + 'assembleia-v2/assembleia.glb').then(({ scene: kit }) => {
+      POVO.assembleia = montarAssembleia(kit, scene, POVO, { groundY }, [corpo, cabeca, cabelo, bracos]);
+      atualizarBracos(1);
+    }).catch(erro => {
+      for (const p of lista) delete p.assento;
+      console.warn('Pnyx: usando o público em pé', erro);
+    }),
+    Promise.all(['orador', 'distancia'].map(nome => carregarGLBLocal(pasta + 'v2/' + nome + '.glb')))
+      .then(modelos => instalarOrador(POVO.oradores.geral, modelos))
+      .catch(erro => console.warn('Pnyx: usando o orador original', erro))
+  ]);
   return POVO;
+}
+
+function instalarOrador(f, modelos) {
+  const niveis = new THREE.LOD(), gestos = [];
+  modelos.forEach(({ scene }, i) => {
+    const grupo = scene.clone();
+    grupo.traverse(o => {
+      if (o.isMesh && o.morphTargetDictionary?.Discurso !== undefined) gestos.push(o);
+    });
+    niveis.addLevel(grupo, i ? 7 : 0);
+  });
+  // Preserva a raiz usada pela câmera e pela troca entre os seis oradores.
+  f.g.clear();
+  f.g.add(niveis);
+  f.niveis = niveis;
+  let tempo = 0;
+  f.anim = dt => {
+    tempo += dt;
+    const gesto = (.5 - .5 * Math.cos(tempo * 2.1)) ** 1.6;
+    for (const o of gestos) o.morphTargetInfluences[o.morphTargetDictionary.Discurso] = gesto;
+  };
+}
+
+export function prepararVistaPnyx(camera) {
+  POVO.assembleia?.vista(camera);
 }
 
 // quem fala agora (null = ninguém): só um orador aparece; o do original fica na bema quando não há debate
@@ -106,7 +147,7 @@ export function atualizarBracos(dt) {
     const d = p.target - p.raise; if (Math.abs(d) > .002) { p.raise += d * Math.min(1, dt * (4 + (i % 5))); mexe = true; } else p.raise = p.target;
     // ângulo medido a partir do braço erguido: 0 = para cima (levemente aberto, -0,2), π = pendurado; passa pela horizontal no meio do gesto
     _qy.setFromAxisAngle(EIXO_Y, p.rot); _qz.setFromAxisAngle(EIXO_Z, -(Math.PI * (1 - p.raise) + .2 * p.raise));
-    _o.position.set(p.x + Math.cos(p.rot) * .22, p.y + 1.42, p.z - Math.sin(p.rot) * .22); _o.quaternion.copy(_qy).multiply(_qz); _o.scale.set(1, 1, 1); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix);
+    _o.position.set(p.x + Math.cos(p.rot) * .22, p.y + (p.assento ?? 1.42), p.z - Math.sin(p.rot) * .22); _o.quaternion.copy(_qy).multiply(_qz); _o.scale.set(1, 1, 1); _o.updateMatrix(); m.setMatrixAt(i, _o.matrix);
   });
   m.instanceMatrix.needsUpdate = true; POVO.sujo = mexe;
 }

@@ -50,7 +50,7 @@ import { construirPecas0ad, atualizarPecas0ad, PECAS_0AD } from './mundo/pecas-0
 import { construirPnyx } from './mundo/pnyx.js';
 import { construirNovosAssets } from './mundo/novos-assets.js';
 import { atualizarVivos } from './mundo/vivos-novos.js';
-import { construirPnyxPovo, atualizarPnyxPovo } from './mundo/pnyx-povo.js';
+import { construirPnyxPovo, atualizarPnyxPovo, prepararVistaPnyx } from './mundo/pnyx-povo.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
 import { construirTeatro, atualizarTeatro } from './mundo/teatro.js';
 import { ligarTeatro } from './missao/teatro-atividades.js';
@@ -134,6 +134,7 @@ function quadro(now) {
   const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
   atualizarRotulos(camera, interiorVisivel());
   atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
+  prepararVistaPnyx(camera);
   renderer.render(scene, camera);
   medirQuadro(dtRaw, renderer.info.render);
   desenharMinimapa(alvo);
@@ -211,7 +212,7 @@ async function iniciar() {
   construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
   await passo('Preparando a Pnyx');
   construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
-  construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
+  const pessoasPnyx = construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
   await passo('Armando o Teatro de Dioniso');
   construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
   await passo('Aquecendo a Academia');
@@ -255,7 +256,9 @@ async function iniciar() {
   $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
   $('btCaminho').onclick = levarPerto;
   posicionarNoPortao();
+  await pessoasPnyx;
   await passo('Preparando a primeira imagem');
+  prepararVistaPnyx(camera);
   renderer.render(scene, camera);   // aquece: compila os materiais e sobe as texturas agora, com a tela de carregamento ainda visível
   const inicio056 = new URLSearchParams(location.search).get('inicio') === '056' && await quarteirao056;
   fimCarregando();
@@ -294,7 +297,7 @@ function expor() {
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar(dt = 1 / 60) { vista(); atualizarRotulos(camera, interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); atualizarRotulos(camera, interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {
