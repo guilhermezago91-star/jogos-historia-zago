@@ -49,7 +49,7 @@ O patrulheiro da Ágora carrega `0ad/helmet.glb`, `0ad/shield.glb` e `0ad/spear.
 
 `modelos/jogo/pessoas/nikos/corpo.glb` e `cabeca.glb`: modelagem própria no Blender 4.5, por script (`docs/personagens/cabecas/corpo.py` e `modelar.py`), sem modelo externo. O encaixe nos ossos foi calculado sobre o `UAL1_leve.glb` (Quaternius, CC0), cujas animações continuam em uso.
 
-`modelos/jogo/pessoas/nikos/andar.glb` (D-133): trote e caminhada de Nikos, calculados por script (`docs/personagens/andar/final.py`) sobre o esqueleto do `UAL1_leve.glb` (Quaternius, CC0). Só esqueleto e animações, sem malha.
+`modelos/jogo/pessoas/nikos/andar.glb` (D-133) saiu do jogo na D-135.
 
 ## Cerâmico (Fase 6.2)
 
