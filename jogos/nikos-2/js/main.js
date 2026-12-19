@@ -28,7 +28,8 @@ import { criarNikos, atualizarNikos } from './jogador/nikos.js';
 import { atualizarNpcs } from './personagens/npcs.js';
 import { animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
-import { alternarAjuda, medirQuadro } from './ui/hud.js';
+import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
+import { ligarMenu, abrirMenu } from './ui/menu.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { atualizarOnde } from './ui/onde.js';
@@ -146,12 +147,17 @@ function fecharTelaInicial() {
   $('c').focus();
 }
 
+// abertura e menu principal (D-132): os três jeitos de entrar no jogo
 function telaInicial() {
   P.locked = true;   // nada se move atrás da tela inicial
-  $('btContinuar').hidden = !temSalvo();
-  $('btComecar').onclick = () => { fecharTelaInicial(); apagarSalvo(); posicionarNoPortao(); comecar(false); };
-  $('btContinuar').onclick = () => { fecharTelaInicial(); posicionarNoPortao(); comecar(true); reiniciarCamera(); };
-  ($('btContinuar').hidden ? $('btComecar') : $('btContinuar')).focus();
+  ligarMenu({
+    temSalvo,
+    iniciar: () => { fecharTelaInicial(); apagarSalvo(); posicionarNoPortao(); comecar(false); },
+    continuar: () => { fecharTelaInicial(); posicionarNoPortao(); comecar(true); reiniciarCamera(); },
+    // passeio livre: a missão fica desligada (sem luz dourada, sem gravar progresso); cartões e conversas continuam
+    explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); },
+  });
+  abrirMenu(TESTE);   // no modo #teste vai direto ao menu, sem a abertura
 }
 
 function atalhos() {

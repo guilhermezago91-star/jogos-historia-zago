@@ -8,7 +8,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 
 | Arquivo | Responsabilidade | Depende de |
 |---|---|---|
-| `js/main.js` | inicialização, loop (`atualizar` + desenho), tela inicial, atalhos, gancho `#teste` | todos abaixo |
+| `js/main.js` | inicialização, loop (`atualizar` + desenho), as três entradas do menu (iniciar, continuar, explorar), atalhos, gancho `#teste` | todos abaixo |
 | `js/config.js` | caminhos (`ASSETS`, `DATA_URL`), chave de salvamento, flags `#teste`/`?baixo`, velocidades de Nikos | — |
 | `js/util.js` | matemática e `$` | — |
 | `js/estado.js` | `P` (posição, direção, `locked`) | — |
@@ -83,6 +83,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
 | `js/ui/onde.js` | aviso de lugar no alto da tela (D-097): prédio, via ou região | planta, agora, estado |
+| `js/ui/menu.js` | abertura curta ao amanhecer (duas câmeras fixas, versão parada, pulada no `#teste`), menu principal, telas "em breve", configurações (`nikos2-config-v1`), créditos e Esc para voltar ao menu (D-132). Contrato: `#inicio` visível = jogo parado | camera, ceu, rotulos, voz, dialogo, livro, acropole, config |
 | `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |
@@ -107,7 +108,8 @@ Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `m
 |---|---|
 | velocidade, giro, raio de Nikos | `config.js` (`MOV`) |
 | comportamento da câmera | `jogador/camera.js` (constantes no topo) |
-| teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()` |
+| teclas | `jogador/entrada.js` (andar) e `main.js` → `atalhos()`; Esc do menu em `ui/menu.js` → `teclado()` |
+| abertura, menu, configurações | `ui/menu.js` (câmeras em `PLANOS` e `planoMenu`); estilo no fim de `css/jogo.css` ("abertura e menu principal") |
 | algo da cidade (cor, altura, muralha, passagem do rio sob a muralha) | `mundo/cidade.js`; o desenho do mapa está no JSON `data/planta-c-v1.8.json` (o map-lab usa a v1.2) |
 | pessoas da casa (posição, roupa, tarefa) | `mundo/familia.js` |
 | oficina de cerâmica, Dípilo, casas do Cerâmico | `mundo/ceramico.js` (`POS`, `FACHADAS`, `construirDipilo`; medidas do pátio no JSON, `gates.dipylon.court`); atividade do vaso em `missao/oficina.js` |

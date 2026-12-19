@@ -1142,3 +1142,15 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Por quê:** a 6 unidades/s a caminhada só acompanhava o chão com as pernas a mais de 4 vezes a velocidade; o jogo usava o trote acelerado, que parecia corrida. A corrida de velocista, curvada, ficava estranha com túnica e manto.
 - **Troca aceita:** andar com W ficou cerca de 3 vezes mais lento; para atravessar a cidade há o Shift e a tecla C. No trote os pés escorregam um pouco no chão (pouco visível na câmera do jogo). Muda a paridade com o jogo estável, que corre com `Sprint_Loop`; o teste de fumaça foi ajustado.
 - **Testes:** `tests/fumaca.js` e `tests/residencial.js` andam com W a 6 u/s enquanto rodam (e voltam ao valor do jogo no fim), porque suas caminhadas conferem caminho e paredes com orçamentos de quadros medidos nessa velocidade.
+
+## D-132 — Abertura e menu principal (18/12/2026, branch `nikos-2-abertura-menu`)
+
+- **Pedido do professor:** fazer a Parte 1 do roteiro de 13/12/2026 (nota `04-Jogos/NIKOS-2-ROTEIRO-DO-JOGO-2026-12-13.md` da Memória Central): abertura curta "O dia de Nikos — Atenas, 415 a.C." e menu principal. Prévia visual aprovada em 18/12/2026 ("Pode seguir"). Também pediu um indicador de carregamento.
+- **O que muda:** a tela inicial vira (1) carregamento com barrinha; (2) abertura de ~12 s ao amanhecer, com duas câmeras fixas que andam devagar sobre a cidade já existente (vista do Cerâmico e Acrópole por cima dos telhados), botão Pular (Enter, Esc, toque); (3) menu com Iniciar aventura, Continuar aventura, Explorar Atenas, Aulas de História e Enciclopédia ("em breve"), Configurações e Créditos. Esc durante o jogo volta ao menu (não abre com Livro, mapa grande, conversa ou interior do Partenon abertos); Esc no menu volta ao jogo.
+- **Explorar Atenas:** entra com `MIS.on = false` (sem luz dourada e sem gravar progresso); cartões e conversas continuam. Não mexe no motor de missões.
+- **Configurações:** vozes (o único som), qualidade Normal/Leve (= `?baixo`, vale ao abrir de novo), abertura com movimento/parada, câmera 1ª/3ª pessoa, lista das teclas. Gravadas em `nikos2-config-v1`. Remapear teclas fica para depois.
+- **Versão parada:** com "Parada" ou com o pedido de menos movimento do sistema (`prefers-reduced-motion`), a abertura é uma imagem fixa por 5 s.
+- **O que não muda:** capítulo 1, Planta C, missões e salvamento; `#inicio` visível continua significando "jogo parado"; `#btComecar` e `#btContinuar` mantêm os nomes e o que fazem. No modo `#teste` a abertura é pulada e o menu abre direto.
+- **Arquivos:** `js/ui/menu.js` (novo), `jogo.html` (bloco `#inicio` e carregamento), `css/jogo.css`, `js/main.js` (`telaInicial`), `js/mundo/ceu.js` (`prenderHora`), `js/config.js` (`KEY_CONFIG`, `lerConfig`, `BAIXO` também pela configuração).
+- **Acessibilidade (itens Básicos do checklist que cabem aqui):** menu inteiro por teclado e por toque (A5); botões grandes (A3); começar o jogo em um toque (A12); letra grande e com contraste (A14, A15); configurações guardadas (A25); a abertura não pisca e pode ser pulada ou parada.
+
