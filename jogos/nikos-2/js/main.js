@@ -173,21 +173,33 @@ function atalhos() {
   atalho('o', () => { if ($('inicio').hidden) alternarVoz(); });   // O: liga/desliga as vozes
 }
 
+// barra de carregamento (D-134): enche a barra, troca o texto e deixa o navegador desenhar antes do próximo trecho pesado
+const quadroLivre = () => new Promise(r => { const t = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r); }); });
+async function faseCarga(frac, txt) {
+  const b = $('carBarra'); if (b) b.style.width = Math.round(frac * 100) + '%';
+  if (txt && $('carTxt')) $('carTxt').textContent = txt;
+  await quadroLivre();
+}
+
 async function iniciar() {
   try { await carregarPlanta(DATA_URL); }
   catch (err) {
     $('carregando').innerHTML = 'Não foi possível carregar a Planta C (' + err.message + ').<br>Abra por um servidor local, por exemplo <code>python -m http.server 8765</code> na raiz do repositório.';
     console.error(err); return;
   }
+  await faseCarga(.1, 'Lendo o mapa de Atenas…');
   criarCena($('c'));
   iniciarCeu(scene);   // céu e passar do dia (D-125); ?ceu=antigo desliga
   reservarAcademia();           // chão da palestra e da pista, antes de a cidade plantar o bosque (D-062)
   construirCidade(scene);
+  await faseCarga(.2, 'Erguendo as ruas e as muralhas…');
   construirCasa(scene);
   construirAcropole(scene);
+  await faseCarga(.3, 'Subindo a Acrópole…');
   construirMercado(scene);
   construirHermas(scene);
   construirCeramico(scene);
+  await faseCarga(.4, 'Acendendo os fornos do Cerâmico…');
   construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
   construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022, só com ?quarteirao=novo (aguarda aprovação)
   const quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
@@ -201,11 +213,13 @@ async function iniciar() {
   ligarLivro(DEUSES, () => MIS.got);
   ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
   construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
+  await faseCarga(.5, 'Chamando o povo para a ágora…');
   ornamentosExtras(scene);      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
   construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
   construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
   construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
   construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
+  await faseCarga(.62, 'Montando a Pnyx e o teatro…');
   construirAcademia(scene);      // ginásio da Academia (0 A.D. do Nikos 1.0), palestra e pista (D-062)
   construirAcademiaSagrada(scene); // horos, água e altares (D-070)
   construirAtletas(scene);       // lutadores e discóbolo na palestra (D-070)
@@ -215,6 +229,7 @@ async function iniciar() {
   construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
   construirBarracasPrancha(scene); // D-099: as dez barracas da prancha
   construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
+  await faseCarga(.74, 'Pintando os pórticos e as estátuas…');
   construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
   construirCasaArreforas(scene); // casa das arréforas, junto da muralha norte (D-117)
   construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
@@ -222,6 +237,7 @@ async function iniciar() {
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
   construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
+  await faseCarga(.86, 'Preparando o santuário de Asclépio…');
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
   const edificiosCeramico = construirEdificiosCeramico(scene);
   ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
@@ -232,6 +248,7 @@ async function iniciar() {
   ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
   ligarCeramico();               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)
   ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
+  await faseCarga(.95, 'Quase pronto…');
   ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
   ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
   vestirChao(scene);   // terra, cascalho, capim e pedra (?chao=antigo desliga)

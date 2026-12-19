@@ -937,3 +937,8 @@ Navegador do app (Chromium), servidor local, branch `nikos-2-abertura-menu`.
 - Celular em pé (375 × 812) e deitado (844 × 390), emulados: abertura, menu e configurações; ângulo próprio de câmera para cada posição.
 - Limite: nesta janela de teste o jogo rodava a ~3 quadros por segundo (também no jogo normal), então a abertura não foi vista na velocidade real. **Não testado:** celular físico, notebook da escola, teclado físico com o menu.
 
+
+## D-134 — Frases e barra de carregamento (18/12/2026)
+
+- Aberto sem `#teste` em 1366×768, 375×812 e 844×390: a frase aparece na hora, o toque troca por outra, a barra passa por 10, 20, 30, 40, 62, 74, 86 e 95% com o texto de cada etapa, a tela some e a abertura começa. Sem erro no console.
+- `tests/fumaca.js`: 283 de 283 (1366 × 768, página recém-aberta).

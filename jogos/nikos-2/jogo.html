@@ -12,7 +12,26 @@
 </head>
 <body>
 <canvas id="c" tabindex="-1"></canvas>
-<div id="carregando" role="status"><div class="car-tit">O dia de <span>Nikos</span></div><div class="car-barra" aria-hidden="true"><i></i></div><div class="car-txt">Carregando Atenas…</div></div>
+<div id="carregando" role="status"><div class="car-tit">O dia de <span>Nikos</span></div><div class="car-barra" aria-hidden="true"><i id="carBarra"></i></div><div class="car-txt" id="carTxt">Carregando Atenas…</div>
+  <div class="car-frase" id="carFrase" aria-live="polite" title="Toque para a próxima"></div><div class="car-dica">Toque na frase para ver outra</div></div>
+<script>/* D-134: frases de curiosidade na tela de carregamento (como no Piratininga). Cada frase fica o tempo de ler; tocar nela passa para a próxima. Roda antes dos módulos. */
+(function () {
+  var F = ["Em Atenas, quem tinha direito a voto levantava a mão na colina da Pnyx. Mas só os cidadãos homens votavam: mulheres, estrangeiros e escravizados ficavam de fora.", "Para mandar um político embora, os atenienses escreviam o nome dele num caco de cerâmica. Se um nome juntasse votos demais, ele tinha de deixar a cidade por dez anos.", "O Partenon ainda era quase novo em 415 a.C.: tinha pouco mais de vinte anos. Lá dentro ficava uma Atena enorme, de ouro e marfim.", "Num tribunal de Atenas, um relógio de água marcava o tempo do discurso. Quando a água acabava, era preciso parar de falar, mesmo no meio da frase.", "Os jurados de Atenas eram sorteados entre os cidadãos que se apresentavam. Passar o dia julgando rendia umas moedinhas.", "O vinho de Atenas quase nunca era bebido puro. Misturavam-no com água num grande vaso, a cratera, e só depois serviam.", "Em 415 a.C., numa só noite, as estátuas de Hermes das ruas de Atenas amanheceram com o rosto quebrado. Ninguém sabia quem tinha feito aquilo.", "Em 415 a.C., o teatro de Dioniso apresentou As Troianas, de Eurípides: uma peça sobre o sofrimento das mulheres depois da guerra de Troia.", "As moedas de prata de Atenas tinham uma coruja, a ave de Atena. Eram tão confiáveis que circulavam muito além da cidade.", "Dois muros enormes, os Muros Longos, ligavam Atenas ao porto do Pireu. Assim, mesmo cercada por terra, a cidade recebia comida pelo mar.", "Sócrates, com uns 55 anos, passava os dias na ágora, descalço, puxando conversa e fazendo perguntas. Muitas vezes a conversa terminava sem resposta.", "Meninos de famílias com posses tinham um pedagogo: um escravizado de confiança que os levava à escola e cuidava deles pelo caminho.", "Ágora quer dizer “lugar de reunião”. Ali se comprava peixe, se fazia política e se fofocava, tudo ao mesmo tempo.", "O prêmio da grande festa de Atena era óleo de oliva, guardado em ânforas pintadas. Quem vencia voltava para casa com dezenas delas.", "Segundo o mito, Atena ganhou de Posêidon a disputa pelo nome da cidade ao oferecer uma oliveira aos atenienses.", "A maioria das casas de Atenas era simples, de tijolo de barro, em ruas estreitas e sem calçamento. Os templos é que eram de mármore.", "O bairro do Cerâmico recebeu o nome dos oleiros que moravam ali: keramós, em grego, quer dizer “argila”.", "Em 415 a.C., uma frota de cerca de cem navios de guerra saiu de Atenas rumo à Sicília. A viagem acabaria muito mal."];
+  var el = document.getElementById('carFrase'), caixa = document.getElementById('carregando'), k = Math.floor(Math.random() * F.length), tm = 0;
+  if (!el || !caixa) return;
+  function tempoLer(t) { var n = (t || '').split(/\s+/).length; return Math.max(5000, Math.min(14000, 2000 + n * 400)); }
+  function proxima(primeira) {
+    clearTimeout(tm);
+    if (caixa.hidden) return;
+    var t = F[k % F.length]; k++;
+    if (primeira) { el.textContent = t; tm = setTimeout(proxima, tempoLer(t)); return; }
+    el.style.opacity = '0';
+    setTimeout(function () { el.textContent = t; el.style.opacity = '1'; }, 300);
+    tm = setTimeout(proxima, tempoLer(t) + 300);
+  }
+  el.addEventListener('click', function () { proxima(false); });
+  proxima(true);
+})();</script>
 
 <div id="missao" class="panel" hidden>
   <div class="lbl" id="mCab"></div>

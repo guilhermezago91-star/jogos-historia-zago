@@ -100,15 +100,17 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .cfg-opcoes button[aria-pressed="true"]{background:var(--clay-lt);color:var(--ink);border-color:var(--bone)}
 .cfg small{display:block;font-size:15px;opacity:.8;margin-top:3px}
 .cfg-teclas{font-size:16px;line-height:1.8}
-/* carregando (D-132): barrinha que corre; parada para quem pede menos movimento */
+/* carregando (D-132, D-134): barra que enche conforme a cidade é montada, texto da etapa e frase de curiosidade */
 #carregando{flex-direction:column;gap:16px}
 .car-tit{font:clamp(30px,5vw,48px) var(--f-display)}
 .car-tit span{color:var(--clay-lt)}
-.car-barra{width:min(360px,70vw);height:10px;border:2px solid var(--clay);border-radius:6px;overflow:hidden;background:rgba(0,0,0,.3)}
-.car-barra i{display:block;height:100%;width:35%;background:var(--clay-lt);animation:carregar 1.4s ease-in-out infinite alternate}
-@keyframes carregar{from{transform:translateX(-10%)}to{transform:translateX(195%)}}
+.car-barra{width:min(360px,70vw);height:12px;border:2px solid var(--clay);border-radius:6px;overflow:hidden;background:rgba(0,0,0,.3)}
+.car-barra i{display:block;height:100%;width:4%;background:repeating-linear-gradient(45deg,var(--clay-lt) 0 10px,var(--clay) 10px 20px);background-size:28px 28px;animation:carlistra .8s linear infinite;transition:width .45s ease}
+@keyframes carlistra{to{background-position:28px 0}}
 .car-txt{font-size:18px;opacity:.85}
-@media (prefers-reduced-motion:reduce){.car-barra i{animation:none;width:100%;opacity:.6}}
+.car-frase{max-width:min(420px,86vw);min-height:4.6em;margin-top:8px;padding:10px 14px;border:2px solid var(--clay);border-radius:8px;background:rgba(0,0,0,.25);color:var(--bone);font-size:17px;line-height:1.45;cursor:pointer;transition:opacity .3s}
+.car-dica{font-size:13px;opacity:.6;margin-top:-6px}
+@media (prefers-reduced-motion:reduce){.car-barra i{animation:none;transition:none}.car-frase{transition:none}}
 @media (max-width:600px){
   #menuPrincipal{top:auto;width:100%;padding:60px 18px 18px;justify-content:flex-end;background:linear-gradient(to top,rgba(20,14,10,.94) 80%,rgba(20,14,10,0))}
   .menu-lista{gap:6px}.menu-lista button{font-size:18px;min-height:44px;padding:7px 12px}
