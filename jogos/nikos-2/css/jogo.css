@@ -91,6 +91,8 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #subTit{font:34px var(--f-display);color:var(--clay-lt);margin:4px 0 8px}
 #subCorpo p{margin:0 0 10px}
 #btVoltarMenu{margin-top:8px}
+/* telas pequenas: o painel rola, mas o botão de voltar fica sempre visível embaixo (no celular não há Esc) */
+@media (max-height:760px),(max-width:600px){#btVoltarMenu{position:sticky;bottom:10px;box-shadow:0 0 0 8px rgba(27,19,14,.96)}}
 .cfg{margin:0 0 12px}
 .cfg-nome{display:block;font-weight:800;color:var(--clay-lt);margin-bottom:4px}
 .cfg-opcoes{display:flex;flex-wrap:wrap;gap:8px}
