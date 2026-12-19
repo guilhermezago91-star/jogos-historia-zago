@@ -69,7 +69,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/agora\/tiranicidas\.glb$/, // D-098
     /\/jogos\/nikos-2\/modelos\/agora\/zeus-eleutherios\.glb$/, // D-111
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
-    /\/jogos\/nikos-2\/modelos\/jogo\/pessoas\/nikos\/(corpo|cabeca|andar)\.glb$/, // D-130, D-133
+    /\/jogos\/nikos-2\/modelos\/jogo\/pessoas\/nikos\/(corpo|cabeca)\.glb$/, // D-130
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
     /\/jogos\/nikos-2\/modelos\/acropole\/propileu\.glb$/, // D-103
@@ -110,8 +110,8 @@ async function rodarTudo() {
       else if (o.isSkinnedMesh) corpo = o;
     });
     ok('Paridade: Nikos usa o corpo original e sua silhueta acompanha o esqueleto', corpo && silhueta?.skeleton === corpo.skeleton, nikos.cur);
-    const clipes = [0, 1.4, 3.5, 11, 0].map(vel => { for (let i = 0; i < 60; i++) nikos.anim(1 / 60, vel); return nikos.marcha || nikos.cur; });
-    ok('Nikos distingue repouso, caminhada, trote (W) e corrida (Shift) (D-133)', clipes.join(',') === 'Idle_Loop,Nikos_Andar,Nikos_Trote,Jog_Fwd_Loop,Idle_Loop', clipes);
+    const clipes = [0, 1.4, 6, 11, 0].map(vel => { nikos.anim(1 / 60, vel); return nikos.cur; });
+    ok('Nikos anda e corre como no Nikos 1.0: trote no W, corrida no Shift (D-135)', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Sprint_Loop,Idle_Loop', clipes);
     const { HOPLITA } = await import('../js/missao/agora-povo.js');
     await HOPLITA.equipamento;
     const f = HOPLITA.f.f, pais = ['helmet', 'shield', 'spear'].map(nome => f.g.getObjectByName('0ad/' + nome + '.glb')?.parent?.name);

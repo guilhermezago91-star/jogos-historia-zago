@@ -3,7 +3,7 @@
 // animações (parado, falando, sentado, agachado); cabelo, véu, barba e túnica ficam presos aos ossos.
 // Se o GLB ou o SkeletonUtils não carregarem, as pessoas ficam procedurais e nada quebra.
 // Assets: ../nikos/modelos/pessoas/UAL1_leve.glb (D-004, só leitura), pelo cache de motor/assets.js.
-import { carregarGLB, carregarGLBLocal } from '../motor/assets.js';
+import { carregarGLB } from '../motor/assets.js';
 import { camera } from '../motor/cena.js';
 import { FIGURAS } from './figura.js';
 
@@ -36,52 +36,6 @@ function alturaPelve(clip) {
   mx.clipAction(ANIM.clips[clip]).play(); mx.update(.01); m.updateMatrixWorld(true);
   return m.getObjectByName('pelvis').getWorldPosition(new THREE.Vector3()).y;
 }
-// Marcha de Nikos (D-133): caminhada e trote leve feitos para o esqueleto UAL1 (modelos/jogo/pessoas/nikos/andar.glb), com o pé
-// pisando o chão na velocidade do jogo, e a corrida do GLB no Shift. As três andam na mesma fase (começam com o calcanhar esquerdo),
-// então a troca de uma para outra é por peso, sem tropeço. Velocidade natural de cada uma: v (u/s); ritmo permitido: lo a hi.
-const MARCHA = [
-  { clip: 'Nikos_Andar', v: 1.7, lo: .6, hi: 1.3 },
-  { clip: 'Nikos_Trote', v: 3.5, lo: .8, hi: 1.35 },
-  { clip: 'Jog_Fwd_Loop', v: 5.19, lo: .8, hi: 1.45 },   // corrida no Shift: as pernas no máximo 1,45 vez mais rápidas (D-131)
-];
-const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-function pesosMarcha(v) {
-  const t1 = sstep(2.2, 3, v), t2 = sstep(5, 7, v);
-  return [1 - t1, t1 * (1 - t2), t2];
-}
-// Inclinação do corpo (D-133): para a frente ao arrancar e correr, para trás ao frear, para dentro da curva. Feita depois do mixer.
-function inclinar(f, dt, speed) {
-  const vs = f.vSuave, ac = (vs - (f.vAnt ?? vs)) / Math.max(dt, 1e-3); f.vAnt = vs;
-  const yaw = f.g.rotation.y; let giro = yaw - (f.yawAnt ?? yaw); f.yawAnt = yaw;
-  giro = Math.atan2(Math.sin(giro), Math.cos(giro)) / Math.max(dt, 1e-3);
-  const alvoF = Math.max(-.12, Math.min(.16, .012 * vs + .035 * ac)), alvoL = Math.max(-.14, Math.min(.14, -.018 * giro * Math.min(vs, 6)));
-  const k = Math.min(1, dt * 6);
-  f.incF += (alvoF - f.incF) * k; f.incL += (alvoL - f.incL) * k;
-  if (Math.abs(f.incF) > 1e-3) {   // gira a coluna em torno do eixo lateral do corpo (em coordenadas do mundo, convertidas para o osso)
-    const sp = f.ossos.spine_01; sp.parent.updateWorldMatrix(true, false);
-    f.g.getWorldQuaternion(_q1); _v1.set(1, 0, 0).applyQuaternion(_q1);
-    sp.parent.getWorldQuaternion(_q2); _q3.setFromAxisAngle(_v1, f.incF);
-    sp.quaternion.premultiply(_q2.clone().invert().multiply(_q3).multiply(_q2));
-  }
-  f.man.rotation.z = f.incL;   // o corpo todo pende para dentro da curva, girando em torno dos pés
-}
-function animarMarcha(f, dt, speed) {
-  f.vSuave += (speed - f.vSuave) * Math.min(1, dt * 10);
-  const andando = speed > .2;
-  f.gaitW += ((andando ? 1 : 0) - f.gaitW) * Math.min(1, dt * (andando ? 8 : 10)); if (!andando && f.gaitW < .01) f.gaitW = 0;
-  const base = f.gesture ? 'Idle_Talking_Loop' : 'Idle_Loop';
-  tocar(f, base); if (f.curA) { f.curA.setEffectiveTimeScale(1); f.curA.setEffectiveWeight(1 - f.gaitW); }
-  const v = Math.max(f.vSuave, .2), ws = pesosMarcha(v);
-  let ritmo = 0;   // ciclos por segundo, média dos clipes pelo peso
-  MARCHA.forEach((m, i) => { const c = ANIM.clips[m.clip]; ritmo += ws[i] * Math.min(m.hi, Math.max(m.lo, v / m.v)) / c.duration; });
-  if (andando) f.fase = (f.fase + ritmo * dt) % 1;
-  MARCHA.forEach((m, i) => {
-    let a = f.actions[m.clip]; if (!a) a = f.actions[m.clip] = f.mixer.clipAction(ANIM.clips[m.clip]);
-    if (!a.isRunning()) a.play();
-    a.enabled = true; a.setEffectiveTimeScale(0); a.setEffectiveWeight(f.gaitW * ws[i]); a.time = f.fase * ANIM.clips[m.clip].duration;
-  });
-  f.marcha = f.gaitW > .5 ? MARCHA[ws.indexOf(Math.max(...ws))].clip : base;   // o que está tocando (para os testes)
-}
 const visivel = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 
 function trocarCorpo(f) {
@@ -105,8 +59,7 @@ function trocarCorpo(f) {
                         : [[ossos.upperarm_r, ossos.lowerarm_r, ossos.hand_r], [ossos.upperarm_l, ossos.lowerarm_l, ossos.hand_l]];
   if (f.seated) m.position.y = .72 - ANIM.sitPelvis;
   if (f.kneel) m.position.y = .3;
-  f.slow = 0; f.gaitW = 0; f.fase = 0; f.vSuave = 0; f.incF = 0; f.incL = 0;
-  const marcha = f.proprio && ANIM.marcha;   // só Nikos; as outras pessoas continuam como antes
+  f.slow = 0;
   f.anim = (dt, speed) => {
     if (!f.proprio) {
       if (!visivel(f.g)) return;
@@ -114,29 +67,22 @@ function trocarCorpo(f) {
       if (d > DIST_PERTO) { f.slow += dt; if (f.slow < .1) return; dt = f.slow; }
       f.slow = 0;
     }
-    if (marcha && !f.forceAnim && !f.seated && !f.kneel) {
-      animarMarcha(f, dt, speed); f.mixer.update(dt); inclinar(f, dt, speed); f.emMarcha = true;
-    } else {
-    f.marcha = null;
-    if (f.emMarcha) {   // saiu da marcha (sentou, gesto forçado): solta os pesos manuais
-      f.emMarcha = false; f.gaitW = 0; f.vSuave = 0; f.incF = 0; f.incL = 0; f.man.rotation.z = 0;
-      MARCHA.forEach(m => { const a = f.actions[m.clip]; if (a) { a.setEffectiveWeight(0); a.stop(); } });
-      if (f.curA) f.curA.setEffectiveWeight(1);
-    }
     let st;
     if (f.forceAnim) st = f.forceAnim;
     else if (f.seated) st = f.gesture ? 'Sitting_Talking_Loop' : 'Sitting_Idle_Loop';
     else if (f.kneel) st = 'Crouch_Idle_Loop';
+    else if (f.proprio && speed > 7) st = 'Sprint_Loop';   // Nikos anda e corre como no Nikos 1.0 (D-135)
     else if (speed > 3.2) st = 'Jog_Fwd_Loop';
     else if (speed > .2) st = 'Walk_Loop';
     else st = f.gesture ? 'Idle_Talking_Loop' : 'Idle_Loop';
     tocar(f, st);
     // ritmo das pernas: a caminhada natural do GLB anda ~1 m/s; o trote fica no máximo 1,45 vez mais rápido, para as pernas não "girarem" (D-131)
-    const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2)
+    const cadencia = f.proprio   // Nikos: mesmo ritmo das pernas do Nikos 1.0 (D-135)
+      ? (st === 'Walk_Loop' ? Math.max(.4, speed / 1.3) : st === 'Jog_Fwd_Loop' ? speed / 3.4 : st === 'Sprint_Loop' ? speed / 5.6 : 1)
+      : st === 'Walk_Loop' ? Math.max(.4, speed / 1.2)
       : st === 'Jog_Fwd_Loop' ? Math.min(1.45, speed / 3.4) : 1;
     if (f.curA) f.curA.setEffectiveTimeScale(cadencia);
     f.mixer.update(dt);
-    }
 
     const estavaLevantado = f.raise > .02;
     f.raise += (f.raiseT - f.raise) * Math.min(1, dt * 6);
@@ -164,11 +110,6 @@ export async function animarPessoas(nikos) {
     ANIM.base = g.scene; ANIM.clips = {}; g.animations.forEach(c => { ANIM.clips[c.name] = c; });
     ANIM.sitPelvis = alturaPelve('Sitting_Idle_Loop');
     if (!ANIM.clips.Idle_Loop) throw new Error('Animação de repouso ausente');
-    try {   // marcha de Nikos (D-133); sem o arquivo, Nikos anda com as animações antigas
-      const m = await carregarGLBLocal('modelos/jogo/pessoas/nikos/andar.glb');
-      m.animations.forEach(c => { ANIM.clips[c.name] = c; });
-      ANIM.marcha = MARCHA.every(x => ANIM.clips[x.clip]);
-    } catch (e) { console.warn('Marcha de Nikos indisponível:', e && e.message); }
     if (nikos.preparar) await nikos.preparar;   // corpo modelado de Nikos (D-130)
     const lista = [nikos, ...FIGURAS];
     ESTADO.total = lista.length;

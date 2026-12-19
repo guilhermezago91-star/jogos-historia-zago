@@ -1165,6 +1165,12 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Não feito:** manto e cabelo não balançam: o corpo novo (D-130) não tem ossos para eles e o cabelo vem preso à cabeça; exigiria ossos novos no modelo. Arranque e parada não têm animação própria (a transição é por peso e pela inclinação).
 - **Testes:** `tests/fumaca.js` 283 de 283 (1366 × 768, página nova; o teste das animações de Nikos passou a conferir caminhada, trote e corrida); `tests/residencial.js` 28 de 28. Sem erro no console (os 404 de `q022-falha-de-teste` são de propósito). Não testado: celular e computador da escola. Vídeos em `entregas/nikos2-andar-teste/` (fora do Git).
 
+## D-135 — As pernas de Nikos voltam a ser as do Nikos 1.0 (19/12/2026)
+
+- **Pedido do professor:** depois de ver o trote da D-133 no site ("as pernas estão totalmente malucas"): "volte pro nikos 1.0 as pernas"; "não quero mais perder tempo com isso".
+- **O que muda:** Nikos anda e corre como no jogo estável: W a 6 u/s com o trote do GLB (`Jog_Fwd_Loop`, ritmo velocidade ÷ 3,4) e Shift a 11 u/s com a corrida de velocista (`Sprint_Loop`, ritmo velocidade ÷ 5,6); abaixo de 3,2 u/s, `Walk_Loop` com ritmo velocidade ÷ 1,3. Mesmas regras de `jogos/nikos/index.html` (passo das pessoas animadas). A D-133 e a D-131 ficam desfeitas para Nikos; as outras pessoas continuam como antes. `andar.glb` saiu do jogo; o gerador continua em `docs/personagens/andar/` só como registro.
+- **Testes:** `tests/fumaca.js` (o teste das animações de Nikos confere caminhada, trote e corrida de velocista).
+
 ## D-134 — Frases e barra de carregamento de verdade (18/12/2026, branch `nikos-2-carregamento`)
 
 - **Pedido do professor:** "crie frases na abertura do jogo igual tem em Piratininga, uma barrinha de carregamento etc."
