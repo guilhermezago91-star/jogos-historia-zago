@@ -158,3 +158,7 @@ Modelos próprios do Níkos 2.0 em `modelos/pnyx-pessoas/`, sem novos modelos ex
 - `assembleia-v2/assembleia.glb` contém seis corpos, dez cabeças, suas variantes distantes e o braço Voto. As peças partilham a origem para a montagem por `js/mundo/pnyx-assembleia-3d.js`. Gerador `assembleia.py`.
 - `v2/orador.glb` (3.895 triângulos) e `v2/distancia.glb` (1.181) vêm de `orador.py` com o gerador de cabeça do projeto `modelar.py` ao lado. O braço usa a chave Discurso.
 - Para gerar em processo separado com Blender 4.5, use `blender -b --factory-startup -P assembleia.py` ou `blender -b --factory-startup -P orador.py` na pasta respectiva. Os scripts limpam a cena do processo e regravam os arquivos gerados.
+
+## Pnyx I — D-133 (19/12/2026)
+
+A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo/pnyx-pedra.js. O conjunto usa o gerador de vasos do jogo e as rotinas de plantio de flora-corredor.js. Reutiliza árvores e arbustos do acervo 0 A.D. (Wildfire Games, CC BY-SA 3.0), identificados por trees-olive, trees-mediterranean-cypress e bushes-medit-scrub-01. Sem novos arquivos binários ou alterações nos modelos compartilhados.

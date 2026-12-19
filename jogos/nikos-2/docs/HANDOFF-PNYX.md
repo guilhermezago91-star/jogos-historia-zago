@@ -1,5 +1,23 @@
 # Passagem: Pnyx I (Nikos 2.0)
 
+## Estado em 19/12/2026 — D-130, D-132 e D-133
+
+Branch de integração **nikos-2-pnyx-camera**. A cena atual tem 290 cidadãos sentados. A contagem de 253 abaixo pertence à primeira versão. A revisão D-133 preserva os modelos e os gestos. O estudo da Pnyx, a proposta das colinas e a prancha 01_Pnyx_Purificacao orientaram a revisão. Usamos a prancha para o momento ritual, mantendo a implantação da fase I.
+
+### Planta de trabalho
+
+- Planta C v1.8, pnyx_i. Referência em (-94,4 / 64,4). O eixo u sobe para sudoeste. O eixo v segue transversalmente. A origem local da bema é deslocada 3 unidades em v.
+- Em coordenadas locais L(transversal, subida), a base mede 7 × 5, a tribuna mede 4 × 3 em L(0, −0,4) e o banco mede 10 × 1 em L(9,5, 1). O apoio desce em fiadas até o chão. Os degraus são visuais e ficam dentro do obstáculo existente. A entrada permanece livre entre os dois trechos da contenção.
+- Para conferir, aproxime-se pelo caminho da Ágora, contorne o banco e abra a sessão na bema. Confira a abertura, os dois discursos, a síntese opcional, a votação e a volta dos controles de exploração.
+
+### O que as fontes permitem afirmar
+
+- [Kourouniotes e Thompson, Hesperia 1, 1932, p. 215](https://www.ascsa.edu.gr/uploads/media/hesperia/146476.pdf#page=126) descrevem a encosta e o trecho retilíneo da contenção da primeira fase. Evitamos reproduzir a grande estrutura semicircular posterior. Medidas, paginação das pedras e paisagismo são soluções de jogo.
+- [The gods in the Athenian assembly](https://edoc.unibas.ch/entities/publication/f300f971-1bbf-4dcf-b708-d2380fad5a33) discute a purificação e as preces em Ésquines 1.23. Projetar o testemunho do século IV para 415 a.C. é uma hipótese. Os recipientes e o apoio lateral ilustram o rito. Sua presença e posição exatas são conjecturais.
+- [Tucídides, VI, 24](https://verbaipsa.org/antike/thukydides/thukydides-crawley-en/) relata o receio dos opositores de parecerem maus cidadãos. A pergunta após o debate retoma esse problema. A distribuição de mãos na simulação não representa uma contagem histórica.
+
+## Registro original de 01/12/2026
+
 Autor e data: Claude Code (Sonnet 5.5), 01/12/2026 · Branch `nikos-2-paridade` · Decisão: D-053 · Planta C v1.6
 Autorização: pedido do professor "Implementação da Pnyx I" (01/12/2026), com push autorizado na branch `nikos-2-paridade`. **Nada foi para a `main`, nada foi publicado.**
 

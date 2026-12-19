@@ -394,3 +394,8 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 ## 19/12/2026 — Pnyx, D-132
 
 - Os 290 cidadãos assistem sentados e levantam a mão com o cotovelo articulado. O orador geral usa modelo próprio com gesto de fala. A câmera seleciona os níveis de detalhe.
+
+## 19/12/2026 — Pnyx I (D-133)
+
+- Refeitos o piso da tribuna, os degraus, a contenção e o apoio do banco. Corrigida a posição dos assentos. Pedra exposta e vegetação nas bordas ajudam a identificar a colina.
+- Abertura ritual, câmera mais próxima, leitura em telas pequenas e revisão dos argumentos antes do voto. Duas verificações novas em tests/fumaca.js.

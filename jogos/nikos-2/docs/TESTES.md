@@ -927,3 +927,23 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - `acropole-teatro`: 64 de 65 na última rodada, com três verificações novas da colina aprovadas. A falha é a da dança do coro, intermitente e anterior a este trabalho (ver D-120). A verificação de acesso à Acrópole passou a olhar só x > 0, porque a colina também passa de 15 u.
 - Nikos sobe e desce a trilha inteira. Nenhum ponto do lado de fora da muralha é alcançável a partir da trilha. Diferença máxima entre o chão pisado e o desenhado na trilha: 0,08 u.
 - Custo na vista de fora: de 200 para 204 chamadas de desenho; a encosta tem 18.277 triângulos, fora pedras e plantas. Celular, computador da escola e FPS não testados.
+
+## 19/12/2026 — Pnyx, D-132 e D-133
+
+- D-132, base 84f3829. A suíte local concluiu 284/284. D-133 acrescenta a verificação dos seis assentos fora da tribuna e a da apresentação do rito e dos argumentos.
+- Chrome local via Playwright e SwiftShader, jogo.html#teste, 1366 × 768. Three.js r128 e carregadores locais. Fontes externas indisponíveis. A primeira execução de D-133 passou em 286/286, mas o servidor de teste enviou o CSS com tipo incorreto. Para validar a interface usamos o servidor corrigido.
+- Conferência em cena com 290 cidadãos em posições válidas, todos voltados à bema. Distância mínima de 1,07 unidade da vaga de Nikos e de 2,44 dos eixos das duas vias. Amostra de 145 mãos levantadas, depois todas abaixadas. Ao sair, a caixa fechou e o minimapa voltou.
+- Capturas com resumo aberto a 390 × 844 e 844 × 390. Após ajuste específico de CSS para a tela deitada, os dois botões ficaram visíveis. São simulações de tamanho. Não medimos FPS nem testamos em aparelho físico.
+
+Amostras do quadro completo, chamadas de desenho / triângulos. A cidade carrega em paralelo. Os números incluem o entorno e os enquadramentos próximos continuam pesados.
+
+| Vista | Antes | Depois |
+| --- | ---: | ---: |
+| Tribuna | 1272 / 1601831 | 1238 / 1573431 |
+| Banco | 1071 / 1327302 | 1119 / 1328753 |
+| Contenção | 209 / 819433 | 221 / 811149 |
+| Panorama | 209 / 827147 | 221 / 818863 |
+| Rito | 1192 / 1427744 | 1154 / 1408724 |
+| Votação | 172 / 798894 | 215 / 802264 |
+
+Segunda execução com CSS servido corretamente em 1366 × 768, 286/286, sem falhas nas asserções. O ajuste final para telas deitadas de até 500 px de altura foi verificado à parte por captura.

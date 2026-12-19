@@ -1,6 +1,7 @@
 // Assembleia da Pnyx (Fase 8.2, D-053): UMA mecânica para três debates (config em pnyx-sicilia.js e pnyx-debates.js).
 // Nikos vai para a vaga na multidão, ouve os oradores um a um na bema, vota levantando a mão, vê a multidão votar, as contagens e o resultado.
 // Escolhas políticas não são "certas" nem "erradas". Do original (index.html, ASSEMBLY/vote): a votação em duas chamadas, as mãos da multidão e o placar.
+import { aneisDaPnyx } from '../sistemas/marcadores.js';
 import { P } from '../estado.js';
 import { PNYX } from '../mundo/pnyx.js';
 import { POVO, falar, levantarMaos } from '../mundo/pnyx-povo.js';
@@ -20,7 +21,7 @@ const rnd = () => { semente = (semente * 16807) % 2147483647; return semente / 2
 const esperar = ms => new Promise(r => setTimeout(r, ms * ASSEMBLEIA.ms));
 
 function placar(opcoes, cont, total) {
-  return opcoes.map((o, k) => `<div style="margin:4px 0"><span>${o.rotulo}</span> <b style="float:right">${cont[k] == null ? '…' : cont[k] + ' mãos'}</b><div style="height:9px;background:#3a2c20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${cont[k] == null ? 0 : Math.round(100 * cont[k] / total)}%;background:${k ? '#8a5a3c' : '#c8693a'}"></div></div></div>`).join('');
+  return '<p class="src">Placar do jogo · A decisão era pública. Os números abaixo vêm desta simulação.</p>' + opcoes.map((o, k) => `<div style="margin:4px 0"><span>${o.rotulo}</span> <b style="float:right">${cont[k] == null ? '…' : cont[k] + ' mãos'}</b><div style="height:9px;background:#3a2c20;border-radius:5px;overflow:hidden"><div style="height:100%;width:${cont[k] == null ? 0 : Math.round(100 * cont[k] / total)}%;background:${k ? '#8a5a3c' : '#c8693a'}"></div></div></div>`).join('');
 }
 
 export function abrirMenu() {
@@ -32,19 +33,30 @@ export function abrirMenu() {
 }
 
 // Câmeras da assembleia (estudo da Pnyx, 17/12/2026): a câmera comum, atrás de Nikos no meio da multidão, só mostrava cabeças vistas de cima.
-// Orador: parada na encosta, 11,2 u acima da bema, 1,5 para o lado e 2,7 u sobre o chão, mirando o orador (Nikos fica atrás dela).
+// Orador: parada na encosta, sobre a primeira fileira, sem o anel do passeio, mirando o orador (Nikos fica atrás dela).
 // Votação: passa para o lado da bema (o lado da estrada, sem público) e olha a encosta, onde as mãos se erguem.
 const ponto = (lx, lz, dy) => { const [x, z] = PNYX.bema.L(lx, lz); return new THREE.Vector3(x, groundY(x, z) + dy, z); };
-function camOrador(corte) { const T = PNYX.tribuna; fixar(ponto(1.5, 11.2, 2.7), new THREE.Vector3(T.x, T.y + 1.45, T.z), corte); }
+function camOrador(corte) { const T = PNYX.tribuna; fixar(ponto(1.1, 6.4, 2.25), new THREE.Vector3(T.x, T.y + .94, T.z), corte); }
 function camVotacao(corte) { fixar(ponto(-9, 3, 3.4), ponto(3, 13, 1.1), corte); }
 
 export function entrar(D) {
   const bm = PNYX.bema; salvo = { x: P.x, z: P.z, face: P.face };
+  aneisDaPnyx(false);
   ASSEMBLEIA.ativa = true; ASSEMBLEIA.debate = D.id; ASSEMBLEIA.escolha = null; ASSEMBLEIA.contagem = null; semente = 415 + D.id.length * 7;
   P.x = POVO.vaga[0]; P.z = POVO.vaga[1]; P.y = groundY(P.x, P.z); virarPara(bm.x, bm.z); CAM.snap = true; prender(bm.x, bm.z, 1.8); camOrador(true);
   const f = p => () => { falar(p.fala || null); dlg(p.papel, p.quem, p.html); };
   const votar = () => { falar(D.voto.fala); dlg(D.voto.papel, D.voto.quem, D.voto.html, D.voto.opcoes.map((o, i) => ({ t: o.t, f: () => contar(D, i) }))); };
-  sequencia([...D.passos.map(f), votar]);
+  // A primeira tela preserva o título de cada reunião. O rito é uma reconstrução.
+  const abertura = () => {
+    falar('arauto');
+    const [x,z] = bm.L(-2.6,.53);
+    fixar(ponto(-3.42, 2.03, 1.83),new THREE.Vector3(x,bm.y+1.7,z),false);
+    dlg('Antes do debate · Reconstrução', 'Quem quer falar?',
+      '<p>Antes de discutir os assuntos da cidade, os atenienses purificavam o espaço da reunião. Uma oferenda era levada ao redor da assembleia. Depois das preces, o arauto convidava os cidadãos a falar.</p>' +
+      '<p class="src">Ésquines descreve o rito no século IV a.C. A disposição do jarro e da taça em 415 a.C. é uma hipótese do jogo.</p>');
+  };
+  const passos = D.passos.map(f);
+  sequencia([passos[0], abertura, () => { camOrador(false); passos[1](); }, ...passos.slice(2), votar]);
 }
 
 async function contar(D, escolha) {
@@ -73,5 +85,6 @@ async function contar(D, escolha) {
 export function sair() {
   falar(null); levantarMaos(null); soltarFixo(); const nik = figuraNikos(); if (nik) nik.raiseT = 0;
   if (salvo) { P.x = salvo.x; P.z = salvo.z; P.face = salvo.face; P.y = groundY(P.x, P.z); CAM.snap = true; salvo = null; }
+  aneisDaPnyx(true);
   ASSEMBLEIA.ativa = false; soltar();
 }

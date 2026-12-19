@@ -26,9 +26,28 @@ const mats = () => MAT || (MAT = {
 export function criarAneis(scene, lista) {
   const geo = new THREE.TorusGeometry(1.1, .08, 6, 32); geo.rotateX(Math.PI / 2);
   const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), lista.length), o = new THREE.Object3D();
-  lista.forEach((a, i) => { o.position.set(a.x, groundY(a.x, a.z) + .12, a.z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+  lista.forEach((a, i) => {
+    const y = groundY(a.x,a.z);
+    o.position.set(a.x, y + (a.pnyx ? .072 : .12), a.z);
+    o.scale.setScalar(a.pnyx ? .59 : 1);
+    o.quaternion.identity();
+    if (a.pnyx) {
+      const dx = groundY(a.x-.5,a.z) - groundY(a.x+.5,a.z);
+      const dz = groundY(a.x,a.z-.5) - groundY(a.x,a.z+.5);
+      o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx,1,dz).normalize());
+    }
+    o.updateMatrix(); im.setMatrixAt(i, o.matrix);
+    if (a.pnyx) a.passeio = o.matrix.clone();
+  });
   scene.add(im); aneis = { im, lista };
   pintarAneis(); quandoMudar(pintarAneis);
+}
+// Durante a sessão os três marcadores da encosta ficam fora de quadro.
+export function aneisDaPnyx(visiveis) {
+  if (!aneis) return;
+  const fora = new THREE.Matrix4().makeTranslation(0,-10000,0);
+  aneis.lista.forEach((a,i) => { if (a.passeio) aneis.im.setMatrixAt(i,visiveis ? a.passeio : fora); });
+  aneis.im.instanceMatrix.needsUpdate = true;
 }
 function pintarAneis() {
   if (!aneis) return;

@@ -35,7 +35,12 @@ export function corChao(x, z, h) {
   if (h > 3) c = mistura(c, [.68, .63, .51], Math.min(h / 24, 1) * .5);
   const rio = riverDist(x, z);
   if (rio < 7) c = mistura(c, mistura([.46, .50, .25], [.52, .43, .28], 1 - smooth(1, 2.6, rio)), (1 - smooth(1.5, 7, rio)) * .85);   // margem: verde, e lama junto da água
-  const pm = pnyxMasc(x, z); if (pm > 0) c = mistura(c, [.74, .63, .43], pm * .75);
+  const pm = pnyxMasc(x, z); if (pm > 0) {
+    // Calcário exposto entre faixas de terra compactada. Mantém os caminhos do mapa.
+    const veio = ruido(x + z*.55, z, 2.7)*.64 + ruido(x, z, 7)*.36;
+    const cor = mistura([.64,.51,.35], [.72,.675,.58], smooth(.28,.66,veio));
+    c = mistura(c, cor, pm*.93);
+  }
   const dg = LOC.dipylon; if (dg) { const dd = Math.hypot(x - dg.x, z - dg.z); if (dd < 14) c = mistura(c, [.78, .68, .48], (1 - smooth(6, 14, dd)) * .75); }
   const f = fossoProf(x, z); if (f > .05) c = mistura(c, [.48, .38, .26], Math.min(f / 1.2, 1) * .5);
   const n = (ruido(x, z, 4.5) - .5) * .07;

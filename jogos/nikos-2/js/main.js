@@ -51,6 +51,7 @@ import { construirPnyx } from './mundo/pnyx.js';
 import { construirNovosAssets } from './mundo/novos-assets.js';
 import { atualizarVivos } from './mundo/vivos-novos.js';
 import { construirPnyxPovo, atualizarPnyxPovo, prepararVistaPnyx } from './mundo/pnyx-povo.js';
+import { ASSEMBLEIA } from './missao/pnyx-assembleia.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
 import { construirTeatro, atualizarTeatro } from './mundo/teatro.js';
 import { ligarTeatro } from './missao/teatro-atividades.js';
@@ -127,12 +128,22 @@ function vista() {
   document.body.classList.toggle('dlg-aberto', aberto);   // a ajuda do rodapé some, para não aparecer atrás do quadro
   ajustarVista(aberto ? $('dlg').offsetHeight + 16 : 0);
 }
+// Durante a reunião a caixa pode mudar de altura (síntese opcional ou rotação da tela).
+let vistaDaSessao = false;
+function enquadrarSessao() {
+  if (ASSEMBLEIA.ativa || vistaDaSessao) {
+    document.body.classList.toggle('pnyx-sessao', ASSEMBLEIA.ativa);
+    vista();
+    vistaDaSessao = ASSEMBLEIA.ativa;
+  }
+}
 function quadro(now) {
   requestAnimationFrame(quadro);
   const dtRaw = (now - last) / 1000; last = now;
   if (perfLog) perfLog.push(dtRaw * 1000);
   const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
-  atualizarRotulos(camera, interiorVisivel());
+  enquadrarSessao();
+  atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel());
   atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
   prepararVistaPnyx(camera);
   renderer.render(scene, camera);
@@ -297,7 +308,7 @@ function expor() {
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar(dt = 1 / 60) { vista(); atualizarRotulos(camera, interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {
