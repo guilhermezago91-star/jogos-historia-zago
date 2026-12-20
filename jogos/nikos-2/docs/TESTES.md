@@ -968,3 +968,7 @@ Segunda execução com CSS servido corretamente em 1366 × 768, 286/286, sem fal
 Base dab593c. Chrome com WebGL por software, 1366 × 768, qualidade leve. Roteiro tests/fumaca.js com registro de progresso, Three.js r128 e recursos locais, sem fontes externas. Resultado final de 286/286. O primeiro teste completo após o ajuste da partida marcou 284/286 por um arquivo ausente no servidor de prévia e uma falha intermitente na mãe tecendo. O arquivo foi disponibilizado e a nova execução passou sem alterar as asserções.
 
 A suíte usa 6 u/s para percorrer os trajetos. Em verificação separada, o percurso da Ágora à Pnyx passou a 2, 4,45 e 6 u/s. Foram aprovadas 34 verificações de controle e mistura a 30, 60 e 120 Hz, incluindo entrada analógica simulada. Nas 96 poses amostradas em repouso, caminhada e corrida não foram detectados cruzamentos entre o manto e as regiões examinadas de mãos e pernas. Não é garantia de ausência em todas as transições. Sem teste em aparelho móvel físico.
+
+## 20/12/2026 — D-142
+
+34 verificações específicas de locomoção em Chrome, incluindo W, Shift, S, curvas e entrada analógica simulada. Percurso isolado Ágora–Pnyx aprovado a 4,45, 5,2 e 6 u/s. Os 286 testes da seção anterior correspondem à D-141.

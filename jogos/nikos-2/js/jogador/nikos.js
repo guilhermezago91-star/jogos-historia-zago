@@ -77,7 +77,7 @@ export function atualizarNikos(dt) {
       // W responde desde o primeiro quadro. A aceleração atua na troca de marcha.
       if (!ritmo) ritmo = MOV.ANDAR;
       ritmo = THREE.MathUtils.clamp(alvo, ritmo - 24 * dt, ritmo + 18 * dt);
-      if (sentido < 0) ritmo = MOV.ANDAR;
+      if (sentido < 0) ritmo = MOV.RECUAR;
       const spd = ritmo * dt, steps = Math.ceil(spd / 0.3), ox = P.x, oz = P.z;
       for (let s = 0; s < steps; s++) tryMove(P, mx * spd / steps, mz * spd / steps);
       const d = Math.hypot(P.x - ox, P.z - oz); P.andou += d; vel = d / Math.max(dt, 1e-4);

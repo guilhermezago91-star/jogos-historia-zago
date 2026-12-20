@@ -1226,3 +1226,7 @@ A abertura mostra a purificação como reconstrução. A câmera aproxima o orad
 O professor aprovou a publicação da V5 após comparar as prévias. Substitui a D-135 para o protagonista do jogo modular. W caminha a 2 u/s e Shift corre a 4,45 u/s. O passo começa imediatamente para preservar a resposta nas curvas. A troca de marcha tem aceleração gradual. A animação acompanha a distância realmente percorrida e inverte o sentido no recuo.
 
 A partir da biblioteca já carregada, Nikos ganha clipes próprios de repouso, caminhada e corrida, com apoio dos pés e flexão dos joelhos calculados na preparação. A transformação da pele e do manto ocorre em cópias de geometria na memória. As sandálias são pintadas por textura. Objetos presos à mão conservam a escala original. Os GLBs compartilhados e os clipes dos demais personagens ficam intactos.
+
+## D-142 — Trote no W e repouso mais ereto (20/12/2026)
+
+A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo clipe e os mesmos 4,45 u/s. Shift acelera esse trote para 5,2 u/s. S continua a 2 u/s. Mantém-se a caminhada para o recuo e para o controle analógico parcial. No repouso, Nikos estende mais as pernas, alinha a cabeça ao tronco e relaxa os cotovelos, com as mãos mais próximas do corpo.

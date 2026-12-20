@@ -76,7 +76,7 @@ function locomocao(base, modo) {
     mixer.setTime(u*base.duration);
     modelo.updateMatrixWorld(true);
     const onda = Math.sin(tau*u);
-    const y = repouso ? .896+.003*onda : corrida ? .826-.044*Math.cos(2*tau*(u-.125)) : .863-.032*Math.cos(2*tau*u);
+    const y = repouso ? .910+.0015*onda : corrida ? .826-.044*Math.cos(2*tau*(u-.125)) : .863-.032*Math.cos(2*tau*u);
     const x = repouso ? .009*onda : (corrida ? .013 : .022)*onda;
     pelve.position.copy(pelve.parent.worldToLocal(new THREE.Vector3(x,y,-.04)));
     gravar(pelve,'position');
@@ -86,10 +86,10 @@ function locomocao(base, modo) {
       gravar(pelve);
     }
     const peito = osso('spine_01');
-    peito.rotateX(corrida ? -.078 : .012);
+    peito.rotateX(corrida ? -.078 : repouso ? -.125 : .012);
     gravar(peito);
     const cabeca = osso('Head');
-    cabeca.rotateX(repouso ? 0 : .065);
+    cabeca.rotateX(repouso ? .137 : .065);
     gravar(cabeca);
     for (const lado of ['l','r']) {
       const sinal = lado==='l' ? 1 : -1;
@@ -98,7 +98,7 @@ function locomocao(base, modo) {
       const coxa = osso('thigh_'+lado), canela = osso('calf_'+lado), pe = osso('foot_'+lado);
       const inicio = coxa.getWorldPosition(new THREE.Vector3());
       const a = canela.position.length(), b = pe.position.length();
-      const dy = inicio.y-h, dz = z-inicio.z, dx = sinal*(repouso?.122:.097)-inicio.x;
+      const dy = inicio.y-h, dz = z-inicio.z, dx = sinal*(repouso ? .105 : .097)-inicio.x;
       const d = Math.min(a+b-.0001,Math.hypot(dy,dz,dx));
       const ang = Math.atan2(dz,dy);
       const alfa = Math.acos((a*a+d*d-b*b)/(2*a*d));
@@ -110,10 +110,22 @@ function locomocao(base, modo) {
       orientar(osso('ball_'+lado),-Math.PI/2+inclinacao,Math.PI);
       const braco = osso('upperarm_'+lado);
       const mao = osso('hand_'+lado), ombro = braco.getWorldPosition(new THREE.Vector3());
+      if (repouso) {
+        // Relaxa o cotovelo sem interferir na rotação da palma.
+        const antebraco = osso('lowerarm_'+lado);
+        const cotovelo = antebraco.getWorldPosition(new THREE.Vector3());
+        const eixo = cotovelo.clone().sub(ombro).normalize();
+        const baixo = mao.getWorldPosition(new THREE.Vector3()).sub(cotovelo).normalize();
+        const ajuste = new THREE.Quaternion().setFromUnitVectors(baixo, baixo.clone().lerp(eixo,.53).normalize());
+        const global = antebraco.getWorldQuaternion(new THREE.Quaternion());
+        antebraco.quaternion.copy(braco.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(ajuste).multiply(global));
+        gravar(antebraco);
+      }
       const pulso = mao.getWorldPosition(new THREE.Vector3()).sub(ombro);
       const alvo = pulso.clone();
-      alvo.x = sinal*(corrida ? .34 : .354)-ombro.x;
+      alvo.x = sinal*(corrida ? .34 : repouso ? .302 : .354)-ombro.x;
       if (corrida) alvo.z *= .85;
+      if (repouso) alvo.z = .032-ombro.z;
       const rot = new THREE.Quaternion().setFromUnitVectors(pulso.normalize(),alvo.normalize());
       const atual = braco.getWorldQuaternion(new THREE.Quaternion());
       braco.quaternion.copy(braco.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(rot).multiply(atual));

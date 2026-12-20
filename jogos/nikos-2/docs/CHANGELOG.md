@@ -403,3 +403,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 ## 20/12/2026 — D-141, Nikos V5
 
 Nova postura de repouso, passada de 85 cm, corrida com menor oscilação vertical e recuo com animação invertida. Ajustes nas mãos, antebraços, pernas, sandálias e barra do manto. A ânfora sinaliza a mão ocupada. O controle mantém W/S, A/D e Shift. A alteração vale para jogo.html.
+
+## 20/12/2026 — D-142, ajuste após avaliação no jogo
+
+O trote da V5 passa para W. Ajuste do repouso para reduzir a inclinação para a frente e a abertura dos braços. Shift acelera e o recuo conserva a velocidade anterior.

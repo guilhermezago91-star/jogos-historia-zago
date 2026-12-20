@@ -39,7 +39,7 @@ export const BAIXO = /baixo/.test(location.search) || lerConfig().qualidade === 
 
 // Movimento de Nikos (valores validados no map-lab, D-016 a D-018)
 export const MOV = {
-  ANDAR: 2, CORRER: 4.45,  // passada rápida e corrida, em unidades/s
+  ANDAR: 4.45, CORRER: 5.2, RECUAR: 2,  // trote no W, Shift acelera, S recua
   GIRO: 1.8,                  // rad/s
   RAIO: 0.55,                 // raio de colisão
   INCLINACAO_MAX: 0.78        // tan 38°: acima disso é escarpa
