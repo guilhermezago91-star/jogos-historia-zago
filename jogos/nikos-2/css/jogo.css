@@ -137,6 +137,14 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .house-plan .room{border:2px solid #866a49;background:#f0d8b4;min-height:52px;display:grid;place-items:center;text-align:center;padding:7px;font-size:16px;font-weight:800}
 .house-plan .courtyard{grid-column:2;grid-row:1 / span 2;background:#8b9e69;border:2px dashed #5c6a3e}
 .house-plan .entrance{grid-column:2;background:#e7ad68}
+/* Botão de movimento do celular (ui/joystick.js). Só aparece em tela de toque; no computador some. */
+#joy{position:fixed;left:max(24px,calc(env(safe-area-inset-left,0px) + 24px));bottom:calc(24px + env(safe-area-inset-bottom,0px));width:130px;height:130px;border-radius:50%;border:2px solid rgba(234,163,106,.7);background:rgba(27,19,14,.35);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:5}
+#joy.joy-off{display:none}
+#knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(234,163,106,.85);pointer-events:none}
+@media (pointer:fine){#joy{display:none}}
+@media (pointer:coarse){#ajuda{display:none}}   /* a ajuda de teclado não serve no celular e cobriria o botão */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){#joy{width:112px;height:112px;left:max(18px,calc(env(safe-area-inset-left,0px) + 18px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}#knob{left:31px;top:31px}}
+
 /* "Onde estou": nome do lugar no alto (D-097). Por enquanto só no computador */
 #onde{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:3;min-width:180px;max-width:360px;padding:5px 18px;text-align:center;pointer-events:none}
 #ondeNome{font-size:22px;font-weight:700;color:var(--bone);line-height:1.2}

@@ -23,6 +23,7 @@ import { construirAgora, atualizarAgora } from './mundo/agora.js';
 import { construirRotulos, atualizarRotulos, alternarRotulos } from './mundo/rotulos.js';
 import * as colisao from './mundo/colisao.js';
 import { atalho, teclas, limparEntrada } from './jogador/entrada.js';
+import { ligarJoystick, atualizarJoystick } from './ui/joystick.js';
 import { CAM, ligarMouse, atualizarCamera, alternarPrimeiraPessoa, reiniciarCamera, camFree } from './jogador/camera.js';
 import { criarNikos, atualizarNikos } from './jogador/nikos.js';
 import { atualizarNpcs } from './personagens/npcs.js';
@@ -143,6 +144,7 @@ function quadro(now) {
   if (perfLog) perfLog.push(dtRaw * 1000);
   const alvo = atualizar(Math.min(dtRaw, 0.05), now / 1000);
   enquadrarSessao();
+  atualizarJoystick(P.locked || livroAberto() || dialogoAberto() || !$('inicio').hidden);
   atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel());
   atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
   prepararVistaPnyx(camera);
@@ -213,6 +215,7 @@ async function iniciar() {
   const nikos = criarNikos(scene);
   construirMinimapa();
   ligarMouse($('c'));
+  ligarJoystick();
   atalhos();
   iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
   ligarLivro(DEUSES, () => MIS.got);
