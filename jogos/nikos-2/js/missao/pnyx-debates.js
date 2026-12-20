@@ -6,7 +6,7 @@
 const AVISO = '<p class="src">Esta reunião é uma <b>simulação</b> feita para o jogo: os argumentos são reais da época, mas esta assembleia não aconteceu. Não existe lado certo: os atenienses discutiam assim, pesando cada coisa de um jeito.</p>';
 const resultado = (nomeA, nomeB, finalA, finalB) => (escolha, venc, cont) => ({
   papel: 'Resultado', quem: 'A maioria decidiu', fala: 'arauto',
-  html: `<p>Os prítanes contam as mãos: venceu <b>${venc === 0 ? nomeA : nomeB}</b>. ${escolha === venc ? 'Nikos votou com a maioria.' : 'Nikos votou com a minoria. Na democracia ateniense, a decisão da maioria vira lei, e quem perdeu também precisa aceitar.'}</p><p>${venc === 0 ? finalA : finalB}</p>`
+  html: `<p>Pelas mãos levantadas, venceu <b>${venc === 0 ? nomeA : nomeB}</b>. ${escolha === venc ? 'Nikos votou com a maioria.' : 'Nikos votou com a minoria. Na democracia ateniense, a decisão da maioria vira lei, e quem perdeu também precisa aceitar.'}</p><p>${venc === 0 ? finalA : finalB}</p>`
 });
 
 export const TRIGO = {

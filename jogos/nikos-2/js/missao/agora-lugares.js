@@ -106,6 +106,6 @@ export function ligarCartoesAgora(scene) {
   // o hoplita de patrulha anda: o cartão acompanha a pessoa (descoberta manual "hoplita_patrulha" do original)
   const HOP = { id: 'hoplita_patrulha', t: 'Um hoplita ateniense', sub: 'Soldado com escudo, lança e elmo', txt: '<p>Este é um <b>hoplita</b>, soldado de infantaria de Atenas. Ele usa um <b>elmo de bronze</b>, uma <b>couraça</b>, um grande <b>escudo redondo</b> e uma <b>lança</b>. Observe-o caminhando pela rua.</p><p>Os hoplitas combatiam em formação, protegendo uns aos outros com os escudos. Muitas vezes, precisavam comprar o próprio equipamento.</p>' };
   registrarFonte(() => HOPLITA.f ? [{ id: 'lugar:hoplita_patrulha', x: HOPLITA.f.x, z: HOPLITA.f.z, r: 2.4, texto: (lido(HOP.id) ? 'Reler: ' : 'Ler sobre: ') + HOP.t, f: () => abrirCartao({ ...HOP, foco: [HOPLITA.f.x, HOPLITA.f.z, 1.5] }) }] : [], { prio: 0, vista: true });
-  criarAneis(scene, CARTOES.map(C => ({ x: C.x, z: C.z, feito: () => lido(C.id) })));
+  criarAneis(scene, CARTOES.map(C => ({ x: C.x, z: C.z, pnyx: C.regiao === 'Pnyx', feito: () => lido(C.id) })));
   return CARTOES;
 }

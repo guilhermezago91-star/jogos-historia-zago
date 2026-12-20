@@ -59,6 +59,7 @@ async function rodarTudo() {
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
   const excecoesGLB = [
+    /\/jogos\/nikos-2\/modelos\/pnyx-pessoas\/(assembleia-v2\/assembleia|v2\/(orador|distancia))\.glb$/, // D-139
     /\/jogos\/nikos-2\/modelos\/(padaria\/padaria-moinho|hospedaria\/hospedaria|banhos\/banhos)\.glb$/, // D-087
     /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/, // D-064
     /\/jogos\/nikos-2\/modelos\/residencial\/(casas(-v2)?\/H0[1-7]_[A-C]_[A-Za-z]+|casas-q022\/H0[1-7]_[A-C]_[A-Za-z]+|pilotos\/implantacao-(019|065|067))\.glb$/, // D-074, D-076
@@ -431,10 +432,19 @@ async function rodarTudo() {
     const cs = POVO.cidadaos, dEstrada = (x, z) => Math.min(...['pnyx', 'longas'].flatMap(id => { const rd = PL.D.roads.find(q => q.id === id); return rd.points.slice(0, -1).map((a2, i) => segNearest(x, z, a2[0], a2[1], rd.points[i + 1][0], rd.points[i + 1][1]).d); }));
     ok('Pnyx I: multidão de cidadãos instanciada (pelo menos 250, como no original com ~300), sem colocar ninguém em lugar proibido nem nos corredores das estradas', cs.length >= 250 && cs.every(p => C.canStand(p.x, p.z) && dEstrada(p.x, p.z) >= 2.4), [cs.length]);
     ok('Pnyx I: todos de frente para a bema; a vaga de Nikos na multidão é livre', cs.every(p => { const a2 = Math.atan2(PNYX.bema.x - p.x, PNYX.bema.z - p.z); return Math.abs(Math.atan2(Math.sin(a2 - p.rot), Math.cos(a2 - p.rot))) < 1e-6; }) && C.canStand(...POVO.vaga), [POVO.vaga]);
+    ok('Pnyx: assembleia sentada com braço articulado e dois níveis do orador geral',
+      POVO.assembleia?.arms === POVO.bracos && POVO.bracos.count === cs.length &&
+      cs.every(p => p.assento > .5 && p.assento < .8) && POVO.oradores.geral.niveis?.levels.length === 2 &&
+      cs.every(p => Math.hypot(p.x - POVO.vaga[0], p.z - POVO.vaga[1]) >= 1), [cs.length]);
     // mãos: levantar uma lista, braços sobem; baixar, descem
     { const m = POVO.bracos; const { levantarMaos, atualizarBracos } = await import('../js/mundo/pnyx-povo.js'); levantarMaos(cs.map((_, i) => i % 2 === 0)); for (let i = 0; i < 60; i++) atualizarBracos(.05);
       const subiu = cs.filter(p => p.raise > .95).length; levantarMaos(null); for (let i = 0; i < 80; i++) atualizarBracos(.05); const desceu = cs.every(p => p.raise < .02);
       ok('Pnyx I: levantar e baixar as mãos (metade da multidão, depois todos baixam)', Math.abs(subiu - Math.ceil(cs.length / 2)) <= 1 && desceu && !POVO.sujo, [subiu, cs.length]); }
+    const bancoReal = PNYX.banco;
+    ok('Pnyx: os seis assentos usam o eixo do banco e ficam fora da tribuna', POVO.prytanes.every((f,i) => {
+      const [u,v] = PNYX.local(f.g.position.x,f.g.position.z);
+      return Math.abs(u-1.2)<.02 && Math.abs(v-(10+i))<.02 && Math.hypot(f.x-bancoReal.x,f.z-bancoReal.z)<2.6;
+    }));
     // oradores: um de cada vez, no alto da bema; prítanes sentados no banco; escriba perto
     const orad = Object.entries(POVO.oradores), T = PNYX.tribuna;
     ok('Pnyx I: 6 oradores no lugar certo da bema (só o geral aparece sem debate); falar(id) troca de orador', orad.length === 6 && orad.every(([, f]) => Math.hypot(f.g.position.x - T.x, f.g.position.z - T.z) < .01 && Math.abs(f.g.position.y - T.y) < .01) && (falar('nicias'), POVO.ativo === 'nicias' && POVO.oradores.nicias.g.visible && !POVO.oradores.geral.g.visible) && (falar(null), POVO.oradores.geral.g.visible && POVO.ativo === 'geral'), orad.map(o => o[0]));
@@ -466,6 +476,7 @@ async function rodarTudo() {
     const textos = [], falas = []; let guard = 0;
     while (!bt('Pela guerra') && guard++ < 14) { textos.push($('dTxt').textContent); falas.push(POVO.ativo); principal(); await sleep(5); }
     const tudo = textos.join(' ');
+    ok('Pnyx: abertura ritual identificada como hipótese e síntese dos argumentos acessível antes do voto', /purificavam/.test(tudo) && /hipótese/.test(tudo) && !!$('dTxt').querySelector('details'));
     ok('Assembleia: ordem do dia, mapa, Nícias, Alcibíades e a segunda fala de Nícias, sem relógio de água', /Egeste/.test(tudo) && /Siracusa/.test(tudo) && /Onde fica a Sicília/.test(tudo) === false && /Nícias/.test(tudo) && /Alcibíades/.test(tudo) && !/relógio de água|clepsidra/i.test(tudo) && falas.includes('nicias') && falas.includes('alcibiades') && falas.includes('arauto'), falas);
     ok('Assembleia: o mapa da Sicília aparece no quadro do arauto', textos.length >= 3, textos.length);
     ok('Assembleia: o voto aparece com duas opções (pela guerra / contra), sem marcar nenhuma como certa', !!bt('Pela guerra') && !!bt('Contra a guerra') && ![...$('dBtns').querySelectorAll('button')].some(b => /certa|errada/i.test(b.textContent)), [...$('dBtns').querySelectorAll('button')].map(b => b.textContent));

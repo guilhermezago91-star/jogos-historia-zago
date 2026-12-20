@@ -35,7 +35,12 @@ export function corChao(x, z, h) {
   if (h > 3) c = mistura(c, [.68, .63, .51], Math.min(h / 24, 1) * .5);
   const rio = riverDist(x, z);
   if (rio < 7) c = mistura(c, mistura([.46, .50, .25], [.52, .43, .28], 1 - smooth(1, 2.6, rio)), (1 - smooth(1.5, 7, rio)) * .85);   // margem: verde, e lama junto da água
-  const pm = pnyxMasc(x, z); if (pm > 0) c = mistura(c, [.74, .63, .43], pm * .75);
+  const pm = pnyxMasc(x, z); if (pm > 0) {
+    // Calcário exposto entre faixas de terra compactada. Mantém os caminhos do mapa.
+    const veio = ruido(x + z*.55, z, 2.7)*.64 + ruido(x, z, 7)*.36;
+    const cor = mistura([.64,.51,.35], [.72,.675,.58], smooth(.28,.66,veio));
+    c = mistura(c, cor, pm*.93);
+  }
   const dg = LOC.dipylon; if (dg) { const dd = Math.hypot(x - dg.x, z - dg.z); if (dd < 14) c = mistura(c, [.78, .68, .48], (1 - smooth(6, 14, dd)) * .75); }
   const f = fossoProf(x, z); if (f > .05) c = mistura(c, [.48, .38, .26], Math.min(f / 1.2, 1) * .5);
   const n = (ruido(x, z, 4.5) - .5) * .07;
@@ -86,10 +91,18 @@ function desenharDetalhe() {
     const out = new Float32Array(N * N); let soma = 0;
     oitavas.forEach(([n, amp]) => {
       soma += amp;
-      const passo = N / n, q = (i, j) => hash2(m(i, n) + semente + n, m(j, n) + semente * 3);
-      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-        const i = Math.floor(x / passo), j = Math.floor(y / passo), f = smooth(0, 1, x / passo - i), g = smooth(0, 1, y / passo - j);
-        out[y * N + x] += amp * ((q(i, j) * (1 - f) + q(i + 1, j) * f) * (1 - g) + (q(i, j + 1) * (1 - f) + q(i + 1, j + 1) * f) * g);
+      // mesma conta de antes, mas o valor de cada canto da grade, o índice e a suavização de cada coluna e de cada linha
+      // são calculados uma vez só (antes eram refeitos em todo pixel): o resultado sai idêntico, bem mais rápido (D-138)
+      const passo = N / n, W = n + 1, grade = new Float64Array(W * W);
+      for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) grade[j * W + i] = hash2(m(i, n) + semente + n, m(j, n) + semente * 3);
+      const ind = new Int32Array(N), supe = new Float64Array(N);
+      for (let t = 0; t < N; t++) { ind[t] = Math.floor(t / passo); supe[t] = smooth(0, 1, t / passo - ind[t]); }
+      for (let y = 0; y < N; y++) {
+        const j = ind[y], g = supe[y], l0 = j * W, l1 = l0 + W;
+        for (let x = 0; x < N; x++) {
+          const i = ind[x], f = supe[x];
+          out[y * N + x] += amp * ((grade[l0 + i] * (1 - f) + grade[l0 + i + 1] * f) * (1 - g) + (grade[l1 + i] * (1 - f) + grade[l1 + i + 1] * f) * g);
+        }
       }
     });
     for (let t = 0; t < out.length; t++) out[t] /= soma;

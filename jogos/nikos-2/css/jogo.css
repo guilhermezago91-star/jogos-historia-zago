@@ -190,3 +190,22 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #ondeArea:empty{display:none}
 @media (max-width:1199px){#onde{left:auto;right:240px;transform:none}}
 @media (max-width:899px),(max-height:500px){#onde{display:none}#toast{top:14px}}
+
+/* D-140. A sessão tem câmera fixa. Os atalhos de exploração voltam na saída. */
+.pnyx-sessao :is(#mini,#onde,#bolsa,#missao,#btCaminho,#btLivro,#ajuda){display:none}
+.pnyx-sessao #dlg{max-height:58vh}
+.pnyx-sessao #dlg .pnyx-argumentos{border-block:1px solid #dbc39866;margin:8px 0;padding:6px 0}
+.pnyx-argumentos summary{color:var(--clay-lt);font-weight:700;cursor:pointer}
+.pnyx-argumentos[open] summary{margin-bottom:8px}
+@media (max-height:500px){
+  .pnyx-sessao #dlg{padding:0 14px 10px;bottom:6px;width:min(860px,96vw)}
+  .pnyx-sessao #dlg .role{font-size:11px}
+  .pnyx-sessao #dlg .who{font-size:19px}
+  .pnyx-sessao #dlg .txt{font-size:16px;line-height:1.23;margin:3px 0 6px}
+  .pnyx-sessao #dlg .btns button{min-height:40px;font-size:16px;padding:5px}
+}
+@media (max-height:500px) and (min-width:600px){
+  .pnyx-sessao #dlg:has(.pnyx-argumentos[open]){max-height:74vh}
+  .pnyx-sessao #dlg .pnyx-argumentos{margin:4px 0;padding:3px 0}
+  .pnyx-sessao #dlg .pnyx-argumentos p{margin-bottom:3px}
+}
