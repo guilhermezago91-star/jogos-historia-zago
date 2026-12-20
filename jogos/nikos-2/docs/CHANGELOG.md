@@ -399,3 +399,7 @@ A casa ganhou telhado de telhas de barro, paredes rebocadas com marcas do tempo,
 
 - Refeitos o piso da tribuna, os degraus, a contenção e o apoio do banco. Corrigida a posição dos assentos. Pedra exposta e vegetação nas bordas ajudam a identificar a colina.
 - Abertura ritual, câmera mais próxima, leitura em telas pequenas e revisão dos argumentos antes do voto. Duas verificações novas em tests/fumaca.js.
+
+## 20/12/2026 — D-141, Nikos V5
+
+Nova postura de repouso, passada de 85 cm, corrida com menor oscilação vertical e recuo com animação invertida. Ajustes nas mãos, antebraços, pernas, sandálias e barra do manto. A ânfora sinaliza a mão ocupada. O controle mantém W/S, A/D e Shift. A alteração vale para jogo.html.

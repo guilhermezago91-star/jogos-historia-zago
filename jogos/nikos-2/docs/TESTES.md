@@ -962,3 +962,9 @@ Amostras do quadro completo, chamadas de desenho / triângulos. A cidade carrega
 | Votação | 172 / 798894 | 215 / 802264 |
 
 Segunda execução com CSS servido corretamente em 1366 × 768, 286/286, sem falhas nas asserções. O ajuste final para telas deitadas de até 500 px de altura foi verificado à parte por captura.
+
+## 20/12/2026 — D-141, locomoção V5
+
+Base dab593c. Chrome com WebGL por software, 1366 × 768, qualidade leve. Roteiro tests/fumaca.js com registro de progresso, Three.js r128 e recursos locais, sem fontes externas. Resultado final de 286/286. O primeiro teste completo após o ajuste da partida marcou 284/286 por um arquivo ausente no servidor de prévia e uma falha intermitente na mãe tecendo. O arquivo foi disponibilizado e a nova execução passou sem alterar as asserções.
+
+A suíte usa 6 u/s para percorrer os trajetos. Em verificação separada, o percurso da Ágora à Pnyx passou a 2, 4,45 e 6 u/s. Foram aprovadas 34 verificações de controle e mistura a 30, 60 e 120 Hz, incluindo entrada analógica simulada. Nas 96 poses amostradas em repouso, caminhada e corrida não foram detectados cruzamentos entre o manto e as regiões examinadas de mãos e pernas. Não é garantia de ausência em todas as transições. Sem teste em aparelho móvel físico.

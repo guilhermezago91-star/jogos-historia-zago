@@ -112,7 +112,7 @@ async function rodarTudo() {
     });
     ok('Paridade: Nikos usa o corpo original e sua silhueta acompanha o esqueleto', corpo && silhueta?.skeleton === corpo.skeleton, nikos.cur);
     const clipes = [0, 1.4, 6, 11, 0].map(vel => { nikos.anim(1 / 60, vel); return nikos.cur; });
-    ok('Nikos anda e corre como no Nikos 1.0: trote no W, corrida no Shift (D-135)', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Sprint_Loop,Idle_Loop', clipes);
+    ok('Nikos alterna repouso, caminhada, trote e sprint por velocidade', clipes.join(',') === 'Idle_Loop,Walk_Loop,Jog_Fwd_Loop,Sprint_Loop,Idle_Loop', clipes);
     const { HOPLITA } = await import('../js/missao/agora-povo.js');
     await HOPLITA.equipamento;
     const f = HOPLITA.f.f, pais = ['helmet', 'shield', 'spear'].map(nome => f.g.getObjectByName('0ad/' + nome + '.glb')?.parent?.name);

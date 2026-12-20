@@ -65,3 +65,7 @@ Candidatos para avaliação histórica e seleção futura (não constituem autor
 ## Quarteirões-piloto residenciais (06/12/2026, D-074): em avaliação
 
 Integrados 019, 067 e 065 como experimento. **Parar aqui:** a expansão residencial aos demais quarteirões depende da aprovação do professor depois de explorar os três. Antes de expandir: decidir casas legadas do 019, interiores jogáveis, portões e custo de desenho (ver `BUGS.md`, RES-01 a RES-09).
+
+## 20/12/2026 — D-141, locomoção do protagonista
+
+V5 integrada ao jogo modular. Próxima verificação recomendada em celular físico, sobretudo curvas, mudanças de marcha e o caimento da roupa nas escadas. A versão estável permanece separada.

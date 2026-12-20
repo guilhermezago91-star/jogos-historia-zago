@@ -116,7 +116,7 @@ function anfora(scene) {
   [[0, 0, 1.4], [.9, .5, 1.2], [-.8, .7, 1.3]].forEach(([dx, dz, s]) => mk(bx + dx, bz + dz, s)); addCirc(bx, bz, 1.4, 'anforas');
   PONTOS_ATIV.anfora_tocar = { p: [bx - 2.4, bz - .2], foco: [bx, bz, .8], r: 2.2 };
   let nas = null;
-  const pegar = () => { const f = figuraNikos(); if (!nas) { nas = new THREE.Mesh(geo, barro); nas.scale.setScalar(.68); nas.position.set(.42, .6, .26); f.g.add(nas); } nas.visible = true; };
+  const pegar = () => { const f = figuraNikos(); if (!nas) { nas = new THREE.Mesh(geo, barro); nas.scale.setScalar(.68); nas.position.set(.42, .6, .26); f.anfora = nas; f.g.add(nas); } nas.visible = true; };
   ACOES.anfora_tocar = () => nas && nas.visible ? { l: 'Examinar a ânfora novamente', f: () => livre('Ânfora de barro', '<p>A ânfora podia armazenar <b>azeite</b> ou <b>vinho</b>, muito usados no cotidiano ateniense.</p>') }
     : { l: 'Pegar a ânfora', f: () => { pegar(); livre('Nikos pegou a ânfora!', '<p>Olhe a ânfora ao lado do braço de Nikos! Ela é feita de <b>barro</b>. Servia para guardar e transportar azeite, vinho e outros produtos.</p>'); } };
 }

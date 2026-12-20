@@ -1220,3 +1220,9 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 O professor pediu uma revisão completa do lugar preservando as pessoas. Mantivemos a orientação da Planta C, o terreno caminhável, as entradas e o desfecho das reuniões. A tribuna baixa recebe lajes apoiadas, quatro degraus dentro do colisor e acabamento de calcário. A contenção acompanha o desnível. O banco passa a fornecer coordenadas relativas ao próprio centro. Antes, os seis assentos usavam a origem da tribuna. Nenhuma malha ou animação de personagem mudou.
 
 A abertura mostra a purificação como reconstrução. A câmera aproxima o orador, os marcadores e o mapa saem durante a sessão e a votação oferece uma síntese opcional das posições. A discussão aborda o custo de discordar em público. Fontes e limites da reconstituição constam de HANDOFF-PNYX.md.
+
+## D-141 — Locomoção e roupa de Nikos, V5 (20/12/2026)
+
+O professor aprovou a publicação da V5 após comparar as prévias. Substitui a D-135 para o protagonista do jogo modular. W caminha a 2 u/s e Shift corre a 4,45 u/s. O passo começa imediatamente para preservar a resposta nas curvas. A troca de marcha tem aceleração gradual. A animação acompanha a distância realmente percorrida e inverte o sentido no recuo.
+
+A partir da biblioteca já carregada, Nikos ganha clipes próprios de repouso, caminhada e corrida, com apoio dos pés e flexão dos joelhos calculados na preparação. A transformação da pele e do manto ocorre em cópias de geometria na memória. As sandálias são pintadas por textura. Objetos presos à mão conservam a escala original. Os GLBs compartilhados e os clipes dos demais personagens ficam intactos.

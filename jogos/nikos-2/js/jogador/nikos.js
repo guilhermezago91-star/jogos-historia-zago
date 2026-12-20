@@ -7,7 +7,7 @@ import { carregarCorpoNovo, vestir } from '../personagens/nikos-corpo.js';
 import { eixos } from './entrada.js';
 import { CAM, retomarAcompanhamento } from './camera.js';
 
-let fig = null;
+let fig = null, ritmo = 0;
 const mats = [], ghosts = [];
 
 // A roupa original conserva a silhueta ao passar para os ossos. A malha nova
@@ -65,20 +65,28 @@ export function virarPara(x, z) { P.face = Math.atan2(x - P.x, z - P.z); }
 
 export function atualizarNikos(dt) {
   let vel = 0;
+  let sentido = 1;
   if (!P.locked) {
     const { f, giro, correr } = eixos();
     P.face -= giro * MOV.GIRO * dt;
     if (f || giro) retomarAcompanhamento();
     if (f) {
       const mx = Math.sin(P.face) * f, mz = Math.cos(P.face) * f;
-      const spd = (correr ? MOV.CORRER : MOV.ANDAR) * dt, steps = Math.ceil(spd / 0.3), ox = P.x, oz = P.z;
+      sentido = Math.sign(f);
+      const alvo = correr && f > 0 ? MOV.CORRER : MOV.ANDAR;
+      // W responde desde o primeiro quadro. A aceleração atua na troca de marcha.
+      if (!ritmo) ritmo = MOV.ANDAR;
+      ritmo = THREE.MathUtils.clamp(alvo, ritmo - 24 * dt, ritmo + 18 * dt);
+      if (sentido < 0) ritmo = MOV.ANDAR;
+      const spd = ritmo * dt, steps = Math.ceil(spd / 0.3), ox = P.x, oz = P.z;
       for (let s = 0; s < steps; s++) tryMove(P, mx * spd / steps, mz * spd / steps);
       const d = Math.hypot(P.x - ox, P.z - oz); P.andou += d; vel = d / Math.max(dt, 1e-4);
     }
   }
+  if (!vel) ritmo = 0;
   const gy = groundY(P.x, P.z, P.y);   // com a altura: escadas e sobrados das casas (Interiores 06/12/2026)
   P.y += (gy - P.y) * Math.min(1, dt * 14);
   fig.g.position.set(P.x, P.y, P.z); fig.g.rotation.y = P.face;
-  fig.anim(dt, vel);
+  fig.anim(dt, vel, sentido);
   setFade(CAM.foco ? 1 : CAM.fade);
 }
