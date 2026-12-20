@@ -19,7 +19,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 button.ghost{background:transparent;color:var(--bone);border:2px solid var(--clay)}
 
 #carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;z-index:20;background:var(--ink)}
-/* tela de carregamento (D-131): só transform e opacidade, que continuam animando com a página ocupada */
+/* tela de carregamento (D-138): só transform e opacidade, que continuam animando com a página ocupada */
 .car-miolo{width:min(520px,100%)}
 .car-sobre{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay-lt);font-weight:700}
 .car-titulo{font:400 clamp(28px,7vw,40px)/1.15 var(--f-display);margin:6px 0 18px;color:var(--bone)}
@@ -145,7 +145,7 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 @media (max-width:1199px){#onde{left:auto;right:240px;transform:none}}
 @media (max-width:899px),(max-height:500px){#onde{display:none}#toast{top:14px}}
 
-/* D-133. A sessão tem câmera fixa. Os atalhos de exploração voltam na saída. */
+/* D-140. A sessão tem câmera fixa. Os atalhos de exploração voltam na saída. */
 .pnyx-sessao :is(#mini,#onde,#bolsa,#missao,#btCaminho,#btLivro,#ajuda){display:none}
 .pnyx-sessao #dlg{max-height:58vh}
 .pnyx-sessao #dlg .pnyx-argumentos{border-block:1px solid #dbc39866;margin:8px 0;padding:6px 0}

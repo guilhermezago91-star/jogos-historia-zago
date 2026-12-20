@@ -1,4 +1,4 @@
-// Tela de carregamento (pedido do professor, 19/12/2026, D-131): animação, etapa em andamento, barra e curiosidades.
+// Tela de carregamento (pedido do professor, 19/12/2026, D-138): animação, etapa em andamento, barra e curiosidades.
 // A animação é só CSS (transform e opacidade), que continua rodando mesmo quando a página está ocupada montando a cidade.
 // A montagem é dividida em etapas (main.js chama passo() entre elas): em cada uma o navegador respira, pinta e troca o texto.
 import { $ } from '../util.js';

@@ -1,4 +1,4 @@
-// D-132. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado.
+// D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado.
 export function montarAssembleia(kit,scene,P,C,original){
  const T=THREE,cs=P.cidadaos,parts={},pal=[0xf3e7cf,0xc5ac83,0xdab991,0xe5d8bd,0xa89a80,0xaea490,0xc5c0ad,0xe3cfb2],mantos=[0x784435,0x42566c,0x88815b,0x965943,0xb89965,0xd2bf98,0x6b493e,0x555962],skins=[0xbf855e,0xa8754f,0xd1a178,0xb07f57,0xd39c70]
  kit.traverse(o=>{if(o.isMesh)parts[o.name]=o.geometry})

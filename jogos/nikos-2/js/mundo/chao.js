@@ -92,7 +92,7 @@ function desenharDetalhe() {
     oitavas.forEach(([n, amp]) => {
       soma += amp;
       // mesma conta de antes, mas o valor de cada canto da grade, o índice e a suavização de cada coluna e de cada linha
-      // são calculados uma vez só (antes eram refeitos em todo pixel): o resultado sai idêntico, bem mais rápido (D-131)
+      // são calculados uma vez só (antes eram refeitos em todo pixel): o resultado sai idêntico, bem mais rápido (D-138)
       const passo = N / n, W = n + 1, grade = new Float64Array(W * W);
       for (let j = 0; j < W; j++) for (let i = 0; i < W; i++) grade[j * W + i] = hash2(m(i, n) + semente + n, m(j, n) + semente * 3);
       const ind = new Int32Array(N), supe = new Float64Array(N);

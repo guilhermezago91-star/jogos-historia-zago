@@ -33,7 +33,7 @@ import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } 
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { atualizarOnde } from './ui/onde.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
-import { iniciarCarregando, passo, fimCarregando } from './ui/carregando.js';   // tela de carregamento com animação e curiosidades (D-131)
+import { iniciarCarregando, passo, fimCarregando } from './ui/carregando.js';   // tela de carregamento com animação e curiosidades (D-138)
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
 import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';

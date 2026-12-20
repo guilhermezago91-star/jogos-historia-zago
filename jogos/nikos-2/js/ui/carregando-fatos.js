@@ -1,4 +1,4 @@
-// Curiosidades da tela de carregamento (pedido do professor, 19/12/2026, D-131).
+// Curiosidades da tela de carregamento (pedido do professor, 19/12/2026, D-138).
 // Script comum (não módulo), carregado logo depois da tela de carregamento no jogo.html: assim já mostra uma curiosidade
 // sorteada antes de qualquer módulo baixar. A ordem é embaralhada a cada abertura; carregando.js pede a próxima.
 // Tudo fiel à época (415 a.C.) ou sobre o passado grego; sem armas em destaque.

@@ -1,7 +1,7 @@
 // Pnyx I (D-053, lote 1): a colina da assembleia, em 415 a.C. Encosta natural parcialmente trabalhada que sobe para sudoeste (relevo em planta.js,
 // campo pnyx_i da Planta C v1.6), terraço baixo com muro de contenção de pedra, bema modesta voltada para os cidadãos, banco dos prítanes e o acesso
 // oriental (a estrada da Ágora entra pela abertura do muro). Nada da Pnyx III (tribuna monumental, grande muro semicircular, estoa): são posteriores.
-// D-133. Blocos, degraus e utensílios são hipóteses dentro dos volumes de jogo.
+// D-140. Blocos, degraus e utensílios são hipóteses dentro dos volumes de jogo.
 // Coordenadas locais da bema: x = lado (eixo v), z = para cima da encosta (eixo u), como no original (os cidadãos ficam em +z).
 import { PNYX_I, pnyxUV } from './planta.js';
 import { groundY, addOBB, OCLUSORES } from './colisao.js';

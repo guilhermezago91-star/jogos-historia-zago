@@ -928,10 +928,10 @@ Chrome sem janela, 1366 × 768, Three.js r128: `fumaca` 283 de 283. A verificaç
 - Nikos sobe e desce a trilha inteira. Nenhum ponto do lado de fora da muralha é alcançável a partir da trilha. Diferença máxima entre o chão pisado e o desenhado na trilha: 0,08 u.
 - Custo na vista de fora: de 200 para 204 chamadas de desenho; a encosta tem 18.277 triângulos, fora pedras e plantas. Celular, computador da escola e FPS não testados.
 
-## 19/12/2026 — Pnyx, D-132 e D-133
+## 19/12/2026 — Pnyx, D-139 e D-140
 
-- D-132, base 84f3829. A suíte local concluiu 284/284. D-133 acrescenta a verificação dos seis assentos fora da tribuna e a da apresentação do rito e dos argumentos.
-- Chrome local via Playwright e SwiftShader, jogo.html#teste, 1366 × 768. Three.js r128 e carregadores locais. Fontes externas indisponíveis. A primeira execução de D-133 passou em 286/286, mas o servidor de teste enviou o CSS com tipo incorreto. Para validar a interface usamos o servidor corrigido.
+- D-139, base 84f3829. A suíte local concluiu 284/284. D-140 acrescenta a verificação dos seis assentos fora da tribuna e a da apresentação do rito e dos argumentos.
+- Chrome local via Playwright e SwiftShader, jogo.html#teste, 1366 × 768. Three.js r128 e carregadores locais. Fontes externas indisponíveis. A primeira execução de D-140 passou em 286/286, mas o servidor de teste enviou o CSS com tipo incorreto. Para validar a interface usamos o servidor corrigido.
 - Conferência em cena com 290 cidadãos em posições válidas, todos voltados à bema. Distância mínima de 1,07 unidade da vaga de Nikos e de 2,44 dos eixos das duas vias. Amostra de 145 mãos levantadas, depois todas abaixadas. Ao sair, a caixa fechou e o minimapa voltou.
 - Capturas com resumo aberto a 390 × 844 e 844 × 390. Após ajuste específico de CSS para a tela deitada, os dois botões ficaram visíveis. São simulações de tamanho. Não medimos FPS nem testamos em aparelho físico.
 

@@ -1,8 +1,8 @@
 # Passagem: Pnyx I (Nikos 2.0)
 
-## Estado em 19/12/2026 — D-130, D-132 e D-133
+## Estado em 19/12/2026 — D-137, D-139 e D-140
 
-Branch de integração **nikos-2-pnyx-camera**. A cena atual tem 290 cidadãos sentados. A contagem de 253 abaixo pertence à primeira versão. A revisão D-133 preserva os modelos e os gestos. O estudo da Pnyx, a proposta das colinas e a prancha 01_Pnyx_Purificacao orientaram a revisão. Usamos a prancha para o momento ritual, mantendo a implantação da fase I.
+Branch de integração **nikos-2-pnyx-camera**. A cena atual tem 290 cidadãos sentados. A contagem de 253 abaixo pertence à primeira versão. A revisão D-140 preserva os modelos e os gestos. O estudo da Pnyx, a proposta das colinas e a prancha 01_Pnyx_Purificacao orientaram a revisão. Usamos a prancha para o momento ritual, mantendo a implantação da fase I.
 
 ### Planta de trabalho
 

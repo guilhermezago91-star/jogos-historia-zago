@@ -82,8 +82,8 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
 | `js/ui/onde.js` | aviso de lugar no alto da tela (D-097): prédio, via ou região | planta, agora, estado |
-| `js/ui/carregando.js` | tela de carregamento (D-131): etapas, barra e curiosidades; `passo()` é chamado em `main.js` entre os grupos de `construir*` | util |
-| `js/ui/carregando-fatos.js` | as 42 curiosidades da tela de carregamento (D-131); script comum, não módulo, sorteia a ordem a cada abertura | — |
+| `js/ui/carregando.js` | tela de carregamento (D-138): etapas, barra e curiosidades; `passo()` é chamado em `main.js` entre os grupos de `construir*` | util |
+| `js/ui/carregando-fatos.js` | as 42 curiosidades da tela de carregamento (D-138); script comum, não módulo, sorteia a ordem a cada abertura | — |
 | `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |

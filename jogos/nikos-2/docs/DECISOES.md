@@ -1127,7 +1127,7 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Quarteirão 067:** a casa `H03_A_Intermediaria` encurta 0,2 u no fundo (`kz` em `pilotos.json`, aplicado ao modelo, às colisões e aos pisos) e deixa de entrar nas duas vizinhas.
 - **Situação:** testado em Edge no notebook, antes e depois; `tests/residencial.js` 28 de 28 e `tests/residencial-interiores.js` 52 de 52. `tests/fumaca.js` 283 de 283 (o teste de Zeus passou a achar o fogo pelo nome). O professor viu o antes e depois e autorizou o envio em 16/12/2026. Falta ver no celular e no computador da escola.
 
-## D-129 — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026, branch `nikos-2-pnyx-camera`)
+## D-136 — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026, branch `nikos-2-pnyx-camera`)
 
 - **Origem:** etapa 1 do "estudo da Pnyx" (17/12/2026); o professor mandou fazer ("Sim, faça"). Só esta etapa: purificação, público sentado, muro e tribuna ficam para depois, cada uma com a aprovação dele.
 - **Câmera do orador:** durante a assembleia a câmera fica parada na encosta (11,2 u acima da bema, 1,5 u de lado, 2,7 u sobre o chão), mirando o orador. Nikos fica atrás dela. Usa o `fixar()` que o Partenon já usava (`js/missao/pnyx-assembleia.js`).
@@ -1136,15 +1136,15 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Contagem:** a multidão tem 253 cidadãos (o handoff dizia 254; 253 é o número real no jogo).
 - **Situação:** `tests/fumaca.js` 283 de 283 (1366 × 768, página recém-aberta). Conferido à mão: orador visível na tribuna e mãos erguidas visíveis na votação. Não testado: celular, computador da escola e FPS. Nenhum teste novo foi acrescentado. Nada enviado ao GitHub.
 
-## D-130 — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026, branch `nikos-2-pnyx-camera`)
+## D-137 — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026, branch `nikos-2-pnyx-camera`)
 
 - **Origem:** o professor viu o jogo e disse que os cones da Pnyx "não estão legais"; depois autorizou a troca ("Pode trocar").
 - **O que havia:** 34 cones marrons lisos no alto da colina (o "arco decorativo de espectadores" do Nikos 1.0), da altura de uma pessoa mas sem corpo nem rosto; ao lado da multidão pareciam cones de trânsito. A multidão em si estava em fileiras muito certinhas (parecia desfile).
 - **O que mudou** (`js/mundo/pnyx-povo.js`): o arco de cones foi tirado. As fileiras agora vão até 25 u da bema e a borda de cima (mais de 21 u) é rala: só 40% das posições recebem gente. Cada pessoa sai um pouco do lugar (até ±0,45 u para frente ou para trás e ±0,25 u para o lado); ninguém se mexe junto da vaga de Nikos. Todos continuam virados para a bema, em chão livre e fora dos corredores das estradas. As cores da multidão não mudaram (o sorteio da posição é separado).
-- **Números:** 253 cidadãos antes (a D-129 corrigiu o 254 do handoff), 290 agora. Menor distância entre duas pessoas 0,68 u. Uma chamada de desenho a menos (os cones) e cerca de 9 mil triângulos a mais, na vista que medi. Os cidadãos novos também levantam a mão na votação (são da mesma lista).
+- **Números:** 253 cidadãos antes (a D-136 corrigiu o 254 do handoff), 290 agora. Menor distância entre duas pessoas 0,68 u. Uma chamada de desenho a menos (os cones) e cerca de 9 mil triângulos a mais, na vista que medi. Os cidadãos novos também levantam a mão na votação (são da mesma lista).
 - **Situação:** `tests/fumaca.js` 282 de 283 numa janela de 209 × 622; a única falha é a NIK-014 (quadro da cozinha), já documentada como falha em janela pequena e sem ligação com a Pnyx; sem erros de JavaScript. As regras da multidão foram conferidas à parte (todos em chão livre, fora dos corredores, de frente para a bema, vaga de Nikos livre). Conferido à mão em duas vistas, antes e depois. Não testado: celular, computador da escola, FPS e a votação inteira jogada à mão com a multidão nova. Nada enviado ao GitHub e nada commitado.
 
-## D-131 — Abertura: tela de carregamento animada e chão mais rápido (19/12/2026, branch `nikos-2-pnyx-camera`)
+## D-138 — Abertura: tela de carregamento animada e chão mais rápido (19/12/2026, branch `nikos-2-pnyx-camera`)
 
 - **Pedido do professor:** conferir se a abertura trava; depois, "começar pelo chão" e "coloque a mensagem carregando com alguma animação, com frases, perguntas, curiosidades".
 - **O que se mediu (Edge/pane do Claude, mais lento que um notebook comum):** a página ficava congelada cerca de 12 s: ~3 s carregando os 145 módulos, ~7 s montando a cidade de uma vez só em `iniciar()`, ~1 s dos GLB. Maiores etapas: chão novo 2,6 s, Acrópole 1,1 s, Colina das Musas 1,0 s, cidade 0,7 s.
@@ -1156,13 +1156,13 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Não feito (mudaria o desenho, precisa do ok do professor):** o mapa do chão (`desenharMapa`, 2048 × 1707 com desfoque) custa ~1,4 s; em metade da resolução cai para ~0,6 s, com diferença pequena nas bordas das ruas. Também sobram o sorteio de tufos e pedras (0,44 s) e o desenho do primeiro quadro (2,4 s).
 - **Situação:** testado no navegador do Claude; falta ver no celular e no computador da escola. **As curiosidades foram escritas de memória, sem consulta a fontes; o professor deve revisar o texto antes de subir** (Sicília 415 a.C., votação na Pnyx, ostracismo, Partenon 438 a.C., 3 óbolos, clepsidra, As Troianas, Longos Muros, mito de Atena e Poseidon, moeda "coruja").
 
-## D-132 — Assembleia sentada e orador geral da Pnyx (19/12/2026)
+## D-139 — Assembleia sentada e orador geral da Pnyx (19/12/2026)
 
-- O professor aprovou a atualização da branch nikos-2-pnyx-camera. Preservam-se a distribuição de D-130, os corredores, a vaga de Nikos e os seis turnos de fala possíveis. A substituição artística abrange a multidão e o orador geral. Os demais oradores, o escriba e os prítanes continuam com os modelos anteriores.
+- O professor aprovou a atualização da branch nikos-2-pnyx-camera. Preservam-se a distribuição de D-137, os corredores, a vaga de Nikos e os seis turnos de fala possíveis. A substituição artística abrange a multidão e o orador geral. Os demais oradores, o escriba e os prítanes continuam com os modelos anteriores.
 - Referência visual do projeto: cidadão da Ágora da prancha de personagens, fase 0. A postura sentada na encosta segue [The Greek Miracle, National Gallery of Art](https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/research/publications/pdfs/the-greek-miracle.pdf#page=49). Poses individuais e combinações de vestuário são escolhas artísticas. A roupa não sinaliza estatuto jurídico.
-- Corpos e cabeças formam um lote estático com índices escolhidos pela câmera. Até 22 cidadãos próximos recebem detalhe extra. Os braços usam InstancedMesh e a rotação existente de D-129 para dobrar os cotovelos. O orador usa LOD com troca a 7 unidades e a chave de forma Discurso. Os GLBs são carregados em paralelo com o restante da cidade. As figuras antigas servem de reserva se o carregamento falhar.
+- Corpos e cabeças formam um lote estático com índices escolhidos pela câmera. Até 22 cidadãos próximos recebem detalhe extra. Os braços usam InstancedMesh e a rotação existente de D-136 para dobrar os cotovelos. O orador usa LOD com troca a 7 unidades e a chave de forma Discurso. Os GLBs são carregados em paralelo com o restante da cidade. As figuras antigas servem de reserva se o carregamento falhar.
 
-## D-133 — Pnyx I, encosta, tribuna e leitura da assembleia (19/12/2026)
+## D-140 — Pnyx I, encosta, tribuna e leitura da assembleia (19/12/2026)
 
 O professor pediu uma revisão completa do lugar preservando as pessoas. Mantivemos a orientação da Planta C, o terreno caminhável, as entradas e o desfecho das reuniões. A tribuna baixa recebe lajes apoiadas, quatro degraus dentro do colisor e acabamento de calcário. A contenção acompanha o desnível. O banco passa a fornecer coordenadas relativas ao próprio centro. Antes, os seis assentos usavam a origem da tribuna. Nenhuma malha ou animação de personagem mudou.
 

@@ -1,4 +1,4 @@
-// Pnyx I, D-133. Cantaria local em unidades do jogo. As fiadas são uma hipótese visual.
+// Pnyx I, D-140. Cantaria local em unidades do jogo. As fiadas são uma hipótese visual.
 import { Batch } from './geometria.js';
 import { groundY, addCirc } from './colisao.js';
 import { carregarGLBLocal } from '../motor/assets.js';
