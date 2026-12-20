@@ -71,7 +71,8 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/personagens/animado.js` | troca o corpo de Nikos e dos NPCs elegíveis por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), seleciona clipes por velocidade e aplica poses; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
 | `js/personagens/nikos-corpo.js` | corpo, roupa e cabeça de Nikos feitos no Blender, presos ao esqueleto do `animado.js` (D-130); `?nikos=antigo` ou falha na carga mantém o boneco anterior | motor/assets |
 | `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)`; `permitirCorte` (corpo animado cortado fora da tela) | estado, colisao, figura |
-| `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco | — |
+| `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco; também lê o botão de movimento do celular (`joy`, somado em `eixos()`) | — |
+| `js/ui/joystick.js` | botão de movimento do celular (`#joy`, só em tela de toque): cima anda, lados viram, bem na borda corre; some quando Nikos está travado, em conversa, no livro ou na tela inicial | entrada |
 | `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`), câmera parada (`fixar`) | estado, planta, colisao, entrada |
 | `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta compatível com o corpo animado | estado, colisao, figura, entrada, camera |
 | `js/sistemas/interacao.js` | ponto de interação ao alcance → Enter/Espaço ou botão na tela; prioridade por fonte (missão 2, conversas 1, cartões 0) e linha de visada opcional | estado, colisao, hud |
@@ -149,4 +150,4 @@ Migrado: **Ágora (Fase 6.1)**, **Cerâmico (Fase 6.2)**, estrutura, cena e luz,
 
 Migrado também: **cartões e conversas da Ágora (Fase 6.3, D-040; inventário em `INVENTARIO-AGORA.md`)**.
 
-Falta migrar (do `index.html`): demais regiões, cartões e conversas dos outros lugares (Cerâmico, Acrópole...), atividades e minijogos da ágora, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; toque/joystick em celular.
+Falta migrar (do `index.html`): demais regiões, cartões e conversas dos outros lugares (Cerâmico, Acrópole...), atividades e minijogos da ágora, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; demais controles de toque (o botão de movimento já foi migrado).
