@@ -2,7 +2,7 @@
 
 Formato: contexto → decisão → consequência.
 
-Numeração: as decisões seguem a ordem do número. Os números D-071, D-083, D-124 e D-129 não aparecem aqui: D-083 (módulos residenciais), D-124 (fachadas leves) e D-129 (Areópago, relevo) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A D-130 do Areópago nas branches colide com a D-130 daqui (corpo de Nikos): se o Areópago entrar, renumerar. Próximo número livre: D-144.
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083, D-124 e D-129 não aparecem aqui: D-083 (módulos residenciais), D-124 (fachadas leves) e D-129 (Areópago, relevo) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A D-130 do Areópago nas branches colide com a D-130 daqui (corpo de Nikos): se o Areópago entrar, renumerar. Próximo número livre: D-145.
 
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
@@ -1239,3 +1239,11 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 - **Teste:** `tests/fumaca.js` na main 0fdbfa7, 286 de 286, 1366 × 768, página recém-aberta. Caminhada na Ágora medida no site anterior (eacaaf9), em dab593c e na main: custo de desenho parado ~43,5 ms, ~40,5 ms e ~40,5 ms (desenho por software, não é FPS real); a main não é mais pesada que o site. O botão de ação foi medido em 375 × 812 (celular emulado): antes sobrepunha o `#joy`, depois não.
 - **Não decidido (fica com o professor):** trazer o Areópago (D-129 e D-130 das branches) para a main, com nova numeração; confirmar que o andar novo (D-141 e D-142) foi pedido por ele; manter ou desfazer o redirecionamento de `jogos/nikos-2/index.html` para `jogo.html` e o cartão do portal apontando para o Nikos 2.0 (commit 0fdbfa7, sem decisão registrada).
 - **Não testado:** celular de verdade, computador da escola, FPS real, botão de ação em tela deitada com toque de verdade.
+
+## D-144 — Metal preto e faixa preta no muro (21/12/2026, branch `nikos-2-correcao-metal-preto`)
+
+- **Pedido do professor:** corrigir os objetos pretos e a faixa preta das Portas Triásias achados na varredura geral de 21/12/2026. Ele dispensou as imagens de antes e depois; a conferência foi por números.
+- **Objetos pretos (ânforas, vasos, lamparinas, moedas, estilete, tábua de cera, rolo, prensa de azeite):** o jogo não tem mapa de reflexos, e material com `metalness` acima de 0,3 sai preto. `js/motor/assets.js` ganhou `suavizarMetal`: todo GLB carregado (`carregarGLB`, `carregarGLBLocal`, `carregarModeloEmbutido`) tem o metal limitado a 0,3, uma vez por arquivo (mesma regra que `novos-modelos.js` já aplicava). O ouro e as asas da Nice no interior do Partenon (`acropole.js`, `gold`, `darkGold`, asas) passaram de 0,8–0,85 para 0,3. Não mexi no ouro da estátua de Atena nem na Promachos, que usam mapa de reflexos de propósito.
+- **Faixa preta no topo do muro (Portas Triásias, ruas do Cerâmico):** a textura do muro do 0 A.D. (`muralha.glb`) tem uma faixa de 8 linhas transparente com RGB preto no meio da pedra, e o topo do muro cai nela. `js/mundo/muralha.js` ganhou `repararTextura`: cada trecho transparente da imagem é preenchido com a mistura da pedra de cima e da de baixo, uma vez. O arquivo `.glb` em `jogos/nikos/` não foi alterado.
+- **Medido:** pixels pretos na faixa da vista das Portas Triásias, 1366 × 768: 13.317 antes, 2 depois. A vista do vendedor de vasos não tem mais a ânfora e a prensa pretas.
+- **Não verificado:** o interior do Partenon (ouro) não foi aberto; celular e computador da escola. Os outros itens da varredura (Odeão de Péricles, cachorro preto, câmera dos Propileus, peso da Acrópole) seguem sem correção.
