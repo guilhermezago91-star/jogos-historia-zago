@@ -18,7 +18,7 @@ export function ligarAcropole() {
   Object.assign(CARTOES_TXT, ACROPOLE_TXT);
   const pr = LOC.propylaea, er = LOC.erechtheion, pm = LOC.promachos;
   PONTOS_ACRO.subida = { p: [2.6, 50.5], foco: [2.2, 57, 2], r: 3, regiao: 'Acrópole' };                       // no começo da rampa, de frente para a subida
-  PONTOS_ACRO.propileus = { p: [20.7, 80.4], foco: [pr.x - 4.5, pr.z, 5], r: 3, regiao: 'Acrópole' };            // no pátio, diante da fachada
+  PONTOS_ACRO.propileus = { p: [17.2, 77], foco: [pr.x - 2.6, pr.z, 4], r: 3, regiao: 'Acrópole' };              // D-147: no eixo da entrada; ao lado da ala sul a câmera ficava tapada pelas colunas
   PONTOS_ACRO.erecteion = { p: [er.x - 1, er.z + 8], foco: [er.x, er.z, 3], r: 3, regiao: 'Acrópole' };          // ao sul do canteiro de obras
   PONTOS_ACRO.atena = { p: [pm.x - 3.4, pm.z + 3.6], foco: [pm.x, pm.z, 3.5], r: 3.2, regiao: 'Acrópole' };      // diante da estátua, no caminho da Procissão
   PONTOS_ACRO.estelas = { p: [42, 80], foco: [38.6, 81.8, 1.2], r: 2.2, regiao: 'Acrópole' };
