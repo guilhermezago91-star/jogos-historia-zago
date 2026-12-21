@@ -23,7 +23,7 @@
 
 `modelos/prensa_azeite.glb`, `modelos/anfora_decorada.glb`, `sons/agora.ogg`, `sons/casa.ogg`, `sons/pnyx.ogg`, `texturas/calcada.png`, `texturas/tecido.png`. Isso explica por que esses caminhos "não existem" na árvore de arquivos (veja NIK-003 em [BUGS.md](BUGS.md)).
 
-## Arquivos GLB usados (48 no repositório)
+## Arquivos GLB usados (48 em `jogos/nikos/modelos/`; os de `nikos-2/modelos/` estão nas seções abaixo)
 
 Os 48 GLBs de `jogos/nikos/modelos/` ficam como na auditoria ([AUDITORIA-FASE-01.md](AUDITORIA-FASE-01.md), seção 6): 0 A.D. (22), Kenney (12), Shuriken Studio (5), reodesuxz (6), Quaternius (2), Scan-the-World (1). Na carga inicial de teste, o servidor local registrou **45 requisições** a `/jogos/nikos/modelos/...`, todas com resposta 200 e **nenhuma** a `/jogos/nikos-2/modelos/...`. Os arquivos carregados sob demanda não foram todos exercitados (ex.: `UAL1_Standard.glb`).
 
@@ -168,3 +168,20 @@ Modelos próprios do Níkos 2.0 em `modelos/pnyx-pessoas/`, sem novos modelos ex
 ## Pnyx I — D-140 (19/12/2026)
 
 A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo/pnyx-pedra.js. O conjunto usa o gerador de vasos do jogo e as rotinas de plantio de flora-corredor.js. Reutiliza árvores e arbustos do acervo 0 A.D. (Wildfire Games, CC BY-SA 3.0), identificados por trees-olive, trees-mediterranean-cypress e bushes-medit-scrub-01. Sem novos arquivos binários ou alterações nos modelos compartilhados.
+
+## Inventário complementar (revisão de 21/12/2026)
+
+`jogos/nikos-2/modelos/` tem hoje 108 GLBs próprios (além dos 48 de `jogos/nikos/modelos/`). Os grupos abaixo não eram citados por nome neste documento. A origem e a licença de cada grupo estão nas decisões indicadas; **a licença de cada arquivo não foi reconferida nesta revisão**. Vários são carregados por nome montado no código (por exemplo, as casas de `residencial/`), então "não aparece no código por nome" não quer dizer "sem uso".
+
+| Pasta | Arquivos | Tamanho | Decisão de origem |
+|---|---:|---:|---|
+| `modelos/0ad/` | 6 | 564 KB | D-064, D-072, D-079 (CC BY-SA 3.0, Wildfire Games) |
+| `modelos/acropole/` | 14 | 22294 KB | D-102 a D-108 (montanha, Propileus, Partenon, Erecteion) e D-117 a D-119 (bronzes e cavalo de Troia) |
+| `modelos/agora/` | 4 | 2497 KB | D-088 (Zeus Eleutherios), D-097 (estátuas), D-098 (Tiranicidas) |
+| `modelos/jogo/animais/` | 4 | 2733 KB | D-085 (modelos novos) |
+| `modelos/jogo/objetos/` | 19 | 11229 KB | D-085 (modelos novos) |
+| `modelos/jogo/pessoas/` | 3 | 3406 KB | D-085 (soldados) e D-130 (Nikos, em `pessoas/nikos/`) |
+| `modelos/residencial/casas/` | 21 | 12319 KB | D-074 e D-081 (casas residenciais) |
+| `modelos/residencial/casas-q022/` | 6 | 3279 KB | D-076 (quarteirão 022) |
+| `modelos/residencial/casas-v2/` | 13 | 6470 KB | D-074 (casas v2) |
+| `modelos/residencial/pilotos/` | 3 | 516 KB | D-074 (pilotos 019, 065 e 067) |
