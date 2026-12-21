@@ -15,7 +15,7 @@ const COM_ARCO = new Set(['north_gate', 'east_gate', 'sacred_gate', 'long_walls'
 
 // D-144: a textura do muro do 0 A.D. tem uma faixa de 8 linhas TRANSPARENTE (RGB preto, alpha 0) no meio do trecho de pedra.
 // O topo do muro cai nessa faixa e aparecia como uma tira PRETA (Portas Triásias, ruas do Cerâmico). Aqui cada trecho
-// transparente (coluna a coluna) é preenchido com a mistura da pedra de cima e da de baixo. Feito uma vez; o resto da imagem não muda.
+// transparente (coluna a coluna) é preenchido com a pedra logo abaixo dele. Feito uma vez; o resto da imagem não muda.
 const TEXTURAS_REPARADAS = new WeakSet();
 function repararTextura(gl) {
   gl.scene.traverse(o => {
@@ -30,11 +30,13 @@ function repararTextura(gl) {
       while (y < h) {
         if (d[(y * w + col) * 4 + 3] > 10) { y++; continue; }
         let y1 = y; while (y1 < h && d[(y1 * w + col) * 4 + 3] <= 10) y1++;
-        const ya = Math.max(0, y - 4), yb = Math.min(h - 1, y1);   // pedra 4 linhas acima (fora da sombra) e a primeira linha opaca abaixo
-        if (y1 - y <= 24 && d[(ya * w + col) * 4 + 3] > 200 && d[(yb * w + col) * 4 + 3] > 200) {
+        // D-147: copia a pedra logo abaixo (com o mesmo grão), em vez de misturar de cima e de baixo, que deixava riscos verticais
+        const alt = y1 - y, desloc = alt + 2;
+        if (alt <= 24 && y1 + 2 + alt <= h) {
           for (let k = y; k < y1; k++) {
-            const f = (k - ya) / (yb - ya);
-            for (let ch = 0; ch < 3; ch++) d[(k * w + col) * 4 + ch] = d[(ya * w + col) * 4 + ch] * (1 - f) + d[(yb * w + col) * 4 + ch] * f;
+            const de = ((k + desloc) * w + col) * 4;
+            if (d[de + 3] <= 200) continue;
+            for (let ch = 0; ch < 3; ch++) d[(k * w + col) * 4 + ch] = d[de + ch];
             d[(k * w + col) * 4 + 3] = 255; mudou++;
           }
         }
