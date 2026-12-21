@@ -18,7 +18,7 @@ button{font:700 20px var(--f-body);color:var(--ink);background:var(--clay-lt);bo
 button:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 button.ghost{background:transparent;color:var(--bone);border:2px solid var(--clay)}
 
-#carregando{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;z-index:20;background:var(--ink)}
+#carregando{position:fixed;inset:0;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px;z-index:20;background:var(--ink)}
 
 /* painel da missão */
 #missao{position:fixed;left:12px;top:12px;width:min(420px,calc(100vw - 220px));padding:10px 14px;z-index:3}
@@ -101,7 +101,6 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .cfg small{display:block;font-size:15px;opacity:.8;margin-top:3px}
 .cfg-teclas{font-size:16px;line-height:1.8}
 /* carregando (D-132, D-134): barra que enche conforme a cidade é montada, texto da etapa e frase de curiosidade */
-#carregando{flex-direction:column;gap:16px}
 .car-tit{font:clamp(30px,5vw,48px) var(--f-display)}
 .car-tit span{color:var(--clay-lt)}
 .car-barra{width:min(360px,70vw);height:12px;border:2px solid var(--clay);border-radius:6px;overflow:hidden;background:rgba(0,0,0,.3)}
