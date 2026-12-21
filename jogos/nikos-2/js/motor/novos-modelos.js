@@ -22,8 +22,20 @@ export const urlNovo = nome => { if (!CAT[nome]) throw new Error('modelo novo de
 export const carregarNovo = nome => carregarGLBLocal(urlNovo(nome));
 
 // O jogo não tem mapa de reflexos (envMap): metal puro sairia preto. Metal vira "bronze fosco" (metalicidade baixa), o resto fica como veio.
-function ajustar(raiz) {
+// D-147: as cores por vértice do GLB vêm em espaço linear e o jogo desenha sem essa conversão; no touro (pelo quase todo
+// pintado por vértice) isso dava um bicho PRETO chapado. Converte uma vez por geometria (as cópias dividem a mesma).
+const paraTela = c => c <= .0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - .055;
+function clarearVertices(raiz) {
+  raiz.traverse(o => {
+    const cor = o.isMesh && o.geometry.attributes.color;
+    if (!cor || o.geometry.userData.corConvertida) return; o.geometry.userData.corConvertida = 1;
+    for (let i = 0; i < cor.count; i++) if (cor.getX(i) < .999 || cor.getY(i) < .999) cor.setXYZ(i, paraTela(cor.getX(i)), paraTela(cor.getY(i)), paraTela(cor.getZ(i)));
+  });
+}
+
+function ajustar(raiz, nome) {
   corrigirMateriais(raiz);
+  if (nome === 'bull') clarearVertices(raiz);
   raiz.traverse(o => {
     if (!o.isMesh) return;
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {
@@ -40,7 +52,7 @@ function ajustar(raiz) {
 // {x, y, z}: posição da base; s: escala; rot: giro em y (a frente do modelo é +z); sombra não existe neste jogo.
 export function colocarNovo(nome, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0, rx = 0, rz = 0 } = {}) {
   return carregarNovo(nome).then(g => {
-    const o = g.scene.clone(true); ajustar(o);
+    const o = g.scene.clone(true); ajustar(o, nome);
     const h = new THREE.Group(); h.add(o); h.position.set(x, y, z); h.rotation.set(rx, rot, rz); h.scale.setScalar(s); h.name = 'novo-' + nome;
     parent.add(h); NOVOS.colocados++; return h;
   }).catch(e => { console.warn('Modelo novo não carregado:', nome, e && e.message); NOVOS.falhas.push(nome); return null; });
@@ -49,7 +61,7 @@ export function colocarNovo(nome, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0,
 // Cópia com esqueleto (pessoa ou animal): devolve { g, mixer, clips, ... } ou null. Cada cópia tem o seu AnimationMixer.
 export function criarVivo(nome, { s = 1 } = {}) {
   return carregarNovo(nome).then(gl => {
-    const o = THREE.SkeletonUtils.clone(gl.scene); ajustar(o);
+    const o = THREE.SkeletonUtils.clone(gl.scene); ajustar(o, nome);
     o.traverse(m => { if (m.isSkinnedMesh) { m.frustumCulled = false; } });
     const g = new THREE.Group(); g.add(o); g.scale.setScalar(s); g.name = 'novo-' + nome;
     const mixer = new THREE.AnimationMixer(o), acoes = {};
