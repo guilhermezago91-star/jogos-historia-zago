@@ -407,3 +407,41 @@ Nova postura de repouso, passada de 85 cm, corrida com menor oscilação vertica
 ## 20/12/2026 — D-142, ajuste após avaliação no jogo
 
 O trote da V5 passa para W. Ajuste do repouso para reduzir a inclinação para a frente e a abertura dos braços. Shift acelera e o recuo conserva a velocidade anterior.
+
+## Entradas que faltavam (completado na revisão de 21/12/2026)
+
+Estas decisões já estavam em `DECISOES.md` e no jogo, mas não tinham entrada aqui. A lista é só o índice: o que mudou, por quê e como foi testado está na decisão de mesmo número. As datas são as da própria decisão.
+
+- **D-102** — Montanha da Acrópole modelada no Blender (13/12/2026)
+- **D-103** — Propileus reconstruídos, no tamanho maior (14/12/2026)
+- **D-104** — Partenon aberto: Nikos entra andando (14/12/2026)
+- **D-105** — Partenon: lado de fora (14/12/2026)
+- **D-106** — Partenon: esculturas com escaneamentos antigos (14/12/2026)
+- **D-107** — Partenon: todas as esculturas refeitas (14/12/2026)
+- **D-108** — Erecteion em obras com as Cariátides, e Acrópole nova ligada por padrão (14/12/2026)
+- **D-109** — Partenon: entrar só andando, sem botão de visita (14/12/2026)
+- **D-110** — Partenon: caminho até a porta leste (14/12/2026)
+- **D-111** — Zeus Libertador e o altar, diante da Estoa de Zeus (15/12/2026)
+- **D-112** — Chão do alto da Acrópole: rocha irregular e caminhos de terra (15/12/2026)
+- **D-113** — Muralha norte: tambores e friso reconhecíveis (15/12/2026)
+- **D-114** — Grande Altar assentado na rocha, com fogo e fumaça naturais (15/12/2026)
+- **D-115** — Templo de Atena Nice com o acabamento dos Propileus novos (15/12/2026)
+- **D-116** — Três bronzes da Acrópole com modelos próprios (15/12/2026)
+- **D-117** — Casa das arréforas na Acrópole (15/12/2026)
+- **D-118** — Santuário de Zeus Polieu na Acrópole (15/12/2026)
+- **D-119** — Ártemis Braurônia e o cavalo de Troia de bronze na Acrópole (15/12/2026)
+- **D-122** — Muralha da cidade com as peças do 0 A.D. (16/12/2026)
+- **D-123** — Quarteirão 056 ligado por padrão (16/12/2026)
+- **D-125** — Céu e passar do dia, teste (16/12/2026)
+- **D-126** — Tochas nas portas (16/12/2026)
+- **D-127** — Chão da cidade e dos arredores (16/12/2026)
+- **D-128** — Quatro acertos: fogo de Zeus, tochas, abrigo do Asclépio e quarteirão 067 (16/12/2026)
+- **D-130** — Nikos com rosto, corpo e roupa novos (17/12/2026)
+- **D-131** — Nikos anda no passo de uma pessoa e corre em trote (18/12/2026)
+- **D-132** — Abertura e menu principal (18/12/2026)
+- **D-133** — Nikos trota no W e corre no Shift, com animações feitas para ele (19/12/2026)
+- **D-134** — Frases e barra de carregamento de verdade (18/12/2026)
+- **D-135** — As pernas de Nikos voltam a ser as do Nikos 1.0 (19/12/2026)
+- **D-136** — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026)
+- **D-137** — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026)
+- **D-138** — Chão mais rápido (19/12/2026)
