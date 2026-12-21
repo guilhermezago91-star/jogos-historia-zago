@@ -2,6 +2,8 @@
 
 Formato: contexto → decisão → consequência.
 
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083, D-124 e D-129 não aparecem aqui: D-083 (módulos residenciais), D-124 (fachadas leves) e D-129 (Areópago, relevo) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A D-130 do Areópago nas branches colide com a D-130 daqui (corpo de Nikos): se o Areópago entrar, renumerar. Próximo número livre: D-144.
+
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
 
@@ -166,7 +168,6 @@ Pedido do professor ("migrar os cartões de descoberta e as conversas da Ágora"
 **Lugar:** cada ponto fica em chão caminhável diante do prédio da Planta C, nunca no centro do volume; nenhum alcance encosta em outro. Conteúdo de lugares que não existem (Casa da Moeda, prisão, corda vermelha, cambista, barracas de azeite e vinho) **não** ganhou ponto em outro prédio: fica guardado e listado como pendência com a dependência concreta.
 **Pessoas:** os dois cidadãos de Olímpia reaproveitam a roda de conversa junto da Stoa Real; as outras 15 pessoas são novas (paradas, roupa do original). População não reduzida; corpos animados delas cortados fora da tela (como D-039).
 **Salvamento:** lidos, ouvidas e respondidas entram no mesmo salvamento da missão (campo `desc`, mesma chave da D-022, mesma versão: salvos antigos continuam valendo, sem descobertas). Começar de novo apaga; continuar recupera. As perguntas guardam a primeira resposta e não entram no placar do capítulo (como no original).
-
 
 ## D-041 — Reconstrução da Acrópole (Fase 6.3) (30/11/2026)
 Pedido do professor ("Fase 6.3: Reconstrução da Acrópole"). Alternativa A do prompt: mapa e perímetro da colina mantidos; modelos adaptados aos lotes da Planta C v1.3. **Não verificado no navegador** (ver TESTES.md).
@@ -638,6 +639,14 @@ O professor autorizou a adaptação do modelo de Hephaistos e a exportação e i
 
 **Pendências:** avaliação visual do professor (capturas em `docs/img/via-panatenaica/`); FPS em notebook escolar e celular (não medidos); ruas secundárias e pedestres seguem lisas (não foram pedidas).
 
+## D-079 — Peças do 0 A.D. no campo (07/12/2026) — olival aprovado em 07/12 e peças do campo em 10/12
+
+- **Decisão.** Entram 6 peças convertidas do 0 A.D. (CC BY-SA 3.0, crédito já no Livro): mesa, poço, enxada, picareta, alfarrobeira e oliveira, em `modelos/0ad/` (mesma exceção da D-064).
+- **Onde.** Sítio a nordeste, fora da muralha (mesa, ferramentas junto dela, poço, duas alfarrobeiras) e borda oeste do olival (três oliveiras). Código: `campo()` em `js/mundo/novos-assets.js`. Escala 0,4.
+- **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
+- **Pendências.** Testar em computador de escola e celular.
+- **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
+
 ## D-080 — Taverna do Cerâmico montada a partir do kit modular (08/12/2026)
 
 Com autorização do professor, a entrada modular carrega `modelos/ceramico/taverna.glb` no lugar da taverna procedural. A construção anterior permanece como reserva até o carregamento e a validação dos grupos do modelo. A posição (X −131; Z −67), a abertura sul, o acesso, os cinco fregueses, a taverneira, as interações e a partida de astrágalos preservam o fluxo existente. Paredes são registradas na câmera. Tecido e cobertura seguem a transição de opacidade da taverna, com materiais próprios. O GLB embute os utensílios da montagem. Os postes do toldo são visuais para manter livre a rota dos passantes.
@@ -660,14 +669,6 @@ Pedido do professor: aproximar as casas novas das casas do 0 A.D., porque a dife
 ## D-084 — Retirada dos barris do mercado da Ágora (09/12/2026)
 
 Pedido do professor. O mercado do 0 A.D. agrupa barris, vasos, caixotes e barracas numa malha do nó `market` de `agora0ad.glb`. A montagem no Nikos 2.0 deixa de desenhar os 448 triângulos dos 13 barris. Os demais triângulos e a colocação do mercado são preservados. O arquivo compartilhado é mantido como fonte de leitura, inclusive pelas estoas.
-
-## D-079 — Peças do 0 A.D. no campo (07/12/2026) — olival aprovado em 07/12 e peças do campo em 10/12
-
-- **Decisão.** Entram 6 peças convertidas do 0 A.D. (CC BY-SA 3.0, crédito já no Livro): mesa, poço, enxada, picareta, alfarrobeira e oliveira, em `modelos/0ad/` (mesma exceção da D-064).
-- **Onde.** Sítio a nordeste, fora da muralha (mesa, ferramentas junto dela, poço, duas alfarrobeiras) e borda oeste do olival (três oliveiras). Código: `campo()` em `js/mundo/novos-assets.js`. Escala 0,4.
-- **Não entrou.** Figueira (tronco parece baobá), ânforas, foice (gadanha), caixotes, toldo, rede.
-- **Pendências.** Testar em computador de escola e celular.
-- **Olival — aprovado pelo professor em 07/12/2026.** A oliveira do 0 A.D. é o padrão nos olivais e na Academia, nas mesmas posições; `?olival=antigo` volta às antigas. O teatro e os cestos da Ágora seguem com o pacote antigo.
 
 ## D-085 — Modelos novos: objetos, pessoas e animais (10/12/2026)
 
@@ -1154,7 +1155,6 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Arquivos:** `js/ui/menu.js` (novo), `jogo.html` (bloco `#inicio` e carregamento), `css/jogo.css`, `js/main.js` (`telaInicial`), `js/mundo/ceu.js` (`prenderHora`), `js/config.js` (`KEY_CONFIG`, `lerConfig`, `BAIXO` também pela configuração).
 - **Acessibilidade (itens Básicos do checklist que cabem aqui):** menu inteiro por teclado e por toque (A5); botões grandes (A3); começar o jogo em um toque (A12); letra grande e com contraste (A14, A15); configurações guardadas (A25); a abertura não pisca e pode ser pulada ou parada.
 
-
 ## D-133 — Nikos trota no W e corre no Shift, com animações feitas para ele (19/12/2026, branch `nikos-2-andar-mistura`)
 
 - **Pedido do professor:** o andar estava "lento e esquisito" e "muito artificial"; quer o Nikos bonito e natural. Autorizou criar uma caminhada nova; viu em vídeo a caminhada nova (1,7 u/s) e o trote leve novo (3,5 u/s) e escolheu "W trota, Shift corre". Depois: "termine tudo e suba".
@@ -1165,12 +1165,6 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Não feito:** manto e cabelo não balançam: o corpo novo (D-130) não tem ossos para eles e o cabelo vem preso à cabeça; exigiria ossos novos no modelo. Arranque e parada não têm animação própria (a transição é por peso e pela inclinação).
 - **Testes:** `tests/fumaca.js` 283 de 283 (1366 × 768, página nova; o teste das animações de Nikos passou a conferir caminhada, trote e corrida); `tests/residencial.js` 28 de 28. Sem erro no console (os 404 de `q022-falha-de-teste` são de propósito). Não testado: celular e computador da escola. Vídeos em `entregas/nikos2-andar-teste/` (fora do Git).
 
-## D-135 — As pernas de Nikos voltam a ser as do Nikos 1.0 (19/12/2026)
-
-- **Pedido do professor:** depois de ver o trote da D-133 no site ("as pernas estão totalmente malucas"): "volte pro nikos 1.0 as pernas"; "não quero mais perder tempo com isso".
-- **O que muda:** Nikos anda e corre como no jogo estável: W a 6 u/s com o trote do GLB (`Jog_Fwd_Loop`, ritmo velocidade ÷ 3,4) e Shift a 11 u/s com a corrida de velocista (`Sprint_Loop`, ritmo velocidade ÷ 5,6); abaixo de 3,2 u/s, `Walk_Loop` com ritmo velocidade ÷ 1,3. Mesmas regras de `jogos/nikos/index.html` (passo das pessoas animadas). A D-133 e a D-131 ficam desfeitas para Nikos; as outras pessoas continuam como antes. `andar.glb` saiu do jogo; o gerador continua em `docs/personagens/andar/` só como registro.
-- **Testes:** `tests/fumaca.js` (o teste das animações de Nikos confere caminhada, trote e corrida de velocista).
-
 ## D-134 — Frases e barra de carregamento de verdade (18/12/2026, branch `nikos-2-carregamento`)
 
 - **Pedido do professor:** "crie frases na abertura do jogo igual tem em Piratininga, uma barrinha de carregamento etc."
@@ -1179,6 +1173,12 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 - **Cuidado histórico:** cada frase usa fato conferível (Pnyx e voto de mão erguida, ostracismo com óstraca, relógio de água nos tribunais, jurados sorteados, Hermes mutilados e frota da Sicília em 415 a.C., As Troianas em 415 a.C., Muros Longos, moeda da coruja, pedagogo, ágora = "lugar de reunião", ânforas panatenaicas, mito da oliveira, casas de tijolo de barro, Cerâmico). A de Sócrates (cerca de 55 anos) é aproximação; revisar se o professor quiser outro texto.
 - **Acessibilidade:** `aria-live` na frase; com "menos movimento" a barra não tem listras andando.
 - **O que não muda:** ordem de construção da cidade, abertura, menu, missão. Custo: oito esperas de um quadro durante a carga.
+
+## D-135 — As pernas de Nikos voltam a ser as do Nikos 1.0 (19/12/2026)
+
+- **Pedido do professor:** depois de ver o trote da D-133 no site ("as pernas estão totalmente malucas"): "volte pro nikos 1.0 as pernas"; "não quero mais perder tempo com isso".
+- **O que muda:** Nikos anda e corre como no jogo estável: W a 6 u/s com o trote do GLB (`Jog_Fwd_Loop`, ritmo velocidade ÷ 3,4) e Shift a 11 u/s com a corrida de velocista (`Sprint_Loop`, ritmo velocidade ÷ 5,6); abaixo de 3,2 u/s, `Walk_Loop` com ritmo velocidade ÷ 1,3. Mesmas regras de `jogos/nikos/index.html` (passo das pessoas animadas). A D-133 e a D-131 ficam desfeitas para Nikos; as outras pessoas continuam como antes. `andar.glb` saiu do jogo; o gerador continua em `docs/personagens/andar/` só como registro.
+- **Testes:** `tests/fumaca.js` (o teste das animações de Nikos confere caminhada, trote e corrida de velocista).
 
 ## D-136 — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026, branch `nikos-2-pnyx-camera`)
 
