@@ -99,7 +99,43 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/missao/oficina.js` | atividade "Fazer um vaso com o mestre" (5 passos), fora do capítulo | ceramico, dialogo, missao, interacao |
 | `js/missao/capitulo1.js` | junta as três missões, fim do capítulo, passeio livre, nomes das etapas | hestia, atena, hermes, livro, missao |
 | `css/jogo.css` | estilo (cores e fontes do Nikos original) | — |
-| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro e confere o quarteirão 022 nos dois modos (259 verificações) | gancho `__nikos2` |
+| `tests/fumaca.js` | teste que joga o capítulo 1 inteiro e confere o quarteirão 022 nos dois modos (286 verificações em 20/12/2026) | gancho `__nikos2` |
+| `js/missao/academia-atividades.js` | Cartão «A palestra da Academia» do Nikos 1.0, com a ressalva (P) sobre a forma do prédio. | academia, academia-sagrado, agora-textos |
+| `js/missao/agora-misterio-textos.js` | Textos do "Mistério das hermas" copiados sem alteração do Nikos 1.0 (index.html, hermMystery, linhas 3927–3946). | — |
+| `js/missao/agora-povo.js` | Pessoas fixas da Ágora que o Nikos 1.0 tinha e a modular ainda não (Fase 7.2, lote 2): vendedores de azeite e de vinho, o cambista e seu. | agora, agora-conversas, agora-textos, assets, colisao, descobertas, dialogo, geometria, interacao, marcadores, missao, nikos, npcs, util |
+| `js/missao/barracas-textos.js` | Falas dos vendedores das dez barracas (D-100). Textos novos, escritos para o Nikos 2.0, no mesmo formato das outras conversas. | — |
+| `js/missao/ceramico-atividades.js` | Cartões e atividades do Cerâmico do Nikos 1.0 (Fase 8.1): a casa (planta, tear, crianças, pátio, cozinha, despensa, fuso, pano), a oficina. | agora-atividades, agora-textos, casa-detalhes, casa-nikos, ceramico, ceramico-povo, ceramico-textos, colisao, descobertas, dialogo, missao, nikos, util |
+| `js/missao/ceramico-textos.js` | Cartões do Cerâmico copiados sem alteração do Nikos 1.0 (index.html, PLACES/addPlace dos ids abaixo). Gerado por script; não editar o conteúdo sem conferir o original. | — |
+| `js/mundo/academia-atletas.js` | Academia, lote «atletas» (D-070): dois lutadores na palestra e um discóbolo. Pessoas sem colisão (a palestra continua livre para andar). | academia, agora-conversas, colisao, figura, npcs |
+| `js/mundo/academia-sagrado.js` | Academia, lote «sagrado» (D-070): o marco de delimitação (horos), um ponto de água e três altares. Tudo em escala discreta. | academia, colisao, geometria, planta |
+| `js/mundo/academia.js` | Academia (D-062): o ginásio do 0 A.D. que o Nikos 1.0 já usava (0ad/gymnasium.glb, só leitura), na pegada `academy` da Planta C. | assets, cidade, colisao, geometria, planta |
+| `js/mundo/acropole-montanha.js` | Montanha da Acrópole modelada no Blender (docs/modelagem/acropole-montanha.py → modelos/acropole/montanha-<lado>.glb). | assets, config, flora-corredor, planta, teatro |
+| `js/mundo/acropole-ornatos.js` | Ornamentos pintados da Acrópole (Fase 6.3B): texturas de canvas portadas do Nikos 1.0 (index.html, "RODADA 3": relief, horse. | — |
+| `js/mundo/acropole-propileu.js` | Propileus reconstruídos (D-103). Modelo e medidas: docs/modelagem/propileu.py (mudou lá, mude aqui). | assets, colisao |
+| `js/mundo/agora-extras.js` | Último lote da Ágora (Fase 7.4, auditoria de paridade com o Nikos 1.0): o que o original tinha e ainda faltava, sem depender de outra região. | agora, agora-conversas, assets, colisao, config, estado, estoa-zeus, geometria, npcs, planta |
+| `js/mundo/agora-passantes.js` | Pessoas andando pela Ágora (walkers do Nikos 1.0): 22 cidadãos e mulheres, escravizados que seguem seus senhores, 6 clientes do mercado. | agora, agora-conversas, agora-extras, agora-povo, cena, colisao, estado, figura, npcs |
+| `js/mundo/agora-predios.js` | Prédios e objetos da Ágora que o Nikos 1.0 tinha e a Ágora modular ainda não (Fase 7.1, lote 1B). Só o que existia no original, em volumes simples. | assets, casa-moeda, cidade, colisao, geometria, mercado, planta, pritaneu, strategeion |
+| `js/mundo/altar-doze.js` | Altar dos Doze Deuses, segundo docs/referencia/"Prancha arquitetônica do Altar dos Doze Deuses.png" (D-095). | agora-obra, assets, colisao, planta |
+| `js/mundo/barracas-prancha.js` | Barracas do mercado pela prancha "Ágora de Atenas: Dez Barracas Comerciais" (docs/referencia). Dez barracas (D-099). | agora-conversas, assets, barracas-textos, colisao, descobertas, geometria, interacao, marcadores, mercado, npcs |
+| `js/mundo/bouleuterio-exterior.js` | Peças inclinadas no plano XY ou ZY, sem girar o referencial do edifício. | assets, colisao, geometria |
+| `js/mundo/bouleuterio-interior.js` | Sala de arquivos (prancha "Arquivos Públicos no Bouleutérion Ateniense", D-101): canto sudoeste da sala do Conselho. | assets, colisao, geometria |
+| `js/mundo/casa-detalhes.js` | Casa de Nikos: o que o Nikos 1.0 tinha e a casa modular ainda não (Fase 8.1, Cerâmico): cesto de azeitonas e azeitonas na mesa, cortes no pão. | assets, ceramica-pintada, colisao, figura |
+| `js/mundo/casas-textura.js` | Acabamento das casas residenciais (pedido do professor, 09/12/2026): reboco manchado, pedra, telha e madeira desenhados em canvas. | assets |
+| `js/mundo/ceramica-pintada.js` | Pintura de figuras vermelhas do Nikos 1.0, usada nas hídrias carregadas. | — |
+| `js/mundo/estoa-pintada.js` | As pinturas e os escudos da D-060 continuam sendo gerados no jogo. | assets |
+| `js/mundo/estoa-sul.js` | Estoa Sul I, visitável (D-095). Não há prancha do professor para ela: a forma segue o que a escavação da Ágora indica para a. | agora-obra, assets, colisao, planta |
+| `js/mundo/fachadas-056.js` | Trechos curtos nas frestas. Os extremos entram ligeiramente nas paredes existentes. | assets, casas-textura, planta |
+| `js/mundo/fonte-sudeste.js` | Fonte pública (Fonte Sudeste), segundo docs/referencia/"Prancha da Fonte Sudeste de Atenas.png" (D-095). | agora-obra, assets, colisao, planta |
+| `js/mundo/gente-056.js` | Vida cotidiana do quarteirão experimental 056 (URB-02FG): seis pessoas com as figuras e animações que o jogo já tem. | agora-conversas, colisao, estado, figura, npcs |
+| `js/mundo/heliaia.js` | Heliaia (tribunal do povo), segundo docs/referencia/"Helieia_ Tribunal Ateniense Reconstruído.png" (D-095). | agora-obra, assets, colisao, planta |
+| `js/mundo/herois-eponimos.js` | Monumento dos Heróis Epônimos, segundo docs/referencia/"Infográfico do Monumento dos Heróis Epônimos.png" (D-095). | agora-obra, assets, colisao, planta |
+| `js/mundo/partenon-exterior.js` | Lado de fora do Partenon (D-105): colunas dóricas caneladas, friso de tríglifos e métopas. | assets, colisao, config, geometria, planta |
+| `js/mundo/pnyx-assembleia-3d.js` | D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado. | — |
+| `js/mundo/pnyx-pedra.js` | Pnyx I, D-140. Cantaria local em unidades do jogo. As fiadas são uma hipótese visual. | assets, colisao, flora-corredor, geometria, mercado, planta, util |
+| `js/mundo/quarteirao-056.js` | O centro é o do envelope real. A frente dos GLBs V2 aponta para +Z local. | assets, casas-textura, colisao, config, fachadas-056, gente-056, planta, usos-056 |
+| `js/mundo/tochas.js` | Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Ligadas por padrão; ?tochas=antigo desliga. | agora, casa-nikos, ceramico, colisao, planta, quarteirao-056, quarteirao-experimental, residencial, util |
+| `js/mundo/usos-056.js` | ver o comentário no início do arquivo. | assets, ceramico |
+| `js/ui/bolsa.js` | Bolsa de óbolos (purse do original) e relógio de água (clock do original): elementos criados aqui, sem mexer no jogo.html. | descobertas |
 
 Sem dependência circular. Regra: `mundo/` não importa `jogador/`, `ui/` nem `missao/`; `missao/` é a única camada que junta tudo.
 
