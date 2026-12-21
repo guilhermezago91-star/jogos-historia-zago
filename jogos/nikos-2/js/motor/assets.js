@@ -24,7 +24,19 @@ export async function carregarEmbutido(chave) {
 export async function carregarModeloEmbutido(chave) {
   if (!LOADER) throw new Error('GLTFLoader ausente');
   const url = await carregarEmbutido(chave);
-  return new Promise((res, rej) => LOADER.load(url, res, undefined, rej));
+  return new Promise((res, rej) => LOADER.load(url, g => res(suavizarMetal(g)), undefined, rej));
+}
+
+// D-144: o jogo não tem mapa de reflexos (envMap), então metal quase puro (metalness > 0,3) sai PRETO na tela
+// (ânforas, vasos, lamparinas, moedas, prensa de azeite...). Ao carregar qualquer GLB, o metal vira "bronze fosco".
+// Feito uma vez por arquivo, antes de o cache entregar (as cópias dividem os mesmos materiais). Quem usa envMap de propósito
+// (estátua de Atena Promachos, ouro do Partenon) cria o material em código e não passa por aqui.
+function suavizarMetal(gltf) {
+  gltf.scene.traverse(o => {
+    if (!o.isMesh) return;
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m && m.metalness > .3 && !m.envMap) m.metalness = .3; });
+  });
+  return gltf;
 }
 
 // Promise do GLB, com cache. Falha não fica guardada: uma nova tentativa volta a pedir o arquivo.
@@ -32,7 +44,7 @@ export function carregarGLB(path) {
   if (!CACHE[path]) {
     CACHE[path] = new Promise((res, rej) => {
       if (!LOADER) return rej(new Error('GLTFLoader ausente'));
-      LOADER.load(ASSETS + 'modelos/' + path, res, undefined, rej);
+      LOADER.load(ASSETS + 'modelos/' + path, g => res(suavizarMetal(g)), undefined, rej);
     }).catch(e => { delete CACHE[path]; throw e; });
   }
   return CACHE[path];
@@ -44,7 +56,7 @@ export function carregarGLBLocal(url) {
   if (!CACHE[chave]) {
     CACHE[chave] = new Promise((res, rej) => {
       if (!LOADER) return rej(new Error('GLTFLoader ausente'));
-      LOADER.load(url, res, undefined, rej);
+      LOADER.load(url, g => res(suavizarMetal(g)), undefined, rej);
     }).catch(e => { delete CACHE[chave]; throw e; });
   }
   return CACHE[chave];

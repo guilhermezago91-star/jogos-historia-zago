@@ -306,9 +306,9 @@ function construirInterior(scene) {
   ACROPOLE.guarda = [L.x + GUARDA.x, L.z + GUARDA.z];
   const wallM = new THREE.MeshStandardMaterial({ color: 0x5e5240, roughness: .9, side: THREE.DoubleSide });
   const floorM = new THREE.MeshStandardMaterial({ color: 0x6e6452, roughness: .45, metalness: .1 });
-  const gold = new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: .85, roughness: .28 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: .3, roughness: .4 });   // D-144: sem envMap, metalness .85 saía preto
   const ivory = new THREE.MeshStandardMaterial({ color: 0xf1e2c4, roughness: .38 });
-  const darkGold = new THREE.MeshStandardMaterial({ color: 0xb5862e, metalness: .8, roughness: .35 });
+  const darkGold = new THREE.MeshStandardMaterial({ color: 0xb5862e, metalness: .3, roughness: .45 });
   const add = (m, x, y, z, par = g) => { m.position.set(x, y, z); par.add(m); return m; };
   const lamps = [], lampM = new THREE.MeshBasicMaterial({ color: 0xffb040 });
   if (!PARTENON_NOVO) {
@@ -353,7 +353,7 @@ function construirInterior(scene) {
   S(new THREE.CylinderGeometry(.12, .14, 3.0, 10), new THREE.MeshStandardMaterial({ color: 0xd8cbb0, roughness: .5 }), .9, B + 1.65, 1.25);   // coluna sob a mão
   const nike = new THREE.Group(); nike.position.set(.86, B + 3.45, 1.25); st.add(nike);   // a Nice, a Vitória alada
   S(new THREE.ConeGeometry(.13, .5, 10), gold, 0, .25, 0, nike); S(new THREE.SphereGeometry(.07, 8, 6), ivory, 0, .56, 0, nike);
-  for (const s of [-1, 1]) { const w = S(new THREE.PlaneGeometry(.38, .22), new THREE.MeshStandardMaterial({ color: 0xe8c060, metalness: .8, roughness: .3, side: THREE.DoubleSide }), s * .18, .4, -.06, nike); w.rotation.z = s * .5; w.rotation.y = s * .4; }
+  for (const s of [-1, 1]) { const w = S(new THREE.PlaneGeometry(.38, .22), new THREE.MeshStandardMaterial({ color: 0xe8c060, metalness: .3, roughness: .4, side: THREE.DoubleSide }), s * .18, .4, -.06, nike); w.rotation.z = s * .5; w.rotation.y = s * .4; }
   S(new THREE.CylinderGeometry(.13, .15, 1.4, 10), ivory, -.78, B + 3.4, .1).rotation.z = .35;
   const escudo = S(new THREE.CylinderGeometry(1.35, 1.35, .12, 32), gold, -1.55, B + 1.45, .1); escudo.rotation.z = Math.PI / 2; escudo.rotation.y = .25;
   S(new THREE.TorusGeometry(1.2, .06, 6, 32), darkGold, -1.62, B + 1.45, .1).rotation.y = Math.PI / 2 + .25;
