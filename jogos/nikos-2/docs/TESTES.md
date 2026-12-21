@@ -972,3 +972,30 @@ A suíte usa 6 u/s para percorrer os trajetos. Em verificação separada, o perc
 ## 20/12/2026 — D-142
 
 34 verificações específicas de locomoção em Chrome, incluindo W, Shift, S, curvas e entrada analógica simulada. Percurso isolado Ágora–Pnyx aprovado a 4,45, 5,2 e 6 u/s. Os 286 testes da seção anterior correspondem à D-141.
+
+## Decisões sem registro de teste próprio (completado na revisão de 21/12/2026)
+
+Estas decisões não tinham seção neste arquivo. O que se sabe de cada teste está no campo "Situação" ou "Testes" da decisão em `DECISOES.md`; nada foi reconstruído de memória. Estado atual conferido na revisão: `tests/fumaca.js` na main 0fdbfa7 deu **286 de 286** (1366 × 768, página recém-aberta, sem erro de JavaScript; os 404 de `q022-falha-de-teste` são de propósito). Celular e computador da escola continuam sem teste.
+
+- **D-100** — Falas dos vendedores das dez barracas (13/12/2026)
+- **D-101** — Fecho da Ágora por ora: os cinco itens das pranchas (13/12/2026)
+- **D-102** — Montanha da Acrópole modelada no Blender (13/12/2026)
+- **D-103** — Propileus reconstruídos, no tamanho maior (14/12/2026)
+- **D-104** — Partenon aberto: Nikos entra andando (14/12/2026)
+- **D-105** — Partenon: lado de fora (14/12/2026)
+- **D-106** — Partenon: esculturas com escaneamentos antigos (14/12/2026)
+- **D-107** — Partenon: todas as esculturas refeitas (14/12/2026)
+- **D-108** — Erecteion em obras com as Cariátides, e Acrópole nova ligada por padrão (14/12/2026)
+- **D-122** — Muralha da cidade com as peças do 0 A.D. (16/12/2026)
+- **D-123** — Quarteirão 056 ligado por padrão (16/12/2026)
+- **D-125** — Céu e passar do dia, teste (16/12/2026)
+- **D-126** — Tochas nas portas (16/12/2026)
+- **D-127** — Chão da cidade e dos arredores (16/12/2026)
+- **D-128** — Quatro acertos: fogo de Zeus, tochas, abrigo do Asclépio e quarteirão 067 (16/12/2026)
+- **D-130** — Nikos com rosto, corpo e roupa novos (17/12/2026)
+- **D-131** — Nikos anda no passo de uma pessoa e corre em trote (18/12/2026)
+- **D-133** — Nikos trota no W e corre no Shift, com animações feitas para ele (19/12/2026)
+- **D-135** — As pernas de Nikos voltam a ser as do Nikos 1.0 (19/12/2026)
+- **D-136** — Pnyx: câmera do orador, câmera da votação e braços que levantam (17/12/2026)
+- **D-137** — Pnyx: os cones saem e a multidão ganha uma borda de gente (19/12/2026)
+- **D-138** — Chão mais rápido (19/12/2026)
