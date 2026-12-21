@@ -13,6 +13,38 @@ const TORRE = { lado: 4.2, alt: 11, passo: 27, fora: 1.0, folga: 7.5 };
 const PORTAO = { larg: 17.8, alt: 11, fundo: 4.6, torreLado: 5, torreAlt: 13 };
 const COM_ARCO = new Set(['north_gate', 'east_gate', 'sacred_gate', 'long_walls']);   // o Dípilo é portão de pátio (ceramico.js), sem arco na boca
 
+// D-144: a textura do muro do 0 A.D. tem uma faixa de 8 linhas TRANSPARENTE (RGB preto, alpha 0) no meio do trecho de pedra.
+// O topo do muro cai nessa faixa e aparecia como uma tira PRETA (Portas Triásias, ruas do Cerâmico). Aqui cada trecho
+// transparente (coluna a coluna) é preenchido com a mistura da pedra de cima e da de baixo. Feito uma vez; o resto da imagem não muda.
+const TEXTURAS_REPARADAS = new WeakSet();
+function repararTextura(gl) {
+  gl.scene.traverse(o => {
+    const t = o.isMesh && o.material && o.material.map;
+    if (!t || TEXTURAS_REPARADAS.has(t) || !t.image || !t.image.width) return;
+    TEXTURAS_REPARADAS.add(t);   // (a Texture do three r128 não tem userData)
+    const w = t.image.width, h = t.image.height, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d'); x.drawImage(t.image, 0, 0);
+    const im = x.getImageData(0, 0, w, h), d = im.data; let mudou = 0;
+    for (let col = 0; col < w; col++) {
+      let y = 0;
+      while (y < h) {
+        if (d[(y * w + col) * 4 + 3] > 10) { y++; continue; }
+        let y1 = y; while (y1 < h && d[(y1 * w + col) * 4 + 3] <= 10) y1++;
+        const ya = Math.max(0, y - 4), yb = Math.min(h - 1, y1);   // pedra 4 linhas acima (fora da sombra) e a primeira linha opaca abaixo
+        if (y1 - y <= 24 && d[(ya * w + col) * 4 + 3] > 200 && d[(yb * w + col) * 4 + 3] > 200) {
+          for (let k = y; k < y1; k++) {
+            const f = (k - ya) / (yb - ya);
+            for (let ch = 0; ch < 3; ch++) d[(k * w + col) * 4 + ch] = d[(ya * w + col) * 4 + ch] * (1 - f) + d[(yb * w + col) * 4 + ch] * f;
+            d[(k * w + col) * 4 + 3] = 255; mudou++;
+          }
+        }
+        y = y1;
+      }
+    }
+    if (mudou) { x.putImageData(im, 0, 0); t.image = c; t.needsUpdate = true; }
+  });
+}
+
 // Peças de pedra que vão vestir um grupo de volumes simples. Anotar na hora de construir e chamar vestir no fim.
 export function conjunto() {
   const muros = [], torres = [], portoes = [];
@@ -32,6 +64,7 @@ export function conjunto() {
     portao(x, z, ang) { portoes.push({ x, z, ang }); },
     vestir(scene, reserva, nome) {
       carregarGLB('0ad/muralha.glb').then(gl => {
+        repararTextura(gl);
         const grupo = new THREE.Group(); grupo.name = nome;
         const por = (peca, lista, f) => { if (lista.length) { const k = criarKit(gl, peca); instanciarKit(k, lista.map(o => f(o, k.size)), grupo); } };
         por('wlong', muros, (m, s) => matriz(m.cx, m.y, m.cz, -m.ang, (m.comp + 0.15) / s.x, m.alt / s.y, m.esp / s.z));
