@@ -1230,3 +1230,12 @@ A partir da biblioteca já carregada, Nikos ganha clipes próprios de repouso, c
 ## D-142 — Trote no W e repouso mais ereto (20/12/2026)
 
 A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo clipe e os mesmos 4,45 u/s. Shift acelera esse trote para 5,2 u/s. S continua a 2 u/s. Mantém-se a caminhada para o recuo e para o controle analógico parcial. No repouso, Nikos estende mais as pernas, alinha a cabeça ao tronco e relaxa os cotovelos, com as mãos mais próximas do corpo.
+
+## D-143 — Revisão da main de 21/12/2026 (branch `nikos-2-revisao-main`)
+
+- **Pedido do professor:** revisar o Nikos 2.0 na main depois do trabalho em paralelo de várias conversas, achar conflitos, duplicações e regressões, e corrigir o que fosse seguro.
+- **Corrigido (um commit por assunto):** D-079 e D-134 postas na ordem; nota de numeração no começo deste arquivo; comentário velho "1,9 u/s (D-131)" dos testes; regra `#carregando` do CSS juntada; no celular, o botão de ação (`#acao`) ficava debaixo do botão de movimento (`#joy`) e agora fica à direita dele; `ARQUITETURA.md` com os 36 módulos que faltavam; `ASSETS.md` com o inventário dos 108 GLBs; `CHANGELOG.md` e `TESTES.md` com o índice das decisões sem entrada.
+- **Conferido e sem problema:** tela de carregamento (só a da D-134, sem CSS, JS ou HTML da antiga); nenhuma regra CSS repetida com valores diferentes; nenhum `id` repetido; nenhum módulo sem uso ou importação quebrada; andar com um único caminho de código (D-141/D-142, sem sobra de D-131, D-133 ou D-135).
+- **Teste:** `tests/fumaca.js` na main 0fdbfa7, 286 de 286, 1366 × 768, página recém-aberta. Caminhada na Ágora medida no site anterior (eacaaf9), em dab593c e na main: custo de desenho parado ~43,5 ms, ~40,5 ms e ~40,5 ms (desenho por software, não é FPS real); a main não é mais pesada que o site. O botão de ação foi medido em 375 × 812 (celular emulado): antes sobrepunha o `#joy`, depois não.
+- **Não decidido (fica com o professor):** trazer o Areópago (D-129 e D-130 das branches) para a main, com nova numeração; confirmar que o andar novo (D-141 e D-142) foi pedido por ele; manter ou desfazer o redirecionamento de `jogos/nikos-2/index.html` para `jogo.html` e o cartão do portal apontando para o Nikos 2.0 (commit 0fdbfa7, sem decisão registrada).
+- **Não testado:** celular de verdade, computador da escola, FPS real, botão de ação em tela deitada com toque de verdade.
