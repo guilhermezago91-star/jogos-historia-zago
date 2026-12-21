@@ -43,7 +43,7 @@ const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.text
 // clica a alternativa certa e depois Continuar
 const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
-// D-131: Nikos passou a andar a 1,9 u/s; as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
+// D-141/D-142: no jogo o W anda a MOV.ANDAR (4,45 u/s hoje); as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 export async function rodar() {
   const { MOV } = await import('../js/config.js'), v = MOV.ANDAR; MOV.ANDAR = 6;
   try { return await rodarTudo(); } finally { MOV.ANDAR = v; }
