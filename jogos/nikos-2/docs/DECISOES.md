@@ -2,7 +2,7 @@
 
 Formato: contexto → decisão → consequência.
 
-Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-147.
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-148.
 
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
@@ -1275,3 +1275,11 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 - **Pedido do professor:** subir as 42 curiosidades que esperavam revisão e manter as 18 que já estavam no ar.
 - **O que muda:** a lista da tela de carregamento passa a ter 60 frases, em texto puro. Algumas repetem o assunto das 18 anteriores.
 - **Ressalva:** as 42 foram escritas de memória, sem consulta a fontes. Na 26, "leis e moeda próprias" virou "as suas leis, e muitas cunhavam moeda própria".
+
+## D-147 — Touro preto, câmera dos Propileus e topo riscado do muro (21/12/2026)
+
+- **Pedido do professor:** corrigir o "cachorro totalmente preto perto do teatro", a câmera colada numa coluna dos Propileus e o topo riscado do muro das Portas Triásias.
+- **Touro:** não era cachorro. O touro do sacrifício (`bull.glb`) tem o pelo pintado por vértice, em espaço linear, e saía preto chapado. As cores são convertidas ao carregar (`novos-modelos.js`); só o touro muda.
+- **Propileus:** o ponto de leitura saiu de (20,7; 80,4), ao lado da ala sul, para (17,2; 77), no eixo da entrada; o foco fica em (22,4; 77), 4 de altura. Texto do cartão igual.
+- **Muro:** a faixa transparente da textura (D-144) passa a ser preenchida com a pedra logo abaixo, em vez da mistura coluna a coluna, que deixava riscos.
+
