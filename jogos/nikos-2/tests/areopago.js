@@ -35,7 +35,7 @@ export async function rodar() {
     ok((pts === sobe ? 'Sobe' : 'Desce') + ' a trilha em ' + (camera ? '1ª' : '3ª') + ' pessoa, sem travar nem entrar em rocha', k >= pts.length && !travou && !dentro, { quadros, travou, dentro });
   }
   CAM.first = primeira;
-  // etapa 2 (D-130): o tribunal
+  // etapa 2 (D-145): o tribunal
   const { TRIBUNAL, BANCOS, PEDRAS, ALTAR } = await import('../js/mundo/areopago-tribunal.js'), gente = Object.values(TRIBUNAL.pessoas);
   ok('Três bancos, duas pedras, altar, nove conselheiros, acusador e acusado', BANCOS.length === 3 && PEDRAS.length === 2 && TRIBUNAL.fogo && TRIBUNAL.conselheiros.length === 9 && TRIBUNAL.pessoas.acusador && TRIBUNAL.pessoas.acusado);
   ok('Tudo dentro do patamar', [...BANCOS, ...PEDRAS, ALTAR].every(q => Math.abs(q.x) < 5.8 && Math.abs(q.z) < 3.8) && gente.every(f => Math.abs(f.x - c.x) < 6 && Math.abs(f.z - c.z) < 4));

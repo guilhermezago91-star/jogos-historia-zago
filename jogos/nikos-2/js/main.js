@@ -253,7 +253,7 @@ async function iniciar() {
   construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
   construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
   construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
-  construirAreopago(scene);   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-130)
+  construirAreopago(scene);   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-145)
   construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
   await faseCarga(.86, 'Preparando o santuário de Asclépio…');
   construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)

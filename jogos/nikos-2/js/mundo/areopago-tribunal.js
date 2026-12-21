@@ -1,4 +1,4 @@
-// Areópago, etapa 2 (D-130): o tribunal a céu aberto no patamar, segundo a prancha de 15/12/2026. Três bancos baixos de pedra em U aberto
+// Areópago, etapa 2 (D-145): o tribunal a céu aberto no patamar, segundo a prancha de 15/12/2026. Três bancos baixos de pedra em U aberto
 // para o sul, duas pedras brutas, o altar de Atena Areia e as pessoas; ao pé da colina, só o lugar das Semnai Theai (as Veneráveis).
 // Base: Pausânias 1.28.5-6 cita as duas pedras, o altar e o santuário, uns seis séculos depois do jogo. Hipótese: bancos, medidas,
 // posições, a coruja no altar e o número de conselheiros (9 representam um conselho bem maior). Sem falas: elas são da etapa 3.

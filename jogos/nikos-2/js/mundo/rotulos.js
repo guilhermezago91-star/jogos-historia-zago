@@ -36,7 +36,7 @@ export function construirRotulos(scene) {
     const h = D.terrain_hills.find(t => t.id === a[1]);
     makeLabel(scene, a[0], h.x, Hg(h.x, h.z) + 4, h.z, { color: '#c9e0b0', range: 260, prio: 3 });
   });
-  makeLabel(scene, 'Santuário das Veneráveis (lugar incerto)', SEMNAI.x, Hg(SEMNAI.x, SEMNAI.z) + 3.4, SEMNAI.z, { color: '#e6dcc4', range: 13, prio: 2 });   // D-130
+  makeLabel(scene, 'Santuário das Veneráveis (lugar incerto)', SEMNAI.x, Hg(SEMNAI.x, SEMNAI.z) + 3.4, SEMNAI.z, { color: '#e6dcc4', range: 13, prio: 2 });   // D-145
   BRIDGES.forEach(b => makeLabel(scene, 'Ponte', b.x, b.deckY + 3, b.z, { color: '#a9d6f5', range: 60, prio: 1 }));
 }
 

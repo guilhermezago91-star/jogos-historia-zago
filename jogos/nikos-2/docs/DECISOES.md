@@ -2,7 +2,7 @@
 
 Formato: contexto → decisão → consequência.
 
-Numeração: as decisões seguem a ordem do número. Os números D-071, D-083, D-124 e D-129 não aparecem aqui: D-083 (módulos residenciais), D-124 (fachadas leves) e D-129 (Areópago, relevo) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A D-130 do Areópago nas branches colide com a D-130 daqui (corpo de Nikos): se o Areópago entrar, renumerar. Próximo número livre: D-145.
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-146.
 
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
@@ -1130,7 +1130,7 @@ O professor informou a conclusão da URB-02DE e pediu para prosseguir com a popu
 
 ## D-129 — Areópago, etapa 1: só o relevo (16/12/2026, branch `nikos-2-areopago-relevo`)
 
-- **Pedido do professor:** trocar o cone liso por uma colina de calcário, com patamar, rochas na borda, trilha e plantas. Caminho escolhido no estudo: B (Nikos assiste a um julgamento de homicídio). O julgamento, os bancos, o altar, as pedras e as pessoas **não** entram nesta etapa. **Aguarda aprovação dele; nada enviado.**
+- **Pedido do professor:** trocar o cone liso por uma colina de calcário, com patamar, rochas na borda, trilha e plantas. Caminho escolhido no estudo: B (Nikos assiste a um julgamento de homicídio). O julgamento, os bancos, o altar, as pedras e as pessoas **não** entram nesta etapa. Aprovado em 17/12/2026; entrou na main em 21/12/2026.
 - **Relevo:** `js/mundo/areopago-relevo.js`, usado por `Hg` em `planta.js`. Patamar plano de 12 × 8 em y = 8,3, centrado em (-25; 62); blocos de calcário com fendas; rochas na beirada sudoeste, com a mais alta em y = 10. Fora da elipse da Planta C o chão é exatamente o de antes (1,2 milhão de pontos comparados, nenhuma diferença).
 - **Trilha:** segue o traçado `areopago` da Planta C, com a quina arredondada, 2 u de largura. Sai da Via Panatenaica, passa pela baixada que já existia entre as duas colinas e sobe até o patamar. Inclinação na subida: 0,56; na descida da sela, 0,68 (já era assim). Limite do jogo: 0,78.
 - **Desenho:** `js/mundo/areopago.js`: malha fina, 11 degraus naturais (só desenho: Nikos anda na rampa), 62 rochas, 8 oliveiras, 46 arbustos e 120 tufos. Plantas do 0 A.D. que o jogo já usava.
@@ -1262,7 +1262,7 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 
 ## D-145 — Areópago, etapa 2: bancos, pedras, altar, santuário e pessoas (17/12/2026, branch `nikos-2-areopago-relevo`)
 
-- **Pedido do professor:** relevo da D-129 aprovado em 17/12/2026 ("Aprovo, siga"). Etapa 2 conforme o estudo. Julgamento, conversas e cartão são da etapa 3. **Aguarda aprovação; nada enviado.**
+- **Pedido do professor:** relevo da D-129 aprovado em 17/12/2026 ("Aprovo, siga"). Etapa 2 conforme o estudo. Julgamento, conversas e cartão são da etapa 3, ainda não feita. Era a D-130 da branch `nikos-2-areopago-relevo`. Em 21/12/2026 o professor mandou subir tudo para a main.
 - **O que entrou:** `js/mundo/areopago-tribunal.js`: três bancos baixos em U aberto para o sul, duas pedras brutas, altar de Atena Areia com coruja riscada, bacia de bronze e fogo; nove conselheiros sentados, acusador (manto vermelho, braço estendido) e acusado, de pé ao lado das pedras. Ninguém fala ainda.
 - **Semnai Theai (as Veneráveis):** só o lugar, ao pé da encosta nordeste, com uma oliveira, mato e o nome "Santuário das Veneráveis (lugar incerto)", visível só de perto. Sem construção.
 - **Diferenças em relação à prancha:** conjunto 0,8 u mais a oeste, para dar passagem a quem chega pela trilha do nordeste; altar dentro do patamar (a planta o põe fora e o esquema, dentro); nove conselheiros em vez de três, para representar um conselho maior; bancos sem encosto, como no detalhe da prancha (a vista em perspectiva mostra encosto).
