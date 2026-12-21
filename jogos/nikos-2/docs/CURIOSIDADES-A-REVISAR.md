@@ -1,4 +1,6 @@
-# Curiosidades da tela de carregamento — A REVISAR (não estão no jogo)
+# Curiosidades da tela de carregamento — no jogo desde 21/12/2026 (D-146)
+
+O professor mandou subir as 42 em 21/12/2026. Estão na lista `F` do `jogo.html`, sem as marcações, junto das 18 anteriores (60 ao todo). Na número 26, a parte da moeda foi ajustada (nem toda cidade cunhava moeda). O texto abaixo é o registro original.
 
 Escritas em 19/12/2026 para a tela de carregamento animada (D-138), **de memória, sem consulta a fontes**. O professor deve revisar cada uma antes de qualquer uso. A tela animada não foi para a main (a main usa a da D-134), então estas frases ficam aqui guardadas. Para usar, basta acrescentar as aprovadas à lista `F` do script no `jogo.html`.
 

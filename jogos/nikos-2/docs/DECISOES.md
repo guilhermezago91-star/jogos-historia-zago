@@ -2,7 +2,7 @@
 
 Formato: contexto → decisão → consequência.
 
-Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-146.
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-147.
 
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
@@ -1269,3 +1269,9 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 - **Hipótese:** bancos, medidas, posições, coruja no altar e número de conselheiros. Pausânias (1.28.5-6), uns seis séculos depois, cita as pedras, o altar e o santuário, e diz que as partes ficavam sobre as pedras; o jogo segue a prancha.
 - **Sem arquivo novo:** tudo feito no próprio jogo ou com plantas do 0 A.D. já usadas.
 - **Visto de passagem, não mexido:** cabelo e barba de todas as pessoas do jogo ficam de 3 a 8 cm fora do lugar depois da troca de corpo (`animado.js`). Aqui só as 11 figuras do Areópago foram acertadas.
+
+## D-146 — Curiosidades na tela de carregamento (21/12/2026)
+
+- **Pedido do professor:** subir as 42 curiosidades que esperavam revisão e manter as 18 que já estavam no ar.
+- **O que muda:** a lista da tela de carregamento passa a ter 60 frases, em texto puro. Algumas repetem o assunto das 18 anteriores.
+- **Ressalva:** as 42 foram escritas de memória, sem consulta a fontes. Na 26, "leis e moeda próprias" virou "as suas leis, e muitas cunhavam moeda própria".
