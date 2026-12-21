@@ -180,6 +180,8 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #knob{position:absolute;left:40px;top:40px;width:50px;height:50px;border-radius:50%;background:rgba(234,163,106,.85);pointer-events:none}
 @media (pointer:fine){#joy{display:none}}
 @media (pointer:coarse){#ajuda{display:none}}   /* a ajuda de teclado não serve no celular e cobriria o botão */
+/* o botão de ação sai de baixo do botão de movimento: vai para a direita dele, com texto menor que quebra linha */
+@media (pointer:coarse){#acao{left:auto;right:12px;transform:none;max-width:calc(100vw - 190px);font-size:17px;text-align:left}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){#joy{width:112px;height:112px;left:max(18px,calc(env(safe-area-inset-left,0px) + 18px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}#knob{left:31px;top:31px}}
 
 /* "Onde estou": nome do lugar no alto (D-097). Por enquanto só no computador */
