@@ -3,8 +3,11 @@ import { DATA_URL, TESTE, INICIO_PILOTO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
+import { RITMO, agendar, trabalhar } from './motor/tarefas.js';
+import { ESTREIA, estrear } from './motor/estreia.js';
+import { soltarModelos, modelosEsperando } from './motor/assets.js';
 import { iniciarCeu, atualizarCeu, porHora } from './mundo/ceu.js';
-import { vestirChao } from './mundo/chao.js';
+import { vestirChao, espalharSoltos } from './mundo/chao.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
 import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
@@ -27,16 +30,17 @@ import { ligarJoystick, atualizarJoystick } from './ui/joystick.js';
 import { CAM, ligarMouse, atualizarCamera, alternarPrimeiraPessoa, reiniciarCamera, camFree } from './jogador/camera.js';
 import { criarNikos, atualizarNikos } from './jogador/nikos.js';
 import { atualizarNpcs } from './personagens/npcs.js';
-import { animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
+import { prepararRaios } from './jogador/raio.js';
+import { animarNikos, animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
-import { ligarMenu, abrirMenu } from './ui/menu.js';
+import { ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { atualizarOnde } from './ui/onde.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
-import { MIS, iniciarMotor, comecar, temSalvo, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
+import { MIS, iniciarMotor, comecar, temSalvo, salvoLonge, apagarSalvo, atualizarMissao, etapa, levarPerto } from './missao/missao.js';
 import { etapasCapitulo1, NOMES } from './missao/capitulo1.js';
 import { ligarOficina } from './missao/oficina.js';
 import { ligarCartoesAgora, CARTOES, abrirCartao } from './missao/agora-lugares.js';
@@ -98,24 +102,27 @@ function atualizar(dt, t) {
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
-  atualizarVivos(dt);
-  atualizarAtletas();
+  if (feito.has('vivos')) atualizarVivos(dt);
+  if (feito.has('atletas')) atualizarAtletas();
   atualizarCeramico();
-  atualizarResidencial(atualizarEdificiosCeramico());
+  atualizarResidencial(feito.has('edificios') && atualizarEdificiosCeramico());
   atualizarAgora(dt, t);
   atualizarAcropole(dt, t);
   atualizarMarcadores();
-  atualizarConversasAgora();
-  atualizarPassantes(dt);
-  atualizarMultidao(dt);
-  atualizarVidaAcropole(dt, t); atualizarCasaArreforas(); atualizarBrauronion(); atualizarAsclepio(t); atualizarTribunal(t);
-  atualizarExtrasAgora(dt, t);
-  atualizarCeramicoPovo(dt);
-  atualizarCeramicoGente(dt);
+  if (feito.has('conversas')) atualizarConversasAgora();
+  if (feito.has('passantes')) atualizarPassantes(dt);
+  if (feito.has('multidao')) atualizarMultidao(dt);
+  if (feito.has('vidaAcropole')) { atualizarVidaAcropole(dt, t); atualizarBrauronion(); }
+  if (feito.has('arreforas')) atualizarCasaArreforas();
+  if (feito.has('asclepio')) atualizarAsclepio(t);
+  if (feito.has('tribunal')) atualizarTribunal(t);
+  if (feito.has('extras')) atualizarExtrasAgora(dt, t);
+  if (feito.has('ceramicoPovo')) atualizarCeramicoPovo(dt);
+  if (feito.has('gente')) atualizarCeramicoGente(dt);
   atualizarQuarteirao056(dt);
-  atualizarPecas0ad();
-  atualizarPnyxPovo(dt);
-  atualizarTeatro(dt);
+  if (feito.has('pecas')) atualizarPecas0ad();
+  if (feito.has('pnyx')) atualizarPnyxPovo(dt);
+  if (feito.has('teatro')) atualizarTeatro(dt);
   atualizarDecoracaoCasa(t);
   atualizarJantar(dt, t);
   atualizarCamera(camera, dt);
@@ -149,8 +156,11 @@ function quadro(now) {
   atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel());
   atualizarJoystick(P.locked || livroAberto() || dialogoAberto() || !$('inicio').hidden);
   atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
-  prepararVistaPnyx(camera);
+  if (feito.has('pnyx')) prepararVistaPnyx(camera);
+  const folga = Math.max(5, Math.min(12, dtRaw * 250));   // um quarto do quadro, de 5 a 12 ms
+  if (ESTREIA.esperando) estrear(folga);   // D-149: o que chegou entra em cena, sem passar do tempo do quadro
   renderer.render(scene, camera);
+  trabalhar(folga);
   medirQuadro(dtRaw, renderer.info.render);
   desenharMinimapa(alvo);
 }
@@ -163,25 +173,12 @@ function fecharTelaInicial() {
   $('c').focus();
 }
 
-// abertura e menu principal (D-132): os três jeitos de entrar no jogo
-function telaInicial() {
-  P.locked = true;   // nada se move atrás da tela inicial
-  ligarMenu({
-    temSalvo,
-    iniciar: () => { fecharTelaInicial(); apagarSalvo(); posicionarNoPortao(); comecar(false); },
-    continuar: () => { fecharTelaInicial(); posicionarNoPortao(); comecar(true); reiniciarCamera(); },
-    // passeio livre: a missão fica desligada (sem luz dourada, sem gravar progresso); cartões e conversas continuam
-    explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); },
-  });
-  abrirMenu(TESTE);   // no modo #teste vai direto ao menu, sem a abertura
-}
-
 function atalhos() {
   const jogando = () => $('inicio').hidden && !livroAberto();
   atalho('enter', () => jogando() && interagir());
   atalho(' ', () => jogando() && interagir());
   atalho('b', () => { if ($('inicio').hidden && !P.locked) alternarLivro(); });
-  atalho('c', () => { if (jogando()) levarPerto(); });
+  atalho('c', () => { if (jogando()) caminho(); });
   atalho('v', () => { if (!P.locked) alternarPrimeiraPessoa(); });
   atalho('m', alternarMapa);
   atalho('l', alternarRotulos);
@@ -189,132 +186,231 @@ function atalhos() {
   atalho('o', () => { if ($('inicio').hidden) alternarVoz(); });   // O: liga/desliga as vozes
 }
 
-// barra de carregamento (D-134): enche a barra, troca o texto e deixa o navegador desenhar antes do próximo trecho pesado
-const quadroLivre = () => new Promise(r => { const t = setTimeout(r, 60); requestAnimationFrame(() => { clearTimeout(t); setTimeout(r); }); });
-async function faseCarga(frac, txt) {
+// ---------- carregamento progressivo (D-149) ----------
+// 1. o menu já está na tela (jogo.html), sobre uma foto; 2. a casa, as ruas e tudo o que tem colisão no caminho são montados (perto);
+// 3. Nikos já pode andar; 4. o resto da cidade é montado em fatias (longe), na mesma ordem de sempre, enquanto ele joga.
+const feito = new Set();                 // construções prontas: só elas são atualizadas a cada quadro
+const MARCAS = { };                      // ms desde que a página abriu (window.__nikos2.carga)
+const marcar = n => { MARCAS[n] = Math.round(performance.now()); performance.mark('nikos:' + n); };
+let abrirPerto, abrirMontada, abrirTudo, montadaOk = false, rodando = false, pertoOk = false, tudoOk = false;
+const perto = new Promise(r => { abrirPerto = r; }), montada = new Promise(r => { abrirMontada = r; }), tudo = new Promise(r => { abrirTudo = r; });
+const RAIO_PERTO = 60;
+
+function progresso(frac, txt) {
   const b = $('carBarra'); if (b) b.style.width = Math.round(frac * 100) + '%';
   if (txt && $('carTxt')) $('carTxt').textContent = txt;
-  await quadroLivre();
+  const m = $('menuCarga'); if (m) m.textContent = frac < 1 ? 'Preparando Atenas… ' + Math.round(frac * 100) + '%' : '';
+}
+
+function* montarPerto(guardar) {
+  const etapas = [
+    ['Erguendo as ruas e as muralhas…', () => construirCidade(scene)],
+    ['Varrendo as ruas…', () => vestirChao(scene)],   // terra, cascalho, capim e pedra (?chao=antigo desliga)
+    ['Abrindo a casa de Nikos…', () => construirCasa(scene)],
+    ['Subindo a Acrópole…', () => construirAcropole(scene)],
+    ['Montando o mercado…', () => { construirMercado(scene); construirHermas(scene); }],
+    ['Acendendo os fornos do Cerâmico…', () => construirCeramico(scene)],
+    [null, () => {
+      construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
+      construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022 (?quarteirao=antigo desliga)
+      guardar.quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
+    }],
+    ['Desenhando a ágora…', () => construirAgora(scene)],
+    [null, () => {
+      construirRotulos(scene);
+      guardar.nikos = criarNikos(scene);
+      construirMinimapa();
+      ligarMouse($('c'));
+      ligarJoystick();
+      atalhos();
+      iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
+      ligarLivro(DEUSES, () => MIS.got);
+      ligarVoz();
+      $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
+      $('btCaminho').onclick = caminho;
+      posicionarNoPortao();
+    }]
+  ];
+  for (let i = 0; i < etapas.length; i++) {
+    progresso(.12 + .6 * i / etapas.length, etapas[i][0]); yield;
+    const r = etapas[i][1](); if (r && r.next) yield* r;
+    yield;
+  }
+}
+
+// A ordem é a de sempre: vários lugares escolhem o próprio espaço olhando o que já foi montado antes deles.
+function* montarLonge(guardar) {
+  const etapas = [
+    ['', () => ligarOficina()],   // atividade da oficina de cerâmica (Cerâmico)
+    ['', () => construirPovoAgora(scene)],    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
+    ['extras', () => ornamentosExtras(scene)],      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
+    ['ceramicoPovo', () => construirCeramicoPovo(scene)],  // taverna do bairro e mensageiro (Fase 8.1)
+    ['', () => construirPnyx(scene)],          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
+    ['pnyx', () => { guardar.pessoasPnyx = construirPnyxPovo(scene); }],      // multidão, oradores, prítanes e escriba da Pnyx
+    ['teatro', () => construirTeatro(scene)],        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
+    ['', () => construirAcademia(scene)],      // ginásio da Academia (0 A.D. do Nikos 1.0), palestra e pista (D-062)
+    ['', () => construirAcademiaSagrada(scene)], // horos, água e altares (D-070)
+    ['atletas', () => construirAtletas(scene)],       // lutadores e discóbolo na palestra (D-070)
+    ['gente', () => construirCeramicoGente(scene)], // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
+    ['pecas', () => construirPecas0ad(scene)],      // santuários, armazéns, sítio e curral do 0 A.D., em chão livre (D-072)
+    ['passantes', () => construirPassantes(scene)],    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
+    ['multidao', () => construirMultidao(scene)],     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
+    ['', () => construirBarracasPrancha(scene)], // D-099: as dez barracas da prancha
+    ['', () => construirMarcos(scene)],      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
+    ['vidaAcropole', () => construirVidaAcropole(scene)], // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
+    ['arreforas', () => construirCasaArreforas(scene)], // casa das arréforas, junto da muralha norte (D-117)
+    ['', () => construirZeusPolieu(scene)],   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
+    ['', () => construirVidaTeatro(scene)],   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
+    ['', () => construirSantuario(scene)],    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
+    ['', () => construirMusas(scene)],   // Colina das Musas: rocha, mato e trilha (D-121)
+    ['tribunal', () => construirAreopago(scene)],   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-145)
+    ['asclepio', () => construirAsclepio(scene)],   // santuário de Asclépio em obras, a oeste do teatro
+    ['vivos', () => construirNovosAssets(scene)],   // objetos, soldados e animais dos modelos novos (D-085)
+    ['edificios', () => { guardar.edificiosCeramico = construirEdificiosCeramico(scene); }],
+    ['', () => ligarAtividadesAgora(scene)],  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
+    ['', () => {
+      ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
+      ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
+      ligarAsclepio(scene);   // cartão e três falas do santuário de Asclépio
+      ligarVisitaPartenon();         // visita livre ao interior do Partenon, fora da missão de Atena (D-073)
+      ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
+    }],
+    ['', () => ligarCeramico()],               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)
+    ['', () => ligarBolsa()],                 // bolsa de óbolos e relógio de água (Fase 7.3)
+    ['', () => ligarCartoesAgora(scene)],     // cartões dos lugares da ágora (Enter perto do prédio)
+    ['conversas', () => ligarConversasAgora(scene)],   // pessoas que conversam e perguntas de moradores
+    ['', () => definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]))],
+    ['', () => espalharSoltos(scene)]   // tufos de capim e pedras: por último, porque desviam de tudo o que tem colisão
+  ];
+  for (let i = 0; i < etapas.length; i++) {
+    const r = etapas[i][1](); if (r && r.next) yield* r;
+    if (etapas[i][0]) feito.add(etapas[i][0]);
+    progresso(Math.min(.99, .8 + .19 * i / etapas.length)); yield;
+  }
+}
+
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+// compila, sobe e mostra tudo o que está até `raio` de Nikos; durante a abertura não há quadros para respeitar
+async function estrearAte(raio, prazo = 15000) {
+  const fim = performance.now() + prazo;
+  while (estrear(30, raio, true) > 0 && performance.now() < fim) await esperar(4);
+}
+
+// "Mostrar o caminho" para um lugar distante espera os prédios e as paredes da cidade; sem isso Nikos chegaria antes deles
+async function caminho() {
+  if (!montadaOk) {
+    const st = etapa(), t = MIS.on && st && st.alvo && !P.locked && !dialogoAberto() ? st.alvo() : null;
+    if (t && Math.hypot(P.x - t[0], P.z - t[1]) > RAIO_PERTO) {
+      P.locked = true;
+      await comTela(montada.then(() => { P.locked = false; levarPerto(); P.locked = true; return estrearAte(RAIO_PERTO); }));
+      P.locked = false; return;
+    }
+  }
+  levarPerto();
+}
+async function comTela(promessa) {
+  $('carregando').hidden = false; RITMO.jogando = false;
+  await promessa;
+  if (rodando) RITMO.jogando = true;
+  $('carregando').hidden = true;
+}
+
+function comecarQuadros() {
+  if (rodando) return; rodando = true; RITMO.jogando = true;
+  soltarModelos();
+  requestAnimationFrame(t => { last = t; quadro(t); });
+}
+
+// null: já dá para entrar. Quem continua de um ponto longe da casa espera a cidade montada e o lugar dele à vista.
+function preparar(qual) {
+  const longe = qual === 'continuar' && salvoLonge(pontoCasa(12, 0), RAIO_PERTO);
+  if (longe ? tudoOk : pertoOk) return null;
+  if (!longe) return comTela(perto);
+  return comTela(montada.then(() => { P.x = longe.x; P.z = longe.z; return estrearAte(RAIO_PERTO); }));
 }
 
 async function iniciar() {
+  marcar('codigo');
+  P.locked = true;   // nada se move atrás do menu
+  ligarMenu({
+    temSalvo, preparar,
+    iniciar: () => { fecharTelaInicial(); apagarSalvo(); posicionarNoPortao(); comecar(false); marcar('controle'); comecarQuadros(); },
+    continuar: () => { fecharTelaInicial(); posicionarNoPortao(); comecar(true); reiniciarCamera(); marcar('controle'); comecarQuadros(); },
+    // passeio livre: a missão fica desligada (sem luz dourada, sem gravar progresso); cartões e conversas continuam
+    explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); marcar('controle'); comecarQuadros(); },
+  });
+  abrirMenu();
+  const cedo = window.__menuCedoFim && window.__menuCedoFim();   // clique dado antes de o jogo chegar
+  if (cedo && $(cedo)) $(cedo).click();
+  marcar('menu');
   try { await carregarPlanta(DATA_URL); }
   catch (err) {
+    $('carregando').hidden = false;
     $('carregando').innerHTML = 'Não foi possível carregar a Planta C (' + err.message + ').<br>Abra por um servidor local, por exemplo <code>python -m http.server 8765</code> na raiz do repositório.';
     console.error(err); return;
   }
-  await faseCarga(.1, 'Lendo o mapa de Atenas…');
+  progresso(.1, 'Lendo o mapa de Atenas…');
+  await esperar(0);
   criarCena($('c'));
   iniciarCeu(scene);   // céu e passar do dia (D-125); ?ceu=antigo desliga
   reservarAcademia();           // chão da palestra e da pista, antes de a cidade plantar o bosque (D-062)
-  construirCidade(scene);
-  await faseCarga(.2, 'Erguendo as ruas e as muralhas…');
-  construirCasa(scene);
-  construirAcropole(scene);
-  await faseCarga(.3, 'Subindo a Acrópole…');
-  construirMercado(scene);
-  construirHermas(scene);
-  construirCeramico(scene);
-  await faseCarga(.4, 'Acendendo os fornos do Cerâmico…');
-  construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
-  construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022, só com ?quarteirao=novo (aguarda aprovação)
-  const quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
-  construirAgora(scene);
-  construirRotulos(scene);
-  const nikos = criarNikos(scene);
-  construirMinimapa();
-  ligarMouse($('c'));
-  ligarJoystick();
-  atalhos();
-  iniciarMotor(scene, etapasCapitulo1(scene), 'CAPÍTULO 1', NOMES);
-  ligarLivro(DEUSES, () => MIS.got);
-  ligarOficina();   // atividade da oficina de cerâmica (Cerâmico)
-  construirPovoAgora(scene);    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
-  await faseCarga(.5, 'Chamando o povo para a ágora…');
-  ornamentosExtras(scene);      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
-  construirCeramicoPovo(scene);  // taverna do bairro e mensageiro (Fase 8.1)
-  construirPnyx(scene);          // Pnyx I: terraço, muro de contenção, bema e banco dos prítanes (D-053)
-  const pessoasPnyx = construirPnyxPovo(scene);      // multidão, oradores, prítanes e escriba da Pnyx
-  construirTeatro(scene);        // Teatro de Dioniso: arquibancada de madeira, skené, atores, coro e plateia (D-058)
-  await faseCarga(.62, 'Montando a Pnyx e o teatro…');
-  construirAcademia(scene);      // ginásio da Academia (0 A.D. do Nikos 1.0), palestra e pista (D-062)
-  construirAcademiaSagrada(scene); // horos, água e altares (D-070)
-  construirAtletas(scene);       // lutadores e discóbolo na palestra (D-070)
-  construirCeramicoGente(scene); // oficinas do 0 A.D. fora do Dípilo, gente trabalhando e passando pelas ruas (D-051)
-  construirPecas0ad(scene);      // santuários, armazéns, sítio e curral do 0 A.D., em chão livre (D-072)
-  construirPassantes(scene);    // 43 pessoas andando pela ágora (Fase 7.2), 14 pelas vias principais e 6 pela praça (D-059)
-  construirMultidao(scene);     // rodas de conversa, leitores dos Epônimos, jurados, fregueses e vendedores no chão (D-059)
-  construirBarracasPrancha(scene); // D-099: as dez barracas da prancha
-  construirMarcos(scene);      // Pórtico Pintado (Énoe, Amazonas, Troia, escudos), Afrodite Urânia, horoi, estelas, Grande Dreno, plátanos (D-060)
-  await faseCarga(.74, 'Pintando os pórticos e as estátuas…');
-  construirVidaAcropole(scene); // lamparinas, estelas, votivas, memorial persa, canteiro do Erecteion e sacrifício no altar (D-059)
-  construirCasaArreforas(scene); // casa das arréforas, junto da muralha norte (D-117)
-  construirZeusPolieu(scene);   // recinto de Zeus Polieu, a nordeste do Partenon (D-118)
-  construirVidaTeatro(scene);   // lamparinas, oferendas no altar e vendedores do teatro (D-059)
-  construirSantuario(scene);    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
-  construirMusas(scene);   // Colina das Musas: rocha, mato e trilha (D-121)
-  construirAreopago(scene);   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-145)
-  construirAsclepio(scene);   // santuário de Asclépio em obras, a oeste do teatro
-  await faseCarga(.86, 'Preparando o santuário de Asclépio…');
-  construirNovosAssets(scene);   // objetos, soldados e animais dos modelos novos (D-085)
-  const edificiosCeramico = construirEdificiosCeramico(scene);
-  ligarAtividadesAgora(scene);  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
-  ligarPnyx();                   // cartões da Pnyx (colina, bema, prítanes)
-  ligarAcropole();               // cartões da Acrópole e a oração a Atena (D-057)
-  ligarAsclepio(scene);   // cartão e três falas do santuário de Asclépio
-  ligarVisitaPartenon();         // visita livre ao interior do Partenon, fora da missão de Atena (D-073)
-  ligarTeatro(scene);            // cartões do teatro, a peça "As Troianas" e o ator que conversa (D-058)
-  ligarCeramico();               // cartões e atividades do Cerâmico: casa, oficina, Dípilo, mensageiro, taverna, jantar (Fase 8.1)
-  ligarBolsa();                 // bolsa de óbolos e relógio de água (Fase 7.3)
-  await faseCarga(.95, 'Quase pronto…');
-  ligarCartoesAgora(scene);     // cartões dos lugares da ágora (Enter perto do prédio)
-  ligarConversasAgora(scene);   // pessoas que conversam e perguntas de moradores (antes de animarPessoas: ganham corpo animado)
-  vestirChao(scene);   // terra, cascalho, capim e pedra (?chao=antigo desliga)
-  definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]));
-  ligarVoz();
-  $('btLivro').onclick = () => { if (!P.locked) alternarLivro(); };
-  $('btCaminho').onclick = levarPerto;
-  posicionarNoPortao();
-  await pessoasPnyx;
-  prepararVistaPnyx(camera);
-  renderer.render(scene, camera);   // aquece: compila os materiais e sobe as texturas agora, com a tela de carregamento ainda visível
-  const inicio056 = new URLSearchParams(location.search).get('inicio') === '056' && await quarteirao056;
-  $('carregando').hidden = true;
-  const visita = new URLSearchParams(location.search).get('visita');
-  if (visita) await edificiosCeramico;
-  const inicioVisita = visita && inicioEdificioCeramico(visita);
-  if (inicioVisita && colisao.canStand(inicioVisita[0], inicioVisita[1])) {
-    [P.x, P.z, P.face] = inicioVisita;
-    P.y = colisao.groundY(P.x, P.z);
-    reiniciarCamera();
-    fecharTelaInicial();
-  } else if (inicio056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) {
-    [P.x, P.z, P.face] = INICIO_056;
-    P.y = colisao.groundY(P.x, P.z);
-    reiniciarCamera();
-    fecharTelaInicial();
-  } else if (INICIO_PROMACHOS) {
-    const { x, z } = LOC.promachos;
-    Object.assign(P, { x: x - 6.5, z: z + 4, face: Math.atan2(6.5, -4) });
-    P.y = colisao.groundY(P.x, P.z);
-    reiniciarCamera();
-    fecharTelaInicial();
-  } else {
-    telaInicial();
-  }
-  animarPessoas(nikos);   // troca o corpo das pessoas por esqueletos animados, aos poucos; sem o GLB, ficam procedurais
-  requestAnimationFrame(t => { last = t; quadro(t); });
+  const G = {};
+  await agendar(() => montarPerto(G));
+  marcar('perto');
+  progresso(.74, 'Vestindo Nikos…');
+  await animarNikos(G.nikos);
+  G.nikos.g.position.set(P.x, P.y, P.z);   // já no portão: a estreia mostra primeiro o que está perto
+  progresso(.78, 'Abrindo o portão…');
+  await estrearAte(RAIO_PERTO);
+  pertoOk = true; marcar('pronto');
+  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056';
+  const direto = visita || atalho056 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
+  if (!direto) { abrirPerto(); await esperar(0); }          // quem já clicou entra agora
+  if (TESTE) window.__nikos2cedo = { P, colisao, ESTREIA, carga: MARCAS };   // para medir o jogo enquanto a cidade ainda chega
+  soltarModelos();
+  const longe = agendar(() => montarLonge(G));
+  await longe;
+  await G.pessoasPnyx;
+  montadaOk = true; marcar('montada'); abrirMontada();
+  agendar(() => prepararRaios());   // câmera: procura rápida de parede
+  agendar(() => animarPessoas());   // troca o corpo das pessoas por esqueletos animados, dos mais perto para os mais longe
+  await fimDaEstreia();
+  tudoOk = true; marcar('tudo'); progresso(1); abrirTudo();
+  if (direto) await entradaDireta(visita, atalho056, G);
+  if (direto) abrirPerto();
+  if (!$('inicio').hidden && !rodando) mostrarCidade(TESTE);
+  comecarQuadros();
   if (TESTE) expor();
+}
+// com o jogo rodando, quadro() faz a estreia; no menu, é aqui
+async function fimDaEstreia() {
+  while (ESTREIA.esperando > 0) { if (!RITMO.jogando) estrear(20, Infinity, true); await esperar(rodando ? 60 : 4); }
+}
+
+async function entradaDireta(visita, atalho056, G) {
+  const edificio = visita && (await G.edificiosCeramico, inicioEdificioCeramico(visita));
+  const pronto056 = atalho056 && await G.quarteirao056;
+  let lugar = null;
+  if (edificio && colisao.canStand(edificio[0], edificio[1])) lugar = edificio;
+  else if (pronto056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) lugar = INICIO_056;
+  else if (INICIO_PROMACHOS) lugar = [LOC.promachos.x - 6.5, LOC.promachos.z + 4, Math.atan2(6.5, -4)];
+  if (!lugar) return;
+  fecharMenu();
+  [P.x, P.z, P.face] = lugar;
+  P.y = colisao.groundY(P.x, P.z);
+  reiniciarCamera();
+  fecharTelaInicial();
 }
 
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
+    carga: MARCAS, ESTREIA, RITMO, modelosEsperando,
     porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); for (let i = 0; i < 6 && ESTREIA.esperando; i++) estrear(50, Infinity, true); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {

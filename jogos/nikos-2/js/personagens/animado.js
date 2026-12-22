@@ -6,6 +6,7 @@
 import { carregarGLB } from '../motor/assets.js';
 import { camera } from '../motor/cena.js';
 import { FIGURAS } from './figura.js';
+import { P } from '../estado.js';
 
 export const ESTADO = { total: 0, animadas: 0, pronto: false, erro: null };
 const ANIM = {};
@@ -316,8 +317,8 @@ function trocarCorpo(f) {
   if (f.aoAnimar) f.aoAnimar();
 }
 
-// Carrega o GLB uma vez e troca o corpo das pessoas aos poucos (12 ms por quadro), para a tela não travar.
-export async function animarPessoas(nikos) {
+// O corpo de Nikos fica pronto antes de o jogador andar; os outros vêm depois, aos poucos (D-149).
+export async function animarNikos(nikos) {
   try {
     if (!THREE.SkeletonUtils) throw new Error('SkeletonUtils ausente');
     const g = await carregarGLB('pessoas/UAL1_leve.glb');
@@ -325,20 +326,23 @@ export async function animarPessoas(nikos) {
     ANIM.sitPelvis = alturaPelve('Sitting_Idle_Loop');
     if (!ANIM.clips.Idle_Loop) throw new Error('Animação de repouso ausente');
     if (nikos.preparar) await nikos.preparar;   // corpo modelado de Nikos (D-130)
-    const lista = [nikos, ...FIGURAS];
-    ESTADO.total = lista.length;
-    let i = 0;
-    await new Promise(res => {
-      const passo = () => {
-        const t = performance.now();
-        while (i < lista.length && performance.now() - t < 12) {
-          try { trocarCorpo(lista[i]); ESTADO.animadas++; } catch (e) { console.warn('Pessoa não animada', e); }
-          i++;
-        }
-        if (i < lista.length) setTimeout(passo, 16); else res();   // setTimeout: continua mesmo com a aba em segundo plano
-      };
-      passo();
-    });
+    ESTADO.total = 1; trocarCorpo(nikos); ESTADO.animadas = 1;
   } catch (e) { ESTADO.erro = String(e.message || e); console.warn('Pessoas animadas indisponíveis; ficam procedurais:', ESTADO.erro); }
+}
+const feitas = new WeakSet();
+const distancia = f => { f.g.updateWorldMatrix(true, false); const e = f.g.matrixWorld.elements; return Math.hypot(e[12] - P.x, e[14] - P.z); };
+// Tarefa em fatias (motor/tarefas.js): uma pessoa por vez, sempre as mais perto de Nikos primeiro.
+export function* animarPessoas() {
+  while (!ESTADO.erro) {
+    const lista = FIGURAS.filter(f => !feitas.has(f));
+    if (!lista.length) break;
+    ESTADO.total = FIGURAS.length + 1;
+    const ordem = lista.map(f => [distancia(f), f]).sort((a, b) => a[0] - b[0]).slice(0, 40);
+    for (const [, f] of ordem) {
+      feitas.add(f);
+      try { trocarCorpo(f); ESTADO.animadas++; } catch (e) { console.warn('Pessoa não animada', e); }
+      yield;
+    }
+  }
   ESTADO.pronto = true;
 }

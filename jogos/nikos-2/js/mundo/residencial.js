@@ -11,7 +11,7 @@ import { reconstruirBlocosPiloto } from './cidade.js';
 import { Batch } from './geometria.js';
 import { RESIDENCIAL, BLOCOS_PILOTO, MOV, RESID_V2 } from '../config.js';
 import { P } from '../estado.js';
-import { texturizarCasa } from './casas-textura.js';
+import { texturizarCasa, copiaCorCheia } from './casas-textura.js';
 
 const BASE = 'modelos/residencial/', DADOS = 'data/residencial/';
 // Interiores 06/12/2026: casas revisadas (casas-v2/: portas abertas de 1,25 u ou mais, cômodos, escadas e sobrados percorríveis,
@@ -119,7 +119,7 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
       if (quarto && cs.cota - Hg(cs.x, cs.z) > .1) { addPiso(cs.x - w / 2, cs.x + w / 2, cs.z - d / 2, cs.z + d / 2, cs.cota); info.pisos++; }
       // Interiores 06/12: com Nikos no andar de cima, as paredes do sobrado são cortadas na altura do peito (materiais próprios desta casa)
       let corteSup = null;
-      if (sup) { corteSup = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6); for (const o of [sup, paredes]) if (o) o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.clippingPlanes = [corteSup]; m.material.clipShadows = true; } }); }   // paredes também: os oitões do sobrado ficam na alvenaria
+      if (sup) { corteSup = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6); for (const o of [sup, paredes]) if (o) o.traverse(m => { if (m.isMesh) { m.material = copiaCorCheia(m.material); m.material.clippingPlanes = [corteSup]; m.material.clipShadows = true; } }); }   // paredes também: os oitões do sobrado ficam na alvenaria
       const casa = { id: cs.glb, piloto: id, x: cs.x, z: cs.z, rot: cs.rot, w: cs.w, d: cs.d, cota: cs.cota, interior: cs.interior, grupo: g, paredes, telhado, vida, sup, escadas, corte, corteSup, altos: niv.altos, dentro: false };
       info.casas.push(casa); E.casas.push(casa);
     });

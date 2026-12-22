@@ -1,8 +1,40 @@
 // Carregamento de modelos GLB da versão estável (D-004: ../nikos/modelos/, somente leitura).
 import { ASSETS } from '../config.js';
+import { P } from '../estado.js';
+import { vez } from './tarefas.js';
 
 const LOADER = THREE.GLTFLoader ? new THREE.GLTFLoader() : null;
 const CACHE = {};
+
+// Fila de modelos (D-149): Nikos e a casa passam na frente; o resto espera a casa ficar pronta e vem poucos de cada vez.
+// Os maiores (interiores e esculturas) vêm quando Nikos se aproxima ou, por último, quando a fila esvazia.
+const NA_FRENTE = /UAL1_leve|pessoas\/nikos\/|0ad\/casas\.glb|flora-trees-olive|varvakeion|pithos_jar|comida\//;
+const GRANDES = [   // [arquivo, x, z, distância]
+  [/estoa-pintada\.glb/, -12, -65, 95], [/estoa-real\.glb/, -73, -65, 75], [/hefesteion-cela\.glb/, -92, -38, 60],
+  [/partenon-(relevos|frontoes|esculturas)/, 75, 88, 110], [/acropole\/(cavalo-troia|bronzes)\.glb/, 50, 75, 90]
+];
+const espera = [];
+let abertos = 0, liberada = false, calmaria = 0;
+function pedir(caminho, buscar) {
+  if (NA_FRENTE.test(caminho)) return buscar();
+  return new Promise((ok, falha) => {
+    const g = GRANDES.find(q => q[0].test(caminho));
+    espera.push({ g, ir: () => { abertos++; buscar().then(ok, falha).finally(() => { abertos--; proximos(); }); } });
+    proximos();
+  });
+}
+const deLonge = e => e.g && Math.hypot(e.g[1] - P.x, e.g[2] - P.z) > e.g[3];
+function proximos() {
+  if (!liberada) return;
+  while (abertos < 5) {
+    let i = espera.findIndex(e => !deLonge(e));
+    if (i < 0) { if (!espera.length || abertos || performance.now() < calmaria) return; i = 0; }   // só sobraram os grandes: um de cada vez
+    if (!espera[i].g) calmaria = performance.now() + 4000;
+    espera.splice(i, 1)[0].ir();
+  }
+}
+export function soltarModelos() { if (liberada) return; liberada = true; proximos(); setInterval(proximos, 500); }
+export const modelosEsperando = () => espera.length + abertos;
 let paginaOriginal;
 
 // Os modelos embutidos são lidos como dados, sem executar o HTML da versão estável.
@@ -42,10 +74,10 @@ function suavizarMetal(gltf) {
 // Promise do GLB, com cache. Falha não fica guardada: uma nova tentativa volta a pedir o arquivo.
 export function carregarGLB(path) {
   if (!CACHE[path]) {
-    CACHE[path] = new Promise((res, rej) => {
+    CACHE[path] = pedir(path, () => new Promise((res, rej) => {
       if (!LOADER) return rej(new Error('GLTFLoader ausente'));
-      LOADER.load(ASSETS + 'modelos/' + path, g => res(suavizarMetal(g)), undefined, rej);
-    }).catch(e => { delete CACHE[path]; throw e; });
+      LOADER.load(ASSETS + 'modelos/' + path, g => vez().then(() => res(suavizarMetal(g))), undefined, rej);
+    })).catch(e => { delete CACHE[path]; throw e; });
   }
   return CACHE[path];
 }
@@ -54,10 +86,10 @@ export function carregarGLB(path) {
 export function carregarGLBLocal(url) {
   const chave = 'local:' + url;
   if (!CACHE[chave]) {
-    CACHE[chave] = new Promise((res, rej) => {
+    CACHE[chave] = pedir(url, () => new Promise((res, rej) => {
       if (!LOADER) return rej(new Error('GLTFLoader ausente'));
-      LOADER.load(url, g => res(suavizarMetal(g)), undefined, rej);
-    }).catch(e => { delete CACHE[chave]; throw e; });
+      LOADER.load(url, g => vez().then(() => res(suavizarMetal(g))), undefined, rej);
+    })).catch(e => { delete CACHE[chave]; throw e; });
   }
   return CACHE[chave];
 }

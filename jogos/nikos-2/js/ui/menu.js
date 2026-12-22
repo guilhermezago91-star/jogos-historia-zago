@@ -1,6 +1,7 @@
-// Abertura curta e menu principal (D-132). Reaproveita a cidade e a câmera fixa (fixar/soltarFixo);
+// Menu principal e abertura (D-132, D-149). Reaproveita a cidade e a câmera fixa (fixar/soltarFixo);
 // não modela nada novo. Contrato com o resto do jogo: #inicio visível = jogo parado (main.js, onde.js, testes).
-// A abertura tem versão parada (Configurações ou "menos movimento" no computador) e é pulada no modo #teste.
+// O menu aparece na hora, sobre uma foto da própria cidade (#menuFundo). Quando a cidade fica pronta, a foto some e as duas cenas da
+// abertura passam atrás do menu. Têm versão parada (Configurações ou "menos movimento" no computador) e são puladas no modo #teste.
 import { $ } from '../util.js';
 import { P } from '../estado.js';
 import { KEY_CONFIG, lerConfig } from '../config.js';
@@ -21,8 +22,6 @@ const PLANOS = {
   cidade: { de: [V(-118, 24, -82), V(46, 30, 72)], ate: [V(-104, 21, -70), V(52, 30, 74)] },
   // a Acrópole por cima dos telhados, ao sul da Ágora
   acropole: { de: [V(-34, 19, -60), V(66, 24, 60)], ate: [V(-26, 17, -52), V(62, 24, 62)] },
-  // tela em pé: a mesma câmera, olhando para o meio da Acrópole
-  acropoleEmPe: { de: [V(-34, 19, -60), V(48, 20, 72)], ate: [V(-26, 17, -52), V(44, 18, 72)] },
 };
 // onde a câmera fica parada atrás do menu, conforme o formato da tela
 function planoMenu() {
@@ -36,7 +35,7 @@ const CENAS = [
   { plano: 'acropole', seg: 6, legenda: 'Mais um dia começa na cidade.' },
 ];
 
-let acoes = null, estado = 'fechado', emJogo = false, rotulosAntes = null, raf = 0, timer = 0, voltarFoco = null;
+let acoes = null, estado = 'fechado', emJogo = false, rotulosAntes = null, raf = 0, passeando = false, voltarFoco = null;
 
 const salvarConfig = c => { try { localStorage.setItem(KEY_CONFIG, JSON.stringify(c)); } catch (e) { } };
 const menosMovimento = () => lerConfig().abertura === 'parada' || matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -54,7 +53,7 @@ function prepararCena() {
 }
 function liberarCena() {
   document.body.classList.remove('em-menu');
-  cancelAnimationFrame(raf); clearTimeout(timer);
+  pararPasseio();
   prenderHora(null);
   soltarFixo();
   if (rotulosAntes) alternarRotulos();
@@ -62,27 +61,22 @@ function liberarCena() {
 }
 const pararCamera = () => { const [pos, alvo] = planoMenu(); fixar(pos, alvo, true); };
 
-/* ---------- abertura ---------- */
-function abertura() {
-  estado = 'abertura';
-  $('abertura').hidden = false; $('menuPrincipal').hidden = true; $('menuSub').hidden = true;
-  $('btPular').focus();
-  if (menosMovimento()) {   // versão parada: uma imagem só, sem a câmera andar
-    pararCamera();
-    $('abLegenda').textContent = CENAS[1].legenda;
-    timer = setTimeout(mostrarMenu, 5000);
-    return;
-  }
-  // o tempo anda por quadro, no máximo 1/4 s: um engasgo longo (carregando as pessoas) não pula a cena, e computador lento ainda termina
+/* ---------- abertura: as duas cenas passam atrás do menu ---------- */
+// chamado por main.js quando a cidade inteira está pronta e ninguém entrou no jogo ainda
+export function mostrarCidade(parada) {
+  if (estado === 'fechado') return;
+  $('menuFundo').classList.add('some');
+  if (parada || menosMovimento() || innerHeight > innerWidth) { pararCamera(); return; }   // em pé, o menu cobre a cidade das cenas
+  // o tempo anda por quadro, no máximo 1/4 s: um engasgo longo não pula a cena, e computador lento ainda termina
   const total = CENAS.reduce((s, c) => s + c.seg, 0);
   let decorrido = 0, antes = performance.now();
+  passeando = true;
   const passo = agora => {
-    if (estado !== 'abertura') return;
     decorrido += Math.min(.25, Math.max(0, (agora - antes) / 1000)); antes = agora;
     let t = decorrido;
-    if (t >= total) { mostrarMenu(); return; }
+    if (t >= total) { pararPasseio(); pararCamera(); return; }
     let i = 0; while (t > CENAS[i].seg) { t -= CENAS[i].seg; i++; }
-    const C = CENAS[i], k = t / C.seg, ease = k * k * (3 - 2 * k), p = PLANOS[innerHeight > innerWidth && PLANOS[C.plano + 'EmPe'] ? C.plano + 'EmPe' : C.plano];
+    const C = CENAS[i], k = t / C.seg, ease = k * k * (3 - 2 * k), p = PLANOS[C.plano];
     fixar(p.de[0].clone().lerp(p.ate[0], ease), p.de[1].clone().lerp(p.ate[1], ease), true);
     // escurece um instante na troca de cena
     const borda = Math.min(t, C.seg - t);
@@ -92,25 +86,24 @@ function abertura() {
   };
   raf = requestAnimationFrame(passo);
 }
+function pararPasseio() { passeando = false; cancelAnimationFrame(raf); $('abFade').style.opacity = 0; $('abLegenda').textContent = ''; }
 
 /* ---------- menu principal ---------- */
 function botoesMenu() { return [...$('menuPrincipal').querySelectorAll('button')].filter(b => !b.hidden); }
 
 function mostrarMenu() {
-  cancelAnimationFrame(raf); clearTimeout(timer);
   estado = 'menu';
-  $('abFade').style.opacity = 0;
-  $('abertura').hidden = true; $('menuSub').hidden = true; $('menuPrincipal').hidden = false;
-  pararCamera();
+  $('menuSub').hidden = true; $('menuPrincipal').hidden = false;
+  if (!passeando) pararCamera();
   $('btContinuar').hidden = !acoes.temSalvo();
   const foco = voltarFoco && !voltarFoco.hidden ? voltarFoco : ($('btContinuar').hidden ? $('btComecar') : $('btContinuar'));
   voltarFoco = null;
   foco.focus();
 }
 
-function fecharMenu() {
+export function fecharMenu() {
   estado = 'fechado';
-  $('menuPrincipal').hidden = true; $('menuSub').hidden = true; $('abertura').hidden = true;
+  $('menuPrincipal').hidden = true; $('menuSub').hidden = true; $('menuFundo').classList.add('some');
   $('inicio').hidden = true;
   liberarCena();
   P.locked = false;
@@ -181,12 +174,10 @@ function teclado(e) {
   if (e.key === 'Escape') {
     e.preventDefault(); e.stopImmediatePropagation();
     if (e.repeat) return;
-    if (estado === 'abertura') mostrarMenu();
-    else if (estado === 'sub') mostrarMenu();
+    if (estado === 'sub') mostrarMenu();
     else if (estado === 'menu' && emJogo) fecharMenu();   // de volta ao jogo, do jeito que estava
     return;
   }
-  if (estado === 'abertura' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) mostrarMenu(); return; }
   if (estado === 'menu' && /^Arrow(Up|Down)$/.test(e.key)) {
     const lista = botoesMenu(), i = lista.indexOf(document.activeElement);
     const n = e.key === 'ArrowDown' ? (i + 1) % lista.length : (i - 1 + lista.length) % lista.length;
@@ -200,28 +191,34 @@ function teclado(e) {
 }
 
 /* ---------- entrada ---------- */
-// acoes: { iniciar, continuar, explorar, temSalvo } (main.js)
+// acoes: { iniciar, continuar, explorar, temSalvo, preparar } (main.js). preparar(qual) devolve null se já dá para entrar, ou uma
+// Promise que termina quando o lugar onde Nikos vai aparecer estiver pronto (a tela de carregamento fica por cima enquanto isso).
 export function ligarMenu(a) {
   acoes = a;
-  const sair = f => () => { fecharMenu(); f(); };
-  $('btComecar').onclick = sair(acoes.iniciar);
-  $('btContinuar').onclick = sair(acoes.continuar);
-  $('btExplorar').onclick = sair(acoes.explorar);
+  const entrar = f => { fecharMenu(); f(); };
+  const sair = qual => () => {
+    if (estado !== 'menu') return;
+    const espera = acoes.preparar(qual);
+    if (!espera) { entrar(acoes[qual]); return; }
+    estado = 'entrando';
+    espera.then(() => entrar(acoes[qual]));
+  };
+  $('btComecar').onclick = sair('iniciar');
+  $('btContinuar').onclick = sair('continuar');
+  $('btExplorar').onclick = sair('explorar');
   for (const id in EM_BREVE) $(id).onclick = e => subtela('Em breve', EM_BREVE[id][0], '<p>' + EM_BREVE[id][1] + '</p>', e.currentTarget);
   $('btConfig').onclick = e => configuracoes(e.currentTarget);
   $('btCreditos').onclick = e => creditos(e.currentTarget);
   $('btVoltarMenu').onclick = mostrarMenu;
-  $('btPular').onclick = mostrarMenu;
   $('subCorpo').addEventListener('click', e => { const b = e.target.closest('button[data-cfg]'); if (b) mudarConfig(b); });
   window.addEventListener('keydown', teclado, true);
-  window.addEventListener('resize', () => { if (estado === 'menu' || estado === 'sub') pararCamera(); });   // celular virou: ângulo da nova posição   // na captura: decide antes dos atalhos do jogo
+  window.addEventListener('resize', () => { if (!passeando && (estado === 'menu' || estado === 'sub')) pararCamera(); });   // celular virou: ângulo da nova posição   // na captura: decide antes dos atalhos do jogo
   if (lerConfig().camera === '1' && !CAM.first) alternarPrimeiraPessoa();
 }
 
-// pularAbertura: modo #teste e retorno ao menu durante o jogo
-export function abrirMenu(pularAbertura = true) {
+export function abrirMenu() {
   prepararCena();
   $('inicio').hidden = false;
-  if (pularAbertura) mostrarMenu(); else abertura();
+  mostrarMenu();
 }
 export const menuAberto = () => estado !== 'fechado';

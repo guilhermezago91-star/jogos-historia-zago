@@ -36,13 +36,13 @@ const MONTADAS_FORA = new Set(['house',
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
-export function construirCidade(scene) {
-  buildTerrain(scene);
-  buildRiverAndBridges(scene);
-  buildRoads(scene);
-  buildStructures(scene);
-  buildWallAndGates(scene);
-  buildBlocks(scene);
+export function* construirCidade(scene) {   // yield: a tela respira entre uma parte e outra (D-149)
+  buildTerrain(scene); yield;
+  buildRiverAndBridges(scene); yield;
+  buildRoads(scene); yield;
+  buildStructures(scene); yield;
+  buildWallAndGates(scene); yield;
+  buildBlocks(scene); yield;
   if (Q022_NOVO) BLOCO_022 = buildBlocks(scene, separado022);
   if (Q056_EXPERIMENTAL) BLOCO_056 = buildBlocks(scene, separado056);
   construirFloraCorredor(scene, { distToRoads, nearFootprint, arvores: buildRural(scene) });   // D-064

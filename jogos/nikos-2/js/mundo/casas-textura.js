@@ -90,6 +90,12 @@ function projetar(geo, escala) {
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return g;
 }
 const geos = new Map(), mats = new Map();   // casas repetidas dividem geometria e material
+const CHEIOS = new WeakMap();
+// Cópia com a cor cheia da casa, sem o tom leve das fotos: é o visual aprovado dos pilotos 019, 065 e 067. Antes isso dependia
+// de a casa ficar pronta antes das fotos; agora vale sempre (D-149).
+export function copiaCorCheia(m) {
+  const c = m.clone(), a = CHEIOS.get(m); if (a) { c.color.copy(a.cor); c.map = a.mapa; } return c;
+}
 export function texturizarCasa(raiz) {
   if (!LIGADO) return raiz;
   if (!T) desenhar();
@@ -102,7 +108,7 @@ export function texturizarCasa(raiz) {
     const chave = o.geometry.uuid + '|' + escala;
     if (!geos.has(chave)) geos.set(chave, projetar(o.geometry, escala));
     o.geometry = geos.get(chave);
-    if (!mats.has(base.uuid)) { const m = base.clone(); m.map = mapa; m.userData.tipo = tipo; if (pronto) tingir(m, base); else m.color.multiplyScalar(ehTelha ? 1.3 : 1.1); mats.set(base.uuid, [m, base]); }
+    if (!mats.has(base.uuid)) { const m = base.clone(); m.map = mapa; m.userData.tipo = tipo; m.color.multiplyScalar(ehTelha ? 1.3 : 1.1); CHEIOS.set(m, { cor: m.color.clone(), mapa: tipo === 'blocos' ? pedra : mapa }); if (pronto) tingir(m, base); mats.set(base.uuid, [m, base]); }
     o.material = mats.get(base.uuid)[0];
   });
   return raiz;

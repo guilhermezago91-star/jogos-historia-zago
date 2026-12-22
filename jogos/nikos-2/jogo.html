@@ -7,12 +7,16 @@
 <title>Atenas, 415 a.C. — Nikos 2.0 (protótipo modular)</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2324468f' d='M2 12 16 3l14 9z'/%3E%3Cpath fill='%23c9a24a' d='M4 13h24v3H4zM5 17h4v9H5zm9 0h4v9h-4zm9 0h4v9h-4zM3 27h26v3H3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&family=Marcellus&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700;800&family=Marcellus&display=swap" media="print" onload="this.media='all'"><!-- D-149: a letra não segura o menu -->
 <link rel="stylesheet" href="css/jogo.css">
+<!-- D-149: Nikos (corpo e movimentos) começa a chegar junto com o menu -->
+<link rel="preload" as="fetch" crossorigin href="../nikos/modelos/pessoas/UAL1_leve.glb">
+<link rel="preload" as="fetch" crossorigin href="modelos/jogo/pessoas/nikos/corpo.glb">
+<link rel="preload" as="fetch" crossorigin href="modelos/jogo/pessoas/nikos/cabeca.glb">
 </head>
-<body>
+<body class="em-menu">
 <canvas id="c" tabindex="-1"></canvas>
-<div id="carregando" role="status"><div class="car-tit">O dia de <span>Nikos</span></div><div class="car-barra" aria-hidden="true"><i id="carBarra"></i></div><div class="car-txt" id="carTxt">Carregando Atenas…</div>
+<div id="carregando" role="status" hidden><div class="car-tit">O dia de <span>Nikos</span></div><div class="car-barra" aria-hidden="true"><i id="carBarra"></i></div><div class="car-txt" id="carTxt">Carregando Atenas…</div>
   <div class="car-frase" id="carFrase" aria-live="polite" title="Toque para a próxima"></div><div class="car-dica">Toque na frase para ver outra</div></div>
 <script>/* D-134: frases de curiosidade na tela de carregamento (como no Piratininga). Cada frase fica o tempo de ler; tocar nela passa para a próxima. Roda antes dos módulos. */
 (function () {
@@ -30,7 +34,8 @@
     tm = setTimeout(proxima, tempoLer(t) + 300);
   }
   el.addEventListener('click', function () { proxima(false); });
-  proxima(true);
+  // a tela só aparece se o jogador entrar antes de a cidade ficar pronta (D-149)
+  new MutationObserver(function () { if (!caixa.hidden) proxima(true); }).observe(caixa, { attributes: true, attributeFilter: ['hidden'] });
 })();</script>
 
 <div id="missao" class="panel" hidden>
@@ -66,16 +71,10 @@
 
 <!-- abertura e menu principal (D-132, js/ui/menu.js). #inicio visível = jogo parado -->
 <div id="inicio">
-  <div id="abertura" hidden>
-    <div class="ab-texto">
-      <div class="eyebrow">Atenas · 415 a.C.</div>
-      <h1>O dia de <span>Nikos</span></h1>
-      <p id="abLegenda" aria-live="polite"></p>
-    </div>
-    <button id="btPular" class="ghost">Pular ▸ <kbd>Enter</kbd></button>
-  </div>
+  <div id="menuFundo" aria-hidden="true"></div>
   <div id="abFade" aria-hidden="true"></div>
-  <nav id="menuPrincipal" aria-label="Menu principal" hidden>
+  <p id="abLegenda" aria-live="polite"></p>
+  <nav id="menuPrincipal" aria-label="Menu principal">
     <div class="eyebrow">Atenas · 415 a.C.</div>
     <h1>O dia de <span>Nikos</span></h1>
     <div class="menu-lista">
@@ -88,6 +87,7 @@
       <button id="btCreditos"><span class="ic">✦</span> Créditos</button>
     </div>
     <p class="menu-dica"><kbd>↑</kbd> <kbd>↓</kbd> escolhem · <kbd>Enter</kbd> confirma · <kbd>Esc</kbd> volta</p>
+    <p class="menu-carga" id="menuCarga" role="status">Preparando Atenas…</p>
     <p class="menu-versao">Versão em construção do Nikos 2.0. A versão completa continua no endereço de sempre.</p>
   </nav>
   <div id="menuSub" class="panel" hidden role="dialog" aria-modal="true" aria-labelledby="subTit">
@@ -99,6 +99,20 @@
   </div>
 </div>
 
+<script>/* D-149: o menu já está na tela, mas o jogo ainda está chegando. Guarda o primeiro clique e menu.js o cumpre assim que puder. */
+(function () {
+  var nav = document.getElementById('menuPrincipal'), b = document.getElementById('btContinuar');
+  try { b.hidden = !localStorage.getItem('atenas-nikos2-modular-missao-v1'); } catch (e) { }
+  (b.hidden ? document.getElementById('btComecar') : b).focus();
+  window.__menuCedo = null;
+  window.__menuCedoFim = function () { nav.removeEventListener('click', guardar, true); return window.__menuCedo; };
+  function guardar(e) {
+    var q = e.target.closest('button'); if (!q) return;
+    e.preventDefault(); e.stopPropagation(); window.__menuCedo = q.id;
+    if (/btComecar|btContinuar|btExplorar/.test(q.id)) document.getElementById('carregando').hidden = false;
+  }
+  nav.addEventListener('click', guardar, true);
+})();</script>
 <script>if(/teste/.test(location.hash))performance.setResourceTimingBufferSize(3000);/* só nos testes: o navegador guarda 250 arquivos e o jogo carrega mais */</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>if(!window.THREE){document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>');}</script>

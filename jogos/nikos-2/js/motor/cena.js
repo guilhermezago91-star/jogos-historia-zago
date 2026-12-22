@@ -1,8 +1,17 @@
 // Renderizador, cena, câmera do Three.js e iluminação básica.
 import { BAIXO } from '../config.js';
 
+import { iniciarEstreia } from './estreia.js';
+
 export let renderer, scene, camera;
 export const luzes = { hemi: null, sol: null };
+
+// Luz de lamparina apagada ou longe não entra na conta de cada ponto da tela (D-149): a imagem é a mesma e custa menos.
+THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begin.replace('RE_Direct( directLight,', 'if ( directLight.visible ) RE_Direct( directLight,');
+
+// O número de luzes da cena não pode mudar durante o jogo: a cada mudança o Three.js refaz TODOS os materiais e a tela para por segundos
+// (D-149). Por isso as luzes de lamparina e de forno moram direto na cena, sempre ligadas; quem some com o lugar apaga só a intensidade.
+export function luzFixa(luz) { scene.attach(luz); return luz; }
 
 export function criarCena(canvas) {
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !BAIXO });
@@ -14,6 +23,7 @@ export function criarCena(canvas) {
   camera = new THREE.PerspectiveCamera(60, 1, 0.2, 3000);
   luzes.hemi = new THREE.HemisphereLight(0xffffff, 0x8d8267, 0.82); scene.add(luzes.hemi);
   luzes.sol = new THREE.DirectionalLight(0xfff0d2, 0.65); luzes.sol.position.set(-220, 320, 140); scene.add(luzes.sol);
+  iniciarEstreia(renderer, scene, camera);
   redimensionar();
   window.addEventListener('resize', redimensionar);
 }

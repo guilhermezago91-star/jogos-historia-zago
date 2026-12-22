@@ -69,12 +69,10 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #inicio h1{font:clamp(38px,5vw,62px)/1.05 var(--f-display);margin:4px 0 10px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 #inicio h1 span{color:var(--clay-lt)}
 .em-menu #mini,.em-menu #ajuda,.em-menu #bolsa,.em-menu #relogio,.em-menu #onde,.em-menu #missao,.em-menu #btHora,.em-menu #btLivro,.em-menu #btVoz,.em-menu #acao,.em-menu #mapaGrande{display:none!important}
-#abertura{position:absolute;inset:0;pointer-events:none}
-#abertura .ab-texto{position:absolute;left:0;right:0;bottom:0;height:48vh;padding:0 6vw 9vh;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(20,14,10,.8),rgba(20,14,10,0))}
-#abertura h1{font-size:clamp(42px,7vw,86px)}
-#abLegenda{font-size:clamp(18px,2.2vw,25px);margin:0;max-width:34em;text-shadow:0 1px 4px #000;min-height:1.4em}
-#btPular{position:absolute;right:20px;bottom:20px;pointer-events:auto;background:rgba(27,19,14,.85);font-size:18px}
-#btPular kbd{margin-left:4px}
+/* foto da própria cidade (mesma câmera do menu), até a cidade de verdade ficar pronta (D-149) */
+#menuFundo{position:absolute;inset:0;background:#8f8378 url(../imagens/menu-fundo.jpg) center/cover;transition:opacity .8s;pointer-events:none}
+#menuFundo.some{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+#abLegenda{position:absolute;right:28px;bottom:22px;margin:0;font-size:clamp(17px,2vw,23px);text-shadow:0 1px 4px #000;pointer-events:none}
 #abFade{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
 #menuPrincipal h1{font-size:clamp(36px,4.2vw,56px)}
 #menuPrincipal{position:absolute;left:0;top:0;bottom:0;width:min(470px,100%);padding:4vh 34px;display:flex;flex-direction:column;justify-content:center;overflow:auto;
@@ -86,6 +84,7 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 .menu-lista .ic{width:1.3em;text-align:center;font-family:"Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
 .menu-lista small{margin-left:auto;font-weight:400;font-size:15px;opacity:.8}
 .menu-dica{margin:14px 0 0;font-size:14px;opacity:.85}
+.menu-carga{margin:12px 0 0;font-size:15px;color:var(--clay-lt);min-height:1.3em}
 .menu-versao{margin:6px 0 0;font-size:13px;opacity:.65;max-width:30em}
 #menuSub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;padding:0 22px 18px;box-shadow:0 0 0 100vmax rgba(20,14,10,.55),0 6px 24px rgba(0,0,0,.45)}
 #subTit{font:34px var(--f-display);color:var(--clay-lt);margin:4px 0 8px}
@@ -114,17 +113,15 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
   #menuPrincipal{top:auto;width:100%;padding:60px 18px 18px;justify-content:flex-end;background:linear-gradient(to top,rgba(20,14,10,.94) 80%,rgba(20,14,10,0))}
   .menu-lista{gap:6px}.menu-lista button{font-size:18px;min-height:44px;padding:7px 12px}
   .menu-dica{display:none}
-  #abertura .ab-texto{padding-bottom:15vh}
-  #btPular{left:50%;right:auto;transform:translateX(-50%)}
-  #btPular kbd{display:none}
-}
+  #menuFundo{background-image:url(../imagens/menu-fundo-em-pe.jpg)}
+  #abLegenda{display:none}
+    }
 @media (max-height:500px){
   #menuPrincipal{width:min(540px,100%);padding:10px 22px;justify-content:center}
   #inicio #menuPrincipal h1{font-size:32px;margin:0 0 6px}
   .menu-lista{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .menu-lista button{font-size:17px;min-height:42px;padding:5px 10px;white-space:nowrap}
   .menu-lista small,.menu-dica,.menu-versao{display:none}
-  #abertura .ab-texto{height:60vh;padding-bottom:6vh}
   #subTit{font-size:26px}
 }
 

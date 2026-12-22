@@ -10,6 +10,7 @@ import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
+import { luzFixa } from '../motor/cena.js';
 import { RESID_V2, MURALHA_NOVA } from '../config.js';
 import * as MURALHA from './muralha.js';
 
@@ -40,6 +41,7 @@ export function atualizarCeramico() {
   // custo da oficina por distância (D-036): longe, some inteira; a meia distância, somem os detalhes pequenos
   const d = Math.hypot(P.x - CERAMICO.x, P.z - CERAMICO.z), g = CERAMICO.g;
   if (g && g.visible !== (d < OFICINA_LONGE)) g.visible = d < OFICINA_LONGE;
+  if (g && !g.visible) CERAMICO.luzForno.intensity = 0;   // a luz fica na cena e só apaga (D-149, luzFixa)
   const det = d < OFICINA_DETALHE;
   for (const o of CERAMICO.detalhes) if (o.visible !== det) o.visible = det;
   // corpos animados vêm com frustumCulled = false (seriam desenhados mesmo fora da tela): na oficina, com uma esfera folgada, podem ser cortados
@@ -87,7 +89,7 @@ export function construirCeramico(scene) {
   const luzForno = new THREE.PointLight(0xff8030, 1.2, 6);
   luzForno.position.copy(fogo.position).z += .28;
   g.add(luzForno);
-  Object.assign(CERAMICO, { roda, argila, fogo }); CERAMICO.detalhes.push(roda, detalheArgila);
+  Object.assign(CERAMICO, { roda, argila, fogo, luzForno: luzFixa(luzForno) }); CERAMICO.detalhes.push(roda, detalheArgila);
 
   // vasos do conjunto cerâmico do original (mesmo GLB do mercado e da casa), nas prateleiras e no chão
   const vasos = new THREE.Group(); g.add(vasos); CERAMICO.vasos = vasos; CERAMICO.detalhes.push(vasos);   // parados: depois de carregados, viram poucas malhas (fundirMalhas)

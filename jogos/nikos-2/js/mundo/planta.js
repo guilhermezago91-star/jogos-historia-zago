@@ -1,6 +1,6 @@
 // Planta C: carregamento do JSON e relevo (altura do terreno, rio, inclinação).
 // Coordenadas: x leste, z sul, y altura. Lógica idêntica ao map-lab.html.
-import { smooth, segNearest, pointInPoly } from '../util.js';
+import { smooth, segNearest, pointInPoly, linhaDist } from '../util.js';
 import { musasAlt } from './musas-relevo.js';
 import { areopagoAlt, montarAreopago } from './areopago-relevo.js';
 
@@ -10,7 +10,7 @@ export const FP = {};         // footprints por id (dz: centro do lote deslocado
 export let RIVER = null;      // pontos do Erídano
 export let LIC = null;        // Licabeto (não explorável)
 let RAMP = null;              // rampa oeste da Acrópole [{x,z,y}]
-const RAMP_HW = 5, RAMP_FALL = 6;
+const RAMP_HW = 5, RAMP_FALL = 6, RAMP_CX = [0, 0, 0, 0];   // RAMP_CX: caixa em que a rampa mexe no relevo (D-149)
 
 export async function carregarPlanta(url) {
   const r = await fetch(url);
@@ -19,6 +19,8 @@ export async function carregarPlanta(url) {
   D.locations.forEach(l => { LOC[l.id] = l; });
   D.footprints.forEach(f => { FP[f.id] = f; });
   RAMP = D.acropolis_access.western_ramp_control_points.map(p => ({ x: p[0], z: p[1], y: p[2] }));
+  const rx = RAMP.map(p => p.x), rz = RAMP.map(p => p.z), folga = RAMP_HW + RAMP_FALL + .01;
+  RAMP_CX.splice(0, 4, Math.min(...rx) - folga, Math.max(...rx) + folga, Math.min(...rz) - folga, Math.max(...rz) + folga);
   RIVER = D.rivers[0].points;
   LIC = D.terrain_hills.find(h => h.id === 'licabeto');
   montarFosso();
@@ -77,6 +79,7 @@ export const fossoProf = (x, z) => { const m = distFosso(x, z), O = FOSSO.cfg; r
 
 function hillH(h, x, z) {
   const dx = (x - h.x) / h.rx, dz = (z - h.z) / h.rz;
+  if (dx >= 1 || dx <= -1 || dz >= 1 || dz <= -1) return 0;   // fora da caixa do morro (D-149)
   let t;
   if (h.id === 'acropole') { // superelipse: platô largo e escarpa
     t = Math.pow(Math.pow(Math.abs(dx), 3) + Math.pow(Math.abs(dz), 3), 1 / 3);
@@ -135,20 +138,13 @@ export function Hg(x, z) {
   const H = D.terrain_hills;
   for (let i = 0; i < H.length; i++) { const v = hillH(H[i], x, z); if (v > h) h = v; }
   h = musasAlt(x, z, h);   // Colina das Musas (D-121)
-  const r = rampNearest(x, z);
-  if (r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
+  const r = x > RAMP_CX[0] && x < RAMP_CX[1] && z > RAMP_CX[2] && z < RAMP_CX[3] ? rampNearest(x, z) : null;
+  if (r && r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
   h = areopagoAlt(x, z, h);   // Areópago (D-129): depois da rampa, porque a trilha chega pela sela com a Acrópole
   if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }
   return h;
 }
-export function riverDist(x, z) {
-  let m = 1e9;
-  for (let i = 0; i < RIVER.length - 1; i++) {
-    const s = segNearest(x, z, RIVER[i][0], RIVER[i][1], RIVER[i + 1][0], RIVER[i + 1][1]);
-    if (s.d < m) m = s.d;
-  }
-  return m;
-}
+export const riverDist = (x, z) => linhaDist(x, z, RIVER);
 // altura visual (com o canal do rio)
 export function Hv(x, z) {
   let h = Hg(x, z);

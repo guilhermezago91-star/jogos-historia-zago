@@ -7,7 +7,7 @@ import { footprintBase } from './cidade.js';
 import { addCirc, addOBB, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { carregarGLB, carregarGLBLocal, fundirMalhas } from '../motor/assets.js';
-import { luzes, camera } from '../motor/cena.js';
+import { luzes, camera, luzFixa } from '../motor/cena.js';
 import { criarFigura } from '../personagens/figura.js';
 import { P } from '../estado.js';
 import { texturas, Faixas } from './acropole-ornatos.js';
@@ -367,6 +367,7 @@ function construirInterior(scene) {
   }
   const L1 = new THREE.PointLight(PARTENON_NOVO ? 0xffd2a0 : 0xffa860, 0, 30, 1.3); L1.position.set(PARTENON_NOVO ? -.5 : -2, FL + 2.6, 0); g.add(L1);
   const L2 = new THREE.PointLight(PARTENON_NOVO ? 0xffe6c8 : 0xffc890, 0, 22, 1.8); L2.position.set(PARTENON_NOVO ? 6 : 3, FL + 4, 0); g.add(L2);
+  luzFixa(L1); luzFixa(L2);   // D-149
   // o guarda do templo
   const guarda = criarFigura({ tunic: 0x7a2f2f, himation: 0xcfc0a0, beard: true, hair: 0x6a6a64 });
   if (PARTENON_NOVO) { guarda.g.position.set(GUARDA.x - CX, FL, GUARDA.z); guarda.g.rotation.y = Math.PI / 5; }

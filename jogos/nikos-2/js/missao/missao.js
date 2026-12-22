@@ -34,6 +34,8 @@ export function recolher(id) { if (!MIS.itens.includes(id)) MIS.itens.push(id); 
 /* ---------- começar / continuar ---------- */
 export function temSalvo() { try { return !!localStorage.getItem(KEY_MISSAO); } catch (e) { return false; } }
 function ler() { try { return JSON.parse(localStorage.getItem(KEY_MISSAO)); } catch (e) { return null; } }
+// onde o progresso salvo recomeça, se for longe de um ponto (D-149: a cidade precisa estar pronta lá)
+export function salvoLonge([x, z], raio) { const d = ler(); return d && d.P && Math.hypot(d.P.x - x, d.P.z - z) > raio ? d.P : null; }
 export function apagarSalvo() { try { localStorage.removeItem(KEY_MISSAO); } catch (e) { } }
 export function salvar() {
   if (!MIS.on) return;

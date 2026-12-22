@@ -184,20 +184,22 @@ function material(base, uniformes) {
 }
 
 /* ---------- tufos de capim e pedras soltas ---------- */
-function soltos(scene, mapa) {
+function* soltos(scene, mapa) {
   const px = mapa.getContext('2d').getImageData(0, 0, MW, MH).data;
   const ler = (x, z) => { const i = (Math.round((z + 250) * ESC) * MW + Math.round((x + 300) * ESC)) * 4; return [px[i] / 255, px[i + 1] / 255, px[i + 2] / 255]; };
   let s = 1415; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const tufos = [], pedras = [];
   for (let k = 0; k < 160000 && (tufos.length < 7000 || pedras.length < 1500); k++) {
+    if (k % 100 === 0) yield;
     const x = -296 + R() * 560, z = -246 + R() * 440, [cid, rua, pe] = ler(x, z);
-    if (rua > .2 || riverDist(x, z) < 1.6) continue;
+    if (rua > .2 || (cid > .5 && (pe < .12 || pe > .5))) continue;   // os testes baratos vêm antes (D-149); nenhum deles gasta sorteio
+    if (D.rural_plots.some(r => Math.abs(x - r.x) < r.w / 2 && Math.abs(z - r.z) < r.h / 2)) continue;
+    if (riverDist(x, z) < 1.6) continue;
     const h = Hg(x, z); if (h > 21) continue;
     const incl = slopeAt(x, z); if (incl > 1.1) continue;
     let chance;
-    if (cid > .5) { if (pe < .12 || pe > .5 || !canStand(x, z) || Math.abs(groundY(x, z) - h) > .12) continue; chance = .5; }
+    if (cid > .5) { if (!canStand(x, z) || Math.abs(groundY(x, z) - h) > .12) continue; chance = .5; }
     else chance = smooth(.3, .62, ruido(x + 40, z + 80, 31)) * .55 + .04;
-    if (D.rural_plots.some(r => Math.abs(x - r.x) < r.w / 2 && Math.abs(z - r.z) < r.h / 2)) continue;
     if (R() > chance) continue;
     if (R() < (incl > .35 ? .5 : .16)) { if (pedras.length < 1500) pedras.push([x, h, z]); }
     else if (tufos.length < 7000) tufos.push([x, h, z, cid > .5]);
@@ -237,11 +239,11 @@ function soltos(scene, mapa) {
   return { tufos: tufos.length, pedras: pedras.length };
 }
 
-// chamado depois que o mundo está montado (os soltos consultam a colisão)
+// Material do chão: só precisa da Planta C, então entra antes de o jogador ver a cidade.
+let mapaPronto = null;
 export function vestirChao(scene) {
   if (!CHAO_NOVO) return;
-  const t0 = performance.now();
-  const mapa = desenharMapa(), tex = new THREE.CanvasTexture(mapa);
+  const mapa = mapaPronto = desenharMapa(), tex = new THREE.CanvasTexture(mapa);
   tex.anisotropy = 4;
   const U = { mapaChao: { value: tex }, detalhe: { value: desenharDetalhe() } };
   const terreno = scene.getObjectByName('terreno');
@@ -250,5 +252,10 @@ export function vestirChao(scene) {
   if (longe) { longe.material.color.setRGB(.63, .58, .35); material(longe.material, U); }
   const fitas = scene.getObjectByName('ruas-fitas');
   if (fitas) fitas.visible = false;   // as ruas passam a ser desenhadas no próprio chão
-  terreno.userData.chao = { ...soltos(scene, mapa), ms: Math.round(performance.now() - t0) };
+}
+// chamado depois que o mundo está montado (os tufos e as pedras consultam a colisão)
+export function* espalharSoltos(scene) {
+  if (!CHAO_NOVO) return;
+  scene.getObjectByName('terreno').userData.chao = yield* soltos(scene, mapaPronto);
+  mapaPronto = null;
 }

@@ -21,25 +21,41 @@ const crista = (x, z, e) => 1 - Math.abs(2 * ruido(x, z, e) - 1);
 const rocha = (x, z) => { const a = x * .94 + z * .34, b = z * .94 - x * .34; return .50 * crista(a * .6 + 31, b * 1.25 + 7, 4.6) + .32 * crista(a + 5, b * 1.2 - 9, 2.1) + .18 * ruido(x, z, 1.1); };
 
 // lajedo rachado, repetível: placas irregulares (Voronoi com volta nas bordas) iluminadas de lado; em cinza, só clareia e escurece
+// D-149: a mesma imagem serve à Acrópole, ao Areópago e à Colina das Musas; é feita uma vez, com as grades de ruído calculadas antes do desenho.
+let lajedoPronto = null;
 export function texturaLajedo() {
+  if (lajedoPronto) return lajedoPronto;
   const N = 384, G = 6, h = new Float32Array(N * N), m = (a, n) => ((a % n) + n) % n;
-  const val = (x, y, n) => { const i = Math.floor(x * n), j = Math.floor(y * n), f = smooth(0, 1, x * n - i), g = smooth(0, 1, y * n - j), q = (a, b) => hash2(m(i + a, n) + n * 3, m(j + b, n)); return (q(0, 0) * (1 - f) + q(1, 0) * f) * (1 - g) + (q(0, 1) * (1 - f) + q(1, 1) * f) * g; };
+  const grades = {};
+  for (const n of [5, 7, 13, 23, 31, 80]) {
+    const q = new Float64Array(n * n), i0 = new Int32Array(N), i1 = new Int32Array(N), s = new Float64Array(N);
+    for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) q[b * n + a] = hash2(a + n * 3, b);
+    for (let p = 0; p < N; p++) { const w = p / N * n, i = Math.floor(w); i0[p] = m(i, n); i1[p] = m(i + 1, n); s[p] = smooth(0, 1, w - i); }
+    grades[n] = { q, i0, i1, s, n };
+  }
+  const { 5: g5, 7: g7, 13: g13, 23: g23, 31: g31, 80: g80 } = grades;
+  const val = (x, y, { q, i0, i1, s, n }) => { const f = s[x], g = s[y], a = i0[x], b = i1[x], c = i0[y] * n, d = i1[y] * n; return (q[c + a] * (1 - f) + q[c + b] * f) * (1 - g) + (q[d + a] * (1 - f) + q[d + b] * f) * g; };
+  const desvX = new Float64Array(G * G), desvY = new Float64Array(G * G), porPlaca = [];
+  for (let cj = 0; cj < G; cj++) for (let ci = 0; ci < G; ci++) {
+    desvX[cj * G + ci] = .7 * hash2(ci + 11, cj + 3); desvY[cj * G + ci] = .7 * hash2(ci + 5, cj + 17);
+    const id = ci * 7 + cj * 13; porPlaca[id] = [hash2(id, 2) * .5, hash2(id, 5) - .5, hash2(id, 9) - .5];
+  }
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    const u = x / N, v = y / N, X = (u + (val(u, v, 7) - .5) * .20 + (val(u, v, 23) - .5) * .05) * G, Y = (v + (val(v, u, 7) - .5) * .20 + (val(v, u, 23) - .5) * .05) * G, I = Math.floor(X), J = Math.floor(Y);
+    const u = x / N, v = y / N, X = (u + (val(x, y, g7) - .5) * .20 + (val(x, y, g23) - .5) * .05) * G, Y = (v + (val(y, x, g7) - .5) * .20 + (val(y, x, g23) - .5) * .05) * G, I = Math.floor(X), J = Math.floor(Y);
     let d1 = 9, d2 = 9, id = 0, rx = 0, ry = 0;
     for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) {
-      const ci = m(I + a, G), cj = m(J + b, G), px = I + a + .15 + .7 * hash2(ci + 11, cj + 3), py = J + b + .15 + .7 * hash2(ci + 5, cj + 17), d = Math.hypot(X - px, (Y - py) * 1.9);
+      const ci = m(I + a, G), cj = m(J + b, G), px = I + a + .15 + desvX[cj * G + ci], py = J + b + .15 + desvY[cj * G + ci], d = Math.hypot(X - px, (Y - py) * 1.9);
       if (d < d1) { d2 = d1; d1 = d; id = ci * 7 + cj * 13; rx = X - px; ry = Y - py; } else if (d < d2) d2 = d;
     }
-    const placa = hash2(id, 2) * .5 + rx * (hash2(id, 5) - .5) * .9 + ry * (hash2(id, 9) - .5) * .9;   // cada placa tem altura e inclinação próprias
-    h[y * N + x] = placa + val(u, v, 13) * .22 + val(u, v, 31) * .20 + val(u, v, 80) * .14 - (1 - smooth(0, .09 + .10 * val(u, v, 5), d2 - d1)) * .34 * smooth(.42, .72, val(v, u, 5));   // a racha some em alguns trechos
+    const pl = porPlaca[id], placa = pl[0] + rx * pl[1] * .9 + ry * pl[2] * .9;   // cada placa tem altura e inclinação próprias
+    h[y * N + x] = placa + val(x, y, g13) * .22 + val(x, y, g31) * .20 + val(x, y, g80) * .14 - (1 - smooth(0, .09 + .10 * val(x, y, g5), d2 - d1)) * .34 * smooth(.42, .72, val(y, x, g5));   // a racha some em alguns trechos
   }
   const cv = document.createElement('canvas'); cv.width = cv.height = N; const c = cv.getContext('2d'), im = c.createImageData(N, N), H = (x, y) => h[m(y, N) * N + m(x, N)];
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const luz = (H(x + 1, y + 1) - H(x - 1, y - 1)) * 150, fundo = Math.min(0, H(x, y) + .02) * 120, k = Math.max(30, Math.min(186, 132 + luz + fundo + (H(x, y) - .3) * 26)), i = (y * N + x) * 4;
     im.data[i] = im.data[i + 1] = im.data[i + 2] = k; im.data[i + 3] = 255;
   }
-  c.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+  c.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return (lajedoPronto = t);
 }
 function material() {
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), lajedo = { value: texturaLajedo() };

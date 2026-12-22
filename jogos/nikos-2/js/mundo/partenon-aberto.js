@@ -261,7 +261,7 @@ export function atualizarPartenonAberto(dt, t, I, carregarEstatua) {
     k = Math.abs(alvo - k) < .02 ? alvo : k + (alvo - k) * Math.min(1, dt * 3);
     luzes.hemi.intensity = base[0] + (.5 - base[0]) * k; luzes.sol.intensity = base[1] + (.14 - base[1]) * k;
   }
-  if (!perto) return;
+  if (!perto) { I.L1.intensity = I.L2.intensity = 0; return; }
   const f = 1 + Math.sin(t * 9) * .05 + Math.sin(t * 23) * .03;
   I.L1.intensity = 1.1 * f * k; I.L2.intensity = .7 * f * k;
   chamas.forEach((c, i) => c.scale.set(1, .9 + Math.sin(t * 11 + i * 2) * .16 + Math.sin(t * 17 + i) * .08, 1));

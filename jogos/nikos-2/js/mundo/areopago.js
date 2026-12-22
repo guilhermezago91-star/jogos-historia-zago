@@ -45,10 +45,10 @@ function material(lajedo, rocha) {
   return mat;
 }
 
-function malha(scene, lajedo) {
+function* malha(scene, lajedo) {
   const X0 = C.x - C.rx - 3, X1 = 2, Z0 = C.z - C.rz - 3, Z1 = C.z + C.rz + 3, NX = Math.ceil((X1 - X0) / PASSO), NZ = Math.ceil((Z1 - Z0) / PASSO);
   const on = new Int32Array((NX + 1) * (NZ + 1)).fill(-1), pos = [], cor = [], asp = [], nor = [], idx = [];
-  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+  for (let j = 0; j <= NZ; j++, yield) for (let i = 0; i <= NX; i++) {   // yield: uma fatia por linha (D-149)
     const x = X0 + i * PASSO, z = Z0 + j * PASSO, c = cobre(x, z); if (c < 0) continue;
     const h = Hg(x, z), e = .3, gx = (Hg(x - e, z) - Hg(x + e, z)) / (2 * e), gz = (Hg(x, z - e) - Hg(x, z + e)) / (2 * e), inc = Math.hypot(gx, gz), n = new THREE.Vector3(gx, 1, gz).normalize();
     const t = distVia(eixo, x, z), dp = doPatamar(x, z), q = blocos(x, z), k = Math.max(quebra(x, z), smooth(.45, 1, inc) * smooth(MEIA, MEIA + .7, t) * smooth(.2, 2, noPe(x, z)) * (dp > 0 ? 1 : 0)), naColina = dp > 0 ? t : 9;
@@ -73,7 +73,7 @@ function malha(scene, lajedo) {
   const m = new THREE.Mesh(g, material(lajedo)); m.name = 'Areópago: encosta, trilha e patamar'; scene.add(m);
   // o terreno de 2 em 2 u desce só onde a malha fina cobre com sobra
   const p = scene.getObjectByName('terreno').geometry.attributes.position;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); if (x < X0 || x > X1 || z < Z0 || z > Z1) continue; const c = cobre(x, z); if (c < .5) continue;
+  for (let i = 0; i < p.count; i++) { if (i % 301 === 0) yield; const x = p.getX(i), z = p.getZ(i); if (x < X0 || x > X1 || z < Z0 || z > Z1) continue; const c = cobre(x, z); if (c < .5) continue;
     let y = p.getY(i); for (const r of [.7, 1.4, 2]) for (let a = 0; a < 8; a++) y = Math.min(y, Hg(x + Math.cos(a * .785) * r, z + Math.sin(a * .785) * r)); p.setY(i, p.getY(i) + (y - p.getY(i)) * smooth(.5, 1.4, c) - .12 * smooth(.5, 1.4, c) - 1.2 * smooth(2, 4.5, c)); }   // abaixo do ponto mais baixo em volta: nada fura a malha nova
   p.needsUpdate = true;
   return idx.length / 3;
@@ -139,11 +139,11 @@ function verde(scene, pedras) {
   return prontas;
 }
 
-export function construirAreopago(scene) {
+export function* construirAreopago(scene) {
   via = D.roads.find(r => r.id === 'panatenaica').points; eixo = D.roads.find(r => r.id === 'areopago').points;
   eixo = [[8, 55], ...TRILHA.map(p => p.slice(0, 2))];
   const lajedo = { value: texturaLajedo() }, L = lugares();
-  AREOPAGO.triangulos = malha(scene, lajedo); AREOPAGO.degraus = degraus(scene, lajedo); AREOPAGO.rochas = L.length;
-  AREOPAGO.pronto = Promise.all([rochas(scene, lajedo, L), ...verde(scene, L)]); AREOPAGO.ok = true;
+  yield; AREOPAGO.triangulos = yield* malha(scene, lajedo); yield; AREOPAGO.degraus = degraus(scene, lajedo); AREOPAGO.rochas = L.length;
+  AREOPAGO.pronto = Promise.all([rochas(scene, lajedo, L), ...verde(scene, L)]); AREOPAGO.ok = true; yield;
   construirTribunal(scene, material(lajedo, true));
 }

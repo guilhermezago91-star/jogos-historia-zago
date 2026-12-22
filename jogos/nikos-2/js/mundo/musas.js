@@ -35,9 +35,9 @@ function material() {
   return mat;
 }
 
-function malha(scene) {
+function* malha(scene) {
   const NX = Math.ceil((X1 - X0) / PASSO), NZ = Math.ceil((Z1 - Z0) / PASSO), on = new Int32Array((NX + 1) * (NZ + 1)).fill(-1), pos = [], cor = [], asp = [], nor = [], idx = [];
-  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+  for (let j = 0; j <= NZ; j++, j % 2 || (yield)) for (let i = 0; i <= NX; i++) {   // yield: uma fatia a cada duas linhas (D-149)
     const x = X0 + i * PASSO, z = Z0 + j * PASSO, c = cobre(x, z); if (c < 0) continue;
     const h = Hg(x, z), e = .7, n = new THREE.Vector3((Hg(x - e, z) - Hg(x + e, z)) / (2 * e), 1, (Hg(x, z - e) - Hg(x, z + e)) / (2 * e)), inc = Math.hypot(n.x, n.z); n.normalize();
     const t = naTrilha(x, z).d, dentro = pointInPoly(x, z, D.wall), borda = smooth(0, 2.4, c), chao = groundColor(x, z, h);
@@ -95,7 +95,7 @@ function verde(scene, blocos) {
   MUSAS.plantas = { mato: mato.length, oliveiras: oliva.length };
 }
 
-export function construirMusas(scene) {
+export function* construirMusas(scene) {
   const blocos = perto();
-  MUSAS.triangulos = malha(scene); MUSAS.pedras = pedras(scene, blocos); verde(scene, blocos); MUSAS.ok = true;
+  MUSAS.triangulos = yield* malha(scene); yield; MUSAS.pedras = pedras(scene, blocos); yield; verde(scene, blocos); MUSAS.ok = true;
 }
