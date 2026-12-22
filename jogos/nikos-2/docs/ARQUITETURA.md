@@ -8,12 +8,14 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 
 | Arquivo | Responsabilidade | Depende de |
 |---|---|---|
-| `js/main.js` | inicialização, loop (`atualizar` + desenho), as três entradas do menu (iniciar, continuar, explorar), atalhos, gancho `#teste` | todos abaixo |
+| `js/main.js` | inicialização em duas partes (`montarPerto`, `montarLonge`, D-149), loop (`atualizar` + desenho), as três entradas do menu (iniciar, continuar, explorar), atalhos, gancho `#teste` | todos abaixo |
 | `js/config.js` | caminhos (`ASSETS`, `DATA_URL`), chave de salvamento, flags `#teste`/`?baixo`, velocidades de Nikos | — |
 | `js/util.js` | matemática e `$` | — |
 | `js/estado.js` | `P` (posição, direção, `locked`) | — |
 | `js/motor/cena.js` | renderer, cena, câmera Three, luzes, redimensionar, `ajustarVista` (sobe a imagem com o quadro de texto aberto) | config |
 | `js/motor/assets.js` | `carregarGLB`/`colocarGLB` com cache (falha não fica presa); `colocarPeca` (um nó do GLB), `criarKit`/`instanciarKit` (cópias instanciadas), `fundirMalhas` (vários vasos em poucas malhas; cores lisas numa malha só, com a cor por vértice) | config |
+| `js/motor/tarefas.js` | montagem em fatias (D-149): `agendar`, `vez`, `trabalhar`; construção pesada nova pode ser `function*` com `yield` | — |
+| `js/motor/estreia.js` | cada objeto novo só aparece depois de preparado na placa de vídeo, do mais perto ao mais longe (D-149) | estado |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand` (também bloqueia o fosso do Dípilo, `emFosso`), `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas (`ribbon`, `ribbonMesh`; `ribbonSecao` com seção de vários vértices, D-078) | — |
@@ -76,6 +78,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco; também lê o botão de movimento do celular (`joy`, somado em `eixos()`) | — |
 | `js/ui/joystick.js` | botão de movimento do celular (`#joy`, só em tela de toque): cima anda, lados viram, bem na borda corre; some quando Nikos está travado, em conversa, no livro ou na tela inicial | entrada |
 | `js/jogador/camera.js` | câmera 3ª/1ª pessoa (D-014 a D-018), mouse opcional, modo conversa (`focar`), câmera parada (`fixar`) | estado, planta, colisao, entrada |
+| `js/jogador/raio.js` | busca rápida de parede entre a câmera e Nikos (D-149) | colisao |
 | `js/jogador/nikos.js` | figura de Nikos, movimento pelo teclado, silhueta compatível com o corpo animado | estado, colisao, figura, entrada, camera |
 | `js/sistemas/interacao.js` | ponto de interação ao alcance → Enter/Espaço ou botão na tela; prioridade por fonte (missão 2, conversas 1, cartões 0) e linha de visada opcional | estado, colisao, hud |
 | `js/sistemas/descobertas.js` | cartões lidos, conversas ouvidas, perguntas respondidas (gravados no salvamento da missão) | — |
@@ -86,7 +89,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
 | `js/ui/onde.js` | aviso de lugar no alto da tela (D-097): prédio, via ou região | planta, agora, estado |
-| `js/ui/menu.js` | abertura curta ao amanhecer (duas câmeras fixas, versão parada, pulada no `#teste`), menu principal, telas "em breve", configurações (`nikos2-config-v1`), créditos e Esc para voltar ao menu (D-132). Contrato: `#inicio` visível = jogo parado | camera, ceu, rotulos, voz, dialogo, livro, acropole, config |
+| `js/ui/menu.js` | menu imediato sobre foto; as duas câmeras da abertura passam atrás dele quando a cidade fica pronta (D-149; paradas no `#teste`), menu principal, telas "em breve", configurações (`nikos2-config-v1`), créditos e Esc para voltar ao menu (D-132). Contrato: `#inicio` visível = jogo parado | camera, ceu, rotulos, voz, dialogo, livro, acropole, config |
 | `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |
 | `js/missao/hestia.js` | Héstia (casa) | casa-nikos, nikos, dialogo, missao, deuses |

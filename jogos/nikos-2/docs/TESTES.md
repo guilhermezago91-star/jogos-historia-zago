@@ -1024,3 +1024,17 @@ Chrome headless com Three.js r128 local via Playwright. Abertura em 1366 x 768 c
 
 287 de 287 verificacoes passaram com ?horizonte=1#teste em 21/12/2026. Janela 1366 x 768 e render 341 x 192 na regressao. Repeticao auxiliar interrompida na saida do console (cp1252).
 Chrome headless, Three.js r128 local, Intel UHD 620 reportada pelo ANGLE. Cena de abertura fixa em 1366 x 768. Foram alternadas 11 amostras por fundo (render e leitura de um pixel). Mediana de 74 ms no plano e 69 ms no horizonte, com alta variabilidade e outra sessao em paralelo. Sem conclusao sobre FPS real. Foram 1059 chamadas de desenho em ambos, 1634083 e 1734881 triangulos respectivamente. Nenhum erro WebGL nas amostras. A textura acrescenta memoria e o GLB pesa 5728232 bytes. Sem validacao em notebook escolar identificado. Manter opcional. Borda leste visivel em vista aerea.
+
+## Abertura rápida (D-149, 22/12/2026)
+
+Notebook com Intel UHD 620, Chrome, servidor local, versão da main `0680878` contra a nova. Tempos até o controle, clicando assim que o menu responde.
+
+| | Antes | Depois |
+|---|---|---|
+| Menu, 1ª visita / com cache | 12,1–13,7 s / 9,0–9,6 s | 0,3–1,4 s / 0,2–0,3 s |
+| Controle, 1ª visita / com cache | 16,4–17,8 s / 11,8–12,2 s | 4,9–5,4 s / 3,0–3,1 s |
+| Controle, 1ª visita a 20 Mbps | 24,2 s | 4,8 s |
+| Pior travada em 45 s de volta pela cidade | 3.966 ms | 267 ms |
+| Tempo somado em quadros acima de 100 ms | 15,3 s | 4,1 s |
+
+Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, computador da escola, site publicado. A falha "Câmera fica dentro do templo" de `partenon.js` já existia na main.

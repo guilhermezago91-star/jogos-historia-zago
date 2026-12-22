@@ -1287,3 +1287,16 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 ## D-148 - Horizonte experimental da Atica (21/12/2026)
 
 Importar modelos/horizonte/Nikos-Atica.glb apenas com ?horizonte=1. Derivado do Copernicus com cores e litoral ilustrativos. Manter o plano ate carregar o modelo. Sem colisao, sem alterar o terreno ou a neblina global. A textura diurna recebe tonalidade do ceu. Ver creditos ao lado do GLB.
+
+## D-149 — Abertura rápida e passeio sem travadas (22/12/2026, branch `nikos-2-abre-rapido`)
+
+Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travadas, sem perder nada do que foi aprovado.
+
+- **Menu na hora**, no próprio `jogo.html`, sobre uma foto da cidade tirada do jogo (`imagens/menu-fundo*.jpg`). O clique dado cedo é guardado. As duas cenas da abertura (D-132) passam atrás do menu quando a cidade fica pronta; não há mais tela separada nem "Pular". Em pé, só a câmera parada.
+- **Ordem:** `montarPerto` (casa, ruas e o que tem colisão no caminho) → Nikos → controle → `montarLonge` em fatias, na mesma ordem de antes, porque vários lugares escolhem o espaço olhando o que já existe.
+- **Longe da casa** (continuar um jogo salvo, "Mostrar o caminho"): espera a cidade montada, com a tela de carregamento.
+- **Estreia** (`motor/estreia.js`): cada objeto só aparece com programa de vídeo e imagens prontos. Usa partes internas do Three.js r128: se a versão mudar, rever.
+- **Luzes:** a quantidade de luzes pontuais é fixa (`luzFixa`). Ligar ou desligar uma luz por `visible` refaz todos os materiais e trava segundos; use `intensity`.
+- **Modelos:** fila com Nikos na frente (`preload` no HTML); interiores e esculturas grandes vêm por proximidade ou no fim.
+- **Câmera** (`jogador/raio.js`): árvore de caixas no lugar da busca triângulo a triângulo; mesmo resultado.
+- **Pilotos 019, 065 e 067:** a cor aprovada dependia da ordem de chegada das fotos; agora é fixa (`copiaCorCheia`).
