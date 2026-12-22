@@ -316,7 +316,7 @@ function tripodes(scene, O) {
   m.name = 'trípodes de bronze'; m.castShadow = true; m.frustumCulled = false; scene.add(m); SANTUARIOS.tripodes = TRIPODES.length;
   pessoa(scene, 141.9, 112.8, [143.6, 111.6], { tunic: 0xe6dcc4, himation: 0x8e3324, beard: true, skin: PELE[0], hair: CABELO[1] }, { tarefa: (f, t) => { f.arms[1].rotation.x = -1.4 + Math.sin(t * .9) * .15; } });
   pessoa(scene, 142.2, 114, [143.6, 111.6], { short: true, tunic: 0xcfc0a0, skin: PELE[1], hair: CABELO[2] });
-  cartao('s_tripodes', [138.2, 114.2], [135.8, 116.9, 1.8], 'Atenas');
+  cartao('s_tripodes', [138.7, 114.9], [135.8, 116.9, 1.8], 'Atenas');
 }
 
 /* ---------- 7. A Ninfa: recinto oval sem teto, com os vasos do banho de casamento ---------- */

@@ -1317,5 +1317,17 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Liceu:** o ginásio do 0 A.D. que a Academia já usava, no lugar da caixa. **Olimpieion:** tambores de coluna sobre a plataforma, obra parada.
 - **Hipóteses do jogo:** o lugar dos banhos dentro da cidade, a forma e o tamanho dos dois recintos, a forma do Liceu e o lugar exato da casa de Simão.
 - **Carga:** antes do controle, só as quadras perto da casa de Nikos e as que têm visita; o resto vem logo depois. `?casas=antigas` volta aos volumes.
-- **Ainda faltam na cidade:** Teseion, Anakeion (Dióscuros), Aglauro, Clepsidra, Afrodite Pândemos, rua dos Trípodes, santuário da Ninfa, Calírroe, Ártemis Agrótera e Cinosarges. O Pompeion não entra: é de cerca de 400 a.C.
+- **Ainda faltam na cidade:** Teseion, Anakeion (Dióscuros), Aglauro, Clepsidra, Afrodite Pândemos, rua dos Trípodes, santuário da Ninfa, Calírroe, Ártemis Agrótera e Cinosarges (os nove primeiros foram feitos na D-152). O Pompeion não entra: é de cerca de 400 a.C.
 - Textos dos 11 cartões novos: a revisar pelo professor. Celular e computador da escola não testados.
+
+## D-152 — Nove santuários e fontes, moradores e objetos nas portas (22/12/2026, branch `nikos-2-santuarios`)
+
+- **Pedido do professor:** seguir para a próxima etapa (vida no caminho casa, Ágora, Acrópole) e fazer os nove lugares que faltavam. Envio ao site: aguardando o ok dele.
+- **Nove lugares, cada um com cartão:** Teseion (block_079), Dióscuros, Aglauro, Clepsidra, Afrodite Pândemos, rua dos Trípodes, Ninfa, Calírroe e Ártemis Agrótera. Ficam em `js/mundo/santuarios.js`; textos em `js/missao/santuarios-textos.js`. Não havia prancha para eles.
+- **Ilisso:** um trecho raso do rio, só visual, junto à Calírroe. A Planta C não mudou.
+- **Modelos:** nenhum novo na pasta. As cabras usam `0ad/goat.glb`, do acervo já creditado no Livro (0 A.D., CC BY-SA 3.0); os Dióscuros usam os heróis de `estatuas-agora.glb`.
+- **Moradores:** 14 pessoas nas oito casas abertas (`js/mundo/gente-casas.js`). O fogareiro da casa do oleiro mudou de canto para liberar a passagem.
+- **Portas do caminho:** jarros, bancos, cestos e lenha ao lado de portas fechadas (`soleira`, em `casas-bairro.js`), só onde sobra rua.
+- **Hipóteses do jogo:** a forma de todos os nove. O Teseion nunca foi achado; o lugar do Pândemos e o da Calírroe são discutidos; Aglauro fica na encosta leste por causa de uma inscrição do século III a.C.
+- **A conferir pelo professor (escrito de memória, sem fonte aberta nesta etapa):** o asilo no Teseion, as 500 cabras de Xenofonte, o templo da Agrótera e a cena do Fedro. Os nove textos estão por revisar.
+- **Fica de fora:** Cinosarges. Celular e computador da escola não testados.

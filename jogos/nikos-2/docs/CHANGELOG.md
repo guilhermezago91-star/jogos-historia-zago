@@ -467,3 +467,5 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 22/12/2026 (branch `nikos-2-quarteirao-024`): quarteirão 024 com poço, casa da tecelã, pátio do escultor e gente. Ver D-150.
 
 - 22/12/2026 (branch `nikos-2-casas-bairro`): casas em todos os quarteirões, oito casas de visita mobiliadas, banhos do bairro, Eleusínion, Ártemis Aristóbule, Liceu e fazenda. Ver D-151.
+
+- 22/12/2026 (branch `nikos-2-santuarios`): nove santuários e fontes com cartão, moradores nas oito casas abertas e objetos nas portas do caminho. Ver D-152.
