@@ -1,5 +1,6 @@
 // Câmera automática de 3ª/1ª pessoa (map-lab, D-014 a D-018): acompanha a direção de Nikos, desvia de obstáculos,
 // aproxima rápido e afasta devagar, sem saltos. Arrasto do mouse e roda são opcionais. Modo conversa: enquadra quem fala.
+import { maisPerto, aoAlcance } from './raio.js';
 import { clamp, angDiff } from '../util.js';
 import { P } from '../estado.js';
 import { Hv } from '../mundo/planta.js';
@@ -55,20 +56,20 @@ function camFree(tx, ty, tz, yaw, pitch, dist, full) {
   const cp = Math.cos(pitch), dx = Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = Math.cos(yaw) * cp, N = 14;
   let allowed = dist, i;
   for (i = 1; i <= N; i++) { const s = dist * i / N; if (ty + dy * s < Hv(tx + dx * s, tz + dz * s) + 0.45) { allowed = dist * (i - 1) / N; break; } }
-  const occ = occVisible(), n = full ? OFFS.length : 1, rx = Math.cos(yaw), rz = -Math.sin(yaw);
+  const occ = aoAlcance(occVisible(), _co.set(tx, ty, tz), dist + 1), n = full ? OFFS.length : 1, rx = Math.cos(yaw), rz = -Math.sin(yaw);
   _co.set(tx, ty, tz);
   for (i = 0; i < n && allowed > 0.05; i++) {
     _cd.set(dx * dist + rx * OFFS[i][0], dy * dist + OFFS[i][1], dz * dist + rz * OFFS[i][0]);
     const len = _cd.length(); _cd.divideScalar(len); ray.set(_co, _cd); ray.far = len;
-    const hit = ray.intersectObjects(occ, false)[0];
-    if (hit) { const a = hit.distance / len * dist - MARGIN; if (a < allowed) allowed = a; }
+    const hit = maisPerto(ray, occ);
+    if (hit < Infinity) { const a = hit / len * dist - MARGIN; if (a < allowed) allowed = a; }
   }
   if (full && allowed > 0.05) { // leque horizontal macio (D-018)
     for (i = 0; i < FAN.length; i++) {
       const ph = FAN[i];
       _cd.set(Math.sin(yaw + ph) * cp, dy, Math.cos(yaw + ph) * cp); ray.set(_co, _cd); ray.far = dist;
-      const h2 = ray.intersectObjects(occ, false)[0];
-      if (h2) { const b2 = h2.distance - MARGIN; let w2 = Math.min(1, Math.abs(ph) / FAN_MAX); w2 *= w2; const a2 = b2 + (dist - b2) * w2; if (a2 < allowed) allowed = a2; }
+      const h2 = maisPerto(ray, occ);
+      if (h2 < Infinity) { const b2 = h2 - MARGIN; let w2 = Math.min(1, Math.abs(ph) / FAN_MAX); w2 *= w2; const a2 = b2 + (dist - b2) * w2; if (a2 < allowed) allowed = a2; }
     }
   }
   return Math.max(0, allowed);
