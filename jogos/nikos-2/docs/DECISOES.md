@@ -2,7 +2,7 @@
 
 Formato: contexto → decisão → consequência.
 
-Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-148.
+Numeração: as decisões seguem a ordem do número. Os números D-071, D-083 e D-124 não aparecem aqui: D-083 (módulos residenciais) e D-124 (fachadas leves) existem só em branches de teste que ainda não entraram nesta main, e D-071 não chegou a ser registrada. Não reutilizar esses números. A etapa 2 do Areópago, chamada de D-130 na branch dele, entrou aqui como D-145, porque a D-130 da main é o corpo de Nikos. Próximo número livre: D-149.
 
 ## D-001 — Pasta irmã em vez de substituir (29/11/2026)
 A versão experimental fica em `jogos/nikos-2/`, ao lado de `jogos/nikos/`. Nada em `jogos/nikos/` é alterado (confirmado com `git diff` contra o commit `e50a94a`). Consequência: a versão estável continua no endereço atual.
@@ -1283,3 +1283,7 @@ A pedido do professor, o W assume o mesmo trote do Shift da D-141, com o mesmo c
 - **Propileus:** o ponto de leitura saiu de (20,7; 80,4), ao lado da ala sul, para (17,2; 77), no eixo da entrada; o foco fica em (22,4; 77), 4 de altura. Texto do cartão igual.
 - **Muro:** a faixa transparente da textura (D-144) passa a ser preenchida com a pedra logo abaixo, em vez da mistura coluna a coluna, que deixava riscos.
 
+
+## D-148 - Horizonte experimental da Atica (21/12/2026)
+
+Importar modelos/horizonte/Nikos-Atica.glb apenas com ?horizonte=1. Derivado do Copernicus com cores e litoral ilustrativos. Manter o plano ate carregar o modelo. Sem colisao, sem alterar o terreno ou a neblina global. A textura diurna recebe tonalidade do ceu. Ver creditos ao lado do GLB.

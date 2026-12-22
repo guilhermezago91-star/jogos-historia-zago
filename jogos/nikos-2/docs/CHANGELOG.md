@@ -453,3 +453,11 @@ Estas decisões já estavam em `DECISOES.md` e no jogo, mas não tinham entrada 
 ## D-145 — Areópago, etapa 2: o tribunal sem falas (17/12/2026, branch `nikos-2-areopago-relevo`)
 
 - No alto da colina há bancos, duas pedras, o altar de Atena Areia com fogo, nove conselheiros, o acusador e o acusado. Ao pé, o lugar das Veneráveis. Detalhes e hipóteses em [DECISOES.md](DECISOES.md), imagens em `docs/img/areopago/`. Aprovado em 21/12/2026 (D-145).
+
+## HOR-05 - 21/12/2026
+
+D-148. Horizonte experimental da Atica em jogo.html?horizonte=1. A abertura normal continua com o plano. O modelo usa textura propria e acompanha a cor da neblina. Sem colisao ou raycast.
+
+## HOR-06 - 21/12/2026
+
+Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite apenas o caminho D-148 quando ativado.

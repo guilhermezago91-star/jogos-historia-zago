@@ -58,7 +58,14 @@ async function rodarTudo() {
   // Assets compartilhados e exceções locais documentadas.
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
+  const horizonte = new URLSearchParams(location.search).get('horizonte') === '1';
+  const { scene: mundoAtica } = await import('../js/motor/cena.js');
+  const atica = mundoAtica.getObjectByName('horizonte-atica');
+  const plano = mundoAtica.getObjectByName('terreno-longe');
+  ok('D-148: fundo correto para a opcao de horizonte',
+    horizonte ? atica?.visible && plano?.visible === false : !atica && plano?.visible);
   const excecoesGLB = [
+    ...(horizonte ? [/\/jogos\/nikos-2\/modelos\/horizonte\/Nikos-Atica\.glb$/] : []), // D-148
     /\/jogos\/nikos-2\/modelos\/pnyx-pessoas\/(assembleia-v2\/assembleia|v2\/(orador|distancia))\.glb$/, // D-139
     /\/jogos\/nikos-2\/modelos\/(padaria\/padaria-moinho|hospedaria\/hospedaria|banhos\/banhos)\.glb$/, // D-087
     /\/jogos\/nikos-2\/modelos\/0ad\/flora-(trees-mediterranean-cypress|bushes-medit-scrub-01)\.glb$/, // D-064

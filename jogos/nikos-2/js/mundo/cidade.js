@@ -106,6 +106,10 @@ function buildTerrain(scene) {
   add(scene, terreno);
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: new THREE.Color(0.58, 0.60, 0.38) }));
   far.name = 'terreno-longe'; far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
+  if (new URLSearchParams(location.search).get('horizonte') === '1') {
+    import('./horizonte.js').then(m => m.instalarHorizonte(scene, far))
+      .catch(erro => console.warn('Horizonte indisponivel. Mantido o plano.', erro));
+  }
 }
 
 /* ---------- rio e pontes ---------- */
