@@ -1310,7 +1310,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-151 — Casas em todos os quarteirões e lugares de visita (22/12/2026, branch `nikos-2-casas-bairro`)
 
-- **Pedido do professor:** seguir para as outras quadras, com casas ricas, algumas portas fechadas, algumas casas abertas com coisas dentro, banhos públicos e a conferência das construções que faltavam. **Visual ainda não aprovado; nada enviado.**
+- **Pedido do professor:** seguir para as outras quadras, com casas ricas, algumas portas fechadas, algumas casas abertas com coisas dentro, banhos públicos e a conferência das construções que faltavam. Envio autorizado por ele em 22/12/2026.
 - **Casas:** cerca de 630 comuns e 7 ricas, nas formas e cores da prancha "Vida de Bairro em Atenas, 415 a.C.". São desenhadas por código, sem modelo novo. Cada uma cabe no quarteirão da Planta C, que não mudou. Portas fechadas.
 - **Abertas à visita, com cartão:** popular (block_033), oleiro (043), família média (066), Simão, o sapateiro (076), rica (045), loja (023), sobrado (078) e casa com pátio (057), com as casas da biblioteca residencial (H01 a H06) e móveis próprios. Também os banhos do bairro (023, segundo uso do modelo aprovado), Ártemis Aristóbule (054) e o Eleusínion (077), estes dois só por fora.
 - **H07 (periférica):** fechada, na fazenda (H07_A) e perto da muralha (H07_B no 060, H07_C no 072).
