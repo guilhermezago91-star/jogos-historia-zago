@@ -138,6 +138,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/pnyx-assembleia-3d.js` | D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado. | — |
 | `js/mundo/pnyx-pedra.js` | Pnyx I, D-140. Cantaria local em unidades do jogo. As fiadas são uma hipótese visual. | assets, colisao, flora-corredor, geometria, mercado, planta, util |
 | `js/mundo/quarteirao-056.js` | O centro é o do envelope real. A frente dos GLBs V2 aponta para +Z local. | assets, casas-textura, colisao, config, fachadas-056, gente-056, planta, usos-056 |
+| `js/mundo/quarteirao-024.js`, `js/mundo/gente-024.js` | quarteirão "Vida de bairro" e suas nove pessoas (D-150) | planta, colisao, assets, tarefas |
 | `js/mundo/tochas.js` | Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Ligadas por padrão; ?tochas=antigo desliga. | agora, casa-nikos, ceramico, colisao, planta, quarteirao-056, quarteirao-experimental, residencial, util |
 | `js/mundo/usos-056.js` | ver o comentário no início do arquivo. | assets, ceramico |
 | `js/ui/bolsa.js` | Bolsa de óbolos (purse do original) e relógio de água (clock do original): elementos criados aqui, sem mexer no jogo.html. | descobertas |

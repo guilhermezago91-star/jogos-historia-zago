@@ -1300,3 +1300,10 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Modelos:** fila com Nikos na frente (`preload` no HTML); interiores e esculturas grandes vêm por proximidade ou no fim.
 - **Câmera** (`jogador/raio.js`): árvore de caixas no lugar da busca triângulo a triângulo; mesmo resultado.
 - **Pilotos 019, 065 e 067:** a cor aprovada dependia da ordem de chegada das fotos; agora é fixa (`copiaCorCheia`).
+
+## D-150 — Quarteirão 024 "Vida de bairro" (22/12/2026, branch `nikos-2-quarteirao-024`)
+
+- **Pedido do professor:** poço da esquina, casa da tecelã e pátio do escultor no lugar do bloco 024, com nove pessoas. Visual aprovado e envio autorizado em 22/12/2026.
+- **Modelos novos** (Blender, a partir da prancha "Vida de Bairro em Atenas, 415 a.C."): `modelos/quarteirao-024/` (3.977, 11.392 e 11.221 triângulos). A oliveira é do 0 A.D. (CC BY-SA 3.0), com crédito no Livro.
+- **Como funciona:** `js/mundo/quarteirao-024.js` e `gente-024.js`. O bloco simples só sai quando os três modelos chegam. `?quarteirao024=antigo` volta ao bloco; `?inicio=024` começa ali. Ninguém abre conversa.
+- Celular e computador da escola não testados.

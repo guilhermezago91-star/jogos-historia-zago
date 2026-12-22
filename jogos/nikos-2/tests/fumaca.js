@@ -86,6 +86,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/acropole\/cavalo-troia\.glb$/, // D-119
     /\/jogos\/nikos-2\/modelos\/acropole\/partenon-(esculturas(-teste)?|(frontoes|relevos)-(figuras|cavalos))\.glb$/, // D-105 a D-107
     /\/jogos\/nikos-2\/modelos\/acropole\/erecteion-cariatide\.glb$/, // D-108
+    /\/jogos\/nikos-2\/modelos\/quarteirao-024\/(casa-da-tecela|poco-da-esquina|patio-do-escultor)\.glb$/, // D-150
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -98,6 +99,12 @@ async function rodarTudo() {
   ok('Paredes externas bloqueiam', !livre(0, -8) && !livre(0, 8) && !livre(-9, 0) && !livre(9, -5) && !livre(9, 5));
   ok('Portão, pátio, cozinha e quartos livres', livre(9, 0) && livre(3, 1) && livre(2.6, -5.4) && livre(-5.2, -1.5) && livre(-6, 6));
   ok('Mesa, fogareiro, colunas e pithos bloqueiam', !livre(4.5, -1.55) && !livre(5.4, -6.2) && !livre(-2.5, 2.9) && !livre(7.7, 4.2));
+
+  // quarteirão 024 (D-150): bloco trocado, paredes barram, rua e pátio do escultor livres
+  { for (let i = 0; i < 300 && !N().q024.pronto && !N().q024.falhou; i++) await sleep(50);
+    const q = N().q024, c = C.COLLIDERS || [];
+    ok('D-150: quarteirão 024 com três construções e colisão, sem o bloco simples', q.pronto && q.pecas.length === 3 && q.colisores > 100 && !c.some(o => o.tag === 'block:block_024'), q);
+    ok('D-150: dá para andar na rua do poço', C.canStand(-6, -82) && C.canStand(-13, -85.2) && C.canStand(-17.2, -95)); }
 
   // começar do zero
   localStorage.removeItem('atenas-nikos2-modular-missao-v1');

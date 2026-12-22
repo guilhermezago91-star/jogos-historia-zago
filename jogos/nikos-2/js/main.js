@@ -9,9 +9,10 @@ import { soltarModelos, modelosEsperando } from './motor/assets.js';
 import { iniciarCeu, atualizarCeu, porHora } from './mundo/ceu.js';
 import { vestirChao, espalharSoltos } from './mundo/chao.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
-import { construirCidade, BLOCO_022, BLOCO_056 } from './mundo/cidade.js';
+import { construirCidade, BLOCO_022, BLOCO_056, BLOCO_024 } from './mundo/cidade.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
 import { construirQuarteirao056, atualizarQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
+import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
 import { construirAtletas, atualizarAtletas } from './mundo/academia-atletas.js';
@@ -120,6 +121,7 @@ function atualizar(dt, t) {
   if (feito.has('ceramicoPovo')) atualizarCeramicoPovo(dt);
   if (feito.has('gente')) atualizarCeramicoGente(dt);
   atualizarQuarteirao056(dt);
+  atualizarQuarteirao024(dt);
   if (feito.has('pecas')) atualizarPecas0ad();
   if (feito.has('pnyx')) atualizarPnyxPovo(dt);
   if (feito.has('teatro')) atualizarTeatro(dt);
@@ -214,6 +216,7 @@ function* montarPerto(guardar) {
       construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
       construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022 (?quarteirao=antigo desliga)
       guardar.quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
+      guardar.quarteirao024 = construirQuarteirao024(scene, BLOCO_024);
     }],
     ['Desenhando a ágora…', () => construirAgora(scene)],
     [null, () => {
@@ -363,8 +366,8 @@ async function iniciar() {
   progresso(.78, 'Abrindo o portão…');
   await estrearAte(RAIO_PERTO);
   pertoOk = true; marcar('pronto');
-  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056';
-  const direto = visita || atalho056 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
+  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = busca.get('inicio') === '024';
+  const direto = visita || atalho056 || atalho024 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
   if (!direto) { abrirPerto(); await esperar(0); }          // quem já clicou entra agora
   if (TESTE) window.__nikos2cedo = { P, colisao, ESTREIA, carga: MARCAS };   // para medir o jogo enquanto a cidade ainda chega
   soltarModelos();
@@ -390,7 +393,8 @@ async function fimDaEstreia() {
 async function entradaDireta(visita, atalho056, G) {
   const edificio = visita && (await G.edificiosCeramico, inicioEdificioCeramico(visita));
   const pronto056 = atalho056 && await G.quarteirao056;
-  let lugar = null;
+  const pronto024 = new URLSearchParams(location.search).get('inicio') === '024' && await G.quarteirao024;
+  let lugar = pronto024 ? INICIO_024 : null;
   if (edificio && colisao.canStand(edificio[0], edificio[1])) lugar = edificio;
   else if (pronto056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) lugar = INICIO_056;
   else if (INICIO_PROMACHOS) lugar = [LOC.promachos.x - 6.5, LOC.promachos.z + 4, Math.atan2(6.5, -4)];
@@ -406,7 +410,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

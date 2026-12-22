@@ -463,3 +463,5 @@ D-148. Horizonte experimental da Atica em jogo.html?horizonte=1. A abertura norm
 Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite apenas o caminho D-148 quando ativado.
 
 - 22/12/2026 (branch `nikos-2-abre-rapido`): menu imediato, controle antes de a cidade terminar, cidade montada aos poucos, fim das travadas de 2 a 4 s e câmera mais leve. Ver D-149.
+
+- 22/12/2026 (branch `nikos-2-quarteirao-024`): quarteirão 024 com poço, casa da tecelã, pátio do escultor e gente. Ver D-150.
