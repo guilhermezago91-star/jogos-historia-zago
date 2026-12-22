@@ -22,6 +22,8 @@ import { PONTOS_TEATRO } from './teatro-atividades.js';
 import { CASAS_BAIRRO } from '../config.js';
 import { VISITAS } from '../mundo/casas-visita.js';
 import { VISITA_TXT } from './casas-visita-textos.js';
+import { SANTUARIOS } from '../mundo/santuarios.js';
+import { SANTUARIO_TXT } from './santuarios-textos.js';
 import { pontosAcademia } from './academia-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
@@ -40,6 +42,7 @@ function pontos() {
     ...PONTOS_TEATRO, // entrada e peça do Teatro de Dioniso (teatro-atividades.js, D-058)
     ...pontosAcademia(), // cartão da palestra da Academia (academia-atividades.js)
     ...pontosVisita(),
+    ...pontosSantuarios(),
     ...PONTOS_CER,    // casa, tear, oficina, Dípilo, mensageiro, taverna, jantar (ceramico-atividades.js)
     ...PONTOS_ATIV,   // direitos, sorteio e ânfora (agora-atividades.js)
     ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)
@@ -65,8 +68,10 @@ function pontos() {
 function pontosVisita() {
   if (!CASAS_BAIRRO) return {};
   Object.assign(CARTOES_TXT, VISITA_TXT);
-  return Object.fromEntries(VISITAS.filter(v => v.e && !v.fechada).map(v => [v.id, { p: v.porta, foco: [v.x, v.z, 1.6], r: 1.7, regiao: VISITA_TXT[v.id].regiao }]));
+  return Object.fromEntries(VISITAS.filter(v => v.e && !v.fechada && !v.recinto).map(v => [v.id, { p: v.porta, foco: [v.x, v.z, 1.6], r: 1.7, regiao: VISITA_TXT[v.id].regiao }]));
 }
+// Teseion, Dióscuros, Aglauro, Clepsidra, Pândemos, Trípodes, Ninfa, Calírroe e Agrótera (D-152)
+function pontosSantuarios() { Object.assign(CARTOES_TXT, SANTUARIO_TXT); return SANTUARIOS.cartoes; }
 export let CARTOES = [];   // {id, x, z, r, foco, t, sub, txt}
 
 // divide o texto em telas (como o splitPages do original, mas com telas maiores, porque o quadro é maior que o cartão)

@@ -2,8 +2,8 @@
 // base de pedra irregular, reboco gasto, telha de barro, poucas janelas para a rua e pátio interno. As casas ricas (poucas, espalhadas
 // entre as comuns e mais numerosas a oeste, em Mélite) são discretas por fora e têm sobrado e pátio com colunas.
 // A Planta C não muda: cada casa cabe dentro do quarteirão, e a colisão e a câmera continuam usando o volume do quarteirão (cidade.js).
-import { Hg } from './planta.js';
-import { addOBB } from './colisao.js';
+import { Hg, slopeAt } from './planta.js';
+import { addOBB, addCirc, solidHit } from './colisao.js';
 import { VISITAS, reservar, abrirLote } from './casas-visita.js';
 import { hash2, pointInPoly } from '../util.js';
 import { carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
@@ -124,6 +124,7 @@ function umaAgua(H, u0, u1, v0, v1, h, baixa, beira = BEIRA, inc = .26, fechar =
 /* ---------- aberturas, muros e miudezas ---------- */
 const quadro = (H, nome, u0, u1, y0, y1, v, cor = BRANCO) => { const [a, b] = DET[nome]; face(H, 3, [[u0, y0, v], [u1, y0, v], [u1, y1, v], [u0, y1, v]], [0, 0, -1], [[a, b], [a + LADO, b], [a + LADO, b + LADO], [a, b + LADO]], cor); };
 function porta(H, u, v, larg = 1, alt = 2.05, nobre = false) {
+  H.porta = [u, v, larg];
   const y = H.solo(u, v) + .1, w = larg / 2, F = nobre ? [0, [1.12, 1.24, 1.42]] : [3, [.8, .78, .76]], e = nobre ? .2 : .12, op = { cor: F[1] };
   if (larg > 1.4) { quadro(H, 'porta', u - w, u, y, y + alt, v - .03); quadro(H, 'porta', u, u + w, y, y + alt, v - .03, [.94, .94, .94]); } else quadro(H, 'porta', u - w, u + w, y, y + alt, v - .03);
   if (nobre) { caixa(H, 0, u - w - e, u - w, y - .3, y + alt, v - .1, v, op); caixa(H, 0, u + w, u + w + e, y - .3, y + alt, v - .1, v, op); caixa(H, 0, u - w - e - .12, u + w + e + .12, y + alt, y + alt + .3, v - .14, v, op); }
@@ -286,6 +287,21 @@ function obra(b, casa) {
   for (let i = 0; i < 8; i++) for (let j = 0; j < 4; j++) { const n = Math.floor(R(0, 3.6) * (i / 8 + .35)); if (n) tronco(H, 2 + (w - 4) * i / 7, 2 + (d - 4) * j / 3, b.topo, Array.from({ length: n + 1 }, (_, k) => [.78 - k * .02, k * .75]).concat([[0, n * .75]]), vezes(CLARO, R(.86, .98)), 10); }
 }
 
+// caminho do aluno (casa, Ágora, Acrópole): coisas do dia a dia encostadas na parede, ao lado da porta (D-152)
+const CAMINHO = new Set(['010', '020', '021', '023', '032', '033', '034', '035', '043', '044', '045', '054', '055', '077', '078', '090'].map(n => 'block_' + n));
+export const SOLEIRAS = [];
+function soleira(H, w, ix, n) {
+  if (!H.porta || H.porta[1] > .1 || H.porta[2] > 1.4) return;
+  const tipo = Math.floor(hash2(ix * 7 + n, 91) * 5), lado = H.porta[0] > w / 2 ? -1 : 1, u = k => H.porta[0] + lado * k, V = -.3, P = (a, v) => [H.ax + H.ux * a + H.nx * v, H.az + H.uz * a + H.nz * v];
+  if (tipo === 4 || u(2.1) < .1 || u(2.1) > w - .1 || solidHit(...P(u(1.2), -2.2), .5) || slopeAt(...P(u(1.2), -.6)) > .25) return;   // só onde sobra rua para passar
+  const g = H.solo(u(1.3), V), cx = (a, b, y0, y1, v0, v1, cor) => caixa(H, 3, Math.min(u(a), u(b)), Math.max(u(a), u(b)), g + y0, g + y1, v0, v1, { cor });
+  if (tipo === 0) { jarro(H, u(.95), V, 1.05); jarro(H, u(1.45), V, .8); }
+  else if (tipo === 1) { detalhar(() => { cx(.85, 2.05, .4, .47, V - .17, V + .17, [.92, .86, .78]); for (const a of [.95, 1.87]) cx(a, a + .08, 0, .4, V - .14, V + .14, [.7, .66, .62]); }); }
+  else if (tipo === 2) { jarro(H, u(.95), V, .95); detalhar(() => tronco(H, u(1.5), V, g, [[.16, 0], [.23, .3], [.21, .3], [.05, .24]], [1.2, .95, .55], 9)); }
+  else detalhar(() => { for (let i = 0; i < 3; i++) for (let j = 0; j < 3 - i; j++) { const a = .85 + j * .3 + i * .15; cx(a, a + .26, i * .2, i * .2 + .19, V - .2, V + .22, [.8 - i * .06 + j * .05, .74, .66]); } });   // lenha
+  for (const a of tipo === 1 ? [1.1, 1.45, 1.8] : [1, 1.45]) addCirc(...P(u(a), V), .2, 'soleira'); SOLEIRAS.push([...P(u(1.3), V), tipo]);
+}
+
 export function* construirCasasBairro(scene, blocos) {
   const t0 = performance.now(), M = materiais(), grupo = new THREE.Group(), L = new Map(), arvores = []; grupo.name = 'casas de bairro';
   for (const [b, ix] of blocos) {
@@ -303,7 +319,7 @@ export function* construirCasasBairro(scene, blocos) {
         continue;
       }
       if (f.rica) H.cor = [1.06, 1.1, 1.18];
-      (f.rica ? casaRica : casaComum)(H, f.w, f.d, arvores); CASAS_ESTADO[f.rica ? 'ricas' : 'comuns']++;
+      (f.rica ? casaRica : casaComum)(H, f.w, f.d, arvores); if (!f.rica && CAMINHO.has(b.id)) soleira(H, f.w, ix, feitas.indexOf(f)); CASAS_ESTADO[f.rica ? 'ricas' : 'comuns']++;
       CASAS_ESTADO.casas.push({ bloco: b.id, c: f.c, w: +f.w.toFixed(1), d: +f.d.toFixed(1), rica: !!f.rica, desnivel: +(hi - lo).toFixed(2) });
     }
     if (b.obra) obra(b, casa);

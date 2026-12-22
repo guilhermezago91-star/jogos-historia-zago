@@ -22,7 +22,7 @@ let via, eixo;   // Via Panatenaica (a malha para antes dela) e a trilha inteira
 const cobre = (x, z) => Math.min(Math.max(Math.min(noPe(x, z) + FOLGA, daRua(x, z) * ladoRua(x, z) - 1.7), x < 2 ? MEIA + 1.6 - distVia(eixo, x, z) : -1), distVia(via, x, z) - 2.4);
 
 // rocha rachada onde aspero = 1, terra onde é 0; a beirada fica transparente e se funde ao chão da cidade
-function material(lajedo, rocha) {
+export function material(lajedo, rocha) {
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: !rocha, polygonOffset: !rocha, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
   mat.onBeforeCompile = s => {
     s.uniforms.lajedo = lajedo;

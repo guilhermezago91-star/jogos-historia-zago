@@ -77,6 +77,8 @@ import { atualizarBrauronion } from './mundo/brauronion.js';
 import { construirMusas } from './mundo/musas.js';
 import { construirAreopago } from './mundo/areopago.js';
 import { atualizarTribunal } from './mundo/areopago-tribunal.js';
+import { construirMoradores, atualizarMoradores } from './mundo/gente-casas.js';
+import { construirSantuarios, atualizarSantuarios } from './mundo/santuarios.js';
 import { construirAsclepio, atualizarAsclepio } from './mundo/asclepio.js';
 import { ligarAsclepio } from './missao/asclepio-atividades.js';
 import { construirZeusPolieu } from './mundo/zeus-polieu.js';
@@ -120,6 +122,7 @@ function atualizar(dt, t) {
   if (feito.has('arreforas')) atualizarCasaArreforas();
   if (feito.has('asclepio')) atualizarAsclepio(t);
   if (feito.has('tribunal')) atualizarTribunal(t);
+  if (feito.has('santuarios')) { atualizarSantuarios(t); atualizarMoradores(); }
   if (feito.has('extras')) atualizarExtrasAgora(dt, t);
   if (feito.has('ceramicoPovo')) atualizarCeramicoPovo(dt);
   if (feito.has('gente')) atualizarCeramicoGente(dt);
@@ -273,6 +276,8 @@ function* montarLonge(guardar) {
     ['', () => construirSantuario(scene)],    // templo antigo de Dioniso (pegada da Planta C) e Odeão de Péricles reduzido (D-060)
     ['', () => construirMusas(scene)],   // Colina das Musas: rocha, mato e trilha (D-121)
     ['tribunal', () => construirAreopago(scene)],   // Areópago: rocha e trilha (D-129), tribunal no patamar (D-145)
+    ['', () => { if (CASAS_BAIRRO) construirMoradores(scene); }],   // gente nas casas abertas (D-152)
+    ['santuarios', () => construirSantuarios(scene)],   // nove santuários, fontes e a rua dos Trípodes (D-152)
     ['asclepio', () => construirAsclepio(scene)],   // santuário de Asclépio em obras, a oeste do teatro
     ['vivos', () => construirNovosAssets(scene)],   // objetos, soldados e animais dos modelos novos (D-085)
     ['edificios', () => { guardar.edificiosCeramico = construirEdificiosCeramico(scene); }],

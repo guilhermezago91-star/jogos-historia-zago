@@ -22,6 +22,8 @@ export const VISITAS = [
   { id: 'v_banhos', bloco: 'block_023', w: 12.9, d: 10.6, fora: [0, 1], t: .95 },
   { id: 'v_artemis', bloco: 'block_054', w: 9, d: 9.4, fora: [-1, 0], t: .35, colunas: 2 },
   { id: 'v_eleusinion', bloco: 'block_077', w: 9.4, d: 9.2, fora: [-.89, -.46], t: .5, colunas: 4 },
+  // recinto aberto: o lote fica vazio aqui e santuarios.js constrói o Teseion nele
+  { id: 's_teseion', bloco: 'block_079', w: 17, d: 13.5, fora: [0, 1], t: .5, recinto: true },
   // fechadas (tipo H07, periférica, com horta): só o exterior, perto da muralha e na fazenda
   { id: 'p_fazenda', glb: 'H07_A_Periferica', w: 11, d: 12, fixo: [204, -185, 0], fechada: true },
   { id: 'p_leste', bloco: 'block_060', glb: 'H07_B_Periferica', w: 12, d: 12, fora: [-1, 0], t: .5, fechada: true },
