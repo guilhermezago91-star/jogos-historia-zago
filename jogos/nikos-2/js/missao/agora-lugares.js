@@ -19,6 +19,9 @@ import { PONTOS_CER } from './ceramico-atividades.js';
 import { PONTOS_PNYX } from './pnyx-atividades.js';
 import { PONTOS_ACRO } from './acropole-atividades.js';
 import { PONTOS_TEATRO } from './teatro-atividades.js';
+import { CASAS_BAIRRO } from '../config.js';
+import { VISITAS } from '../mundo/casas-visita.js';
+import { VISITA_TXT } from './casas-visita-textos.js';
 import { pontosAcademia } from './academia-atividades.js';
 
 // descobertas do "Caderno" do original (DISCOVERY_ITEMS) que pertencem à ágora: aviso na primeira leitura
@@ -36,6 +39,7 @@ function pontos() {
     ...PONTOS_ACRO,   // subida, Propileus, Erecteion e Atena Prómacos (acropole-atividades.js, D-057)
     ...PONTOS_TEATRO, // entrada e peça do Teatro de Dioniso (teatro-atividades.js, D-058)
     ...pontosAcademia(), // cartão da palestra da Academia (academia-atividades.js)
+    ...pontosVisita(),
     ...PONTOS_CER,    // casa, tear, oficina, Dípilo, mensageiro, taverna, jantar (ceramico-atividades.js)
     ...PONTOS_ATIV,   // direitos, sorteio e ânfora (agora-atividades.js)
     ...PONTOS_POVO,   // vendedores de azeite e vinho, cambista, Casa da Moeda, prisão, Sócrates, sofista, senhor e escravizado, corda vermelha (agora-povo.js)
@@ -56,6 +60,12 @@ function pontos() {
     pao: { p: frente('padeiro'), foco: vend('padeiro'), r: 2.2 },                                 // a missão tem prioridade no mesmo ponto
     peixe: { p: frente('peixe'), foco: vend('peixe'), r: 2.2 }
   };
+}
+// casas abertas, banhos do bairro e recinto de Ártemis: o cartão fica na rua, diante da porta
+function pontosVisita() {
+  if (!CASAS_BAIRRO) return {};
+  Object.assign(CARTOES_TXT, VISITA_TXT);
+  return Object.fromEntries(VISITAS.filter(v => v.e && !v.fechada).map(v => [v.id, { p: v.porta, foco: [v.x, v.z, 1.6], r: 1.7, regiao: VISITA_TXT[v.id].regiao }]));
 }
 export let CARTOES = [];   // {id, x, z, r, foco, t, sub, txt}
 

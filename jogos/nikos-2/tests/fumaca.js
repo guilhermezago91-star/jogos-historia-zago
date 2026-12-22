@@ -315,7 +315,7 @@ async function rodarTudo() {
     // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho
     {
       const { LOTES, CASAS } = await import('../js/mundo/ceramico.js');
-      const V2 = (await import('../js/config.js')).RESID_V2, NCASAS = V2 ? 9 : 11, PERTO = 50;   // Interiores 06/12/2026: os 2 lotes do 019 têm casas da biblioteca residencial
+      const V2 = (await import('../js/config.js')).RESID_V2, NCASAS = V2 ? 9 : 11, PERTO = 95;   // Interiores 06/12/2026: os 2 lotes do 019 têm casas da biblioteca residencial
       for (let i = 0; i < 200 && LOTES.casas.length < NCASAS; i++) await sleep(50);
       // ponto do lote no eixo do modelo (a casa gira por ry): a = -1..1 ao longo de hx, b = -1..1 ao longo de hz
       const pt = (c, a, b) => [c.x + a * c.hx * Math.cos(c.ry) + b * c.hz * Math.sin(c.ry), c.z - a * c.hx * Math.sin(c.ry) + b * c.hz * Math.cos(c.ry)];
@@ -760,7 +760,7 @@ async function rodarTudo() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 66 cartões (44 com o Strategeion + 3 da Pnyx + 11 da Acrópole + 5 do teatro + 2 da Academia: a palestra e o marco + 1 do santuário de Asclépio), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 66 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 77 cartões (11 das casas de visita, banhos e templos + 44 com o Strategeion + 3 da Pnyx + 11 da Acrópole + 5 do teatro + 2 da Academia: a palestra e o marco + 1 do santuário de Asclépio), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 77 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .5, X0 = -300, Z0 = -230, W = 900, H = 800, st = new Uint8Array(W * H), I = (i, j) => j * W + i;
@@ -806,7 +806,7 @@ async function rodarTudo() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 68 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 79 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }

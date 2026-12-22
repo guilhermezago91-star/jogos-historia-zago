@@ -40,22 +40,38 @@ function tirarTriangulos(geo, fora) {
   return n;
 }
 
+// o ginásio do 0 A.D. sem escudos, lanças, ciprestes e relevo do frontão
+function ginasio(gl) {
+  const o = gl.scene.clone(true), tirar = [];
+  o.traverse(m => {
+    if (!m.isMesh) return;
+    const tris = (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
+    if (TIRAR.has(tris)) tirar.push(m);
+    else if (tris === COLUNAS) m.geometry = tirarTriangulos(m.geometry, (x, y, z) => z > .29 && Math.abs(x) > .18 && y > .04 && y < .14);   // lanças cruzadas
+    else if (tris === FRONTAO) m.geometry = tirarTriangulos(m.geometry, (x, y) => y > .27);                                                  // relevo dos frontões
+    m.castShadow = true; m.receiveShadow = true;
+  });
+  if (tirar.length !== TIRAR.size) console.warn('Academia: malhas a retirar não encontradas', tirar.length);
+  tirar.forEach(m => m.parent.remove(m));
+  return o;
+}
+// Liceu: o mesmo ginásio na pegada da Planta C; o volume simples só some quando o modelo chega
+export function trocarPorGinasio(scene, volume, x, z, w, d) {
+  carregarGLB('0ad/gymnasium.glb').then(gl => {
+    const o = ginasio(gl), b0 = new THREE.Box3().setFromObject(o), s0 = b0.getSize(new THREE.Vector3());
+    o.scale.setScalar(Math.min(w / s0.x, d / s0.z)); o.name = 'liceu'; o.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(o), c = b.getCenter(new THREE.Vector3());
+    o.position.set(x - c.x, Hg(x, z) - b.min.y - (b.max.y - b.min.y) * AFUNDA, z - c.z);
+    scene.add(o); volume.material.visible = false;
+  }).catch(e => console.warn('Liceu: fica o volume simples.', e && e.message));
+}
+
 export function construirAcademia(scene) {
   const g = new THREE.Group(); scene.add(g); ACADEMIA.g = g;
   // frente do modelo = +z, isto é, para o sul, onde termina a estrada da Academia (ry = 0)
   treino(g);
   carregarGLB('0ad/gymnasium.glb').then(gl => {
-    const o = gl.scene.clone(true), tirar = [];
-    o.traverse(m => {
-      if (!m.isMesh) return;
-      const tris = (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
-      if (TIRAR.has(tris)) tirar.push(m);
-      else if (tris === COLUNAS) m.geometry = tirarTriangulos(m.geometry, (x, y, z) => z > .29 && Math.abs(x) > .18 && y > .04 && y < .14);   // lanças cruzadas
-      else if (tris === FRONTAO) m.geometry = tirarTriangulos(m.geometry, (x, y) => y > .27);                                                  // relevo dos frontões
-      m.castShadow = true; m.receiveShadow = true;
-    });
-    if (tirar.length !== TIRAR.size) console.warn('Academia: malhas a retirar não encontradas', tirar.length);
-    tirar.forEach(m => m.parent.remove(m));
+    const o = ginasio(gl);
     const b0 = new THREE.Box3().setFromObject(o), sz = b0.getSize(new THREE.Vector3()), s = TAM / Math.max(sz.x, sz.z);
     o.scale.setScalar(s); o.rotation.y = ACADEMIA.ry;
     const y = Hg(ACADEMIA.x, ACADEMIA.z);

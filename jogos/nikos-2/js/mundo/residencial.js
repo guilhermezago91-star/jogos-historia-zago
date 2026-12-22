@@ -54,6 +54,52 @@ export function construirResidencial(scene) {
   });
 }
 
+// caixa de colisão de uma peça da casa, sem repetir a parede que outra casa já tem
+function criarRect(obbs, info) {
+  return (r, ox, oz, rot, dono, faixa) => {   // r = [x0, x1, z0, z1] no referencial da casa → caixa orientada no mundo
+    const hx = (r[1] - r[0]) / 2, hz = (r[3] - r[2]) / 2, [wx, wz] = girar(rot, (r[0] + r[1]) / 2, (r[2] + r[3]) / 2);
+    const cx = ox + wx, cz = oz + wz, ang = -rot, cs = Math.cos(ang), sn = Math.sin(ang);
+    const o = { cx, cz, hx, hz, c: cs, s: sn, dono };
+    // parede compartilhada: um retângulo inteiro dentro de outro de outra casa não vira colisor de novo
+    const amostras = [[0, 0], [.5, .5], [-.5, .5], [.5, -.5], [-.5, -.5]].map(([a, b]) => [cx + cs * a * hx - sn * b * hz, cz + sn * a * hx + cs * b * hz]);
+    if (obbs.some(q => q.dono !== dono && amostras.every(([x, z]) => dentroObb(q, x, z)))) { info.descartados++; return; }
+    if (!faixa) obbs.push(o);
+    addOBB(cx, cz, hx, hz, ang, 'residencial', faixa); info.colisores++;
+  };
+}
+// uma casa da biblioteca num lote: modelo, paredes, pisos, escadas e telhado que some quando Nikos entra (também em casas-visita.js)
+export function porCasa(cs, id, { grupo, glb, colisoes, obbs, info, dono = id }) {
+  const rect = criarRect(obbs, info);
+  const g = glb.scene.clone(true), kz = cs.kz || 1;   // kz: casa encurtada no fundo para caber no lote (RES-03)
+  g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.scale.z = kz;
+  g.name = cs.glb; corrigirMateriais(g); texturizarCasa(g); grupo.add(g);
+  const noLote = r => (kz === 1 ? r : [r[0], r[1], r[2] * kz, r[3] * kz, ...r.slice(4)]);   // o mesmo encurtamento nas colisões e nos pisos
+  const no = ini => g.children.find(n => n.name.startsWith(ini));
+  const paredes = no('Alvenaria'), telhado = no('Cobert'), vida = no('Vida'), sup = no('Pavimento'), escadas = no('Escadas');
+  for (const o of [paredes, telhado, sup]) if (o) o.traverse(m => { if (m.isMesh) { m.userData.residencial = true; OCLUSORES.push(m); } });
+  const cc = colisoes.casas[cs.glb] || [], niv = (colisoes.niveis || {})[cs.glb] || { pisos: [], guardas: [], altos: [] };
+  const corte = niv.altos.length ? cs.cota + niv.altos[0].corte : null, F = v => (v === null ? null : cs.cota + v);
+  (Array.isArray(cc) ? cc : cc.r).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono, corte === null ? undefined : [-1e9, corte]));
+  (cc.alto || []).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono + ':alto', [corte, 1e9]));
+  // chão próprio da casa (pisos dos cômodos, soleiras, degraus da escada e laje do sobrado) e guardas da escada
+  for (const p of niv.pisos.map(noLote)) {
+    const [wx, wz] = girar(cs.rot, (p[0] + p[1]) / 2, (p[2] + p[3]) / 2);
+    addPisoOBB(cs.x + wx, cs.z + wz, (p[1] - p[0]) / 2, (p[3] - p[2]) / 2, -cs.rot, cs.cota + p[4], p[5] === null ? -1e9 : cs.cota + p[5]); info.pisos++;
+  }
+  for (const g of niv.guardas.map(noLote)) {
+    const [wx, wz] = girar(cs.rot, (g[0] + g[1]) / 2, (g[2] + g[3]) / 2);
+    addOBB(cs.x + wx, cs.z + wz, (g[1] - g[0]) / 2, (g[3] - g[2]) / 2, -cs.rot, 'residencial-guarda', [g[4] === null ? -1e9 : F(g[4]), g[5] === null ? 1e9 : F(g[5])]); info.colisores++;
+  }
+  // chão elevado dentro da casa quando o terreno do lote fica abaixo da soleira (só para lotes alinhados aos eixos)
+  const quarto = Math.abs(Math.sin(cs.rot * 2)) < .01, meio = Math.abs(Math.cos(cs.rot)) < .01, w = meio ? cs.d : cs.w, d = meio ? cs.w : cs.d;
+  if (quarto && cs.cota - Hg(cs.x, cs.z) > .1) { addPiso(cs.x - w / 2, cs.x + w / 2, cs.z - d / 2, cs.z + d / 2, cs.cota); info.pisos++; }
+  // Interiores 06/12: com Nikos no andar de cima, as paredes do sobrado são cortadas na altura do peito (materiais próprios desta casa)
+  let corteSup = null;
+  if (sup) { corteSup = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6); for (const o of [sup, paredes]) if (o) o.traverse(m => { if (m.isMesh) { m.material = copiaCorCheia(m.material); m.material.clippingPlanes = [corteSup]; m.material.clipShadows = true; } }); }   // paredes também: os oitões do sobrado ficam na alvenaria
+  const casa = { id: cs.glb, piloto: id, x: cs.x, z: cs.z, rot: cs.rot, w: cs.w, d: cs.d, cota: cs.cota, interior: cs.interior, grupo: g, paredes, telhado, vida, sup, escadas, corte, corteSup, altos: niv.altos, dentro: false };
+  info.casas.push(casa); RESIDENCIAL_ESTADO.casas.push(casa); return casa;
+}
+
 function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
   const E = RESIDENCIAL_ESTADO;
   for (const id of Object.keys(pilotos)) {
@@ -74,16 +120,7 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
       if (PORTOES_ABERTOS.some(p => Math.hypot(p[0] - c.x, p[1] - c.z) < RAIO_PORTAO)) { o.visible = false; info.portoesAbertos++; }
     }
     const caixas = [];
-    const rect = (r, ox, oz, rot, dono, faixa) => {   // r = [x0, x1, z0, z1] no referencial da casa → caixa orientada no mundo
-      const hx = (r[1] - r[0]) / 2, hz = (r[3] - r[2]) / 2, [wx, wz] = girar(rot, (r[0] + r[1]) / 2, (r[2] + r[3]) / 2);
-      const cx = ox + wx, cz = oz + wz, ang = -rot, cs = Math.cos(ang), sn = Math.sin(ang);
-      const o = { cx, cz, hx, hz, c: cs, s: sn, dono };
-      // parede compartilhada: um retângulo inteiro dentro de outro de outra casa não vira colisor de novo
-      const amostras = [[0, 0], [.5, .5], [-.5, .5], [.5, -.5], [-.5, -.5]].map(([a, b]) => [cx + cs * a * hx - sn * b * hz, cz + sn * a * hx + cs * b * hz]);
-      if (obbs.some(q => q.dono !== dono && amostras.every(([x, z]) => dentroObb(q, x, z)))) { info.descartados++; return; }
-      if (!faixa) obbs.push(o);
-      addOBB(cx, cz, hx, hz, ang, 'residencial', faixa); info.colisores++;
-    };
+    const rect = criarRect(obbs, info);
     ci.r.forEach(r => rect(r, 0, 0, 0, 'impl'));
     ci.folhas.forEach(f => { if (!PORTOES_ABERTOS.some(p => Math.hypot(p[0] - f.c[0], p[1] - f.c[1]) < RAIO_PORTAO)) f.r.forEach(r => rect(r, 0, 0, 0, 'impl')); });
     // degraus e terraços acima do chão: chão elevado, para Nikos não afundar neles
@@ -93,36 +130,7 @@ function montar(scene, pilotos, colisoes, glbCasas, glbImpl) {
     }
 
     // casas
-    pil.casas.forEach((cs, i) => {
-      const g = glbCasas[cs.glb].scene.clone(true), dono = id + ':' + i, kz = cs.kz || 1;   // kz: casa encurtada no fundo para caber no lote (RES-03)
-      g.position.set(cs.x, cs.cota, cs.z); g.rotation.y = cs.rot; g.scale.z = kz;
-      g.name = cs.glb; corrigirMateriais(g); texturizarCasa(g); grupo.add(g);
-      const noLote = r => (kz === 1 ? r : [r[0], r[1], r[2] * kz, r[3] * kz, ...r.slice(4)]);   // o mesmo encurtamento nas colisões e nos pisos
-      const no = ini => g.children.find(n => n.name.startsWith(ini));
-      const paredes = no('Alvenaria'), telhado = no('Cobert'), vida = no('Vida'), sup = no('Pavimento'), escadas = no('Escadas');
-      for (const o of [paredes, telhado, sup]) if (o) o.traverse(m => { if (m.isMesh) { m.userData.residencial = true; OCLUSORES.push(m); } });
-      const cc = colisoes.casas[cs.glb] || [], niv = (colisoes.niveis || {})[cs.glb] || { pisos: [], guardas: [], altos: [] };
-      const corte = niv.altos.length ? cs.cota + niv.altos[0].corte : null, F = v => (v === null ? null : cs.cota + v);
-      (Array.isArray(cc) ? cc : cc.r).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono, corte === null ? undefined : [-1e9, corte]));
-      (cc.alto || []).forEach(r => rect(noLote(r), cs.x, cs.z, cs.rot, dono + ':alto', [corte, 1e9]));
-      // chão próprio da casa (pisos dos cômodos, soleiras, degraus da escada e laje do sobrado) e guardas da escada
-      for (const p of niv.pisos.map(noLote)) {
-        const [wx, wz] = girar(cs.rot, (p[0] + p[1]) / 2, (p[2] + p[3]) / 2);
-        addPisoOBB(cs.x + wx, cs.z + wz, (p[1] - p[0]) / 2, (p[3] - p[2]) / 2, -cs.rot, cs.cota + p[4], p[5] === null ? -1e9 : cs.cota + p[5]); info.pisos++;
-      }
-      for (const g of niv.guardas.map(noLote)) {
-        const [wx, wz] = girar(cs.rot, (g[0] + g[1]) / 2, (g[2] + g[3]) / 2);
-        addOBB(cs.x + wx, cs.z + wz, (g[1] - g[0]) / 2, (g[3] - g[2]) / 2, -cs.rot, 'residencial-guarda', [g[4] === null ? -1e9 : F(g[4]), g[5] === null ? 1e9 : F(g[5])]); info.colisores++;
-      }
-      // chão elevado dentro da casa quando o terreno do lote fica abaixo da soleira (só para lotes alinhados aos eixos)
-      const quarto = Math.abs(Math.sin(cs.rot * 2)) < .01, meio = Math.abs(Math.cos(cs.rot)) < .01, w = meio ? cs.d : cs.w, d = meio ? cs.w : cs.d;
-      if (quarto && cs.cota - Hg(cs.x, cs.z) > .1) { addPiso(cs.x - w / 2, cs.x + w / 2, cs.z - d / 2, cs.z + d / 2, cs.cota); info.pisos++; }
-      // Interiores 06/12: com Nikos no andar de cima, as paredes do sobrado são cortadas na altura do peito (materiais próprios desta casa)
-      let corteSup = null;
-      if (sup) { corteSup = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e6); for (const o of [sup, paredes]) if (o) o.traverse(m => { if (m.isMesh) { m.material = copiaCorCheia(m.material); m.material.clippingPlanes = [corteSup]; m.material.clipShadows = true; } }); }   // paredes também: os oitões do sobrado ficam na alvenaria
-      const casa = { id: cs.glb, piloto: id, x: cs.x, z: cs.z, rot: cs.rot, w: cs.w, d: cs.d, cota: cs.cota, interior: cs.interior, grupo: g, paredes, telhado, vida, sup, escadas, corte, corteSup, altos: niv.altos, dentro: false };
-      info.casas.push(casa); E.casas.push(casa);
-    });
+    pil.casas.forEach((cs, i) => porCasa(cs, id, { grupo, glb: glbCasas[cs.glb], colisoes, obbs, info, dono: id + ':' + i }));
 
     // perímetro do quarteirão: onde não há parede nem casa por mais de TRECHO_FECHAR u, o miolo é privado e fica fechado por colisão
     const poly = bloco.polygon, muros = new Batch();

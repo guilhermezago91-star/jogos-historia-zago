@@ -61,6 +61,7 @@ function hitCollider(c, x, z, r) {
     return ddx * ddx + ddz * ddz < r * r;
   }
   if (c.t === 'c') { const a = x - c.cx, b = z - c.cz, R = c.R + Math.min(r, c.raioMaximo); return a * a + b * b < R * R; }
+  if (c.furos && c.furos.some(f => { const dx = x - f.x, dz = z - f.z, u = dx * f.c - dz * f.s, v = dx * f.s + dz * f.c; return Math.abs(u) <= f.hw && v >= f.z0 && v <= f.z1; })) return false;   // lote aberto à visita (casas-visita.js)
   if (pointInPoly(x, z, c.poly)) return true;
   return polyDist(x, z, c.poly) < r;
 }

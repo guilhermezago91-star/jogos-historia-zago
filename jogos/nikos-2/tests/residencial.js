@@ -17,11 +17,12 @@ async function rodarTudo() {
   const R = { passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); return cond; };
   const errosJS = [], onErr = e => errosJS.push(String(e.message || e.reason || e)); addEventListener('error', onErr); addEventListener('unhandledrejection', onErr);
   const errosConsole = [], ce = console.error; console.error = (...a) => { errosConsole.push(a.map(String).join(' ')); ce.apply(console, a); };
-  const { P, colisao: C, CARTOES, CONVERSAS, residencial: E } = N();
+  const { P, colisao: C, CARTOES, CONVERSAS, residencial: E0 } = N(), E = Object.create(E0);
   const PL = await import('../js/mundo/planta.js'), U = await import('../js/util.js');
   document.getElementById('inicio').hidden = true; P.locked = false;
   const sal = { x: P.x, z: P.z, face: P.face };
   for (let i = 0; i < 100 && !E.pronto && !E.falhou; i++) await sleep(200);   // as casas carregam em segundo plano
+  E.casas = E.casas.filter(c => E.pilotos[c.piloto]);   // só as dos três pilotos; as de visita têm teste próprio (casas-visita.js)
 
   // ---------- carga ----------
   ok('Os três quarteirões carregaram, sem falha', E.pronto && !E.falhou, { pronto: E.pronto, falhou: E.falhou });

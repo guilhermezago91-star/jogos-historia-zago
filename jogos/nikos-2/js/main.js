@@ -1,5 +1,5 @@
 // Inicialização e loop principal do protótipo modular (capítulo 1 do Livro dos Deuses na Planta C).
-import { DATA_URL, TESTE, INICIO_PILOTO } from './config.js';
+import { DATA_URL, TESTE, CASAS_BAIRRO, INICIO_PILOTO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
@@ -9,7 +9,10 @@ import { soltarModelos, modelosEsperando } from './motor/assets.js';
 import { iniciarCeu, atualizarCeu, porHora } from './mundo/ceu.js';
 import { vestirChao, espalharSoltos } from './mundo/chao.js';
 import { carregarPlanta, Hg, LOC } from './mundo/planta.js';
-import { construirCidade, BLOCO_022, BLOCO_056, BLOCO_024 } from './mundo/cidade.js';
+import { construirCidade, terminarCasasBairro, BLOCO_022, BLOCO_056, BLOCO_024 } from './mundo/cidade.js';
+import { construirCasasVisita, VISITAS, VISITAS_ESTADO } from './mundo/casas-visita.js';
+import { atualizarMobilia } from './mundo/casas-mobilia.js';
+import { atualizarCasasBairro, CASAS_ESTADO } from './mundo/casas-bairro.js';
 import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experimental.js';
 import { construirQuarteirao056, atualizarQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
 import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
@@ -128,6 +131,7 @@ function atualizar(dt, t) {
   atualizarDecoracaoCasa(t);
   atualizarJantar(dt, t);
   atualizarCamera(camera, dt);
+  atualizarCasasBairro(camera); atualizarMobilia();
   atualizarCoberturaCasa(P, camera);   // telhado da Casa de Nikos some quando ele entra (D-089)
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
@@ -215,6 +219,7 @@ function* montarPerto(guardar) {
     [null, () => {
       construirResidencial(scene);   // pilotos residenciais 019, 065 e 067 com as casas do Opus, no lugar dos blocos simples (D-074)
       construirQuarteirao022(scene, BLOCO_022);   // quarteirão experimental block_022 (?quarteirao=antigo desliga)
+      if (CASAS_BAIRRO) construirCasasVisita(scene);   // casas abertas à visita nos quarteirões
       guardar.quarteirao056 = construirQuarteirao056(scene, BLOCO_056);
       guardar.quarteirao024 = construirQuarteirao024(scene, BLOCO_024);
     }],
@@ -244,6 +249,7 @@ function* montarPerto(guardar) {
 // A ordem é a de sempre: vários lugares escolhem o próprio espaço olhando o que já foi montado antes deles.
 function* montarLonge(guardar) {
   const etapas = [
+    ['', () => terminarCasasBairro()],   // casas dos quarteirões distantes (D-151)
     ['', () => ligarOficina()],   // atividade da oficina de cerâmica (Cerâmico)
     ['', () => construirPovoAgora(scene)],    // vendedores, cambista, Sócrates, sofista, citas e o trabalhador da Casa da Moeda (Fase 7.2)
     ['extras', () => ornamentosExtras(scene)],      // marco, pedras, bancos, mercado, armeiro e cão da ágora (Fase 7.4)
@@ -410,7 +416,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

@@ -1,7 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CASAS_BAIRRO, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
 import * as MURALHA from './muralha.js';
 import { CHAO_NOVO, corChao } from './chao.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
@@ -9,6 +9,9 @@ import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './col
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
 import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { construirFloraCorredor } from './flora-corredor.js';
+import { construirCasasBairro } from './casas-bairro.js';
+import { trocarPorGinasio } from './academia.js';
+import { VISITAS } from './casas-visita.js';
 import { Batch, tileMesh, ribbon, ribbonMesh } from './geometria.js';
 import { construirViaPanatenaica } from './via-panatenaica.js';
 import { CAMINHOS_PLATO } from './acropole-chao.js';   // os caminhos do alto da Acrópole são desenhados lá (D-112)
@@ -36,13 +39,27 @@ const MONTADAS_FORA = new Set(['house',
 
 function add(scene, m, ocluir) { scene.add(m); if (ocluir) OCLUSORES.push(...(m.isGroup ? m.children : [m])); return m; }
 
+let terminar = null;
+export function* terminarCasasBairro() { if (terminar) yield* terminar(); }   // quadras distantes, logo depois do controle (main.js)
 export function* construirCidade(scene) {   // yield: a tela respira entre uma parte e outra (D-149)
   buildTerrain(scene); yield;
   buildRiverAndBridges(scene); yield;
   buildRoads(scene); yield;
   buildStructures(scene); yield;
   buildWallAndGates(scene); yield;
-  buildBlocks(scene); yield;
+  if (!CASAS_BAIRRO) { buildBlocks(scene); yield; }
+  else {   // antes do controle, só as quadras perto da casa de Nikos e as que têm lugar de visita; as outras vêm em terminarCasasBairro
+    const daCasa = b => VISITAS.some(v => v.bloco === b.id) || Math.hypot(b.polygon[0][0] - LOC.house.x, b.polygon[0][1] - LOC.house.z) < 62;
+    const casas = quais => D.urban_blocks.map((b, ix) => [b, ix]).filter(([b]) => !ehPiloto(b) && quais(b));
+    // o volume do quarteirão fica sem desenho: segue valendo para a câmera (residencial: não a atrapalha dentro das casas)
+    const semDesenho = g => g.children.forEach(m => { m.material.visible = false; m.userData.residencial = true; });
+    semDesenho(buildBlocks(scene, b => !ehPiloto(b) && daCasa(b))); const longe = buildBlocks(scene, b => !ehPiloto(b) && !daCasa(b)); yield;
+    const ret = (id, x, z, w, d, mais) => ({ id, polygon: [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2], [x + w / 2, z + d / 2], [x - w / 2, z + d / 2], [x - w / 2, z - d / 2]], detail: 'low', area: w * d, ...mais });
+    const fz = D.rural_plots.find(r => r.id === 'fazenda'), ol = STRUCT.olympieion, b = footprintBase(ol.x, ol.z, ol.w, ol.d);
+    const fora = [...FAZENDA.slice(1).map((o, n) => ret('fazenda_' + n, fz.x + o[0], fz.z + o[1], o[2], o[3])), ret('olimpieion', ol.x, ol.z, ol.w, ol.d, { obra: true, topo: b.hi + STYLE.olympieion.h })];
+    yield* construirCasasBairro(scene, casas(daCasa));
+    terminar = function* () { yield* construirCasasBairro(scene, casas(b => !daCasa(b)).concat(fora.map((b, i) => [b, 200 + i]))); semDesenho(longe); };
+  }
   if (Q022_NOVO) BLOCO_022 = buildBlocks(scene, separado022);
   if (Q056_EXPERIMENTAL) BLOCO_056 = buildBlocks(scene, separado056);
   if (Q024_NOVO) BLOCO_024 = buildBlocks(scene, separado024);
@@ -168,6 +185,7 @@ export function footprintBase(cx, cz, w, d) {
   [[-.5, -.5], [.5, -.5], [-.5, .5], [.5, .5], [0, 0]].forEach(o => { const h = Hg(cx + o[0] * w, cz + o[1] * d); lo = Math.min(lo, h); hi = Math.max(hi, h); });
   return { lo, hi };
 }
+const FAZENDA = [[-12, -10, 12, 8, 4.6], [10, -10, 10, 6, 3.2], [-10, 10, 8, 6, 3.4]];   // x, z, largura, fundo, altura
 function buildStructures(scene) {
   const bt = new Batch();
   D.footprints.forEach(f => {
@@ -178,7 +196,8 @@ function buildStructures(scene) {
     if (f.id === 'tholos' || f.shape === 'circle') return;
     let y0 = b.lo - 0.25, h = (b.hi - b.lo) + st.h + 0.25;
     if (st.plinth) { bt.box(cx, y0, cz, w + 1.6, (b.hi - b.lo) + 0.25 + st.plinth, d + 1.6, 0, 0xbfb7a3); y0 += st.plinth; h = (b.hi - b.lo) + st.h + 0.25 - st.plinth; }
-    bt.box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
+    if (f.id === 'lyceum' && CASAS_BAIRRO) { const l = new Batch(); l.box(cx, y0, cz, w, h, d, 0, st.c); trocarPorGinasio(scene, add(scene, l.mesh(), true), cx, cz, w, d); }
+    else bt.box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
     if (st.unfinished && f.id === 'erechtheion') // andaimes
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(o => bt.box(cx + o[0] * (w / 2 + 0.5), b.lo, cz + o[1] * (d / 2 + 0.5), 0.35, st.h + (b.hi - b.lo) + 1.8, 0.35, 0, 0x7a5a30));
     if (!st.walkable) addOBB(cx, cz, w / 2, d / 2, 0, f.id);
@@ -188,10 +207,10 @@ function buildStructures(scene) {
   // Demosion Sema: estelas (não sólidas)
   const ds = LOC.demosion_sema;
   for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) bt.box(ds.x - 3.4 + i * 3.4, Hg(ds.x, ds.z), ds.z - 1.8 + j * 3.6, 0.9, 1.6, 0.5, 0, 0xd2cec4);
-  // fazenda
+  // fazenda (com as casas de bairro, a sede é a H07_A de casas-visita.js)
   const fz = D.rural_plots.find(r => r.id === 'fazenda');
-  [[-12, -10, 12, 8, 4.6], [10, -10, 10, 6, 3.2], [-10, 10, 8, 6, 3.4]].forEach((o, n) => {
-    const x = fz.x + o[0], z = fz.z + o[1]; bt.box(x, Hg(x, z) - 0.1, z, o[2], o[4], o[3], 0, 0xb59a74); addOBB(x, z, o[2] / 2, o[3] / 2, 0, 'farm' + n);
+  FAZENDA.forEach((o, n) => {
+    const x = fz.x + o[0], z = fz.z + o[1]; if (!CASAS_BAIRRO) bt.box(x, Hg(x, z) - 0.1, z, o[2], o[4], o[3], 0, 0xb59a74); addOBB(x, z, o[2] / 2, o[3] / 2, 0, 'farm' + n);
   });
   add(scene, tileMesh(bt.mesh(), 80), true);
 }

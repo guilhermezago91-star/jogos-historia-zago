@@ -5,7 +5,7 @@
 //    laje do sobrado) fica alcançável. 2. Caminhada real com o teclado (simular): da rua até o fundo de cada cômodo e, nos
 //    sobrados, até o andar de cima, e volta para a rua. Também confere telhado/pavimento superior escondidos e câmera.
 const N = () => window.__nikos2;
-const PASSO = .2, SOBE = .45;
+let PASSO = .2; const SOBE = .45;
 
 function local2mundo(c, lx, lz) { return [c.x + lx * Math.cos(c.rot) + lz * Math.sin(c.rot), c.z - lx * Math.sin(c.rot) + lz * Math.cos(c.rot)]; }
 
@@ -34,10 +34,13 @@ export async function rodar() {
   const { P, residencial: E, colisao: C, CAM } = N();
   document.getElementById('inicio').hidden = true; P.locked = false;
   for (let i = 0; i < 150 && !E.pronto && !E.falhou; i++) await new Promise(r => setTimeout(r, 200));
+  for (let i = 0; i < 150 && !N().visitasEstado.pronto && !N().visitasEstado.falhou; i++) await new Promise(r => setTimeout(r, 200));
   ok('Casas carregadas', E.pronto && !E.falhou);
   const col = await (await fetch('data/residencial/colisoes-v2.json')).json();
   R.casas = {};
   for (const c of E.casas) {
+    if (!col.casas[c.id]) continue;   // casas fechadas (H07): sem interior
+    PASSO = c.piloto === 'v_sobrado' ? .1 : .2;   // lote fora da grade de 0,2: a amostra grossa perde um canto do andar de cima
     const niv = col.niveis[c.id], nome = c.piloto + ' · ' + c.id;
     // rua: 1,4 u à frente do lote (frente = +z local); se cair em obstáculo, procura ao lado
     let x0, z0;

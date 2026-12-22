@@ -11,7 +11,7 @@ import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
 import { luzFixa } from '../motor/cena.js';
-import { RESID_V2, MURALHA_NOVA } from '../config.js';
+import { RESID_V2, MURALHA_NOVA, CASAS_BAIRRO } from '../config.js';
 import * as MURALHA from './muralha.js';
 
 const MADEIRA = 0x9c7a58, TELHA = 0x9a6c5a, ARGILA = 0xb4643c;
@@ -142,7 +142,7 @@ export function construirCeramico(scene) {
 // frente olha; porta = lado do modelo onde fica a porta (eixo local, conferido numa prancha das 4 casas pelos 4 lados).
 // Cada casa decide pela distância até Nikos: perto, aparece a casa do 0 A.D. (um InstancedMesh por parte de cada modelo, no máximo 24
 // chamadas de desenho, sejam quantas casas forem); longe, um bloco simples do tamanho do lote (todos numa malha instanciada só): sem buraco no quarteirão.
-const LOTE = 7, FUNDO = 6.6, PERTO_CASAS = 50, COR_LOTE = 0xbf9b77;   // 50 u: da porta da casa de Nikos (41 u) ficam os blocos da praça
+const LOTE = 7, FUNDO = 6.6, PERTO_CASAS = CASAS_BAIRRO ? 95 : 50, COR_LOTE = 0xbf9b77;   // 50 u: da porta da casa de Nikos (41 u) ficam os blocos da praça. Com as casas de bairro (D-151), 95: a caixa destoa das vizinhas.
 const PORTAS = { houseA: [-1, 0], houseC: [0, 1], houseB: [0, -1], houseD: [-1, 0] }, KITS = Object.keys(PORTAS);
 const FACHADAS = [
   { x: -133.6, z: -46.5, f: [-1, 0], k: 'houseA' }, { x: -133.6, z: -39.5, f: [-1, 0], k: 'houseC' },
@@ -159,12 +159,19 @@ function lotesDoJson() {
   (D.kerameikos_lots || []).forEach((l, i) => { if (!(RESID_V2 && l.block === 'block_019')) FACHADAS.push({ x: l.x, z: l.z, f: l.f, k: KITS[(i + 1) % KITS.length], bloco: l.block }); });
   FACHADAS.forEach(c => { c.porta = PORTAS[c.k]; });
 }
+// cubo unitário com telhado de duas águas, para as casas vistas de longe
+function casinhaDeLonge() {
+  const b = new Batch(), t = new THREE.CylinderGeometry(.62, .62, 1.06, 3, 1).rotateX(Math.PI / 2).rotateZ(Math.PI / 2 * 3);
+  t.computeBoundingBox(); const q = t.boundingBox; t.translate(-(q.min.x + q.max.x) / 2, -q.min.y, 0); t.scale(1.1 / (q.max.x - q.min.x), .3 / (q.max.y - q.min.y), 1);
+  b.box(0, 0, 0, 1, .68, 1, 0, 0xc79c68); b.geom(t.toNonIndexed().translate(0, .67, 0), 0x9a5236);
+  return b.mesh().geometry;
+}
 function construirFachadas(scene) {
   lotesDoJson();
   const centro = c => [c.x - c.f[0] * FUNDO / 2, c.z - c.f[1] * FUNDO / 2];
   // blocos de longe: um cubo instanciado por lote (as casas de perto zeram a própria instância)
-  const geo = new THREE.BoxGeometry(1, 1, 1); geo.translate(0, .5, 0);
-  const blocos = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: COR_LOTE }), FACHADAS.length);
+  const geo = CASAS_BAIRRO ? casinhaDeLonge() : new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0);
+  const blocos = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial(CASAS_BAIRRO ? { vertexColors: true } : { color: COR_LOTE }), FACHADAS.length);
   const Mb = FACHADAS.map(c => { const [x, z] = centro(c); return matriz(x, groundY(x, z) - .3, z, angDe(c.f), LOTE - .4, 4.8, FUNDO); });
   Mb.forEach((M, i) => blocos.setMatrixAt(i, M)); blocos.frustumCulled = false; blocos.receiveShadow = true; scene.add(blocos); LOTES.blocos = blocos; LOTES.longe = FACHADAS.length;
   LOTES.Mb = Mb;

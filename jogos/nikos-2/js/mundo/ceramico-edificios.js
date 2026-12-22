@@ -2,6 +2,8 @@
 // Os arquivos medidas.json usam a planta do Blender: +Y local vira -Z no jogo.
 import { P } from '../estado.js';
 import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
+import { CASAS_BAIRRO } from '../config.js';
+import { VISITAS, abrirLote } from './casas-visita.js';
 import { addCirc, addOBB, addPisoOBB, OCLUSORES } from './colisao.js';
 
 const EDIFICIOS = [
@@ -66,7 +68,7 @@ function registrarGeometria(c, med) {
     addOBB(x, z, Math.hypot(ponta[0] - pino[0], ponta[1] - pino[1]) / 2, .06,
       -c.rot - Math.atan2(ponta[1] - pino[1], ponta[0] - pino[0]), c.id + ':alavanca');
   }
-  if (c.id === 'banhos') {
+  if (c.pasta === 'banhos') {
     // Disco do piso sob a sala curva, aproximado por faixas baixas dentro da parede.
     const raio = 3.85, cx = -2, cy = .6, faixas = 20;
     for (let i = 0; i < faixas; i++) {
@@ -137,6 +139,7 @@ async function montar(scene, spec) {
     throw new Error('Grupos do modelo incompletos');
   }
   const c = { ...spec, ...transformacao(spec), construcao, coberturas, superior, medidas };
+  if (spec.lote) abrirLote(spec.lote);
   c.noInterior = registrarGeometria(c, medidas);
   scene.add(construcao);
   construcao.updateMatrixWorld(true);
@@ -145,6 +148,8 @@ async function montar(scene, spec) {
 }
 
 export function construirEdificiosCeramico(scene) {
+  const v = CASAS_BAIRRO && VISITAS.find(q => q.id === 'v_banhos' && q.e);   // banhos do bairro, dentro do quarteirão 023
+  if (v && !EDIFICIOS.some(e => e.id === 'banhos-bairro')) EDIFICIOS.push({ id: 'banhos-bairro', pasta: 'banhos', arquivo: 'banhos', x: v.x, z: v.z, y: v.cota + .015, rot: v.rot, rua: [-2, -8.7], lote: v });
   return Promise.all(EDIFICIOS.map(spec => montar(scene, spec).catch(e => console.warn('Edifício do Cerâmico não carregado (' + spec.id + '):', e.message))));
 }
 

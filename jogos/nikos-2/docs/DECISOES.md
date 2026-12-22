@@ -1307,3 +1307,15 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Modelos novos** (Blender, a partir da prancha "Vida de Bairro em Atenas, 415 a.C."): `modelos/quarteirao-024/` (3.977, 11.392 e 11.221 triângulos). A oliveira é do 0 A.D. (CC BY-SA 3.0), com crédito no Livro.
 - **Como funciona:** `js/mundo/quarteirao-024.js` e `gente-024.js`. O bloco simples só sai quando os três modelos chegam. `?quarteirao024=antigo` volta ao bloco; `?inicio=024` começa ali. Ninguém abre conversa.
 - Celular e computador da escola não testados.
+
+## D-151 — Casas em todos os quarteirões e lugares de visita (22/12/2026, branch `nikos-2-casas-bairro`)
+
+- **Pedido do professor:** seguir para as outras quadras, com casas ricas, algumas portas fechadas, algumas casas abertas com coisas dentro, banhos públicos e a conferência das construções que faltavam. **Visual ainda não aprovado; nada enviado.**
+- **Casas:** cerca de 630 comuns e 7 ricas, nas formas e cores da prancha "Vida de Bairro em Atenas, 415 a.C.". São desenhadas por código, sem modelo novo. Cada uma cabe no quarteirão da Planta C, que não mudou. Portas fechadas.
+- **Abertas à visita, com cartão:** popular (block_033), oleiro (043), família média (066), Simão, o sapateiro (076), rica (045), loja (023), sobrado (078) e casa com pátio (057), com as casas da biblioteca residencial (H01 a H06) e móveis próprios. Também os banhos do bairro (023, segundo uso do modelo aprovado), Ártemis Aristóbule (054) e o Eleusínion (077), estes dois só por fora.
+- **H07 (periférica):** fechada, na fazenda (H07_A) e perto da muralha (H07_B no 060, H07_C no 072).
+- **Liceu:** o ginásio do 0 A.D. que a Academia já usava, no lugar da caixa. **Olimpieion:** tambores de coluna sobre a plataforma, obra parada.
+- **Hipóteses do jogo:** o lugar dos banhos dentro da cidade, a forma e o tamanho dos dois recintos, a forma do Liceu e o lugar exato da casa de Simão.
+- **Carga:** antes do controle, só as quadras perto da casa de Nikos e as que têm visita; o resto vem logo depois. `?casas=antigas` volta aos volumes.
+- **Ainda faltam na cidade:** Teseion, Anakeion (Dióscuros), Aglauro, Clepsidra, Afrodite Pândemos, rua dos Trípodes, santuário da Ninfa, Calírroe, Ártemis Agrótera e Cinosarges. O Pompeion não entra: é de cerca de 400 a.C.
+- Textos dos 11 cartões novos: a revisar pelo professor. Celular e computador da escola não testados.
