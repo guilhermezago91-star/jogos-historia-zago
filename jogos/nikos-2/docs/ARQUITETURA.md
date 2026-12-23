@@ -75,6 +75,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/pritaneu.js` | Pritaneu visitável, reconstituição hipotética (D-101) | agora-casa, assets |
 | `js/personagens/figura.js` | figura humana procedural do Nikos original + animação; lista `FIGURAS` (todas, menos Nikos) | — |
 | `js/personagens/animado.js` | troca o corpo de Nikos e dos NPCs elegíveis por esqueleto animado (Quaternius, `pessoas/UAL1_leve.glb`), seleciona clipes por velocidade e aplica poses; sem o GLB, ficam procedurais | motor/assets, motor/cena, figura |
+| `js/personagens/gente-leve.js` | longe da câmera, cada pessoa vira uma peça só, sem os ossos dos dedos; fora da tela, não é desenhada; tira dos clipes as trilhas paradas (D-156); `?gente=antiga` desliga | figura |
 | `js/personagens/nikos-corpo.js` | corpo, roupa e cabeça de Nikos feitos no Blender, presos ao esqueleto do `animado.js` (D-130); `?nikos=antigo` ou falha na carga mantém o boneco anterior | motor/assets |
 | `js/personagens/npcs.js` | pessoas paradas (criarNpc, registrarNpc), colisor, escondidas a mais de 90 u, `f.tarefa(t)`; `permitirCorte` (corpo animado cortado fora da tela) | estado, colisao, figura |
 | `js/jogador/entrada.js` | teclado: teclas seguradas, atalhos de uma pressão, limpar ao perder foco; também lê o botão de movimento do celular (`joy`, somado em `eixos()`) | — |

@@ -99,6 +99,19 @@ export async function rodar() {
   ok('desligando, todas voltam', J.escondidas === 0 && J.soltas.every(q => !q.escondida) && J.blocos.every(q => q.m.visible === q.ligado));
   J.longe = forca; n.desenhar();
 
+  // 7. gente mais leve (D-156)
+  const G = n.LEVE, { FIGURAS } = await import('../js/personagens/figura.js');
+  ok('gente leve vem ligada', G.ligada);
+  n.P.x = -35; n.P.z = -22; n.P.face = Math.PI / 2; n.CAM.snap = true; n.simular(60);
+  for (let i = 0; i < 150; i++) n.desenhar();
+  const leves = FIGURAS.filter(f => f.leve && f.leve.ligada && f.g.visible && f.man.visible);
+  ok('pessoas longe viram uma peça só', leves.length > 20 && leves.every(f => f.leve.malha.visible && f.leve.peles.every(p => !p.visible)), leves.length);
+  ok('quem está fora da tela não é desenhado', G.foraDaTela > 0 && FIGURAS.some(f => f.man && f.g.visible && !f.man.visible), G.foraDaTela);
+  ok('os pesos de cada ponto somam 1', leves.every(f => { const a = f.leve.malha.geometry.attributes.skinWeight.array; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] + a[i + 3] !== 255) return false; return true; }));
+  const longeDe = G.longe; G.longe = 1e4; n.desenhar();
+  ok('chegando perto, a pessoa volta ao corpo inteiro', leves.every(f => !f.leve.ligada && !f.leve.malha.visible && f.leve.peles.every(p => p.visible) && f.leve.pecas.every(p => p.o.layers.mask === 1)));
+  G.longe = longeDe; n.desenhar();
+
   return fim(r);
 }
 

@@ -7,6 +7,7 @@ import { carregarGLB } from '../motor/assets.js';
 import { camera } from '../motor/cena.js';
 import { FIGURAS } from './figura.js';
 import { P } from '../estado.js';
+import { LEVE, podarClipes } from './gente-leve.js';
 
 export const ESTADO = { total: 0, animadas: 0, pronto: false, erro: null };
 const ANIM = {};
@@ -146,7 +147,7 @@ const apoio = { Walk_Loop: 1.7 / (40/30), Jog_Fwd_Loop: 3.12 / (28/30), Sprint_L
 const passadas = Object.keys(apoio);
 
 function tocar(f, nome, fade = .3) {
-  if (f.cur === nome) return; const clip = f.clipesProprios?.[nome] || ANIM.clips[nome]; if (!clip) return;
+  if (f.cur === nome) return; const clip = f.clipesProprios?.[nome] || (!f.proprio && ANIM.leves || ANIM.clips)[nome]; if (!clip) return;
   let a = f.actions[nome]; if (!a) { a = f.actions[nome] = f.mixer.clipAction(clip); a.time = f.proprio ? 0 : Math.random() * clip.duration; }
   if (f.proprio) {
     // Uma troca interrompida continua com os pesos da pose visível.
@@ -248,7 +249,7 @@ function trocarCorpo(f) {
     if (!f.proprio) {
       if (!visivel(f.g)) return;
       const e = f.g.matrixWorld.elements, d = Math.hypot(e[12] - camera.position.x, e[14] - camera.position.z);
-      if (d > DIST_PERTO) { f.slow += dt; if (f.slow < .1) return; dt = f.slow; }
+      if (d > DIST_PERTO || !m.visible) { f.slow += dt; if (f.slow < (m.visible ? .1 : .4)) return; dt = f.slow; }   // !m.visible: fora da tela (gente-leve.js)
       f.slow = 0;
     }
     let st;
@@ -323,6 +324,7 @@ export async function animarNikos(nikos) {
     if (!THREE.SkeletonUtils) throw new Error('SkeletonUtils ausente');
     const g = await carregarGLB('pessoas/UAL1_leve.glb');
     ANIM.base = g.scene; ANIM.clips = {}; g.animations.forEach(c => { ANIM.clips[c.name] = c; });
+    if (LEVE.ligada) ANIM.leves = podarClipes(ANIM.clips, ANIM.base);
     ANIM.sitPelvis = alturaPelve('Sitting_Idle_Loop');
     if (!ANIM.clips.Idle_Loop) throw new Error('Animação de repouso ausente');
     if (nikos.preparar) await nikos.preparar;   // corpo modelado de Nikos (D-130)

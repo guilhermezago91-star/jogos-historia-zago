@@ -1356,3 +1356,13 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Correção:** uma caixa invisível do tamanho do prédio, com o telhado, só para a câmera (mesmo recurso das casas do Cerâmico). A aparência, a colisão e o lugar do prédio não mudaram.
 - **Teste:** `tests/fumaca.js` confere as posições e direções em volta da Prisão.
 - **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode subir").
+
+## D-156 — Pessoas mais leves (23/12/2026, branch `nikos-2-gente-leve`)
+
+- **Pedido do professor:** descobrir por que o jogo está lento; vistas a causa e as pranchas de antes e depois, publicar ("Pode publicar").
+- **Causa:** na Ágora, 161 a 165 pessoas ativas, cada uma com cerca de 7 pedidos de desenho e 65 ossos. Escondendo todas no teste, a Ágora foi de 23 para 37 FPS.
+- **Regra** (`personagens/gente-leve.js`): a mais de 18 passos da câmera, corpo, cabelo e roupa são desenhados como uma peça só, sem os ossos dos dedos; quem está fora da tela não é desenhado; as trilhas de animação que nunca se mexem não são calculadas (de 195 para cerca de 50). Peças com imagem ou transparência continuam soltas. `?gente=antiga` desliga.
+- **Ganho medido** (Intel UHD 620, 1366 × 768, as duas versões abertas no mesmo navegador, mediana de 6 amostras com muita oscilação): mercado da Ágora 15 para 21 FPS; vista geral da Ágora 30 para 43; Teatro 20 para 24; Partenon 16 para 21; rua das casas 16 para 21.
+- **Visual:** em cinco vistas, no máximo 0,008% dos pontos mudam.
+- **Custo:** cerca de 28 MB de memória depois de atravessar a Ágora (227 pessoas preparadas).
+- **Não testado:** celular e computador da escola. O mercado da Ágora segue abaixo de 30 FPS.

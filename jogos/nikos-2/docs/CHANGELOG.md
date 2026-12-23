@@ -474,3 +474,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 
 - `js/mundo/agora-predios.js`: a Prisão passa a barrar a câmera; corrige a placa laranja que cobria a tela ao lado dela (NIK-020).
 - `tests/fumaca.js`: nova conferência em volta da Prisão.
+
+## Pessoas mais leves — 23/12/2026 (D-156)
+
+- Pessoas longe da câmera são desenhadas como uma peça só, e quem está fora da tela não é desenhado. Mesma aparência e mais quadros por segundo.
