@@ -1322,7 +1322,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-152 — Nove santuários e fontes, moradores e objetos nas portas (22/12/2026, branch `nikos-2-santuarios`)
 
-- **Pedido do professor:** seguir para a próxima etapa (vida no caminho casa, Ágora, Acrópole) e fazer os nove lugares que faltavam. Envio ao site: aguardando o ok dele.
+- **Pedido do professor:** seguir para a próxima etapa (vida no caminho casa, Ágora, Acrópole) e fazer os nove lugares que faltavam. Envio ao site: aprovado por ele em 22/12/2026 ("Pode subir").
 - **Nove lugares, cada um com cartão:** Teseion (block_079), Dióscuros, Aglauro, Clepsidra, Afrodite Pândemos, rua dos Trípodes, Ninfa, Calírroe e Ártemis Agrótera. Ficam em `js/mundo/santuarios.js`; textos em `js/missao/santuarios-textos.js`. Não havia prancha para eles.
 - **Ilisso:** um trecho raso do rio, só visual, junto à Calírroe. A Planta C não mudou.
 - **Modelos:** nenhum novo na pasta. As cabras usam `0ad/goat.glb`, do acervo já creditado no Livro (0 A.D., CC BY-SA 3.0); os Dióscuros usam os heróis de `estatuas-agora.glb`.
