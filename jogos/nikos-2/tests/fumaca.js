@@ -44,6 +44,25 @@ const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.text
 const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
 // D-141/D-142: no jogo o W anda a MOV.ANDAR (4,45 u/s hoje); as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
+// NIK-020: quantas posições e direções em volta da Prisão deixam o prédio entre a câmera e Nikos
+export async function vistasTapadasPelaPrisao() {
+  const { P, CAM, colisao: C } = N(), { AGORA } = await import('../js/mundo/agora.js'), b = AGORA.predios.prisao;
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y };
+  const caixa = new THREE.Box3(new THREE.Vector3(b.x - b.w / 2 - .2, -5, b.z - b.d / 2 - .2), new THREE.Vector3(b.x + b.w / 2 + .2, C.groundY(b.x, b.z + b.d / 2 + 1) + 4.25, b.z + b.d / 2 + .2));
+  const olho = new THREE.Vector3(), ray = new THREE.Ray(), hit = new THREE.Vector3();
+  let vistas = 0, tapadas = 0;
+  for (let x = b.x - b.w / 2 - 8; x <= b.x + b.w / 2 + 8; x += 2) for (let z = b.z - b.d / 2 - 8; z <= b.z + b.d / 2 + 8; z += 2) {
+    if (!C.canStand(x, z)) continue;
+    for (let k = 0; k < 8; k++) {
+      Object.assign(P, { x, z, face: k * Math.PI / 4, y: C.groundY(x, z) }); CAM.snap = true; N().simular(1); vistas++;
+      olho.set(x, P.y + 1.55, z); const c = N().camera.position;
+      ray.origin.copy(olho); ray.direction.copy(c).sub(olho).normalize();
+      if (ray.intersectBox(caixa, hit) && hit.distanceTo(olho) < olho.distanceTo(c)) tapadas++;
+    }
+  }
+  Object.assign(P, antes); CAM.snap = true; N().simular(1);
+  return { vistas, tapadas };
+}
 export async function rodar() {
   const { MOV } = await import('../js/config.js'), v = MOV.ANDAR; MOV.ANDAR = 6;
   try { return await rodarTudo(); } finally { MOV.ANDAR = v; }
@@ -648,6 +667,7 @@ async function rodarTudo() {
     { const B = AGORA.entradas.bouleuterio, H = AGORA.entradas.heliaia, eB = { id: 'bouleuterion', ry: B.ry }, eH = { id: 'heliaia', ry: H.ry };
       ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
       ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && !C.canStand(...Wt(eH, 0, -1.55)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 1.5, -2)), [H.porta, H.dentro]); }   // D-095: a mesa das urnas fica no meio
+    { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
       const frente = e => { const E = AGORA.estoas.find(q => q.id === e); return [E.x + Math.sin(E.ry) * (E.prof / 2 + 2), E.z + Math.cos(E.ry) * (E.prof / 2 + 2)]; };

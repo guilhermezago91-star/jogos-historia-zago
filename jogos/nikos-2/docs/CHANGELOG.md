@@ -469,3 +469,8 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 22/12/2026 (branch `nikos-2-casas-bairro`): casas em todos os quarteirões, oito casas de visita mobiliadas, banhos do bairro, Eleusínion, Ártemis Aristóbule, Liceu e fazenda. Ver D-151.
 
 - 22/12/2026 (branch `nikos-2-santuarios`): nove santuários e fontes com cartão, moradores nas oito casas abertas e objetos nas portas do caminho. Ver D-152.
+
+## D-155 — câmera e a Prisão (23/12/2026, ainda não publicado)
+
+- `js/mundo/agora-predios.js`: a Prisão passa a barrar a câmera; corrige a placa laranja que cobria a tela ao lado dela (NIK-020).
+- `tests/fumaca.js`: nova conferência em volta da Prisão.

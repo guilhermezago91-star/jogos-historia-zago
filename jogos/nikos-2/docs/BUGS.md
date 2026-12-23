@@ -72,6 +72,7 @@ O professor avaliou o capítulo 1 e aprovou a continuidade. Correções no prot�
 |---|---|---|---|
 | NIK-018 | Média | **Corrigido** (D-065) | De costas para o templo antigo de Dioniso ou para o Odeão, a câmera entrava na parede e a tela ficava bege (só os telhados barravam a câmera desde a D-060, etapa 4). Reproduzido no painel do navegador em (85; 134), olhando para o norte, e pelo teste novo (3 de 4 posições). |
 | NIK-019 | Baixa | **Corrigido** (D-068) | Duas pessoas da plateia do teatro afundavam no morro (o lugar era escolhido pelo chão de andar, e a malha desenhada fica mais alta na escarpa). Reproduzido pelo teste novo e pelas capturas. |
+| NIK-020 | Média | **Corrigido** (D-155) | Ao lado da Prisão, de costas para ela, a câmera parava logo acima do telhado: uma superfície laranja lisa cobria metade da tela e Nikos virava silhueta. Acontecia só andando com o teclado (por exemplo, em −68; 19, olhando para o leste). A Prisão não estava entre as peças que barram a câmera. Medido antes: 528 de 4.152 posições e direções em volta dela; depois: 0. |
 
 ## Quarteirões-piloto residenciais (D-074, 06/12/2026) — pendências, não bugs corrigidos
 

@@ -7,7 +7,7 @@
 import { colocarPeca } from '../motor/assets.js';
 import { LOC } from './planta.js';
 import { footprintBase } from './cidade.js';
-import { groundY, addOBB, addCirc } from './colisao.js';
+import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { toldoPano } from './mercado.js';
 import { montarCasaDaMoeda } from './casa-moeda.js';
@@ -21,7 +21,7 @@ export function construirPredios(scene, H) {
   const { ref, telhado, rect, COR, AGORA } = H;
   const B = new Batch(), F = new Batch();   // F: o que brilha (fogo), sem sombreamento
   montarCasaDaMoeda(scene, AGORA);   // casa-moeda.js (prancha, D-101)
-  prisao(B, H);
+  prisao(scene, B, H);
   montarStrategeion(scene, AGORA);   // strategeion.js (prancha, D-101)
   montarPritaneu(scene, AGORA);      // pritaneu.js (prancha, D-101)
   cambista(B, H);
@@ -32,7 +32,7 @@ export function construirPredios(scene, H) {
 }
 
 /* ---------- Prisão (desmotério): a casa fechada com a grade de bronze; Sócrates ficará aqui em 399 a.C. (só se vê por fora) ---------- */
-function prisao(B, { ref, COR, AGORA }) {
+function prisao(scene, B, { ref, COR, AGORA }) {
   const { x, z, ry, w, d } = PRISAO, b = footprintBase(x, z, d + 1, w + 1), y0 = b.hi, T = ref(B, x, z, ry, y0);
   T.box(0, b.lo - y0 - .6, 0, w + 1.2, (y0 - b.lo) + .6, d + 1.2, COR.pedra);
   T.box(0, 0, 0, w, .4, d, COR.pedra);
@@ -44,6 +44,8 @@ function prisao(B, { ref, COR, AGORA }) {
   T.box(0, 3.75, 0, w + .4, .5, d + .4, COR.telha);                                                   // telhado
   for (let i = 0; i < 2; i++) T.box(2.5 - i * 3, .4, -d / 2 + 1.4, .9, .45, 2, COR.madeira);           // bancos de madeira (vistos pela grade)
   T.solid(0, 0, w / 2, d / 2, 'prisao');                                                              // fechada: não se entra
+  const oc = new Batch(); ref(oc, x, z, ry, y0).box(0, 0, 0, w + .4, 4.25, d + .4, 0);             // NIK-020: a câmera não entra no telhado
+  const m = oc.mesh(); m.material = new THREE.MeshBasicMaterial({ visible: false }); scene.add(m); OCLUSORES.push(m);
   AGORA.entradas.prisao = { fora: T.W(0, d / 2 + 3) };
   AGORA.predios.prisao = { x, z, w: d, d: w };
 }

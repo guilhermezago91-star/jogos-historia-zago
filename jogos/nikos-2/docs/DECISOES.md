@@ -1348,3 +1348,11 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Regra** (`motor/juntar.js`): peça com raio de até 1,2 passo some quando está a mais de `raio × 120` da câmera, nunca antes de 60 passos. Blocos de miudezas somem inteiros. A câmera e a colisão continuam vendo as peças. `?longe=nao` desliga (assim como `?juntar=antigo`).
 - **Ganho medido** (Intel UHD 620, 1366 × 768): cerca de 2 FPS no Teatro, na Ágora e no Partenon; nada na casa, nas ruas e nos Propileus.
 - **Visual:** em 188 vistas, no máximo 0,07% da imagem muda (vasos e detalhes das barracas ao fundo). Não conferido em movimento pelo professor.
+
+## D-155 — A câmera não entra mais no telhado da Prisão (23/12/2026, branch `claude/zen-mendel-a29a31`)
+
+- **Achado:** ao montar o antes e depois da D-153, apareceu uma placa laranja ao lado da Prisão. Era o telhado dela (NIK-020), e não vinha da D-153.
+- **Causa:** a Prisão é desenhada no lote de volumes simples de `agora-predios.js`, que nunca foi incluído em `OCLUSORES`.
+- **Correção:** uma caixa invisível do tamanho do prédio, com o telhado, só para a câmera (mesmo recurso das casas do Cerâmico). A aparência, a colisão e o lugar do prédio não mudaram.
+- **Teste:** `tests/fumaca.js` confere as posições e direções em volta da Prisão.
+- **Publicação:** aguarda o "pode subir" do professor.
