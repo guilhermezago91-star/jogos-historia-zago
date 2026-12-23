@@ -1355,4 +1355,4 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Causa:** a Prisão é desenhada no lote de volumes simples de `agora-predios.js`, que nunca foi incluído em `OCLUSORES`.
 - **Correção:** uma caixa invisível do tamanho do prédio, com o telhado, só para a câmera (mesmo recurso das casas do Cerâmico). A aparência, a colisão e o lugar do prédio não mudaram.
 - **Teste:** `tests/fumaca.js` confere as posições e direções em volta da Prisão.
-- **Publicação:** aguarda o "pode subir" do professor.
+- **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode subir").
