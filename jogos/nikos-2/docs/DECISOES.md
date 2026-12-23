@@ -1331,3 +1331,13 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Hipóteses do jogo:** a forma de todos os nove. O Teseion nunca foi achado; o lugar do Pândemos e o da Calírroe são discutidos; Aglauro fica na encosta leste por causa de uma inscrição do século III a.C.
 - **A conferir pelo professor (escrito de memória, sem fonte aberta nesta etapa):** o asilo no Teseion, as 500 cabras de Xenofonte, o templo da Agrótera e a cena do Fedro. Os nove textos estão por revisar.
 - **Fica de fora:** Cinosarges. Celular e computador da escola não testados.
+
+## D-153 — Mais quadros por segundo sem mudar a imagem (22/12/2026, branch `nikos-2-fps`)
+
+- **Pedido do professor:** o jogo estava dando 25 FPS; estudar, aplicar e publicar ("pode aplicar e publicar já").
+- **Medição de partida** (notebook i5-8265U, Intel UHD 620, 1366 × 768): o limite é o processador. Cerca de 42 mil peças recalculadas a cada quadro, 33 mil delas escondidas (esqueletos de quem está longe), e até 3.300 pedidos de desenho.
+- **Posições** (`motor/posicoes.js`): a matriz só é remontada quando posição, giro, tamanho ou grupo mudam; o que está escondido é recalculado quando volta a aparecer. Depende de partes internas da r128. `?posicoes=antigo` desliga.
+- **Blocos** (`motor/juntar.js`): depois de a cidade montada, peças paradas de materiais iguais na mesma quadra são desenhadas juntas. As originais ficam na camada `OCULTA` (a câmera e a colisão continuam vendo cada uma); peça que some volta ao desenho solto, peça que se mexe ou muda de material desfaz o bloco. `?juntar=antigo` desliga.
+- **Raios:** `intersectObject` e `intersectObjects` já enxergam as peças juntadas; só quem testa a camada por conta própria (como `jogador/raio.js`) precisa de `layers.enable(OCULTA)`.
+- **Visual:** em seis vistas, menos de 0,05% dos pontos diferentes do desenho antigo, no mesmo instante.
+- **Não foi feito:** esconder miudezas longe e simplificar casas distantes (mudam o visual). Teatro, Ágora e Partenon seguem abaixo de 30 FPS neste notebook.

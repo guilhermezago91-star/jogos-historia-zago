@@ -1,6 +1,7 @@
 // Câmera automática de 3ª/1ª pessoa (map-lab, D-014 a D-018): acompanha a direção de Nikos, desvia de obstáculos,
 // aproxima rápido e afasta devagar, sem saltos. Arrasto do mouse e roda são opcionais. Modo conversa: enquadra quem fala.
 import { maisPerto, aoAlcance } from './raio.js';
+import { OCULTA } from '../motor/juntar.js';
 import { clamp, angDiff } from '../util.js';
 import { P } from '../estado.js';
 import { Hv } from '../mundo/planta.js';
@@ -22,6 +23,7 @@ export const CAM = {
 };
 let drag = null, distAntesDoFoco = 9;
 const ray = new THREE.Raycaster(), _co = new THREE.Vector3(), _cd = new THREE.Vector3();
+ray.layers.enable(OCULTA);   // D-153: peças desenhadas em bloco continuam tapando a câmera
 
 /* ---------- entrada opcional do mouse ---------- */
 export function ligarMouse(canvas) {

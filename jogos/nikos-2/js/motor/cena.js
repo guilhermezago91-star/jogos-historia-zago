@@ -2,6 +2,7 @@
 import { BAIXO } from '../config.js';
 
 import { iniciarEstreia } from './estreia.js';
+import { ligarPosicoesParadas } from './posicoes.js';
 
 export let renderer, scene, camera;
 export const luzes = { hemi: null, sol: null };
@@ -14,6 +15,7 @@ THREE.ShaderChunk.lights_fragment_begin = THREE.ShaderChunk.lights_fragment_begi
 export function luzFixa(luz) { scene.attach(luz); return luz; }
 
 export function criarCena(canvas) {
+  ligarPosicoesParadas();   // D-153
   renderer = new THREE.WebGLRenderer({ canvas, antialias: !BAIXO });
   renderer.setPixelRatio(BAIXO ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.localClippingEnabled = true;   // corte das paredes do sobrado com Nikos no andar de cima (Interiores 06/12/2026)
