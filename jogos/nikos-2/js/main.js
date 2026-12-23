@@ -169,7 +169,7 @@ function quadro(now) {
   if (feito.has('pnyx')) prepararVistaPnyx(camera);
   const folga = Math.max(5, Math.min(12, dtRaw * 250));   // um quarto do quadro, de 5 a 12 ms
   if (ESTREIA.esperando) estrear(folga);   // D-149: o que chegou entra em cena, sem passar do tempo do quadro
-  vigiarJuntas();   // D-153
+  vigiarJuntas(camera);   // D-153
   renderer.render(scene, camera);
   trabalhar(folga);
   medirQuadro(dtRaw, renderer.info.render);
@@ -428,7 +428,7 @@ function expor() {
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); for (let i = 0; i < 6 && ESTREIA.esperando; i++) estrear(50, Infinity, true); vigiarJuntas(); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); for (let i = 0; i < 6 && ESTREIA.esperando; i++) estrear(50, Infinity, true); vigiarJuntas(camera); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {

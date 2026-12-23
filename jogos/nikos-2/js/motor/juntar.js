@@ -2,7 +2,10 @@
 // As peças originais continuam na cena, na camada OCULTA: a câmera, a colisão e o resto do jogo seguem enxergando cada uma.
 // Se uma peça some, o bloco sai e as originais voltam a ser desenhadas; se ela se mexe ou muda de material, o bloco é desfeito.
 export const OCULTA = 1;   // camada que a câmera não desenha; os raios precisam de layers.enable(OCULTA)
-export const JUNTAS = { blocos: [], pecas: 0, pronto: false, forcado: false, forcar };
+export const JUNTAS = { blocos: [], pecas: 0, pronto: false, forcado: false, forcar, longe: 0, soltas: [], escondidas: 0 };
+// D-154: miudezas muito longe não são desenhadas. A peça some a mais de `raio × JUNTAS.longe` da câmera (nunca antes de PERTO). ?longe=nao desliga.
+JUNTAS.longe = new URLSearchParams(location.search).get('longe') === 'nao' ? 0 : 120;
+const MIUDA = 1.2, PERTO = 60;
 
 const QUADRA = 40, MAIOR_PECA = 20000, LIGAR_POR_QUADRO = 6;
 const MAPAS = ['map', 'normalMap', 'bumpMap', 'alphaMap', 'aoMap', 'emissiveMap', 'roughnessMap', 'metalnessMap', 'envMap', 'lightMap'];
@@ -13,6 +16,7 @@ for (const nome of ['intersectObject', 'intersectObjects']) {
   const original = THREE.Raycaster.prototype[nome];
   THREE.Raycaster.prototype[nome] = function (...a) { this.layers.enable(OCULTA); return original.apply(this, a); };
 }
+const _v = new THREE.Vector3();
 const materiais = new Map();   // material → aparência no momento da junção
 
 // o que pode mudar durante o jogo num material
@@ -28,6 +32,8 @@ function chaveMaterial(m) {
 }
 
 function naCena(o) { for (let p = o; p; p = p.parent) { if (!p.visible) return false; if (p === cena) return true; } return false; }
+
+function emOsso(o) { for (let p = o.parent; p; p = p.parent) if (p.isBone) return true; return false; }
 
 function serve(o) {
   if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || Array.isArray(o.material)) return false;
@@ -78,15 +84,17 @@ function fundir(lista) {
 export function* juntarPecas(scene) {
   if (/juntar=antigo/.test(location.search)) { JUNTAS.pronto = true; return; }
   cena = scene; scene.updateMatrixWorld();
-  const grupos = new Map(), centro = new THREE.Vector3();
+  const grupos = new Map(), centro = new THREE.Vector3(), miudas = [];
+  const raioDe = o => { const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); return g.boundingSphere.radius * o.matrixWorld.getMaxScaleOnAxis(); };
   let n = 0;
   for (const raiz of scene.children.slice()) {
     raiz.traverse(o => {
+      if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && raioDe(o) <= MIUDA && !emOsso(o)) miudas.push(o);
       if (!serve(o)) return;
       const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere();
       centro.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);
       const chave = [chaveMaterial(o.material), Object.keys(g.attributes).map(k => k + g.attributes[k].itemSize).join(), Math.floor(centro.x / QUADRA), Math.floor(centro.z / QUADRA),
-        o === raiz ? '' : raiz.id].join('#');
+        o === raiz ? '' : raiz.id, raioDe(o) <= MIUDA ? 'miuda' : ''].join('#');
       let lista = grupos.get(chave); if (!lista) grupos.set(chave, lista = []); lista.push(o);
     });
     if (++n % 40 === 0) yield;
@@ -98,18 +106,42 @@ export function* juntarPecas(scene) {
     m.name = 'peças juntas'; m.visible = false; m.matrixAutoUpdate = false; m.raycast = () => { };   // os raios usam as originais
     for (const o of validas) if (!materiais.has(o.material)) materiais.set(o.material, aparencia(o.material));
     JUNTAS.blocos.push({
-      m, ligado: false, desfeito: false,
+      m, ligado: false, desfeito: false, longe: false,
+      raio: Math.max(...validas.map(raioDe)), bola: (m.geometry.computeBoundingSphere(), m.geometry.boundingSphere),
       pecas: validas.map(o => ({ o, mat: o.material, geo: o.geometry, versao: o.geometry.attributes.position.version, lugar: o.matrixWorld.elements.slice() }))
     });
     JUNTAS.pecas += validas.length;
     scene.add(m);
     yield;
   }
+  const juntadas = new Set(JUNTAS.blocos.flatMap(b => b.pecas.map(p => p.o)));
+  JUNTAS.soltas = miudas.filter(o => !juntadas.has(o)).map(o => ({ o, raio: raioDe(o), escondida: false }));
   JUNTAS.pronto = true;
 }
 
+// miudeza some quando está a mais de `limite` da câmera; volta um pouco antes, para não piscar na divisa
+const limiteDe = raio => Math.max(PERTO, raio * JUNTAS.longe);
+function esconderLonge(camera) {
+  const c = camera.position, v = _v;
+  JUNTAS.escondidas = 0;
+  for (const b of JUNTAS.blocos) {
+    if (b.raio > MIUDA) continue;
+    const longe = JUNTAS.longe > 0 && c.distanceTo(b.bola.center) - b.bola.radius > limiteDe(b.raio) - (b.longe ? 4 : 0);
+    if (longe !== b.longe) { b.longe = longe; b.m.visible = b.ligado && !longe; }
+    if (longe && b.ligado) JUNTAS.escondidas += b.pecas.length;
+  }
+  for (const p of JUNTAS.soltas) {
+    const e = p.o.matrixWorld.elements;
+    v.copy(p.o.geometry.boundingSphere.center).applyMatrix4(p.o.matrixWorld);
+    const longe = JUNTAS.longe > 0 && e[15] === 1 && c.distanceTo(v) > limiteDe(p.raio) - (p.escondida ? 4 : 0);
+    if (longe && p.o.layers.mask === 1) { p.o.layers.mask = 1 << OCULTA; p.escondida = true; }
+    else if (!longe && p.escondida) { p.o.layers.mask = 1; p.escondida = false; }
+    if (p.escondida) JUNTAS.escondidas++;
+  }
+}
+
 function ligar(b, sim) {
-  b.ligado = sim; b.m.visible = sim;
+  b.ligado = sim; b.m.visible = sim && !b.longe;
   for (const p of b.pecas) p.o.layers.mask = sim ? 1 << OCULTA : 1;
 }
 
@@ -122,7 +154,8 @@ function mudou(p, trocados) {
 }
 
 // a cada quadro, antes de desenhar: o bloco só vale enquanto todas as peças dele estão como na junção
-export function vigiarJuntas() {
+export function vigiarJuntas(camera) {
+  if (camera && JUNTAS.pronto) esconderLonge(camera);
   if (!cena || JUNTAS.forcado) return;
   const trocados = new Set();
   for (const [m, antes] of materiais) if (aparencia(m) !== antes) trocados.add(m);

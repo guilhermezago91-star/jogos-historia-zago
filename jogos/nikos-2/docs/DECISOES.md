@@ -1341,3 +1341,10 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Raios:** `intersectObject` e `intersectObjects` já enxergam as peças juntadas; só quem testa a camada por conta própria (como `jogador/raio.js`) precisa de `layers.enable(OCULTA)`.
 - **Visual:** em seis vistas, menos de 0,05% dos pontos diferentes do desenho antigo, no mesmo instante.
 - **Não foi feito:** esconder miudezas longe e simplificar casas distantes (mudam o visual). Teatro, Ágora e Partenon seguem abaixo de 30 FPS neste notebook.
+
+## D-154 — Miudezas muito longe não são desenhadas (23/12/2026, branch `nikos-2-fps`)
+
+- **Pedido do professor:** preparar o antes e depois do terceiro remédio da D-153 e, visto, publicar ("pode publicar").
+- **Regra** (`motor/juntar.js`): peça com raio de até 1,2 passo some quando está a mais de `raio × 120` da câmera, nunca antes de 60 passos. Blocos de miudezas somem inteiros. A câmera e a colisão continuam vendo as peças. `?longe=nao` desliga (assim como `?juntar=antigo`).
+- **Ganho medido** (Intel UHD 620, 1366 × 768): cerca de 2 FPS no Teatro, na Ágora e no Partenon; nada na casa, nas ruas e nos Propileus.
+- **Visual:** em 188 vistas, no máximo 0,07% da imagem muda (vasos e detalhes das barracas ao fundo). Não conferido em movimento pelo professor.

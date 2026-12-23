@@ -49,6 +49,7 @@ export async function rodar() {
   const J = n.juntas;
   if (!J) { ok('peças iguais são desenhadas juntas', false, 'sem juntas'); return fim(r); }
   for (let i = 0; i < 600 && !J.pronto; i++) await esperar(200);
+  const forca = J.longe; J.longe = 0;   // os blocos são conferidos sem a regra das miudezas longe (D-154), testada adiante
   for (let i = 0; i < 200; i++) n.desenhar();
   const vivos = J.blocos.filter(q => q.ligado);
   ok('peças iguais são desenhadas juntas', J.pecas > 1000 && vivos.length > 100, J.pecas + ' peças em ' + J.blocos.length + ' blocos, ' + vivos.length + ' ligados');
@@ -83,6 +84,20 @@ export async function rodar() {
   const junto = ver(); J.forcar(true); n.desenhar(); const solto = ver(); J.forcar(false); n.desenhar();
   const dif = junto.filter((v, i) => v !== solto[i]).length;
   ok('câmera enxerga as mesmas paredes', dif === 0, dif + ' de ' + poses.length);
+
+
+  // 6. miudezas longe (D-154)
+  ok('a regra das miudezas longe vem ligada', forca === 120, forca);
+  J.longe = 120; n.desenhar();
+  const fora = J.soltas.filter(q => q.escondida);
+  ok('miudezas longe não são desenhadas', J.escondidas > 500 && fora.length > 0, J.escondidas);
+  const alvo = fora[0], centro = () => alvo.o.geometry.boundingSphere.center.clone().applyMatrix4(alvo.o.matrixWorld);
+  ok('só some o que está a mais de 60 passos', fora.every(q => q.o.geometry.boundingSphere.center.clone().applyMatrix4(q.o.matrixWorld).distanceTo(n.camera.position) > 55));
+  const antes = n.camera.position.clone(); n.camera.position.copy(centro()).x += 5; n.desenhar();
+  ok('chegando perto, a miudeza volta', !alvo.escondida && alvo.o.layers.mask === 1);
+  n.camera.position.copy(antes); J.longe = 0; n.desenhar();
+  ok('desligando, todas voltam', J.escondidas === 0 && J.soltas.every(q => !q.escondida) && J.blocos.every(q => q.m.visible === q.ligado));
+  J.longe = forca; n.desenhar();
 
   return fim(r);
 }

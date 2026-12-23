@@ -17,7 +17,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/motor/tarefas.js` | montagem em fatias (D-149): `agendar`, `vez`, `trabalhar`; construção pesada nova pode ser `function*` com `yield` | — |
 | `js/motor/estreia.js` | cada objeto novo só aparece depois de preparado na placa de vídeo, do mais perto ao mais longe (D-149) | estado |
 | `js/motor/posicoes.js` | só recalcula a posição do que mudou e está à vista (D-153) | — |
-| `js/motor/juntar.js` | desenha em blocos as peças paradas iguais; camada `OCULTA`, `vigiarJuntas` por quadro (D-153) | — |
+| `js/motor/juntar.js` | desenha em blocos as peças paradas iguais; camada `OCULTA`, `vigiarJuntas` por quadro (D-153); miudezas muito longe não são desenhadas (D-154) | — |
 | `js/mundo/planta.js` | carrega a Planta C; relevo `Hg`/`Hv`, rio, inclinação | util |
 | `js/mundo/colisao.js` | colisores em grade, `canStand` (também bloqueia o fosso do Dípilo, `emFosso`), `tryMove`, `groundY`, pisos (`addPiso`), pontes, lista `OCLUSORES` da câmera | planta, config |
 | `js/mundo/geometria.js` | `Batch` (muitas caixas numa malha), `tileMesh`, fitas (`ribbon`, `ribbonMesh`; `ribbonSecao` com seção de vários vértices, D-078) | — |
