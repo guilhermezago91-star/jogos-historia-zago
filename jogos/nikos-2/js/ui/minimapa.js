@@ -8,7 +8,7 @@ let base = null, ctxP, ctxG, grande = false, pontosMapa = () => [];
 // cartões de lugar no mapa (como no original): laranja = ainda não lido, verde = lido. fn() → [[x, z, lido]]
 export function definirPontosMapa(fn) { pontosMapa = fn; }
 
-function desenharBase(ctx, W, H) {
+export function desenharBase(ctx, W, H, norte = true) {
   const sx = W / 600, sz = H / 500, X = x => (x + 300) * sx, Z = z => (z + 250) * sz;
   const linha = pts => { ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Z(p[1])) : ctx.moveTo(X(p[0]), Z(p[1]))); };
   ctx.fillStyle = '#8f9a5c'; ctx.fillRect(0, 0, W, H);
@@ -24,7 +24,7 @@ function desenharBase(ctx, W, H) {
   linha(D.wall); ctx.strokeStyle = '#5b4a30'; ctx.lineWidth = Math.max(2, 2.4 * sx); ctx.stroke();
   D.footprints.forEach(f => { const l = LOC[f.id]; if (!l) return; ctx.fillStyle = '#f7f2e4'; ctx.fillRect(X(l.x - f.width / 2), Z(l.z + (f.dz || 0) - f.depth / 2), Math.max(2, f.width * sx), Math.max(2, f.depth * sz)); });
   D.gates.forEach(g => { ctx.beginPath(); ctx.arc(X(g.x), Z(g.z), Math.max(3, 4 * sx), 0, 7); ctx.fillStyle = g.id === 'long_walls' ? '#c0392b' : '#ff9d4d'; ctx.fill(); });
-  ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(13 * sx + 4) + 'px system-ui'; ctx.textAlign = 'center'; ctx.fillText('N ↑', W - 26 * sx - 8, 16 * sz + 6);
+  if (norte) { ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(13 * sx + 4) + 'px system-ui'; ctx.textAlign = 'center'; ctx.fillText('N ↑', W - 26 * sx - 8, 16 * sz + 6); }
 }
 function camada(W, H) { const c = document.createElement('canvas'); c.width = W; c.height = H; desenharBase(c.getContext('2d'), W, H); return c; }
 

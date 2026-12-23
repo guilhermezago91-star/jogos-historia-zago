@@ -92,6 +92,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/ui/hud.js` | painel da missão (com a distância até o destino), botão de ação, ajuda, FPS | — |
 | `js/ui/minimapa.js` | minimapa e mapa grande (M) | planta, cidade, estado |
 | `js/ui/onde.js` | aviso de lugar no alto da tela (D-097): prédio, via ou região | planta, agora, estado |
+| `js/ui/abertura.js` | abertura em duas partes (D-157): introdução (`HISTORIA`), mapa (`LUGARES`) e verdadeiro ou falso (`FRASES`); botões "Ir para o menu" e "Entrar em Atenas"; `?abertura=rapida` desliga | minimapa |
 | `js/ui/menu.js` | menu imediato sobre foto; as duas câmeras da abertura passam atrás dele quando a cidade fica pronta (D-149; paradas no `#teste`), menu principal, telas "em breve", configurações (`nikos2-config-v1`), créditos e Esc para voltar ao menu (D-132). Contrato: `#inicio` visível = jogo parado | camera, ceu, rotulos, voz, dialogo, livro, acropole, config |
 | `js/missao/missao.js` | motor de etapas, luz dourada e seta, salvamento, `prender`/`soltar`, "Mostrar o caminho" | estado, colisao, camera, dialogo, hud, interacao |
 | `js/missao/deuses.js` | os 15 deuses do livro e a página de recompensa | dialogo, livro, missao |

@@ -41,6 +41,7 @@ import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
 import { ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
+import { ABERTURA_INTEIRA, abrirAbertura, fecharAbertura, mapaDaAbertura, esperarEntrar } from './ui/abertura.js';
 import { atualizarOnde } from './ui/onde.js';
 import { ligarVoz, alternarVoz } from './ui/voz.js';
 import { atualizarInteracao, interagir } from './sistemas/interacao.js';
@@ -179,6 +180,7 @@ function quadro(now) {
 }
 
 function fecharTelaInicial() {
+  fecharAbertura();
   $('inicio').hidden = true;
   $('btLivro').hidden = false;
   $('btVoz').hidden = false;
@@ -205,7 +207,7 @@ function atalhos() {
 const feito = new Set();                 // construções prontas: só elas são atualizadas a cada quadro
 const MARCAS = { };                      // ms desde que a página abriu (window.__nikos2.carga)
 const marcar = n => { MARCAS[n] = Math.round(performance.now()); performance.mark('nikos:' + n); };
-let abrirPerto, abrirMontada, abrirTudo, montadaOk = false, rodando = false, pertoOk = false, tudoOk = false;
+let abrirPerto, abrirMontada, abrirTudo, montadaOk = false, rodando = false, pertoOk = false, tudoOk = false, emPartes = false;
 const perto = new Promise(r => { abrirPerto = r; }), montada = new Promise(r => { abrirMontada = r; }), tudo = new Promise(r => { abrirTudo = r; });
 const RAIO_PERTO = 60;
 
@@ -247,11 +249,18 @@ function* montarPerto(guardar) {
     }]
   ];
   for (let i = 0; i < etapas.length; i++) {
-    progresso(.12 + .6 * i / etapas.length, etapas[i][0]); yield;
+    progresso(.12 + (ABERTURA_INTEIRA ? .28 : .6) * i / etapas.length, etapas[i][0]); yield;
     const r = etapas[i][1](); if (r && r.next) yield* r;
     yield;
   }
 }
+
+// o que a tela de abertura diz enquanto cada parte é montada
+const DIZERES = {
+  extras: 'Abrindo as barracas da Ágora…', pnyx: 'Subindo a colina da Pnyx…', teatro: 'Preparando o Teatro de Dioniso…', atletas: 'Chamando os atletas da Academia…',
+  passantes: 'Enchendo as ruas de gente…', vidaAcropole: 'Acendendo as lamparinas da Acrópole…', tribunal: 'Subindo o Areópago…', santuarios: 'Visitando os santuários…',
+  vivos: 'Soltando os animais…', conversas: 'Puxando conversa na Ágora…'
+};
 
 // A ordem é a de sempre: vários lugares escolhem o próprio espaço olhando o que já foi montado antes deles.
 function* montarLonge(guardar) {
@@ -303,7 +312,8 @@ function* montarLonge(guardar) {
   for (let i = 0; i < etapas.length; i++) {
     const r = etapas[i][1](); if (r && r.next) yield* r;
     if (etapas[i][0]) feito.add(etapas[i][0]);
-    progresso(Math.min(.99, .8 + .19 * i / etapas.length)); yield;
+    if (ABERTURA_INTEIRA) progresso(.5 + .5 * i / etapas.length, DIZERES[etapas[i + 1] && etapas[i + 1][0]]); else progresso(Math.min(.99, .8 + .19 * i / etapas.length));
+    yield;
   }
 }
 
@@ -326,9 +336,11 @@ async function caminho() {
   }
   levarPerto();
 }
-async function comTela(promessa) {
+async function comTela(promessa, abertura = false) {
+  if (abertura) abrirAbertura(2);
   $('carregando').hidden = false; RITMO.jogando = false;
   await promessa;
+  if (abertura) await esperarEntrar('Atenas está pronta!', 'Entrar em Atenas');
   if (rodando) RITMO.jogando = true;
   $('carregando').hidden = true;
 }
@@ -341,6 +353,7 @@ function comecarQuadros() {
 
 // null: já dá para entrar. Quem continua de um ponto longe da casa espera a cidade montada e o lugar dele à vista.
 function preparar(qual) {
+  if (emPartes) return tudoOk ? null : comTela(tudo, true);
   const longe = qual === 'continuar' && salvoLonge(pontoCasa(12, 0), RAIO_PERTO);
   if (longe ? tudoOk : pertoOk) return null;
   if (!longe) return comTela(perto);
@@ -358,15 +371,20 @@ async function iniciar() {
     explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); marcar('controle'); comecarQuadros(); },
   });
   abrirMenu();
+  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = busca.get('inicio') === '024';
+  const direto = visita || atalho056 || atalho024 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
+  emPartes = ABERTURA_INTEIRA && !direto;
+  if (emPartes) abrirAbertura(1); else fecharAbertura();
   const cedo = window.__menuCedoFim && window.__menuCedoFim();   // clique dado antes de o jogo chegar
   if (cedo && $(cedo)) $(cedo).click();
-  marcar('menu');
+  if (!emPartes) marcar('menu');
   try { await carregarPlanta(DATA_URL); }
   catch (err) {
     $('carregando').hidden = false;
     $('carregando').innerHTML = 'Não foi possível carregar a Planta C (' + err.message + ').<br>Abra por um servidor local, por exemplo <code>python -m http.server 8765</code> na raiz do repositório.';
     console.error(err); return;
   }
+  mapaDaAbertura();
   progresso(.1, 'Lendo o mapa de Atenas…');
   await esperar(0);
   criarCena($('c'));
@@ -375,14 +393,12 @@ async function iniciar() {
   const G = {};
   await agendar(() => montarPerto(G));
   marcar('perto');
-  progresso(.74, 'Vestindo Nikos…');
+  progresso(ABERTURA_INTEIRA ? .42 : .74, 'Vestindo Nikos…');
   await animarNikos(G.nikos);
   G.nikos.g.position.set(P.x, P.y, P.z);   // já no portão: a estreia mostra primeiro o que está perto
-  progresso(.78, 'Abrindo o portão…');
+  progresso(ABERTURA_INTEIRA ? .46 : .78, 'Abrindo o portão…');
   await estrearAte(RAIO_PERTO);
   pertoOk = true; marcar('pronto');
-  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = busca.get('inicio') === '024';
-  const direto = visita || atalho056 || atalho024 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
   if (!direto) { abrirPerto(); await esperar(0); }          // quem já clicou entra agora
   if (TESTE) window.__nikos2cedo = { P, colisao, ESTREIA, carga: MARCAS };   // para medir o jogo enquanto a cidade ainda chega
   soltarModelos();
@@ -390,11 +406,23 @@ async function iniciar() {
   await longe;
   await G.pessoasPnyx;
   montadaOk = true; marcar('montada'); abrirMontada();
+  if (emPartes) {   // fim da parte 1; a parte 2 começa já, sem esperar o clique
+    esperarEntrar('A cidade está de pé!', 'Ir para o menu').then(() => { abrirMenu(); marcar('menu'); });
+    progresso(.02, 'Pintando casas e templos…');
+  }
   agendar(() => prepararRaios());   // câmera: procura rápida de parede
-  agendar(() => animarPessoas());   // troca o corpo das pessoas por esqueletos animados, dos mais perto para os mais longe
-  await fimDaEstreia();
+  const gente = agendar(() => animarPessoas());   // troca o corpo das pessoas por esqueletos animados, dos mais perto para os mais longe
+  await fimDaEstreia(.02, .5, 'Pintando casas e templos…');
+  let juntas = null;
+  if (emPartes) {   // Nikos só anda com as pessoas prontas, as peças juntadas e a placa de vídeo aquecida
+    progresso(.5, 'Acordando os moradores…');
+    await gente; await fimDaEstreia();
+    progresso(.8, 'Arrumando as últimas pedras…');
+    juntas = agendar(() => juntarPecas(scene)); await juntas;
+    await aquecer();
+  }
   tudoOk = true; marcar('tudo'); progresso(1); abrirTudo();
-  agendar(() => juntarPecas(scene));   // D-153: não entra na conta da abertura
+  if (!juntas) agendar(() => juntarPecas(scene));   // D-153: não entra na conta da abertura
   if (direto) await entradaDireta(visita, atalho056, G);
   if (direto) abrirPerto();
   if (!$('inicio').hidden && !rodando) mostrarCidade(TESTE);
@@ -402,8 +430,20 @@ async function iniciar() {
   if (TESTE) expor();
 }
 // com o jogo rodando, quadro() faz a estreia; no menu, é aqui
-async function fimDaEstreia() {
-  while (ESTREIA.esperando > 0) { if (!RITMO.jogando) estrear(20, Infinity, true); await esperar(rodando ? 60 : 4); }
+async function fimDaEstreia(de = 0, ate = 0, texto) {
+  const total = ESTREIA.esperando;
+  while (ESTREIA.esperando > 0) { if (ate && ABERTURA_INTEIRA) progresso(de + (ate - de) * Math.max(0, 1 - ESTREIA.esperando / total), texto); if (!RITMO.jogando) estrear(20, Infinity, true); await esperar(rodando ? 60 : 4); }
+}
+
+// desenha em volta da casa e da Ágora atrás da tela de abertura: o que a placa de vídeo só prepararia no primeiro olhar já fica pronto
+async function aquecer() {
+  for (let i = 0; i <= JUNTAS.blocos.length; i += 6) { vigiarJuntas(); if (i % 60 === 0) await esperar(0); }
+  const p = camera.position.clone(), q = camera.quaternion.clone();
+  for (const [x, z] of [[P.x, P.z], [LOC.agora.x, LOC.agora.z]]) for (let g = 0; g < 8; g++) {
+    const a = g * Math.PI / 4; camera.position.set(x, Hg(x, z) + 4, z); camera.lookAt(x + Math.sin(a), Hg(x, z) + 3.9, z + Math.cos(a));
+    vigiarJuntas(camera); renderer.render(scene, camera); await esperar(0);
+  }
+  camera.position.copy(p); camera.quaternion.copy(q);
 }
 
 async function entradaDireta(visita, atalho056, G) {

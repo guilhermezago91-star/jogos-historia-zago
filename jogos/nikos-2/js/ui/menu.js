@@ -164,6 +164,7 @@ function creditos(origem) {
 
 /* ---------- teclado: setas andam pela lista, Esc volta ---------- */
 function teclado(e) {
+  if (!$('carregando').hidden) return;   // na tela de carregamento, as teclas são do mapa e do verdadeiro ou falso
   if (estado === 'fechado') {
     // Esc durante o jogo abre o menu, se nada estiver aberto por cima (o Livro, o mapa e o Partenon fecham com o próprio Esc)
     if (e.key === 'Escape' && !e.repeat && emJogo && !P.locked && !dialogoAberto() && !livroAberto() && $('mapaGrande').hidden && !interiorVisivel()) {

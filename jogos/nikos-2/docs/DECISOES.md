@@ -1366,3 +1366,13 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Visual:** em cinco vistas, no máximo 0,008% dos pontos mudam.
 - **Custo:** cerca de 28 MB de memória depois de atravessar a Ágora (227 pessoas preparadas).
 - **Não testado:** celular e computador da escola. O mercado da Ágora segue abaixo de 30 FPS.
+
+## D-157 — Abertura em duas partes, com introdução (23/12/2026, branch `nikos-2-abertura-completa`)
+
+- **Pedido do professor:** deixar a abertura mais lenta para o jogo carregar melhor; ter o que fazer na espera, além de curiosidades; dividir em carregamento do menu e carregamento do jogo; fazer uma introdução ("Estamos em 415 a.C."). Muda a D-149, em que o menu aparecia logo e a cidade terminava de chegar com o jogo andando.
+- **Parte 1, antes do menu:** a cidade é montada enquanto o aluno lê a introdução (4 telas) e toca nos 8 lugares do mapa. **Parte 2, depois do clique:** chegam os moradores, as peças são juntadas e a placa de vídeo é aquecida, com 12 frases de verdadeiro ou falso. A parte 2 já corre atrás do menu aberto.
+- **Regra:** a tela nunca muda sozinha; aparecem os botões "Ir para o menu" e "Entrar em Atenas". Endereços diretos (`?visita`, `?inicio=`) não passam pela abertura. `?abertura=rapida` volta ao jeito da D-149.
+- **Conteúdo:** mapa e frases partem das curiosidades já aprovadas; os textos da introdução são novos. As 9 fotos (`imagens/abertura/`) são do próprio jogo.
+- **Medido** (Intel UHD 620, 25 s andando da casa à Ágora): controle de 4 a 5 s para 18 a 24 s; quadros acima de 100 ms de 40 a 45 para 1 a 6; de 17 para 22 a 34 FPS.
+- **Não testado:** celular de verdade e computador da escola, onde a espera pode ser maior.
+- **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode publicar").

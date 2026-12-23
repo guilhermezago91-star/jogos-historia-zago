@@ -478,3 +478,9 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## Pessoas mais leves — 23/12/2026 (D-156)
 
 - Pessoas longe da câmera são desenhadas como uma peça só, e quem está fora da tela não é desenhado. Mesma aparência e mais quadros por segundo.
+
+## Abertura em duas partes — 23/12/2026 (D-157)
+
+- Novo `js/ui/abertura.js`: introdução "Estamos em 415 a.C.", mapa de Atenas para tocar e verdadeiro ou falso, enquanto o jogo carrega.
+- `js/main.js`: cidade antes do menu; moradores, peças juntadas e aquecimento antes de Nikos andar. `?abertura=rapida` desliga.
+- Conferido: teste geral 290 de 290; desempenho 25 de 25; "Iniciar", "Continuar", endereço direto e teclado; telas de computador e de celular em pé e deitado (simuladas).
