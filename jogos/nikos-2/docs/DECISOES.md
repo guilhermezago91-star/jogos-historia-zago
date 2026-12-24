@@ -1392,7 +1392,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-159 — Curtume na beira do Ilisso (23/12/2026, branch `nikos-2-curtume`)
 
-- **Pedido:** Lote 01, prancha B03 (`docs/referencia/lote-01/B03-curtume.png`). Lugar e telhado de uma água aprovados pelo professor ("Pode construir"). Falta o "pode subir".
+- **Pedido:** Lote 01, prancha B03 (`docs/referencia/lote-01/B03-curtume.png`). Lugar e telhado de uma água aprovados pelo professor ("Pode construir"); publicação autorizada ("Pode subir").
 - **Lugar:** campo aberto fora da muralha, centro (182, 174), a cerca de 10 u do Ilisso e rio abaixo da fonte Calírroe, porta virada para o rio. Planta C, ruas e missões não mudam. `?curtume=nao` deixa o campo como era; `?inicio=curtume` começa em frente à porta.
 - **Base histórica:** a inscrição IG I³ 257 proíbe mergulhar peles e curtir no Ilisso rio acima do santuário de Héracles (R. Fabiani, *Hormos* 10, 2018, p. 371–406). O ponto do santuário e a data exata são discutidos; o lugar deste curtume é uma hipótese do jogo, não um sítio escavado.
 - **Prancha em conflito consigo mesma:** o texto diz telhado de duas águas e os desenhos mostram uma; vale o desenho. A posição da porta segue a planta.
