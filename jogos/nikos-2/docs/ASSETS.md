@@ -193,3 +193,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Carpintaria (D-158)
 
 - `modelos/carpintaria/carpintaria.glb`: modelo próprio, feito no Blender 4.5 por `modelos/carpintaria/fonte/gerar_carpintaria.py` (reaproveita o gerador do quarteirão 024). 966 KB, 8.827 triângulos, 6 materiais. Inclui a enxó e a tábua que as pessoas carregam.
+
+## Curtume (D-159)
+
+- `modelos/curtume/curtume.glb`: modelo próprio, feito no Blender 4.5 por `modelos/curtume/fonte/gerar_curtume.py` (reaproveita os geradores da carpintaria e do quarteirão 024; rodar em `entregas/lote-01-curtume/blender/`). 1,1 MB, 10.749 triângulos, 7 materiais. Inclui o raspador e a hídria que as pessoas usam. A oliveira é a do 0 A.D. (CC BY-SA 3.0), já creditada no Livro.

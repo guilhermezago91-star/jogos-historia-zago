@@ -23,6 +23,8 @@ export const Q056_EXPERIMENTAL = new URLSearchParams(location.search).get('urb05
 export const Q024_NOVO = new URLSearchParams(location.search).get('quarteirao024') !== 'antigo';
 // Carpintaria na praça das Oficinas (D-158), no lugar da casa de fachada do block_051. ?carpintaria=antiga volta à casa.
 export const CARPINTARIA_NOVA = new URLSearchParams(location.search).get('carpintaria') !== 'antiga';
+// Curtume na beira do Ilisso (D-159). ?curtume=nao deixa o campo como era.
+export const CURTUME_NOVO = new URLSearchParams(location.search).get('curtume') !== 'nao';
 // Casas de bairro no lugar dos blocos simples (casas-bairro.js). Em teste, aguardando aprovação: só com ?casas=teste.
 export const CASAS_BAIRRO = new URLSearchParams(location.search).get('casas') !== 'antigas';   // casas dos quarteirões (D-151); ?casas=antigas volta aos volumes simples
 // Muralha da cidade com as peças do 0 A.D. do Nikos 1.0, aprovada pelo professor (D-122). ?muralha=antiga volta aos volumes simples.

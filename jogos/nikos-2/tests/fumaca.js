@@ -71,6 +71,35 @@ export async function testarCarpintaria() {
   return r;
 }
 
+// D-159: curtume na beira do Ilisso — entrar, circular, sair, câmera, barreiras, caminho da água e fases do dia
+export async function testarCurtume() {
+  const { P, CAM, colisao: C, curtume: K } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
+  for (let i = 0; i < 200 && !K.pronto && !K.falhou; i++) await sleep(50);
+  ok('Curtume: modelo carregado', K.pronto && !K.falhou);
+  const f = K.aguadeiro, preso = [];
+  f.rota.slice(1).forEach((b, i) => { const a = f.rota[i]; for (let k = 0; k <= 1; k += .04) { const q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], c = C.solidHit(...K.mundo(...q), .2); if (c && c.tag !== 'curtume:gente') preso.push(q); } });
+  ok('Curtume: o caminho da água, do rio ao tanque, está livre', preso.length === 0, preso);
+  ok('Curtume: muro, abrigo, mesa, tanque, armação e árvore barram', [[1.5, -2.3], [3.3, 0], [-3.3, -1.5], [1, 2.3], [-2, 2.36], [-3.36, 1], [-2, 0], [1.5, -1.36], [1.9, 0], [2.5, 1.55]].every(p => C.solidHit(...K.mundo(...p), .1)));
+  const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
+  try {
+    MOV.ANDAR = 4.45;
+    const vistas = {};
+    for (const [h, nome] of [[-1, 'amanhecer'], [0, 'dia'], [1, 'entardecer'], [2, 'noite']]) {
+      [P.x, P.z] = K.mundo(-.8, -6); P.face = .25 * Math.PI; P.y = C.groundY(P.x, P.z); CAM.snap = true; prenderHora(h); N().simular(3);
+      const gente = [K.raspador, K.secador, K.aguadeiro].map(q => q.g.visible);
+      const ida = [[-.8, -3.4], [-.4, -1.3], [.15, .3], [.7, .95]].map(p => andarAte(...K.mundo(...p), .3, cam).ok);
+      const volta = [[.15, .3], [-.4, -1.3], [-.8, -3], [-.8, -6]].map(p => andarAte(...K.mundo(...p), .35, cam).ok);
+      vistas[nome] = { fase: K.fase, gente, ida, volta };
+    }
+    const n = Object.entries(vistas);
+    ok('Curtume: Nikos entra, chega à esteira e sai, nas quatro horas do dia', n.every(([, x]) => [...x.ida, ...x.volta].every(Boolean)), vistas);
+    ok('Curtume: três pessoas até a tarde e ninguém à noite', n.every(([k, x]) => x.fase === k) && n.map(([, x]) => x.gente.filter(Boolean).length).join() === '3,3,3,0', vistas);
+    ok('Curtume: a câmera não entra em parede nem no chão e não salta', cam.dentroDeParede === 0 && cam.abaixoDoChao === 0 && cam.maiorSalto <= 1.5, cam);
+  } finally { MOV.ANDAR = v; prenderHora(null); Object.assign(P, antes); CAM.snap = true; N().simular(2); }
+  return r;
+}
+
 // D-141/D-142: no jogo o W anda a MOV.ANDAR (4,45 u/s hoje); as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 // NIK-020: quantas posições e direções em volta da Prisão deixam o prédio entre a câmera e Nikos
 export async function vistasTapadasPelaPrisao() {
@@ -135,6 +164,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/acropole\/erecteion-cariatide\.glb$/, // D-108
     /\/jogos\/nikos-2\/modelos\/quarteirao-024\/(casa-da-tecela|poco-da-esquina|patio-do-escultor)\.glb$/, // D-150
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
+    /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -698,6 +728,7 @@ async function rodarTudo() {
       ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
       ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && !C.canStand(...Wt(eH, 0, -1.55)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 1.5, -2)), [H.porta, H.dentro]); }   // D-095: a mesa das urnas fica no meio
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
+    for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {

@@ -1389,3 +1389,15 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Defeito antigo encontrado, não corrigido:** a barba dos homens fica virada para o lado, porque é presa ao osso enquanto a cabeça do repouso está girada. Atinge outras pessoas da cidade.
 - **Teste completo:** 296 de 296. **Não testado:** celular e computador da escola.
 - **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode subir").
+
+## D-159 — Curtume na beira do Ilisso (23/12/2026, branch `nikos-2-curtume`)
+
+- **Pedido:** Lote 01, prancha B03 (`docs/referencia/lote-01/B03-curtume.png`). Lugar e telhado de uma água aprovados pelo professor ("Pode construir"). Falta o "pode subir".
+- **Lugar:** campo aberto fora da muralha, centro (182, 174), a cerca de 10 u do Ilisso e rio abaixo da fonte Calírroe, porta virada para o rio. Planta C, ruas e missões não mudam. `?curtume=nao` deixa o campo como era; `?inicio=curtume` começa em frente à porta.
+- **Base histórica:** a inscrição IG I³ 257 proíbe mergulhar peles e curtir no Ilisso rio acima do santuário de Héracles (R. Fabiani, *Hormos* 10, 2018, p. 371–406). O ponto do santuário e a data exata são discutidos; o lugar deste curtume é uma hipótese do jogo, não um sítio escavado.
+- **Prancha em conflito consigo mesma:** o texto diz telhado de duas águas e os desenhos mostram uma; vale o desenho. A posição da porta segue a planta.
+- **Diferenças da prancha:** vão da porta de 1,6 em vez de cerca de 1, para Nikos passar sem enroscar; uma bancada ao fundo do abrigo em vez de duas; jarro de barro ao lado do tanque (a vista geral mostra um de vime, a planta mostra barro); a oliveira é a que o jogo já usa.
+- **Pessoas:** três, sem diálogo: raspador, secador e aguadeiro, que enche a hídria no rio e a despeja no tanque. À tarde guardam o material; à noite não há ninguém.
+- **`js/mundo/oficina.js`:** apoio comum (posição girada, barreiras, câmera, rotas) para as oficinas seguintes do lote. A carpintaria não foi convertida.
+- **Carpintaria:** corrigido o braço do carregador, que levantava o lado oposto ao da tábua.
+- **Medido** (Chrome, 1366 × 768, mesma página, alternando): 57,5 FPS com o curtume e 60,2 sem; 22 pedidos de desenho a mais.

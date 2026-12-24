@@ -85,4 +85,5 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 
 ## Lote 01 (dezembro de 2026)
 
-- Carpintaria: `docs/referencia/lote-01/B01-carpintaria.png` (D-158). As demais pranchas do lote ainda não foram usadas; a padaria (B02) foi pulada a pedido do professor.
+- Carpintaria: `docs/referencia/lote-01/B01-carpintaria.png` (D-158).
+- Curtume: `docs/referencia/lote-01/B03-curtume.png` (D-159). As demais pranchas do lote ainda não foram usadas; a padaria (B02) foi pulada a pedido do professor.

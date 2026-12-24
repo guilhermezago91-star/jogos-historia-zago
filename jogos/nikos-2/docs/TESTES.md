@@ -1043,3 +1043,8 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 - `testarCarpintaria()` em `tests/fumaca.js`: 6 de 6 (modelo, rotas das pessoas, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera; maior salto 0,83). Também conferidos: console sem erros e `?carpintaria=antiga`.
 - Teste completo antes de publicar (Chrome, 1366 × 768): 296 de 296.
+
+## D-159 — curtume (23/12/2026)
+
+- `testarCurtume()` em `tests/fumaca.js`: 6 de 6 (modelo, caminho da água, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera; maior salto 0,82). `testarCarpintaria()` repetido: 6 de 6. Também conferidos: console sem erros e `?curtume=nao`.
+- Falta: teste completo (antes de publicar), celular e computador da escola.

@@ -486,3 +486,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - Conferido: teste geral 290 de 290; desempenho 25 de 25; "Iniciar", "Continuar", endereço direto e teclado; telas de computador e de celular em pé e deitado (simuladas).
 
 - 23/12/2026 (branch `nikos-2-carpintaria`): carpintaria na praça das Oficinas, com três pessoas. Ver D-158.
+- 23/12/2026 (branch `nikos-2-curtume`): curtume na beira do Ilisso, com três pessoas; braço do carregador da carpintaria corrigido. Ver D-159.

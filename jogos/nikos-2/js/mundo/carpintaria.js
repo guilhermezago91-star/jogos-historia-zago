@@ -132,7 +132,7 @@ export function atualizarCarpintaria(dt, t = performance.now() / 1000) {
   if (fase !== 'entardecer') {
     const vel = andar(carregador, dt), leva = carregador.ida ? true : carregador.i === carregador.rota.length - 1 && carregador.para > 4; carregador.anim(dt, vel);
     if (leva) {
-      braco(carregador, 1, -2.5); const a = carregador.g.rotation.y, l = -.2; tabuaC.visible = true;   // ombro direito
+      braco(carregador, 0, -2.5); const a = carregador.g.rotation.y, l = -.2; tabuaC.visible = true;   // ombro direito
       tabuaC.position.set(carregador.x + Math.cos(a) * l, carregador.g.position.y + 1.6, carregador.z - Math.sin(a) * l); tabuaC.rotation.set(0, a + Math.PI / 2, .06, 'YXZ');
     }
   }
