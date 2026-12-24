@@ -1042,4 +1042,4 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 ## D-158 — carpintaria (23/12/2026)
 
 - `testarCarpintaria()` em `tests/fumaca.js`: 6 de 6 (modelo, rotas das pessoas, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera; maior salto 0,83). Também conferidos: console sem erros e `?carpintaria=antiga`.
-- O teste completo não foi rodado nesta etapa.
+- Teste completo antes de publicar (Chrome, 1366 × 768): 296 de 296.

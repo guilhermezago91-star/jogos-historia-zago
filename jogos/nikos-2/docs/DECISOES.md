@@ -1387,5 +1387,5 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Câmera:** só os cômodos e os muros altos a seguram; o portal e o caniço não, para ela não saltar na entrada.
 - **Medido** (Intel UHD 620, 1366 × 768, mesma página, alternando): 15,5 FPS com a carpintaria e 14,7 sem; 20 pedidos de desenho a mais.
 - **Defeito antigo encontrado, não corrigido:** a barba dos homens fica virada para o lado, porque é presa ao osso enquanto a cabeça do repouso está girada. Atinge outras pessoas da cidade.
-- **Não testado:** celular, computador da escola e o teste de fumaça completo (fica para antes de publicar).
-- **Publicação:** aguarda o ok do professor.
+- **Teste completo:** 296 de 296. **Não testado:** celular e computador da escola.
+- **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode subir").
