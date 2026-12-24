@@ -1038,3 +1038,8 @@ Notebook com Intel UHD 620, Chrome, servidor local, versão da main `0680878` co
 | Tempo somado em quadros acima de 100 ms | 15,3 s | 4,1 s |
 
 Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, computador da escola, site publicado. A falha "Câmera fica dentro do templo" de `partenon.js` já existia na main.
+
+## D-158 — carpintaria (23/12/2026)
+
+- `testarCarpintaria()` em `tests/fumaca.js`: 6 de 6 (modelo, rotas das pessoas, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera; maior salto 0,83). Também conferidos: console sem erros e `?carpintaria=antiga`.
+- O teste completo não foi rodado nesta etapa.

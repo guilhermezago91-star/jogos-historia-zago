@@ -484,3 +484,5 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - Novo `js/ui/abertura.js`: introdução "Estamos em 415 a.C.", mapa de Atenas para tocar e verdadeiro ou falso, enquanto o jogo carrega.
 - `js/main.js`: cidade antes do menu; moradores, peças juntadas e aquecimento antes de Nikos andar. `?abertura=rapida` desliga.
 - Conferido: teste geral 290 de 290; desempenho 25 de 25; "Iniciar", "Continuar", endereço direto e teclado; telas de computador e de celular em pé e deitado (simuladas).
+
+- 23/12/2026 (branch `nikos-2-carpintaria`): carpintaria na praça das Oficinas, com três pessoas. Ver D-158.

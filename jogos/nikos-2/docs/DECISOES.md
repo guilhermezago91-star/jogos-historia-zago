@@ -1376,3 +1376,16 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Medido** (Intel UHD 620, 25 s andando da casa à Ágora): controle de 4 a 5 s para 18 a 24 s; quadros acima de 100 ms de 40 a 45 para 1 a 6; de 17 para 22 a 34 FPS.
 - **Não testado:** celular de verdade e computador da escola, onde a espera pode ser maior.
 - **Publicação:** aprovada pelo professor em 23/12/2026 ("Pode publicar").
+
+## D-158 — Carpintaria na praça das Oficinas (23/12/2026, branch `nikos-2-carpintaria`)
+
+- **Pedido do professor:** Lote 01 das novas pranchas, um estabelecimento por vez; "Pode construir"; modelar no Blender, não por código. A padaria (B02) fica de fora.
+- **Lugar:** o lote de 7 × 7 do `block_051`, no lugar da casa de fachada. Planta C, ruas e missões não mudam. `?carpintaria=antiga` volta à casa.
+- **Como é:** pátio com bancada, cavalete, mesa de ferramentas, estante, tábuas, parreira e cobertura de caniço. Nikos entra pela porta e só observa; ninguém abre diálogo.
+- **Pessoas:** mestre, ajudante e carregador. De manhã arrumam, de dia trabalham, à tarde recolhem as aparas; à noite não há ninguém.
+- **Diferenças da prancha:** cômodos do fundo fechados; serra reta no lugar da serra de arco e nenhuma plaina, porque a pesquisa não achou prova delas na Atenas clássica; mestre sem barba (ver abaixo); só a janela que dá para o pátio.
+- **Câmera:** só os cômodos e os muros altos a seguram; o portal e o caniço não, para ela não saltar na entrada.
+- **Medido** (Intel UHD 620, 1366 × 768, mesma página, alternando): 15,5 FPS com a carpintaria e 14,7 sem; 20 pedidos de desenho a mais.
+- **Defeito antigo encontrado, não corrigido:** a barba dos homens fica virada para o lado, porque é presa ao osso enquanto a cabeça do repouso está girada. Atinge outras pessoas da cidade.
+- **Não testado:** celular, computador da escola e o teste de fumaça completo (fica para antes de publicar).
+- **Publicação:** aguarda o ok do professor.

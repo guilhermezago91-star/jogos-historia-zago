@@ -147,6 +147,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/santuarios.js` | nove santuários e fontes (D-152) e o trecho do Ilisso; textos em `js/missao/santuarios-textos.js` | planta, colisao, assets, agora-obra, areopago |
 | `js/mundo/gente-casas.js` | moradores das casas abertas (tabela `LISTA`) | casas-visita, figura, npcs |
 | `js/mundo/quarteirao-024.js`, `js/mundo/gente-024.js` | quarteirão "Vida de bairro" e suas nove pessoas (D-150) | planta, colisao, assets, tarefas |
+| `js/mundo/carpintaria.js` | carpintaria da praça das Oficinas e suas três pessoas (D-158); `?carpintaria=antiga` desliga; `?inicio=carpintaria` começa na porta | planta, colisao, assets, figura, ceu |
 | `js/mundo/tochas.js` | Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Ligadas por padrão; ?tochas=antigo desliga. | agora, casa-nikos, ceramico, colisao, planta, quarteirao-056, quarteirao-experimental, residencial, util |
 | `js/mundo/usos-056.js` | ver o comentário no início do arquivo. | assets, ceramico |
 | `js/ui/bolsa.js` | Bolsa de óbolos (purse do original) e relógio de água (clock do original): elementos criados aqui, sem mexer no jogo.html. | descobertas |

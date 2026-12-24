@@ -82,3 +82,7 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 | Lugar | Arquivo | Observação | Comparada |
 |---|---|---|---|
 | Areópago | `NIKOS-2-Areopago-Prancha-2026-12-15.png` | Proposta hipotética, implementada nas etapas 1 (D-129) e 2 (D-145). Planta C v1.8: colina existente 48 × 32 u, centro (-25, 62), altura 10 u, trilha 2 u. Patamar sugerido de 12 × 8 u (y ≈ 8,3 u), bancos, pedras do julgamento e pequeno altar; localização histórica do tribunal debatida. | 15/12/2026: medidas conferidas no código. 16/12/2026: etapa 1 (só relevo, trilha e plantas) feita na branch `nikos-2-areopago-relevo` (D-129), com comparação em `docs/img/areopago/`; relevo aprovado. 17/12/2026: etapa 2 (bancos, pedras, altar, lugar das Veneráveis e pessoas) feita (D-145); subiu em 21/12/2026. Falas e julgamento: não feitos.  21/12/2026: etapas 1 e 2 na main; julgamento com falas (etapa 3) não feito. |
+
+## Lote 01 (dezembro de 2026)
+
+- Carpintaria: `docs/referencia/lote-01/B01-carpintaria.png` (D-158). As demais pranchas do lote ainda não foram usadas; a padaria (B02) foi pulada a pedido do professor.

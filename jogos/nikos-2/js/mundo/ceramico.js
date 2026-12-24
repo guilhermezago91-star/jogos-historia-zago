@@ -11,7 +11,7 @@ import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { segNearest, pointInPoly } from '../util.js';
 import { P } from '../estado.js';
 import { luzFixa } from '../motor/cena.js';
-import { RESID_V2, MURALHA_NOVA, CASAS_BAIRRO } from '../config.js';
+import { RESID_V2, MURALHA_NOVA, CASAS_BAIRRO, CARPINTARIA_NOVA } from '../config.js';
 import * as MURALHA from './muralha.js';
 
 const MADEIRA = 0x9c7a58, TELHA = 0x9a6c5a, ARGILA = 0xb4643c;
@@ -156,7 +156,7 @@ const angDe = f => Math.atan2(f[0], f[1]);   // giro em Y que leva o eixo +z loc
 function lotesDoJson() {
   FACHADAS.length = 4;
   // RESID_V2: os dois lotes do quarteirão 019 recebem casas da biblioteca residencial (residencial.js), não o 0 A.D. (RES-07)
-  (D.kerameikos_lots || []).forEach((l, i) => { if (!(RESID_V2 && l.block === 'block_019')) FACHADAS.push({ x: l.x, z: l.z, f: l.f, k: KITS[(i + 1) % KITS.length], bloco: l.block }); });
+  (D.kerameikos_lots || []).forEach((l, i) => { if (!(RESID_V2 && l.block === 'block_019') && !(CARPINTARIA_NOVA && l.block === 'block_051')) FACHADAS.push({ x: l.x, z: l.z, f: l.f, k: KITS[(i + 1) % KITS.length], bloco: l.block }); });
   FACHADAS.forEach(c => { c.porta = PORTAS[c.k]; });
 }
 // cubo unitário com telhado de duas águas, para as casas vistas de longe

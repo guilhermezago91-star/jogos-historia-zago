@@ -43,6 +43,34 @@ const botao = txt => [...$('dBtns').querySelectorAll('button')].find(b => b.text
 // clica a alternativa certa e depois Continuar
 const responder = txt => { const b = botao(txt); if (!b) throw new Error('sem botão: ' + txt + ' em ' + $('dBtns').textContent); b.click(); principal(); };
 
+// D-158: carpintaria da praça das Oficinas — entrar, circular, sair, câmera, barreiras, rotas das pessoas e fases do dia
+export async function testarCarpintaria() {
+  const { P, CAM, colisao: C, carpintaria: K } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
+  for (let i = 0; i < 200 && !K.pronto && !K.falhou; i++) await sleep(50);
+  ok('Carpintaria: modelo carregado', K.pronto && !K.falhou);
+  const livre = f => f.rota.slice(1).every((b, i) => { const a = f.rota[i]; for (let k = 0; k <= 1; k += .05) if (C.solidHit(...K.mundo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k), .2)) return false; return true; });
+  ok('Carpintaria: ajudante e carregador não atravessam nada no caminho', livre(K.ajudante) && livre(K.carregador));
+  ok('Carpintaria: paredes, muros, bancada e estante barram', [[0, 2.5], [-3.3, 0], [3.3, 0], [1.5, -3.3], [.6, -1.45], [1.1, 1.26]].every(p => C.solidHit(...K.mundo(...p), .1)));
+  const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
+  try {
+    MOV.ANDAR = 4.45;
+    const vistas = {};
+    for (const [h, nome] of [[-1, 'amanhecer'], [0, 'dia'], [1, 'entardecer'], [2, 'noite']]) {
+      [P.x, P.z] = K.mundo(-1.5, -7); P.face = 0; P.y = C.groundY(P.x, P.z); CAM.snap = true; prenderHora(h); N().simular(3);
+      const gente = [K.mestre, K.ajudante, K.carregador].map(f => f.g.visible);
+      const ida = [[-1.5, -4.2], [-1.45, -1.2]].map(p => andarAte(...K.mundo(...p), .3, cam).ok), dentro = [P.x, P.z];
+      const volta = [[-1.5, -2.6], [-1.5, -6]].map(p => andarAte(...K.mundo(...p), .4, cam).ok);
+      vistas[nome] = { fase: K.fase, gente, ida, volta, dentro };
+    }
+    const n = Object.entries(vistas);
+    ok('Carpintaria: Nikos entra pela porta e sai, nas quatro horas do dia', n.every(([, x]) => [...x.ida, ...x.volta].every(Boolean)), vistas);
+    ok('Carpintaria: três pessoas de manhã e de dia, duas à tarde, ninguém à noite', n.every(([k, x]) => x.fase === k) && n.map(([, x]) => x.gente.filter(Boolean).length).join() === '3,3,2,0', vistas);
+    ok('Carpintaria: a câmera não entra em parede nem no chão e não salta', cam.dentroDeParede === 0 && cam.abaixoDoChao === 0 && cam.maiorSalto <= 1.5, cam);
+  } finally { MOV.ANDAR = v; prenderHora(null); Object.assign(P, antes); CAM.snap = true; N().simular(2); }
+  return r;
+}
+
 // D-141/D-142: no jogo o W anda a MOV.ANDAR (4,45 u/s hoje); as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 // NIK-020: quantas posições e direções em volta da Prisão deixam o prédio entre a câmera e Nikos
 export async function vistasTapadasPelaPrisao() {
@@ -106,6 +134,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/acropole\/partenon-(esculturas(-teste)?|(frontoes|relevos)-(figuras|cavalos))\.glb$/, // D-105 a D-107
     /\/jogos\/nikos-2\/modelos\/acropole\/erecteion-cariatide\.glb$/, // D-108
     /\/jogos\/nikos-2\/modelos\/quarteirao-024\/(casa-da-tecela|poco-da-esquina|patio-do-escultor)\.glb$/, // D-150
+    /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -334,7 +363,8 @@ async function rodarTudo() {
     // casas do 0 A.D. nos lotes recortados (D-035, D-048): 4 na praça das Oficinas e 7 nas frentes de rua dos quarteirões do caminho
     {
       const { LOTES, CASAS } = await import('../js/mundo/ceramico.js');
-      const V2 = (await import('../js/config.js')).RESID_V2, NCASAS = V2 ? 9 : 11, PERTO = 95;   // Interiores 06/12/2026: os 2 lotes do 019 têm casas da biblioteca residencial
+      const CF = await import('../js/config.js'), V2 = CF.RESID_V2, NCASAS = (V2 ? 9 : 11) - (CF.CARPINTARIA_NOVA ? 1 : 0),   // D-158: a carpintaria ocupa o lote do 051
+        PERTO = 95;   // Interiores 06/12/2026: os 2 lotes do 019 têm casas da biblioteca residencial
       for (let i = 0; i < 200 && LOTES.casas.length < NCASAS; i++) await sleep(50);
       // ponto do lote no eixo do modelo (a casa gira por ry): a = -1..1 ao longo de hx, b = -1..1 ao longo de hz
       const pt = (c, a, b) => [c.x + a * c.hx * Math.cos(c.ry) + b * c.hz * Math.sin(c.ry), c.z - a * c.hx * Math.sin(c.ry) + b * c.hz * Math.cos(c.ry)];
@@ -667,6 +697,7 @@ async function rodarTudo() {
     { const B = AGORA.entradas.bouleuterio, H = AGORA.entradas.heliaia, eB = { id: 'bouleuterion', ry: B.ry }, eH = { id: 'heliaia', ry: H.ry };
       ok('Bouleutério: fundo, laterais e degraus bloqueiam; frente aberta e sala livres', !C.canStand(...Wt(eB, 0, -6.2)) && !C.canStand(...Wt(eB, 7.2, 0)) && !C.canStand(...Wt(eB, -7.2, 0)) && !C.canStand(...Wt(eB, 3, -4)) && C.canStand(...B.fora) && C.canStand(...B.dentro) && C.canStand(...Wt(eB, -3, 2.6)), [B.fora, B.dentro]);
       ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && !C.canStand(...Wt(eH, 0, -1.55)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 1.5, -2)), [H.porta, H.dentro]); }   // D-095: a mesa das urnas fica no meio
+    for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {

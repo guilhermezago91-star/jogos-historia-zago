@@ -108,6 +108,8 @@ function aplicar(camera, interior) {
   misturar(matNuvem.color, a.nuvem, b.nuvem, k); matNuvem.opacity = .85 - .5 * noite;
 }
 
+// -1 amanhecer, 0 dia, 1 entardecer, 2 noite (sem o céu novo, é sempre dia)
+export const horaDoDia = () => ceu ? hora : 0;
 export function iniciarCeu(scene) { if (LIGADO) montar(scene); }
 
 export function atualizarCeu(dt, camera, interior) {

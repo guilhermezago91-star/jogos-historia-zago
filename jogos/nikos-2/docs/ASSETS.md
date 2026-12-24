@@ -189,3 +189,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## D-129 — Rochas do Areópago (16/12/2026)
 
 `modelos/0ad/geology-rocks.glb` (5.608 bytes, nós `rocha-a` com 61 triângulos e `rocha-c` com 56). Forma de `art/actors/geology/gray_rock1.xml` e `highland2.xml`, do 0 A.D. **Arte: Wildfire Games, CC BY-SA 3.0** (https://creativecommons.org/licenses/by-sa/3.0/); o arquivo convertido continua sob a mesma licença. Alterações: pivô no chão, conversão para GLB, sem textura (o jogo aplica o desenho de calcário próprio). Crédito no Livro dos Deuses e em `modelos/0ad/LICENCA-0AD.txt`.
+
+## Carpintaria (D-158)
+
+- `modelos/carpintaria/carpintaria.glb`: modelo próprio, feito no Blender 4.5 por `modelos/carpintaria/fonte/gerar_carpintaria.py` (reaproveita o gerador do quarteirão 024). 966 KB, 8.827 triângulos, 6 materiais. Inclui a enxó e a tábua que as pessoas carregam.
