@@ -90,3 +90,4 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 - Pátio de cargas: `docs/referencia/lote-01/B04-patio-de-cargas.png` (D-160), espelhada.
 - Cantaria: `docs/referencia/lote-01/B05-cantaria.png` (D-161).
 - Eira e depósito: `docs/referencia/lote-01/B06-eira.png` (D-162). A pasta de pranchas do professor (`Documents/GitHub/01-PRANCHAS`, fora do Git) tem outra eira, maior e com boi: `AGR-09_Eira_Agricola.png`, ainda não usada.
+- Sítio de família: `docs/referencia/campo/` — `AGR-14` (principal), `AGR-08` (casa), `AGR-10` (poço e canal) e `AGR-06` (horta) (D-163), espelhadas.

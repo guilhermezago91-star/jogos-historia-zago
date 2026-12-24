@@ -17,14 +17,14 @@ export function criarOficina(tag, cx, cz, giro, meiaLargura, meioFundo) {
   const mundo = (x, y) => [cx + x * c - y * s, cz - x * s - y * c];
   const O = { cx, cz, giro, cota: 0, mundo };
   O.medirChao = () => { let m = -1e9; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) m = Math.max(m, Hg(...mundo(i / 2 * meiaLargura, j / 2 * meioFundo))); return O.cota = m + .01; };
-  O.barrar = (caixas, circulos) => {   // caixas [x0, x1, y0, y1, altura]; círculos [x, y, raio]
+  O.barrar = (caixas, circulos) => {   // caixas [x0, x1, y0, y1, altura]; círculos [x, y, raio, altura (sem ela, sem limite)]
     for (const [x0, x1, y0, y1, alto = 1.2] of caixas) addOBB(...mundo((x0 + x1) / 2, (y0 + y1) / 2), (x1 - x0) / 2, (y1 - y0) / 2, -giro, tag, [-Infinity, O.cota + alto]);
-    for (const [x, y, r] of circulos) addCirc(...mundo(x, y), r, tag);
+    for (const [x, y, r, alto] of circulos) addCirc(...mundo(x, y), r, tag, alto && [-Infinity, O.cota + alto]);
   };
-  O.taparCamera = (caixas, grupo) => {   // volumes que não se veem e seguram a câmera
-    for (const [x0, x1, y0, y1, alto] of caixas) {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, alto, y1 - y0), new THREE.MeshBasicMaterial({ visible: false })), [x, z] = mundo((x0 + x1) / 2, (y0 + y1) / 2);
-      m.position.set(x, O.cota + alto / 2, z); m.rotation.y = giro; grupo.add(m); m.updateMatrixWorld(true); OCLUSORES.push(m);
+  O.taparCamera = (caixas, grupo) => {   // volumes que não se veem e seguram a câmera; base: altura de baixo (forros e telhados)
+    for (const [x0, x1, y0, y1, alto, base = 0] of caixas) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, alto - base, y1 - y0), new THREE.MeshBasicMaterial({ visible: false })), [x, z] = mundo((x0 + x1) / 2, (y0 + y1) / 2);
+      m.position.set(x, O.cota + (alto + base) / 2, z); m.rotation.y = giro; grupo.add(m); m.updateMatrixWorld(true); OCLUSORES.push(m);
     }
   };
   O.pessoa = (aparencia, escala, nome) => { const f = criarFigura(aparencia); f.g.name = tag + ' · ' + nome; f.g.scale.setScalar(escala); f.g.visible = false; return f; };

@@ -1,7 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CASAS_BAIRRO, OLIVAL_NOVO, MURALHA_NOVA } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CASAS_BAIRRO, OLIVAL_NOVO, MURALHA_NOVA, SITIO_NOVO } from '../config.js';
 import * as MURALHA from './muralha.js';
 import { CHAO_NOVO, corChao } from './chao.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
@@ -56,9 +56,9 @@ export function* construirCidade(scene) {   // yield: a tela respira entre uma p
     semDesenho(buildBlocks(scene, b => !ehPiloto(b) && daCasa(b))); const longe = buildBlocks(scene, b => !ehPiloto(b) && !daCasa(b)); yield;
     const ret = (id, x, z, w, d, mais) => ({ id, polygon: [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2], [x + w / 2, z + d / 2], [x - w / 2, z + d / 2], [x - w / 2, z - d / 2]], detail: 'low', area: w * d, ...mais });
     const fz = D.rural_plots.find(r => r.id === 'fazenda'), ol = STRUCT.olympieion, b = footprintBase(ol.x, ol.z, ol.w, ol.d);
-    const fora = [...FAZENDA.slice(1).map((o, n) => ret('fazenda_' + n, fz.x + o[0], fz.z + o[1], o[2], o[3])), ret('olimpieion', ol.x, ol.z, ol.w, ol.d, { obra: true, topo: b.hi + STYLE.olympieion.h })];
+    const fora = [...FAZENDA.slice(1).map((o, n) => ret('fazenda_' + n, fz.x + o[0], fz.z + o[1], o[2], o[3])), ret('olimpieion', ol.x, ol.z, ol.w, ol.d, { obra: true, topo: b.hi + STYLE.olympieion.h })].map((b, i) => [b, 200 + i]).filter(([b]) => !SITIO_NOVO || !b.id.startsWith('fazenda_'));
     yield* construirCasasBairro(scene, casas(daCasa));
-    terminar = function* () { yield* construirCasasBairro(scene, casas(b => !daCasa(b)).concat(fora.map((b, i) => [b, 200 + i]))); semDesenho(longe); };
+    terminar = function* () { yield* construirCasasBairro(scene, casas(b => !daCasa(b)).concat(fora)); semDesenho(longe); };
   }
   if (Q022_NOVO) BLOCO_022 = buildBlocks(scene, separado022);
   if (Q056_EXPERIMENTAL) BLOCO_056 = buildBlocks(scene, separado056);
@@ -210,6 +210,7 @@ function buildStructures(scene) {
   // fazenda (com as casas de bairro, a sede é a H07_A de casas-visita.js)
   const fz = D.rural_plots.find(r => r.id === 'fazenda');
   FAZENDA.forEach((o, n) => {
+    if (n && SITIO_NOVO) return;   // o sítio de família ocupa o lugar das duas casas simples (D-163)
     const x = fz.x + o[0], z = fz.z + o[1]; if (!CASAS_BAIRRO) bt.box(x, Hg(x, z) - 0.1, z, o[2], o[4], o[3], 0, 0xb59a74); addOBB(x, z, o[2] / 2, o[3] / 2, 0, 'farm' + n);
   });
   add(scene, tileMesh(bt.mesh(), 80), true);

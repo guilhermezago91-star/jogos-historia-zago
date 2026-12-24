@@ -152,6 +152,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/patio-cargas.js` | pátio de cargas ao lado da estalagem, três pessoas e o burro que anda (D-160); `?patio=nao` desliga; `?inicio=patio` começa na entrada | oficina, planta, colisao, assets, npcs |
 | `js/mundo/cantaria.js` | cantaria fora do portão leste, com dois canteiros (D-161); `?cantaria=nao` desliga; `?inicio=cantaria` começa na estrada | oficina, colisao, assets, npcs |
 | `js/mundo/eira.js` | eira e depósito no campo de trigo, com três lavradores (D-162); `?eira=nao` desliga; `?inicio=eira` começa na frente | oficina, colisao, assets, npcs |
+| `js/mundo/sitio.js` | sítio de família na parcela `fazenda`: casa visitável, horta, campo, três pessoas com conversa e a carroça que vai até perto do portão norte (D-163); falas em `js/missao/sitio-textos.js`; `?sitio=nao` desliga; `?inicio=sitio` começa na frente | oficina, patio-cargas (burro), colisao, assets, npcs, interacao, marcadores, agora-conversas |
 | `js/mundo/oficina.js` | apoio das oficinas do Lote 01: posição girada, barreiras, câmera, rotas e fases do dia | planta, colisao, figura, ceu |
 | `js/mundo/tochas.js` | Tochas do Nikos 1.0, trazidas para o 2.0 (pedido do professor, 16/12/2026). Ligadas por padrão; ?tochas=antigo desliga. | agora, casa-nikos, ceramico, colisao, planta, quarteirao-056, quarteirao-experimental, residencial, util |
 | `js/mundo/usos-056.js` | ver o comentário no início do arquivo. | assets, ceramico |

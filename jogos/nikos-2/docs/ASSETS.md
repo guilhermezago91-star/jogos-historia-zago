@@ -207,3 +207,8 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 
 - `modelos/cantaria/cantaria.glb` (10.913 triângulos) e `modelos/eira/eira.glb` (19.514 triângulos): modelos próprios, feitos no Blender 4.5 por `modelos/cantaria/fonte/gerar_cantaria_e_eira.py` (reaproveita os geradores do pátio de cargas, do curtume, da carpintaria e do 024; rodar em `entregas/lote-01-cantaria-e-eira/blender/`). Incluem o que as pessoas levam na mão (maço, cinzel, bloco, vara, peneira e saco).
 - A oliveira dentro dos dois arquivos é a do 0 A.D. já usada no jogo (CC BY-SA 3.0, crédito no Livro, D-064).
+
+## Sítio de família (D-163)
+
+- `modelos/sitio/sitio.glb` (58.632 triângulos, 4,3 MB): modelo próprio, feito no Blender 4.5 por `modelos/sitio/fonte/gerar_sitio.py` (reaproveita os geradores da cantaria e da eira; rodar em `entregas/sitio-de-familia/blender/`). Inclui a carroça, a roda, a carga, a mó de cima, a hídria e o saco.
+- Burros, cabras, galinhas e oliveiras são os do 0 A.D. já usados no jogo (CC BY-SA 3.0, crédito no Livro, D-064).

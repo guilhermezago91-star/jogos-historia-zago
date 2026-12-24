@@ -35,7 +35,7 @@ const burro = new THREE.Group(), B = { x: 0, z: 0, r: 0 }, passo = { fase: { val
 const a = new THREE.Vector3(), b = new THREE.Vector3(), eixo = new THREE.Vector3(1, 0, 0);
 
 // O burro é uma malha parada: as pernas (tudo abaixo da barriga) balançam no próprio desenho, em pares alternados.
-function porBurro(gl) {
+export function porBurro(gl, burro, passo) {
   const g = gl.scene.clone(true), k = 1.9 / .11149;
   corrigirMateriais(g);
   g.traverse(o => {
@@ -68,7 +68,7 @@ export function construirPatio(scene) {
     g.position.set(O.cx, O.cota, O.cz); g.rotation.y = O.giro;
     const parte = re => g.children.find(o => re.test(o.name));
     miudezas = parte(/^Vida/); fardo = parte(/^Fardo/); carga = parte(/^Carga/); cabresto = parte(/^Cabresto/); g.remove(fardo, carga, cabresto); fardo.visible = cabresto.visible = false;
-    porBurro(bu); burro.add(carga);
+    porBurro(bu, burro, passo); burro.add(carga);
     const grupo = PATIO.grupo = new THREE.Group(); grupo.name = 'pátio de cargas e gente'; grupo.add(g, fardo, cabresto, burro, condutor.g, ajudante.g, estalajadeiro.g);
     scene.add(grupo); grupo.updateMatrixWorld(true); O.barrar(CAIXAS, CIRCULOS); O.taparCamera(PAREDES, grupo);
     return PATIO.pronto = true;

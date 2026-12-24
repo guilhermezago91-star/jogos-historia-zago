@@ -1430,3 +1430,15 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Pessoas:** três, sem diálogo: um bate a palha com vara, um peneira e um leva sacos até o pé da escada. À tarde juntam o material; à noite não há ninguém. A vara segue a prancha, para pouco cereal; o costume mais descrito é o de animais pisando as espigas (Xenofonte, *Econômico* 18), que é o que mostra a prancha AGR-09.
 - **Época:** o jogo se passa no começo do verão, tempo de debulha.
 - **Medido** (Chrome, 1366 × 768, mesma página, alternando): 59,9 FPS com e sem a eira; 22 pedidos de desenho a mais.
+
+## D-163 — Sítio de família na parcela das fazendas (24/12/2026, branch `nikos-2-sitio`)
+
+- **Pedido:** "Pode modelar" (24/12/2026), depois do estudo com a implantação, as três pessoas e a medição de antes. Pranchas em `docs/referencia/campo/`: AGR-14 (principal), AGR-08, AGR-10 e AGR-06.
+- **Lugar:** lote `fazenda` da Planta C, sem ampliá-lo. Casa de 12 × 10 com centro em (221; −182), frente para o sul, planta espelhada para o depósito ficar do lado da estrada. `?sitio=nao` volta às casas antigas; `?inicio=sitio` começa na frente.
+- **Saem** duas casas simples do lote, (226; −185) e (206; −165), com as barreiras delas. **Ficam** a casa vizinha (H07_A) e o sítio e o curral do 0 A.D.
+- **Casa:** cozinha com lareira, dois quartos, depósito, moagem com mó de vaivém, curral com cobertura de palha e pátio murado, tudo visitável menos o curral. Fora: poço com roldana, tanque, canal, horta, videiras, cevada madura e oliveiras.
+- **Pessoas e conversas** (novas, sem missão; textos em `js/missao/sitio-textos.js`): Filino, o dono, trabalha, dá as ordens e fica com o dinheiro da venda; Sira, escravizada, mói e busca água, sem pagamento e sem poder ir embora (a fala diz que é uma situação possível, não uma regra); Lícon, transportador livre, recebe pela viagem.
+- **Carroça:** dois burros na canga. Depois de três idas ao depósito, com Nikos por perto, ela vai pela estrada `campos` até perto do portão norte, deixa a carga na beira da estrada e volta vazia (cerca de sete minutos ao todo). Longe de Nikos, volta ao começo. A entrada na cidade e a ida ao Pireu ficam para o lote das Muralhas Longas e do Pireu.
+- **Época:** começo do verão; o vinho e o azeite da carroça são da safra anterior.
+- **Diferenças da prancha:** planta espelhada; cumeeira de 3,45 (a prancha pede 2,8) para caber a porta e a câmera; não há trigo (fica no campo de trigo vizinho) nem figueira; a horta fica ao lado do poço, e não na frente da casa.
+- **Medido** (Chrome, 1366 × 768, sem limite de quadros, mesmo percurso): estrada 62 → 58,5; chegada 61 → 55,2; diante 68,5 → 57,8; campo 66,2 → 57,1 FPS. Perto da casa, cada parte (construção, pessoas e carroça, plantas) pesa menos que a variação da medida.

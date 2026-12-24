@@ -1060,3 +1060,10 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 - `testarCantaria()` 6 de 6 e `testarEira()` 8 de 8 em `tests/fumaca.js`: modelo, caminhos, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera (maior salto 0,83); na eira, também as pedras do anel sob os pés e o conjunto dentro do lote da Planta C.
 - `?cantaria=nao` e `?eira=nao` conferidos; console sem erros. Teste completo (Chrome, 1366 × 768): 323 de 323.
 - Falta: celular e computador da escola.
+
+## D-163 — sítio de família (24/12/2026)
+
+- `testarSitio()` 9 de 9 em `tests/fumaca.js`: modelo; caminhos de quem mói e de quem carrega; estrada da carroça livre na ida e na volta; barreiras; visita à cozinha, aos quartos, à moagem e ao depósito nas quatro horas do dia; presença por hora; câmera; as três conversas do começo ao fim; viagem completa da carroça.
+- `?sitio=nao` conferido: as duas casas antigas voltam. Teste completo (Chrome, 1366 × 768): 332 de 332.
+- Desempenho antes e depois, no mesmo percurso e com a mesma câmera, e em separado por construção, pessoas e plantas: números na D-163.
+- Falta: celular e computador da escola.
