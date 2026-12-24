@@ -1404,7 +1404,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-160 — Pátio de cargas ao lado da estalagem (24/12/2026, branch `nikos-2-patio-de-cargas`)
 
-- **Pedido:** Lote 01, prancha B04 (`docs/referencia/lote-01/B04-patio-de-cargas.png`). O professor aprovou o lugar A e as quatro diferenças abaixo ("Pode construir"). Falta o "pode subir".
+- **Pedido:** Lote 01, prancha B04 (`docs/referencia/lote-01/B04-patio-de-cargas.png`). O professor aprovou o lugar A e as quatro diferenças abaixo ("Pode construir") e a publicação ("Pode subir", 24/12/2026).
 - **Lugar:** encostado na parede oeste da estalagem do Cerâmico (D-087), fora do Dípilo; centro (−167,2; −176,7), 10 × 8, mesmo giro da estalagem. Planta C, ruas, oliveiras e missões não mudam. `?patio=nao` deixa o campo como era; `?inicio=patio` começa em frente à entrada. Como a da estalagem, a posição é escolha de cenário, não achado arqueológico.
 - **Diferenças aprovadas:** pátio espelhado (do outro lado da estalagem não há espaço); estalagem como está, com faixa vermelha; sem placa com desenho de cama; chão de terra na frente, com lajes só na entrada.
 - **Outras diferenças:** o texto da prancha dá 4 × 3 para o depósito e os desenhos mostram cerca de 7 × 3; vale o desenho. A carroça fica inteira dentro do pátio, com os varais ao longo do muro, para o burro carregado passar; três estacas em vez das quatro da planta; muro da frente com 0,75 (texto: 0,5).

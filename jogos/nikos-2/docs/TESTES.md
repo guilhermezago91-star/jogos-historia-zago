@@ -1053,4 +1053,4 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 ## D-160 — pátio de cargas (24/12/2026)
 
 - `testarPatio()` em `tests/fumaca.js`: 7 de 7 (modelo, caminhos, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera com maior salto 0,83, volta inteira do burro sem bater). Também conferidos: console sem erros e `?patio=nao`.
-- Falta: teste completo (antes de publicar), celular e computador da escola.
+- Teste completo antes de publicar (Chrome, 1366 × 768): 309 de 309. Falta: celular e computador da escola.
