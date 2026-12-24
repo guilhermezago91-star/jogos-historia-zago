@@ -1433,7 +1433,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-163 — Sítio de família na parcela das fazendas (24/12/2026, branch `nikos-2-sitio`)
 
-- **Pedido:** "Pode modelar" (24/12/2026), depois do estudo com a implantação, as três pessoas e a medição de antes. Pranchas em `docs/referencia/campo/`: AGR-14 (principal), AGR-08, AGR-10 e AGR-06.
+- **Pedido:** "Pode modelar" (24/12/2026); publicação aprovada ("Pode subir", 24/12/2026), depois do estudo com a implantação, as três pessoas e a medição de antes. Pranchas em `docs/referencia/campo/`: AGR-14 (principal), AGR-08, AGR-10 e AGR-06.
 - **Lugar:** lote `fazenda` da Planta C, sem ampliá-lo. Casa de 12 × 10 com centro em (221; −182), frente para o sul, planta espelhada para o depósito ficar do lado da estrada. `?sitio=nao` volta às casas antigas; `?inicio=sitio` começa na frente.
 - **Saem** duas casas simples do lote, (226; −185) e (206; −165), com as barreiras delas. **Ficam** a casa vizinha (H07_A) e o sítio e o curral do 0 A.D.
 - **Casa:** cozinha com lareira, dois quartos, depósito, moagem com mó de vaivém, curral com cobertura de palha e pátio murado, tudo visitável menos o curral. Fora: poço com roldana, tanque, canal, horta, videiras, cevada madura e oliveiras.
