@@ -17,6 +17,7 @@ import { construirQuarteirao022, Q022_ESTADO } from './mundo/quarteirao-experime
 import { construirQuarteirao056, atualizarQuarteirao056, Q056_ESTADO, INICIO_056 } from './mundo/quarteirao-056.js';
 import { construirCarpintaria, atualizarCarpintaria, CARPINTARIA, INICIO_CARPINTARIA } from './mundo/carpintaria.js';
 import { construirCurtume, atualizarCurtume, CURTUME, INICIO_CURTUME } from './mundo/curtume.js';
+import { construirPatio, atualizarPatio, PATIO, INICIO_PATIO } from './mundo/patio-cargas.js';
 import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
 import { construirAcademiaSagrada } from './mundo/academia-sagrado.js';
@@ -135,6 +136,7 @@ function atualizar(dt, t) {
   atualizarQuarteirao024(dt);
   atualizarCarpintaria(dt);
   atualizarCurtume(dt);
+  atualizarPatio(dt);
   if (feito.has('pecas')) atualizarPecas0ad();
   if (feito.has('pnyx')) atualizarPnyxPovo(dt);
   if (feito.has('teatro')) atualizarTeatro(dt);
@@ -237,6 +239,7 @@ function* montarPerto(guardar) {
       guardar.quarteirao024 = construirQuarteirao024(scene, BLOCO_024);
       guardar.carpintaria = construirCarpintaria(scene);
       guardar.curtume = construirCurtume(scene);
+      guardar.patio = construirPatio(scene);
     }],
     ['Desenhando a ágora…', () => construirAgora(scene)],
     [null, () => {
@@ -377,7 +380,7 @@ async function iniciar() {
     explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); marcar('controle'); comecarQuadros(); },
   });
   abrirMenu();
-  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = /^(024|carpintaria|curtume)$/.test(busca.get('inicio') || '');
+  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = /^(024|carpintaria|curtume|patio)$/.test(busca.get('inicio') || '');
   const direto = visita || atalho056 || atalho024 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
   emPartes = ABERTURA_INTEIRA && !direto;
   if (emPartes) abrirAbertura(1); else fecharAbertura();
@@ -458,7 +461,8 @@ async function entradaDireta(visita, atalho056, G) {
   const pronto024 = new URLSearchParams(location.search).get('inicio') === '024' && await G.quarteirao024;
   const prontaCarpintaria = new URLSearchParams(location.search).get('inicio') === 'carpintaria' && await G.carpintaria;
   const prontoCurtume = new URLSearchParams(location.search).get('inicio') === 'curtume' && await G.curtume;
-  let lugar = pronto024 ? INICIO_024 : prontaCarpintaria ? INICIO_CARPINTARIA : prontoCurtume ? INICIO_CURTUME : null;
+  const prontoPatio = new URLSearchParams(location.search).get('inicio') === 'patio' && await G.patio;
+  let lugar = pronto024 ? INICIO_024 : prontaCarpintaria ? INICIO_CARPINTARIA : prontoCurtume ? INICIO_CURTUME : prontoPatio ? INICIO_PATIO : null;
   if (edificio && colisao.canStand(edificio[0], edificio[1])) lugar = edificio;
   else if (pronto056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) lugar = INICIO_056;
   else if (INICIO_PROMACHOS) lugar = [LOC.promachos.x - 6.5, LOC.promachos.z + 4, Math.atan2(6.5, -4)];
@@ -474,7 +478,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

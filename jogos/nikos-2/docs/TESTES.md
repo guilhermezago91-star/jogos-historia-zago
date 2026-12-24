@@ -1049,3 +1049,8 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 - `testarCurtume()` em `tests/fumaca.js`: 6 de 6 (modelo, caminho da água, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera; maior salto 0,82). `testarCarpintaria()` repetido: 6 de 6. Também conferidos: console sem erros e `?curtume=nao`.
 - Teste completo antes de publicar (Chrome, 1366 × 768): 302 de 302. Falta: celular e computador da escola.
 - O `python -m http.server` pode recusar conexões quando o jogo pede muitos módulos de uma vez, e a página não abre; nos testes automáticos, usar um servidor com `request_queue_size` maior.
+
+## D-160 — pátio de cargas (24/12/2026)
+
+- `testarPatio()` em `tests/fumaca.js`: 7 de 7 (modelo, caminhos, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera com maior salto 0,83, volta inteira do burro sem bater). Também conferidos: console sem erros e `?patio=nao`.
+- Falta: teste completo (antes de publicar), celular e computador da escola.

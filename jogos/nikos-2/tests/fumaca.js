@@ -100,6 +100,43 @@ export async function testarCurtume() {
   return r;
 }
 
+// D-160: pátio de cargas ao lado da estalagem — caminhos livres, barreiras, volta do burro, entrar e sair, câmera e fases do dia
+export async function testarPatio() {
+  const { P, CAM, colisao: C, patio: K } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
+  for (let i = 0; i < 200 && !K.pronto && !K.falhou; i++) await sleep(50);
+  ok('Pátio de cargas: modelo e burro carregados', K.pronto && !K.falhou);
+  const preso = [], ver = (R, raio, fechada) => R.forEach((b, i) => { if (!i && !fechada) return; const a = R[(i || R.length) - 1]; for (let k = 0; k <= 1; k += .04) { const q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], c = C.solidHit(...K.mundo(...q), raio); if (c && c.tag !== 'patio-cargas:gente') preso.push([...q.map(n => +n.toFixed(1)), c.tag]); } });
+  ver(K.rota, .3, true); ver(K.ajudante.rota, .2); ver(K.estalajadeiro.rota, .2);
+  ok('Pátio de cargas: os caminhos do burro, do ajudante e do estalajadeiro estão livres', preso.length === 0, preso.slice(0, 12));
+  ok('Pátio de cargas: muros, depósito, cocho, estacas, carroça e cargas barram', [[-2, -3.8], [-4.8, -2], [3.5, 3.8], [-2, 3.86], [-4.86, 2.5], [-4.1, -.7], [-2.8, -2.2], [.8, -2.7], [-1, -2.75], [-1.42, 1.11], [-3.4, 3.4], [4.5, 1.6]].every(p => C.solidHit(...K.mundo(...p), .1)));
+  const cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 };
+  try {
+    MOV.ANDAR = 4.45;
+    const vistas = {};
+    for (const [h, nome] of [[-1, 'amanhecer'], [0, 'dia'], [1, 'entardecer'], [2, 'noite']]) {
+      [P.x, P.z] = K.mundo(3.4, -8); P.face = -.81 + Math.PI; P.y = C.groundY(P.x, P.z); CAM.snap = true; prenderHora(h); N().simular(3);
+      const gente = [K.condutor, K.ajudante, K.estalajadeiro].map(q => q.g.visible);
+      const ida = [[3.4, -5], [3.3, -1.5], [2.95, .9], [-.4, 2.1], [-2.6, 1.9]].map(p => andarAte(...K.mundo(...p), .35, cam).ok);
+      const volta = [[-.4, 2.1], [2.95, .9], [3.3, -1.5], [3.4, -5], [3.4, -8]].map(p => andarAte(...K.mundo(...p), .35, cam).ok);
+      vistas[nome] = { fase: K.fase, gente, ida, volta, burro: K.burro.visible };
+    }
+    const n = Object.entries(vistas);
+    ok('Pátio de cargas: Nikos entra, anda no depósito e sai, nas quatro horas do dia', n.every(([, x]) => [...x.ida, ...x.volta].every(Boolean)), vistas);
+    ok('Pátio de cargas: três pessoas até a tarde; à noite só o burro', n.every(([k, x]) => x.fase === k && x.burro) && n.map(([, x]) => x.gente.filter(Boolean).length).join() === '3,3,3,0', vistas);
+    ok('Pátio de cargas: a câmera não entra em parede nem no chão e não salta', cam.dentroDeParede === 0 && cam.abaixoDoChao === 0 && cam.maiorSalto <= 1.5, cam);
+    // volta inteira do burro, com Nikos fora do caminho: nunca atravessa barreira nem se solta do condutor
+    [P.x, P.z] = K.mundo(9, -5.2); prenderHora(0); N().simular(3);
+    const batidas = []; let solto = 0, longe = 0, girou = 0, antesR = K.burro.rotation.y;
+    for (let i = 0; i < 1100; i++) {
+      N().simular(1, .1); const g = K.burro, R = g.rotation.y; for (const d of [-.6, 0, .6]) { const c = C.solidHit(g.position.x + Math.sin(R) * d, g.position.z + Math.cos(R) * d, .22); if (c && c.tag !== 'patio-cargas:gente') batidas.push([i, c.tag]); }
+      solto = Math.max(solto, Math.hypot(K.condutor.x - g.position.x, K.condutor.z - g.position.z)); girou = Math.max(girou, Math.abs(Math.atan2(Math.sin(R - antesR), Math.cos(R - antesR)))); antesR = R; longe = Math.max(longe, Math.hypot(g.position.x + 167.2, g.position.z + 176.7));
+    }
+    ok('Pátio de cargas: o burro vai até a estrada e volta sem bater', batidas.length === 0 && solto < 2 && girou < .35 && longe > 28, { batidas: batidas.length, primeiras: batidas.slice(0, 5), solto, girou, longe });
+  } finally { MOV.ANDAR = v; prenderHora(null); Object.assign(P, antes); CAM.snap = true; N().simular(2); }
+  return r;
+}
+
 // D-141/D-142: no jogo o W anda a MOV.ANDAR (4,45 u/s hoje); as caminhadas destes testes foram medidas a 6 u/s e conferem caminho e paredes, não velocidade
 // NIK-020: quantas posições e direções em volta da Prisão deixam o prédio entre a câmera e Nikos
 export async function vistasTapadasPelaPrisao() {
@@ -165,6 +202,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/quarteirao-024\/(casa-da-tecela|poco-da-esquina|patio-do-escultor)\.glb$/, // D-150
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
+    /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -729,6 +767,7 @@ async function rodarTudo() {
       ok('Heliaia: paredes, bancos e tribunas bloqueiam; porta e corredor livres', !C.canStand(...Wt(eH, 0, -4.7)) && !C.canStand(...Wt(eH, 6.8, 0)) && !C.canStand(...Wt(eH, -4, -.9)) && !C.canStand(...Wt(eH, 2.4, -3)) && !C.canStand(...Wt(eH, 0, -1.55)) && C.canStand(...H.porta) && C.canStand(...H.dentro) && C.canStand(...Wt(eH, 1.5, -2)), [H.porta, H.dentro]); }   // D-095: a mesa das urnas fica no meio
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
+    for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {

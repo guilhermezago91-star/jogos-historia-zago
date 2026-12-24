@@ -87,3 +87,4 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 
 - Carpintaria: `docs/referencia/lote-01/B01-carpintaria.png` (D-158).
 - Curtume: `docs/referencia/lote-01/B03-curtume.png` (D-159). As demais pranchas do lote ainda não foram usadas; a padaria (B02) foi pulada a pedido do professor.
+- Pátio de cargas: `docs/referencia/lote-01/B04-patio-de-cargas.png` (D-160), espelhada.

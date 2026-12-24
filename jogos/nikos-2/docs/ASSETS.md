@@ -197,3 +197,8 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Curtume (D-159)
 
 - `modelos/curtume/curtume.glb`: modelo próprio, feito no Blender 4.5 por `modelos/curtume/fonte/gerar_curtume.py` (reaproveita os geradores da carpintaria e do quarteirão 024; rodar em `entregas/lote-01-curtume/blender/`). 1,1 MB, 10.749 triângulos, 7 materiais. Inclui o raspador e a hídria que as pessoas usam. A oliveira é a do 0 A.D. (CC BY-SA 3.0), já creditada no Livro.
+
+## Pátio de cargas (D-160)
+
+- `modelos/patio-de-cargas/patio.glb`: modelo próprio, feito no Blender 4.5 por `modelos/patio-de-cargas/fonte/gerar_patio.py` (reaproveita os geradores do curtume, da carpintaria e do 024; rodar em `entregas/lote-01-patio-de-cargas/blender/`). 17.727 triângulos, 6 materiais. Inclui a carga do burro, o fardo do ajudante e o cabresto.
+- Burro: `../nikos/modelos/0ad/donkey.glb`, já usado na Ágora (CC BY-SA 3.0, já creditado).

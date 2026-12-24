@@ -1401,3 +1401,13 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **`js/mundo/oficina.js`:** apoio comum (posição girada, barreiras, câmera, rotas) para as oficinas seguintes do lote. A carpintaria não foi convertida.
 - **Carpintaria:** corrigido o braço do carregador, que levantava o lado oposto ao da tábua.
 - **Medido** (Chrome, 1366 × 768, mesma página, alternando): 57,5 FPS com o curtume e 60,2 sem; 22 pedidos de desenho a mais.
+
+## D-160 — Pátio de cargas ao lado da estalagem (24/12/2026, branch `nikos-2-patio-de-cargas`)
+
+- **Pedido:** Lote 01, prancha B04 (`docs/referencia/lote-01/B04-patio-de-cargas.png`). O professor aprovou o lugar A e as quatro diferenças abaixo ("Pode construir"). Falta o "pode subir".
+- **Lugar:** encostado na parede oeste da estalagem do Cerâmico (D-087), fora do Dípilo; centro (−167,2; −176,7), 10 × 8, mesmo giro da estalagem. Planta C, ruas, oliveiras e missões não mudam. `?patio=nao` deixa o campo como era; `?inicio=patio` começa em frente à entrada. Como a da estalagem, a posição é escolha de cenário, não achado arqueológico.
+- **Diferenças aprovadas:** pátio espelhado (do outro lado da estalagem não há espaço); estalagem como está, com faixa vermelha; sem placa com desenho de cama; chão de terra na frente, com lajes só na entrada.
+- **Outras diferenças:** o texto da prancha dá 4 × 3 para o depósito e os desenhos mostram cerca de 7 × 3; vale o desenho. A carroça fica inteira dentro do pátio, com os varais ao longo do muro, para o burro carregado passar; três estacas em vez das quatro da planta; muro da frente com 0,75 (texto: 0,5).
+- **Pessoas:** três, sem diálogo. O condutor leva o burro do cocho à estrada da Academia e volta; o ajudante carrega fardos para o depósito; o estalajadeiro vai da porta da estalagem ao pátio. À noite fica só o burro, amarrado.
+- **Burro:** o `0ad/donkey.glb` da Ágora, sem cópia. Como é malha parada, as pernas balançam no desenho (shader do módulo). O burro da Ágora não mudou.
+- **Medido** (Chrome, 1366 × 768, mesma página, alternando): 44,2 FPS com o pátio e 50,8 sem; 14 pedidos de desenho a mais.
