@@ -202,3 +202,8 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 
 - `modelos/patio-de-cargas/patio.glb`: modelo próprio, feito no Blender 4.5 por `modelos/patio-de-cargas/fonte/gerar_patio.py` (reaproveita os geradores do curtume, da carpintaria e do 024; rodar em `entregas/lote-01-patio-de-cargas/blender/`). 17.727 triângulos, 6 materiais. Inclui a carga do burro, o fardo do ajudante e o cabresto.
 - Burro: `../nikos/modelos/0ad/donkey.glb`, já usado na Ágora (CC BY-SA 3.0, já creditado).
+
+## Cantaria e eira (D-161 e D-162)
+
+- `modelos/cantaria/cantaria.glb` (10.913 triângulos) e `modelos/eira/eira.glb` (19.514 triângulos): modelos próprios, feitos no Blender 4.5 por `modelos/cantaria/fonte/gerar_cantaria_e_eira.py` (reaproveita os geradores do pátio de cargas, do curtume, da carpintaria e do 024; rodar em `entregas/lote-01-cantaria-e-eira/blender/`). Incluem o que as pessoas levam na mão (maço, cinzel, bloco, vara, peneira e saco).
+- A oliveira dentro dos dois arquivos é a do 0 A.D. já usada no jogo (CC BY-SA 3.0, crédito no Livro, D-064).

@@ -9,6 +9,7 @@ import { clamp, hash2, pointInPoly, smooth } from '../util.js';
 import { semCapim } from './santuarios.js';
 import { noCurtume } from './curtume.js';
 import { noPatio } from './patio-cargas.js';
+import { naCantaria } from './cantaria.js';
 import { D, LOC, FP, Hg, riverDist, slopeAt, pnyxMasc, fossoProf } from './planta.js';
 import { canStand, groundY } from './colisao.js';
 import { CAMINHOS_PLATO } from './acropole-chao.js';
@@ -197,7 +198,7 @@ function* soltos(scene, mapa) {
     const x = -296 + R() * 560, z = -246 + R() * 440, [cid, rua, pe] = ler(x, z);
     if (rua > .2 || (cid > .5 && (pe < .12 || pe > .5))) continue;   // os testes baratos vêm antes (D-149); nenhum deles gasta sorteio
     if (D.rural_plots.some(r => Math.abs(x - r.x) < r.w / 2 && Math.abs(z - r.z) < r.h / 2)) continue;
-    if (riverDist(x, z) < 1.6 || semCapim(x, z) || noCurtume(x, z) || noPatio(x, z)) continue;   // semCapim: Ilisso, Calírroe e Agrótera (D-152)
+    if (riverDist(x, z) < 1.6 || semCapim(x, z) || noCurtume(x, z) || noPatio(x, z) || naCantaria(x, z)) continue;   // semCapim: Ilisso, Calírroe e Agrótera (D-152)
     const h = Hg(x, z); if (h > 21) continue;
     const incl = slopeAt(x, z); if (incl > 1.1) continue;
     let chance;

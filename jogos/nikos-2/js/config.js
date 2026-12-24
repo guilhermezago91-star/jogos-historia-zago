@@ -27,6 +27,9 @@ export const CARPINTARIA_NOVA = new URLSearchParams(location.search).get('carpin
 export const CURTUME_NOVO = new URLSearchParams(location.search).get('curtume') !== 'nao';
 // Pátio de cargas ao lado da estalagem (D-160). ?patio=nao deixa o campo como era.
 export const PATIO_NOVO = new URLSearchParams(location.search).get('patio') !== 'nao';
+// Cantaria fora do portão leste (D-161) e eira no campo de trigo (D-162). ?cantaria=nao e ?eira=nao deixam o campo como era.
+export const CANTARIA_NOVA = new URLSearchParams(location.search).get('cantaria') !== 'nao';
+export const EIRA_NOVA = new URLSearchParams(location.search).get('eira') !== 'nao';
 // Casas de bairro no lugar dos blocos simples (casas-bairro.js). Em teste, aguardando aprovação: só com ?casas=teste.
 export const CASAS_BAIRRO = new URLSearchParams(location.search).get('casas') !== 'antigas';   // casas dos quarteirões (D-151); ?casas=antigas volta aos volumes simples
 // Muralha da cidade com as peças do 0 A.D. do Nikos 1.0, aprovada pelo professor (D-122). ?muralha=antiga volta aos volumes simples.

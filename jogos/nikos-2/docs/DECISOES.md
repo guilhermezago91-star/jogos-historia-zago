@@ -1411,3 +1411,22 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Pessoas:** três, sem diálogo. O condutor leva o burro do cocho à estrada da Academia e volta; o ajudante carrega fardos para o depósito; o estalajadeiro vai da porta da estalagem ao pátio. À noite fica só o burro, amarrado.
 - **Burro:** o `0ad/donkey.glb` da Ágora, sem cópia. Como é malha parada, as pernas balançam no desenho (shader do módulo). O burro da Ágora não mudou.
 - **Medido** (Chrome, 1366 × 768, mesma página, alternando): 44,2 FPS com o pátio e 50,8 sem; 14 pedidos de desenho a mais.
+
+## D-161 — Cantaria na estrada do portão leste (24/12/2026, branch `nikos-2-cantaria-e-eira`)
+
+- **Pedido:** Lote 01, prancha B05 (`docs/referencia/lote-01/B05-cantaria.png`). O professor mandou construir sem parar para aprovar o lugar ("ja faça tudo", "ja coloque no jogo") e montar em lotes. Falta o "pode subir".
+- **Lugar:** campo vazio ao lado da estrada do Liceu, logo fora do portão leste; centro (203,4; −23,9), 6 × 4, frente para a estrada. A prancha pede periferia e distância do escultor do 024. O mármore do Pentélico vinha do nordeste, por isso o lado leste; o ponto exato é escolha de cenário, não achado arqueológico. Planta C, ruas e missões não mudam. `?cantaria=nao` deixa o campo como era; `?inicio=cantaria` começa na estrada.
+- **Prancha em conflito consigo mesma:** a elevação do fundo mostra uma empena central, e o corte e a vista geral mostram a cumeeira ao longo da oficina, perto do fundo; valem o corte e a vista geral. Os dois telhados têm alturas diferentes, como na elevação da frente.
+- **Diferenças da prancha:** prateleira só no alto da parede, para o caminho do meio ficar livre; a bancada tem 1,95 × 0,52 (texto: 2 × 0,5); a lateral oeste tem dois esteios em cima da mureta.
+- **Pessoas:** duas, sem diálogo. O mestre talha com maço e cinzel; o ajudante leva blocos pequenos do estoque. De manhã e à tarde o mestre arruma a bancada; à noite não há ninguém.
+- **Medido** (Chrome, 1366 × 768, mesma página, alternando): 59,2 FPS com a cantaria e 60,6 sem; 17 pedidos de desenho a mais.
+
+## D-162 — Eira e depósito no campo de trigo (24/12/2026, branch `nikos-2-cantaria-e-eira`)
+
+- **Pedido:** Lote 01, prancha B06 (`docs/referencia/lote-01/B06-eira.png`), junto com a D-161. Falta o "pode subir".
+- **Lugar:** dentro do lote `trigal` da Planta C, sem ampliá-lo; centro (134; −210,8), 9 × 6, frente para a estrada dos campos. `?eira=nao` deixa o campo como era; `?inicio=eira` começa na frente.
+- **Nikos** passa por cima do anel, que é baixo, e anda no piso. O depósito não se visita: vê-se o interior pela porta entreaberta.
+- **Prancha em conflito consigo mesma:** a elevação da frente mostra o telhado sem empena, e a vista geral e o corte mostram a empena na frente; valem a vista geral e o corte.
+- **Pessoas:** três, sem diálogo: um bate a palha com vara, um peneira e um leva sacos até o pé da escada. À tarde juntam o material; à noite não há ninguém. A vara segue a prancha, para pouco cereal; o costume mais descrito é o de animais pisando as espigas (Xenofonte, *Econômico* 18), que é o que mostra a prancha AGR-09.
+- **Época:** o jogo se passa no começo do verão, tempo de debulha.
+- **Medido** (Chrome, 1366 × 768, mesma página, alternando): 59,9 FPS com e sem a eira; 22 pedidos de desenho a mais.

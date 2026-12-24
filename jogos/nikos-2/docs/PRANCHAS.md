@@ -88,3 +88,5 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 - Carpintaria: `docs/referencia/lote-01/B01-carpintaria.png` (D-158).
 - Curtume: `docs/referencia/lote-01/B03-curtume.png` (D-159). As demais pranchas do lote ainda não foram usadas; a padaria (B02) foi pulada a pedido do professor.
 - Pátio de cargas: `docs/referencia/lote-01/B04-patio-de-cargas.png` (D-160), espelhada.
+- Cantaria: `docs/referencia/lote-01/B05-cantaria.png` (D-161).
+- Eira e depósito: `docs/referencia/lote-01/B06-eira.png` (D-162). A pasta de pranchas do professor (`Documents/GitHub/01-PRANCHAS`, fora do Git) tem outra eira, maior e com boi: `AGR-09_Eira_Agricola.png`, ainda não usada.

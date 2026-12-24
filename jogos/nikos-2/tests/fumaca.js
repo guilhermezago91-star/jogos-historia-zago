@@ -101,6 +101,49 @@ export async function testarCurtume() {
 }
 
 // D-160: pátio de cargas ao lado da estalagem — caminhos livres, barreiras, volta do burro, entrar e sair, câmera e fases do dia
+const presosNaRota = (K, f, tag, raio = .2) => { const C = N().colisao, preso = []; f.rota.slice(1).forEach((b, i) => { const a = f.rota[i]; for (let k = 0; k <= 1; k += .04) { const q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], c = C.solidHit(...K.mundo(...q), raio); if (c && c.tag !== tag) preso.push([...q.map(n => +n.toFixed(2)), c.tag]); } }); return preso; };
+// visita de um lugar do Lote 01 nas quatro horas do dia; devolve o que Nikos conseguiu, quem estava lá e a câmera
+async function visitarLugar(K, gente, inicio, face, ida, volta) {
+  const { P, CAM, colisao: C } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 }, vistas = {};
+  try {
+    MOV.ANDAR = 4.45;
+    for (const [h, nome] of [[-1, 'amanhecer'], [0, 'dia'], [1, 'entardecer'], [2, 'noite']]) {
+      [P.x, P.z] = K.mundo(...inicio); P.face = face; P.y = C.groundY(P.x, P.z); CAM.snap = true; prenderHora(h); N().simular(3);
+      const g = gente.map(f => f.g.visible), a = ida.map(p => andarAte(...K.mundo(...p), .3, cam).ok), alto = P.y, b = volta.map(p => andarAte(...K.mundo(...p), .35, cam).ok);
+      vistas[nome] = { fase: K.fase, gente: g.filter(Boolean).length, ida: a, volta: b, alto };
+    }
+  } finally { MOV.ANDAR = v; prenderHora(null); Object.assign(P, antes); CAM.snap = true; N().simular(2); }
+  const n = Object.entries(vistas);
+  return { vistas, cam, andou: n.every(([, x]) => [...x.ida, ...x.volta].every(Boolean)), gente: n.every(([k, x]) => x.fase === k) && n.map(([, x]) => x.gente).join(), camera: cam.dentroDeParede === 0 && cam.abaixoDoChao === 0 && cam.maiorSalto <= 1.5 };
+}
+export async function testarCantaria() {
+  const { colisao: C, cantaria: K } = N(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
+  for (let i = 0; i < 200 && !K.pronto && !K.falhou; i++) await sleep(50);
+  ok('Cantaria: modelo carregado', K.pronto && !K.falhou);
+  const preso = presosNaRota(K, K.ajudante, 'cantaria:gente'); ok('Cantaria: o caminho do ajudante, do estoque ao corte, está livre', preso.length === 0, preso);
+  ok('Cantaria: paredes, muretas, blocos, bancada, esteios e oliveira barram', [[-2, 1.86], [2, 1.86], [2.86, 0], [-2.8, 0], [-2, -1.8], [-2, 1], [-2.2, -.7], [1.7, -.7], [1.7, 1.35], [-1, -1.85], [.5, -1.85], [-4.05, 1.35]].every(p => C.solidHit(...K.mundo(...p), .05)));
+  const v = await visitarLugar(K, [K.mestre, K.ajudante], [-.25, -6], -.609 + Math.PI, [[-.25, -3.2], [-.25, -1], [-.1, .75]], [[-.25, -1], [-.25, -3.2], [-.25, -6]]);
+  ok('Cantaria: Nikos entra pelo caminho do meio e sai, nas quatro horas do dia', v.andou, v.vistas);
+  ok('Cantaria: dois canteiros até a tarde e ninguém à noite', v.gente === '2,2,2,0', v.vistas);
+  ok('Cantaria: a câmera não entra em parede nem no chão e não salta', v.camera, v.cam);
+  return r;
+}
+export async function testarEira() {
+  const { colisao: C, eira: K } = N(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
+  for (let i = 0; i < 200 && !K.pronto && !K.falhou; i++) await sleep(50);
+  ok('Eira: modelo carregado', K.pronto && !K.falhou);
+  const preso = presosNaRota(K, K.carregador, 'eira:gente'); ok('Eira: o caminho do carregador até a escada está livre', preso.length === 0, preso);
+  ok('Eira: depósito, escada, talhas, feixes, cestos, cerca e oliveira barram', [[3, 0], [2.8, -2.4], [4.3, -2.32], [1.42, -1.98], [1.02, -2.5], [-3.05, 2.98], [-3.62, -2.72], [-5.05, 1.85], [.95, 3.35]].every(p => C.solidHit(...K.mundo(...p), .05)));
+  const fora = [], chao = N().Hg; for (let i = 0; i < 24; i++) { const q = i / 24 * Math.PI * 2, y = C.groundY(...K.mundo(-1.5 + 2.85 * Math.cos(q), 2.85 * Math.sin(q))); if (y < .2 || y > .32) fora.push([i, y]); }
+  ok('Eira: as pedras do anel sustentam os pés em toda a volta', fora.length === 0 && Math.abs(C.groundY(...K.mundo(-1.5, 0)) - chao(...K.mundo(-1.5, 0))) < .02, fora);
+  const v = await visitarLugar(K, [K.batedor, K.peneirador, K.carregador], [-1, -7], -.2236 + Math.PI, [[-.6, -4.8], [-.5, -1.6], [.1, .4]], [[-.5, -1.6], [-.6, -4.8], [-1, -7]]);
+  ok('Eira: Nikos passa por cima do anel, anda no piso e sai, nas quatro horas do dia', v.andou, v.vistas);
+  ok('Eira: três lavradores até a tarde e ninguém à noite', v.gente === '3,3,3,0', v.vistas);
+  ok('Eira: a câmera não entra em parede nem no chão e não salta', v.camera, v.cam);
+  const T = (await import('../js/mundo/planta.js')).D.rural_plots.find(p => p.id === 'trigal'); ok('Eira: o conjunto cabe no campo de trigo da Planta C', [[-4.5, -3], [4.5, -3], [-4.5, 3], [4.5, 3]].every(p => { const [x, z] = K.mundo(...p); return Math.abs(x - T.x) <= T.w / 2 && Math.abs(z - T.z) <= T.h / 2; }));
+  return r;
+}
 export async function testarPatio() {
   const { P, CAM, colisao: C, patio: K } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
   const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info });
@@ -203,6 +246,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira)\.glb$/, // D-161 e D-162
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -768,6 +812,7 @@ async function rodarTudo() {
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
+    for (const c of [...await testarCantaria(), ...await testarEira()]) ok(c.nome, c.ok, c.info);   // D-161 e D-162
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {

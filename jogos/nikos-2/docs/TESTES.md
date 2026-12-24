@@ -1054,3 +1054,9 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 - `testarPatio()` em `tests/fumaca.js`: 7 de 7 (modelo, caminhos, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera com maior salto 0,83, volta inteira do burro sem bater). Também conferidos: console sem erros e `?patio=nao`.
 - Teste completo antes de publicar (Chrome, 1366 × 768): 309 de 309. Falta: celular e computador da escola.
+
+## D-161 e D-162 — cantaria e eira (24/12/2026)
+
+- `testarCantaria()` 6 de 6 e `testarEira()` 8 de 8 em `tests/fumaca.js`: modelo, caminhos, barreiras, entrar e sair nas quatro horas do dia, presença por hora, câmera (maior salto 0,83); na eira, também as pedras do anel sob os pés e o conjunto dentro do lote da Planta C.
+- `?cantaria=nao` e `?eira=nao` conferidos; console sem erros. Teste completo (Chrome, 1366 × 768): 323 de 323.
+- Falta: celular e computador da escola.

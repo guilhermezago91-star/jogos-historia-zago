@@ -488,3 +488,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 23/12/2026 (branch `nikos-2-carpintaria`): carpintaria na praça das Oficinas, com três pessoas. Ver D-158.
 - 23/12/2026 (branch `nikos-2-curtume`): curtume na beira do Ilisso, com três pessoas; braço do carregador da carpintaria corrigido. Ver D-159.
 - 24/12/2026 (branch `nikos-2-patio-de-cargas`): pátio de cargas ao lado da estalagem, com três pessoas e o burro. Ver D-160.
+- 24/12/2026 (branch `nikos-2-cantaria-e-eira`): cantaria na estrada do portão leste, com dois canteiros, e eira com depósito no campo de trigo, com três lavradores. Ver D-161 e D-162.
