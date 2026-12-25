@@ -21,6 +21,7 @@ import { construirPatio, atualizarPatio, PATIO, INICIO_PATIO } from './mundo/pat
 import { construirCantaria, atualizarCantaria, CANTARIA, INICIO_CANTARIA } from './mundo/cantaria.js';
 import { construirEira, atualizarEira, EIRA, INICIO_EIRA } from './mundo/eira.js';
 import { construirSitio, atualizarSitio, SITIO, INICIO_SITIO } from './mundo/sitio.js';
+import { construirLongas, atualizarLongas, LONGAS, INICIO_LONGAS } from './mundo/muralhas-longas.js';
 import { construirVinhas, atualizarVinhas, VINHAS, AZEITE, INICIO_VINHAS, INICIO_AZEITE } from './mundo/vinhas-e-olival.js';
 import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
 import { reservarAcademia, construirAcademia } from './mundo/academia.js';
@@ -145,6 +146,7 @@ function atualizar(dt, t) {
   atualizarEira(dt);
   atualizarSitio(dt);
   atualizarVinhas(dt);
+  atualizarLongas(dt);
   if (feito.has('pecas')) atualizarPecas0ad();
   if (feito.has('pnyx')) atualizarPnyxPovo(dt);
   if (feito.has('teatro')) atualizarTeatro(dt);
@@ -252,6 +254,7 @@ function* montarPerto(guardar) {
       guardar.eira = construirEira(scene);
       guardar.sitio = construirSitio(scene);
       guardar.vinhas = construirVinhas(scene);
+      guardar.longas = construirLongas(scene);
     }],
     ['Desenhando a ágora…', () => construirAgora(scene)],
     [null, () => {
@@ -392,7 +395,7 @@ async function iniciar() {
     explorar: () => { fecharTelaInicial(); MIS.on = false; mostrarMissao(null); posicionarNoPortao(); marcar('controle'); comecarQuadros(); },
   });
   abrirMenu();
-  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = /^(024|carpintaria|curtume|patio|cantaria|eira|sitio|vinhas|azeite)$/.test(busca.get('inicio') || '');
+  const busca = new URLSearchParams(location.search), visita = busca.get('visita'), atalho056 = busca.get('inicio') === '056', atalho024 = /^(024|carpintaria|curtume|patio|cantaria|eira|sitio|vinhas|azeite|longas)$/.test(busca.get('inicio') || '');
   const direto = visita || atalho056 || atalho024 || INICIO_PROMACHOS;   // endereços que já começam num lugar da cidade
   emPartes = ABERTURA_INTEIRA && !direto;
   if (emPartes) abrirAbertura(1); else fecharAbertura();
@@ -478,7 +481,8 @@ async function entradaDireta(visita, atalho056, G) {
   const prontaEira = new URLSearchParams(location.search).get('inicio') === 'eira' && await G.eira;
   const prontoSitio = new URLSearchParams(location.search).get('inicio') === 'sitio' && await G.sitio;
   const inicioCampo = { vinhas: INICIO_VINHAS, azeite: INICIO_AZEITE }[new URLSearchParams(location.search).get('inicio')], prontasVinhas = inicioCampo && await G.vinhas;
-  let lugar = pronto024 ? INICIO_024 : prontaCarpintaria ? INICIO_CARPINTARIA : prontoCurtume ? INICIO_CURTUME : prontoPatio ? INICIO_PATIO : prontaCantaria ? INICIO_CANTARIA : prontaEira ? INICIO_EIRA : prontoSitio ? INICIO_SITIO : prontasVinhas ? inicioCampo : null;
+  const prontasLongas = new URLSearchParams(location.search).get('inicio') === 'longas' && await G.longas;
+  let lugar = pronto024 ? INICIO_024 : prontaCarpintaria ? INICIO_CARPINTARIA : prontoCurtume ? INICIO_CURTUME : prontoPatio ? INICIO_PATIO : prontaCantaria ? INICIO_CANTARIA : prontaEira ? INICIO_EIRA : prontoSitio ? INICIO_SITIO : prontasVinhas ? inicioCampo : prontasLongas ? INICIO_LONGAS : null;
   if (edificio && colisao.canStand(edificio[0], edificio[1])) lugar = edificio;
   else if (pronto056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) lugar = INICIO_056;
   else if (INICIO_PROMACHOS) lugar = [LOC.promachos.x - 6.5, LOC.promachos.z + 4, Math.atan2(6.5, -4)];
@@ -494,7 +498,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

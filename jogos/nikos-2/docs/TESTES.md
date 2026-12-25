@@ -1074,3 +1074,8 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 - Teste completo (Chrome, 1366 × 768): 343 de 343. A primeira rodada deu 337: uma falha era real (o muro da terceira parcela invadia a estrada da carroça do sítio, corrigido); as outras cinco (casas das ruas e oficina do Cerâmico, câmera do pátio e salto de câmera) não se repetiram, e **a causa não foi encontrada**.
 - `?vinhas=nao` conferido, sem erros. Com dois jogos abertos ao mesmo tempo no teste, uma aba caiu duas vezes; com um só, não caiu.
 - Falta: celular e computador da escola.
+
+## D-165 — Muralhas Longas (24/12/2026)
+
+- `testarLongas()` em `tests/fumaca.js`: modelo, ida e volta de Nikos do portão à praia, muros sem furo, água barrada, caminhos do burro e do ajudante, presença nas quatro horas, três conversas e o burro em movimento. **9 de 9**. `?longas=nao` conferido (saída barrada), sem erros.
+- O teste completo do jogo fica para antes de publicar. Faltam celular e computador da escola.

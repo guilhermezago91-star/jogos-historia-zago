@@ -3,7 +3,9 @@
 export const ASSETS = '../nikos/';                       // D-004: assets da versão estável, somente leitura
 // Erecteion em obras com as Cariátides, ligado por padrão desde 14/12/2026 (D-108). ?erecteion=antigo volta ao anterior, com a planta v1.7.
 export const ERECTEION_NOVO = !/erecteion=antigo/.test(location.search);
-export const DATA_URL = ERECTEION_NOVO ? 'data/planta-c-v1.8.json' : 'data/planta-c-v1.7.json';   // Planta C v1.8 (= v1.7 + lote maior do Erecteion, D-108; v1.7 = v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
+// Muralhas Longas, estrada até o mar e saída do portão aberta (D-165). ?longas=nao volta à barreira e à planta v1.8.
+export const LONGAS_NOVAS = new URLSearchParams(location.search).get('longas') !== 'nao';
+export const DATA_URL = ERECTEION_NOVO ? (LONGAS_NOVAS ? 'data/planta-c-v1.9.json' : 'data/planta-c-v1.8.json') : 'data/planta-c-v1.7.json';   // v1.9 = v1.8 + Muralhas Longas, estrada do Pireu e costa (D-165). Planta C v1.8 (= v1.7 + lote maior do Erecteion, D-108; v1.7 = v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)
 
 export const TESTE = /teste/.test(location.hash);        // expõe window.__nikos2

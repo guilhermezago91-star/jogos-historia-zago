@@ -144,6 +144,16 @@ export function Hg(x, z) {
   if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }
   return h;
 }
+// Mar do Pireu (D-165): distância até a linha da costa, positiva dentro da água. Fora do canto sudoeste nem se faz a conta.
+export function marDist(x, z) {
+  if (!D.long_walls || x > -205 || z < 135) return -99;
+  const C = D.long_walls.costa; let m = 1e9, dentro = false;
+  for (let i = 0; i < C.length - 1; i++) {
+    const a = C[i], b = C[i + 1], s = segNearest(x, z, a[0], a[1], b[0], b[1]);
+    if (s.d < m) { m = s.d; dentro = (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0; }
+  }
+  return dentro ? m : -m;
+}
 export const riverDist = (x, z) => linhaDist(x, z, RIVER);
 // altura visual (com o canal do rio)
 export function Hv(x, z) {
@@ -151,6 +161,7 @@ export function Hv(x, z) {
   const d = riverDist(x, z);
   if (d < 1.8) h += -1.0 * (d <= 1 ? 1 : (1 - smooth(1, 1.8, d)));
   if (FOSSO.cfg) h -= fossoProf(x, z);
+  const mar = marDist(x, z); if (mar > 0) h -= 1.3 * smooth(0, 5, mar);
   return h;
 }
 export function slopeAt(x, z) {

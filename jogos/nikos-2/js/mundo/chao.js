@@ -11,7 +11,8 @@ import { noCurtume } from './curtume.js';
 import { noPatio } from './patio-cargas.js';
 import { naCantaria } from './cantaria.js';
 import { nasVinhas } from './vinhas-e-olival.js';
-import { D, LOC, FP, Hg, riverDist, slopeAt, pnyxMasc, fossoProf } from './planta.js';
+import { D, LOC, FP, Hg, riverDist, slopeAt, pnyxMasc, fossoProf, marDist } from './planta.js';
+import { naLonga } from './muralhas-longas.js';
 import { canStand, groundY } from './colisao.js';
 import { CAMINHOS_PLATO } from './acropole-chao.js';
 
@@ -48,6 +49,7 @@ export function corChao(x, z, h) {
   }
   const dg = LOC.dipylon; if (dg) { const dd = Math.hypot(x - dg.x, z - dg.z); if (dd < 14) c = mistura(c, [.78, .68, .48], (1 - smooth(6, 14, dd)) * .75); }
   const f = fossoProf(x, z); if (f > .05) c = mistura(c, [.48, .38, .26], Math.min(f / 1.2, 1) * .5);
+  const mar = marDist(x, z); if (mar > -12) c = mistura(c, mistura([.84, .74, .53], [.55, .49, .36], smooth(-1.6, .8, mar)), smooth(-12, -5, mar + medio * 3));   // praia: areia clara, molhada junto da água
   const n = (ruido(x, z, 4.5) - .5) * .07;
   return [clamp(c[0] + n, 0, 1), clamp(c[1] + n, 0, 1), clamp(c[2] + n * .8, 0, 1)];
 }
@@ -70,6 +72,7 @@ function desenharMapa() {
     if (CAMINHOS_PLATO.includes(r.id)) continue;
     c.lineWidth = ((r.width || 3) + (r.id === 'panatenaica' ? 1.4 : .5)) * ESC; caminho(r.points, false); c.stroke();
   }
+  if (D.long_walls) { c.filter = `blur(${2.2 * ESC}px)`; c.lineWidth = 15 * ESC; caminho(D.long_walls.costa, false); c.stroke(); }   // praia sem capim (D-165)
   // azul: pé de quarteirão e de muralha, numa camada à parte e somada por cima
   const b = document.createElement('canvas'); b.width = MW; b.height = MH;
   const k = b.getContext('2d');
@@ -83,6 +86,7 @@ function desenharMapa() {
     forma([[l.x - w, z - d], [l.x + w, z - d], [l.x + w, z + d], [l.x - w, z + d]], true); k.fill();
   }
   k.lineWidth = 4.5 * ESC; forma(D.wall, false); k.stroke();
+  if (D.long_walls) for (const l of D.long_walls.lados) { forma(l, false); k.stroke(); }
   c.filter = 'none'; c.globalCompositeOperation = 'lighter'; c.drawImage(b, 0, 0);
   return cv;
 }
@@ -199,7 +203,7 @@ function* soltos(scene, mapa) {
     const x = -296 + R() * 560, z = -246 + R() * 440, [cid, rua, pe] = ler(x, z);
     if (rua > .2 || (cid > .5 && (pe < .12 || pe > .5))) continue;   // os testes baratos vêm antes (D-149); nenhum deles gasta sorteio
     if (D.rural_plots.some(r => Math.abs(x - r.x) < r.w / 2 && Math.abs(z - r.z) < r.h / 2)) continue;
-    if (riverDist(x, z) < 1.6 || semCapim(x, z) || noCurtume(x, z) || noPatio(x, z) || naCantaria(x, z) || nasVinhas(x, z)) continue;   // semCapim: Ilisso, Calírroe e Agrótera (D-152)
+    if (riverDist(x, z) < 1.6 || semCapim(x, z) || noCurtume(x, z) || noPatio(x, z) || naCantaria(x, z) || nasVinhas(x, z) || naLonga(x, z)) continue;   // semCapim: Ilisso, Calírroe e Agrótera (D-152)
     const h = Hg(x, z); if (h > 21) continue;
     const incl = slopeAt(x, z); if (incl > 1.1) continue;
     let chance;

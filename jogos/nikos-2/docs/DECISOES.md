@@ -1454,3 +1454,15 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Câmera:** sob os telhados abertos ela chega mais perto aos poucos, com o recurso `aproximacao` que o Bouleutério já usava.
 - **Diferenças das pranchas:** cumeeira do lagar de 3,6 (a prancha pede 3,30) para caber a câmera; ninguém recolhe o mosto na bica; oliveiras de um tipo só; muro do olival parcial, sem cipreste nem burro; a prensa fica 35 cm mais a leste, para abrir passagem.
 - **Medido** (Chrome, 1366 × 768, mesmo percurso): vinhas, estrada 66,7 → 58,8 e diante 74,6 → 63,3; olival, chegada 57,1 → 53,2 e dentro 56,5 → 51,3 FPS.
+
+## D-165 — Muralhas Longas, saída do portão aberta e mar (24/12/2026, branch `nikos-2-muralhas-longas`)
+
+- **Pedido:** "Pode modelar" (24/12/2026), em resposta a "Posso modelar as Muralhas Longas nessa posição e abrir a saída do portão?", com o mapa da proposta. Prancha: `docs/referencia/D01-Muralhas-Longas.png`. Publicação ainda não autorizada.
+- **Planta C v1.9** = v1.8 + campo `long_walls` (os dois muros e a linha da costa) e estrada `pireu`; a estrada `longas` passa a terminar no portão. Nada que já existia mudou de lugar. A v1.8 fica intacta. `?longas=nao` volta à barreira e à v1.8; `?inicio=longas` começa no portão.
+- **Modelo:** muro de 6 u (3 de pedra + 2 de adobe, merlões e seteiras), torre com telhado, portão de madeira com folhas abertas e obra de conserto, feitos no Blender. O código só encaixa, põe barreiras, move pessoas e desenha a água.
+- **Pessoas:** cinco, três com conversa, sem missão. Lísis vigia; Nícon contratou a obra da cidade e paga dois homens por dia; Sósias, escravizado, conduz o burro e entrega parte do que ganha ao dono.
+- **Diferenças da prancha:** torre com 7,3 u de altura (a prancha mostra cerca de 5,4), para aparecer acima do muro; o portão de madeira foi posto dentro do portal de pedra já aprovado da cidade (D-122), que é mais alto; pedra em fiadas mais regulares; muros afastados entre si, e não a 7 u, porque 7 u é o vão do portão.
+- **Escala:** comprimida (na vida real cerca de 6 km e 180 m entre os muros); a fala de Lísis avisa e cita o terceiro muro, o de Falero.
+- **Fontes:** https://en.wikipedia.org/wiki/Long_Walls (medidas e os três muros); Andócides 1,38 (Diocleides vai a Láurion, de madrugada, buscar o ganho de um escravizado; https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0027.tlg001.perseus-eng2:38-53/text/). Pedra embaixo e adobe em cima: hipótese da prancha, dita na fala de Nícon.
+- **Fica para o lote do Pireu:** cais, armazém, navio mercante, trirremes e abrigo. Por enquanto a estrada termina na praia, com dois barcos de pesca (0 A.D., já no acervo).
+- **Medido** (Chrome, 1366 × 768, mesma sessão, sem → com): portão por dentro 44,9 → 45,2; por fora 55,0 → 47,7; campo 54,2 → 54,2; canto 56,4 → 48,5 FPS.

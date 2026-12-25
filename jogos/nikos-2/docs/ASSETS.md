@@ -216,3 +216,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Vinhas e casa do azeite (D-164)
 
 - `modelos/vinhas-e-olival/vinho.glb` (cerca de 60 mil triângulos, 4,1 MB) e `azeite.glb` (cerca de 45 mil, 2,9 MB): modelos próprios, feitos no Blender 4.5 por `modelos/vinhas-e-olival/fonte/gerar_vinhas_e_olival.py` (reaproveita os geradores anteriores; rodar em `entregas/vinhas-e-olival/blender/`). Incluem três videiras, varas, cesto, rolo, alavanca, pano e concha. No jogo as videiras são repetidas em bloco.
+
+## Muralhas Longas (D-165)
+
+- `modelos/muralhas-longas/muralhas-longas.glb` (0,7 MB; cerca de 7.500 triângulos): modelo próprio, feito no Blender 4.5 por `fonte/gerar_muralhas.py`. Os muros e as torres são cópias repetidas da mesma peça. Barcos, burro e plantas: 0 A.D., já no acervo.

@@ -491,3 +491,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 24/12/2026 (branch `nikos-2-cantaria-e-eira`): cantaria na estrada do portão leste, com dois canteiros, e eira com depósito no campo de trigo, com três lavradores. Ver D-161 e D-162.
 - 24/12/2026 (branch `nikos-2-sitio`): sítio de família a nordeste da cidade, com casa visitável, poço, horta, videiras e cevada; três conversas curtas; carroça que Nikos pode seguir até perto do portão norte. Ver D-163.
 - 24/12/2026 (branch `nikos-2-vinhas-e-olival`): vinhas com lagar e casa do azeite ao lado do olival, com seis conversas curtas. Ver D-164.
+- 24/12/2026 (branch `nikos-2-muralhas-longas`): Muralhas Longas, saída para o Pireu aberta, estrada até a praia, mar e três conversas curtas. Ver D-165.

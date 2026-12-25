@@ -268,7 +268,7 @@ function buildWallAndGates(scene) {
       if (pedra && g.id === 'dipylon') pedra.torre(tx, Hg(tx, tz) - 1.2, tz, ang, 4.6, 14);   // nos outros portões, o arco e as torres dele cobrem esta
       addOBB(tx, tz, 2.3, 2.3, ang, 'tower');
     });
-    if (g.id === 'long_walls') { // saída sudoeste apenas indicativa: barreira
+    if (g.id === 'long_walls' && !D.long_walls) { // sem as Muralhas Longas (D-165), a saída fica fechada por uma barreira
       addCirc(g.x, g.z, g.width / 2 + 0.8, 'barrier');
       bt.box(g.x, gy, g.z, g.width + 1.5, 1.4, 0.5, -ang, 0xb6402e);
       bt.box(g.x, gy + 1.4, g.z, g.width + 1.5, 0.35, 0.55, -ang, 0xf0e6d0);

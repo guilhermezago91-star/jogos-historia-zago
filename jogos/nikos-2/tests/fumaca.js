@@ -306,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite))\.glb$/, // D-161 a D-164
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas)\.glb$/, // D-161 a D-165
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -872,7 +872,7 @@ async function rodarTudo() {
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
-    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas()]) ok(c.nome, c.ok, c.info);   // D-161 a D-164
+    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas(), ...await testarLongas()]) ok(c.nome, c.ok, c.info);   // D-161 a D-165
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
@@ -1040,7 +1040,7 @@ async function rodarTudo() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 3 das Muralhas Longas, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 3 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
@@ -1487,4 +1487,35 @@ export async function testarQuarteirao022(ok) {   // também roda sozinha: const
     g.scene.children.find(o => o.name.startsWith('Cobert')).traverse(o => { if (o.isMesh && /telha/i.test(o.material.name)) { o.geometry.computeBoundingBox(); cume = Math.max(cume, o.geometry.boundingBox.max.y); } }); if (Math.abs(cume - m.cumeeira) > .05) fora.push([nome, 'medidas desatualizadas', +cume.toFixed(2), m.cumeeira]);
   }
   ok('Q022 (f): porta 2,1–2,4, peitoril 1,0–1,3, pé-direito (beiral do térreo) 3,0–3,4 e beiral do sobrado 5,8–6,5 nas seis casas', Object.keys(med).length === 6 && fora.length === 0, fora);
+}
+// D-165: Muralhas Longas, saída do portão aberta, estrada até a praia e mar.
+export async function testarLongas() {
+  const { P, colisao: C, longas: K } = N(), t0 = performance.now(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info, s: Math.round((performance.now() - t0) / 1000) }), { prenderHora } = await import('../js/mundo/ceu.js'), { D, marDist } = await import('../js/mundo/planta.js');
+  for (let i = 0; i < 200 && !(K.pronto || K.falhou); i++) await sleep(50);
+  ok('Muralhas Longas: modelo carregado', K.pronto && !K.falhou); if (!K.pronto) return r;
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, I = await import('../js/sistemas/interacao.js'), Dsc = await import('../js/sistemas/descobertas.js'), ouvidas = Dsc.exportarDescobertas();
+  const anda = pts => { const p = { x: pts[0][0], z: pts[0][1] }, presos = []; for (const [x, z] of pts) { for (let n = 0; n < 900 && Math.hypot(x - p.x, z - p.z) > .3; n++) { const d = Math.hypot(x - p.x, z - p.z); C.tryMove(p, (x - p.x) / d * .2, (z - p.z) / d * .2); } if (Math.hypot(x - p.x, z - p.z) > .4) { presos.push([x, z, +p.x.toFixed(1), +p.z.toFixed(1)]); p.x = x; p.z = z; } } return presos; };
+  const estrada = D.roads.find(q => q.id === 'pireu').points, ida = [[-160, 70], ...estrada], preso = anda([...ida, ...ida.slice().reverse()]);
+  ok('Muralhas Longas: Nikos sai pelo portão, chega à praia e volta', !preso.length, preso);
+  const furos = []; for (const { a, b, L, nx, nz } of K.trechos) for (let t = 2; t < L; t += 1.5) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (!C.solidHit(x, z, .3)) furos.push([x | 0, z | 0]); }
+  ok('Muralhas Longas: muros inteiros, sem furo', !furos.length, furos);
+  const agua = []; for (let x = -293; x < -215; x += 1) for (let z = 145; z < 244; z += 1) { const d = marDist(x, z); if (d > 1.3 && d < 2.8 && C.canStand(x, z)) agua.push([x, z]); } ok('Mar: ninguém entra na água', !agua.length, agua.slice(0, 8));
+  const L = K.volta.getLength(), pr = []; for (let s = 0; s < L; s += .4) { const p = K.volta.getPointAt(s / L), h = C.solidHit(p.x, p.z, .5); if (h && h.tag !== 'longas:gente') pr.push([p.x | 0, p.z | 0, h.tag]); } ok('Muralhas Longas: o caminho do burro está livre', !pr.length, pr.slice(0, 8));
+  const serv = presosNaRota(K.B, K.gente.servente, 'longas:gente'); ok('Muralhas Longas: o caminho do ajudante da obra está livre', !serv.length, serv);
+  const falas = [], vistas = [], cam = [];
+  try {
+    for (const h of [-1, 0, 1, 2]) { prenderHora(h); [P.x, P.z] = K.O.mundo(0, -12); N().simular(5); const vig = K.gente.vigia.g.visible; [P.x, P.z] = K.B.mundo(0, -9); N().simular(5); vistas.push([h, vig, ['mestre', 'pedreiro', 'servente'].filter(n => K.gente[n].g.visible).length].join()); }
+    ok('Muralhas Longas: vigia o dia todo; obra só de manhã e de dia', vistas.join('|') === '-1,true,3|0,true,3|1,true,0|2,true,0', vistas);
+    prenderHora(0);
+    for (const id of ['vigia', 'mestre', 'sosias']) {
+      const c = K.conversas.find(q => q.id === 'l_' + id), f = c.f; [P.x, P.z] = id === 'sosias' ? [-240, 150] : K.B.mundo(0, -9); N().simular(3);
+      const g = f.g.rotation.y; [P.x, P.z] = id === 'sosias' ? [f.x + Math.cos(g) * 1.2, f.z - Math.sin(g) * 1.2] : [f.x + Math.sin(g) * 1.3, f.z + Math.cos(g) * 1.3]; N().simular(2);
+      const q = I.acaoAtual(), qual = q && q.id; let telas = 0; if (!qual) { falas.push([id, null]); continue; }
+      N().interagir(); const quem = document.getElementById('dWho').textContent; while (P.locked && telas < 9) { document.querySelector('#dBtns button').click(); telas++; await sleep(5); }
+      falas.push([id, qual === 'conversa:l_' + id && quem === c.dados.who && telas === c.dados.pages.length, qual]); N().simular(2);
+    }
+    ok('Muralhas Longas: as três conversas abrem e terminam', falas.length === 3 && falas.every(f => f[1]), falas);
+    const s0 = K.gente.sosias.x; [P.x, P.z] = [-200, 140]; N().simular(600, .1); ok('Muralhas Longas: o burro anda pela estrada', Math.abs(K.gente.sosias.x - s0) > 3, [s0, K.gente.sosias.x]);
+  } finally { prenderHora(null); Dsc.importarDescobertas(ouvidas); Object.assign(P, antes); N().CAM.snap = true; N().simular(3); }
+  return r;
 }

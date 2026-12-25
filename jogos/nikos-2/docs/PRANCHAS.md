@@ -92,3 +92,4 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 - Eira e depósito: `docs/referencia/lote-01/B06-eira.png` (D-162). A pasta de pranchas do professor (`Documents/GitHub/01-PRANCHAS`, fora do Git) tem outra eira, maior e com boi: `AGR-09_Eira_Agricola.png`, ainda não usada.
 - Sítio de família: `docs/referencia/campo/` — `AGR-14` (principal), `AGR-08` (casa), `AGR-10` (poço e canal) e `AGR-06` (horta) (D-163), espelhadas.
 - Vinhas e casa do azeite: `docs/referencia/campo/` — `AGR-13` (vinho), `AGR-04` (vinhedo), `AGR-12` corrigida (azeite) e `AGR-03` (olival) (D-164).
+- Muralhas Longas: `docs/referencia/D01-Muralhas-Longas.png` (D-165). O Pireu ainda não tem prancha.
