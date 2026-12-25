@@ -1457,7 +1457,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-165 — Muralhas Longas, saída do portão aberta e mar (24/12/2026, branch `nikos-2-muralhas-longas`)
 
-- **Pedido:** "Pode modelar" (24/12/2026), em resposta a "Posso modelar as Muralhas Longas nessa posição e abrir a saída do portão?", com o mapa da proposta. Prancha: `docs/referencia/D01-Muralhas-Longas.png`. Publicação ainda não autorizada.
+- **Pedido:** "Pode modelar" (24/12/2026), em resposta a "Posso modelar as Muralhas Longas nessa posição e abrir a saída do portão?", com o mapa da proposta. Prancha: `docs/referencia/D01-Muralhas-Longas.png`. Publicação aprovada ("Pode subir", 24/12/2026).
 - **Planta C v1.9** = v1.8 + campo `long_walls` (os dois muros e a linha da costa) e estrada `pireu`; a estrada `longas` passa a terminar no portão. Nada que já existia mudou de lugar. A v1.8 fica intacta. `?longas=nao` volta à barreira e à v1.8; `?inicio=longas` começa no portão.
 - **Modelo:** muro de 6 u (3 de pedra + 2 de adobe, merlões e seteiras), torre com telhado, portão de madeira com folhas abertas e obra de conserto, feitos no Blender. O código só encaixa, põe barreiras, move pessoas e desenha a água.
 - **Pessoas:** cinco, três com conversa, sem missão. Lísis vigia; Nícon contratou a obra da cidade e paga dois homens por dia; Sósias, escravizado, conduz o burro e entrega parte do que ganha ao dono.

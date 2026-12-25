@@ -1078,4 +1078,4 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 ## D-165 — Muralhas Longas (24/12/2026)
 
 - `testarLongas()` em `tests/fumaca.js`: modelo, ida e volta de Nikos do portão à praia, muros sem furo, água barrada, caminhos do burro e do ajudante, presença nas quatro horas, três conversas e o burro em movimento. **9 de 9**. `?longas=nao` conferido (saída barrada), sem erros.
-- O teste completo do jogo fica para antes de publicar. Faltam celular e computador da escola.
+- Teste completo antes de publicar: **352 de 352**. Faltam celular e computador da escola.
