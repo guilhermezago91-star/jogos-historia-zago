@@ -70,6 +70,6 @@ Integrados 019, 067 e 065 como experimento. **Parar aqui:** a expansão residenc
 
 V5 integrada ao jogo modular. Próxima verificação recomendada em celular físico, sobretudo curvas, mudanças de marcha e o caimento da roupa nas escadas. A versão estável permanece separada.
 
-## 24/12/2026 — Rio (pedido do professor, a fazer)
+## 24/12/2026 — Rio (pedido do professor; feito em 25/12/2026, D-166)
 
 "Precisamos melhorar o rio também, porque ele ainda tá feio." Hoje o Erídano é uma faixa azul lisa (`ribbonMesh` em `js/mundo/cidade.js`) e o trecho do Ilisso (D-152, D-159) é raso e só visual. A melhorar: cor e movimento da água, margens de terra e pedra, plantas de beira de rio, encontro com pontes e com o arco da muralha. O traçado da Planta C não muda. Ver antes a prancha "Calírroe e Ilisso" (C08) e medir o desempenho antes e depois.

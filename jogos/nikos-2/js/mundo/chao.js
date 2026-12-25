@@ -6,7 +6,8 @@
 //   - por cima, tufos de capim seco e pedras soltas, em duas malhas instanciadas.
 // Em 415 a.C. a praça da Ágora e as ruas eram de terra batida e cascalho; calçamento de laje é posterior.
 import { clamp, hash2, pointInPoly, smooth } from '../util.js';
-import { semCapim } from './santuarios.js';
+import { semCapim, ilissoDist } from './santuarios.js';
+import { RIO_NOVO } from '../config.js';
 import { noCurtume } from './curtume.js';
 import { noPatio } from './patio-cargas.js';
 import { naCantaria } from './cantaria.js';
@@ -40,7 +41,10 @@ export function corChao(x, z, h) {
   }
   if (h > 3) c = mistura(c, [.68, .63, .51], Math.min(h / 24, 1) * .5);
   const rio = riverDist(x, z);
-  if (rio < 7) c = mistura(c, mistura([.46, .50, .25], [.52, .43, .28], 1 - smooth(1, 2.6, rio)), (1 - smooth(1.5, 7, rio)) * .85);   // margem: verde, e lama junto da água
+  if (RIO_NOVO) { const il = ilissoDist(x, z); if (il < 11) c = mistura(c, [.47, .52, .27], (1 - smooth(4, 11, il)) * .7); }   // beira do Ilisso mais verde (D-166)
+  if (rio < 7) c = mistura(c, mistura([.46, .50, .25], [.52, .43, .28], 1 - smooth(1, 2.6, rio)), (1 - smooth(1.5, 7, rio)) * .85);
+  if (RIO_NOVO && rio < 2.6) c = mistura(c, [.34, .29, .20], (1 - smooth(1.5, 2.6, rio)) * .8);   // barranco de terra úmida (D-166)
+    // margem: verde, e lama junto da água
   const pm = pnyxMasc(x, z); if (pm > 0) {
     // Calcário exposto entre faixas de terra compactada. Mantém os caminhos do mapa.
     const veio = ruido(x + z*.55, z, 2.7)*.64 + ruido(x, z, 7)*.36;
@@ -181,6 +185,7 @@ function material(base, uniformes) {
       cor = mix(cor, via, rua);
       // encosta: o calcário aparece onde o morro empina
       float rocha = smoothstep(.12, .32, 1.0 - vDeitado + (medio.a - .5) * .20) * .85;
+      rocha *= 1.0 - smoothstep(.0, .2, -vMundo.y) * smoothstep(.47, .39, base.r) * .9;   // barranco do rio: terra, não calcário (D-166)
       vec3 pedra = vec3(.78, .73, .61) * (1.0 + (medio.r - .5) * .55 + (fino.r - .5) * .32);
       pedra *= 1.0 - smoothstep(.46, .38, medio.b) * .18;
       cor = mix(cor, pedra, rocha);

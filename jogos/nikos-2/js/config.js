@@ -25,6 +25,8 @@ export const Q056_EXPERIMENTAL = new URLSearchParams(location.search).get('urb05
 export const Q024_NOVO = new URLSearchParams(location.search).get('quarteirao024') !== 'antigo';
 // Carpintaria na praça das Oficinas (D-158), no lugar da casa de fachada do block_051. ?carpintaria=antiga volta à casa.
 export const CARPINTARIA_NOVA = new URLSearchParams(location.search).get('carpintaria') !== 'antiga';
+// Rios Erídano e Ilisso com água corrente, margens, plantas e pontes novas (D-166). ?rio=nao volta ao rio antigo.
+export const RIO_NOVO = new URLSearchParams(location.search).get('rio') !== 'nao';
 // Curtume na beira do Ilisso (D-159). ?curtume=nao deixa o campo como era.
 export const CURTUME_NOVO = new URLSearchParams(location.search).get('curtume') !== 'nao';
 // Pátio de cargas ao lado da estalagem (D-160). ?patio=nao deixa o campo como era.

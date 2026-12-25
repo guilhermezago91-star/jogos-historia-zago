@@ -5,6 +5,8 @@ import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CA
 import * as MURALHA from './muralha.js';
 import { CHAO_NOVO, corChao } from './chao.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
+import { RIO_NOVO } from '../config.js';
+import { aguaEridano } from './rios.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
 import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
@@ -115,10 +117,24 @@ function buildTerrain(scene) {
     idx[q++] = a; idx[q++] = c2; idx[q++] = b; idx[q++] = b; idx[q++] = c2; idx[q++] = d;
   }
   COR_TERRENO = col;
+  // Calha do Erídano (D-166): os quadrados de 2 u junto do rio viram quadradinhos de 0,5 u; sem isso a margem sai em dentes.
+  let P3 = pos, C3 = col, I3 = idx;
+  if (RIO_NOVO) {
+    const ps = [], cs = [], is = [], N = 4; let v0 = k, w = 0;
+    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
+      const x0 = X0 + i * STEP, z0 = Z0 + j * STEP, o = (j * NX + i) * 6;
+      if (z0 > -60 || riverDist(x0 + 1, z0 + 1) > 3.4) { for (let t = 0; t < 6; t++) idx[w++] = idx[o + t]; continue; }
+      for (let b = 0; b <= N; b++) for (let a = 0; a <= N; a++) { const x = x0 + a * STEP / N, z = z0 + b * STEP / N; ps.push(x, Hv(x, z), z); cs.push(...groundColor(x, z, Hg(x, z))); }
+      for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) { const q0 = v0 + b * (N + 1) + a, q1 = q0 + 1, q2 = q0 + N + 1; is.push(q0, q2, q1, q1, q2, q2 + 1); }
+      v0 += (N + 1) * (N + 1);
+    }
+    P3 = new Float32Array(pos.length + ps.length); P3.set(pos); P3.set(ps, pos.length); C3 = new Float32Array(P3.length); C3.set(col); C3.set(cs, col.length);
+    I3 = new Uint32Array(w + is.length); I3.set(idx.subarray(0, w)); I3.set(is, w);
+  }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g.setAttribute('position', new THREE.BufferAttribute(P3, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(C3, 3));
+  g.setIndex(new THREE.BufferAttribute(I3, 1));
   g.computeVertexNormals();
   const terreno = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })); terreno.name = 'terreno';
   add(scene, terreno);
@@ -132,7 +148,8 @@ function buildTerrain(scene) {
 
 /* ---------- rio e pontes ---------- */
 function buildRiverAndBridges(scene) {
-  add(scene, ribbonMesh([ribbon(RIVER, 1.35, 0, null, 0x3d7fa8, -0.45)], { transparent: true, opacity: 0.85 }));
+  if (RIO_NOVO) scene.add(aguaEridano());
+  else add(scene, ribbonMesh([ribbon(RIVER, 1.35, 0, null, 0x3d7fa8, -0.45)], { transparent: true, opacity: 0.85 }));
   const bt = new Batch();
   D.bridges.forEach(b => {
     const road = D.roads.find(r => r.id === b.road_id);
@@ -148,17 +165,17 @@ function buildRiverAndBridges(scene) {
       if (!rb || q.d < rb.d) rb = { d: q.d, ang: Math.atan2(RIVER[k + 1][1] - RIVER[k][1], RIVER[k + 1][0] - RIVER[k][0]) };
     }
     const cross = Math.abs(Math.sin(ang - rb.ang));
-    const hl = Math.max(b.span / 2 + 1, (RIVER_BLOCK + 0.3) / Math.max(cross, 0.25));
+    const hl = Math.max(b.span / 2 + 1, (RIVER_BLOCK + (RIO_NOVO ? .55 : .3)) / Math.max(cross, 0.25)), k = RIO_NOVO ? 1 / Math.tan(rb.ang - ang) : 0;
     const deckY = Hg(b.x, b.z) + 0.28;
-    BRIDGES.push({ id: b.id, x: b.x, z: b.z, c, s, hl, hw: b.width / 2, deckY, ang });
+    BRIDGES.push({ id: b.id, x: b.x, z: b.z, c, s, hl, hw: b.width / 2, deckY, ang, k });
     bt.box(b.x, deckY - 0.5, b.z, hl * 2, 0.5, b.width, -ang, 0xb8a98a);
     [-1, 1].forEach(sd => {
-      const ox = -s * sd * (b.width / 2 - 0.15), oz = c * sd * (b.width / 2 - 0.15);
+      const v = sd * (b.width / 2 - 0.15), ox = -s * v + c * v * k, oz = c * v + s * v * k;
       bt.box(b.x + ox, deckY, b.z + oz, hl * 2, 0.9, 0.3, -ang, 0x9c8f74);
       addOBB(b.x + ox, b.z + oz, hl, 0.15, ang, 'parapeito:' + b.id);
     });
   });
-  add(scene, tileMesh(bt.mesh(), 80), true);
+  const simples = tileMesh(bt.mesh(), 80); simples.name = 'pontes simples'; add(scene, simples, true);   // some quando as pontes do Blender chegam (rios.js)
 }
 
 /* ---------- ruas ---------- */
@@ -175,7 +192,7 @@ function buildRoads(scene) {
     const faixa = clamp(Math.min((z + 55) / 6, (13 - z) / 6), 0, 1);
     return Hg(x, z) + stv.y - (stv.y - .005) * faixa;
   };
-  add(scene, construirViaPanatenaica({ pontos: via.points, altura, chao: Hg, solo: corTerreno }));
+  add(scene, construirViaPanatenaica({ pontos: via.points, altura, chao: Hg, solo: corTerreno, rio: RIO_NOVO ? RIVER : null }));
   add(scene, ribbonMesh(parts, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })).name = 'ruas-fitas';
 }
 

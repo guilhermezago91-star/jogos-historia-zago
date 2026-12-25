@@ -1466,3 +1466,14 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Fontes:** https://en.wikipedia.org/wiki/Long_Walls (medidas e os três muros); Andócides 1,38 (Diocleides vai a Láurion, de madrugada, buscar o ganho de um escravizado; https://atlas.perseus.tufts.edu/library/passage/urn:cts:greekLit:tlg0027.tlg001.perseus-eng2:38-53/text/). Pedra embaixo e adobe em cima: hipótese da prancha, dita na fala de Nícon.
 - **Fica para o lote do Pireu:** cais, armazém, navio mercante, trirremes e abrigo. Por enquanto a estrada termina na praia, com dois barcos de pesca (0 A.D., já no acervo).
 - **Medido** (Chrome, 1366 × 768, mesma sessão, sem → com): portão por dentro 44,9 → 45,2; por fora 55,0 → 47,7; campo 54,2 → 54,2; canto 56,4 → 48,5 FPS.
+
+## D-166 — Rios Erídano e Ilisso (25/12/2026, branch `nikos-2-rio`)
+
+- **Pedido:** "Pode começar o rio" (25/12/2026), depois de "precisamos melhorar o rio também, porque ele ainda tá feio". Prancha: `docs/referencia/Aguas-e-portoes-de-Atenas.png` (só a parte dos rios; Porta Sagrada, casas e fonte Calírroe não mudaram). Publicação ainda não autorizada.
+- **Água:** rasa, com fundo de seixos e correnteza. Erídano na mesma calha; o Ilisso ganhou praia de seixos e cerca de 0,4 u a mais de cada lado. Os traçados não mudaram (Planta C e D-152).
+- **Margem:** o terreno junto do Erídano passou de quadrados de 2 u para 0,5 u (acabaram os dentes) e o barranco é de terra, não de calcário. A altura em que Nikos pisa é a mesma.
+- **Pontes (Blender):** três de madeira com encontros de pedra, como na prancha. A da Via Panatenaica é **de pedra, com arco e trinca**, porque o debate "A ponte do Erídano", na Pnyx, a descreve assim. As pontas acompanham a direção do rio (`k` em `BRIDGES`), e a faixa da rua não é mais desenhada sobre a água.
+- **Pedras e plantas (Blender):** pedras roladas, juncos, espadanas e, só no Ilisso, loendro florido. Sem barreira: não prendem Nikos.
+- **Hipótese:** forma das pontes, plantas e largura da água são reconstrução interpretativa, como diz a prancha.
+- `?rio=nao` volta ao rio antigo.
+- **Medido** (Chrome, 1366 × 768, mesma sessão, duas voltas, antigo → novo): ponte 32,6/33,3 → 40,9/37,0; norte 47,1/39,2 → 45,4/37,9; margem 33,8/37,3 → 34,2/27,8; Ilisso 31,5/33,7 → 32,7/36,6 FPS. Diferença dentro da oscilação da medição.

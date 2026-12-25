@@ -1079,3 +1079,8 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 - `testarLongas()` em `tests/fumaca.js`: modelo, ida e volta de Nikos do portão à praia, muros sem furo, água barrada, caminhos do burro e do ajudante, presença nas quatro horas, três conversas e o burro em movimento. **9 de 9**. `?longas=nao` conferido (saída barrada), sem erros.
 - Teste completo antes de publicar: **352 de 352**. Faltam celular e computador da escola.
+
+## D-166 — Rios (25/12/2026)
+
+- `testarRio()` em `tests/fumaca.js`: peças carregadas, quatro pontes atravessadas nos dois sentidos em cinco faixas, Erídano barrado fora delas, Ilisso atravessável e plantas de longe sem desenho. **6 de 6**. `testarCurtume()` repetido, 6 de 6 (o aguadeiro continua chegando à água). `?rio=nao` conferido, sem erros.
+- O teste completo do jogo fica para antes de publicar. Faltam celular e computador da escola.

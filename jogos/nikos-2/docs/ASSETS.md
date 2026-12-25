@@ -220,3 +220,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Muralhas Longas (D-165)
 
 - `modelos/muralhas-longas/muralhas-longas.glb` (0,7 MB; cerca de 7.500 triângulos): modelo próprio, feito no Blender 4.5 por `fonte/gerar_muralhas.py`. Os muros e as torres são cópias repetidas da mesma peça. Barcos, burro e plantas: 0 A.D., já no acervo.
+
+## Rios (D-166)
+
+- `modelos/rio/rio.glb` (0,5 MB): quatro pontes (cerca de 900 triângulos cada), três pedras, junco, espadana e loendro. Modelo próprio, feito no Blender 4.5 por `fonte/gerar_rio.py`; textura de madeira reaproveitada das Muralhas Longas.

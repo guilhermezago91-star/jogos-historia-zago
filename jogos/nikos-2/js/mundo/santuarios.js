@@ -2,6 +2,8 @@
 // Ninfa, Calírroe (com um trecho do Ilisso) e Ártemis Agrótera. As ruas e os quarteirões da Planta C não mudam: cada um ocupa chão livre
 // ou um lote reservado (Teseion, block_079, em casas-visita.js). Forma e medidas são reconstrução; o que se sabe de cada um está no cartão.
 // Peças: novaObra e telhas da Ágora, vasos e bichos que o jogo já tinha. Nenhum modelo novo.
+import { RIO_NOVO } from '../config.js';
+import { aguaIlisso } from './rios.js';
 import { Hg } from './planta.js';
 import { addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { novaObra, telhas, cumeeira, colunaDorica, COR } from './agora-obra.js';
@@ -344,6 +346,7 @@ export const ILISSO = [[300, 34], [272, 48], [250, 64], [235, 82], [222, 100], [
 const FONTE = { x: 203.2, z: 117.6 }, AGROTERA = { x: 235.5, z: 106.5 };
 // água, degraus e altar sem tufo de capim
 export const semCapim = (x, z) => x > 20 && z > 30 && (ILISSO.some(([a, b], i) => i && segNearest(x, z, ...ILISSO[i - 1], a, b).d < 3.2) || Math.hypot(x - FONTE.x - 1, z - FONTE.z) < 5.5 || (Math.abs(x - AGROTERA.x - 2) < 11.5 && Math.abs(z - AGROTERA.z) < 4.6));
+export const ilissoDist = (x, z) => { let m = 1e9; if (x > 20 && z > 24) for (let i = 1; i < ILISSO.length; i++) m = Math.min(m, segNearest(x, z, ...ILISSO[i - 1], ...ILISSO[i]).d); return m; };
 function ilisso(scene) {
   const curva = new THREE.CatmullRomCurve3(ILISSO.map(([x, z]) => new THREE.Vector3(x, 0, z))), N = 260, pts = curva.getSpacedPoints(N);
   const fita = (larg, y, corDe, alfaDe, tex, esc) => {
@@ -357,13 +360,16 @@ function ilisso(scene) {
     const n = g.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, 0, 1, 0);
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, map: tex || null, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); return m;
   };
+  if (RIO_NOVO) scene.add(aguaIlisso(pts));
+  else {
   const areia = new THREE.Color(0xc9b78f), seixo = new THREE.Color(0x9c927c);
   const leito = fita(4.6, .02, (x, z) => areia.clone().lerp(seixo, hash2(Math.round(x * 1.7), Math.round(z * 1.7))), s => Math.min(1, (1 - Math.abs(s)) * 2.6)); leito.name = 'Ilisso: leito'; leito.renderOrder = 1; scene.add(leito);
   const t = texturaAgua(); SANTUARIOS.rio = t; const branco = new THREE.Color(0xb4c4b0);
   const ag = fita(1.25, .035, () => branco, s => Math.min(.72, (1 - Math.abs(s)) * 3), t, 2); ag.name = 'Ilisso: água'; ag.renderOrder = 2; scene.add(ag);
+  }
   // seixos e pedras na beira, plátanos e oliveiras espalhados
   const O = null;
-  for (let i = 6; i < N - 6; i += 2) { const p = pts[i], lado = i % 4 ? 1 : -1, r = .14 + hash2(i, 12) * .34, d = 2.1 + hash2(i, 13) * 2, q = pts[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z), x = p.x - (q.z - p.z) / l * d * lado, z = p.z + (q.x - p.x) / l * d * lado; if (Math.hypot(x - FONTE.x, z - FONTE.z) > 7) rocha(O, x, Hg(x, z) + r * .2, z, r * 1.3, r * .8, r, i); }
+  if (!RIO_NOVO) for (let i = 6; i < N - 6; i += 2) { const p = pts[i], lado = i % 4 ? 1 : -1, r = .14 + hash2(i, 12) * .34, d = 2.1 + hash2(i, 13) * 2, q = pts[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z), x = p.x - (q.z - p.z) / l * d * lado, z = p.z + (q.x - p.x) / l * d * lado; if (Math.hypot(x - FONTE.x, z - FONTE.z) > 7) rocha(O, x, Hg(x, z) + r * .2, z, r * 1.3, r * .8, r, i); }
   for (let i = 14; i < N - 10; i += 9) { const p = pts[i], q = pts[i + 1], l = Math.hypot(q.x - p.x, q.z - p.z), lado = hash2(i, 21) < .5 ? 1 : -1, d = 6 + hash2(i, 22) * 5, x = p.x - (q.z - p.z) / l * d * lado, z = p.z + (q.x - p.x) / l * d * lado;
     if (Math.hypot(x - FONTE.x, z - FONTE.z) < 11 || Math.hypot(x - AGROTERA.x, z - AGROTERA.z) < 15 || Math.abs(x) > 285 || z > 238) continue; if (z < 185 && x < 192 && x > 90 && hash2(i, 30) < .5) continue;
     SANTUARIOS.arvores.push([x, z, 1.1 + hash2(i, 23) * .6, i]); SANTUARIOS.mato.push([x + 1.6, z + 1.1, .8, i], [x - 1.4, z + 1.5, .6, i * 2]); }

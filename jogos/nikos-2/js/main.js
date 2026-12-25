@@ -1,5 +1,5 @@
 // Inicialização e loop principal do protótipo modular (capítulo 1 do Livro dos Deuses na Planta C).
-import { DATA_URL, TESTE, CASAS_BAIRRO, INICIO_PILOTO } from './config.js';
+import { DATA_URL, TESTE, CASAS_BAIRRO, INICIO_PILOTO, RIO_NOVO } from './config.js';
 import { $ } from './util.js';
 import { P } from './estado.js';
 import { criarCena, ajustarVista, renderer, scene, camera } from './motor/cena.js';
@@ -21,6 +21,7 @@ import { construirPatio, atualizarPatio, PATIO, INICIO_PATIO } from './mundo/pat
 import { construirCantaria, atualizarCantaria, CANTARIA, INICIO_CANTARIA } from './mundo/cantaria.js';
 import { construirEira, atualizarEira, EIRA, INICIO_EIRA } from './mundo/eira.js';
 import { construirSitio, atualizarSitio, SITIO, INICIO_SITIO } from './mundo/sitio.js';
+import { construirRios, atualizarRios, RIOS } from './mundo/rios.js';
 import { construirLongas, atualizarLongas, LONGAS, INICIO_LONGAS } from './mundo/muralhas-longas.js';
 import { construirVinhas, atualizarVinhas, VINHAS, AZEITE, INICIO_VINHAS, INICIO_AZEITE } from './mundo/vinhas-e-olival.js';
 import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
@@ -147,6 +148,7 @@ function atualizar(dt, t) {
   atualizarSitio(dt);
   atualizarVinhas(dt);
   atualizarLongas(dt);
+  if (RIO_NOVO) atualizarRios(dt);
   if (feito.has('pecas')) atualizarPecas0ad();
   if (feito.has('pnyx')) atualizarPnyxPovo(dt);
   if (feito.has('teatro')) atualizarTeatro(dt);
@@ -331,6 +333,7 @@ function* montarLonge(guardar) {
     ['', () => ligarCartoesAgora(scene)],     // cartões dos lugares da ágora (Enter perto do prédio)
     ['conversas', () => ligarConversasAgora(scene)],   // pessoas que conversam e perguntas de moradores
     ['', () => definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]))],
+    ['', () => { if (RIO_NOVO) guardar.rios = construirRios(scene); }],   // pontes, pedras e plantas dos rios (D-166)
     ['', () => espalharSoltos(scene)]   // tufos de capim e pedras: por último, porque desviam de tudo o que tem colisão
   ];
   for (let i = 0; i < etapas.length; i++) {
@@ -498,7 +501,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

@@ -93,7 +93,7 @@ export function linhaLivre(x0, z0, x1, z1) {
 export function inBridge(x, z) {
   for (let i = 0; i < BRIDGES.length; i++) {
     const b = BRIDGES[i], dx = x - b.x, dz = z - b.z, u = dx * b.c + dz * b.s, v = -dx * b.s + dz * b.c;
-    if (Math.abs(u) <= b.hl && Math.abs(v) <= b.hw) return b;
+    if (Math.abs(u - v * (b.k || 0)) <= b.hl && Math.abs(v) <= b.hw) return b;   // k: as pontas acompanham a direção do rio (D-166)
   }
   return null;
 }

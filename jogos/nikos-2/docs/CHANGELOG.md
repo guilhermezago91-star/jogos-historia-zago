@@ -492,3 +492,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 24/12/2026 (branch `nikos-2-sitio`): sítio de família a nordeste da cidade, com casa visitável, poço, horta, videiras e cevada; três conversas curtas; carroça que Nikos pode seguir até perto do portão norte. Ver D-163.
 - 24/12/2026 (branch `nikos-2-vinhas-e-olival`): vinhas com lagar e casa do azeite ao lado do olival, com seis conversas curtas. Ver D-164.
 - 24/12/2026 (branch `nikos-2-muralhas-longas`): Muralhas Longas, saída para o Pireu aberta, estrada até a praia, mar e três conversas curtas. Ver D-165.
+- 25/12/2026 (branch `nikos-2-rio`): rios Erídano e Ilisso com água corrente, fundo de seixos, margens, plantas e pontes novas. Ver D-166.

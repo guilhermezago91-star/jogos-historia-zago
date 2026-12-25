@@ -306,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas)\.glb$/, // D-161 a D-165
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio)\.glb$/, // D-161 a D-166
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -872,7 +872,7 @@ async function rodarTudo() {
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
-    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas(), ...await testarLongas()]) ok(c.nome, c.ok, c.info);   // D-161 a D-165
+    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas(), ...await testarLongas(), ...await testarRio()]) ok(c.nome, c.ok, c.info);   // D-161 a D-166
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
@@ -1517,5 +1517,27 @@ export async function testarLongas() {
     ok('Muralhas Longas: as três conversas abrem e terminam', falas.length === 3 && falas.every(f => f[1]), falas);
     const s0 = K.gente.sosias.x; [P.x, P.z] = [-200, 140]; N().simular(600, .1); ok('Muralhas Longas: o burro anda pela estrada', Math.abs(K.gente.sosias.x - s0) > 3, [s0, K.gente.sosias.x]);
   } finally { prenderHora(null); Dsc.importarDescobertas(ouvidas); Object.assign(P, antes); N().CAM.snap = true; N().simular(3); }
+  return r;
+}
+
+// D-166: rios com água corrente, margens, plantas e pontes novas.
+export async function testarRio() {
+  const { P, colisao: C, rios: R, scene } = N(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info }), { D, RIVER, riverDist, Hg } = await import('../js/mundo/planta.js'), { ILISSO } = await import('../js/mundo/santuarios.js');
+  ok('Rio: pontes, pedras e plantas carregadas', R.pronto && !R.falhou && R.pontes.length === 4 && R.aguas.length === 2, R.contagem); if (!R.pronto) return r;
+  ok('Rio: a ponte simples sumiu', scene.getObjectByName('pontes simples').visible === false);
+  const falhas = [];
+  for (const b of C.BRIDGES) for (const lado of [-1, -.5, 0, .5, 1]) {   // atravessa a pé nos dois sentidos, em cinco faixas da ponte
+    for (const s of [-1, 1]) {
+      const v = lado * (b.hw - .95), at = u => [b.x + b.c * (u + v * b.k) - b.s * v, b.z + b.s * (u + v * b.k) + b.c * v], [x0, z0] = at(-s * (b.hl + .9)), [x1, z1] = at(s * (b.hl + .9)); if (!C.canStand(x0, z0) || !C.canStand(x1, z1)) { falhas.push([b.id, lado, 'ponta', C.solidHit(x0, z0, .55), C.solidHit(x1, z1, .55)]); continue; }
+      const p = { x: x0, z: z0 }, d = Math.hypot(x1 - x0, z1 - z0); for (let i = 0; i < 400 && Math.hypot(x1 - p.x, z1 - p.z) > .3; i++) C.tryMove(p, (x1 - x0) / d * .06, (z1 - z0) / d * .06);
+      if (Math.hypot(x1 - p.x, z1 - p.z) > .4) falhas.push([b.id, lado, s, +p.x.toFixed(1), +p.z.toFixed(1)]);
+    }
+  }
+  ok('Rio: as quatro pontes se atravessam nos dois sentidos', !falhas.length, falhas);
+  const agua = []; for (let i = 1; i < RIVER.length; i++) { const [a, b] = [RIVER[i - 1], RIVER[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let q = 0; q < L; q += .5) for (const e of [-.9, 0, .9]) { const x = a[0] + (b[0] - a[0]) * q / L - (b[1] - a[1]) / L * e, z = a[1] + (b[1] - a[1]) * q / L + (b[0] - a[0]) / L * e; if (C.canStand(x, z) && !C.inBridge(x, z)) agua.push([x | 0, z | 0]); } }
+  ok('Rio: ninguém anda dentro do Erídano fora das pontes', !agua.length, agua.slice(0, 5));
+  const seco = []; for (let i = 3; i < 11; i++) { const [x, z] = ILISSO[i], [x2, z2] = ILISSO[i + 1], L = Math.hypot(x2 - x, z2 - z), nx = -(z2 - z) / L, nz = (x2 - x) / L; let livre = false; for (let t = .1; t < 1 && !livre; t += .1) { livre = true; for (let q = -5; q <= 5; q += .5) if (!C.canStand(x + (x2 - x) * t + nx * q, z + (z2 - z) * t + nz * q)) livre = false; } if (!livre) seco.push(i); }
+  ok('Rio: o Ilisso, raso, continua dando passagem a pé', !seco.length, seco);
+  [P.x, P.z] = [-131, -101]; N().simular(3); const perto = R.lotes.filter(l => l.g.visible).length; ok('Rio: plantas e pedras de longe não são desenhadas', perto > 0 && perto < R.lotes.length, [perto, R.lotes.length]);
   return r;
 }

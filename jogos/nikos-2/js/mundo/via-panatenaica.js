@@ -66,7 +66,7 @@ function corVia(x, z, d, s, solo, media) {
 }
 
 // altura(x, z, d): função de altura do eixo (a mesma que a via já tinha); os ombros descem até +0,005 sobre o chão
-export function construirViaPanatenaica({ pontos, altura, chao, solo }) {
+export function construirViaPanatenaica({ pontos, altura, chao, solo, rio }) {
   const tex = texturaCascalho();
   const { geo, secoes, vertices } = ribbonSecao(pontos, {
     offsets: VIA.offsets, passo: VIA.passo, uvEscala: VIA.escalaUV,
@@ -74,6 +74,14 @@ export function construirViaPanatenaica({ pontos, altura, chao, solo }) {
     cor: (x, z, d, s) => corVia(x, z, d, s, solo, tex.media)
   });
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, map: tex, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  if (rio) {   // a faixa não é desenhada sobre a calha do Erídano: ali quem aparece é a ponte (D-166). Só os trechos do rio perto da ponte.
+    const S = rio.slice(1).map((b, i) => [...rio[i], ...b]).filter(s => Math.max(s[0], s[2]) > -160 && Math.min(s[0], s[2]) < -90);
+    mat.onBeforeCompile = s => {
+      s.uniforms.uRio = { value: S.map(q => new THREE.Vector4(...q)) };
+      s.vertexShader = 'varying vec2 vPl;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPl = (modelMatrix * vec4(transformed, 1.)).xz;');
+      s.fragmentShader = `uniform vec4 uRio[${S.length}]; varying vec2 vPl;\n` + s.fragmentShader.replace('#include <map_fragment>', `for (int i = 0; i < ${S.length}; i++) { vec2 a = uRio[i].xy, d = uRio[i].zw - a, p = vPl - a; if (length(p - d * clamp(dot(p, d) / dot(d, d), 0., 1.)) < 2.12) discard; }\n#include <map_fragment>`);
+    };
+  }
   const m = new THREE.Mesh(geo, mat);
   m.name = 'via-panatenaica'; m.userData = { secoes, vertices, centro: VIA.offsets.indexOf(0), media: tex.media };
   return m;
