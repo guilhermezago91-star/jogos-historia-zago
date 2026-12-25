@@ -1445,7 +1445,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 
 ## D-164 — Vinhas com lagar e casa do azeite no olival (24/12/2026, branch `nikos-2-vinhas-e-olival`)
 
-- **Pedido:** "Pode modelar" (24/12/2026), depois do estudo com três imagens. Publicação: aguarda o "pode subir". Pranchas em `docs/referencia/campo/`: AGR-13 (vinho), AGR-04 (vinhedo), AGR-12 corrigida (azeite) e AGR-03 (olival).
+- **Pedido:** "Pode modelar" (24/12/2026), depois do estudo com três imagens. Publicação aprovada ("Pode subir", 24/12/2026). Pranchas em `docs/referencia/campo/`: AGR-13 (vinho), AGR-04 (vinhedo), AGR-12 corrigida (azeite) e AGR-03 (olival).
 - **Vinhas:** lote `vinhedo` da Planta C, onde não havia nenhuma videira. Três parcelas muradas; lagar com tanque de pisa, bica, vasos de fermentação, ânforas e pérgola, centro em (65; −210,5).
 - **Azeite:** centro em (−162; −197,25), a leste do olival, em campo vazio. Esmagador de rolo, prensa de alavanca, bacias, depósito e muro do olival a leste e em parte do norte. Nenhuma oliveira saiu; o agricultor da missão de Atena não mudou. `?vinhas=nao` tira os dois; `?inicio=vinhas` e `?inicio=azeite` começam na frente.
 - **Pessoas:** nove, seis com conversa, sem missão (textos em `js/missao/vinhas-e-olival-textos.js`). Vinho: Dícon manda e fica com o dinheiro; Manes e o companheiro, escravizados, pisam; Filine, livre e pobre, colhe por pagamento. Azeite: Tímon comprou da cidade o direito de colher; Gélon e o companheiro recebem por dia; Trata, escravizada, recolhe o azeite; um colhedor bate as azeitonas.
