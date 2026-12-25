@@ -212,3 +212,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 
 - `modelos/sitio/sitio.glb` (58.632 triângulos, 4,3 MB): modelo próprio, feito no Blender 4.5 por `modelos/sitio/fonte/gerar_sitio.py` (reaproveita os geradores da cantaria e da eira; rodar em `entregas/sitio-de-familia/blender/`). Inclui a carroça, a roda, a carga, a mó de cima, a hídria e o saco.
 - Burros, cabras, galinhas e oliveiras são os do 0 A.D. já usados no jogo (CC BY-SA 3.0, crédito no Livro, D-064).
+
+## Vinhas e casa do azeite (D-164)
+
+- `modelos/vinhas-e-olival/vinho.glb` (cerca de 60 mil triângulos, 4,1 MB) e `azeite.glb` (cerca de 45 mil, 2,9 MB): modelos próprios, feitos no Blender 4.5 por `modelos/vinhas-e-olival/fonte/gerar_vinhas_e_olival.py` (reaproveita os geradores anteriores; rodar em `entregas/vinhas-e-olival/blender/`). Incluem três videiras, varas, cesto, rolo, alavanca, pano e concha. No jogo as videiras são repetidas em bloco.

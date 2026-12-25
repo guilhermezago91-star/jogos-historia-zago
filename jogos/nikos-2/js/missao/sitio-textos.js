@@ -2,7 +2,7 @@
 export const SITIO_TXT = {
   dono: { who: 'Filino, dono do sítio', pages: [
     '<p>"Bom dia, rapaz! Este sítio era do meu pai. Aqui eu planto <b>cevada, uva, azeitona e verduras</b>. Trabalho na terra com as minhas mãos e também digo o que cada um vai fazer."</p>',
-    '<p>"A cevada vira o nosso pão. O que sobra eu vendo: a carroça leva <b>vinho, azeite e cevada</b> para a cidade. É da colheita passada, porque as uvas deste ano ainda estão verdes. <b>O dinheiro da venda fica comigo.</b>"</p>',
+    '<p>"A cevada vira o nosso pão. O que sobra eu vendo: a carroça leva <b>vinho, azeite e cevada</b> para a cidade. <b>O dinheiro da venda fica comigo.</b>"</p>',
     '<p class="src">Muitos cidadãos de Atenas tinham um pedaço de terra e o cultivavam com a família. Os historiadores ainda discutem quantos deles também tinham pessoas escravizadas.</p>',
     '<p class="hoje">Hoje, no Brasil, também há <b>agricultura familiar</b>: sítios em que a própria família planta para comer e vende o que sobra.</p>'] },
   sira: { who: 'Sira, trabalhadora escravizada', pages: [

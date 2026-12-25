@@ -103,14 +103,14 @@ export async function testarCurtume() {
 // D-160: pátio de cargas ao lado da estalagem — caminhos livres, barreiras, volta do burro, entrar e sair, câmera e fases do dia
 const presosNaRota = (K, f, tag, raio = .2) => { const C = N().colisao, preso = []; f.rota.slice(1).forEach((b, i) => { const a = f.rota[i]; for (let k = 0; k <= 1; k += .04) { const q = [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], c = C.solidHit(...K.mundo(...q), raio); if (c && c.tag !== tag) preso.push([...q.map(n => +n.toFixed(2)), c.tag]); } }); return preso; };
 // visita de um lugar do Lote 01 nas quatro horas do dia; devolve o que Nikos conseguiu, quem estava lá e a câmera
-async function visitarLugar(K, gente, inicio, face, ida, volta) {
+async function visitarLugar(K, gente, inicio, face, ida, volta, passeio = []) {   // passeio: volta longa feita só de dia (o que há nela não muda com a hora)
   const { P, CAM, colisao: C } = N(), { MOV } = await import('../js/config.js'), { prenderHora } = await import('../js/mundo/ceu.js');
   const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, v = MOV.ANDAR, cam = { quadros: 0, dentroDeParede: 0, abaixoDoChao: 0, maiorSalto: 0 }, vistas = {};
   try {
     MOV.ANDAR = 4.45;
     for (const [h, nome] of [[-1, 'amanhecer'], [0, 'dia'], [1, 'entardecer'], [2, 'noite']]) {
       [P.x, P.z] = K.mundo(...inicio); P.face = face; P.y = C.groundY(P.x, P.z); CAM.snap = true; if (K.estacionar) K.estacionar(); prenderHora(h); N().simular(3);
-      const g = gente.map(f => f.g.visible), a = ida.map(p => andarAte(...K.mundo(...p), .3, cam).ok), alto = P.y, b = volta.map(p => andarAte(...K.mundo(...p), .35, cam).ok);
+      const g = gente.map(f => f.g.visible), a = ida.map(p => andarAte(...K.mundo(...p), .3, cam).ok), alto = P.y, b = (h === 0 ? [...passeio, ...volta] : volta).map(p => andarAte(...K.mundo(...p), .35, cam).ok);
       vistas[nome] = { fase: K.fase, gente: g.filter(Boolean).length, ida: a, volta: b, alto };
     }
   } finally { MOV.ANDAR = v; prenderHora(null); Object.assign(P, antes); CAM.snap = true; N().simular(2); }
@@ -166,6 +166,41 @@ export async function testarSitio() {
     [P.x, P.z] = K.mundo(-6.7, 7); N().simular(5); const passou = new Set(); let quadros = 0, portao = null;
     while (quadros < 9000 && !(passou.has('volta') && (K.viagem === 'carga' || K.viagem === 'descanso'))) { if (K.viagem !== 'carga' && K.viagem !== 'chamando') { const q = K.carro; P.x = q.x - Math.sin(q.r) * 5; P.z = q.z - Math.cos(q.r) * 5; P.y = C.groundY(P.x, P.z); } N().simular(1, .1); quadros++; passou.add(K.viagem); if (K.viagem === 'portao') portao = [+K.carro.hx.toFixed(1), +K.carro.hz.toFixed(1)]; if (quadros % 400 === 0) await sleep(0); }
     ok('Sítio: a carroça sai carregada, chega perto do portão norte, volta vazia e estaciona', ['carga', 'chamando', 'ida', 'portao', 'volta'].every(q => passou.has(q)) && portao && Math.hypot(portao[0] - 3, portao[1] + 169) < 22, { passou: [...passou], portao, segundos: quadros / 10 });
+  } finally { Dsc.importarDescobertas(ouvidas); prenderHora(null); Object.assign(P, antes); N().simular(5); }   // as conversas do teste não ficam no caderno
+  return r;
+}
+// D-164: vinhas com lagar e casa do azeite. As duas partes não dependem uma da outra e podem rodar em janelas separadas.
+export async function testarVinhas(partes = ['vinhas', 'azeite']) {
+  const faz = q => partes.includes(q);
+  const { P, colisao: C, vinhas: V, azeite: Z } = N(), { LOC } = await import('../js/mundo/planta.js'), t0 = performance.now(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info, s: Math.round((performance.now() - t0) / 1000) }), { prenderHora } = await import('../js/mundo/ceu.js');
+  const chegou = K => K.pronto || K.falhou; for (let i = 0; i < 200 && !(chegou(V) && chegou(Z)); i++) await sleep(50);
+  ok('Vinhas e azeite: modelos carregados', V.pronto && Z.pronto && !V.falhou && !Z.falhou); if (!V.pronto || !Z.pronto) return r;
+  const g = V.gente, a = Z.gente, preso = presosNaRota(V, g.filine, 'vinhas:gente'); ok('Vinhas: o caminho de quem colhe, da fileira ao cesto, está livre', preso.length === 0, preso);
+  const barra = (K, L) => L.filter(p => !C.solidHit(...K.mundo(...p), .05)), solto = [
+    barra(V, [[3, 3.9], [-5.9, 2], [-.14, 2], [-5.8, -2], [-5, -3.8], [4, -3.8], [5.8, -2], [-3.4, 1.9], [-2.55, .4], [-5.1, -2.5], [2.1, 3], [3.7, -2.9], [-20, -1], [-20, 14.5], [18, 8.4], [-24, -7.3], [-12.2, 5], [10.2, 12], [2.05, 1]]),
+    barra(Z, [[0, 3.6], [4.9, 1], [-4.9, 1], [-3.5, .9], [-4.8, -2], [-3, -3.5], [3, -3.5], [-2.7, -2], [-.5, .55], [1.1, .55], [2.5, -1.7], [3.7, -3], [2, 3], [-1.5, 3], [-20, 8.75], [-7.8, 4], [-7.8, -8]])];
+  ok('Vinhas e azeite: paredes, muros, tanque, vasos, videiras, esmagador, prensa e bacias barram', !solto.flat().length, solto);
+  if (faz('vinhas')) {
+    const v = await visitarLugar(V, Object.values(g), [-1.5, -10], Math.PI, [[-1.9, -5.2], [-1.9, -2.6], [-3.9, -.4], [-1.4, -.4], [1.1, -2.2], [1.6, 1.75], [4.2, 1.85], [3, 0], [6.9, -.2]], [[1.4, -1.6], [1.4, -5.6]], [[1.4, -1.6], [1.4, -5.6], [-7, -5], [-11, 0], [-13.6, 0], [-13.6, -2.2], [-20, -2.2], [-13.6, -2.2], [-13.6, 0], [-9.5, -1], [-7, -6], [1.4, -5.6]]);
+    ok('Vinhas: Nikos entra no lagar, passa pelos vasos, anda entre as videiras e volta, nas quatro horas do dia', v.andou, v.vistas);
+    ok('Vinhas: quatro pessoas até a tarde e ninguém à noite', v.gente === '4,4,4,0', v.vistas); ok('Vinhas: a câmera não entra em parede nem no chão e não salta', v.camera, v.cam);
+  }
+  if (faz('azeite')) {
+    const z = await visitarLugar(Z, Object.values(a), [0, -9], Math.PI, [[.1, -4.4], [.15, -2.2], [-.3, -.85], [-1.72, 0], [-1.7, 2.1], [-2.95, 2.1]], [[-1.7, 2.1], [.6, 1.9], [-1.7, 1.9], [-1.72, 0], [-.3, -.85], [.15, -2.2], [.1, -4.4]], [[-1.7, 2.1], [-1.72, 0], [-.3, -.85], [.15, -2.2], [.1, -4.4], [-6, -5.6], [-6.6, -1.8], [-9.6, -1.8], [-6.6, -1.8], [-5, -6], [.1, -4.4], [.15, -2.2], [-.3, -.85], [-1.72, 0]]);
+    ok('Azeite: Nikos entra, passa pela prensa, vai ao depósito e ao olival e volta, nas quatro horas do dia', z.andou, z.vistas);
+    ok('Azeite: cinco pessoas até a tarde e ninguém à noite', z.gente === '5,5,5,0', z.vistas); ok('Azeite: a câmera não entra em parede nem no chão e não salta', z.camera, z.cam);
+  }
+  const antes = { x: P.x, z: P.z, face: P.face, y: P.y }, falas = [], I = await import('../js/sistemas/interacao.js'), Dsc = await import('../js/sistemas/descobertas.js'), ouvidas = Dsc.exportarDescobertas();
+  try {
+    prenderHora(0);
+    for (const [K, id, x, y] of [[V, 'dicon', .6, -1.9], [V, 'manes', -3.4, .2], [V, 'filine'], [Z, 'timon', .9, -5.8], [Z, 'gelon', .15, -2.1], [Z, 'trata', .95, -2.7]].filter(q => faz(q[0] === V ? 'vinhas' : 'azeite'))) {
+      const c = K.conversas.find(q => q.id === 'v_' + id), ir = () => { [P.x, P.z] = id === 'filine' ? [c.f.x + 1, c.f.z] : K.mundo(x, y); P.y = C.groundY(P.x, P.z); }; [P.x, P.z] = K.mundo(0, -9); N().simular(3); ir(); N().simular(2);
+      const q = I.acaoAtual(), qual = q && q.id; let telas = 0; if (!qual) { falas.push([id, null]); continue; }
+      N().interagir(); const quem = document.getElementById('dWho').textContent; while (P.locked && telas < 9) { document.querySelector('#dBtns button').click(); telas++; await sleep(5); }
+      falas.push([id, qual === 'conversa:v_' + id && quem === c.dados.who && telas === c.dados.pages.length, qual]); N().simular(2);
+    }
+    ok('Vinhas e azeite: dá para conversar com as pessoas do lugar', falas.length === 3 * partes.length && falas.every(q => q[1] === true) && !P.locked, falas);
+    ok('Olival: o agricultor da missão de Atena continua com caminho livre', C.canStand(LOC.olives.x + 12, LOC.olives.z + 16.5) && C.canStand(LOC.olives.x + 12, LOC.olives.z + 19));
   } finally { Dsc.importarDescobertas(ouvidas); prenderHora(null); Object.assign(P, antes); N().simular(5); }   // as conversas do teste não ficam no caderno
   return r;
 }
@@ -271,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio)\.glb$/, // D-161, D-162 e D-163
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite))\.glb$/, // D-161 a D-164
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -837,7 +872,7 @@ async function rodarTudo() {
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
-    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio()]) ok(c.nome, c.ok, c.info);   // D-161 a D-163
+    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas()]) ok(c.nome, c.ok, c.info);   // D-161 a D-164
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
@@ -1005,7 +1040,7 @@ async function rodarTudo() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };

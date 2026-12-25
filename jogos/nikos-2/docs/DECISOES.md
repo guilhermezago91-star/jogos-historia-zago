@@ -1442,3 +1442,15 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Época:** começo do verão; o vinho e o azeite da carroça são da safra anterior.
 - **Diferenças da prancha:** planta espelhada; cumeeira de 3,45 (a prancha pede 2,8) para caber a porta e a câmera; não há trigo (fica no campo de trigo vizinho) nem figueira; a horta fica ao lado do poço, e não na frente da casa.
 - **Medido** (Chrome, 1366 × 768, sem limite de quadros, mesmo percurso): estrada 62 → 58,5; chegada 61 → 55,2; diante 68,5 → 57,8; campo 66,2 → 57,1 FPS. Perto da casa, cada parte (construção, pessoas e carroça, plantas) pesa menos que a variação da medida.
+
+## D-164 — Vinhas com lagar e casa do azeite no olival (24/12/2026, branch `nikos-2-vinhas-e-olival`)
+
+- **Pedido:** "Pode modelar" (24/12/2026), depois do estudo com três imagens. Publicação: aguarda o "pode subir". Pranchas em `docs/referencia/campo/`: AGR-13 (vinho), AGR-04 (vinhedo), AGR-12 corrigida (azeite) e AGR-03 (olival).
+- **Vinhas:** lote `vinhedo` da Planta C, onde não havia nenhuma videira. Três parcelas muradas; lagar com tanque de pisa, bica, vasos de fermentação, ânforas e pérgola, centro em (65; −210,5).
+- **Azeite:** centro em (−162; −197,25), a leste do olival, em campo vazio. Esmagador de rolo, prensa de alavanca, bacias, depósito e muro do olival a leste e em parte do norte. Nenhuma oliveira saiu; o agricultor da missão de Atena não mudou. `?vinhas=nao` tira os dois; `?inicio=vinhas` e `?inicio=azeite` começam na frente.
+- **Pessoas:** nove, seis com conversa, sem missão (textos em `js/missao/vinhas-e-olival-textos.js`). Vinho: Dícon manda e fica com o dinheiro; Manes e o companheiro, escravizados, pisam; Filine, livre e pobre, colhe por pagamento. Azeite: Tímon comprou da cidade o direito de colher; Gélon e o companheiro recebem por dia; Trata, escravizada, recolhe o azeite; um colhedor bate as azeitonas.
+- **Licença poética** (decisão do professor, 24/12/2026): uva e azeitona colhidas ao mesmo tempo; a fala de Dícon explica as épocas reais. Saiu da fala de Filino (D-163) a frase das uvas verdes.
+- **Fontes:** a venda da colheita das oliveiras sagradas e o azeite como prêmio estão na Constituição dos Atenienses, 60 (conferido). Conferidos também: Demóstenes 57,45 (cidadãs pobres como amas, tecelãs e na vinha; https://cts.perseids.org/read/greekLit/tlg0014/tlg057/perseus-eng2/41-50), sátiros pisando uva (ânfora de Würzburg, Pintor de Amásis; https://theoi.com/Gallery/T51.1.html) e "Trata" = mulher da Trácia (Suda, theta 464). O esmagador de rolo em 415 a.C. é hipótese, e a fala de Gélon diz isso.
+- **Câmera:** sob os telhados abertos ela chega mais perto aos poucos, com o recurso `aproximacao` que o Bouleutério já usava.
+- **Diferenças das pranchas:** cumeeira do lagar de 3,6 (a prancha pede 3,30) para caber a câmera; ninguém recolhe o mosto na bica; oliveiras de um tipo só; muro do olival parcial, sem cipreste nem burro; a prensa fica 35 cm mais a leste, para abrir passagem.
+- **Medido** (Chrome, 1366 × 768, mesmo percurso): vinhas, estrada 66,7 → 58,8 e diante 74,6 → 63,3; olival, chegada 57,1 → 53,2 e dentro 56,5 → 51,3 FPS.

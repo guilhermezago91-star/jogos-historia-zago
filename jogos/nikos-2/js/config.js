@@ -32,6 +32,8 @@ export const CANTARIA_NOVA = new URLSearchParams(location.search).get('cantaria'
 export const EIRA_NOVA = new URLSearchParams(location.search).get('eira') !== 'nao';
 // Sítio de família na parcela das fazendas (D-163), no lugar de duas casas simples. ?sitio=nao volta às casas.
 export const SITIO_NOVO = new URLSearchParams(location.search).get('sitio') !== 'nao';
+// Vinhas com lagar e casa do azeite ao lado do olival (D-164). ?vinhas=nao deixa os dois lugares como eram.
+export const VINHAS_NOVAS = new URLSearchParams(location.search).get('vinhas') !== 'nao';
 // Casas de bairro no lugar dos blocos simples (casas-bairro.js). Em teste, aguardando aprovação: só com ?casas=teste.
 export const CASAS_BAIRRO = new URLSearchParams(location.search).get('casas') !== 'antigas';   // casas dos quarteirões (D-151); ?casas=antigas volta aos volumes simples
 // Muralha da cidade com as peças do 0 A.D. do Nikos 1.0, aprovada pelo professor (D-122). ?muralha=antiga volta aos volumes simples.

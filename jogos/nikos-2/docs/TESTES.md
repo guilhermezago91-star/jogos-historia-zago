@@ -1067,3 +1067,10 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 - `?sitio=nao` conferido: as duas casas antigas voltam. Teste completo (Chrome, 1366 × 768): 332 de 332.
 - Desempenho antes e depois, no mesmo percurso e com a mesma câmera, e em separado por construção, pessoas e plantas: números na D-163.
 - Falta: celular e computador da escola.
+
+## D-164 — vinhas e casa do azeite (24/12/2026)
+
+- `testarVinhas()` em `tests/fumaca.js`, em duas partes que podem rodar separadas (`['vinhas']` e `['azeite']`): modelos, barreiras, visita nas quatro horas do dia, presença por hora, câmera, seis conversas do começo ao fim e o agricultor da missão de Atena com caminho livre.
+- Teste completo (Chrome, 1366 × 768): 343 de 343. A primeira rodada deu 337: uma falha era real (o muro da terceira parcela invadia a estrada da carroça do sítio, corrigido); as outras cinco (casas das ruas e oficina do Cerâmico, câmera do pátio e salto de câmera) não se repetiram, e **a causa não foi encontrada**.
+- `?vinhas=nao` conferido, sem erros. Com dois jogos abertos ao mesmo tempo no teste, uma aba caiu duas vezes; com um só, não caiu.
+- Falta: celular e computador da escola.
