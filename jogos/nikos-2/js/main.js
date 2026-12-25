@@ -22,6 +22,7 @@ import { construirCantaria, atualizarCantaria, CANTARIA, INICIO_CANTARIA } from 
 import { construirEira, atualizarEira, EIRA, INICIO_EIRA } from './mundo/eira.js';
 import { construirSitio, atualizarSitio, SITIO, INICIO_SITIO } from './mundo/sitio.js';
 import { construirRios, atualizarRios, RIOS } from './mundo/rios.js';
+import { CACHORROS } from './mundo/cachorro.js';
 import { construirLongas, atualizarLongas, LONGAS, INICIO_LONGAS } from './mundo/muralhas-longas.js';
 import { construirVinhas, atualizarVinhas, VINHAS, AZEITE, INICIO_VINHAS, INICIO_AZEITE } from './mundo/vinhas-e-olival.js';
 import { construirQuarteirao024, atualizarQuarteirao024, Q024_ESTADO, INICIO_024 } from './mundo/quarteirao-024.js';
@@ -501,7 +502,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, cachorros: CACHORROS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

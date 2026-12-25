@@ -16,6 +16,7 @@ import { AGORA } from './agora.js';
 import { noLoteEstoaZeus } from './estoa-zeus.js';
 import { MOV } from '../config.js';
 import { cortar } from '../missao/agora-conversas.js';
+import { criarCachorro, atualizarCachorros } from './cachorro.js';
 
 const PRAZA = { x0: -78, x1: 8, z0: -60, z1: 16 };
 let semente = 4871;
@@ -211,23 +212,14 @@ function armeiro(scene) {
   tickers.push(tt => { quente.material.color.setHSL(.06, 1, .45 + Math.sin(tt * 3) * .05); brasa.scale.setScalar(1 + Math.sin(tt * 7) * .04); });
 }
 
-/* ---------- um cão passeando pela praça (dog.glb, 1,05 u) ---------- */
-const CAES = [];
+/* ---------- um cão passeando pela praça (cachorro.js, D-168) ---------- */
 function cao(scene) {
-  const c = { h: null, x: -20, z: -30, tx: -20, tz: -30, rot: 0, espera: 1 };
-  [c.x, c.z] = [-24, -40]; CAES.push(c);
-  modelo('0ad/dog.glb', 1.05).then(h => { if (h) { c.h = h; scene.add(h); } });
+  criarCachorro(scene, -24, -40, c => {
+    for (let k = 0; k < 12; k++) { const x = PRAZA.x0 + rnd() * (PRAZA.x1 - PRAZA.x0), z = PRAZA.z0 + rnd() * (PRAZA.z1 - PRAZA.z0); if (canStand(x, z) && linhaLivre(c.x, c.z, x, z)) return [x, z]; }
+    return null;
+  });
 }
 export function atualizarExtrasAgora(dt, t) {
   tickers.forEach(f => f(t));
-  for (const c of CAES) {
-    if (!c.h) continue;
-    const longe = Math.hypot(c.x - P.x, c.z - P.z) > 80; c.h.visible = !longe; if (longe) continue;
-    let sp = 0; const d = Math.hypot(c.tx - c.x, c.tz - c.z);
-    if (c.espera > 0) c.espera -= dt;
-    else if (d < .3) { c.espera = 1 + rnd() * 2; for (let k = 0; k < 12; k++) { const x = PRAZA.x0 + rnd() * (PRAZA.x1 - PRAZA.x0), z = PRAZA.z0 + rnd() * (PRAZA.z1 - PRAZA.z0); if (canStand(x, z) && linhaLivre(c.x, c.z, x, z)) { c.tx = x; c.tz = z; break; } } }
-    else sp = 2.2;
-    if (sp && d > .01) { c.x += (c.tx - c.x) / d * sp * dt; c.z += (c.tz - c.z) / d * sp * dt; let da = Math.atan2(c.tx - c.x, c.tz - c.z) - c.rot; da = Math.atan2(Math.sin(da), Math.cos(da)); c.rot += da * Math.min(1, dt * 4); }
-    c.h.position.set(c.x, groundY(c.x, c.z) + (sp ? Math.abs(Math.sin(t * 15)) * .05 : 0), c.z); c.h.rotation.y = c.rot;
-  }
+  atualizarCachorros(dt);
 }

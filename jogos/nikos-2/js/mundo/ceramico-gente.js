@@ -2,6 +2,7 @@
 // com gente trabalhando, e gente passando pelas ruas do bairro. Do Nikos 1.0: pickSpots(SPOTS.workshop) "oleiros e ferreiros perto do Cerâmico",
 // o modelo `workshop` de bairros.glb e os "walkers" de rua. As posições do original eram sorteadas; aqui são escolhidas na Planta C v1.5, em terreno
 // livre fora da muralha, depois do fosso (as estradas cruzam o fosso pela passagem de terra), voltadas para a estrada mais próxima.
+import { criarCachorro } from './cachorro.js';
 import { CERAMICO } from './ceramico.js';
 import { CASA } from './casa-nikos.js';
 import { DIPILO } from './ceramico.js';
@@ -50,8 +51,7 @@ export function construirCeramicoGente(scene) {
   for (const [tipo, cx, cz, n, escala] of [
     ['chicken', CASA.x + 10, CASA.z + 8, 3, .2],
     ['chicken', CERAMICO.x - 5, CERAMICO.z + 3, 6, .2],
-    ['pig', CERAMICO.x - 7, CERAMICO.z + 2, 1, .38],
-    ['dog', CERAMICO.x - 5, CERAMICO.z + 5, 1, .4]
+    ['pig', CERAMICO.x - 7, CERAMICO.z + 2, 1, .38]
   ]) {
     for (let i = 0; i < n; i++) {
       const x = cx + Math.cos(i * 2.4) * 2, z = cz + Math.sin(i * 2.4) * 2;
@@ -61,6 +61,8 @@ export function construirCeramicoGente(scene) {
       });
     }
   }
+  const cx = CERAMICO.x - 5, cz = CERAMICO.z + 5;
+  criarCachorro(scene, cx, cz, () => { const a = Math.random() * 6.283, r = 1.5 + Math.random() * 3.5, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; return canStand(x, z) ? [x, z] : null; });
 }
 
 // duas pessoas por oficina: o ferreiro bate no ferro (martelo) e o oleiro leva um vaso; ficam na frente, perto da porta
@@ -179,7 +181,7 @@ export function atualizarCeramicoGente(dt) {
       a.alvoZ = a.origemZ + Math.sin(ang) * raio;
       a.espera = 1 + Math.random() * 4;
     } else {
-      const passo = Math.min(d, dt * (a.tipo === 'dog' ? 2.2 : a.tipo === 'pig' ? .6 : .7));
+      const passo = Math.min(d, dt * (a.tipo === 'pig' ? .6 : .7));
       const x = a.x + vx / d * passo, z = a.z + vz / d * passo;
       if (canStand(x, z)) {
         a.x = x; a.z = z;
@@ -191,7 +193,7 @@ export function atualizarCeramicoGente(dt) {
     a.fase += dt * (anda ? 6 : 2);
     const oscilacao = Math.sin(a.fase);
     a.g.position.set(a.x, groundY(a.x, a.z) + (anda ? Math.abs(oscilacao) * .035 : 0), a.z);
-    a.g.rotation.x = anda || a.tipo === 'dog' ? 0 : Math.max(0, oscilacao) * (a.tipo === 'chicken' ? .5 : .12);
+    a.g.rotation.x = anda ? 0 : Math.max(0, oscilacao) * (a.tipo === 'chicken' ? .5 : .12);
     a.g.rotation.z = anda ? oscilacao * .04 : 0;
   }
   // as oficinas somem a mais de 110 u (de lá, poucos pixels)

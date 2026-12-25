@@ -1090,3 +1090,7 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 - Fotos antes e depois das quatro estoas, por fora e por dentro (Chromium sem placa de vídeo). `?estoas=antes` conferido: nenhuma peça nova, sem erro.
 - `tests/fumaca.js`: **349 de 349**, com o desenho na tela desligado e **sem** `testarQuarteirao022` (abre outras cópias do jogo em iframes e estourava a memória do ambiente). Falta rodar o teste completo num computador.
 - Não medido: FPS, celular e computador da escola.
+
+## D-168 — Cachorros (25/12/2026)
+
+- `testarCachorros()`: esqueleto e movimentos presentes; cada cão anda um minuto e a pata apoiada fica parada no chão (deslize mediano menor que 0,001 u/s). **3 de 3**. Falta o teste completo antes de publicar.

@@ -224,3 +224,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Rios (D-166)
 
 - `modelos/rio/rio.glb` (0,5 MB): quatro pontes (cerca de 900 triângulos cada), três pedras, junco, espadana e loendro. Modelo próprio, feito no Blender 4.5 por `fonte/gerar_rio.py`; textura de madeira reaproveitada das Muralhas Longas.
+
+## Cachorro com esqueleto (D-168)
+
+- `modelos/jogo/animais/dog.glb` (0,3 MB): derivado do `dog.glb` do 0 A.D. (mesma origem e licença do original em `jogos/nikos/modelos/0ad/`), com ossos e animações feitos por `fonte/animar_cachorro.py`.

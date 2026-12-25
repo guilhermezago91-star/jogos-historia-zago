@@ -1484,3 +1484,10 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Decisão:** cantaria (desenhada em canvas, uma imagem só) na Real, na Pintada, na Estoa de Zeus e nas pontas da Sul; soco, faixa e pilastras em relevo. A Sul mantém o reboco no fundo comprido (adobe sobre soco de pedra), com pilares, ponta do frechal e dos barrotes. Zeus: saiu também um disco solto atrás da parede.
 - **Hipótese:** juntas, relevos e os pilares da Sul são reconstrução visual, não documentada.
 - **Não muda:** planta, colisões, interiores e fachadas. Arquivo novo `js/mundo/estoa-paredes.js`. `?estoas=antes` mostra o visual anterior.
+
+## D-168 — O andar dos cachorros (25/12/2026, branch `nikos-2-cachorro`)
+
+- **Pedido:** "conserte o andar do cachorro, que tá estranho". Publicação autorizada em 26/12/2026.
+- **Causa:** o `dog.glb` do 0 A.D. não tinha esqueleto; o jogo empurrava a peça dura a 2,2 u/s, com pulinhos e as pernas paradas.
+- **Correção:** o mesmo cachorro ganhou esqueleto e dois movimentos no Blender (andar em quatro tempos; parado, com respiração e rabo) e o corpo alisado. Cópia própria em `modelos/jogo/animais/dog.glb`; o original do Nikos estável não mudou. `js/mundo/cachorro.js` cuida dos dois cães (Ágora e Cerâmico): 0,8 u/s, curva para a frente, passo preso à velocidade.
+- O cão do Cerâmico passou a ter o tamanho do da Ágora (1,05 u de comprimento).

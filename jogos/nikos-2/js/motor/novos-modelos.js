@@ -13,7 +13,7 @@ export const CAT = {
   // pessoas
   'greek-archer': 'pessoas', 'greek-general': 'pessoas', 'greek-hoplite': 'pessoas',
   // animais
-  'bull': 'animais', 'dairy-cow': 'animais', 'sheep': 'animais', 'lamb': 'animais'
+  'bull': 'animais', 'dairy-cow': 'animais', 'sheep': 'animais', 'lamb': 'animais', 'dog': 'animais'
 };
 
 export const NOVOS = { colocados: 0, falhas: [], vivos: [] };   // contagem para os testes

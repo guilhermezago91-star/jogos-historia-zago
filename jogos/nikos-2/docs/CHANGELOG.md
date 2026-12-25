@@ -497,3 +497,5 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## Estoas: fundos e laterais (25/12/2026, D-167, não publicado)
 
 - As quatro estoas ganharam blocos de pedra e relevo por fora (a Sul, com reboco e pilares no fundo). Ver D-167.
+
+- 25/12/2026 (branch `nikos-2-cachorro`): os cachorros andam com as pernas. Ver D-168.

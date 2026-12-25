@@ -306,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio)\.glb$/, // D-161 a D-166
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio)\.glb$/, // D-161 a D-168
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -872,7 +872,7 @@ async function rodarTudo() {
     for (const c of await testarCarpintaria()) ok(c.nome, c.ok, c.info);   // D-158
     for (const c of await testarCurtume()) ok(c.nome, c.ok, c.info);   // D-159
     for (const c of await testarPatio()) ok(c.nome, c.ok, c.info);   // D-160
-    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas(), ...await testarLongas(), ...await testarRio()]) ok(c.nome, c.ok, c.info);   // D-161 a D-166
+    for (const c of [...await testarCantaria(), ...await testarEira(), ...await testarSitio(), ...await testarVinhas(), ...await testarLongas(), ...await testarRio(), ...await testarCachorros()]) ok(c.nome, c.ok, c.info);   // D-161 a D-168
     { const v = await vistasTapadasPelaPrisao(); ok('Prisão: a câmera não entra no telhado nem deixa o prédio na frente de Nikos (NIK-020)', v.vistas > 500 && v.tapadas === 0, v); }
     // circulação (grade de 1 m): do centro da praça a cada entrada, a cada barraca, às hermas, às frentes das estoas e dos monumentos
     {
@@ -1540,4 +1540,22 @@ export async function testarRio() {
   ok('Rio: o Ilisso, raso, continua dando passagem a pé', !seco.length, seco);
   [P.x, P.z] = [-131, -101]; N().simular(3); const perto = R.lotes.filter(l => l.g.visible).length; ok('Rio: plantas e pedras de longe não são desenhadas', perto > 0 && perto < R.lotes.length, [perto, R.lotes.length]);
   return r;
+}
+
+// D-168: os cães andam com as pernas e a pata apoiada não escorrega
+export async function testarCachorros() {
+  const { P, cachorros: L } = N(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info }), { atualizarCachorros } = await import('../js/mundo/cachorro.js');
+  ok('Cachorros: dois, com esqueleto e os dois movimentos', L.length === 2 && L.every(c => c.vivo && c.vivo.acoes.andar && c.vivo.acoes.parado), L.map(c => !!c.vivo)); if (!L.every(c => c.vivo)) return r;
+  const antes = [P.x, P.z];
+  for (const [i, c] of L.entries()) {
+    P.x = c.x + 12; P.z = c.z; const pe = c.vivo.o.getObjectByName('peFE'), v = new THREE.Vector3(), desl = []; let ant = null, andou = 0, ox = c.x, oz = c.z, seguidos = 0;
+    for (let k = 0; k < 3600; k++) {
+      atualizarCachorros(1 / 60); c.vivo.g.updateMatrixWorld(true); v.set(0, .323, 0); pe.localToWorld(v); const alt = v.y - c.vivo.g.position.y, da = Math.hypot(c.x - ox, c.z - oz); andou += da; seguidos = c.v > .78 ? seguidos + 1 : 0;
+      if (ant && seguidos > 60 && alt < .02 && ant.alt < .02) desl.push(Math.hypot(v.x - ant.x, v.z - ant.z) * 60);
+      ant = { x: v.x, z: v.z, alt }; ox = c.x; oz = c.z;
+    }
+    desl.sort((a, b) => a - b); const meio = desl[desl.length >> 1];
+    ok('Cachorro ' + (i + 1) + ': anda, e a pata no chão fica parada', andou > 4 && desl.length > 30 && meio < .12, { andou, amostras: desl.length, meio });
+  }
+  [P.x, P.z] = antes; return r;
 }
