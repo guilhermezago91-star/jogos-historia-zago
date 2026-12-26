@@ -228,3 +228,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Cachorro com esqueleto (D-168)
 
 - `modelos/jogo/animais/dog.glb` (0,3 MB): derivado do `dog.glb` do 0 A.D. (mesma origem e licença do original em `jogos/nikos/modelos/0ad/`), com ossos e animações feitos por `fonte/animar_cachorro.py`.
+
+## Fonte Calírroe (D-169)
+
+- `modelos/calirroe/calirroe.glb` (0,8 MB, 9,4 mil triângulos): feito no Blender para este jogo; fonte em `modelos/calirroe/fonte/gerar_calirroe.py`, texturas próprias.

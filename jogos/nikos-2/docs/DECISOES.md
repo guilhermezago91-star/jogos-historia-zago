@@ -1491,3 +1491,13 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Causa:** o `dog.glb` do 0 A.D. não tinha esqueleto; o jogo empurrava a peça dura a 2,2 u/s, com pulinhos e as pernas paradas.
 - **Correção:** o mesmo cachorro ganhou esqueleto e dois movimentos no Blender (andar em quatro tempos; parado, com respiração e rabo) e o corpo alisado. Cópia própria em `modelos/jogo/animais/dog.glb`; o original do Nikos estável não mudou. `js/mundo/cachorro.js` cuida dos dois cães (Ágora e Cerâmico): 0,8 u/s, curva para a frente, passo preso à velocidade.
 - O cão do Cerâmico passou a ter o tamanho do da Ágora (1,05 u de comprimento).
+
+## D-169 — Fonte Calírroe refeita pela prancha (26/12/2026, branch `nikos-2-calirroe`)
+
+- **Pedido:** "vamos lá" (26/12/2026), depois da comparação dos santuários com as pranchas. Prancha C08, "Calírroe e Ilisso: tanque com três bicas". Publicação autorizada em 26/12/2026.
+- **Modelo (Blender):** `modelos/calirroe/calirroe.glb`: paredão de rocha cinzenta, parede de blocos claros com cimalha, três bicas em cara de leão, tanque, degraus, calçada, canaleta que devolve a água ao Ilisso e trepadeira. O código põe água, vasos, pessoas e barreiras.
+- **Mantido:** lugar, tanque de 6 × 2,6 u, acesso a leste, traçado do rio, texto do cartão e pessoas.
+- **Plantas:** loendro, junco e espadana da D-166; alfarrobeiras do 0 A.D., já no acervo.
+- **Diferenças da prancha:** a moça não se curva sobre a borda; as árvores têm copa mais aberta; não há o homem de manto azul.
+- **Hipótese:** a forma da fonte é reconstrução; as cabeças de leão seguem o uso comum em fontes gregas.
+- **Medido** (Chrome, mesma sessão, sem → com o modelo e as plantas, duas voltas): 45,7/40,3 → 40,0/43,3 FPS, dentro da oscilação.

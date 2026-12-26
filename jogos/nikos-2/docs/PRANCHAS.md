@@ -94,3 +94,4 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 - Vinhas e casa do azeite: `docs/referencia/campo/` — `AGR-13` (vinho), `AGR-04` (vinhedo), `AGR-12` corrigida (azeite) e `AGR-03` (olival) (D-164).
 - Muralhas Longas: `docs/referencia/D01-Muralhas-Longas.png` (D-165). O Pireu ainda não tem prancha.
 - Rios Erídano e Ilisso: `docs/referencia/Aguas-e-portoes-de-Atenas.png` (D-166, só os rios e as pontes).
+- Fonte Calírroe: `01-PRANCHAS/Calírroe e Ilisso_ tanque com três bicas.png`, fora do repositório (D-169).

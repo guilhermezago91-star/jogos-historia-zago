@@ -13,7 +13,7 @@ import { plantar } from './flora-corredor.js';
 import { texturaLajedo } from './acropole-chao.js';
 import { material as materialRocha } from './areopago.js';
 import { Batch } from './geometria.js';
-import { carregarGLB, carregarGLBLocal } from '../motor/assets.js';
+import { carregarGLB, carregarGLBLocal, corrigirMateriais, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { criarFigura } from '../personagens/figura.js';
 import { registrarNpc, permitirCorte } from '../personagens/npcs.js';
 import { anfora } from '../missao/agora-conversas.js';
@@ -24,7 +24,7 @@ import { ruido } from './musas-relevo.js';
 export const SANTUARIOS = { ok: false, pessoas: [], fogos: [], cartoes: {}, tripodes: 0, detalhes: [] };
 const POROS = [0xd6c6a6, 0xcbb998, 0xddceb0], MARMORE = [0xf0e8d8, 0xe6dccb, 0xf5eee0], BRUTA = [0xb3a68c, 0xa39678, 0xc0b397], BRONZE = 0x8a6534;
 const PELE = [0xc79a74, 0xb4865f, 0xa87650], CABELO = [0x2e2018, 0x3a2a1c, 0x4a3424, 0x9a948a];
-const agua = [];
+const agua = [], ondas = [];
 let rochas = null;   // rochas soltas num lote só, com a mesma pedra rachada do Areópago
 
 /* ---------- peças comuns ---------- */
@@ -146,11 +146,11 @@ function texturaAgua() {
 }
 function espelho(scene, x, y, z, w, d) {
   const t = texturaAgua(); t.repeat.set(w / 1.5, d / 1.5); agua.push(t);
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: .88, roughness: .2, emissive: 0x0c2a34 })); m.position.set(x, y, z); m.name = 'água de santuário'; scene.add(m);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: t, transparent: true, opacity: .88, roughness: .2, emissive: 0x0c2a34 })); m.position.set(x, y, z); m.name = 'água de santuário'; scene.add(m); return m;
 }
-function fio(scene, a, b) {
+function fio(scene, a, b, r = .035) {
   const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3((a[0] + b[0] * 2) / 3, a[1], (a[2] + b[2] * 2) / 3), new THREE.Vector3(...b));
-  scene.add(new THREE.Mesh(new THREE.TubeGeometry(c, 12, .035, 6), new THREE.MeshBasicMaterial({ color: 0xcfeaf2, transparent: true, opacity: .75 })));
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(c, 12, r, 6), new THREE.MeshBasicMaterial({ color: 0xcfeaf2, transparent: true, opacity: .75 })));
 }
 function pessoa(scene, x, z, olhar, o, { y = Hg(x, z), hidria, jarro, sentada, tarefa, colide = true } = {}) {
   const f = criarFigura(o); f.g.name = 'santuário · pessoa'; f.x = x; f.z = z; f.longe = 45; f.g.position.set(x, sentada ? y + sentada - .72 : y, z); f.g.rotation.y = Math.atan2(olhar[0] - x, olhar[1] - z);
@@ -343,6 +343,7 @@ function ninfa(scene, O) {
 
 /* ---------- 8 e 9. Fora da muralha, a sudeste: o Ilisso, a fonte Calírroe e o templo de Ártemis Agrótera ---------- */
 export const ILISSO = [[300, 34], [272, 48], [250, 64], [235, 82], [222, 100], [210, 117], [200, 134], [190, 152], [172, 170], [140, 186], [104, 198], [66, 214], [30, 244]];
+const ARVORES_FONTE = [[-2.6, -5.9, 1, .4], [-.6, -8.6, .85, 2.2], [-5.6, 4.6, .8, 4]];   // ao norte da fonte e atrás da rocha
 const FONTE = { x: 203.2, z: 117.6 }, AGROTERA = { x: 235.5, z: 106.5 };
 // água, degraus e altar sem tufo de capim
 export const semCapim = (x, z) => x > 20 && z > 30 && (ILISSO.some(([a, b], i) => i && segNearest(x, z, ...ILISSO[i - 1], a, b).d < 3.2) || Math.hypot(x - FONTE.x - 1, z - FONTE.z) < 5.5 || (Math.abs(x - AGROTERA.x - 2) < 11.5 && Math.abs(z - AGROTERA.z) < 4.6));
@@ -374,15 +375,27 @@ function ilisso(scene) {
     if (Math.hypot(x - FONTE.x, z - FONTE.z) < 11 || Math.hypot(x - AGROTERA.x, z - AGROTERA.z) < 15 || Math.abs(x) > 285 || z > 238) continue; if (z < 185 && x < 192 && x > 90 && hash2(i, 30) < .5) continue;
     SANTUARIOS.arvores.push([x, z, 1.1 + hash2(i, 23) * .6, i]); SANTUARIOS.mato.push([x + 1.6, z + 1.1, .8, i], [x - 1.4, z + 1.5, .6, i * 2]); }
 }
-function calirroe(scene, O) {
-  const T = 'calirroe', { x, z } = FONTE;   // paredão a oeste, tanque do lado do rio
-  for (const [a, b, c, d, e, f, s] of [[-2.3, .7, -3.4, 1.9, 1.7, 1.7, 2], [-2.7, 1.1, -1.2, 2, 2.2, 1.8, 6], [-2.5, 1, 1.1, 2, 2, 1.8, 9], [-2.2, .6, 3.3, 1.9, 1.6, 1.7, 14], [-3.9, .5, -2.3, 1.9, 1.5, 2, 17], [-4, .5, 1.6, 2, 1.6, 2.2, 21], [-.6, .1, -4.4, 1, .7, .9, 25], [-.5, .1, 4.3, 1.1, .6, .9, 28]]) rocha(O, x + a, b, z + c, d, e, f, s);
+// Fonte refeita pela prancha C08 (D-169): pedra, rocha e trepadeira vêm prontas do Blender; aqui ficam a água, os vasos, as pessoas e as barreiras
+function calirroe(scene) {
+  const T = 'calirroe', { x, z } = FONTE, x1 = x + 1.5;   // paredão a oeste, tanque do lado do rio
   addOBB(x - 2.7, z, 1.9, 4.7, 0, T); for (const s of [-1, 1]) addCirc(x - .55, z + s * 4.35, .85, T);
-  const x0 = x - 1.4, x1 = x + 1.5; parede(O, x1 - .3, x1, -.2, .55, z - 3, z + 3); parede(O, x0, x1, -.2, .55, z - 3.3, z - 3); parede(O, x0, x1, -.2, .55, z + 3, z + 3.3); O.cx('reboco', x1 - .36, x1 + .06, .55, .64, z - 3.36, z + 3.36, POROS[2]);
-  espelho(scene, (x0 + x1) / 2 - .15, .45, z, x1 - x0 - .3, 6); barra(x0 - .6, x1, z - 3.3, z + 3.3, T);
-  for (const d of [-1.7, 0, 1.7]) { O.box('reboco', x - 1.05, 1.18, z + d, .8, .16, .34, POROS[1]); fio(scene, [x - .66, 1.3, z + d], [x - .15, .46, z + d]); }
-  O.cx('reboco', x1, x1 + 1.6, -.2, .07, z - 2.6, z + 2.6, POROS[1]);
-  vasos(scene, 'hidria', [[x1 + .5, .07, z - 2.1, 1], [x1 + .95, .07, z - 1.75, .8, 1], [x1 - .15, .64, z + 1.9, .8, 2]], 0xb8663c); vasos(scene, 'lutroforo', [[x1 - .15, .64, z - .9, .8], [x1 + .55, .07, z + 2.2, 1, 1]], 0xc06a3a);
+  barra(x - 2, x1, z - 3.3, z + 3.3, T);
+  SANTUARIOS.calirroe = Promise.all([carregarGLBLocal('modelos/calirroe/calirroe.glb'), carregarGLBLocal('modelos/rio/rio.glb'), carregarGLBLocal('modelos/0ad/flora-trees-carob.glb')]).then(([gl, rio, arvore]) => {
+    const o = gl.scene; corrigirMateriais(o); o.name = 'fonte Calírroe'; o.position.set(x, 0, z); o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); scene.add(o);
+    const g = new THREE.Group(); g.name = 'Calírroe: plantas'; scene.add(g);
+    for (const [n, L] of [['Loendro', [[-.2, 5.5, 1], [.9, 5.9, .8], [3.7, -4.7, .85]]], ['Junco', [[3.5, 4.5, .8], [4.3, 3.9, 1], [4.1, 4.9, .9], [-1.4, 5.6, .7], [3.6, -3.9, .7]]], ['Espadana', [[4.7, 4.5, .85], [3.9, 5.5, .8], [.6, -5.3, .7]]]])
+      instanciarKit(criarKit(rio, n), L.map(([a, b, e], i) => matriz(x + a, Hg(x + a, z + b) - .04, z + b, i * 2.1, e, e, e)), g);
+    plantar(scene, arvore, ARVORES_FONTE.map(([a, b, e, r]) => [x + a, z + b, e, r, Hg(x + a, z + b) - .05]), 4.6, 0x33401f);
+  }).catch(e => console.warn('Fonte Calírroe indisponível:', e && e.message));
+  for (const [a, b] of ARVORES_FONTE) addCirc(x + a, z + b, .35, 'santuario-arvore');
+  // água: o tanque, a canaleta que volta ao rio e as três bicas
+  const funda = m => { m.material.color.setHex(0x8a8f86); m.material.emissive.setHex(0x0a1414); m.material.opacity = .86; };
+  funda(espelho(scene, x - .11, .45, z, 2.62, 6)); funda(espelho(scene, x + 3.1, .085, z - 2.625, 3.4, .27));
+  for (const d of [-1.7, 0, 1.7]) {
+    fio(scene, [x - 1.03, 1.11, z + d], [x - .5, .44, z + d], .062);
+    const a = new THREE.Mesh(new THREE.RingGeometry(.72, 1, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdff0f0, transparent: true, depthWrite: false })); a.position.set(x - .5, .462, z + d); a.name = 'onda da bica'; scene.add(a); ondas.push(a);
+  }
+  vasos(scene, 'hidria', [[x1 + .5, .07, z + 2.1, 1], [x1 + .95, .07, z + 1.75, .8, 1], [x1 - .15, .65, z - 1.5, .8, 2]], 0xb8663c); vasos(scene, 'lutroforo', [[x1 - .15, .65, z + 1.5, .8]], 0xc06a3a);
   pessoa(scene, x1 + .75, z + .25, [x, z], mulher(1, 0xe4dac4), { y: .07, tarefa: (f, t) => { const s = Math.sin(t * 1.2) * .1; f.arms[0].rotation.x = -.9 + s; f.arms[1].rotation.x = -.9 - s; } });
   pessoa(scene, x1 + 2.6, z + 1.6, [x1 + 4, z + 6], mulher(0, 0x9a4f36), { hidria: true });
   pessoa(scene, x1 + 1.6, z - 3.7, [x1 + .4, z], mulher(2, 0xd8c6a4, 0x58627a));
@@ -416,7 +429,7 @@ export function* construirSantuarios(scene) {
   rochas = new Batch(); const cidade = novaObra(), campo = novaObra();   // dois lotes: o que está dentro da muralha e o que está fora
   for (const f of [teseion, dioscuros, aglauro, clepsidra, pandemos, tripodes, ninfa]) { f(scene, cidade); yield; }
   fechar(scene, cidade, 'santuarios'); yield;
-  ilisso(scene); yield; calirroe(scene, campo); agrotera(scene, campo); fechar(scene, campo, 'santuarios-ilisso');
+  ilisso(scene); yield; calirroe(scene); agrotera(scene, campo); fechar(scene, campo, 'santuarios-ilisso');
   const pedras = new THREE.Mesh(rochas.mesh().geometry, materialRocha({ value: texturaLajedo() }, true)); pedras.name = 'santuarios-rochas'; pedras.castShadow = true; scene.add(pedras); rochas = null; yield;
   const chao = L => L.map(([a, b, e, g]) => [a, b, e, g, Hg(a, b) - .05]);
   for (const [a, b, e] of SANTUARIOS.arvores) addCirc(a, b, .4 * e, 'santuario-arvore');
@@ -429,6 +442,7 @@ export function atualizarSantuarios(t) {
   if (!SANTUARIOS.ok) return;
   for (const { f, x, z } of SANTUARIOS.fogos) { f.g.visible = Math.hypot(P.x - x, P.z - z) < 90; if (f.g.visible) f.atualizar(t); }
   for (const { m, x, z } of SANTUARIOS.detalhes) m.visible = Math.hypot(P.x - x, P.z - z) < 60;
+  ondas.forEach((o, i) => { const k = (t * .8 + i * .37) % 1; o.scale.setScalar(.08 + k * .34); o.material.opacity = (1 - k) * .55; });
   for (const a of agua) a.offset.set(t * .012, Math.sin(t * .5) * .02); if (SANTUARIOS.rio) SANTUARIOS.rio.offset.set(0, -t * .12);
   if (falta) falta = SANTUARIOS.pessoas.some(f => !permitirCorte(f) && !f.cortavel);
 }
