@@ -1093,4 +1093,4 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 ## D-168 — Cachorros (25/12/2026)
 
-- `testarCachorros()`: esqueleto e movimentos presentes; cada cão anda um minuto e a pata apoiada fica parada no chão (deslize mediano menor que 0,001 u/s). **3 de 3**. Falta o teste completo antes de publicar.
+- `testarCachorros()`: esqueleto e movimentos presentes; cada cão anda um minuto e a pata apoiada fica parada no chão (deslize mediano menor que 0,001 u/s). **3 de 3**. Teste completo em 26/12/2026: **361 de 361**.
