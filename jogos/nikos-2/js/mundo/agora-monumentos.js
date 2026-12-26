@@ -1,5 +1,6 @@
 import { LOC, FP, Hg } from './planta.js';
 import { footprintBase } from './cidade.js';
+import { paredesEstoaReal } from './estoa-paredes.js';
 import { addCirc, addOBB, addPisoOBB, OCLUSORES, removerColisores } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLBLocal } from '../motor/assets.js';
@@ -204,6 +205,7 @@ export async function montarEstoaReal(scene, lote, conjunto, reservaCamera, agor
       }
       o.material = materiais.get(original);
     });
+    paredesEstoaReal(modelo, lote);   // fundo e laterais em cantaria (D-167)
     cobertura(agora, modelo, 'royal_stoa', { x0: x - 8.53, x1: x + 8.53, z0: z - 2.19, z1: z + 2.28, tetoY: y0 + 4.45 }, teto);
     addPisoOBB(x, z + .05, 9.98, 2.93, 0, y0 + .23);
     addPisoOBB(x, z - .04, 9.79, 2.67, 0, y0 + .46);

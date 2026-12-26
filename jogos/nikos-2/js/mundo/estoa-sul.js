@@ -3,8 +3,9 @@
 // salas no fundo, várias com porta fora do centro (para caber leitos de refeição), soco de pedra e parede de adobe rebocado, e
 // o escritório dos metrônomos (fiscais de pesos e medidas). Adaptação ao lote da Planta C (37 × 8 u): 8 salas em vez de ~16.
 import { LOC, FP } from './planta.js';
-import { addOBB, addCirc, addPisoOBB, groundY } from './colisao.js';
+import { addOBB, addCirc, addPisoOBB, groundY, OCLUSORES } from './colisao.js';
 import { carregarGLBLocal } from '../motor/assets.js';
+import { paredesEstoaSul } from './estoa-paredes.js';
 import { COR, novaObra, telhas, cumeeira, colunaDorica, salao } from './agora-obra.js';
 
 const PISO = .45, VAO = 1.5, ADOBE = 0xe4c9a2;
@@ -90,6 +91,8 @@ export function montarEstoaSul(scene, AGORA) {
   const salasMalhas = [...OS.fechar(scene, 'estoa-sul-salas'), ...frenteSalas];
   for (const m of salasMalhas) m.userData.residencial = true;   // dentro, a câmera passa por cima delas em vez de subir
   const malhas = [...O.fechar(scene, 'estoa-sul'), ...salasMalhas];
+  const fundos = paredesEstoaSul(scene, malhas, { x0, x1, yp, zFr: zCol - .3, zf: zFundo, alto: yPar });   // pontas e fundo (D-167)
+  OCLUSORES.push(...fundos.faces); malhas.push(...fundos.pecas);
   const ax = x0 - .35, bx = x1 + .35;
   const cobertura = telhas(scene, 'estoa-sul', [
     [[ax, yCume, z], [bx, yCume, z], [ax, yBeiral, zBf], [bx, yBeiral, zBf]],

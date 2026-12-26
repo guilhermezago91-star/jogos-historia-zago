@@ -1,4 +1,5 @@
 import { carregarGLBLocal } from '../motor/assets.js';
+import { paredesEstoaPintada } from './estoa-paredes.js';
 
 const ARTE = 'pinturas-e-escudos-estoa-pintada';
 const PAREDE_ATUAL = -64.98;
@@ -42,6 +43,7 @@ export async function substituirEstoaPintada(scene, lote, conjunto) {
     const arte = arteEstoaPintada(scene);
     // O plano da pintura fica à frente da face interna para evitar z-fighting.
     arte.position.z = lote.z + FACE_NOVA_LOCAL + .049 - PAREDE_ATUAL;
+    paredesEstoaPintada(modelo, lote);   // fundo e laterais em cantaria (D-167)
     conjunto.ims.forEach(o => scene.remove(o));
     conjunto.ims = [modelo];
     scene.add(modelo);

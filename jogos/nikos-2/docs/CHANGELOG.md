@@ -493,3 +493,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 24/12/2026 (branch `nikos-2-vinhas-e-olival`): vinhas com lagar e casa do azeite ao lado do olival, com seis conversas curtas. Ver D-164.
 - 24/12/2026 (branch `nikos-2-muralhas-longas`): Muralhas Longas, saída para o Pireu aberta, estrada até a praia, mar e três conversas curtas. Ver D-165.
 - 25/12/2026 (branch `nikos-2-rio`): rios Erídano e Ilisso com água corrente, fundo de seixos, margens, plantas e pontes novas. Ver D-166.
+
+## Estoas: fundos e laterais (25/12/2026, D-167, não publicado)
+
+- As quatro estoas ganharam blocos de pedra e relevo por fora (a Sul, com reboco e pilares no fundo). Ver D-167.

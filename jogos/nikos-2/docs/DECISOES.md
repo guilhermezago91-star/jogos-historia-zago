@@ -1477,3 +1477,10 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Hipótese:** forma das pontes, plantas e largura da água são reconstrução interpretativa, como diz a prancha.
 - `?rio=nao` volta ao rio antigo.
 - **Medido** (Chrome, 1366 × 768, mesma sessão, duas voltas, antigo → novo): ponte 32,6/33,3 → 40,9/37,0; norte 47,1/39,2 → 45,4/37,9; margem 33,8/37,3 → 34,2/27,8; Ilisso 31,5/33,7 → 32,7/36,6 FPS. Diferença dentro da oscilação da medição.
+
+## D-167 — Fundos e laterais das quatro estoas (25/12/2026, ainda não publicado)
+
+- **Pedido:** as paredes de fora pareciam "um bloco modernista chapado"; arrumar todas as estoas, sem depender de prancha.
+- **Decisão:** cantaria (desenhada em canvas, uma imagem só) na Real, na Pintada, na Estoa de Zeus e nas pontas da Sul; soco, faixa e pilastras em relevo. A Sul mantém o reboco no fundo comprido (adobe sobre soco de pedra), com pilares, ponta do frechal e dos barrotes. Zeus: saiu também um disco solto atrás da parede.
+- **Hipótese:** juntas, relevos e os pilares da Sul são reconstrução visual, não documentada.
+- **Não muda:** planta, colisões, interiores e fachadas. Arquivo novo `js/mundo/estoa-paredes.js`. `?estoas=antes` mostra o visual anterior.

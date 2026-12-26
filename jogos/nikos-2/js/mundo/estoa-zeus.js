@@ -14,6 +14,7 @@ import { addOBB, addCirc, addPisoOBB, groundY, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { P } from '../estado.js';
 import { aviso } from '../ui/dialogo.js';
+import { paredesEstoaZeus } from './estoa-paredes.js';
 
 const COR = { calcario: 0xdcd2bc, socco: 0xbcae92, reboco: 0xf4ecd9, madeira: 0x8a6440, madeiraEsc: 0x6e4e31, tabua: 0xa07a52, banco: 0xd6ccb5, bancoPe: 0xc2b79e, vermelho: 0x9c3b2a };
 
@@ -54,6 +55,7 @@ export function cascaEstoaZeus(kit, M, scene) {
     const g = (p.geo.index ? p.geo.toNonIndexed() : p.geo.clone()); g.applyMatrix4(t);
     const keep = filtrar(g, (a, b, c) => {
       const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3;
+      if (cx < m.fundo && cx > m.fundo - .15 && cy > y0 + .75 && cy < y0 + 1.4 && Math.abs(cz - (m.L.z - .7)) < .55) return false;
       return !(cx > caixa.x0 && cx < caixa.x1 && cz > caixa.z0 && cz < caixa.z1 && cy > caixa.y0 && cy < caixa.y1);
     });
     const mesh = new THREE.Mesh(keep, p.mat); mesh.receiveShadow = true; scene.add(mesh); out.push(mesh);
@@ -148,6 +150,7 @@ export function interiorEstoaZeus(scene) {
   for (let i = 0; i < 3; i++) banco(xb, m.sul + .6 + trecho / 2 + i * (trecho + .6), trecho, true);
   for (const [z, s] of [[m.norte, -1], [m.sul, 1]]) banco((m.fundo + 1.3 + fx - .6) / 2, z + s * .37, fx - .6 - m.fundo - 1.3, false);
   const mw = W.mesh(), md = D.mesh(); scene.add(mw, md); OCLUSORES.push(mw);
+  OCLUSORES.push(...paredesEstoaZeus(scene, mw, y0));   // por fora, cantaria no lugar do reboco liso (D-167)
   // faixa de meandro (azul, vermelho e ocre, hipótese), pintada nas três paredes a ~3,6 u do piso
   scene.add(faixaMeandro(m, yp + 3.45, cx, lx, comp, zm));
   // colisões: paredes, colunata da frente (uma coluna a cada 2 u), e o lote fora do salão (antas, pontas)

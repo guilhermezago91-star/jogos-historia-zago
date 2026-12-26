@@ -1084,3 +1084,9 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 - `testarRio()` em `tests/fumaca.js`: peças carregadas, quatro pontes atravessadas nos dois sentidos em cinco faixas, Erídano barrado fora delas, Ilisso atravessável e plantas de longe sem desenho. **6 de 6**. `testarCurtume()` repetido, 6 de 6 (o aguadeiro continua chegando à água). `?rio=nao` conferido, sem erros.
 - O teste completo do jogo fica para antes de publicar. Faltam celular e computador da escola.
+
+## D-167 — Estoas (25/12/2026)
+
+- Fotos antes e depois das quatro estoas, por fora e por dentro (Chromium sem placa de vídeo). `?estoas=antes` conferido: nenhuma peça nova, sem erro.
+- `tests/fumaca.js`: **349 de 349**, com o desenho na tela desligado e **sem** `testarQuarteirao022` (abre outras cópias do jogo em iframes e estourava a memória do ambiente). Falta rodar o teste completo num computador.
+- Não medido: FPS, celular e computador da escola.
