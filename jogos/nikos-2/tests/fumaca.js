@@ -306,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio)\.glb$/, // D-161 a D-168
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio|calirroe\/calirroe)\.glb$/, // D-161 a D-169
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
