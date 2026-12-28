@@ -501,3 +501,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 25/12/2026 (branch `nikos-2-cachorro`): os cachorros andam com as pernas. Ver D-168.
 - 25/12/2026 (branch `nikos-2-cachorro`): os cachorros andam com as pernas. Ver D-167.
 - 26/12/2026 (branch `nikos-2-calirroe`): fonte Calírroe refeita pela prancha C08. Ver D-169.
+- 27/12/2026 (branch `nikos-2-rochedo`): rochedo da Acrópole em calcário bege; muralha continua clara. Ver D-170.

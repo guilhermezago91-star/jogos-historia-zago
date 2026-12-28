@@ -83,8 +83,9 @@ function comGrao(mat) {   // projeta o grão pelos três lados (a malha não tem
 export function trocarMontanha(scene) {
   return Promise.all([fetch('modelos/acropole/chao-oeste.json').then(r => r.json()), ...LADOS.map(f => carregarGLBLocal('modelos/acropole/montanha-' + f + '.glb'))]).then(([oeste, ...glbs]) => {
     const piso = new THREE.MeshLambertMaterial({ vertexColors: true, color: new THREE.Color(1.1, 1.1, 1.1) }), mat = comGrao(piso.clone());   // cor e sombra das fendas já vêm pintadas nos vértices
+    const rocha = mat.clone(); rocha.onBeforeCompile = mat.onBeforeCompile; rocha.color.setRGB(.86, .80, .70);   // D-170: calcário bege só na rocha; a muralha continua clara
     const grupo = new THREE.Group(); grupo.name = 'Montanha da Acrópole';
-    glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = /^Piso/.test(m.name) ? piso : mat; }); grupo.add(o); });
+    glbs.forEach(g => { const o = g.scene.clone(true); o.traverse(m => { if (m.isMesh) m.material = /^Piso/.test(m.name) ? piso : /^Rocha/.test(m.name) ? rocha : mat; }); grupo.add(o); });
     scene.add(grupo); abaixarTerreno(scene, oeste); plantarMato(scene);
     trocada = true; antigas.forEach(esconder);
   }).catch(erro => console.warn('Montanha da Acrópole: relevo antigo em uso.', erro && erro.message));

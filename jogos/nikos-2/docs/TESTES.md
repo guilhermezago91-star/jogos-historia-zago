@@ -1100,3 +1100,7 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 ## D-169 — Fonte Calírroe (26/12/2026)
 
 - `tests/santuarios.js`: 15 de 15. Tanque, parede e rocha barram Nikos; calçada, canaleta e cartão ficam livres. Sem erros na página. Teste completo em 26/12/2026: **361 de 361**.
+
+## D-170 — Cor do rochedo (27/12/2026)
+
+- Fotos de três vistas, hoje × A × B. `tests/fumaca.js` completo (Chrome com placa de vídeo, 1366 × 768, a partir do menu): **361 de 361**, sem erros de página. Não visto no celular nem no computador da escola.

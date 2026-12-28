@@ -1501,3 +1501,7 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 - **Diferenças da prancha:** a moça não se curva sobre a borda; as árvores têm copa mais aberta; não há o homem de manto azul.
 - **Hipótese:** a forma da fonte é reconstrução; as cabeças de leão seguem o uso comum em fontes gregas.
 - **Medido** (Chrome, mesma sessão, sem → com o modelo e as plantas, duas voltas): 45,7/40,3 → 40,0/43,3 FPS, dentro da oscilação.
+
+## D-170 — Cor do rochedo da Acrópole (27/12/2026, branch `nikos-2-rochedo`)
+
+A rocha estourava no sol, quase branca. O professor viu hoje × opção A × opção B e escolheu a **A** (calcário bege suave: cor .86, .80, .70 sobre a pintura dos vértices; antes 1.1). Só as malhas `Rocha_*`; muralha, piso, formato, colisão e caminhos não mudam. Publicado com o “pode subir” do professor.
