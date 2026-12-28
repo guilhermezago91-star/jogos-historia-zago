@@ -3,6 +3,8 @@ import { D, Hg } from './planta.js';
 import { STYLE } from './cidade.js';
 import { BRIDGES } from './colisao.js';
 import { SEMNAI } from './areopago-tribunal.js';
+import { nomePorto } from '../ui/pireu-mapa.js';
+import { P } from '../estado.js';
 
 // lugares em destaque: rótulo dourado, visível de longe
 const DESTAQUES = new Set(['house', 'agora', 'propylaea', 'erechtheion', 'pnyx', 'theatre', 'academy', 'lyceum', 'olives']);
@@ -45,6 +47,7 @@ export function alternarRotulos() { visiveis = !visiveis; return visiveis; }
 // dentro: nomes escondidos (ex.: Nikos dentro do Partenon, onde os nomes de fora atravessariam as paredes)
 export function atualizarRotulos(camera, dentro) {
   const H = window.innerHeight, W = window.innerWidth, k = 2 * Math.tan(camera.fov * Math.PI / 360) / H * 0.55, cp = camera.position;
+  if (nomePorto(P.x, P.z)) dentro = true;   // no porto, os nomes da cidade ficam longe e atravessam os abrigos
   if (!ORDEM) ORDEM = LABELS.slice().sort((a, b) => b.prio - a.prio);
   camera.updateMatrixWorld();
   const acc = [];

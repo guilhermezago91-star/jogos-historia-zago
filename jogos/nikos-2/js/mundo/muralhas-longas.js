@@ -1,6 +1,9 @@
+import { vida, povoar, animarPorto } from './pireu-vida.js';
+import { FALAS_PORTO } from '../missao/pireu-textos.js';
+import { porto, montarPireu, lotePorto, ondasPireu } from './pireu.js';
 // Muralhas Longas, estrada do Pireu e mar (prancha D01; D-165). Muro, torre, portão e obra modelados no Blender (modelos/muralhas-longas/).
 // O traçado, a estrada e a costa vêm da Planta C v1.9 (campo long_walls). Aqui só há o encaixe, as barreiras, a água, a rotina das
-// pessoas e três conversas curtas (sem missão). O porto ainda não existe: a estrada termina na praia. ?longas=nao desliga tudo.
+// pessoas e três conversas curtas (sem missão). A prévia do porto é opcional. ?longas=nao desliga tudo.
 import { LONGAS_NOVAS } from '../config.js';
 import { P } from '../estado.js';
 import { smooth, segNearest } from '../util.js';
@@ -23,7 +26,7 @@ const B = criarOficina('longas-obra', 0, 0, 0, 5, 4);
 export const INICIO_LONGAS = [...O.mundo(0, 9), FORA];
 export const LONGAS = { ativo: LONGAS_NOVAS, pronto: false, falhou: false, grupo: null, O, B: null, fase: null, gente: {}, conversas: [], partes: {}, torres: [], trechos: [], volta: null, burro: null };
 const muroDist = (x, z) => { let m = 1e9; for (const l of D.long_walls.lados) for (let i = 0; i < l.length - 1; i++) m = Math.min(m, segNearest(x, z, ...l[i], ...l[i + 1]).d); return m; };
-export const naLonga = (x, z) => !!D.long_walls && x < -160 && z > 60 && (muroDist(x, z) < 2.6 || marDist(x, z) > -7 || Math.hypot(x - B.cx, z - B.cz) < 5);   // sem tufo de capim
+export const naLonga = (x, z) => !!D.long_walls && x < -160 && z > 60 && (lotePorto(x,z) || muroDist(x, z) < 2.6 || marDist(x, z) > -7 || Math.hypot(x - B.cx, z - B.cz) < 5);   // sem tufo de capim
 
 const MODULO = 6, MEIO = 1.6, ALTO = 5, TORRE = { passo: 26, meio: 2.4, alto: 6.4, fora: .5 };
 const LONGE_GENTE = 60, LONGE_MIUDEZA = 70, VEL = 1.05, GUIA = 1.75;
@@ -45,13 +48,14 @@ export function construirLongas(scene) {
   servente.rota = [[1.15, -1.04], [-.85, -1.04]]; servente.vel = .9; servente.espera = 4;
   O.medirChao(); B.medirChao();
   const G = LONGAS.grupo = new THREE.Group(); G.name = 'Muralhas Longas e gente'; scene.add(G);
-  G.add(mar()); barrarMar();
+  G.add(mar()); barrarMar(); if (porto) montarPireu(G);
   // volta do condutor: vai por um lado da estrada e volta pelo outro
   const ida = D.roads.find(r => r.id === 'pireu').points, faixa = (k, l) => { const p = ida[k], q = ida[Math.min(k + 1, ida.length - 1)], o = ida[Math.max(k - 1, 0)], dx = q[0] - o[0], dz = q[1] - o[1], n = Math.hypot(dx, dz); return new THREE.Vector3(p[0] - dz / n * l, 0, p[1] + dx / n * l); };
   const m = (x, y) => { const [X, Z] = O.mundo(x, y); return new THREE.Vector3(X, 0, Z); };
   LONGAS.volta = new THREE.CatmullRomCurve3([m(1.4, -8), m(1.5, -14), m(1.5, -30), faixa(1, 1.4), faixa(2, 1.4), new THREE.Vector3(-251.5, 0, 172), new THREE.Vector3(-252.5, 0, 181), new THREE.Vector3(-249.6, 0, 184.5), new THREE.Vector3(-246.8, 0, 181), new THREE.Vector3(-247.4, 0, 172), faixa(2, -1.4), faixa(1, -1.4), m(-1.5, -30), m(-1.5, -14), m(-1.6, -8.5), m(0, -5.6)], true, 'centripetal');
   LONGAS.volta.arcLengthDivisions = 600; V.L = LONGAS.volta.getLength(); V.s = GUIA + 1;
   let perto = 1e9; for (let i = 0; i < 300; i++) { const p = LONGAS.volta.getPointAt(i / 300), d = Math.hypot(p.x + 249.6, p.z - 184.5); if (d < perto) { perto = d; V.paradas[1] = i / 300 * V.L; } } V.paradas[0] = 0;
+  if (vida) povoar(G,g);
   G.add(...Object.values(g).map(f => f.g), burro);
   verde(G);
   for (const [x, z, r] of [[-276, 192, 2.6], [-248, 220, -.7]]) { colocarPeca('0ad/barcos.glb', 'fishing', G, { x, y: -.5, z, s: 1, rot: r }).then(o => { if (o) ajustarBarco(o, x, z, r); }); }
@@ -134,7 +138,16 @@ function barrarMar() {
   const C = D.long_walls.costa;
   for (let i = 0; i < C.length - 1; i++) {
     const a = C[i], b = C[i + 1]; if (Math.max(a[0], b[0]) < -330 || Math.min(a[1], b[1]) > 260) continue;
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L; addOBB((a[0] + b[0]) / 2 - uz * 2.1, (a[1] + b[1]) / 2 + ux * 2.1, L / 2 + .8, 1.2, Math.atan2(uz, ux), 'mar');
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
+    if (porto && a[0] === -266 && b[0] === -252) {
+      // Intervalo do cais medido desde a ponta sudeste do segmento.
+      for (const [ini,fim] of [[-.8,7.5],[12.5,L+.8]]) {
+        const t = (ini+fim)/2;
+        addOBB(b[0]-ux*t-uz*2.1,b[1]-uz*t+ux*2.1,(fim-ini)/2,1.2,Math.atan2(uz,ux),'mar');
+      }
+      continue;
+    }
+    addOBB((a[0] + b[0]) / 2 - uz * 2.1, (a[1] + b[1]) / 2 + ux * 2.1, L / 2 + .8, 1.2, Math.atan2(uz, ux), 'mar');
   }
 }
 function ajustarBarco(o, x, z, r) {
@@ -146,7 +159,7 @@ function verde(G) {
   const oliva = [], cipreste = [], mato = []; let s = 77; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
   const estrada = D.roads.find(r => r.id === 'pireu').points, via = (x, z) => Math.min(...estrada.slice(1).map((b, i) => segNearest(x, z, ...estrada[i], ...b).d));
   const livre = (x, z, f) => muroDist(x, z) > f && via(x, z) > f + 2.2 && marDist(x, z) < -9 && Math.hypot(x - B.cx, z - B.cz) > 7 && Math.hypot(x - O.cx, z - O.cz) > 13 && x > -292 && z < 242;
-  const por = (L, x, z, f, tronco) => { if (!livre(x, z, f) || L.some(p => Math.hypot(p[0] - x, p[1] - z) < 5)) return; L.push([x, z, .8 + R() * .45, R() * 6.28]); if (tronco) addCirc(x, z, .35, 'longas'); };
+  const por = (L, x, z, f, tronco) => { if (!livre(x, z, f) || L.some(p => Math.hypot(p[0] - x, p[1] - z) < 5)) return; L.push([x, z, .8 + R() * .45, R() * 6.28]); if (tronco && !lotePorto(x,z)) addCirc(x, z, .35, 'longas'); };
   for (const l of D.long_walls.lados) for (let i = 0; i < l.length - 1; i++) {
     const a = l[i], b = l[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L;
     for (let t = 6; t < L - 4; t += 7) for (const lado of [-1, 1]) {
@@ -155,6 +168,7 @@ function verde(G) {
       if (R() < .8) por(mato, ...em(3 + R() * 1.6), 2.5); if (R() < .35) por(mato, ...em(5 + R() * 6), 2.5);
     }
   }
+  if (porto) for (const lista of [oliva, cipreste, mato]) for (let i = lista.length - 1; i >= 0; i--) if (lotePorto(...lista[i])) lista.splice(i, 1);
   LONGAS.verde = { oliva, cipreste, mato };
   for (const [arq, pts, alt, claro] of [['trees-olive', oliva, 4.4, 0x3c4a2a], ['trees-mediterranean-cypress', cipreste, 6.2, 0x36492a], ['bushes-medit-scrub-01', mato, 1.05, 0x5f7a3f]])
     if (pts.length) carregarGLBLocal('modelos/0ad/flora-' + arq + '.glb').then(gl => { const g = new THREE.Group(); g.name = 'plantas das Muralhas Longas'; plantar(g, gl, pts, alt, claro); esfera(g.children, -232, 150, 110, 'planta'); if (arq.startsWith('bushes')) cresce = g; G.add(g); }).catch(e => console.warn('Planta indisponível:', arq, e && e.message));
@@ -162,8 +176,9 @@ function verde(G) {
 
 /* ---------- conversas ---------- */
 function ligarConversas(scene) {
-  for (const id in LONGAS_TXT) {
-    const f = LONGAS.gente[id], c = { id: 'l_' + id, tipo: 'conversa', dados: LONGAS_TXT[id], f, x: 0, z: 0, ponto: [0, 0] }; f.gesture = 2; LONGAS.conversas.push(c);
+  const textos = vida ? {...LONGAS_TXT,...FALAS_PORTO} : LONGAS_TXT;
+  for (const id in textos) {
+    const f = LONGAS.gente[id], c = { id: 'l_' + id, tipo: 'conversa', dados: textos[id], f, x: 0, z: 0, ponto: [0, 0] }; f.gesture = 2; LONGAS.conversas.push(c);
     const s = criarSelo(scene, 0, 0, 2.3, 'conversa', () => ouvida(c.id)); c.selo = TODOS.find(e => e.s === s);
   }
 }
@@ -208,6 +223,8 @@ export function atualizarLongas(dt, t = performance.now() / 1000) {
   if (falando && !P.locked) { falando.g.rotation.y = falando.antes; falando = null; }
   const fase = faseDoDia(); if (fase !== LONGAS.fase) mudarFase(fase);
   const dv = Math.hypot(P.x - O.cx, P.z - O.cz), dob = Math.hypot(P.x - B.cx, P.z - B.cz);
+  if (porto) ondasPireu(t);
+  if (vida) animarPorto(dt,fase,falando);
   barcos.forEach((b, i) => { b.visible = LONGAS.fase !== 'noite'; b.position.y = -.5 + Math.sin(t * .9 + i * 2) * .06; b.rotation.z = Math.sin(t * .7 + i) * .035; });
   if (cresce) cresce.visible = P.x < -120 && P.z > 20; obra.visible = dob < LONGE_MIUDEZA;
   vigia.g.visible = dv < LONGE_GENTE;

@@ -490,6 +490,7 @@ async function entradaDireta(visita, atalho056, G) {
   if (edificio && colisao.canStand(edificio[0], edificio[1])) lugar = edificio;
   else if (pronto056 && colisao.canStand(INICIO_056[0], INICIO_056[1])) lugar = INICIO_056;
   else if (INICIO_PROMACHOS) lugar = [LOC.promachos.x - 6.5, LOC.promachos.z + 4, Math.atan2(6.5, -4)];
+  if (prontasLongas && ['blocos','amostra','completo'].includes(new URLSearchParams(location.search).get('pireu')) && !location.search.includes('portao=1')) lugar = [-248,170,-.5];
   if (!lugar) return;
   fecharMenu();
   [P.x, P.z, P.face] = lugar;

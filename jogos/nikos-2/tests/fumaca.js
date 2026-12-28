@@ -307,6 +307,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
     /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio|calirroe\/calirroe)\.glb$/, // D-161 a D-169
+    /\/jogos\/nikos-2\/modelos\/pireu\/(zea-cais|bairro-pireu)\.glb$/, // Pireu
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -1040,7 +1041,7 @@ async function rodarTudo() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 3 das Muralhas Longas, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 3 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 10 das Muralhas Longas e do Pireu, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 10 : 0) && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
@@ -1499,7 +1500,7 @@ export async function testarLongas() {
   ok('Muralhas Longas: Nikos sai pelo portão, chega à praia e volta', !preso.length, preso);
   const furos = []; for (const { a, b, L, nx, nz } of K.trechos) for (let t = 2; t < L; t += 1.5) { const x = a[0] + (b[0] - a[0]) * t / L, z = a[1] + (b[1] - a[1]) * t / L; if (!C.solidHit(x, z, .3)) furos.push([x | 0, z | 0]); }
   ok('Muralhas Longas: muros inteiros, sem furo', !furos.length, furos);
-  const agua = []; for (let x = -293; x < -215; x += 1) for (let z = 145; z < 244; z += 1) { const d = marDist(x, z); if (d > 1.3 && d < 2.8 && C.canStand(x, z)) agua.push([x, z]); } ok('Mar: ninguém entra na água', !agua.length, agua.slice(0, 8));
+  const agua = []; for (let x = -293; x < -215; x += 1) for (let z = 145; z < 244; z += 1) { const d = marDist(x, z), u = (x + z + 48) * Math.SQRT1_2, v = (x - z + 456) * Math.SQRT1_2, noCais = Math.abs(u + 10) < 2.6 && v > -20.2 && v < 3; if (d > 1.3 && d < 2.8 && !noCais && C.canStand(x, z)) agua.push([x, z]); } ok('Mar: ninguém entra na água', !agua.length, agua.slice(0, 8));
   const L = K.volta.getLength(), pr = []; for (let s = 0; s < L; s += .4) { const p = K.volta.getPointAt(s / L), h = C.solidHit(p.x, p.z, .5); if (h && h.tag !== 'longas:gente') pr.push([p.x | 0, p.z | 0, h.tag]); } ok('Muralhas Longas: o caminho do burro está livre', !pr.length, pr.slice(0, 8));
   const serv = presosNaRota(K.B, K.gente.servente, 'longas:gente'); ok('Muralhas Longas: o caminho do ajudante da obra está livre', !serv.length, serv);
   const falas = [], vistas = [], cam = [];

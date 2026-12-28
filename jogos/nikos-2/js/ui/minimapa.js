@@ -1,3 +1,4 @@
+import { mostrarPorto, marcarPorto } from './pireu-mapa.js';
 // Minimapa (norte no topo), desenhado a partir do mesmo JSON da Planta C. M ou clique amplia.
 import { D, LOC, RIVER } from '../mundo/planta.js';
 import { RURAL_COLORS } from '../mundo/cidade.js';
@@ -22,6 +23,7 @@ export function desenharBase(ctx, W, H, norte = true) {
   const rc = { main: '#f2e8cf', secondary: '#e1d2ad', pedestrian: '#cbbd98' };
   D.roads.forEach(r => { linha(r.points); ctx.strokeStyle = rc[r.type]; ctx.lineWidth = Math.max(1, r.width * sx * 0.7); ctx.stroke(); });
   if (D.long_walls) { linha(D.long_walls.costa); ctx.lineTo(-W, 3 * H); ctx.lineTo(-W, 0); ctx.fillStyle = '#3f86b8'; ctx.fill(); ctx.strokeStyle = '#5b4a30'; ctx.lineWidth = Math.max(1.5, 1.6 * sx); for (const l of D.long_walls.lados) { linha(l); ctx.stroke(); } }
+  if (D.long_walls && mostrarPorto) marcarPorto(ctx,linha);
   linha(D.wall); ctx.strokeStyle = '#5b4a30'; ctx.lineWidth = Math.max(2, 2.4 * sx); ctx.stroke();
   D.footprints.forEach(f => { const l = LOC[f.id]; if (!l) return; ctx.fillStyle = '#f7f2e4'; ctx.fillRect(X(l.x - f.width / 2), Z(l.z + (f.dz || 0) - f.depth / 2), Math.max(2, f.width * sx), Math.max(2, f.depth * sz)); });
   D.gates.forEach(g => { ctx.beginPath(); ctx.arc(X(g.x), Z(g.z), Math.max(3, 4 * sx), 0, 7); ctx.fillStyle = g.id === 'long_walls' && !D.long_walls ? '#c0392b' : '#ff9d4d'; ctx.fill(); });

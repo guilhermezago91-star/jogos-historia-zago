@@ -502,3 +502,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 25/12/2026 (branch `nikos-2-cachorro`): os cachorros andam com as pernas. Ver D-167.
 - 26/12/2026 (branch `nikos-2-calirroe`): fonte Calírroe refeita pela prancha C08. Ver D-169.
 - 27/12/2026 (branch `nikos-2-rochedo`): rochedo da Acrópole em calcário bege; muralha continua clara. Ver D-170.
+- 26/12/2026 (estudo/pireu-blocos) — Planta do Pireu aprovada. Prévia opcional em jogo.html?inicio=longas&pireu=blocos, com portao=1 para sair do portão. Volumes de escala, sem novos GLBs. Rampas 1:14 reservadas, cais caminhável. Sem acabamento.
+- 26/12/2026 — Pireu, amostra opcional de um abrigo e 12 unidades do cais. Prévia local em avaliação.
+- 26/12/2026 — Estudo local do Pireu, etapa 4. Acabamento externo, navios, bancas, mapa e localização opcionais com pireu=completo.
+- 26/12/2026 — Pireu etapa 5, prévia com trabalhadores, soldados, altares, mercadorias, sete novas conversas e som ambiente opcional.

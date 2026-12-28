@@ -1104,3 +1104,6 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 ## D-170 — Cor do rochedo (27/12/2026)
 
 - Fotos de três vistas, hoje × A × B. `tests/fumaca.js` completo (Chrome com placa de vídeo, 1366 × 768, a partir do menu): **361 de 361**, sem erros de página. Não visto no celular nem no computador da escola.
+
+## Pireu no jogo normal (27/12/2026, branch `nikos-2-pireu`, ainda não publicado)
+- `config.js` PIREU: o porto aparece sem parâmetro; `?pireu=nao` volta à praia vazia. `tests/fumaca.js` atualizado (arquivos do Pireu, cais sobre a água, dez conversas na estrada e no porto): **361 de 361**, sem erros. As dez conversas abrem e terminam; com `?pireu=nao`, as três antigas também. Falta celular e computador da escola.

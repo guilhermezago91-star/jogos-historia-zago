@@ -1505,3 +1505,36 @@ Pedido do professor: menu em até 2 s, controle em até 5 s, passeio sem travada
 ## D-170 — Cor do rochedo da Acrópole (27/12/2026, branch `nikos-2-rochedo`)
 
 A rocha estourava no sol, quase branca. O professor viu hoje × opção A × opção B e escolheu a **A** (calcário bege suave: cor .86, .80, .70 sobre a pintura dos vértices; antes 1.1). Só as malhas `Rocha_*`; muralha, piso, formato, colisão e caminhos não mudam. Publicado com o “pode subir” do professor.
+### Estudo local sem numeração — Pireu, amostra de acabamento • 26/12/2026
+- Aprovação para avançar dos blocos para uma amostra. Em avaliação, sem publicação. Ativar com jogo.html?inicio=longas&pireu=amostra. Alternativas pireu=blocos e parâmetro ausente (praia original).
+- modelos/pireu/zea-cais.glb. Criação original no Blender 4.5 para este projeto, sem material externo. Uso interno do projeto, sem licença pública adicional atribuída. Três malhas, uma paleta, 11.408 triângulos. A reserva em blocos permanece se a carga falhar.
+- Referencial local (u, v) da planta aceita. X do Blender acompanha u, Y acompanha v, Z para cima. Centro do abrigo (-53, 23), corpo e cobertura separada, 7,962 × 42, cumeeira a 8,81. Vão entre postes de aproximadamente 6,69. Rampa 1:14 com acesso reservado. Cais (-10, -6) com base a -1,4 e piso a 0,12. Os 8 finais continuam em blocos.
+- Evidência de abrigos e rampas em https://diathens.gr/en/projects/piraeus e cronologia discutida em https://tidsskrift.dk/pdia/article/download/19725/17344 . Hipóteses para 415 a.C. incluem materiais, travessas, estrutura do telhado, muro de contenção e passarela do comércio. Sem simulação de lançamento.
+- Blender e Three r128 confirmaram leitura. Inspeção do GLB reimportado passou com 9 avisos de partes separadas, arestas abertas e sombreamento. Chrome confirmou ida e volta com tryMove, barreiras e três conversas carregadas. Antes de replicar, avaliar câmera, desempenho escolar e aprovação visual.
+
+### Estudo local sem numeração — Pireu, etapa 4 • 26/12/2026
+- Amostra autorizada para extensão. Acesso por jogo.html?inicio=longas&pireu=completo e opção portao=1. Versões amostra, blocos e praia original mantidas. Sem publicação.
+- Reutilização de zea-cais.glb nos dois abrigos e no cais (12 + 8). Novo modelos/pireu/bairro-pireu.glb criado no Blender para o projeto, sem material externo nem nova licença pública. O mercante do acervo excederia a largura do lote em escala uniforme, e a trirreme disponível em 0ad/trireme.glb tem 114 malhas.
+- Unidades de jogo. Centros locais (u,v) da planta. Casas em u=-18,-7,4 e v=38,49, três variações dentro de 8 × 7. Armazém (13,12) em 16 × 10. Praça (10,25) em 16 × 12. Mercante (-4,-13) de 21,98 × 5,92 e trirreme (-12,-31) de 36,99 × 5,93. Cabos, mastros, cascos, produtos, fachadas e bancas são interpretações para a prévia. Distâncias reduzidas. Sem interiores jogáveis.
+- Modelo de bairro com 23.182 triângulos e 8 malhas. Inspeção GLB passou com 23 avisos. Chrome r128, mesmo ponto de chegada, 173 chamadas com porto e 167 ocultando o grupo. Não equivale a medição na escola. Testes de deslocamento com tryMove e com teclas simuladas a 30 passos por segundo, ida e volta completas, posições de pesca preservadas, três conversas carregadas. Conferidos minimapa e mapa ampliado. Não foram feitos o teste geral de missões, a varredura de câmera, teste móvel ou no computador da escola. Aguardar professor antes da etapa 5.
+
+### Estudo local sem numeração — Pireu, etapa 5 • 26/12/2026
+- Professor pediu movimento, comércio, soldados, vasos, altares e som. Em pireu=completo, vida=nao recupera a etapa 4. Cena diurna com 19 figuras da oficina, quatro hoplitas animados do acervo (um em patrulha), sete falas novas de três telas e três antigas. Sem novas missões. As rotas são representações e não simulam estoques.
+- Reuso de modelos/jogo (D-085), altar, braseiro, cratera, suporte de ânforas e jarros. À distância, vasos e suportes simplificados em duas malhas instanciadas. Som ambiente original criado com Sound para este projeto em modelos/pireu/porto.mp3 (29 s em laço, sem música). Volume por proximidade e fala, controle na tela.
+- Personagens e posição dos dois altares inventados. O santuário de Ártemis ficava em Muníquia, https://www.archaiologia.gr/blog/issue/the-sanctuary-of-artemis-mounichia/ . Preces e libações na partida para a Sicília em Tucídides VI.30–32 https://en.mouseia.org/texts/thucydides/book-6 . Para as rampas, https://diathens.gr/en/projects/piraeus . Para cereais, distinguir a documentação mais tardia, https://archaeologia.eie.gr/archaeologia/en/chapter_more_7.html .
+- Teste Chrome, 1000 × 600. Sete conversas abertas via interação com Nikos posicionado próximo, 21 telas e retorno ao movimento. Sete rotas civis e uma patrulha observadas. Volume, silêncio e retomada, caminho completo com teclas simuladas (ida e volta). Na chegada, etapa 4 com 173 chamadas, etapa 5 com 291 antes de simplificar os vasos e 271 depois. Não equivale a teste no computador da escola. Faltam celular, desempenho escolar e regressão geral. Sem publicação.
+
+### Pireu, trirreme com remos e olho pintado (27/12/2026, branch `nikos-2-pireu`, ainda não publicado)
+- Pedido do professor após a vistoria. `modelos/pireu/fonte/remos_e_olho.py` (Blender 4.5) altera só a malha Trirreme de `bairro-pireu.glb`: três fileiras de 30 remos por lado e olho pintado no lugar dos cilindros. 4.998 → 9.286 triângulos, mesmo material e mesmas chamadas de desenho. Fotos antes e depois no jogo, sem erros. Remos parados. Falta celular e computador da escola.
+
+### Pireu, ânforas do mercante e trirreme no abrigo (27/12/2026)
+- `modelos/pireu/fonte/navios.py` (substitui `remos_e_olho.py`): os 14 vasos do mercante viraram 40 ânforas com a forma da ânfora do `amphorae-rack` (D-085), em fileiras com travessas; malha nova `Trirreme_Guardada` (sem remos, mastro e cabos), colocada em `js/mundo/pireu.js` na rampa do primeiro abrigo, proa para o mar. Fotos antes e depois sem erros; quadros por segundo iguais (cais 52, abrigos 28). Vasos do armazém e das bancas não mudaram.
+
+### Pireu, praça em terra batida (27/12/2026)
+- `modelos/pireu/fonte/praca.py` (roda depois de `navios.py`): a malha `Largo` em xadrez virou um plano com textura de terra batida 512 x 384, bordas irregulares, cascalho e duas trilhas. Piso caminhável inalterado. Medido com e sem o chão novo, alternando cinco vezes em duas vistas: sem diferença fora da oscilação (22 a 49 ms nos dois casos).
+
+### Pireu, nomes no porto (27/12/2026)
+- Dentro do porto os rótulos de lugares ficam escondidos (`mundo/rotulos.js`); a área de “Abrigos de Zea” passou a ir até a beira da água (`ui/pireu-mapa.js`), onde antes aparecia “Arredores de Atenas”. Fora do porto nada mudou (fotos antes e depois).
+
+### Pireu, ruas e quintais (27/12/2026)
+- `modelos/pireu/fonte/quintais.py` (roda depois de `praca.py`): malhas `Ruas` (terra batida, duas ruas retas, uma travessa) e `Quintais` (muros, portões entreabertos, poços, fornos, árvores, varais, telheiros, ânforas). Casas no mesmo lugar. Muros, poços, fornos e troncos barram (`MUROS`/`VOLUMES` em `js/mundo/pireu.js`); ânforas, bancos e varais não. Testado por grade: os oito quintais são alcançáveis, muros barram, caminho da vizinha livre. Ruas retas lembram o traçado de Hipódamo atribuído ao Pireu; a disposição dos quintais é hipótese do jogo.

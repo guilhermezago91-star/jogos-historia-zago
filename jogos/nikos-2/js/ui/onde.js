@@ -1,3 +1,4 @@
+import { nomePorto } from './pireu-mapa.js';
 // "Onde estou": nome do lugar no alto da tela, sempre (pedido do professor, 13/12/2026, D-097).
 // Ordem: prédio ou monumento em que Nikos está → via histórica em que pisa → região (Ágora, Cerâmico, Acrópole...).
 import { $, pointInPoly, segNearest } from '../util.js';
@@ -51,6 +52,8 @@ function regiao(x, z) {
 }
 
 export function lugarEm(x, z) {
+  const porto = D.long_walls && nomePorto(x,z);
+  if (porto) return { nome: porto, area: porto === 'Pireu' ? '' : 'Pireu' };
   const nome0 = predio(x, z), area = nome0 === 'Hefesteion' ? 'Ágora' : regiao(x, z), nome = nome0 || via(x, z) || area;   // o templo fica na borda da Ágora
   return { nome, area: area === nome ? '' : area };
 }

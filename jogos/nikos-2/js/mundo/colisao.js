@@ -1,9 +1,10 @@
 // Colisões (grade espacial), caminhabilidade, pisos elevados e obstáculos da câmera.
 // Lógica de tryMove/canStand idêntica ao map-lab.html (D-017, D-018).
 import { clamp, pointInPoly, polyDist } from '../util.js';
-import { MOV } from '../config.js';
-import { Hg, slopeAt, riverDist, emFosso, LIC } from './planta.js';
+import { MOV, PIREU } from '../config.js';
+import { marDist, Hg, slopeAt, riverDist, emFosso, LIC } from './planta.js';
 
+const portoAtivo = PIREU === 'completo';
 const WALK_LIM = { x0: -294, x1: 294, z0: -244, z1: 244 }; // limite caminhável
 export const RIVER_BLOCK = 1.5;                           // distância ao eixo do rio que bloqueia fora de ponte
 
@@ -65,7 +66,15 @@ function hitCollider(c, x, z, r) {
   if (pointInPoly(x, z, c.poly)) return true;
   return polyDist(x, z, c.poly) < r;
 }
-export function solidHit(x, z, r) {
+// Pessoas em movimento não podem deixar uma barreira para trás na grade.
+const moveis = [];
+export function registrarCorpoMovel(f,R) {
+  moveis.push({f,t:'c',R,get cx(){return f.x;},get cz(){return f.z;}});
+}
+export function solidHit(x, z, r, ignorar = null) {
+  if(x < -190 && z > 100) for(const c of moveis) {
+    if (c.f !== ignorar && c.f.g.visible && (x-c.cx)**2+(z-c.cz)**2 < (r+c.R)**2) return c;
+  }
   const i0 = Math.floor((x - r) / CELL), i1 = Math.floor((x + r) / CELL), j0 = Math.floor((z - r) / CELL), j1 = Math.floor((z + r) / CELL);
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
     const L = GRID[gkey(i, j)]; if (!L) continue;
@@ -108,13 +117,15 @@ function piso(x, z) {
   }
   return alto && (!leg || alto.y > leg.y) ? alto : leg;
 }
-export function canStand(x, z) {
+export function canStand(x, z, ignorar = null) {
   if (x < WALK_LIM.x0 || x > WALK_LIM.x1 || z < WALK_LIM.z0 || z > WALK_LIM.z1) return false;
+  // Impede também um destino direto no mar, para além da barreira da costa.
+  if (portoAtivo && x < -205 && z > 135 && marDist(x,z)>.8 && !piso(x,z)) return false;
   if (LIC) { const a = (x - LIC.x) / LIC.rx, b = (z - LIC.z) / LIC.rz; if (a * a + b * b < 1.0) return false; }
   if (!piso(x, z) && slopeAt(x, z) > MOV.INCLINACAO_MAX) return false;
   if (riverDist(x, z) < RIVER_BLOCK && !inBridge(x, z)) return false;
   if (emFosso(x, z)) return false;                  // fosso seco do Dípilo (D-050); só se cruza pelas passagens de terra
-  if (solidHit(x, z, MOV.RAIO)) return false;
+  if (solidHit(x, z, MOV.RAIO, ignorar)) return false;
   return true;
 }
 // canStand para quem está com os pés na altura y (teste de exploração das casas de dois andares)

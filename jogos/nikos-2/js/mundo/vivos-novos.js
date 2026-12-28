@@ -31,7 +31,7 @@ function girar(v, tx, tz, dt, k = 5) {
 function andar(v, tx, tz, dt, anim) {
   const d = Math.hypot(tx - v.x, tz - v.z); if (d < .15) return true;
   const passo = Math.min(d, v.vel * dt), nx = v.x + (tx - v.x) / d * passo, nz = v.z + (tz - v.z) / d * passo;
-  if (!canStand(nx, nz)) return null;      // bateu em algo: desiste deste destino
+  if (!canStand(nx, nz, v)) return null;      // bateu em algo: desiste deste destino
   v.x = nx; v.z = nz; girar(v, tx, tz, dt); tocar(v, anim, { escala: v.ritmo }); return false;
 }
 
