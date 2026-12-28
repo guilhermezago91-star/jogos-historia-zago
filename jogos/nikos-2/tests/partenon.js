@@ -23,6 +23,7 @@ export async function rodar() {
     N().simular(8);
     return Math.hypot(cx + x - P.x, cz + z - P.z) < .6;
   });
+  (await import('../js/ui/menu.js')).fecharMenu();   // encerra também o passeio da câmera atrás do menu (D-132)
   $('inicio').hidden = true; P.locked = false; MIS.on = false;
   const luzFora = [luzes.hemi.intensity, luzes.sol.intensity];
 

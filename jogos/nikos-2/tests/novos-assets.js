@@ -23,10 +23,11 @@ export async function rodar() {
       info[n] = { tris: Math.round(tris), peles, anims: g.animations.map(a => a.name) };
     } catch (e) { info[n] = { erro: String(e.message || e) }; }
   }
-  ok('Os 26 modelos novos carregam (19 objetos, 3 pessoas, 4 animais)', nomes.length === 26 && nomes.every(n => !info[n].erro), nomes.filter(n => info[n].erro));
+  ok('Os 27 modelos novos carregam (19 objetos, 3 pessoas, 5 animais)', nomes.length === 27 && nomes.every(n => !info[n].erro), nomes.filter(n => info[n].erro));
   ok('Nenhum modelo passa de 9.000 triângulos', nomes.every(n => info[n].tris <= 9000), Object.fromEntries(nomes.map(n => [n, info[n].tris])));
   const vivos = nomes.filter(n => NM.CAT[n] !== 'objetos');
-  ok('Pessoas e animais têm esqueleto e as animações Idle e Walk', vivos.every(n => info[n].peles > 0 && info[n].anims.includes('Idle') && info[n].anims.includes('Walk')), vivos.map(n => [n, info[n].anims]));
+  const parado = n => n === 'dog' ? 'parado' : 'Idle', andar = n => n === 'dog' ? 'andar' : 'Walk';   // o cachorro é modelo próprio, com nomes em português
+  ok('Pessoas e animais têm esqueleto e as animações de ficar parado e andar', vivos.every(n => info[n].peles > 0 && info[n].anims.includes(parado(n)) && info[n].anims.includes(andar(n))), vivos.map(n => [n, info[n].anims]));
   ok('Animais têm também Graze', ['bull', 'dairy-cow', 'sheep', 'lamb'].every(n => info[n].anims.includes('Graze')));
   ok('O vaso de licença não comercial (baemar06, CC BY-NC-SA) está em uso, com crédito no Livro', 'ancient_greek_vase' in NM.CAT);
 

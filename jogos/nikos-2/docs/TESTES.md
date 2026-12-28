@@ -1107,3 +1107,6 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 ## Pireu no jogo normal (27/12/2026, branch `nikos-2-pireu`, ainda não publicado)
 - `config.js` PIREU: o porto aparece sem parâmetro; `?pireu=nao` volta à praia vazia. `tests/fumaca.js` atualizado (arquivos do Pireu, cais sobre a água, dez conversas na estrada e no porto): **361 de 361**, sem erros. As dez conversas abrem e terminam; com `?pireu=nao`, as três antigas também. Falta celular e computador da escola.
+
+## Três testes desatualizados (28/12/2026)
+O jogo não mudou. `partenon.js` agora fecha o menu, e com ele o passeio da câmera (D-132): **30 de 30**. `via-panatenaica.js` acha o terreno pelo nome, porque a calha do rio (D-166) acrescentou vértices: **24 de 24**. `novos-assets.js` conta 27 modelos e aceita os nomes das animações do cachorro: **20 de 20**. Abrir dois jogos no mesmo instante trava a primeira abertura dos testes: começar o segundo uns 30 s depois.

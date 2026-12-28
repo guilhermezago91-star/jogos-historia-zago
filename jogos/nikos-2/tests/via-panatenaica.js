@@ -49,13 +49,13 @@ export async function rodar() {
 
   // ---------- cor ----------
   const media = U.media, cor = (i, k) => [0, 1, 2].map(c => col.array[(i * m + k) * 3 + c] * media);
-  // cor do terreno como aparece na tela: interpolação das cores da malha do terreno (301 × 251 vértices, a cada 2 u)
-  let terreno = null; scene.traverse(o => { if (o.isMesh && o.geometry.attributes.position.count === 301 * 251) terreno = o; });
+  // cor do terreno como aparece na tela: interpolação das cores da malha do terreno (os primeiros 301 × 251 vértices, a cada 2 u; os da calha do rio, D-166, vêm depois)
+  let terreno = null; scene.traverse(o => { if (o.isMesh && o.name === 'terreno') terreno = o; });
   const tc = terreno && terreno.geometry.attributes.color;
   // interpolação nos triângulos da malha (diagonal de b a c2), como o desenho do terreno
   const solo = (x, z) => { const u = (x + 300) / 2, v = (z + 250) / 2, i = Math.floor(u), j = Math.floor(v), fu = u - i, fv = v - j, g = (a, b, q) => tc.array[(b * 301 + a) * 3 + q];
     return [0, 1, 2].map(q => fu + fv <= 1 ? g(i, j, q) + (g(i + 1, j, q) - g(i, j, q)) * fu + (g(i, j + 1, q) - g(i, j, q)) * fv : g(i + 1, j + 1, q) + (g(i + 1, j, q) - g(i + 1, j + 1, q)) * (1 - fv) + (g(i, j + 1, q) - g(i + 1, j + 1, q)) * (1 - fu)); };
-  ok('A malha do terreno foi encontrada (301 × 251 vértices com cor)', !!tc);
+  ok('A malha do terreno foi encontrada (ao menos 301 × 251 vértices com cor)', !!tc && tc.count >= 301 * 251);
   let maxOmbro = 0;
   for (let i = 0; i < n; i++) for (const k of [0, m - 1]) {
     const x = pos.getX(i * m + k), z = pos.getZ(i * m + k), s = solo(x, z), c = cor(i, k);
