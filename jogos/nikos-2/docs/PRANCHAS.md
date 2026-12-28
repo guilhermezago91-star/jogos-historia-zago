@@ -95,3 +95,4 @@ Levantamento feito na versão D-100. Os três interiores foram vistos por alto, 
 - Muralhas Longas: `docs/referencia/D01-Muralhas-Longas.png` (D-165). O Pireu ainda não tem prancha.
 - Rios Erídano e Ilisso: `docs/referencia/Aguas-e-portoes-de-Atenas.png` (D-166, só os rios e as pontes).
 - Fonte Calírroe: `01-PRANCHAS/Calírroe e Ilisso_ tanque com três bicas.png`, fora do repositório (D-169).
+- Necrópole e Demósion Sema: `docs/referencia/Necropole-e-Demosion-Sema.png` (D-171). Comparada em 28/12/2026: peças, estrada, plantas, família e passantes feitos; as lápides públicas ficam no lote da Planta C, a oeste da estrada (na prancha, do outro lado).

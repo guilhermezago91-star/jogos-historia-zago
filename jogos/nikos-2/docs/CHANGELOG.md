@@ -506,3 +506,4 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 26/12/2026 — Pireu, amostra opcional de um abrigo e 12 unidades do cais. Prévia local em avaliação.
 - 26/12/2026 — Estudo local do Pireu, etapa 4. Acabamento externo, navios, bancas, mapa e localização opcionais com pireu=completo.
 - 26/12/2026 — Pireu etapa 5, prévia com trabalhadores, soldados, altares, mercadorias, sete novas conversas e som ambiente opcional.
+- 28/12/2026 (branch `nikos-2-necropole`): necrópole do Cerâmico e Demósion Sema pela prancha (D-171) e montanhas da Ática no jogo normal (D-172).

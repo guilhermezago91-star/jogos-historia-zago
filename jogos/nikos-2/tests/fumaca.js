@@ -274,7 +274,7 @@ async function rodarTudo() {
   // Assets compartilhados e exceções locais documentadas.
   const res = performance.getEntriesByType('resource').map(e => ({ u: e.name, s: e.responseStatus }));
   const glbs = res.filter(e => /\.glb/.test(e.u));
-  const horizonte = new URLSearchParams(location.search).get('horizonte') === '1';
+  const horizonte = new URLSearchParams(location.search).get('horizonte') !== 'nao';
   const { scene: mundoAtica } = await import('../js/motor/cena.js');
   const atica = mundoAtica.getObjectByName('horizonte-atica');
   const plano = mundoAtica.getObjectByName('terreno-longe');
@@ -306,7 +306,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/carpintaria\/carpintaria\.glb$/, // D-158
     /\/jogos\/nikos-2\/modelos\/curtume\/curtume\.glb$/, // D-159
     /\/jogos\/nikos-2\/modelos\/patio-de-cargas\/patio\.glb$/, // D-160
-    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio|calirroe\/calirroe)\.glb$/, // D-161 a D-169
+    /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio|calirroe\/calirroe|necropole\/necropole)\.glb$/, // D-161 a D-171
     /\/jogos\/nikos-2\/modelos\/pireu\/(zea-cais|bairro-pireu)\.glb$/, // Pireu
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',

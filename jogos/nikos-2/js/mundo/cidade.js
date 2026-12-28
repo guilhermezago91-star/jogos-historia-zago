@@ -1,7 +1,7 @@
 // Atenas da Planta C em volumes simples: terreno, rio e pontes, ruas, estruturas, muralha, quarteirões e arredores.
 // Portado do map-lab.html sem mudar a cartografia. A Casa de Nikos é montada à parte (casa-nikos.js).
 import { clamp, hash2, pointInPoly, segNearest } from '../util.js';
-import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CASAS_BAIRRO, OLIVAL_NOVO, MURALHA_NOVA, SITIO_NOVO } from '../config.js';
+import { RESIDENCIAL, BLOCOS_PILOTO, Q022_NOVO, Q056_EXPERIMENTAL, Q024_NOVO, CASAS_BAIRRO, OLIVAL_NOVO, MURALHA_NOVA, SITIO_NOVO, NECROPOLE_NOVA } from '../config.js';
 import * as MURALHA from './muralha.js';
 import { CHAO_NOVO, corChao } from './chao.js';
 import { D, LOC, RIVER, Hg, Hv, riverDist, slopeAt, fossoProf, pnyxMasc } from './planta.js';
@@ -140,7 +140,7 @@ function buildTerrain(scene) {
   add(scene, terreno);
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: new THREE.Color(0.58, 0.60, 0.38) }));
   far.name = 'terreno-longe'; far.rotation.x = -Math.PI / 2; far.position.y = -0.6; scene.add(far);
-  if (new URLSearchParams(location.search).get('horizonte') === '1') {
+  if (new URLSearchParams(location.search).get('horizonte') !== 'nao') {   // montanhas da Ática, no jogo normal desde a D-172; ?horizonte=nao volta ao plano
     import('./horizonte.js').then(m => m.instalarHorizonte(scene, far))
       .catch(erro => console.warn('Horizonte indisponivel. Mantido o plano.', erro));
   }
@@ -203,8 +203,9 @@ export function footprintBase(cx, cz, w, d) {
   return { lo, hi };
 }
 const FAZENDA = [[-12, -10, 12, 8, 4.6], [10, -10, 10, 6, 3.2], [-10, 10, 8, 6, 3.4]];   // x, z, largura, fundo, altura
+export const DEMOSION = { antigo: null };   // laje e blocos simples: necropole.js tira depois que o modelo novo carrega (D-171)
 function buildStructures(scene) {
-  const bt = new Batch();
+  const bt = new Batch(), laje = new Batch();
   D.footprints.forEach(f => {
     const L = LOC[f.id], st = STYLE[f.id]; if (!L || !st) return;
     const cx = L.x, cz = L.z + (f.dz || 0), w = f.width, d = f.depth, b = footprintBase(cx, cz, w, d);
@@ -214,7 +215,7 @@ function buildStructures(scene) {
     let y0 = b.lo - 0.25, h = (b.hi - b.lo) + st.h + 0.25;
     if (st.plinth) { bt.box(cx, y0, cz, w + 1.6, (b.hi - b.lo) + 0.25 + st.plinth, d + 1.6, 0, 0xbfb7a3); y0 += st.plinth; h = (b.hi - b.lo) + st.h + 0.25 - st.plinth; }
     if (f.id === 'lyceum' && CASAS_BAIRRO) { const l = new Batch(); l.box(cx, y0, cz, w, h, d, 0, st.c); trocarPorGinasio(scene, add(scene, l.mesh(), true), cx, cz, w, d); }
-    else bt.box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
+    else (NECROPOLE_NOVA && f.id === 'demosion_sema' ? laje : bt).box(cx, y0, cz, w, Math.max(h, 0.3), d, 0, st.c);
     if (st.unfinished && f.id === 'erechtheion') // andaimes
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(o => bt.box(cx + o[0] * (w / 2 + 0.5), b.lo, cz + o[1] * (d / 2 + 0.5), 0.35, st.h + (b.hi - b.lo) + 1.8, 0.35, 0, 0x7a5a30));
     if (!st.walkable) addOBB(cx, cz, w / 2, d / 2, 0, f.id);
@@ -223,7 +224,8 @@ function buildStructures(scene) {
   STRUCT.tholos = { x: LOC.tholos.x, z: LOC.tholos.z, w: 12, d: 12 };
   // Demosion Sema: estelas (não sólidas)
   const ds = LOC.demosion_sema;
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) bt.box(ds.x - 3.4 + i * 3.4, Hg(ds.x, ds.z), ds.z - 1.8 + j * 3.6, 0.9, 1.6, 0.5, 0, 0xd2cec4);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) (NECROPOLE_NOVA ? laje : bt).box(ds.x - 3.4 + i * 3.4, Hg(ds.x, ds.z), ds.z - 1.8 + j * 3.6, 0.9, 1.6, 0.5, 0, 0xd2cec4);
+  if (NECROPOLE_NOVA) DEMOSION.antigo = add(scene, tileMesh(laje.mesh(), 80), true);
   // fazenda (com as casas de bairro, a sede é a H07_A de casas-visita.js)
   const fz = D.rural_plots.find(r => r.id === 'fazenda');
   FAZENDA.forEach((o, n) => {
@@ -368,7 +370,7 @@ function buildRural(scene) {
   });
   // ciprestes nos cantos do Demosion Sema, fora das estelas e do acesso
   const ds = LOC.demosion_sema;
-  if (ds) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
+  if (ds && !NECROPOLE_NOVA) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
   const o = new THREE.Object3D(), oliveirasAntigas = [];
   for (const [geo, cor, locais, escala] of [
     [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],

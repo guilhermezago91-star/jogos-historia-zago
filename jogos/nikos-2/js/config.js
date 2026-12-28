@@ -36,6 +36,8 @@ export const PATIO_NOVO = new URLSearchParams(location.search).get('patio') !== 
 // Cantaria fora do portão leste (D-161) e eira no campo de trigo (D-162). ?cantaria=nao e ?eira=nao deixam o campo como era.
 export const CANTARIA_NOVA = new URLSearchParams(location.search).get('cantaria') !== 'nao';
 export const EIRA_NOVA = new URLSearchParams(location.search).get('eira') !== 'nao';
+// Necrópole e Demósion Sema pela prancha (D-171). ?necropole=nao volta à laje simples e à parcela sem túmulos.
+export const NECROPOLE_NOVA = new URLSearchParams(location.search).get('necropole') !== 'nao';
 // Sítio de família na parcela das fazendas (D-163), no lugar de duas casas simples. ?sitio=nao volta às casas.
 export const SITIO_NOVO = new URLSearchParams(location.search).get('sitio') !== 'nao';
 // Vinhas com lagar e casa do azeite ao lado do olival (D-164). ?vinhas=nao deixa os dois lugares como eram.

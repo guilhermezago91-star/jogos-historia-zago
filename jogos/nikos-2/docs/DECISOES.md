@@ -1538,3 +1538,19 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 
 ### Pireu, ruas e quintais (27/12/2026)
 - `modelos/pireu/fonte/quintais.py` (roda depois de `praca.py`): malhas `Ruas` (terra batida, duas ruas retas, uma travessa) e `Quintais` (muros, portões entreabertos, poços, fornos, árvores, varais, telheiros, ânforas). Casas no mesmo lugar. Muros, poços, fornos e troncos barram (`MUROS`/`VOLUMES` em `js/mundo/pireu.js`); ânforas, bancos e varais não. Testado por grade: os oito quintais são alcançáveis, muros barram, caminho da vizinha livre. Ruas retas lembram o traçado de Hipódamo atribuído ao Pireu; a disposição dos quintais é hipótese do jogo.
+
+## D-171 — Necrópole do Cerâmico e Demósion Sema (28/12/2026, branch `nikos-2-necropole`)
+
+- **Pedido:** peça de teste aprovada pelo professor ("Pode colocar", 28/12/2026) e publicação autorizada ("suba tudo", 28/12/2026). Prancha: `docs/referencia/Necropole-e-Demosion-Sema.png`.
+- **Feito:** 15 sepulturas e estelas na parcela `necropole`; 30 lápides públicas no lote `demosion_sema`, em seis fileiras de cinco com corredor, no lugar da laje simples; pedras na beira da via; oliveiras, ciprestes e arbustos do acervo do 0 A.D.; uma família com oferenda e dois passantes, sem conversa e sem missão. As quatro estelas da D-085 continuam. A Planta C não muda.
+- **Diferenças da prancha:** as lápides públicas ficam a oeste da via, onde a Planta C as põe (na prancha, do outro lado); riscos sugerem os nomes gravados; vaso de fundo branco.
+- **Fontes:** estelas privadas de volta por volta de 430 a.C. (https://en.wikipedia.org/wiki/Kerameikos_steles); listas dos mortos em dez lápides, uma por tribo (https://escholarship.org/content/qt7b03d0rv/qt7b03d0rv.pdf). A base comum de cada fileira é hipótese da prancha.
+- **Modelo:** `modelos/necropole/necropole.glb`, feito no Blender 4.5 por `modelos/necropole/fonte/gerar_necropole.py`. No jogo, as peças viram uma malha por material. `?necropole=nao` volta ao que era; `?inicio=necropole` começa ali.
+- **Medido** (Chrome, 1366 x 768, medida alternada na mesma página): cerca de 4 ms a mais por quadro junto dos túmulos (41,9 para 46,1). Falta celular e computador da escola.
+
+## D-172 — Montanhas da Ática no jogo normal (28/12/2026)
+
+- **Pedido:** "então suba a montanha, suba tudo" (28/12/2026). O horizonte da D-148 deixa de ser opcional. `?horizonte=nao` volta ao plano, que também fica se o modelo falhar.
+- Conferido da necrópole, do cais do Pireu, da Acrópole e dos campos. Sem diferença de velocidade medida. O arquivo tem 5,7 MB, baixados a mais na primeira abertura. O crédito do Copernicus, exigido pela licença, entrou no Livro.
+
+**Testes da D-171 e D-172 (28/12/2026):** `necropole.js` 8 de 8. `fumaca.js` 360 de 361; a única falha era a lista de modelos autorizados, corrigida e conferida à parte (não se repetiu a suíte inteira). Falhas que a versão anterior (bf90607) já tinha, iguais: `partenon.js` (câmera, 29 de 30), `novos-assets.js` (18 de 20) e `via-panatenaica.js` (para no meio, não acha a malha do terreno).

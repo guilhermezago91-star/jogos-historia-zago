@@ -232,3 +232,4 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Fonte Calírroe (D-169)
 
 - `modelos/calirroe/calirroe.glb` (0,8 MB, 9,4 mil triângulos): feito no Blender para este jogo; fonte em `modelos/calirroe/fonte/gerar_calirroe.py`, texturas próprias.
+- `modelos/necropole/necropole.glb` (9.580 triângulos em seis peças): modelo próprio, feito no Blender 4.5 por `modelos/necropole/fonte/gerar_necropole.py` (D-171).
