@@ -9,6 +9,8 @@
 import { STRUCT, footprintBase } from './cidade.js';
 import { addOBB, addCirc, groundY, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
+import { ODEAO_NOVO } from '../config.js';
+import { construirOdeao } from './odeao.js';
 import { TEATRO } from './teatro.js';
 import { VIDA_TEATRO } from './teatro-vida.js';
 
@@ -20,7 +22,7 @@ export function construirSantuario(scene) {
   if (!TEATRO.ok || !STRUCT.dionysus) return SANTUARIO;
   const B = new Batch(), R = new Batch();   // B: degraus, paredes e colunas; R: telhados (os dois entram nos OCLUSORES)
   templo(B, R);
-  odeao(B, R);
+  if (ODEAO_NOVO) { construirOdeao(scene, ODEAO); SANTUARIO.pontos.odeao = { p: [ODEAO.x - 11.9, ODEAO.z], foco: [ODEAO.x, ODEAO.z, 3], r: 2.4 }; } else odeao(B, R);
   const b = B.mesh(); scene.add(b);
   const r = R.mesh(); scene.add(r); OCLUSORES.push(b, r);   // paredes e telhados barram a câmera, como a caixa antiga de cidade.js (correção D-065)
   // ponto do cartão dos vendedores: perto da vendedora de figos (oeste), do lado de fora; a 3,8 u dela (o anel não encosta em pessoa)

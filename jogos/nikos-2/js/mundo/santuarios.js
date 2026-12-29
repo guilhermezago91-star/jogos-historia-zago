@@ -152,7 +152,7 @@ function fio(scene, a, b, r = .035) {
   const c = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3((a[0] + b[0] * 2) / 3, a[1], (a[2] + b[2] * 2) / 3), new THREE.Vector3(...b));
   scene.add(new THREE.Mesh(new THREE.TubeGeometry(c, 12, r, 6), new THREE.MeshBasicMaterial({ color: 0xcfeaf2, transparent: true, opacity: .75 })));
 }
-function pessoa(scene, x, z, olhar, o, { y = Hg(x, z), hidria, jarro, sentada, tarefa, colide = true } = {}) {
+export function pessoa(scene, x, z, olhar, o, { y = Hg(x, z), hidria, jarro, sentada, tarefa, colide = true } = {}) {
   const f = criarFigura(o); f.g.name = 'santuário · pessoa'; f.x = x; f.z = z; f.longe = 45; f.g.position.set(x, sentada ? y + sentada - .72 : y, z); f.g.rotation.y = Math.atan2(olhar[0] - x, olhar[1] - z);
   if (hidria) anfora(f, true); if (sentada) { f.seated = true; f.legs.forEach(l => { l.visible = false; }); }
   if (tarefa) f.tarefa = t => tarefa(f, t);
@@ -354,9 +354,9 @@ function clepsidra(scene, O) {
 /* ---------- 5 e 7 pelas pranchas C05 e C07 (D-178): a pedra, o telhado e o verde vêm prontos do Blender; aqui ficam estátuas, vasos, pombas, pessoas e barreiras ----------
    ?capelas=antigas volta à versão anterior. */
 let capelas = {};
-const arquivoCapela = arq => capelas[arq] = capelas[arq] || carregarGLBLocal('modelos/santuarios/' + arq + '.glb').then(gl => { corrigirMateriais(gl.scene); return gl.scene; });
-const pecaDe = (src, n) => { const o = src.getObjectByName(n) || src.getObjectByName(n.replace(/ /g, '_')); if (!o) throw new Error('peça ' + n); return o; };
-function pecaCapela(scene, x, z, nomes, arq = 'santuarios', giro = 0, longe = 130) {
+export const arquivoCapela = arq => capelas[arq] = capelas[arq] || carregarGLBLocal('modelos/santuarios/' + arq + '.glb').then(gl => { corrigirMateriais(gl.scene); return gl.scene; });
+export const pecaDe = (src, n) => { const o = src.getObjectByName(n) || src.getObjectByName(n.replace(/ /g, '_')); if (!o) throw new Error('peça ' + n); return o; };
+export function pecaCapela(scene, x, z, nomes, arq = 'santuarios', giro = 0, longe = 130) {
   const g = new THREE.Group(); g.name = 'santuário · ' + nomes[0]; g.position.set(x, 0, z); g.rotation.y = giro; scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe });
   return arquivoCapela(arq).then(src => { for (const n of nomes) {
     const o = pecaDe(src, n);
@@ -561,8 +561,9 @@ function agrotera(scene, O) {
 function fechar(scene, O, nome) { for (const m of O.fechar(scene, nome)) if (/-(reboco|liso)$/.test(m.name)) { m.material.color.setRGB(.84, .83, .84); m.material.emissive.setHex(/liso/.test(m.name) ? 0x14100a : 0x2a2218); } }
 
 export function* construirSantuarios(scene) {
-  SANTUARIOS.arvores = []; SANTUARIOS.mato = []; SANTUARIOS.ciprestes = []; capelas = {};
+  SANTUARIOS.arvores = []; SANTUARIOS.mato = []; SANTUARIOS.ciprestes = []; 
   rochas = new Batch(); const cidade = novaObra(), campo = novaObra();   // dois lotes: o que está dentro da muralha e o que está fora
+  if (SANTUARIOS.arvoresDoOdeao) SANTUARIOS.arvores.push(...SANTUARIOS.arvoresDoOdeao);
   for (const f of [teseion, dioscuros, aglauro, clepsidra, pandemos, tripodes, ninfa]) { f(scene, cidade); yield; }
   fechar(scene, cidade, 'santuarios'); yield;
   ilisso(scene); yield; calirroe(scene); agrotera(scene, campo); fechar(scene, campo, 'santuarios-ilisso');

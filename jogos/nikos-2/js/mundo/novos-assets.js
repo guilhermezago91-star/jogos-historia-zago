@@ -112,7 +112,7 @@ function cemiterio(g) {
 
 /* ---------- Odeão de Péricles: lira e aulo sobre uma mesa baixa, diante do pórtico (voltado para o teatro, a oeste) ---------- */
 function odeao(g) {
-  const ox = 113 - 10.5, oz = 122 + 5.6,   // 5,6 u ao lado do ponto do cartão do Odeão (101,4; 122), para não fechá-lo
+  const ox = 113 - 10.5, oz = 122 + 6.9,   // 5,6 u ao lado do ponto do cartão do Odeão (101,4; 122), para não fechá-lo
     y0 = groundY(ox, oz);
   livreMesa(g, ox, oz, y0, 'Odeão de Péricles');
 }

@@ -1593,3 +1593,14 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Corrigido na D-178:** as barreiras do muro da Ninfa estavam giradas para o lado errado.
 - **Não testado** (adiado a pedido do professor): andar pelo recinto e pela rua, `santuarios.js`, `fumaca.js`, rotas de pessoas que cruzem os muros novos, fluidez, celular e computador da escola.
 - **Seguem sem comparar item por item:** Teseion (C01), Aglauro (C03) e Ártemis Agrótera (C09).
+
+## D-180 — Odeão de Péricles pela prancha, com o salão aberto (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Pode fazer o Odeão. Refaço o Odeão pela prancha; os testes continuam para depois" (29/12/2026).
+- **Por fora:** telhado de quatro águas com telhas, paredes de blocos com janelinhas no alto, pórtico dórico com telhado próprio, quatro degraus, mureta com oliveiras ao sul.
+- **Por dentro (novo):** 20 colunas, madeiramento à vista, piso de lajes, bancos dos dois lados, um músico de cítara, um de aulo e sete ouvintes, sem conversa.
+- **Diferenças da prancha:** mesmo lote de 14 × 14 u; 6 colunas na frente (a prancha tem 8) e 20 dentro (a planta tem 6 × 8), para caber Nikos e a câmera; sem meias-colunas nas paredes; mureta só ao sul, baixa; sem ciprestes; bancos no mesmo nível.
+- **Texto do cartão:** com o modelo novo, "menor e só por fora" vira "menor e com bem menos colunas" (troca feita em `odeao.js`). A revisar pelo professor.
+- **Mudou de lugar:** o ponto do cartão foi 0,3 u para oeste e a mesa da lira e do aulo 1,3 u para o sul, por causa da escada.
+- **Modelo:** `modelos/santuarios/odeao.glb`, feito por `fonte/gerar_odeao.py`; pisos, barreiras e gente em `js/mundo/odeao.js`. `?odeao=antigo` volta ao que era.
+- **Não testado** (adiado a pedido do professor): entrar andando, a câmera dentro do salão, `acropole-teatro.js`, `novos-assets.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
