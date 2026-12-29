@@ -1554,3 +1554,11 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - Conferido da necrópole, do cais do Pireu, da Acrópole e dos campos. Sem diferença de velocidade medida. O arquivo tem 5,7 MB, baixados a mais na primeira abertura. O crédito do Copernicus, exigido pela licença, entrou no Livro.
 
 **Testes da D-171 e D-172 (28/12/2026):** `necropole.js` 8 de 8. `fumaca.js` 360 de 361; a única falha era a lista de modelos autorizados, corrigida e conferida à parte (não se repetiu a suíte inteira). Falhas que a versão anterior (bf90607) já tinha, iguais: `partenon.js` (câmera, 29 de 30), `novos-assets.js` (18 de 20) e `via-panatenaica.js` (para no meio, não acha a malha do terreno).
+
+## D-173 — Gestos de vez em quando: vendedora de figos e artesão (29/12/2026, branch `nikos-2-gestos`, não publicado)
+
+- **Pedido:** "Pode colocar os dois" e depois "Pode trocar" (29/12/2026). O professor quer testar antes de subir.
+- **Feito:** a vendedora de figos e o artesão do quarteirão 056 usam, de tempos em tempos, o movimento `PickUp_Table`, que já vinha no `UAL1_leve.glb` (Quaternius). Nenhum modelo ou arquivo novo. Regra única em `js/personagens/gestos.js`.
+- **Conversa:** durante a conversa da missão de Hermes a vendedora não faz o gesto; volta a fazer depois.
+- **Tentativa descartada:** `Interact` no artesão (parecia só apontar).
+- **Testes (29/12/2026):** `fumaca.js` 361 de 361; os outros testes da pasta passaram (sem contar `custo.js`, que é medição). Em `acropole-teatro.js`, o passo do coro falha quando a virada de sentido cai no meio da medição (64 de 65); com a virada parada, 65 de 65. Compra pelos botões e tela de celular em pé e deitado conferidas no Chrome. Falta celular de verdade e computador da escola.

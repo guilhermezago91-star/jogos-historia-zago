@@ -5,6 +5,7 @@
 import { P } from '../estado.js';
 import { criarFigura } from '../personagens/figura.js';
 import { permitirCorte } from '../personagens/npcs.js';
+import { gestoDeVezEmQuando } from '../personagens/gestos.js';
 import { anfora } from '../missao/agora-conversas.js';
 import { addCirc, groundY, solidHit } from './colisao.js';
 
@@ -49,7 +50,9 @@ export function criarGente056() {
 
   const artesao = parada('artesão', { tunic: 0x8a7a62, short: true, beard: true, skin: 0xa87650, hair: 0x3a2a1c },
     47.74, PISO_SALA, -10.08, [47, -10.08]);
-  artesao.tarefa = t => {   // uma mão firma a peça, a outra trabalha o barro
+  const mexer = gestoDeVezEmQuando(artesao, 'PickUp_Table', { pausa: 5, ritmo: .7 });
+  artesao.tarefa = t => {   // uma mão firma a peça, a outra trabalha o barro; de vez em quando ele mexe na bancada
+    mexer(t);
     artesao.arms[0].rotation.x = -.78;
     artesao.arms[1].rotation.x = -.8 + Math.sin(t * 2.3) * .1;
   };

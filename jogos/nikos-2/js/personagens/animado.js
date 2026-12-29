@@ -11,7 +11,7 @@ import { LEVE, podarClipes } from './gente-leve.js';
 
 export const ESTADO = { total: 0, animadas: 0, pronto: false, erro: null };
 const ANIM = {};
-const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _down = new THREE.Vector3(0, -1, 0);
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _down = new THREE.Vector3(0, -1, 0), _parado = new THREE.Quaternion();
 const _pele = new Map();
 const DIST_PERTO = 32;   // além disso, a animação atualiza só a cada 0,1 s (como no original)
 
@@ -22,9 +22,9 @@ function matPele(base, hex, junta, proprio) {
   return m;
 }
 // vira o osso para que o filho aponte na direção dir (usado para os braços seguirem as poses da figura procedural)
-function apontar(osso, filho, dir) {
+function apontar(osso, filho, dir, peso = 1) {
   osso.getWorldPosition(_v1); filho.getWorldPosition(_v2); _v2.sub(_v1).normalize();
-  _q1.setFromUnitVectors(_v2, dir); osso.getWorldQuaternion(_q2); _q2.premultiply(_q1);
+  _q1.setFromUnitVectors(_v2, dir); if (peso < 1) _q1.slerp(_parado, 1 - peso); osso.getWorldQuaternion(_q2); _q2.premultiply(_q1);
   osso.parent.getWorldQuaternion(_q3).invert(); osso.quaternion.copy(_q3.multiply(_q2)); osso.updateMatrixWorld(true);
 }
 // Curvas de apoio no plano do chão. Cada chave contém fase, avanço,
@@ -158,6 +158,7 @@ function tocar(f, nome, fade = .3) {
     a.enabled = true;
     a.setEffectiveTimeScale(1).setEffectiveWeight(f.curA ? 0 : 1).play();
   } else {
+    if (f.gestos?.[nome]) { a.reset().setLoop(THREE.LoopOnce); a.clampWhenFinished = true; }   // gestos.js: uma vez só
     a.enabled = true; a.setEffectiveTimeScale(1); a.setEffectiveWeight(1); a.fadeIn(fade).play();
     if (f.curA) f.curA.fadeOut(fade);
   }
@@ -294,7 +295,7 @@ function trocarCorpo(f) {
       tocar(f, st);
       const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2)
         : st === 'Jog_Fwd_Loop' ? Math.min(1.45, speed / 3.4) : 1;
-      if (f.curA) f.curA.setEffectiveTimeScale(cadencia);
+      if (f.curA) f.curA.setEffectiveTimeScale(cadencia * (f.gestos?.[st] || 1));
     }
     maos?.restaurar();
     f.mixer.update(dt);
@@ -305,12 +306,13 @@ function trocarCorpo(f) {
     if (f.raise > .02) f.arms[1].rotation.x = -2.9 * f.raise;
     else if (estavaLevantado) f.arms[1].rotation.x = 0;
     // poses de tarefa (tecer, fiar, moer) mexem nos braços procedurais; os ossos seguem
-    if (f.arms.some(a => Math.abs(a.rotation.x) > .3)) {
+    const peso = f.pesoBracos ?? 1;
+    if (peso > .01 && f.arms.some(a => Math.abs(a.rotation.x) > .3)) {
       f.g.updateMatrixWorld(true);
       f.arms.forEach((a, i) => {
         if (Math.abs(a.rotation.x) <= .3) return;
         a.getWorldQuaternion(_q1); const dir = _down.clone().applyQuaternion(_q1), [ua, la, ha] = f.armBones[i];
-        apontar(ua, la, dir); apontar(la, ha, dir);
+        apontar(ua, la, dir, peso); apontar(la, ha, dir, peso);
       });
     }
   };

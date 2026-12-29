@@ -4,6 +4,7 @@
 import { LOC } from '../mundo/planta.js';
 import { MERCADO } from '../mundo/mercado.js';
 import { criarNpc } from '../personagens/npcs.js';
+import { gestoDeVezEmQuando } from '../personagens/gestos.js';
 import { virarPara } from '../jogador/nikos.js';
 import { dlg, sequencia, proxima, perguntas } from '../ui/dialogo.js';
 import { placar, avancar, prender, soltar } from './missao.js';
@@ -21,6 +22,10 @@ export function etapasHermes(scene) {
   const contador = criarNpc(scene, { tunic: 0x8c6c4e, himation: 0x4f5a6a, beard: true, hair: 0x9a948a }, ...CONT, FALA_CONT);
   const vend = {};
   for (const id in VENDEDORES) { const b = MERCADO[id]; vend[id] = criarNpc(scene, VENDEDORES[id], b.x, b.z, b.frente); }
+  // a vendedora de figos pega algo da mesa de vez em quando (parada enquanto conversa com Nikos)
+  const pegar = gestoDeVezEmQuando(vend.figos, 'PickUp_Table', { pausa: 4, ritmo: .7 });
+  vend.figos.g.position.x -= .25;   // um passo para junto da mesa
+  vend.figos.tarefa = t => pegar(t, !vend.figos.gesture);
   const conversa = npc => { prender(npc.x, npc.z); virarPara(npc.x, npc.z); npc.gesture = 1; };
   const fim = npc => () => { npc.gesture = 0; soltar(); avancar(); };
   const falarCom = (id, texto, f) => { const b = MERCADO[id]; return [{ id: 'mercado:' + id, x: b.frente[0], z: b.frente[1], r: 2.6, texto, f }]; };
