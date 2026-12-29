@@ -2,6 +2,8 @@
 // Cada peça entra num lugar com função histórica; se o GLB falhar, o que já existia no lugar continua (as trocas só acontecem depois de o modelo carregar).
 // Posições escolhidas em chão livre (livre(): canStand num anel em volta e afastado das vias, para não fechar passagem).
 import { MOV } from '../config.js';
+import { CAMPO_NOVO } from '../config.js';
+import { CENTRO_CURRAL } from './campo.js';
 import { LOC, D } from './planta.js';
 import { groundY, addCirc, addOBB, canStand } from './colisao.js';
 import { segNearest } from '../util.js';
@@ -161,8 +163,8 @@ function animais(scene) {
   reg('bull', L.dionysus.x + 12, L.dionysus.z + 3, { s: .85, olhar: [L.dionysus.x, L.dionysus.z], colisor: 1, onde: 'touro do sacrifício diante do templo de Dioniso' });
   const corral = PECAS_0AD.sitios.find(s => s.k === 'corral'), farm = PECAS_0AD.sitios.find(s => s.k === 'farm');
   if (corral) {
-    const fx = Math.sin(corral.ry), fz = Math.cos(corral.ry), cx = corral.x + fx * 11, cz = corral.z + fz * 11;
-    [['sheep', 0, 0], ['sheep', 2.2, 1.4], ['sheep', -2, 2], ['sheep', 1, -2.4], ['lamb', .6, 1.2], ['lamb', -1.2, -1]].forEach(([n, dx, dz]) =>
+    const fx = Math.sin(corral.ry), fz = Math.cos(corral.ry), cx = CAMPO_NOVO ? CENTRO_CURRAL[0] : corral.x + fx * 11, cz = CAMPO_NOVO ? CENTRO_CURRAL[1] : corral.z + fz * 11;   // D-176: o rebanho mora no curral de pedra
+    [['sheep', 0, 0], ['sheep', 2.2, 1.4], ['sheep', -2, 2], ['sheep', 1, -2.4], ['lamb', .6, 1.2], ['lamb', -1.2, -1], ...(CAMPO_NOVO ? [['sheep', 5, 2.6], ['sheep', -5, -2.2], ['sheep', 6, -1.5]] : [])].forEach(([n, dx, dz]) =>
       reg(n, cx + dx, cz + dz, { s: n === 'sheep' ? .9 : .95, vagar: 4, vel: .6, rot: dx, onde: 'rebanho junto ao curral' }));
   }
   if (farm) {

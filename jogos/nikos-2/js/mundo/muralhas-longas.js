@@ -4,7 +4,9 @@ import { porto, montarPireu, lotePorto, ondasPireu } from './pireu.js';
 // Muralhas Longas, estrada do Pireu e mar (prancha D01; D-165). Muro, torre, portão e obra modelados no Blender (modelos/muralhas-longas/).
 // O traçado, a estrada e a costa vêm da Planta C v1.9 (campo long_walls). Aqui só há o encaixe, as barreiras, a água, a rotina das
 // pessoas e três conversas curtas (sem missão). A prévia do porto é opcional. ?longas=nao desliga tudo.
-import { LONGAS_NOVAS } from '../config.js';
+import { LONGAS_NOVAS, COMERCIO } from '../config.js';
+import { atualizarComercio } from './pireu-comercio.js';
+import { NOTA_ARTEMIS } from '../missao/pireu-comercio-textos.js';
 import { P } from '../estado.js';
 import { smooth, segNearest } from '../util.js';
 import { D, Hg, marDist } from './planta.js';
@@ -147,6 +149,9 @@ function barrarMar() {
       }
       continue;
     }
+    // segundo cais (D-177): a abertura fica na quina entre dois trechos da praia
+    const de = COMERCIO && a[0] === -238 ? 3.2 : -.8, ate = COMERCIO && a[0] === -252 && b[0] === -238 ? 19.1 : L + .8;
+    if (de > 0 || ate < L) { const t = (de + ate) / 2; addOBB(a[0] + ux * t - uz * 2.1, a[1] + uz * t + ux * 2.1, (ate - de) / 2, 1.2, Math.atan2(uz, ux), 'mar'); continue; }
     addOBB((a[0] + b[0]) / 2 - uz * 2.1, (a[1] + b[1]) / 2 + ux * 2.1, L / 2 + .8, 1.2, Math.atan2(uz, ux), 'mar');
   }
 }
@@ -177,6 +182,7 @@ function verde(G) {
 /* ---------- conversas ---------- */
 function ligarConversas(scene) {
   const textos = vida ? {...LONGAS_TXT,...FALAS_PORTO} : LONGAS_TXT;
+  if (vida && COMERCIO) textos.artemis = {...FALAS_PORTO.artemis, pages: [...FALAS_PORTO.artemis.pages.slice(0, 2), '<p class="src">' + NOTA_ARTEMIS + '</p>']};
   for (const id in textos) {
     const f = LONGAS.gente[id], c = { id: 'l_' + id, tipo: 'conversa', dados: textos[id], f, x: 0, z: 0, ponto: [0, 0] }; f.gesture = 2; LONGAS.conversas.push(c);
     const s = criarSelo(scene, 0, 0, 2.3, 'conversa', () => ouvida(c.id)); c.selo = TODOS.find(e => e.s === s);
@@ -223,7 +229,7 @@ export function atualizarLongas(dt, t = performance.now() / 1000) {
   if (falando && !P.locked) { falando.g.rotation.y = falando.antes; falando = null; }
   const fase = faseDoDia(); if (fase !== LONGAS.fase) mudarFase(fase);
   const dv = Math.hypot(P.x - O.cx, P.z - O.cz), dob = Math.hypot(P.x - B.cx, P.z - B.cz);
-  if (porto) ondasPireu(t);
+  if (porto) ondasPireu(t); if (COMERCIO) atualizarComercio(dt, t);
   if (vida) animarPorto(dt,fase,falando);
   barcos.forEach((b, i) => { b.visible = LONGAS.fase !== 'noite'; b.position.y = -.5 + Math.sin(t * .9 + i * 2) * .06; b.rotation.z = Math.sin(t * .7 + i) * .035; });
   if (cresce) cresce.visible = P.x < -120 && P.z > 20; obra.visible = dob < LONGE_MIUDEZA;

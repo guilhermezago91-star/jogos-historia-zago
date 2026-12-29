@@ -2,7 +2,7 @@
 // Ninfa, Calírroe (com um trecho do Ilisso) e Ártemis Agrótera. As ruas e os quarteirões da Planta C não mudam: cada um ocupa chão livre
 // ou um lote reservado (Teseion, block_079, em casas-visita.js). Forma e medidas são reconstrução; o que se sabe de cada um está no cartão.
 // Peças: novaObra e telhas da Ágora, vasos e bichos que o jogo já tinha. Nenhum modelo novo.
-import { RIO_NOVO } from '../config.js';
+import { RIO_NOVO, CLEPSIDRA_NOVA } from '../config.js';
 import { aguaIlisso } from './rios.js';
 import { Hg } from './planta.js';
 import { addOBB, addCirc, OCLUSORES } from './colisao.js';
@@ -265,7 +265,28 @@ function aglauro(scene, O) {
 }
 
 /* ---------- 4. Clepsidra: a fonte ao pé da encosta noroeste ---------- */
+// Refeita pela prancha C04 (D-175): rocha, nicho em arco, tanque, lajes, muros e plantas vêm prontos do Blender; aqui ficam a água, os vasos, as pessoas e as barreiras.
+// ?clepsidra=antiga volta à versão anterior.
+function clepsidraNova(scene) {
+  const T = 'clepsidra', x = 14.4, z = 54.6;
+  SANTUARIOS.clepsidra = carregarGLBLocal('modelos/clepsidra/clepsidra.glb').then(gl => {
+    const o = gl.scene; corrigirMateriais(o); o.name = 'fonte Clepsidra'; o.position.set(x, 0, z); o.traverse(m => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); scene.add(o);
+  }).catch(e => console.warn('Fonte Clepsidra indisponível:', e && e.message));
+  barra(x - 1.42, x + 1.42, z - .5, z + 1.2, T); barra(x - 5.4, x - 1.4, z - .1, z + 3, T); barra(x + 1.4, x + 5.4, z - .1, z + 3, T); barra(x + 1.95, x + 2.95, z - .57, z, T);   // tanque, paredão e ressalto
+  for (const s of [-1, 1]) { barra(x + s * 3.12 - .24, x + s * 3.12 + .24, z - 4.3, z, T); barra(x + s * 2.33 - 1.02, x + s * 2.33 + 1.02, z - 4.38, z - 3.86, T); addCirc(x + s * 4.75, z - .8, .85, T); }
+  const m = espelho(scene, x, .5, z + .35, 2.3, 1.25); m.material.color.setHex(0x5f9fb0); m.material.opacity = .86;
+  fio(scene, [x, 1.46, z + .50], [x, .5, z + .16], .062);
+  const a = new THREE.Mesh(new THREE.RingGeometry(.5, .72, 20).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdff0f0, transparent: true, depthWrite: false })); a.position.set(x, .512, z + .16); a.name = 'onda da bica'; scene.add(a); ondas.push(a);
+  vasos(scene, 'hidria', [[x + 2.45, .56, z - .26, 1], [x + .62, .08, z - .82, .95, 1], [x - 1.62, .08, z - 2.62, 1, 2]], 0xb8663c);
+  // as quatro pessoas da prancha: o homem que enche o vaso, a que sai com a hídria na cabeça, a mais velha ajoelhada e a que chega com o vaso nos braços
+  pessoa(scene, x + 1.02, z - .98, [x + .55, z - .2], { short: true, tunic: 0xe6d8b8, himation: 0x5a7690, beard: true, skin: PELE[1], hair: CABELO[0] }, { y: .08, tarefa: (f, t) => { const s = Math.sin(t * 1.3) * .1; f.arms[0].rotation.x = -.85 + s; f.arms[1].rotation.x = -.85 - s; } });
+  pessoa(scene, x + 1.05, z - 5.6, [x + 3, z - 9], mulher(0, 0xe9dfc8), { hidria: true });
+  const v = pessoa(scene, x - 1.75, z - 3.12, [x - 1.6, z - 2.4], { tunic: 0x58627a, veil: 0xe4dcc8, skin: PELE[1], hair: 0xb8b0a4 }, { y: .08 - .3, tarefa: (f, t) => { const s = Math.sin(t * 1.1) * .08; f.arms[0].rotation.x = -1.0 + s; f.arms[1].rotation.x = -1.0 - s; } }); v.kneel = true; v.legs.forEach(l => { l.visible = false; });
+  pessoa(scene, x - 2.3, z - 1.35, [x, z - .6], mulher(2, 0xe4d2b0), { y: .08, jarro: true, tarefa: (f, t) => { f.arms[0].rotation.x = -.95; f.arms[1].rotation.x = -.95 + Math.sin(t * .9) * .05; } });
+  cartao('s_clepsidra', [x + .3, z - 4.9], [x, z, 1.5], 'Acrópole');
+}
 function clepsidra(scene, O) {
+  if (CLEPSIDRA_NOVA) return clepsidraNova(scene);
   const T = 'clepsidra', x = 14.4, z = 54.6, y = 0;
   O.cx('reboco', x - 3.3, x + 3.3, -.4, .07, z - 4.3, z, 0x9d9075);
   for (let i = 0; i < 7; i++) for (let j = 0; j < 5; j++) O.cx('reboco', x - 3.26 + i * .935, x - 3.26 + i * .935 + .91, 0, .09, z - 4.26 + j * .84, z - 4.26 + j * .84 + .81, POROS[(i * 3 + j * 5) % 3]);   // pátio de lajes

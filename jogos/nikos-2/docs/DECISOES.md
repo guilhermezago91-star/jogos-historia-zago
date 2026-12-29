@@ -1562,3 +1562,12 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Conversa:** durante a conversa da missão de Hermes a vendedora não faz o gesto; volta a fazer depois.
 - **Tentativa descartada:** `Interact` no artesão (parecia só apontar).
 - **Testes (29/12/2026):** `fumaca.js` 361 de 361; os outros testes da pasta passaram (sem contar `custo.js`, que é medição). Em `acropole-teatro.js`, o passo do coro falha quando a virada de sentido cai no meio da medição (64 de 65); com a virada parada, 65 de 65. Compra pelos botões e tela de celular em pé e deitado conferidas no Chrome. Falta celular de verdade e computador da escola.
+
+## D-174 a D-177 — Aldeia ao norte, Clepsidra, campo e porto de comércio (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **D-174, aldeia:** cinco casas de três modelos (uma com torre), poço, santuário, seis moradores e quatro conversas. `?aldeia=nao` desliga.
+- **D-175, Clepsidra:** refeita pela prancha C04. A prancha traz muro de 2,70 no corte e muro baixo na vista principal: ficou o baixo. `?clepsidra=antiga` volta.
+- **D-176, campo:** trigo, cevada, ceifa, curral com pastor e rebanho, fim das estradas do norte, dos campos e do Liceu (Planta C v2.0); barris do 0 A.D. trocados por talhas na cópia em uso. `?campo=nao` desliga.
+- **D-177, Pireu:** duas colunatas, praça com bancas, templo, segundo cais, mais navios e molhe com muralha e torre. Sem prancha própria: é proposta. O altar de Ártemis passou para a frente do templo. `?comercio=nao` volta.
+- **Testes:** `campo-e-porto.js` 9 de 9; `novos-assets.js` 20 de 20; `pecas-0ad.js` 26 de 28 (as duas falhas são a contagem de triângulos e a origem dos arquivos, que mudaram com a troca dos barris; falta atualizar o teste).
+- **Pendente antes de publicar:** `fumaca.js` completo e `santuarios.js` (o navegador de teste caiu ou estourou o tempo; causa não confirmada), `desempenho.js`, medição de quadros por segundo, celular e computador da escola; revisão histórica das oito falas novas e da nota de Ártemis.

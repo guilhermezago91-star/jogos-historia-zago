@@ -2,6 +2,7 @@
 import { PIREU } from '../config.js';
 import { addCirc, addOBB, addPisoOBB, OCLUSORES } from './colisao.js';
 import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
+import { montarComercio, loteComercio } from './pireu-comercio.js';
 const modo = PIREU;
 export const porto = modo === 'blocos' || modo === 'amostra' || modo === 'completo';
 const k = Math.SQRT1_2, giro = Math.PI / 4;
@@ -107,7 +108,7 @@ export function montarPireu(pai) {
 }
 export function lotePorto(x,z) {
   const u=(x+z+48)*k, v=(x-z+456)*k;
-  return porto && ((Math.abs(u+48)<12 && v>0 && v<47)
+  return porto && (loteComercio(u,v) || (Math.abs(u+48)<12 && v>0 && v<47)
     || (u>-25 && u<11 && v>31 && v<56)
     || (u>-1 && u<24 && v>4 && v<34));
 }
@@ -181,4 +182,5 @@ async function completarPorto(grupo) {
     }
   }
   grupo.name='Pireu • completo';
+  await montarComercio(grupo.parent, zea, bairro);
 }

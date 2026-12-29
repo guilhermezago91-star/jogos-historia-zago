@@ -5,6 +5,7 @@ import { $, pointInPoly, segNearest } from '../util.js';
 import { D, LOC } from '../mundo/planta.js';
 import { AGORA } from '../mundo/agora.js';
 import { P } from '../estado.js';
+import { ALDEIA_NOVA, CAMPO_NOVO } from '../config.js';
 
 // vias com nome próprio; as outras ruas mostram só a região
 const VIAS = { panatenaica: 'Via Panatenaica', sagrada: 'Via Sagrada', sagrada_interna: 'Via Sagrada', academia: 'Estrada da Academia', necropole: 'Caminho da Necrópole', longas: 'Caminho dos Muros Longos' };
@@ -15,6 +16,9 @@ const SEM_AVISO = new Set(['horos']);
 // construções que não têm lote na Planta C (posições dos próprios módulos: D-060, D-080, D-087)
 const EXTRAS = [['Strategeion', -82, -4, 10, 8], ['Casa da Moeda', 6.5, -11.5, 7, 9], ['Prisão', -77, 16, 10, 8],
   ['Taverna', -131, -67, 12, 10], ['Padaria e moinho', -199.17, -131.13, 12, 12], ['Estalagem', -152.58, -167.13, 12, 12], ['Banhos', -206.96, -147.84, 12, 12], ['Santuário de Asclépio', 55.5, 125.7, 22, 15.4]];
+
+if (ALDEIA_NOVA) EXTRAS.push(['Santuário da estrada', -142, -228, 8.5, 10], ['Aldeia ao norte', -90, -214, 78, 58]);
+if (CAMPO_NOVO) EXTRAS.push(['Curral', 163, -168, 21, 21]);
 
 const limpo = nome => nome.replace(/\*+$/, '');
 

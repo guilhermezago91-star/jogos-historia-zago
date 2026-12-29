@@ -8,7 +8,8 @@
 import { P } from '../estado.js';
 import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
-import { carregarGLB, criarKit, instanciarKit, matriz } from '../motor/assets.js';
+import { carregarGLB, carregarGLBLocal, corrigirMateriais, criarKit, instanciarKit, matriz } from '../motor/assets.js';
+import { CAMPO_NOVO } from '../config.js';
 
 // medidas do nó no GLB, em unidades do modelo (x, altura sobre o chão do 0 A.D., z); maior lado em jogo = tam (u)
 export const NATIVO = {
@@ -68,6 +69,7 @@ export function construirPecas0ad(scene, carregar = carregarGLB) {
     for (const k of Object.keys(NATIVO)) {
       const sits = PECAS_0AD.sitios.filter(s => s.k === k); if (!sits.length) continue;
       try {
+        if (BARRIS[k] && CAMPO_NOVO) trocarBarris(gls[NATIVO[k].arq].scene.getObjectByName(k), BARRIS[k], sits[0], g);
         const kit = criarKit(gls[NATIVO[k].arq], k, true);
         const ims = instanciarKit(kit, sits.map(s => s.M), g); ims.forEach(im => { im.visible = false; im.count = 0; });
         PECAS_0AD.kits[k] = { kit, ims, sits };
@@ -76,6 +78,24 @@ export function construirPecas0ad(scene, carregar = carregarGLB) {
     PECAS_0AD.pronto = true; atualizar(true);
   }).catch(e => { PECAS_0AD.falhou = true; console.warn('Peças do 0 A.D. (santuários, armazéns, sítio e curral) não carregadas:', e && e.message); atualizar(true); });
   return PECAS_0AD;
+}
+
+// Os barris de madeira do estábulo e do sítio não são de Atenas em 415 a.C. (lá se guardava em vaso de barro): saem da cópia usada aqui
+// e entram talhas no lugar (D-176). O arquivo do 0 A.D. não muda. Caixas em volta de cada barril, nas medidas do modelo.
+const BARRIS = { corral: [[-.109, -.002, -.182, -.067, .049, -.136], [-.156, -.002, -.189, -.110, .040, -.137]], farm: [[-.164, -.002, -.124, -.115, .056, -.079], [-.059, .005, .006, -.027, .043, .041]] };
+function trocarBarris(no, caixas, s, g) {
+  let tirados = 0;
+  no.traverse(o => {
+    if (!o.isMesh || tirados) return; const p = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : p.count, fica = [], em = (i, b) => p.getX(i) >= b[0] && p.getX(i) <= b[3] && p.getY(i) >= b[1] && p.getY(i) <= b[4] && p.getZ(i) >= b[2] && p.getZ(i) <= b[5];
+    if (/^mesh_[04]$/.test(o.name)) return;   // paredes e carroça: nada a tirar
+    let q = 0; for (let i = 0; i < n; i += 3) { const t = [0, 1, 2].map(k => I ? I.getX(i + k) : i + k); if (caixas.some(b => t.every(v => em(v, b)))) q++; else fica.push(...t); }
+    if (q >= 40) { tirados = q; o.geometry = o.geometry.clone(); o.geometry.setIndex(fica); }
+  });
+  PECAS_0AD.barris = (PECAS_0AD.barris || 0) + tirados; if (!tirados) return;
+  carregarGLBLocal('modelos/campo/campo.glb').then(gl => {
+    corrigirMateriais(gl.scene); const t = gl.scene.children.find(o => /^Talhas/.test(o.name)).clone(true), n = caixas === BARRIS.corral ? 2 : 1, c = i => caixas.slice(0, n).reduce((q, r) => q + (r[i] + r[i + 3]) / 2 / n, 0), v = new THREE.Vector3(c(0), 0, c(2)).applyMatrix4(s.M);
+    t.position.set(v.x, groundY(v.x, v.z), v.z); t.rotation.y = s.ry; g.add(t);
+  }).catch(e => console.warn('Talhas do sítio indisponíveis:', e && e.message));
 }
 
 // perto: o modelo; longe: um bloco (armazéns, sítio, curral) ou nada (santuários); sem o modelo, o bloco fica no lugar dele

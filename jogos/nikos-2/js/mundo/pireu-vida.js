@@ -1,4 +1,4 @@
-import { PIREU } from '../config.js';
+import { PIREU, COMERCIO } from '../config.js';
 import { criarOficina } from './oficina.js';
 import { groundY, addCirc, registrarCorpoMovel } from './colisao.js';
 import { colocarNovo } from '../motor/novos-modelos.js';
@@ -13,6 +13,9 @@ const giro = -Math.PI/4;
 const O = criarOficina('pireu',-252,204,giro,0,0);
 const ponto = O.mundo, gente = [], objetos = [];
 let som, tempo = 0;
+// com o porto de comércio (D-177), o altar de Ártemis fica diante do templo e a ronda passa na frente da colunata
+export const ALTAR_ARTEMIS = COMERCIO ? [23.2,23.2] : [-2.5,28];
+const LADO = COMERCIO ? -25.6 : -31;
 function habitante(g,id,u,v,a,b,cor,op={},destino=null) {
   const f = O.pessoa({tunic:cor,...op},op.dress ? .94 : 1,id);
   O.por(f,u,v,a,b);
@@ -46,7 +49,7 @@ export function povoar(pai,g) {
   habitante(g,'meteco',5.9,25,10,26,0xbccbbd,{beard:true,himation:0x34515c});
   habitante(g,'remo',-37,4,-35,2,0x476f76,{short:true,beard:true});
   habitante(g,'mar',-23,6,-25,6,0xd3b475,{short:true,cap:0x784229});
-  habitante(g,'artemis',-.5,28,-2.5,28,0x62838a,{dress:true,veil:0xdfbd76});
+  habitante(g,'artemis',...(COMERCIO ? [23.2,25.4,23.2,23.2] : [-.5,28,-2.5,28]),0x62838a,{dress:true,veil:0xdfbd76});
   const carregador=habitante(g,'transporte',-5,2,11,2,0x977042,{short:true},[11,2]);
   colocarNovo('greek_jar',carregador.g,{y:.85,z:.35}).then(o=>{
     if(!o)return;
@@ -69,8 +72,8 @@ export function povoar(pai,g) {
   for(const [u,v,a,b] of [[-38,1,-34,4],[-48.2,4,-48,0],[1,8,-3,4]]) {
     criarVivoNoMundo(pai,'greek-hoplite',...ponto(u,v),{s:.8,olhar:ponto(a,b),colisor:.38,tag:'guarda-pireu'});
   }
-  criarVivoNoMundo(pai,'greek-hoplite',...ponto(-31,13),{s:.8,rota:[ponto(-31,13),ponto(-31,28)],vel:1.05,tag:'patrulha-pireu'}).then(v=>{if(v)registrarCorpoMovel(v,.33);});
-  for(const [u,v] of [[-25,6],[-2.5,28]]) {
+  criarVivoNoMundo(pai,'greek-hoplite',...ponto(LADO,13),{s:.8,rota:[ponto(LADO,13),ponto(LADO,28)],vel:1.05,tag:'patrulha-pireu'}).then(v=>{if(v)registrarCorpoMovel(v,.33);});
+  for(const [u,v] of [[-25,6],ALTAR_ARTEMIS]) {
     objeto(pai,'marble-altar',u,v,1.14,.94);
     objeto(pai,'bell-krater',u+1.36,v,.61,.36);
     objeto(pai,'bronze-brazier',u-1.43,v,.84,.43);
