@@ -8,6 +8,7 @@ export const LONGAS_NOVAS = new URLSearchParams(location.search).get('longas') !
 // Aldeia ao norte (D-174), Clepsidra pela prancha C04 (D-175) e campo com cereais, curral e fim das estradas (D-176). ?aldeia=nao, ?clepsidra=antiga e ?campo=nao voltam ao que era.
 export const ALDEIA_NOVA = new URLSearchParams(location.search).get('aldeia') !== 'nao';
 export const CLEPSIDRA_NOVA = new URLSearchParams(location.search).get('clepsidra') !== 'antiga';
+export const CAPELAS_NOVAS = new URLSearchParams(location.search).get('capelas') !== 'antigas';   // Afrodite Pândemos e Ninfa pelas pranchas (D-178)
 export const CAMPO_NOVO = new URLSearchParams(location.search).get('campo') !== 'nao';
 export const DATA_URL = ERECTEION_NOVO ? (LONGAS_NOVAS ? (ALDEIA_NOVA && CAMPO_NOVO ? 'data/planta-c-v2.0.json' : 'data/planta-c-v1.9.json') : 'data/planta-c-v1.8.json') : 'data/planta-c-v1.7.json';   // v2.0 = v1.9 + fim das estradas do norte, dos campos e do Liceu (D-174, D-176). v1.9 = v1.8 + Muralhas Longas, estrada do Pireu e costa (D-165). Planta C v1.8 (= v1.7 + lote maior do Erecteion, D-108; v1.7 = v1.6 + lote maior dos Propileus, D-103; v1.6 = v1.5 + Pnyx I, D-053; v1.5 = v1.4 + fosso e muro de proteção do Dípilo, D-050; v1.4 = v1.3 + lotes das casas do Cerâmico, D-048; v1.3 = v1.2 + Dípilo com pátio, D-033); o map-lab segue na v1.2
 export const KEY_MISSAO = 'atenas-nikos2-modular-missao-v1'; // prefixo obrigatório atenas-nikos2- (D-005)

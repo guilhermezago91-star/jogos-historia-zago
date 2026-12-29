@@ -2,9 +2,13 @@
 Unidade = 1 u do jogo; Z para cima; X = leste, Y = norte (a entrada); origem = (14,4; 54,6) no chão. Usa os materiais, blocos e rochas de gerar_calirroe.py.
   blender.exe -b --factory-startup --python fonte/gerar_clepsidra.py"""
 from pathlib import Path
-AQUI = Path(__file__).resolve(); CAL = AQUI.parents[2]/'calirroe/fonte/gerar_calirroe.py'; _t = CAL.read_text(encoding='utf-8')
+AQUI = Path(__file__).resolve(); CAL = AQUI.parents[2]/'calirroe/fonte/gerar_calirroe.py'; _t = CAL.read_text(encoding='utf-8').replace('8D857B', '9A8C78').replace('A89F92', 'B8A98F').replace('6F6962', '7E705E').replace('55504A', '5E5345')   # rocha mais quente, para casar com a encosta
 exec(compile(_t.split('for i, a in enumerate(((-3.1')[0].replace("BUSCA", ""), str(AQUI), 'exec'))
 exec(_t[_t.index('def fiada('):_t.index('P0, P1 = ')])
+def _plano(s, P, mat, e=2.0, d=(0, 0)):                                                          # normal pela face inteira: com três pontos em linha a textura saía esticada
+    P = [Vector(q) for q in P]; n = sum((a.cross(b) for a, b in zip(P, P[1:]+P[:1])), Vector()); ax = max(range(3), key=lambda a: abs(n[a])); a, b = [(1, 2), (0, 2), (0, 1)][ax]
+    s.face(P, [(q[a]/e+d[0], q[b]/e+d[1]) for q in P], mat)
+Peca.plano = _plano
 rng = np.random.default_rng(77); r = Random(54)
 t = mist(base('6F7A45'), cor('98895F'), deg(onda(20), .2, 1.6)); MUSGO = material('Musgo', t*(1+.08*onda(4))[..., None])
 # ---- paredão: rochas grandes e angulosas, mais altas atrás (sul), abraçando as pontas dos muros
@@ -71,7 +75,7 @@ def malha(x0, x1, y0, y1, nx, ny, solto=0):
         for i in range(len(xs)-1):
             if r.random() < solto: continue
             a, b, m = xs[i], xs[i+1], (xs[i]+xs[i+1])/2; laje([(a-t[i], ya+onda_(a-t[i], j)), (m, ya+onda_(m, j)), (b-t[i+1], ya+onda_(b-t[i+1], j)), (b+t[i+1], yb+onda_(b+t[i+1], j+1)), (m, yb+onda_(m, j+1)), (a+t[i], yb+onda_(a+t[i], j+1))])
-malha(-2.9, 2.9, .45, 3.92, 7, 6); malha(-1.32, 1.32, 3.94, 4.85, 3, 2, .1)
+malha(-2.9, 2.9, .45, 3.92, 7, 6); malha(-1.32, 1.32, 3.94, 4.85, 3, 2)
 # ---- plantas: moitas de folhas largas nas juntas da rocha e no pé dos muros, musgo no fundo do nicho
 def moita(x, y, z, R, n, der=(0, 0)):
     for i in range(n):

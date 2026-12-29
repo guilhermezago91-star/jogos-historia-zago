@@ -2,7 +2,7 @@
 // Ninfa, Calírroe (com um trecho do Ilisso) e Ártemis Agrótera. As ruas e os quarteirões da Planta C não mudam: cada um ocupa chão livre
 // ou um lote reservado (Teseion, block_079, em casas-visita.js). Forma e medidas são reconstrução; o que se sabe de cada um está no cartão.
 // Peças: novaObra e telhas da Ágora, vasos e bichos que o jogo já tinha. Nenhum modelo novo.
-import { RIO_NOVO, CLEPSIDRA_NOVA } from '../config.js';
+import { RIO_NOVO, CLEPSIDRA_NOVA, CAPELAS_NOVAS } from '../config.js';
 import { aguaIlisso } from './rios.js';
 import { Hg } from './planta.js';
 import { addOBB, addCirc, OCLUSORES } from './colisao.js';
@@ -305,8 +305,74 @@ function clepsidra(scene, O) {
   cartao('s_clepsidra', [x + .3, z - 4.9], [x, z, 1.5], 'Acrópole');
 }
 
+/* ---------- 5 e 7 pelas pranchas C05 e C07 (D-178): a pedra, o telhado e o verde vêm prontos do Blender; aqui ficam estátuas, vasos, pombas, pessoas e barreiras ----------
+   ?capelas=antigas volta à versão anterior. */
+let capelas = null;
+function pecaCapela(scene, x, z, ...nomes) {
+  capelas = capelas || carregarGLBLocal('modelos/santuarios/santuarios.glb').then(gl => { corrigirMateriais(gl.scene); return gl.scene; });
+  SANTUARIOS.capelas = capelas; const g = new THREE.Group(); g.name = 'santuário · ' + nomes[0]; g.position.set(x, 0, z); scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe: 130 });
+  capelas.then(src => { for (const n of nomes) {
+    const o = src.getObjectByName(n) || src.getObjectByName(n.replace(/ /g, '_')); if (!o) throw new Error('peça ' + n);
+    o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (/telhado/.test(n)) OCLUSORES.push(m); } }); g.add(o);
+  } g.updateMatrixWorld(true); }).catch(e => console.warn('Capela indisponível:', e && e.message));
+}
+function pandemosNovo(scene, O) {
+  const T = 'pandemos', x = 22.9, z = 115.9, piso = .43;
+  pecaCapela(scene, x, z, 'Pandemos', 'Pandemos telhado');
+  for (const [s, tom, r] of [[-1, 0xd2c7b1, .84], [1, 0xc9bda5, .8]]) estatua(scene, x + s * .62, piso + .53, z - .62, 0, { dress: true, himation: 1, veil: s > 0 ? 1 : undefined, coroa: s < 0, braco: [s < 0 ? 1 : 0, -.95] }, r, tom);
+  addOBB(x, z + .03, 2.02, 1.55, 0, T); for (const s of [-1, 1]) { addCirc(x + s * 2.42, z + 1.05, .4, T + '-vaso'); addOBB(x + s * 3.3, z - .35, 1.1, .75, 0, T); }
+  addOBB(x, z + 3, .8, .62, 0, T + '-altar'); fogo(scene, x, .88, z + 3, .8);
+  const pomba = (a, b, c, g, k = 1) => {   // pomba branca: corpo, cabeça, bico, cauda e asas fechadas
+    const f = (geo, cor, dx, dy, dz, o = {}) => O.parte('liso', geo, cor, a + (Math.sin(g) * dz + Math.cos(g) * dx) * k, b + dy * k, c + (Math.cos(g) * dz - Math.sin(g) * dx) * k, { ry: g, ...o });
+    f(new THREE.SphereGeometry(.085 * k, 10, 8), 0xf7f3ea, 0, .095, 0, { sx: .85, sy: .85, sz: 1.45 }); f(new THREE.SphereGeometry(.045 * k, 8, 6), 0xf7f3ea, 0, .185, .1); f(new THREE.SphereGeometry(.016 * k, 6, 4), 0xc98a5a, 0, .18, .148);
+    f(new THREE.BoxGeometry(.07 * k, .014 * k, .15 * k), 0xddd6c8, 0, .09, -.17); for (const s of [-1, 1]) { f(new THREE.SphereGeometry(.07 * k, 8, 6), 0xe9e3d6, s * .055, .105, -.025, { sx: .35, sy: .75, sz: 1.5 }); f(new THREE.BoxGeometry(.012 * k, .05 * k, .012 * k), 0xc0765a, s * .03, .025, .01); }
+  };
+  pomba(x - 1.05, 3.62, z + .55, .5); pomba(x + .12, 4.03, z + .95, -.4); pomba(x + 1.62, .07, z + 1.95, 1.2); pomba(x - 1.45, .07, z + 2.25, 2.6); pomba(x - 1.1, .07, z + 2.6, 4.3, .92); pomba(x + 1.5, .07, z + 3.5, 5.2); pomba(x + .3, .87, z + 2.72, 1, .92);
+  pessoa(scene, x + .35, z + 4.15, [x, z + 1], mulher(0, 0xd8a98c), { y: .07, tarefa: braco(1, -1.2) });
+  pessoa(scene, x - 2.55, z + 3.3, [x - .2, z + 1], { tunic: 0xe9e1cf, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .07 });
+  SANTUARIOS.arvores.push([x + 4.1, z - 1.6, 1.05, 2]); SANTUARIOS.ciprestes.push([x - 3.9, z - 1.7, .82, 1]);
+  cartao('s_pandemos', [x + 2.4, z + 5.1], [x, z, 1.8], 'Acrópole');
+}
+// lutróforos da prancha: barro claro com faixas, uma noiva e uma palmeta pintadas; corpo fino, gargalo alto e duas asas
+function lutroforos(scene, pontos) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const k = c.getContext('2d'), E = '#8e3b24', Y = v => 512 * (1 - v);   // v = altura no vaso, de 0 a 1
+  k.fillStyle = '#d9a372'; k.fillRect(0, 0, 512, 512); k.fillStyle = '#ecd2a8'; k.fillRect(0, Y(.55), 512, Y(.2) - Y(.55)); k.fillRect(0, Y(.9), 512, Y(.7) - Y(.9));
+  for (const [v, h] of [[0, .07], [.18, .02], [.205, .008], [.55, .02], [.58, .008], [.685, .015], [.9, .015], [.955, .045]]) { k.fillStyle = E; k.fillRect(0, Y(v + h), 512, 512 * h); }
+  k.strokeStyle = E; k.lineWidth = 4; k.beginPath(); for (let i = 0; i <= 32; i++) { const x = i * 16, y = Y(.635) + (i % 2 ? 9 : -9); i ? k.lineTo(x, y) : k.moveTo(x, y); } k.stroke();
+  const moca = x => { const b = Y(.225), h = 150; k.fillStyle = E; k.beginPath(); k.arc(x, b - h * .93, 10, 0, 7); k.fill(); k.beginPath(); k.moveTo(x - 9, b - h * .84); k.lineTo(x + 9, b - h * .84); k.lineTo(x + 12, b - h * .5); k.lineTo(x + 24, b); k.lineTo(x - 24, b); k.lineTo(x - 12, b - h * .5); k.closePath(); k.fill(); k.lineWidth = 6; k.lineCap = 'round'; k.beginPath(); k.moveTo(x + 7, b - h * .8); k.lineTo(x + 27, b - h * .62); k.lineTo(x + 40, b - h * .74); k.stroke(); k.strokeStyle = '#ecd2a8'; k.lineWidth = 2; for (const d of [-8, 0, 8]) { k.beginPath(); k.moveTo(x + d * .5, b - h * .45); k.lineTo(x + d * 1.6, b - 4); k.stroke(); } k.strokeStyle = E; };
+  const palma = (x, y, r) => { k.lineWidth = 5; k.lineCap = 'round'; for (let i = -3; i <= 3; i++) { const a = i * .42; k.beginPath(); k.moveTo(x, y); k.quadraticCurveTo(x + Math.sin(a) * r * .5, y - Math.cos(a) * r * .9, x + Math.sin(a) * r, y - Math.cos(a) * r); k.stroke(); } for (const s of [-1, 1]) { k.beginPath(); k.arc(x + s * r * .32, y + r * .22, r * .22, 0, 5); k.stroke(); } };
+  for (let i = 0; i < 2; i++) { moca(64 + i * 256); palma(192 + i * 256, Y(.3), 66); } for (let i = 0; i < 6; i++) palma(43 + i * 85, Y(.75), 34);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
+  const pf = [[.01, 0], [.1, 0], [.105, .035], [.06, .075], [.055, .1], [.11, .2], [.165, .36], [.185, .5], [.17, .6], [.11, .68], [.062, .74], [.05, .82], [.05, .98], [.075, 1.06], [.135, 1.13], [.14, 1.16], [.11, 1.16], [.045, 1.04]];
+  const g = new THREE.LatheGeometry(pf.map(q => new THREE.Vector2(...q)), 24), uv = g.attributes.uv, ps = g.attributes.position; for (let i = 0; i < ps.count; i++) uv.setY(i, ps.getY(i) / 1.165);
+  const mat = new THREE.MeshPhongMaterial({ map: t, shininess: 22, specular: 0x2a2018, emissive: 0x1c120a, side: THREE.DoubleSide }), asa = [];
+  const curva = s => new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[s * .13, .64], [s * .2, .74], [s * .19, .9], [s * .12, 1.06], [s * .09, 1.09]].map(([a, b]) => new THREE.Vector3(a, b, 0))), 12, .014, 6); asa.push(curva(-1), curva(1));
+  const barro = new THREE.MeshPhongMaterial({ color: 0x9a4a2c, shininess: 20, specular: 0x241a14, emissive: 0x1c0e08 }), o = new THREE.Object3D();
+  for (const [geo, m0] of [[g, mat], [asa[0], barro], [asa[1], barro]]) {
+    const m = new THREE.InstancedMesh(geo, m0, pontos.length); pontos.forEach(([x, y, z, s = 1, ry = 0], i) => { o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    m.name = 'lutróforos pintados'; m.castShadow = true; m.frustumCulled = false; scene.add(m); SANTUARIOS.detalhes.push({ m, x: pontos[0][0], z: pontos[0][2] });
+  }
+}
+function ninfaNova(scene, O) {
+  const T = 'ninfa', cx = 35.6, cz = 121.8, rx = 4.6, rz = 3.5, n = 30;
+  pecaCapela(scene, cx, cz, 'Ninfa');
+  for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.2832, da = Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2))); if (da > .33) addOBB(cx + Math.cos(a) * rx, cz + Math.sin(a) * rz, .5, .27, Math.atan2(Math.cos(a) * rz, Math.sin(a) * rx), T); }
+  addOBB(cx, cz - .5, .64, .52, 0, T + '-altar'); addOBB(cx, cz - 2.55, 2, .3, 0, T); addOBB(cx + 1.02, cz + 2.92, .3, .22, 0, T);
+  lutroforos(scene, [[cx - 1.25, .455, cz - 2.55, 1, .3], [cx - .5, .455, cz - 2.56, 1.1, 1.75], [cx + .28, .455, cz - 2.54, .98, 3.3]]);
+  // páteras de oferenda: no banco, na beira do altar e no chão
+  const tig = new THREE.LatheGeometry([[.01, 0], [.05, 0], [.055, .015], [.12, .065], [.125, .075], [.112, .07], [.04, .025], [.01, .022]].map(q => new THREE.Vector2(...q)), 16);
+  for (const [a, b, c] of [[1.15, .46, -2.52], [.42, .7, -.26], [-.95, .03, .35]]) O.parte('liso', tig, 0xb0603a, cx + a, b, cz + c);
+  // a noiva, a mãe e a menina que traz o vaso
+  pessoa(scene, cx - .1, cz + 1.0, [cx, cz - .5], mulher(0, 0xd9803e, 0xe0a04a), { y: .02, tarefa: (f, t) => { f.arms[0].rotation.x = f.arms[1].rotation.x = -.9 + Math.sin(t * .8) * .06; } });
+  pessoa(scene, cx + 1.7, cz - .1, [cx, cz - .5], mulher(1, 0xe4dac4, 0x8c6c4e), { y: .02, tarefa: braco(0, -.9) });
+  const m = pessoa(scene, cx - 1.75, cz + .75, [cx, cz - .5], mulher(2, 0xe9dfc8), { y: .02, hidria: true }); m.g.scale.setScalar(.82);
+  SANTUARIOS.arvores.push([cx - 5.7, cz - 2.2, 1.2, 1]); SANTUARIOS.ciprestes.push([cx + 1.6, cz - 4.6, .9, 2], [cx + 2.7, cz - 4.3, .75, 4]);
+  cartao('s_ninfa', [cx, cz + 4.9], [cx, cz - .6, 1.1], 'Acrópole');
+}
+
 /* ---------- 5. Afrodite Pândemos e Peitó: capelinha aberta na encosta sudoeste ---------- */
 function pandemos(scene, O) {
+  if (CAPELAS_NOVAS) return pandemosNovo(scene, O);
   const T = 'pandemos', x = 22.9, z = 115.9, y = 0;
   O.cx('reboco', x - 2, x + 2, -.4, .22, z - 1.5, z + 1.25, POROS[1]); O.cx('reboco', x - 1.75, x + 1.75, .22, .42, z - 1.4, z + .95, POROS[2]);
   parede(O, x - 1.6, x + 1.6, .42, 2.75, z - 1.35, z - 1.05); parede(O, x - 1.6, x - 1.3, .42, 2.75, z - 1.05, z + .1); parede(O, x + 1.3, x + 1.6, .42, 2.75, z - 1.05, z + .1);
@@ -344,6 +410,7 @@ function tripodes(scene, O) {
 
 /* ---------- 7. A Ninfa: recinto oval sem teto, com os vasos do banho de casamento ---------- */
 function ninfa(scene, O) {
+  if (CAPELAS_NOVAS) return ninfaNova(scene, O);
   const T = 'ninfa', cx = 35.6, cz = 121.8, rx = 4.6, rz = 3.5, n = 30;
   for (let i = 0; i < n; i++) {
     const a = (i + .5) / n * 6.2832, da = Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2))); if (da < .3) continue;   // entrada ao sul
@@ -446,15 +513,15 @@ function agrotera(scene, O) {
 function fechar(scene, O, nome) { for (const m of O.fechar(scene, nome)) if (/-(reboco|liso)$/.test(m.name)) { m.material.color.setRGB(.84, .83, .84); m.material.emissive.setHex(/liso/.test(m.name) ? 0x14100a : 0x2a2218); } }
 
 export function* construirSantuarios(scene) {
-  SANTUARIOS.arvores = []; SANTUARIOS.mato = [];
+  SANTUARIOS.arvores = []; SANTUARIOS.mato = []; SANTUARIOS.ciprestes = []; capelas = null;
   rochas = new Batch(); const cidade = novaObra(), campo = novaObra();   // dois lotes: o que está dentro da muralha e o que está fora
   for (const f of [teseion, dioscuros, aglauro, clepsidra, pandemos, tripodes, ninfa]) { f(scene, cidade); yield; }
   fechar(scene, cidade, 'santuarios'); yield;
   ilisso(scene); yield; calirroe(scene); agrotera(scene, campo); fechar(scene, campo, 'santuarios-ilisso');
   const pedras = new THREE.Mesh(rochas.mesh().geometry, materialRocha({ value: texturaLajedo() }, true)); pedras.name = 'santuarios-rochas'; pedras.castShadow = true; scene.add(pedras); rochas = null; yield;
   const chao = L => L.map(([a, b, e, g]) => [a, b, e, g, Hg(a, b) - .05]);
-  for (const [a, b, e] of SANTUARIOS.arvores) addCirc(a, b, .4 * e, 'santuario-arvore');
-  SANTUARIOS.pronto = Promise.all([['flora-trees-olive', chao(SANTUARIOS.arvores), 3.6, 0x3c4a2a], ['flora-bushes-medit-scrub-01', chao(SANTUARIOS.mato), .95, 0x5f7a3f]].map(([q, pts, alt, claro]) => carregarGLBLocal('modelos/0ad/' + q + '.glb').then(gl => plantar(scene, gl, pts, alt, claro))))
+  for (const [a, b, e] of [...SANTUARIOS.arvores, ...SANTUARIOS.ciprestes]) addCirc(a, b, .4 * e, 'santuario-arvore');
+  SANTUARIOS.pronto = Promise.all([['flora-trees-olive', chao(SANTUARIOS.arvores), 3.6, 0x3c4a2a], ['flora-bushes-medit-scrub-01', chao(SANTUARIOS.mato), .95, 0x5f7a3f], ['flora-trees-mediterranean-cypress', chao(SANTUARIOS.ciprestes), 5.4, 0x4a6a38]].filter(q => q[1].length).map(([q, pts, alt, claro]) => carregarGLBLocal('modelos/0ad/' + q + '.glb').then(gl => plantar(scene, gl, pts, alt, claro))))
     .catch(e => console.warn('Plantas dos santuários indisponíveis:', e && e.message));
   SANTUARIOS.ok = true;
 }
@@ -462,7 +529,7 @@ let falta = true;
 export function atualizarSantuarios(t) {
   if (!SANTUARIOS.ok) return;
   for (const { f, x, z } of SANTUARIOS.fogos) { f.g.visible = Math.hypot(P.x - x, P.z - z) < 90; if (f.g.visible) f.atualizar(t); }
-  for (const { m, x, z } of SANTUARIOS.detalhes) m.visible = Math.hypot(P.x - x, P.z - z) < 60;
+  for (const { m, x, z, longe = 60 } of SANTUARIOS.detalhes) m.visible = Math.hypot(P.x - x, P.z - z) < longe;
   ondas.forEach((o, i) => { const k = (t * .8 + i * .37) % 1; o.scale.setScalar(.08 + k * .34); o.material.opacity = (1 - k) * .55; });
   for (const a of agua) a.offset.set(t * .012, Math.sin(t * .5) * .02); if (SANTUARIOS.rio) SANTUARIOS.rio.offset.set(0, -t * .12);
   if (falta) falta = SANTUARIOS.pessoas.some(f => !permitirCorte(f) && !f.cortavel);

@@ -1569,5 +1569,16 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **D-175, Clepsidra:** refeita pela prancha C04. A prancha traz muro de 2,70 no corte e muro baixo na vista principal: ficou o baixo. `?clepsidra=antiga` volta.
 - **D-176, campo:** trigo, cevada, ceifa, curral com pastor e rebanho, fim das estradas do norte, dos campos e do Liceu (Planta C v2.0); barris do 0 A.D. trocados por talhas na cópia em uso. `?campo=nao` desliga.
 - **D-177, Pireu:** duas colunatas, praça com bancas, templo, segundo cais, mais navios e molhe com muralha e torre. Sem prancha própria: é proposta. O altar de Ártemis passou para a frente do templo. `?comercio=nao` volta.
-- **Testes:** `campo-e-porto.js` 9 de 9; `novos-assets.js` 20 de 20; `pecas-0ad.js` 26 de 28 (as duas falhas são a contagem de triângulos e a origem dos arquivos, que mudaram com a troca dos barris; falta atualizar o teste).
-- **Pendente antes de publicar:** `fumaca.js` completo e `santuarios.js` (o navegador de teste caiu ou estourou o tempo; causa não confirmada), `desempenho.js`, medição de quadros por segundo, celular e computador da escola; revisão histórica das oito falas novas e da nota de Ártemis.
+- **Testes:** `campo-e-porto.js` 9 de 9; `novos-assets.js` 20 de 20; `pecas-0ad.js` 26 de 28 (as duas falhas são a contagem de triângulos e a origem dos arquivos, que mudaram com a troca dos barris; falta atualizar o teste); `santuarios.js` 15 de 15 na única rodada que terminou.
+- **Pendente antes de publicar:** `fumaca.js` completo (o navegador de teste caiu; causa não confirmada), `desempenho.js`, medição de quadros por segundo, celular e computador da escola; revisão histórica das oito falas novas e da nota de Ártemis.
+
+## D-178 — Afrodite Pândemos e Ninfa pelas pranchas; acertos na Clepsidra (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "vamos continuar modelando, depois a gente testa" (29/12/2026). Os lugares da D-152 foram feitos sem prancha; hoje eles têm (C01 a C09, em `01-PRANCHAS`).
+- **C05, Pândemos:** degraus, paredes em blocos, duas colunas dóricas, madeiramento à vista, telhado de telhas, pedestais, altar, pátio de lajes, muretas, loendros em vasos e pombas. Medidas da prancha.
+- **C07, Ninfa:** muro oval de pedra seca, banco com três lutróforos pintados, altar com carvão (sem fogo aceso, como na prancha), estela com ramo ao lado da entrada, lajes, lavanda e ervas.
+- **C04, Clepsidra:** lajes completas, rocha de cor mais quente e chão plano no pátio (`Hg`, em `planta.js`): a saia da rampa cobria o lado oeste.
+- **Diferenças das pranchas:** as estátuas usam o corpo simples do jogo; na Ninfa ficam a noiva, a mãe e a menina do cartão, sem a mulher ajoelhada; no Pândemos, muretas e pedras aos lados são menores.
+- **Modelo:** `modelos/santuarios/santuarios.glb`, feito por `fonte/gerar_santuarios.py`. `?capelas=antigas` volta ao que era.
+- **Não testado** (adiado a pedido do professor): só foram olhadas as fotos e o console. Falta andar pelos três lugares, `santuarios.js`, `fumaca.js` e fluidez.
+- **Seguem sem comparar item por item:** Teseion (C01), Dióscuros (C02), Aglauro (C03), rua dos Trípodes (C06) e Ártemis Agrótera (C09).

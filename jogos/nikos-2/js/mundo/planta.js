@@ -1,6 +1,7 @@
 // Planta C: carregamento do JSON e relevo (altura do terreno, rio, inclinação).
 // Coordenadas: x leste, z sul, y altura. Lógica idêntica ao map-lab.html.
 import { smooth, segNearest, pointInPoly, linhaDist } from '../util.js';
+import { CLEPSIDRA_NOVA } from '../config.js';
 import { musasAlt } from './musas-relevo.js';
 import { areopagoAlt, montarAreopago } from './areopago-relevo.js';
 
@@ -140,6 +141,8 @@ export function Hg(x, z) {
   h = musasAlt(x, z, h);   // Colina das Musas (D-121)
   const r = x > RAMP_CX[0] && x < RAMP_CX[1] && z > RAMP_CX[2] && z < RAMP_CX[3] ? rampNearest(x, z) : null;
   if (r && r.d < RAMP_HW + RAMP_FALL) { const k = 1 - smooth(RAMP_HW, RAMP_HW + RAMP_FALL, r.d); h = h + (r.y - h) * k; }
+  // pátio da Clepsidra: a saia da rampa cobria as lajes do lado oeste; ali o chão fica plano, com um corte curto atrás da mureta (D-178)
+  if (CLEPSIDRA_NOVA && x > 9.6 && x < 18 && z > 48.6 && z < 55.6) h *= 1 - smooth(9.6, 11, x) * smooth(48.6, 50, z) * (1 - smooth(54.3, 55.6, z)) * (1 - smooth(16.6, 18, x));
   h = areopagoAlt(x, z, h);   // Areópago (D-129): depois da rampa, porque a trilha chega pela sela com a Acrópole
   if (PNYX_I.cfg) { const m = pnyxMasc(x, z); if (m > 0) { const [u, v] = pnyxUV(x, z), L = PNYX_I.cfg.limite; h += (Math.min(Math.max(pnyxAlt(u, v), h - L.corte), h + L.aterro) - h) * m; } }
   return h;
