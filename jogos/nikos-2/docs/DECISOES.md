@@ -1555,7 +1555,7 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 
 **Testes da D-171 e D-172 (28/12/2026):** `necropole.js` 8 de 8. `fumaca.js` 360 de 361; a única falha era a lista de modelos autorizados, corrigida e conferida à parte (não se repetiu a suíte inteira). Falhas que a versão anterior (bf90607) já tinha, iguais: `partenon.js` (câmera, 29 de 30), `novos-assets.js` (18 de 20) e `via-panatenaica.js` (para no meio, não acha a malha do terreno).
 
-## D-173 — Gestos de vez em quando: vendedora de figos e artesão (29/12/2026, branch `nikos-2-gestos`, não publicado)
+## D-173 — Gestos de vez em quando: vendedora de figos e artesão (29/12/2026, branch `nikos-2-gestos`, publicado com o ok do professor)
 
 - **Pedido:** "Pode colocar os dois" e depois "Pode trocar" (29/12/2026). O professor quer testar antes de subir.
 - **Feito:** a vendedora de figos e o artesão do quarteirão 056 usam, de tempos em tempos, o movimento `PickUp_Table`, que já vinha no `UAL1_leve.glb` (Quaternius). Nenhum modelo ou arquivo novo. Regra única em `js/personagens/gestos.js`.
