@@ -1627,3 +1627,15 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Abertura que travava nas fotos:** no registro da vez em que o console foi guardado, o servidor do script de fotos recusava conexões (fila curta demais). Fila aumentada; as aberturas seguintes não travaram. A investigar se explica o `fumaca.js` que não terminou.
 - **Não testado** (adiado a pedido do professor): passar andando entre a rocha e as casas, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
 - **Segue sem comparar item por item:** Ártemis Agrótera (C09).
+
+## D-183 — Ártemis Agrótera pela prancha C09 (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Pode fazer a Ártemis. Comparo com a prancha e refaço o que faltar; testes continuam para depois" (29/12/2026).
+- **Refeito, no mesmo centro e com as medidas da prancha (12,7 × 5,9; colunas de 4,1):** degraus, quatro colunas jônicas em cada frente com volutas em espiral, paredes de blocos com pilares nas quinas, friso azul com palmetas ocres, dentículos, frontões, telhado de telhas, altar com guirlandas e tigelas, pátio de lajes, muretas de pedra, arbustos floridos, três ciprestes e mais uma oliveira.
+- **Templo aberto (novo):** dá para subir e entrar; dentro há tesouras de madeira e uma mesa de ofertas.
+- **Contradição da prancha:** a planta e o corte desenham o altar dentro do templo; as coordenadas (246,5; 106,5) e a vista geral o põem fora. Valeu o de fora, como já era; a mesa de dentro é menor e atende ao desenho. A confirmar pelo professor.
+- **Diferenças da prancha:** as cabras continuam as marrons do 0 A.D. (na prancha são claras); as pessoas não têm rotina de circulação. Entraram duas mulheres conversando, sem cartão.
+- **Modelo:** `modelos/santuarios/agrotera.glb` (4,6 MB, 62 mil triângulos no conjunto), feito por `fonte/gerar_agrotera.py`. `?capelas=antigas` volta ao que era. É o mais pesado dos santuários: medir a fluidez antes de publicar.
+- **Abertura que trava (corrige a D-182):** a fila curta do script explica só um caso. As quedas deste trabalho ("Target crashed") aconteceram enquanto outra conversa media o jogo no mesmo computador; numa delas a memória livre chegou a 0,4 GB. Com o computador livre, abriu normalmente. Falta repetir sem outro teste ao lado para ter certeza de que não é o jogo.
+- **Não testado** (adiado a pedido do professor): subir, entrar, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
+- **Com isto, os nove santuários com prancha (C01 a C09) foram comparados,** exceto a Calírroe, feita antes por outra decisão.

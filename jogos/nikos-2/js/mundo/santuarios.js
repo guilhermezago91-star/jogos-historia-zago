@@ -584,12 +584,30 @@ function calirroe(scene) {
   pessoa(scene, x1 + 1.6, z - 3.7, [x1 + .4, z], mulher(2, 0xd8c6a4, 0x58627a));
   cartao('s_calirroe', [x1 + 2.4, z - .8], [x - .8, z, 1.1], 'Fora da muralha');
 }
-function agrotera(scene, O) {
+// Ártemis Agrótera pela prancha C09 (D-183): mesmo centro, medidas e altar; o templo abre, com pisos, barreiras e câmera próprias
+function agroteraNova(scene) {
+  const T = 'agrotera', { x, z } = AGROTERA, S = .6;
+  pecaCapela(scene, x, z, ['Agrotera patio', 'Agrotera templo', 'Agrotera telhado'], 'agrotera', 0, 260).then(g => g && g.traverse(m => { if (m.isMesh && /dourado|Marmore|Junta|Madeira/.test(m.material.name)) m.material.emissive.setHex(/dourado|Marmore/.test(m.material.name) ? 0x15120e : 0x140e08); }));
+  const lado = (a, b, c, d, tag = T) => barra(x + a, x + b, z + c, z + d, tag);
+  [[6.35, 2.95, S], [6.63, 3.23, .4], [6.91, 3.51, .2]].forEach(([a, b, y]) => addPiso(x - a, x + a, z - b, z + b, y));
+  lado(-4.1, -3.62, -2.75, 2.75); for (const s of [-1, 1]) { const q = (a, b) => [Math.min(s * a, s * b), Math.max(s * a, s * b)]; lado(-4.1, 4.1, ...q(2.3, 2.75)); lado(3.62, 4.12, ...q(.85, 2.75)); lado(2.75, 3.65, ...q(.82, 1.0)); for (const c of [.82, 2.46]) for (const f of [-1, 1]) addCirc(x + f * 5.88, z + s * c, .44, T + '-coluna'); }
+  lado(-1.65, -.95, -.72, .72, T + '-mesa'); lado(10.15, 11.85, -1.55, 1.55, T + '-altar'); fogo(scene, x + 11, 1.14, z - .06, 1.05);
+  // muretas de pedra: a frente leste e os vãos ficam livres
+  lado(-10.45, -9.95, 3, 7.2); lado(-10.2, -1.5, 6.8, 7.2); lado(1.4, 5.6, 6.8, 7.2); lado(7.2, 14, -7.2, -6.8); lado(-10, -3, -7.2, -6.8);
+  const oculta = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }), caixa = (a, b, c, d, y0, y1) => { const o = new THREE.Mesh(new THREE.BoxGeometry(b - a, y1 - y0, d - c), oculta); o.position.set(x + (a + b) / 2, (y0 + y1) / 2, z + (c + d) / 2); o.name = T + ' · barreira da câmera'; scene.add(o); o.updateMatrixWorld(true); OCLUSORES.push(o); };
+  caixa(-4.05, -3.67, -2.72, 2.72, 0, 4.9); for (const s of [-1, 1]) { caixa(-4.05, 4.05, s > 0 ? 2.34 : -2.72, s > 0 ? 2.72 : -2.34, 0, 4.9); caixa(3.67, 4.05, s > 0 ? .85 : -2.72, s > 0 ? 2.72 : -.85, 0, 4.9); } caixa(3.67, 4.05, -.85, .85, S + 3.05, 4.9);
+  cabrasDaAgrotera(scene);
+  pessoa(scene, x + 12.5, z - .7, [x + 11, z - .4], mulher(0, 0xe9dfc8, 0x3f5f8f), { tarefa: braco(1, -1.15) });
+  pessoa(scene, x + 12.6, z + 1.3, [x + 11, z], { tunic: 0xe6dcc4, himation: 0x8e3324, beard: true, skin: PELE[1], hair: CABELO[3] });
+  pessoa(scene, x + 12.2, z + 4, [x + 14, z + 4.6], { short: true, tunic: 0x8a7a62, skin: PELE[2], hair: CABELO[0] });
+  pessoa(scene, x + 7.8, z - 3.0, [x + 8.4, z - 4.2], mulher(1, 0x8e3b28, 0xd8c6a4)); pessoa(scene, x + 8.4, z - 4.2, [x + 7.8, z - 3.0], mulher(2, 0xe4dac4, 0x8e3324), { tarefa: braco(1, -.7) });
+  SANTUARIOS.arvores.push([x - 4, z - 8.7, 1.3, 1], [x + 5, z - 9.5, 1.4, 3], [x + 3, z + 9, 1.3, 5], [x + 14.6, z - 8.4, 1.2, 2], [x - 8.2, z + 8.8, 1.1, 4]); SANTUARIOS.ciprestes.push([x - 12, z - 5.5, 1.05, 1], [x - 12.2, z + 2.2, 1.0, 2], [x + 9.5, z - 9.2, 1.1, 3]);
+  cartao('s_agrotera', [x + 8.9, z + 2.6], [x, z, 3], 'Fora da muralha');
+}
+function cabrasDaAgrotera(scene) {
   const T = 'agrotera', { x, z } = AGROTERA;
-  templo(O, scene, T, { x, z, y: 0, dir: 'e', L: 12.7, W: 5.9, col: 4, r: .27, h: 4.1, ionica: true, duasFrentes: true, vestibulo: 2.3, tons: MARMORE, porta: [1.4, 2.9] });
-  altar(O, x + 11, 0, z, 1.2, 2.6, 1, T + '-altar'); fogo(scene, x + 11, 1.02, z, 1.2);
   // cabras do voto de Maratona, presas perto do altar
-  O.box('madeira', x + 13.4, -.2, z + 4.2, .12, 1, .12, COR.madeira); addCirc(x + 13.4, z + 4.2, .12, T);
+  { const e = new THREE.Mesh(new THREE.BoxGeometry(.12, 1, .12), new THREE.MeshLambertMaterial({ color: COR.madeira })); e.position.set(x + 13.4, .3, z + 4.2); scene.add(e); } addCirc(x + 13.4, z + 4.2, .12, T);
   carregarGLB('0ad/goat.glb').then(({ scene: src }) => {   // cabra do 0 A.D., a mesma do Nikos 1.0
     const b = new THREE.Box3().setFromObject(src), k = .92 / (b.max.y - b.min.y), c = b.getCenter(new THREE.Vector3());
     for (const [a, d, s, r] of [[x + 14.6, z + 3.4, .95, 2.1], [x + 12.6, z + 5.6, 1, .4], [x + 15, z + 5.6, .85, 4]]) {
@@ -597,6 +615,13 @@ function agrotera(scene, O) {
     }
   }).catch(e => console.warn('Cabras indisponíveis:', e && e.message));
   for (const [a, d] of [[14.6, 3.4], [12.6, 5.6], [15, 5.6]]) addCirc(x + a, z + d, .45, T);
+}
+function agrotera(scene, O) {
+  if (CAPELAS_NOVAS) return agroteraNova(scene);
+  const T = 'agrotera', { x, z } = AGROTERA;
+  templo(O, scene, T, { x, z, y: 0, dir: 'e', L: 12.7, W: 5.9, col: 4, r: .27, h: 4.1, ionica: true, duasFrentes: true, vestibulo: 2.3, tons: MARMORE, porta: [1.4, 2.9] });
+  altar(O, x + 11, 0, z, 1.2, 2.6, 1, T + '-altar'); fogo(scene, x + 11, 1.02, z, 1.2);
+  cabrasDaAgrotera(scene);
   pessoa(scene, x + 12.3, z - .6, [x + 11, z - .4], mulher(0, 0xe9dfc8, 0xe4dac4), { tarefa: braco(1, -1.15) });
   pessoa(scene, x + 12.6, z + 1.3, [x + 11, z], { tunic: 0xe6dcc4, himation: 0x8e3324, beard: true, skin: PELE[1], hair: CABELO[3] });
   pessoa(scene, x + 12.2, z + 4, [x + 14, z + 4.6], { short: true, tunic: 0x8a7a62, skin: PELE[2], hair: CABELO[0] });
