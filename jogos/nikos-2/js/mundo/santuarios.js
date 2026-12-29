@@ -5,7 +5,7 @@
 import { RIO_NOVO, CLEPSIDRA_NOVA, CAPELAS_NOVAS } from '../config.js';
 import { aguaIlisso } from './rios.js';
 import { Hg } from './planta.js';
-import { addOBB, addCirc, OCLUSORES } from './colisao.js';
+import { addOBB, addCirc, addPiso, OCLUSORES } from './colisao.js';
 import { novaObra, telhas, cumeeira, colunaDorica, COR } from './agora-obra.js';
 import { VISITAS, abrirLote } from './casas-visita.js';
 import { criarFogo } from './fogo.js';
@@ -193,18 +193,47 @@ function painel(desenho) {
 }
 function quadro(scene, tex, x, y, z, w, h, ry) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: 0x2a241a })); m.position.set(x, y, z); m.rotation.y = ry; m.name = 'pintura de santuário'; scene.add(m); }
 
+// Teseion pela prancha C01 (D-181): mesmo lote, entrada e medidas; prédio, muro e cobertas vêm do Blender (teseion.glb)
+function teseionNovo(scene, v) {
+  const T = 'teseion', x = v.x, z = v.z, x0 = x - 8.5, x1 = x + 8.5, z0 = z - 6.75, z1 = z + 6.65, S = .6, zt = z - 2.2;   // zt: meio do templo
+  pecaCapela(scene, x, z, ['Teseion recinto', 'Teseion templo', 'Teseion telhado'], 'teseion', 0, 150).then(g => g && g.traverse(m => { if (m.isMesh && /dourado|Junta|Madeira/.test(m.material.name)) m.material.emissive.setHex(/dourado/.test(m.material.name) ? 0x191510 : 0x140e08); }));   // sombra mais clara
+  const par = (f, ...a) => { for (const s of [-1, 1]) f(s, ...a); }, lado = (s, a, b, c, d, tag = T) => barra(x + Math.min(s * a, s * b), x + Math.max(s * a, s * b), z + c, z + d, tag);
+  barra(x0, x1, z0, z0 + .42, T); par(s => { lado(s, 8.08, 8.5, -6.75, 6.65); lado(s, 1.5, 8.5, 6.2, 6.7); lado(s, 1.3, 1.55, 4.8, 6.2); });
+  // degraus e pórtico: dá para subir; a sala fica atrás da grade
+  [[3.36, 4.26, .2], [3.08, 3.98, .4], [2.8, 3.7, S]].reverse().forEach(([a, b, y]) => addPiso(x - a, x + a, zt - b, zt + b, y));
+  barra(x - 2.55, x + 2.55, zt - 3.5, zt + 1.78, T); par((s, i) => { for (const a of [.707, 2.12]) addCirc(x + s * a, zt + 3.22, .38, T); });
+  addOBB(x, z + 4.05, .95, .72, 0, T + '-altar'); fogo(scene, x, 1.16, z + 4.05, .8);
+  par(s => { lado(s, 7.35, 7.85, 1.5, 3.3); lado(s, 4.15, 7.85, -4.25, -3.88); for (const a of [4.15, 7.85]) addCirc(x + s * a, z - 2, .14, T); });
+  // câmera: paredes da sala e painéis
+  const oculta = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }), caixa = (cx, cy, cz, w, h, d) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), oculta); o.position.set(cx, cy, cz); o.name = T + ' · barreira da câmera'; scene.add(o); o.updateMatrixWorld(true); OCLUSORES.push(o); };
+  caixa(x, 2.4, zt - .86, 5.1, 3.7, 5.26); par(s => caixa(x + s * 6, 1.3, z - 4.07, 3.6, 2, .2));
+  const [az, ce] = pinturasTeseion(); quadro(scene, az, x - 6, 1.3, z - 4.0, 3.36, 1.56, 0); quadro(scene, ce, x + 6, 1.3, z - 4.0, 3.36, 1.56, 0);
+  arquivoCapela('teseion').then(src => { const g = new THREE.Group(), o = pecaDe(src, 'Teseu'); o.traverse(m => { if (m.isMesh) m.material.emissive.setHex(0x100e0a); }); g.add(o); g.name = 'Teseu'; g.position.set(x, S + .84, zt - 2.5); g.scale.setScalar(.92); scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe: 60 }); }).catch(e => console.warn('Estátua de Teseu indisponível:', e && e.message));
+  // quem pede proteção senta na base do altar; um cidadão ouve
+  pessoa(scene, x - .9, z + 4.05, [x - 4, z + 4.4], { short: true, tunic: 0x9a8a6c, skin: PELE[2], hair: CABELO[0] }, { y: 0, sentada: .36, colide: false });
+  pessoa(scene, x - 2.0, z + 4.3, [x - .8, z + 4.05], { tunic: 0xe6dcc4, himation: 0xcbbd9c, beard: true, skin: PELE[0], hair: CABELO[3] }, { y: .05 });
+  pessoa(scene, x + 4.7, z - 1.3, [x + 6.3, z - 4], { tunic: 0xd9cdb0, himation: 0x58627a, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .05, tarefa: braco(1, -1.1) });
+  pessoa(scene, x + 7.52, z + 2.7, [x, z + 2.2], { tunic: 0xe4dac4, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[3] }, { y: 0, sentada: .53, colide: false });
+  pessoa(scene, x + 1.45, zt + 2.55, [x, zt], { short: true, tunic: 0xb98a4a, skin: PELE[0], hair: CABELO[2] }, { y: S });
+  SANTUARIOS.arvores.push([x - 6.9, z - .2, .8, 1], [x + 7.0, z - .3, .8, 4], [x - 5.4, z + 4.5, .95, 2], [x + 5.3, z + 4.5, .95, 5], [x - 6.6, z - 5.6, .75, 3]); SANTUARIOS.ciprestes.push([x + 6.4, z - 5.5, .82, 1], [x - 4.3, z - 5.7, .78, 2]);
+  cartao('s_teseion', [x + 2.3, z + 3.9], [x, z - 1.75, 2.6], 'Atenas');
+}
+function pinturasTeseion() {   // citadas por Pausânias: atenienses contra amazonas; centauros e lápitas (P: o desenho é do jogo)
+  const az = painel(({ gente, cavalo }) => { cavalo(130, 232, 170, '#5a3a24'); gente(128, 150, 105, '#8e3b28'); gente(225, 232, 165, '#2c211b', -1, true); gente(330, 232, 165, '#2c211b', 1, true); cavalo(425, 232, 160, '#2c211b', -1); gente(424, 158, 100, '#8e3b28', -1); });
+  const ce = painel(({ gente, cavalo }) => { cavalo(120, 232, 150, '#5a3a24'); gente(170, 178, 120, '#5a3a24'); gente(255, 232, 170, '#2c211b', -1); cavalo(425, 232, 150, '#5a3a24', -1); gente(375, 178, 120, '#5a3a24', -1); gente(312, 232, 165, '#8e3b28', 1, true); });
+  return [az, ce];
+}
 function teseion(scene, O) {
   const v = VISITAS.find(q => q.id === 's_teseion'); if (!v || !v.e) return;
   abrirLote(v);
+  if (CAPELAS_NOVAS) return teseionNovo(scene, v);
   const T = 'teseion', x0 = v.x - v.w / 2, x1 = v.x + v.w / 2, z0 = v.z - v.d / 2, z1 = v.z + v.d / 2 - .1, y = v.cota, m = v.x;   // rua ao sul
   O.cx('terra', x0, x1, y - .4, y + .05, z0, z1, 0xb59c72);
   const hm = 2.3; muro(O, x0, x0 + .35, z0, z1, y, hm, T); muro(O, x1 - .35, x1, z0, z1, y, hm, T); muro(O, x0 + .35, x1 - .35, z0, z0 + .35, y, hm, T);
   muro(O, x0 + .35, m - 1.5, z1 - .35, z1, y, hm, T); muro(O, m + 1.5, x1 - .35, z1 - .35, z1, y, hm, T);
   for (const s of [-1, 1]) { O.box('reboco', m + s * 1.5, y, z1 - .18, .5, 2.75, .56, POROS[2]); } O.box('reboco', m, y + 2.75, z1 - .18, 3.9, .34, .66, POROS[0]);
   const q = templo(O, scene, T, { x: m, z: z0 + 4.55, y: y + .03, dir: 's', L: 7.4, W: 5.6, col: 4, r: .3, h: 3.1, vestibulo: 2 });
-  // duas pinturas citadas por Pausânias: atenienses contra amazonas; centauros e lápitas (P: o desenho é do jogo)
-  const az = painel(({ gente, cavalo }) => { cavalo(130, 232, 170, '#5a3a24'); gente(128, 150, 105, '#8e3b28'); gente(225, 232, 165, '#2c211b', -1, true); gente(330, 232, 165, '#2c211b', 1, true); cavalo(425, 232, 160, '#2c211b', -1); gente(424, 158, 100, '#8e3b28', -1); });
-  const ce = painel(({ gente, cavalo }) => { cavalo(120, 232, 150, '#5a3a24'); gente(170, 178, 120, '#5a3a24'); gente(255, 232, 170, '#2c211b', -1); cavalo(425, 232, 150, '#5a3a24', -1); gente(375, 178, 120, '#5a3a24', -1); gente(312, 232, 165, '#8e3b28', 1, true); });
+  const [az, ce] = pinturasTeseion();
   [[az, -1], [ce, 1]].forEach(([t, s]) => quadro(scene, t, m + s * 6, y + 1.35, z0 + .37, 4, 1.7, 0));
   // coberta de madeira sobre as pinturas
   for (const s of [-1, 1]) { const a = m + s * 6; O.viga('madeira', [a - 2, y + 2.3, z0 + 1.5], [a + 2, y + 2.3, z0 + 1.5], .14, COR.madeira); for (const k of [-1.9, 1.9]) { O.box('madeira', a + k, y, z0 + 1.5, .14, 2.3, .14, COR.madeira); addCirc(a + k, z0 + 1.5, .12, T); }
@@ -361,7 +390,7 @@ export function pecaCapela(scene, x, z, nomes, arq = 'santuarios', giro = 0, lon
   return arquivoCapela(arq).then(src => { for (const n of nomes) {
     const o = pecaDe(src, n);
     o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (/telhado/.test(n)) OCLUSORES.push(m); } }); g.add(o);
-  } g.updateMatrixWorld(true); }).catch(e => console.warn('Capela indisponível:', e && e.message));
+  } g.updateMatrixWorld(true); return g; }).catch(e => console.warn('Capela indisponível:', e && e.message));
 }
 function pandemosNovo(scene, O) {
   const T = 'pandemos', x = 22.9, z = 115.9, piso = .43;

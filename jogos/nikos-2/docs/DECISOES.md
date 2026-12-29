@@ -1604,3 +1604,14 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Mudou de lugar:** o ponto do cartão foi 0,3 u para oeste e a mesa da lira e do aulo 1,3 u para o sul, por causa da escada.
 - **Modelo:** `modelos/santuarios/odeao.glb`, feito por `fonte/gerar_odeao.py`; pisos, barreiras e gente em `js/mundo/odeao.js`. `?odeao=antigo` volta ao que era.
 - **Não testado** (adiado a pedido do professor): entrar andando, a câmera dentro do salão, `acropole-teatro.js`, `novos-assets.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
+
+## D-181 — Teseion pela prancha C01 (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Pode fazer o Teseion. Comparo com a prancha e refaço o que faltar; os testes continuam para depois" (29/12/2026).
+- **Refeito, no mesmo lote e com as mesmas medidas:** muro de blocos com 2,3 de altura, portão de 3 u com pilares e folhas de madeira, caminho de lajes, templo de quatro colunas com friso azul e vermelho e telhado de telhas, altar com grinalda e braseiro, dois bancos, oliveiras, ciprestes e arbustos.
+- **Pinturas:** os mesmos dois desenhos, agora em painéis soltos sob cobertas de madeira e telhas, como na planta da prancha.
+- **Templo:** dá para subir os degraus. A porta fica aberta, com uma grade baixa: vê-se a estátua, mas não se entra.
+- **Diferenças da prancha:** a estátua é um guerreiro de elmo e lança (modelo dos Dióscuros, em mármore), não a figura de manto do corte; lajes na rua só diante do portão; sem a pessoa andando na rua. A pessoa que pede proteção senta na base do altar, porque o cartão fala dela.
+- **Modelo:** `modelos/santuarios/teseion.glb` (3,3 MB), feito por `fonte/gerar_teseion.py`. `?capelas=antigas` volta ao que era.
+- **Não testado** (adiado a pedido do professor): andar pelo recinto e subir os degraus, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
+- **Seguem sem comparar item por item:** Aglauro (C03) e Ártemis Agrótera (C09).
