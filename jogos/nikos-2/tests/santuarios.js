@@ -4,7 +4,7 @@ export async function rodar() {
   const R = { passos: [] }, ok = (nome, cond, info) => { R.passos.push({ nome, ok: !!cond, info }); };
   const { colisao: C, CARTOES, scene } = window.__nikos2, { D } = await import('../js/mundo/planta.js'), { SANTUARIOS, TRIPODES } = await import('../js/mundo/santuarios.js'), { MORADORES } = await import('../js/mundo/gente-casas.js'), { SOLEIRAS } = await import('../js/mundo/casas-bairro.js'), { MOV } = await import('../js/config.js');
   const ids = ['s_teseion', 's_dioscuros', 's_aglauro', 's_clepsidra', 's_pandemos', 's_tripodes', 's_ninfa', 's_calirroe', 's_agrotera'];
-  await SANTUARIOS.pronto; ok('Santuários montados', SANTUARIOS.ok && SANTUARIOS.tripodes === TRIPODES.length && SANTUARIOS.fogos.length >= 7, SANTUARIOS.fogos.length);
+  await SANTUARIOS.pronto; ok('Santuários montados', SANTUARIOS.ok && SANTUARIOS.tripodes === TRIPODES.length && SANTUARIOS.fogos.length >= 6, SANTUARIOS.fogos.length);
   // área alcançada a pé desde a rua, na cidade e fora da muralha
   const s = .5, k = (i, j) => i * 4001 + j, vis = new Set(), fila = [[0, 88]];   // começa em (0, 44), na Via Panatenaica
   vis.add(k(0, 88));

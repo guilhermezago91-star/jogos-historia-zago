@@ -63,6 +63,7 @@ export function montarComercio(pai, zea, bairro) {
     for (const s of [-1, 1]) for (const v of [-1, -5, -9, -12 - 2 / 3, -15 - 1 / 3, -18]) addCirc(...O.mundo(CAIS + s * 2.27, v), .23, 'pireu');
     /* navios: um descarrega trigo no cais novo, outro chega de vela aberta, e mais uma trirreme repousa no segundo abrigo */
     const chega = doPorto(bairro, 'Mercante', -37, -13.5, -1.12, .12, 1, .78), vela = acha('Vela').clone(true); vela.position.set(0, 9.95, 0); vela.traverse(m => { if (m.isMesh) m.castShadow = true; }); chega.add(vela);
+    for (const [x, z, R] of [[-234.3, 224.3, 1.1]]) addCirc(x, z, R, 'pireu:proa');   // a proa avança sobre a areia (D-184)
     PORTO.navios = [doPorto(bairro, 'Mercante', CAIS + 5.9, -12.5, -1.33, Math.PI), chega]; PORTO.vela = vela;
     const guardada = doPorto(bairro, 'Trirreme_Guardada', -43, 23, 1.55, Math.PI); guardada.rotation.order = 'YXZ'; guardada.rotation.x = -Math.atan(1 / 14);
     sacos = [0, 1].map(() => { const s = acha('Fardo').clone(true); s.visible = false; G.add(s); return s; });

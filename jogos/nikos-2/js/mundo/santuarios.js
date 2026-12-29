@@ -198,11 +198,11 @@ function teseionNovo(scene, v) {
   const T = 'teseion', x = v.x, z = v.z, x0 = x - 8.5, x1 = x + 8.5, z0 = z - 6.75, z1 = z + 6.65, S = .6, zt = z - 2.2;   // zt: meio do templo
   pecaCapela(scene, x, z, ['Teseion recinto', 'Teseion templo', 'Teseion telhado'], 'teseion', 0, 150).then(g => g && g.traverse(m => { if (m.isMesh && /dourado|Junta|Madeira/.test(m.material.name)) m.material.emissive.setHex(/dourado/.test(m.material.name) ? 0x191510 : 0x140e08); }));   // sombra mais clara
   const par = (f, ...a) => { for (const s of [-1, 1]) f(s, ...a); }, lado = (s, a, b, c, d, tag = T) => barra(x + Math.min(s * a, s * b), x + Math.max(s * a, s * b), z + c, z + d, tag);
-  barra(x0, x1, z0, z0 + .42, T); par(s => { lado(s, 8.08, 8.5, -6.75, 6.65); lado(s, 1.5, 8.5, 6.2, 6.7); lado(s, 1.3, 1.55, 4.8, 6.2); });
+  barra(x0, x1, z0, z0 + .42, T); par(s => { lado(s, 8.08, 8.5, -6.75, 6.65); lado(s, 1.5, 8.5, 6.2, 6.7); lado(s, 1.5, 2.8, 5.94, 6.2); });
   // degraus e pórtico: dá para subir; a sala fica atrás da grade
   [[3.36, 4.26, .2], [3.08, 3.98, .4], [2.8, 3.7, S]].reverse().forEach(([a, b, y]) => addPiso(x - a, x + a, zt - b, zt + b, y));
   barra(x - 2.55, x + 2.55, zt - 3.5, zt + 1.78, T); par((s, i) => { for (const a of [.707, 2.12]) addCirc(x + s * a, zt + 3.22, .38, T); });
-  addOBB(x, z + 4.05, .95, .72, 0, T + '-altar'); fogo(scene, x, 1.16, z + 4.05, .8);
+  addOBB(x, z + 3.6, .95, .72, 0, T + '-altar'); fogo(scene, x, 1.16, z + 3.6, .8);
   par(s => { lado(s, 7.35, 7.85, 1.5, 3.3); lado(s, 4.15, 7.85, -4.25, -3.88); for (const a of [4.15, 7.85]) addCirc(x + s * a, z - 2, .14, T); });
   // câmera: paredes da sala e painéis
   const oculta = new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }), caixa = (cx, cy, cz, w, h, d) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), oculta); o.position.set(cx, cy, cz); o.name = T + ' · barreira da câmera'; scene.add(o); o.updateMatrixWorld(true); OCLUSORES.push(o); };
@@ -210,8 +210,8 @@ function teseionNovo(scene, v) {
   const [az, ce] = pinturasTeseion(); quadro(scene, az, x - 6, 1.3, z - 4.0, 3.36, 1.56, 0); quadro(scene, ce, x + 6, 1.3, z - 4.0, 3.36, 1.56, 0);
   arquivoCapela('teseion').then(src => { const g = new THREE.Group(), o = pecaDe(src, 'Teseu'); o.traverse(m => { if (m.isMesh) m.material.emissive.setHex(0x100e0a); }); g.add(o); g.name = 'Teseu'; g.position.set(x, S + .84, zt - 2.5); g.scale.setScalar(.92); scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe: 60 }); }).catch(e => console.warn('Estátua de Teseu indisponível:', e && e.message));
   // quem pede proteção senta na base do altar; um cidadão ouve
-  pessoa(scene, x - .9, z + 4.05, [x - 4, z + 4.4], { short: true, tunic: 0x9a8a6c, skin: PELE[2], hair: CABELO[0] }, { y: 0, sentada: .36, colide: false });
-  pessoa(scene, x - 2.0, z + 4.3, [x - .8, z + 4.05], { tunic: 0xe6dcc4, himation: 0xcbbd9c, beard: true, skin: PELE[0], hair: CABELO[3] }, { y: .05 });
+  pessoa(scene, x - .9, z + 3.6, [x - 4, z + 3.95], { short: true, tunic: 0x9a8a6c, skin: PELE[2], hair: CABELO[0] }, { y: 0, sentada: .36, colide: false });
+  pessoa(scene, x - 2.0, z + 3.85, [x - .8, z + 3.6], { tunic: 0xe6dcc4, himation: 0xcbbd9c, beard: true, skin: PELE[0], hair: CABELO[3] }, { y: .05 });
   pessoa(scene, x + 4.7, z - 1.3, [x + 6.3, z - 4], { tunic: 0xd9cdb0, himation: 0x58627a, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .05, tarefa: braco(1, -1.1) });
   pessoa(scene, x + 7.52, z + 2.7, [x, z + 2.2], { tunic: 0xe4dac4, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[3] }, { y: 0, sentada: .53, colide: false });
   pessoa(scene, x + 1.45, zt + 2.55, [x, zt], { short: true, tunic: 0xb98a4a, skin: PELE[0], hair: CABELO[2] }, { y: S });
@@ -334,7 +334,7 @@ function aglauroNovo(scene) {
   const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), d = k.createRadialGradient(32, 32, 2, 32, 32, 32); d.addColorStop(0, 'rgba(255,170,80,.75)'); d.addColorStop(.45, 'rgba(230,120,45,.28)'); d.addColorStop(1, 'rgba(200,90,30,0)'); k.fillStyle = d; k.fillRect(0, 0, 64, 64);
   const b = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, opacity: .8 })); b.position.set(120.9, 6.9, z); b.scale.set(5.2, 4, 1); b.name = 'brilho da gruta'; scene.add(b); SANTUARIOS.detalhes.push({ m: b, x, z, longe: 90 });
   // um jovem jura e a sacerdotisa acompanha
-  const j = pessoa(scene, x + 1.1, z + 1.0, [x, z], { short: true, tunic: 0xe9e1cf, himation: 0x6b4a34, skin: PELE[1], hair: CABELO[0] }); j.raiseT = 1;
+  const j = pessoa(scene, x + 1.05, z + .25, [x, z], { short: true, tunic: 0xe9e1cf, himation: 0x6b4a34, skin: PELE[1], hair: CABELO[0] }); j.raiseT = 1;
   pessoa(scene, x + .3, z + 1.65, [x + .2, z], mulher(0, 0xe9dfc8, 0xd8c6a4), { tarefa: braco(1, -.95) });
   pessoa(scene, 130.9, z - 1.25, [127.6, z], { tunic: 0xd9cdb0, himation: 0x8d8467, beard: true, skin: PELE[0], hair: CABELO[3] });
   SANTUARIOS.ciprestes.push([124.7, 73.1, .8, 1]);
@@ -414,8 +414,10 @@ function pandemosNovo(scene, O) {
   const T = 'pandemos', x = 22.9, z = 115.9, piso = .43;
   pecaCapela(scene, x, z, ['Pandemos', 'Pandemos telhado']);
   for (const [s, tom, r] of [[-1, 0xd2c7b1, .84], [1, 0xc9bda5, .8]]) estatua(scene, x + s * .62, piso + .53, z - .62, 0, { dress: true, himation: 1, veil: s > 0 ? 1 : undefined, coroa: s < 0, braco: [s < 0 ? 1 : 0, -.95] }, r, tom);
-  addOBB(x, z + .03, 2.02, 1.55, 0, T); for (const s of [-1, 1]) { addCirc(x + s * 2.42, z + 1.05, .4, T + '-vaso'); addOBB(x + s * 3.3, z - .35, 1.1, .75, 0, T); }
-  addOBB(x, z + 3, .8, .62, 0, T + '-altar'); fogo(scene, x, .88, z + 3, .8);
+  addOBB(x, z + .03, 2.02, 1.55, 0, T); for (const s of [-1, 1]) addCirc(x + s * 2.42, z + .9, .34, T + '-vaso');
+  // mureta oeste recuada para fora da rua do teatro (D-184) e pedras com barreira
+  addOBB(x + 3.3, z - .35, 1.1, .75, 0, T); for (const [a, b, r] of [[-2.7, .1, .4], [-3.2, -.35, .4], [-3.5, -.9, .4], [-3.7, -1.6, .4], [-2.95, -1.3, .65], [-2.5, -2.2, .75], [-4.1, -2.3, .45], [3.1, -1.4, .75]]) addCirc(x + a, z + b, r, T);
+  addOBB(x, z + 3, .62, .46, 0, T + '-altar'); fogo(scene, x, .88, z + 3, .8);
   const pomba = (a, b, c, g, k = 1) => {   // pomba branca: corpo, cabeça, bico, cauda e asas fechadas
     const f = (geo, cor, dx, dy, dz, o = {}) => O.parte('liso', geo, cor, a + (Math.sin(g) * dz + Math.cos(g) * dx) * k, b + dy * k, c + (Math.cos(g) * dz - Math.sin(g) * dx) * k, { ry: g, ...o });
     f(new THREE.SphereGeometry(.085 * k, 10, 8), 0xf7f3ea, 0, .095, 0, { sx: .85, sy: .85, sz: 1.45 }); f(new THREE.SphereGeometry(.045 * k, 8, 6), 0xf7f3ea, 0, .185, .1); f(new THREE.SphereGeometry(.016 * k, 6, 4), 0xc98a5a, 0, .18, .148);
@@ -423,7 +425,7 @@ function pandemosNovo(scene, O) {
   };
   pomba(x - 1.05, 3.62, z + .55, .5); pomba(x + .12, 4.03, z + .95, -.4); pomba(x + 1.62, .07, z + 1.95, 1.2); pomba(x - 1.45, .07, z + 2.25, 2.6); pomba(x - 1.1, .07, z + 2.6, 4.3, .92); pomba(x + 1.5, .07, z + 3.5, 5.2); pomba(x + .3, .87, z + 2.72, 1, .92);
   pessoa(scene, x + .35, z + 4.15, [x, z + 1], mulher(0, 0xd8a98c), { y: .07, tarefa: braco(1, -1.2) });
-  pessoa(scene, x - 2.55, z + 3.3, [x - .2, z + 1], { tunic: 0xe9e1cf, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .07 });
+  pessoa(scene, x - 1.65, z + 1.85, [x - .2, z + 1], { tunic: 0xe9e1cf, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .07 });
   SANTUARIOS.arvores.push([x + 4.1, z - 1.6, 1.05, 2]); SANTUARIOS.ciprestes.push([x - 3.9, z - 1.7, .82, 1]);
   cartao('s_pandemos', [x + 2.4, z + 5.1], [x, z, 1.8], 'Acrópole');
 }

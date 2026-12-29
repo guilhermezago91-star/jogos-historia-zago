@@ -1639,3 +1639,13 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Abertura que trava (corrige a D-182):** a fila curta do script explica só um caso. As quedas deste trabalho ("Target crashed") aconteceram enquanto outra conversa media o jogo no mesmo computador; numa delas a memória livre chegou a 0,4 GB. Com o computador livre, abriu normalmente. Repetido em 29/12/2026 sem outro teste ao lado: duas aberturas seguidas sem queda (cerca de 30 s cada, com as fotos). Isso aponta para a disputa de memória, mas o consumo do jogo ainda não foi medido, e importa para o computador da escola.
 - **Não testado** (adiado a pedido do professor): subir, entrar, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
 - **Com isto, os nove santuários com prancha (C01 a C09) foram comparados,** exceto a Calírroe, feita antes por outra decisão.
+
+## D-184 — Caminhada pelos lugares da D-174 a D-183 (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Ando pelos lugares novos e confiro entradas, paredes e câmera; fluidez fica para depois" (29/12/2026).
+- **Teste novo:** `tests/caminhada.js`. Nikos anda com a tecla W até cada ponto de 12 áreas; anota onde prende, o que atravessa, barreiras sem nada visível e câmera com algo na frente.
+- **Corrigido:** Teseion, em que não se entrava (as folhas do portão iam até o altar: agora abrem encostadas no muro, e o altar recuou 0,45); Pândemos, cuja mureta oeste, altar e um fiel invadiam a rua do teatro da Planta C, e pedras sem barreira; Aglauro, cuja passagem para o sul estava com 0,5 a 0,75 u por causa do jovem; Pireu, em que se atravessava a proa do navio na areia.
+- **Teste ajustado:** `santuarios.js` esperava 7 fogos; são 6 desde a D-178, porque o altar da Ninfa tem carvão sem chama, como na prancha.
+- **Resultado final:** 12 áreas sem prender; `santuarios.js` 15/15, `campo-e-porto.js` 9/9, `novos-assets.js` 20/20.
+- **Aceito como está:** no Odeão as colunas passam na frente da câmera; no Teseion o vão entre colunas (0,65) é menor que Nikos (1,1), então se sobe nos degraus mas não se entra no pórtico; pedras, plantas e móveis pequenos sem barreira na aldeia, no campo e nos quintais do Pireu.
+- **Não testado:** fluidez e memória, `fumaca.js`, teste completo, celular e computador da escola.

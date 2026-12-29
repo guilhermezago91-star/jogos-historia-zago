@@ -21,10 +21,10 @@ for s in (-1, 1):
     muro_(s*(BX-g), YS+G, s*(BX-g), YN-G); a, b = sorted((s*1.8, s*BX)); muro_(a, YS+g, b, YS+g)
     for z0, z1 in ((-.3, .5), (.5, 1.1), (1.1, 1.7), (1.7, 2.3), (2.3, 2.62)): p.bloco(s*1.8-.3, s*1.8+.3, YS+g-.3, YS+g+.3, z0+.004, z1-.004, r, .02)
     p.bloco(s*1.8-.38, s*1.8+.38, YS+g-.38, YS+g+.38, 2.62, 2.80, r, .035)
-    for k in range(6): viga((s*1.45, YS+.6+k*.21, .1), (s*1.45, YS+.6+k*.21, 2.1), .2, .06)              # folha do portão, aberta para dentro
-    for z in (.35, 1.05, 1.75): viga((s*1.40, YS+.5, z), (s*1.40, YS+1.75, z), .05, .13)
+    for k in range(6): viga((s*(1.62+k*.21), YS+.6, .1), (s*(1.62+k*.21), YS+.6, 2.1), .2, .06)          # folha do portão, toda aberta, encostada no muro (D-184)
+    for z in (.35, 1.05, 1.75): viga((s*1.52, YS+.655, z), (s*2.77, YS+.655, z), .05, .13)
 malha(-1.3, 1.3, YS-.1, -2.12, 4, 6); malha(-2.2, 2.2, YS-1.7, YS-.1, 6, 2)                              # caminho do portão ao templo e lajes na rua
-y = -4.05; p.bloco(-.95, .95, y-.72, y+.72, 0, .34, r, .03)                                               # altar: base larga, onde se senta
+y = -3.6; p.bloco(-.95, .95, y-.72, y+.72, 0, .34, r, .03)                                               # altar: base larga, onde se senta
 for i, (z0, z1) in enumerate(((.34, .62), (.62, .92))): fiada(-.6, .6, y-.42, y+.42, z0, z1, 1 if i else .6, .5, .8, irr=.004)
 p.bloco(-.7, .7, y-.52, y+.52, .92, 1.06, r, .025); torno(0, y, 1.06, [(.12, 0), (.2, .03), (.34, .13), (.36, .17), (.31, .16), (.18, .06), (0, .05)], BRONZE, 20)
 for s in (-1, 1):                                                                                      # grinalda de folhas dos dois lados
