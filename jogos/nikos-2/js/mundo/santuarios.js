@@ -323,7 +323,25 @@ function dioscuros(scene, O) {
 }
 
 /* ---------- 3. Aglauro: a gruta grande da encosta leste, com altar embaixo ---------- */
+// Aglauro pela prancha C03 (D-182): altares, nicho e ofertas nos lugares de sempre; a gruta é da rocha da Acrópole e continua sem acesso
+function aglauroNovo(scene) {
+  const T = 'aglauro', x = 126.1, z = 78.2;
+  pecaCapela(scene, x, z, ['Aglauro rocha', 'Aglauro altares'], 'aglauro', 0, 170).then(g => g && g.traverse(m => { if (!m.isMesh) return; if (/dourado/.test(m.material.name)) m.material.emissive.setHex(0x191510); if (/encosta/.test(m.material.name)) m.material.emissive.setHex(0x080603); if (/rocha/.test(m.parent.name + m.name)) OCLUSORES.push(m); }));
+  barra(124.2, 125.5, z - 4.2, z + 4.4, T); addOBB(x, z, .46, .56, 0, T + '-altar'); addCirc(x - .02, z - 1.0, .3, T); addCirc(x - .1, z + .95, .22, T); for (const s of [2.3, 3.15, -3.1]) addCirc(x - .5, z + s, .5, T);
+  addCirc(x + 3.4, z - 1.55, .3, T); addCirc(x + 4.6, z - 1.75, .2, T);
+  fogo(scene, 121.7, 6.24, z, 1.1); fogo(scene, x, .92, z, .7);
+  // o fogo clareia o fundo da gruta: um brilho pintado, sem luz de verdade
+  const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), d = k.createRadialGradient(32, 32, 2, 32, 32, 32); d.addColorStop(0, 'rgba(255,170,80,.75)'); d.addColorStop(.45, 'rgba(230,120,45,.28)'); d.addColorStop(1, 'rgba(200,90,30,0)'); k.fillStyle = d; k.fillRect(0, 0, 64, 64);
+  const b = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), blending: THREE.AdditiveBlending, depthWrite: false, opacity: .8 })); b.position.set(120.9, 6.9, z); b.scale.set(5.2, 4, 1); b.name = 'brilho da gruta'; scene.add(b); SANTUARIOS.detalhes.push({ m: b, x, z, longe: 90 });
+  // um jovem jura e a sacerdotisa acompanha
+  const j = pessoa(scene, x + 1.1, z + 1.0, [x, z], { short: true, tunic: 0xe9e1cf, himation: 0x6b4a34, skin: PELE[1], hair: CABELO[0] }); j.raiseT = 1;
+  pessoa(scene, x + .3, z + 1.65, [x + .2, z], mulher(0, 0xe9dfc8, 0xd8c6a4), { tarefa: braco(1, -.95) });
+  pessoa(scene, 130.9, z - 1.25, [127.6, z], { tunic: 0xd9cdb0, himation: 0x8d8467, beard: true, skin: PELE[0], hair: CABELO[3] });
+  SANTUARIOS.ciprestes.push([124.7, 73.1, .8, 1]);
+  cartao('s_aglauro', [128.7, z + 1], [124, z, 3.4], 'Acrópole');
+}
 function aglauro(scene, O) {
+  if (CAPELAS_NOVAS) return aglauroNovo(scene);
   const T = 'aglauro', z = 78.2;
   // placa de oferenda e nicho cortado na rocha, no lugar de uma subida que ninguém conhece
   parede(O, 124.55, 124.95, .3, 1.75, z - .62, z + .62); O.cx('liso', 124.95, 124.97, .72, 1.5, z - .34, z + .34, 0x5a4c3a); O.box('reboco', 125.05, .62, z, .3, .1, 1, POROS[2]); addOBB(124.8, z, .4, .75, 0, T);

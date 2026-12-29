@@ -30,7 +30,7 @@ p.bloco(-.7, .7, y-.52, y+.52, .92, 1.06, r, .025); torno(0, y, 1.06, [(.12, 0),
 for s in (-1, 1):                                                                                      # grinalda de folhas dos dois lados
     for k in range(15):
         u = -1+k/7; c = Vector((u*.36, y+s*.44, .84-.24*(1-u*u)))
-        for f in (-1, 0, 1): d = Vector((math.sin(f*.9+u), 0, -math.cos(f*.9+u)))*.09; l = Vector((-d.z, 0, d.x))*.3; q = [c, c+d*.5+l, c+d, c+d*.5-l]; p.plano(q, FOLHA); p.plano(q[::-1], FOLHA)
+        for f in (-1, 0, 1): d = Vector((math.sin(f*.9+u), 0, -math.cos(f*.9+u)))*.09; l = Vector((-d.z, 0, d.x))*.3; q = [c, c+d*.5+l, c+d, c+d*.5-l]; w_ = .25+r.uniform(.04, .16); UV = [(w_, .12), (w_+.02, .5), (w_, .97), (w_, .5)]; p.face(q, UV, FOLHA); p.face(q[::-1], UV[::-1], FOLHA)
 for s in (-1, 1):                                                                                      # bancos de pedra junto dos muros
     p.bloco(s*7.6-.25, s*7.6+.25, -3.25, -1.55, .40, .52, r, .025); [p.bloco(s*7.6-.2, s*7.6+.2, w-.12, w+.12, 0, .40, r, .02) for w in (-3.0, -1.8)]
     c = s*6.0                                                                                           # coberta de madeira do painel

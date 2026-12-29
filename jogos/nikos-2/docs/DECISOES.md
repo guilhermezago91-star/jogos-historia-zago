@@ -1615,3 +1615,15 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Modelo:** `modelos/santuarios/teseion.glb` (3,3 MB), feito por `fonte/gerar_teseion.py`. `?capelas=antigas` volta ao que era.
 - **Não testado** (adiado a pedido do professor): andar pelo recinto e subir os degraus, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
 - **Seguem sem comparar item por item:** Aglauro (C03) e Ártemis Agrótera (C09).
+
+## D-182 — Santuário de Aglauro pela prancha C03 (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Pode fazer o Aglauro. Comparo com a prancha e refaço o que faltar; testes continuam para depois" (29/12/2026).
+- **Refeito, nas posições da prancha (que são as de sempre):** pé da encosta em rocha de faces irregulares, nicho talhado com coroa de folhas, tigela, jarro e pães, os dois altares de calcário com moldura e tigela de fogo, ânfora pintada, jarros, pedras, cascalho, moitas e lavanda; brilho do fogo dentro da gruta (pintado, sem luz de verdade); um cipreste novo ao norte.
+- **Mantido:** a gruta é a da rocha da Acrópole (não foi mexida) e continua sem escada nem acesso. O jovem, a sacerdotisa e o homem que assiste continuam, porque o cartão fala do juramento; o jovem e a sacerdotisa foram para o lado sul do altar.
+- **Diferenças da prancha:** a encosta do jogo é mais alta e mais clara; vegetação menos densa; figuras da ânfora são só silhuetas; as rotinas da devota, do morador e da criança não foram feitas.
+- **Modelo:** `modelos/santuarios/aglauro.glb` (1,2 MB), feito por `fonte/gerar_aglauro.py`. `?capelas=antigas` volta ao que era.
+- **Corrigido na D-181:** metade da grinalda do altar do Teseion estava marrom.
+- **Abertura que travava nas fotos:** no registro da vez em que o console foi guardado, o servidor do script de fotos recusava conexões (fila curta demais). Fila aumentada; as aberturas seguintes não travaram. A investigar se explica o `fumaca.js` que não terminou.
+- **Não testado** (adiado a pedido do professor): passar andando entre a rocha e as casas, câmera, `santuarios.js`, `fumaca.js`, fluidez, celular e computador da escola. Só foram olhadas fotos e o console.
+- **Segue sem comparar item por item:** Ártemis Agrótera (C09).
