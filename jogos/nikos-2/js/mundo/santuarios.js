@@ -257,7 +257,7 @@ function pinturasDioscuros(scene, x, y, cz) {   // argonautas e filhas de Leucip
 }
 function dioscurosNovo(scene) {
   const T = 'anakeion', x0 = 122.6, x1 = 134, z0 = 105.6, z1 = 115.2, cz = 110.4, e = .44;
-  pecaCapela(scene, 128.3, cz, ['Anakeion recinto'], 'tripodes'); pecaCapela(scene, 126.6, cz, ['Anakeion templo', 'Anakeion telhado'], 'tripodes', Math.PI / 2, 170);
+  pecaCapela(scene, 128.3, cz, ['Anakeion recinto'], 'tripodes', 0, 75); pecaCapela(scene, 126.6, cz, ['Anakeion templo', 'Anakeion telhado'], 'tripodes', Math.PI / 2, 120);   // D-185: distâncias medidas; além delas a peça não ocupa nenhum ponto que se note na tela
   pinturasDioscuros(scene, 127.7 + .035, 2, cz);
   barra(x0, x0 + e, z0, z1, T); barra(x0, x1, z0, z0 + e, T); barra(x0, x1, z1 - e, z1, T); barra(x1 - .5, x1 + .06, z0, cz - 1.4, T); barra(x1 - .5, x1 + .06, cz + 1.4, z1, T);
   addOBB(126.6, cz, 3.36, 2.96, 0, T); addOBB(131.3, cz, .52, .72, 0, T + '-altar'); fogo(scene, 131.3, .95, cz, .85);
@@ -277,14 +277,14 @@ const RUA_MUROS = [[146.87, 103.14, 145.53, 110.11], [145.1, 112.37, 144.1, 117.
 const RUA_CANTEIROS = [[143.99, 109.4, 143.53, 111.76], [128.14, 127.29, 126.63, 128.9], [135.63, 129.09, 133.72, 131.13], [129.96, 135.15, 127.92, 137.35]];
 function tripodesNovo(scene) {
   const T = 'tripode', alto = [.3, 1.2, 1.2];
-  pecaCapela(scene, 138, 118, ['Rua'], 'tripodes', 0, 150);
+  pecaCapela(scene, 138, 118, ['Rua'], 'tripodes', 0, 130);
   TRIPODES.forEach(([x, z, tipo]) => { const g = Math.atan2(z > 121 ? 30 : 52, z > 121 ? -28 : -10); if (tipo === 2) addCirc(x, z, .95, T); else addOBB(x, z, tipo ? .8 : .68, tipo ? .8 : .68, g, T); });
   for (const [L, e, t] of [[RUA_MUROS, .26, 'rua-muro'], [RUA_CANTEIROS, .4, 'rua-canteiro']]) for (const [a, b, c, d] of L) { const l = Math.hypot(c - a, d - b), n = Math.ceil(l / 1.2); for (let i = 0; i < n; i++) { const k = (i + .5) / n; addOBB(a + (c - a) * k, b + (d - b) * k, l / n / 2 + .02, e, giroOBB(c - a, d - b), t); } }
   addOBB(142.56, 121, 1.35, 1.05, giroOBB(-.272, .962), 'rua-banca');
   arquivoCapela('tripodes').then(src => pecaDe(src, 'Tripode').traverse(q => {
     if (!q.isMesh) return; const m = new THREE.InstancedMesh(q.geometry, new THREE.MeshPhongMaterial({ map: q.material.map, color: 0xb4b79c, shininess: 34, specular: 0x3a3620, emissive: 0x0c0a04 }), TRIPODES.length), o = new THREE.Object3D();
     TRIPODES.forEach(([x, z, tipo], i) => { o.position.set(x, alto[tipo], z); o.rotation.y = i * 1.3; o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
-    m.name = 'trípodes de bronze'; m.castShadow = true; m.frustumCulled = false; scene.add(m); SANTUARIOS.detalhes.push({ m, x: 134, z: 118, longe: 150 });
+    m.name = 'trípodes de bronze'; m.castShadow = true; m.frustumCulled = false; scene.add(m); SANTUARIOS.detalhes.push({ m, x: 134, z: 118, longe: 105 });
   })).catch(e => console.warn('Trípodes indisponíveis:', e && e.message)); SANTUARIOS.tripodes = TRIPODES.length;
   pessoa(scene, 141.9, 112.9, [143.6, 111.6], { tunic: 0xe6dcc4, himation: 0x8e3324, beard: true, skin: PELE[0], hair: CABELO[1] }, { tarefa: (f, t) => { f.arms[1].rotation.x = -1.4 + Math.sin(t * .9) * .15; } });
   pessoa(scene, 142.1, 114.1, [143.6, 111.6], { short: true, tunic: 0xcfc0a0, skin: PELE[1], hair: CABELO[2] });
@@ -326,7 +326,7 @@ function dioscuros(scene, O) {
 // Aglauro pela prancha C03 (D-182): altares, nicho e ofertas nos lugares de sempre; a gruta é da rocha da Acrópole e continua sem acesso
 function aglauroNovo(scene) {
   const T = 'aglauro', x = 126.1, z = 78.2;
-  pecaCapela(scene, x, z, ['Aglauro rocha', 'Aglauro altares'], 'aglauro', 0, 170).then(g => g && g.traverse(m => { if (!m.isMesh) return; if (/dourado/.test(m.material.name)) m.material.emissive.setHex(0x191510); if (/encosta/.test(m.material.name)) m.material.emissive.setHex(0x080603); if (/rocha/.test(m.parent.name + m.name)) OCLUSORES.push(m); }));
+  pecaCapela(scene, x, z, ['Aglauro rocha', 'Aglauro altares'], 'aglauro', 0, 150).then(g => g && g.traverse(m => { if (!m.isMesh) return; if (/dourado/.test(m.material.name)) m.material.emissive.setHex(0x191510); if (/encosta/.test(m.material.name)) m.material.emissive.setHex(0x080603); if (/rocha/.test(m.parent.name + m.name)) OCLUSORES.push(m); }));
   barra(124.2, 125.5, z - 4.2, z + 4.4, T); addOBB(x, z, .46, .56, 0, T + '-altar'); addCirc(x - .02, z - 1.0, .3, T); addCirc(x - .1, z + .95, .22, T); for (const s of [2.3, 3.15, -3.1]) addCirc(x - .5, z + s, .5, T);
   addCirc(x + 3.4, z - 1.55, .3, T); addCirc(x + 4.6, z - 1.75, .2, T);
   fogo(scene, 121.7, 6.24, z, 1.1); fogo(scene, x, .92, z, .7);

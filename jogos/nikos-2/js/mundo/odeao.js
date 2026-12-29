@@ -10,7 +10,7 @@ const PELE = [0xc79a74, 0xb4865f, 0xa87650], CABELO = [0x2e2018, 0x3a2a1c, 0x4a3
 
 export function construirOdeao(scene, { x, z, lado }) {
   const m = lado / 2, F = PISO_ODEAO, W = F + H;
-  pecaCapela(scene, x, z, ['Odeao'], 'odeao', 0, 400); pecaCapela(scene, x, z, ['Odeao dentro'], 'odeao', 0, 42);
+  pecaCapela(scene, x, z, ['Odeao'], 'odeao', 0, 250); pecaCapela(scene, x, z, ['Odeao dentro'], 'odeao', 0, 42);
   const barra = (x0, x1, z0, z1, tag = T) => addOBB(x + (x0 + x1) / 2, z + (z0 + z1) / 2, (x1 - x0) / 2, (z1 - z0) / 2, 0, tag);
   // chão: sala, pórtico e quatro degraus
   addPiso(x - 9.35, x + 6.5, z - 6.5, z + 6.5, F); for (let i = 0; i < 3; i++) addPiso(x - 10.55 + i * .3, x - 10.25 + i * .3, z - 6.15, z + 6.15, .18 * (i + 1)); addPiso(x - 9.65, x - 9.35, z - 6.15, z + 6.15, F);

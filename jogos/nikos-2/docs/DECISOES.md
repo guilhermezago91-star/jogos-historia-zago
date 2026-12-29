@@ -1649,3 +1649,13 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Resultado final:** 12 áreas sem prender; `santuarios.js` 15/15, `campo-e-porto.js` 9/9, `novos-assets.js` 20/20.
 - **Aceito como está:** no Odeão as colunas passam na frente da câmera; no Teseion o vão entre colunas (0,65) é menor que Nikos (1,1), então se sobe nos degraus mas não se entra no pórtico; pedras, plantas e móveis pequenos sem barreira na aldeia, no campo e nos quintais do Pireu.
 - **Não testado:** fluidez e memória, `fumaca.js`, teste completo, celular e computador da escola.
+
+## D-185 — Alívio de Ártemis e Pireu sem mudar a aparência (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Alivio Ártemis e Pireu sem mudar a aparência e meço de novo; nada sobe" (29/12/2026).
+- **Imagens repetidas:** os arquivos de santuários, Clepsidra, aldeia, campo e Pireu traziam as mesmas imagens; agora cada imagem fica uma vez só na memória (`dividirImagens`, em `js/motor/assets.js`). `?imagens=repetidas` desliga.
+- **Santuários distantes:** Dióscuros (recinto 130→75, templo 170→120), rua dos Trípodes (150→130), trípodes de bronze (150→105), Aglauro (170→150) e Odeão (400→250) deixam de ser desenhados mais cedo. Distâncias escolhidas por medição da tela, do chão e dos morros; a Ninfa ficou como estava porque aparecia do alto.
+- **Descartado:** tirar dos modelos as faces escondidas (só 4% a menos).
+- **Aparência:** 12 vistas antes e depois; a diferença é a mesma de duas fotos seguidas da versão nova, menos na vista de longe da Ártemis (0,06% da tela contra 0,01%).
+- **Resultado: ganho pequeno.** Duas medições por versão, no mesmo computador (Intel UHD 620), com variação grande entre medições iguais. Ártemis 27 quadros por segundo (site 27 e 30); Pireu, chegada, 42 e 51 (site 53 e 56). Pedidos de desenho na Ártemis: 1.332 → 1.320 (site 1.267). O Pireu segue um pouco mais pesado que no site, porque tem mais coisas.
+- **Testes:** `santuarios.js` 15/15, `campo-e-porto.js` 9/9, `novos-assets.js` 20/20. **Não testado:** `fumaca.js`, teste completo, celular e computador da escola.

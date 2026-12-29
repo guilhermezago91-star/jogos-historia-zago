@@ -83,12 +83,29 @@ export function carregarGLB(path) {
 }
 
 // Mesma ideia, para um arquivo desta pasta (relativo a jogo.html), como modelos/residencial/... (D-074). Mesmo cache.
+// D-185: estes arquivos trazem as mesmas imagens (pedra, telha, madeira…); cada imagem fica uma vez só na memória. ?imagens=repetidas desliga.
+const DIVIDEM = /imagens=repetidas/.test(location.search) ? /^$/ : /^modelos\/(santuarios|clepsidra|aldeia|campo|pireu-comercio)\//, IMAGENS = new Map();
+async function dividirImagens(g) {
+  const p = g.parser, J = p && p.json, chaves = new Map(), sobra = new Set(); if (!J || !J.images) return g;
+  for (let i = 0; i < J.images.length; i++) {   // a chave é o próprio conteúdo da imagem
+    if (J.images[i].bufferView === undefined) continue;
+    const d = new Uint8Array(await p.getDependency('bufferView', J.images[i].bufferView)); let h = 2166136261, k = 5381; for (let j = 0; j < d.length; j++) { h = Math.imul(h ^ d[j], 16777619); k = Math.imul(k, 33) + d[j] | 0; }
+    chaves.set(i, d.length + ':' + h + ':' + k);
+  }
+  g.scene.traverse(o => { if (o.isMesh) for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+    const t = m.map, a = t && p.associations.get(t), q = a && a.type === 'textures' && J.textures[a.index], k = q && chaves.get(q.source); if (!k) continue;
+    const chave = [k, JSON.stringify((J.samplers || [])[q.sampler] || {}), t.encoding].join('|'), ja = IMAGENS.get(chave);
+    if (!ja) IMAGENS.set(chave, t); else if (ja !== t) { m.map = ja; sobra.add(t); }
+  } });
+  for (const t of sobra) { if (t.image && t.image.close) t.image.close(); t.dispose(); }
+  return g;
+}
 export function carregarGLBLocal(url) {
   const chave = 'local:' + url;
   if (!CACHE[chave]) {
     CACHE[chave] = pedir(url, () => new Promise((res, rej) => {
       if (!LOADER) return rej(new Error('GLTFLoader ausente'));
-      LOADER.load(url, g => vez().then(() => res(suavizarMetal(g))), undefined, rej);
+      LOADER.load(url, g => vez().then(() => DIVIDEM.test(url) ? dividirImagens(g) : g).then(g => res(suavizarMetal(g))), undefined, rej);
     })).catch(e => { delete CACHE[chave]; throw e; });
   }
   return CACHE[chave];
