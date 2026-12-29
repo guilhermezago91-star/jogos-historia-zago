@@ -160,6 +160,7 @@ function pessoa(scene, x, z, olhar, o, { y = Hg(x, z), hidria, jarro, sentada, t
 }
 const mulher = (i, tunic, veil) => ({ dress: true, tunic, ...(veil ? { veil } : {}), skin: PELE[i % 3], hair: CABELO[i % 3] });
 const braco = (i, r) => f => { f.arms[i].rotation.x = r; };
+const giroOBB = (dx, dz) => Math.atan2(dz, dx);   // ângulo de addOBB para uma barreira comprida nessa direção
 const cartao = (id, p, foco, regiao, r = 2.4) => { SANTUARIOS.cartoes[id] = { p, foco, regiao, r }; };
 
 /* ---------- 1. Teseion: recinto fechado do herói, no quarteirão 079 ---------- */
@@ -219,8 +220,53 @@ function teseion(scene, O) {
   cartao('s_teseion', [m + 1.9, z1 - 1.5], [m, z0 + 5, 2.6], 'Atenas');
 }
 
+/* ---------- 2 e 6 pelas pranchas C02 e C06 (D-179): recinto, templo, calçamento, pedestais, muros e banca vêm do Blender ---------- */
+function pinturasDioscuros(scene, x, y, cz) {   // argonautas e filhas de Leucipo, dos dois lados da porta
+  const argo = painel(({ navio, gente }) => { navio(250, 190); for (const i of [-2, -1, 1, 2]) gente(250 + i * 46, 158, 62, i % 2 ? '#8e3b28' : '#2c211b', i < 0 ? 1 : -1); });
+  const caval = painel(({ cavalo, gente }) => { cavalo(130, 232, 175, '#2c211b'); gente(126, 152, 100, '#8e3b28'); cavalo(360, 232, 175, '#5a3a24'); gente(356, 152, 100, '#2c211b'); });
+  [[argo, -1], [caval, 1]].forEach(([t, s]) => quadro(scene, t, x, y, cz + s * 1.36, 1.1, .85, Math.PI / 2));
+}
+function dioscurosNovo(scene) {
+  const T = 'anakeion', x0 = 122.6, x1 = 134, z0 = 105.6, z1 = 115.2, cz = 110.4, e = .44;
+  pecaCapela(scene, 128.3, cz, ['Anakeion recinto'], 'tripodes'); pecaCapela(scene, 126.6, cz, ['Anakeion templo', 'Anakeion telhado'], 'tripodes', Math.PI / 2, 170);
+  pinturasDioscuros(scene, 127.7 + .035, 2, cz);
+  barra(x0, x0 + e, z0, z1, T); barra(x0, x1, z0, z0 + e, T); barra(x0, x1, z1 - e, z1, T); barra(x1 - .5, x1 + .06, z0, cz - 1.4, T); barra(x1 - .5, x1 + .06, cz + 1.4, z1, T);
+  addOBB(126.6, cz, 3.36, 2.96, 0, T); addOBB(131.3, cz, .52, .72, 0, T + '-altar'); fogo(scene, 131.3, .95, cz, .85);
+  // os gêmeos em bronze, de elmo e lança
+  for (const s of [-1, 1]) addOBB(131.5, cz + s * 1.95, .58, .58, 0, T);
+  arquivoCapela('tripodes').then(src => [['Castor', -1], ['Polux', 1]].forEach(([n, s]) => {
+    const o = pecaDe(src, n), g = new THREE.Group(); o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.material.emissive.setHex(0x10140c); } }); g.add(o);
+    g.name = 'Dióscuro'; g.position.set(131.5, 1.06, cz + s * 1.95); g.rotation.y = Math.PI / 2; g.scale.setScalar(1.06); scene.add(g); SANTUARIOS.detalhes.push({ m: g, x: 131.5, z: cz, longe: 90 });
+  })).catch(e => console.warn('Dióscuros indisponíveis:', e && e.message));
+  pessoa(scene, 132.75, cz + 3.35, [131.5, cz + 1.95], { short: true, tunic: 0xcfc0a0, skin: PELE[1], hair: CABELO[0] }, { y: .05 });
+  pessoa(scene, 132.35, cz - .35, [131.3, cz], { tunic: 0xe4dac4, himation: 0x8e3b28, beard: true, skin: PELE[0], hair: CABELO[2] }, { y: .05, tarefa: braco(1, -1.25) });
+  SANTUARIOS.arvores.push([132.6, z0 + 1.35, .92, 2], [132.4, z1 - 1.05, .8, 4], [123.6, z0 + .95, .85, 1]);
+  cartao('s_dioscuros', [135.3, cz], [128, cz, 1.9], 'Atenas');
+}
+// muros e canteiros da rua: [x, z, x, z] das duas pontas, como saem de gerar_tripodes.py
+const RUA_MUROS = [[146.87, 103.14, 145.53, 110.11], [145.1, 112.37, 144.1, 117.57], [131.68, 121.3, 127.45, 125.83], [126.22, 127.15, 122.67, 130.95], [121.58, 132.12, 117.76, 136.21]];
+const RUA_CANTEIROS = [[143.99, 109.4, 143.53, 111.76], [128.14, 127.29, 126.63, 128.9], [135.63, 129.09, 133.72, 131.13], [129.96, 135.15, 127.92, 137.35]];
+function tripodesNovo(scene) {
+  const T = 'tripode', alto = [.3, 1.2, 1.2];
+  pecaCapela(scene, 138, 118, ['Rua'], 'tripodes', 0, 150);
+  TRIPODES.forEach(([x, z, tipo]) => { const g = Math.atan2(z > 121 ? 30 : 52, z > 121 ? -28 : -10); if (tipo === 2) addCirc(x, z, .95, T); else addOBB(x, z, tipo ? .8 : .68, tipo ? .8 : .68, g, T); });
+  for (const [L, e, t] of [[RUA_MUROS, .26, 'rua-muro'], [RUA_CANTEIROS, .4, 'rua-canteiro']]) for (const [a, b, c, d] of L) { const l = Math.hypot(c - a, d - b), n = Math.ceil(l / 1.2); for (let i = 0; i < n; i++) { const k = (i + .5) / n; addOBB(a + (c - a) * k, b + (d - b) * k, l / n / 2 + .02, e, giroOBB(c - a, d - b), t); } }
+  addOBB(142.56, 121, 1.35, 1.05, giroOBB(-.272, .962), 'rua-banca');
+  arquivoCapela('tripodes').then(src => pecaDe(src, 'Tripode').traverse(q => {
+    if (!q.isMesh) return; const m = new THREE.InstancedMesh(q.geometry, new THREE.MeshPhongMaterial({ map: q.material.map, color: 0xb4b79c, shininess: 34, specular: 0x3a3620, emissive: 0x0c0a04 }), TRIPODES.length), o = new THREE.Object3D();
+    TRIPODES.forEach(([x, z, tipo], i) => { o.position.set(x, alto[tipo], z); o.rotation.y = i * 1.3; o.updateMatrix(); m.setMatrixAt(i, o.matrix); });
+    m.name = 'trípodes de bronze'; m.castShadow = true; m.frustumCulled = false; scene.add(m); SANTUARIOS.detalhes.push({ m, x: 134, z: 118, longe: 150 });
+  })).catch(e => console.warn('Trípodes indisponíveis:', e && e.message)); SANTUARIOS.tripodes = TRIPODES.length;
+  pessoa(scene, 141.9, 112.9, [143.6, 111.6], { tunic: 0xe6dcc4, himation: 0x8e3324, beard: true, skin: PELE[0], hair: CABELO[1] }, { tarefa: (f, t) => { f.arms[1].rotation.x = -1.4 + Math.sin(t * .9) * .15; } });
+  pessoa(scene, 142.1, 114.1, [143.6, 111.6], { short: true, tunic: 0xcfc0a0, skin: PELE[1], hair: CABELO[2] });
+  pessoa(scene, 142.88, 121.0, [139, 120], mulher(1, 0xc9a06a), { sentada: .42, y: 0, colide: false, tarefa: (f, t) => { const s = Math.sin(t * 1.9) * .12; f.arms[0].rotation.x = -.85 + s; f.arms[1].rotation.x = -.85 - s; } });
+  SANTUARIOS.arvores.push([146.45, 111.41, 1.15, 1], [147.9, 107.2, 1.2, 3], [146.3, 115.1, .95, 5], [128.0, 122.4, 1.1, 2], [123.7, 127.2, 1.2, 4], [118.5, 132.6, 1.1, 6]); SANTUARIOS.ciprestes.push([148.2, 109.6, .9, 1], [126.2, 124.4, .85, 3]);
+  cartao('s_tripodes', [138.7, 114.9], [135.8, 116.9, 1.8], 'Atenas');
+}
+
 /* ---------- 2. Anakeion, o recinto dos Dióscuros, ao pé da encosta leste ---------- */
 function dioscuros(scene, O) {
+  if (CAPELAS_NOVAS) return dioscurosNovo(scene);
   const T = 'anakeion', x0 = 122.6, x1 = 134, z0 = 105.6, z1 = 115.2, y = Math.max(Hg(x0, z0), 0), cz = (z0 + z1) / 2;
   O.cx('terra', x0, x1, y - .3, y + .05, z0, z1, 0xb59c72);
   muro(O, x0, x0 + .35, z0, z1, y, 1.25, T, BRUTA); muro(O, x0 + .35, x1 - .35, z0, z0 + .35, y, 1.25, T, BRUTA); muro(O, x0 + .35, x1 - .35, z1 - .35, z1, y, 1.25, T, BRUTA);
@@ -307,18 +353,19 @@ function clepsidra(scene, O) {
 
 /* ---------- 5 e 7 pelas pranchas C05 e C07 (D-178): a pedra, o telhado e o verde vêm prontos do Blender; aqui ficam estátuas, vasos, pombas, pessoas e barreiras ----------
    ?capelas=antigas volta à versão anterior. */
-let capelas = null;
-function pecaCapela(scene, x, z, ...nomes) {
-  capelas = capelas || carregarGLBLocal('modelos/santuarios/santuarios.glb').then(gl => { corrigirMateriais(gl.scene); return gl.scene; });
-  SANTUARIOS.capelas = capelas; const g = new THREE.Group(); g.name = 'santuário · ' + nomes[0]; g.position.set(x, 0, z); scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe: 130 });
-  capelas.then(src => { for (const n of nomes) {
-    const o = src.getObjectByName(n) || src.getObjectByName(n.replace(/ /g, '_')); if (!o) throw new Error('peça ' + n);
+let capelas = {};
+const arquivoCapela = arq => capelas[arq] = capelas[arq] || carregarGLBLocal('modelos/santuarios/' + arq + '.glb').then(gl => { corrigirMateriais(gl.scene); return gl.scene; });
+const pecaDe = (src, n) => { const o = src.getObjectByName(n) || src.getObjectByName(n.replace(/ /g, '_')); if (!o) throw new Error('peça ' + n); return o; };
+function pecaCapela(scene, x, z, nomes, arq = 'santuarios', giro = 0, longe = 130) {
+  const g = new THREE.Group(); g.name = 'santuário · ' + nomes[0]; g.position.set(x, 0, z); g.rotation.y = giro; scene.add(g); SANTUARIOS.detalhes.push({ m: g, x, z, longe });
+  return arquivoCapela(arq).then(src => { for (const n of nomes) {
+    const o = pecaDe(src, n);
     o.traverse(m => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; if (/telhado/.test(n)) OCLUSORES.push(m); } }); g.add(o);
   } g.updateMatrixWorld(true); }).catch(e => console.warn('Capela indisponível:', e && e.message));
 }
 function pandemosNovo(scene, O) {
   const T = 'pandemos', x = 22.9, z = 115.9, piso = .43;
-  pecaCapela(scene, x, z, 'Pandemos', 'Pandemos telhado');
+  pecaCapela(scene, x, z, ['Pandemos', 'Pandemos telhado']);
   for (const [s, tom, r] of [[-1, 0xd2c7b1, .84], [1, 0xc9bda5, .8]]) estatua(scene, x + s * .62, piso + .53, z - .62, 0, { dress: true, himation: 1, veil: s > 0 ? 1 : undefined, coroa: s < 0, braco: [s < 0 ? 1 : 0, -.95] }, r, tom);
   addOBB(x, z + .03, 2.02, 1.55, 0, T); for (const s of [-1, 1]) { addCirc(x + s * 2.42, z + 1.05, .4, T + '-vaso'); addOBB(x + s * 3.3, z - .35, 1.1, .75, 0, T); }
   addOBB(x, z + 3, .8, .62, 0, T + '-altar'); fogo(scene, x, .88, z + 3, .8);
@@ -355,8 +402,8 @@ function lutroforos(scene, pontos) {
 }
 function ninfaNova(scene, O) {
   const T = 'ninfa', cx = 35.6, cz = 121.8, rx = 4.6, rz = 3.5, n = 30;
-  pecaCapela(scene, cx, cz, 'Ninfa');
-  for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.2832, da = Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2))); if (da > .33) addOBB(cx + Math.cos(a) * rx, cz + Math.sin(a) * rz, .5, .27, Math.atan2(Math.cos(a) * rz, Math.sin(a) * rx), T); }
+  pecaCapela(scene, cx, cz, ['Ninfa']);
+  for (let i = 0; i < n; i++) { const a = (i + .5) / n * 6.2832, da = Math.abs(Math.atan2(Math.sin(a - Math.PI / 2), Math.cos(a - Math.PI / 2))); if (da > .33) addOBB(cx + Math.cos(a) * rx, cz + Math.sin(a) * rz, .5, .27, Math.atan2(Math.cos(a) * rz, -Math.sin(a) * rx), T); }
   addOBB(cx, cz - .5, .64, .52, 0, T + '-altar'); addOBB(cx, cz - 2.55, 2, .3, 0, T); addOBB(cx + 1.02, cz + 2.92, .3, .22, 0, T);
   lutroforos(scene, [[cx - 1.25, .455, cz - 2.55, 1, .3], [cx - .5, .455, cz - 2.56, 1.1, 1.75], [cx + .28, .455, cz - 2.54, .98, 3.3]]);
   // páteras de oferenda: no banco, na beira do altar e no chão
@@ -394,6 +441,7 @@ function pandemos(scene, O) {
 /* ---------- 6. Rua dos Trípodes: prêmios dos concursos de teatro, na beira da rua que a Planta C já tem ---------- */
 export const TRIPODES = [[138.3, 103.7, 1], [144.9, 105.4, 2], [143.6, 111.6, 0], [135.8, 116.9, 2], [142.6, 117.4, 1], [133.1, 121.9, 1], [129.3, 125.9, 0], [125.6, 129.9, 2], [121.6, 134, 1]];
 function tripodes(scene, O) {
+  if (CAPELAS_NOVAS) return tripodesNovo(scene);
   const base = TRIPODES.map(([x, z, tipo], i) => {
     const y = Hg(x, z);
     if (tipo === 0) { O.box('reboco', x, y - .2, z, 1.35, .45, 1.35, POROS[i % 3]); O.box('reboco', x, y + .25, z, 1.12, .3, 1.12, POROS[(i + 1) % 3]); addOBB(x, z, .68, .68, 0, 'tripode'); return y + .55; }
@@ -513,7 +561,7 @@ function agrotera(scene, O) {
 function fechar(scene, O, nome) { for (const m of O.fechar(scene, nome)) if (/-(reboco|liso)$/.test(m.name)) { m.material.color.setRGB(.84, .83, .84); m.material.emissive.setHex(/liso/.test(m.name) ? 0x14100a : 0x2a2218); } }
 
 export function* construirSantuarios(scene) {
-  SANTUARIOS.arvores = []; SANTUARIOS.mato = []; SANTUARIOS.ciprestes = []; capelas = null;
+  SANTUARIOS.arvores = []; SANTUARIOS.mato = []; SANTUARIOS.ciprestes = []; capelas = {};
   rochas = new Batch(); const cidade = novaObra(), campo = novaObra();   // dois lotes: o que está dentro da muralha e o que está fora
   for (const f of [teseion, dioscuros, aglauro, clepsidra, pandemos, tripodes, ninfa]) { f(scene, cidade); yield; }
   fechar(scene, cidade, 'santuarios'); yield;

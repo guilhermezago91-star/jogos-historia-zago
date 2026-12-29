@@ -1582,3 +1582,14 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Modelo:** `modelos/santuarios/santuarios.glb`, feito por `fonte/gerar_santuarios.py`. `?capelas=antigas` volta ao que era.
 - **Não testado** (adiado a pedido do professor): só foram olhadas as fotos e o console. Falta andar pelos três lugares, `santuarios.js`, `fumaca.js` e fluidez.
 - **Seguem sem comparar item por item:** Teseion (C01), Dióscuros (C02), Aglauro (C03), rua dos Trípodes (C06) e Ártemis Agrótera (C09).
+
+## D-179 — Dióscuros e rua dos Trípodes pelas pranchas (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Pode continuar. Refaço os Dióscuros e a rua dos Trípodes pelas pranchas; testes ficam para depois" (29/12/2026).
+- **C02, Anakeion:** muros de blocos com capa de telhas, portão com pilares, caminho de lajes, templo de duas colunas com friso, frontões, porta de tábuas e telhado; altar; os gêmeos de elmo, couraça e lança, em bronze de pátina verde, sobre pedestais com coroa gravada; oliveiras e pedras.
+- **C06, rua:** calçamento irregular com guia, três tipos de pedestal, nove trípodes nos mesmos pontos, muros caiados com faixa azul, canteiros, talhas e uma banca com toldo e artesã, sem conversa. O traçado da Planta C não muda.
+- **Diferenças das pranchas:** o altar e os gêmeos ficam mais perto do portão; as duas pinturas ao lado da porta continuam, porque o cartão fala delas; faltam o sacerdote (C02) e casas coladas à rua (C06: só muros de quintal).
+- **Modelo:** `modelos/santuarios/tripodes.glb` (4,6 MB), feito por `fonte/gerar_tripodes.py`. `?capelas=antigas` volta ao que era. Se o lugar de um trípode mudar em `TRIPODES`, mudar também no gerador.
+- **Corrigido na D-178:** as barreiras do muro da Ninfa estavam giradas para o lado errado.
+- **Não testado** (adiado a pedido do professor): andar pelo recinto e pela rua, `santuarios.js`, `fumaca.js`, rotas de pessoas que cruzem os muros novos, fluidez, celular e computador da escola.
+- **Seguem sem comparar item por item:** Teseion (C01), Aglauro (C03) e Ártemis Agrótera (C09).

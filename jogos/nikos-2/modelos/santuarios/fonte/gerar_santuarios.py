@@ -65,6 +65,32 @@ def pedra(x, y, z0, z1, comp, prof, giro, ch=.05):
 rng = np.random.default_rng(79)
 t = mist(base('A3947A'), cor('BBAB8E'), deg(onda(40), -1, 1.4)); t = mist(t, cor('83745D'), .55*deg(onda(20), .7, 2)); t = mist(t, cor('8A8A5C'), .35*deg(onda(24), 1.2, 2.2)); PB = material('Pedra bruta', t*(1+.045*onda(4)+.03*onda(1.5))[..., None])
 
+def telhado(XB, ZB, ZC, Y0, Y1, nr, nf):
+    """Duas águas com a cumeeira ao longo de Y: forro de tábuas, telhas chatas, telhas curvas e cumeeira."""
+    for s in (-1, 1):
+        A, B, C, D = (0, Y0, ZC-.03), (s*XB, Y0, ZB-.03), (s*XB, Y1, ZB-.03), (0, Y1, ZC-.03); P = [A, B, C, D] if s > 0 else [A, D, C, B]
+        p.plano([Vector(q)+Vector((0, 0, .012)) for q in P], TELHA, 9, (.05, 0)); p.plano([Vector(q)-Vector((0, 0, .02)) for q in P][::-1], MADEIRA)
+        L = math.hypot(XB, ZC-ZB); e = Vector((s*XB/L, 0, -(ZC-ZB)/L)); n = Vector((s*(ZC-ZB)/L, 0, XB/L)); larg = (Y1-Y0)/nr
+        def tom(): u = r.randrange(4)*.25+r.uniform(.03, .2); return lambda a, b: (u+a*.02, b)
+        for j in range(nr):
+            y0 = Y0+j*larg
+            for k in range(nf):                                                                     # telhas chatas, cada fiada um pouco por cima da de baixo
+                u0, u1 = L*k/nf, L*(k+1)/nf+.05; g = tom(); v = r.random(); a, b = Vector((0, y0+.008, ZC))+e*u0+n*.012, Vector((0, y0+.008, ZC))+e*u1+n*(.052+r.uniform(-.006, .006)); w = Vector((0, larg-.016, 0)); q = [a, b, b+w, a+w]; p.face(q if s > 0 else q[::-1], [g(0, v), g(0, v+.2), g(1, v+.2), g(1, v)], TELHA)
+                q = [b, b-n*.045, b-n*.045+w, b+w]; p.face(q if s > 0 else q[::-1], [g(0, v), g(0, v+.02), g(1, v+.02), g(1, v)], TELHA)
+        for j in range(nr+1):
+            yc = min(max(Y0+j*larg, Y0+.06), Y1-.06)
+            for k in range(nf):                                                                     # telhas curvas que cobrem as juntas
+                u0, u1 = L*k/nf, L*(k+1)/nf+.06; g = tom(); v = r.random(); R0, R1 = .062, .078+r.uniform(-.004, .004); h0, h1 = .02, .05; N = 5
+                P = lambda u, R, h, i: Vector((0, yc, ZC))+e*u+n*(h+R*math.sin(math.pi*i/N))+Vector((0, R*math.cos(math.pi*i/N), 0))
+                for i in range(N): q = [P(u0, R0, h0, i), P(u0, R0, h0, i+1), P(u1, R1, h1, i+1), P(u1, R1, h1, i)]; p.face(q if s > 0 else q[::-1], [g(i/N, v), g((i+1)/N, v), g((i+1)/N, v+.2), g(i/N, v+.2)], TELHA)
+                q = [P(u1, R1, h1, i) for i in range(N+1)]; p.face(q if s > 0 else q[::-1], [g(i/N, v+.1*math.sin(i)) for i in range(N+1)], TELHA)
+    k = Y0-.04
+    while k < Y1:                                                                                   # cumeeira
+        k1 = min(k+.42, Y1+.04); u = r.randrange(4)*.25+.05; N = 6
+        P = lambda y, R, i: (R*math.cos(math.pi*i/N), y, ZC+.0+R*.85*math.sin(math.pi*i/N))
+        for i in range(N): p.face([P(k, .135, i), P(k1, .12, i), P(k1, .12, i+1), P(k, .135, i+1)][::-1], [(u+i*.02, 0), (u+i*.02, .2), (u+i*.02+.02, .2), (u+i*.02+.02, 0)], TELHA)
+        p.face([P(k, .135, i) for i in range(N+1)], [(u+.01*i, .3) for i in range(N+1)], TELHA); k += .38
+
 # ================= C05: Afrodite Pândemos e Peitó (a frente olha para o sul, -Y) =================
 p, r = Peca(), Random(505); F = .42
 p.bloco(-1.96, 1.96, -.95, 1.46, -.4, F-.03, r, mat=JUNTA)
@@ -101,29 +127,7 @@ for k in range(8):
 base_ = p
 # telhado em peça separada (o jogo a usa para a câmera não atravessar)
 p = Peca(); r = Random(506); Y0, Y1 = -1.16, 1.62
-for s in (-1, 1):
-    A, B, C, D = (0, Y0, ZC-.03), (s*XB, Y0, ZB-.03), (s*XB, Y1, ZB-.03), (0, Y1, ZC-.03); P = [A, B, C, D] if s > 0 else [A, D, C, B]
-    p.plano([Vector(q)+Vector((0, 0, .012)) for q in P], TELHA, 9, (.05, 0)); p.plano([Vector(q)-Vector((0, 0, .02)) for q in P][::-1], MADEIRA)
-    L = math.hypot(XB, ZC-ZB); e = Vector((s*XB/L, 0, -(ZC-ZB)/L)); n = Vector((s*(ZC-ZB)/L, 0, XB/L)); nf, nr = 6, 10; larg = (Y1-Y0)/nr
-    def tom(): u = r.randrange(4)*.25+r.uniform(.03, .2); return lambda a, b: (u+a*.02, b)
-    for j in range(nr):
-        y0 = Y0+j*larg
-        for k in range(nf):                                                                     # telhas chatas, cada fiada um pouco por cima da de baixo
-            u0, u1 = L*k/nf, L*(k+1)/nf+.05; g = tom(); v = r.random(); a, b = Vector((0, y0+.008, ZC))+e*u0+n*.012, Vector((0, y0+.008, ZC))+e*u1+n*(.052+r.uniform(-.006, .006)); w = Vector((0, larg-.016, 0)); q = [a, b, b+w, a+w]; p.face(q if s > 0 else q[::-1], [g(0, v), g(0, v+.2), g(1, v+.2), g(1, v)], TELHA)
-            q = [b, b-n*.045, b-n*.045+w, b+w]; p.face(q if s > 0 else q[::-1], [g(0, v), g(0, v+.02), g(1, v+.02), g(1, v)], TELHA)
-    for j in range(nr+1):
-        yc = min(max(Y0+j*larg, Y0+.06), Y1-.06)
-        for k in range(nf):                                                                     # telhas curvas que cobrem as juntas
-            u0, u1 = L*k/nf, L*(k+1)/nf+.06; g = tom(); v = r.random(); R0, R1 = .062, .078+r.uniform(-.004, .004); h0, h1 = .02, .05; N = 5
-            P = lambda u, R, h, i: Vector((0, yc, ZC))+e*u+n*(h+R*math.sin(math.pi*i/N))+Vector((0, R*math.cos(math.pi*i/N), 0))
-            for i in range(N): q = [P(u0, R0, h0, i), P(u0, R0, h0, i+1), P(u1, R1, h1, i+1), P(u1, R1, h1, i)]; p.face(q if s > 0 else q[::-1], [g(i/N, v), g((i+1)/N, v), g((i+1)/N, v+.2), g(i/N, v+.2)], TELHA)
-            q = [P(u1, R1, h1, i) for i in range(N+1)]; p.face(q if s > 0 else q[::-1], [g(i/N, v+.1*math.sin(i)) for i in range(N+1)], TELHA)
-k = Y0-.04
-while k < Y1:                                                                                   # cumeeira
-    k1 = min(k+.42, Y1+.04); u = r.randrange(4)*.25+.05; N = 6
-    P = lambda y, R, i: (R*math.cos(math.pi*i/N), y, ZC+.0+R*.85*math.sin(math.pi*i/N))
-    for i in range(N): p.face([P(k, .135, i), P(k1, .12, i), P(k1, .12, i+1), P(k, .135, i+1)][::-1], [(u+i*.02, 0), (u+i*.02, .2), (u+i*.02+.02, .2), (u+i*.02+.02, 0)], TELHA)
-    p.face([P(k, .135, i) for i in range(N+1)], [(u+.01*i, .3) for i in range(N+1)], TELHA); k += .38
+telhado(XB, ZB, ZC, Y0, Y1, 10, 6)
 p.objeto('Pandemos telhado'); p = base_; r = Random(507)
 # pedestais das duas deusas e a tigela de oferenda entre eles
 for s in (-1, 1): x, y = s*.62, .62; p.bloco(x-.36, x+.36, y-.32, y+.32, F, F+.12, r, .02); p.bloco(x-.29, x+.29, y-.26, y+.26, F+.12, F+.44, r, .012); p.bloco(x-.34, x+.34, y-.3, y+.3, F+.44, F+.54, r, .02)
