@@ -294,6 +294,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/agora\/zeus-eleutherios\.glb$/, // D-111
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
     /\/jogos\/nikos-2\/modelos\/jogo\/pessoas\/nikos\/(corpo|cabeca)\.glb$/, // D-130
+    /\/jogos\/nikos-2\/modelos\/jogo\/pessoas\/turma\/(adultos|maduro|velho|crianca)\.glb$/, // D-186
     /\/jogos\/nikos-2\/modelos\/0ad\/(props-(table-rect|well|hoe|pick)|flora-trees-(olive|carob))\.glb$/, // D-079
     /\/jogos\/nikos-2\/modelos\/0ad\/geology-rocks\.glb$/, // D-129
     /\/jogos\/nikos-2\/modelos\/acropole\/montanha-(norte|leste|sul|oeste)\.glb$/, // D-102
@@ -355,9 +356,10 @@ async function rodarTudo() {
     const f = HOPLITA.f.f, pais = ['helmet', 'shield', 'spear'].map(nome => f.g.getObjectByName('0ad/' + nome + '.glb')?.parent?.name);
     ok('Paridade: elmo, escudo e lança originais do patrulheiro acompanham os ossos', pais.join(',') === 'Head,lowerarm_l,hand_r', pais);
   }
-  N().simular(2);
-  const pes = FAMILIA.map(({ id, f }) => { f.g.updateMatrixWorld(true); const bx = new THREE.Box3(); f.man.traverse(o => { if (o.isSkinnedMesh) { o.geometry.computeBoundingBox(); bx.union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } }); return { id, pe: +(bx.min.y - CASA.y).toFixed(2), alt: +(bx.max.y - bx.min.y).toFixed(2), anim: f.cur }; });
-  ok('Família: pés no piso da casa e altura plausível', pes.every(x => x.pe >= .15 && x.pe <= .3 && x.alt > 1 && x.alt < 2.2), pes);
+  N().simular(40);   // fora da tela a pose só atualiza a cada 0,4 s (D-156)
+  const pt = new THREE.Vector3();   // corpo já na pose, ponto por ponto (D-186): a caixa da forma em repouso não diz onde o pé está
+  const pes = FAMILIA.map(({ id, f }) => { f.g.updateMatrixWorld(true); const bx = new THREE.Box3(); f.man.traverse(o => { if (o.isSkinnedMesh && o.name !== 'pessoa numa peça só') { o.skeleton.update(); const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i++) { pt.fromBufferAttribute(q, i); o.boneTransform(i, pt); bx.expandByPoint(o.localToWorld(pt)); } } }); return { id, pe: +(bx.min.y - CASA.y).toFixed(2), alt: +(bx.max.y - bx.min.y).toFixed(2), anim: f.cur }; });
+  ok('Família: pés no piso da casa e altura plausível', pes.every(x => x.pe >= .15 && x.pe <= .3 && x.alt > (/^Crouch/.test(x.anim) ? .6 : 1) && x.alt < 2.2), pes);
   ok('Família: animações certas (sentada, agachada, em pé)', FAMILIA.every(({ id, f }) => f.cur === (/avo-fiando|escravizada/.test(id) ? 'Sitting_Idle_Loop' : id === 'crianca' ? 'Crouch_Idle_Loop' : 'Idle_Loop')), FAMILIA.map(x => x.f.cur));
   { const mae = FAMILIA[0].f, q0 = mae.armBones[0][0].quaternion.clone(), t0 = mae.mixer.time; N().simular(40);
     ok('Animação roda: mixer avança e a mãe mexe os braços tecendo', mae.mixer.time > t0 && q0.angleTo(mae.armBones[0][0].quaternion) > .01, [mae.mixer.time - t0, q0.angleTo(mae.armBones[0][0].quaternion)]); }

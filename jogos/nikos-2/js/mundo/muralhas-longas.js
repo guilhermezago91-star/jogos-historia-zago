@@ -46,7 +46,7 @@ export function construirLongas(scene) {
   mestre = g.mestre = B.pessoa({ tunic: 0xdccfae, skin: 0xa87650, hair: 0x6a6058 }, 1, 'mestre da obra');
   pedreiro = g.pedreiro = B.pessoa({ short: true, tunic: 0xa98a62, skin: 0x9c6b47, hair: 0x1f1712 }, 1, 'pedreiro');
   servente = g.servente = B.pessoa({ short: true, tunic: 0x8f7a58, skin: 0xb98a63, hair: 0x5a3a20 }, .97, 'ajudante');
-  sosias = g.sosias = O.pessoa({ short: true, tunic: 0x9c7f58, skin: 0xa06c48, hair: 0x2a2018 }, .98, 'condutor do burro');
+  sosias = g.sosias = O.pessoa({ short: true, tunic: 0x9c7f58, skin: 0xa06c48, hair: 0x2a2018 }, .98, 'condutor do burro'); sosias.quem = 'viajante';   // chapéu de aba larga (D-186)
   servente.rota = [[1.15, -1.04], [-.85, -1.04]]; servente.vel = .9; servente.espera = 4;
   O.medirChao(); B.medirChao();
   const G = LONGAS.grupo = new THREE.Group(); G.name = 'Muralhas Longas e gente'; scene.add(G);

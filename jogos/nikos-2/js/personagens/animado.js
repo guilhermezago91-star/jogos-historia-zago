@@ -8,6 +8,7 @@ import { camera } from '../motor/cena.js';
 import { FIGURAS } from './figura.js';
 import { P } from '../estado.js';
 import { LEVE, podarClipes } from './gente-leve.js';
+import { pedirTurma, vestirPessoa } from './pessoas-novas.js';
 
 export const ESTADO = { total: 0, animadas: 0, pronto: false, erro: null };
 const ANIM = {};
@@ -317,6 +318,7 @@ function trocarCorpo(f) {
     }
   };
   f.animado = true;
+  if (!f.proprio) try { vestirPessoa(f); } catch (e) { console.warn('Pessoa nova não encaixou; fica a anterior:', e); }   // D-186; Nikos se veste em jogador/nikos.js
   if (f.aoAnimar) f.aoAnimar();
 }
 
@@ -324,6 +326,7 @@ function trocarCorpo(f) {
 export async function animarNikos(nikos) {
   try {
     if (!THREE.SkeletonUtils) throw new Error('SkeletonUtils ausente');
+    pedirTurma();   // D-186: os corpos novos vêm ao mesmo tempo que o esqueleto
     const g = await carregarGLB('pessoas/UAL1_leve.glb');
     ANIM.base = g.scene; ANIM.clips = {}; g.animations.forEach(c => { ANIM.clips[c.name] = c; });
     if (LEVE.ligada) ANIM.leves = podarClipes(ANIM.clips, ANIM.base);

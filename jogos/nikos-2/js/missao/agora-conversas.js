@@ -15,6 +15,7 @@ import { ouvida, marcarOuvida, respondida, marcarRespondida } from '../sistemas/
 import { criarSelo } from '../sistemas/marcadores.js';
 import { prender, soltar } from './missao.js';
 import { TALKS, QUESTS } from './agora-textos.js';
+import { PESSOAS_NOVAS } from '../config.js';
 
 // posição na Planta C: [x, z] da pessoa e [x, z] para onde ela olha (de onde Nikos chega)
 const ONDE = {
@@ -65,7 +66,7 @@ export function anfora(f, naCabeca = false) {
     f.headItems.push(m);
     f.arms[1].rotation.z = .25;
   } else {
-    m.position.set(.2, 1.6, 0);
+    if (PESSOAS_NOVAS) m.position.set(.24, 1.54, -.2); else m.position.set(.2, 1.6, 0);   // D-186: apoiada nos ombros, atrás da nuca, sem tampar o rosto
     m.scale.setScalar(.8);
     m.rotation.z = 1.25;
     f.bodyItems.push(m);

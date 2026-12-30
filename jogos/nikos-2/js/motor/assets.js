@@ -8,7 +8,7 @@ const CACHE = {};
 
 // Fila de modelos (D-149): Nikos e a casa passam na frente; o resto espera a casa ficar pronta e vem poucos de cada vez.
 // Os maiores (interiores e esculturas) vêm quando Nikos se aproxima ou, por último, quando a fila esvazia.
-const NA_FRENTE = /UAL1_leve|pessoas\/nikos\/|0ad\/casas\.glb|flora-trees-olive|varvakeion|pithos_jar|comida\//;
+const NA_FRENTE = /UAL1_leve|pessoas\/nikos\/|pessoas\/turma\/adultos|0ad\/casas\.glb|flora-trees-olive|varvakeion|pithos_jar|comida\//;
 const GRANDES = [   // [arquivo, x, z, distância]
   [/estoa-pintada\.glb/, -12, -65, 95], [/estoa-real\.glb/, -73, -65, 75], [/hefesteion-cela\.glb/, -92, -38, 60],
   [/partenon-(relevos|frontoes|esculturas)/, 75, 88, 110], [/acropole\/(cavalo-troia|bronzes)\.glb/, 50, 75, 90]

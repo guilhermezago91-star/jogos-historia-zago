@@ -1659,3 +1659,16 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Aparência:** 12 vistas antes e depois; a diferença é a mesma de duas fotos seguidas da versão nova, menos na vista de longe da Ártemis (0,06% da tela contra 0,01%).
 - **Resultado: ganho pequeno.** Duas medições por versão, no mesmo computador (Intel UHD 620), com variação grande entre medições iguais. Ártemis 27 quadros por segundo (site 27 e 30); Pireu, chegada, 42 e 51 (site 53 e 56). Pedidos de desenho na Ártemis: 1.332 → 1.320 (site 1.267). O Pireu segue um pouco mais pesado que no site, porque tem mais coisas.
 - **Testes:** `santuarios.js` 15/15, `campo-e-porto.js` 9/9, `novos-assets.js` 20/20. **Não testado:** `fumaca.js`, teste completo, celular e computador da escola.
+
+## D-186 — Pessoas e Nikos com corpos novos (29/12/2026, branch `nikos-2-campo-e-porto`)
+
+- **Pedido:** "Pode colocar todos / Troco as pessoas e o Nikos só neste computador; nada sobe e dá para voltar"; no mesmo dia, "pode subir depois / subir tudo que ta na fila pra subir".
+- **O que mudou:** corpos do MakeHuman por idade (jovem, maduro, velho, criança), com cabelo e barba do Quaternius (os dois CC0) e roupa grega própria. Modelos em `modelos/jogo/pessoas/turma/` (2,7 MB), módulo `js/personagens/pessoas-novas.js`, scripts em `docs/personagens/teste-makehuman/` e `teste-quaternius/`. Movimentos iguais: o andar da D-135 não foi tocado.
+- **Quem é quem:** decidido pelo que o jogo já diz de cada pessoa (roupa, véu, barba, gorro, cor do cabelo, tamanho). Dois condutores de burro ganharam chapéu de aba larga e capa (`f.quem = 'viajante'`); túnica curta com manto virou capa presa no ombro.
+- **Acertos de encaixe:** as máscaras do teatro cobrem o rosto (antes a cabeça furava a máscara); vasos e cestos apoiam na cabeça; a ânfora de ombro fica atrás da nuca, sem tampar o rosto; o hoplita não tem cabelo sob o elmo.
+- **Volta:** `?pessoas=antigas` traz de volta as pessoas e o Nikos anteriores (também quando um arquivo não carrega). `?nikos=antigo` continua valendo.
+- **Limites conhecidos:** ponta do manto no ombro esquerdo, gola um pouco serrilhada de perto, argila do oleiro cinza, cabelo das mulheres quase igual. A multidão da Pnyx usa outro modelo e não mudou.
+- **Testes (29/12/2026):** `fumaca.js` 361/361, `desempenho.js` 23/23, `acropole-teatro.js` 65/65, `santuarios.js` 15/15, `campo-e-porto.js` 9/9, `novos-assets.js` 20/20, `areopago.js` 12/12, `academia-sagrado.js` 20/20, `casas-visita.js` 19/19, `necropole.js` 8/8, `via-panatenaica.js` 24/24, `erecteion.js` 8/8, `partenon.js` 30/30, `residencial-interiores.js` 78/78, `residencial.js` 28/28. `pecas-0ad.js` 25/28, igual com as pessoas antigas (o teste está desatualizado). Ajustados: `fumaca.js` mede os pés na pose de verdade; `desempenho.js` confere que cada pessoa é uma peça só.
+- **Velocidade:** igual à das pessoas antigas (Ágora 50 a 52 ms por imagem contra 49 a 58; Cerâmico 39 e 40 contra 42 e 44), com cerca de 60 pedidos de desenho a menos na Ágora.
+- **Abertura que trava (D-182, D-183):** nesta bateria a página parou três vezes com "THREE is not defined": o Three.js, que vem da internet (CDN), não chegou. Fica como pendência avaliar uma cópia local.
+- **Não testado:** celular de verdade e computador da escola (só telas de celular simuladas).

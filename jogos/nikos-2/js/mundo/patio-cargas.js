@@ -57,7 +57,7 @@ const porNoLugar = (x, z, r) => { B.x = x; B.z = z; B.r = r; const [u, v] = loca
 export function construirPatio(scene) {
   if (!PATIO_NOVO) return Promise.resolve(false);
   // criadas já aqui, para animarPessoas() encontrar as figuras
-  condutor = PATIO.condutor = O.pessoa({ short: true, tunic: 0xc9a878, skin: 0xa87650, hair: 0x241a12 }, 1, 'condutor');
+  condutor = PATIO.condutor = O.pessoa({ short: true, tunic: 0xc9a878, skin: 0xa87650, hair: 0x241a12 }, 1, 'condutor'); condutor.quem = 'viajante';   // chapéu de aba larga (D-186)
   ajudante = PATIO.ajudante = O.pessoa({ short: true, tunic: 0x8f7a56, skin: 0xc09068, hair: 0x3a2a1c }, .96, 'ajudante');
   estalajadeiro = PATIO.estalajadeiro = O.pessoa({ tunic: 0xe4dac4, himation: 0x7a5a4a, skin: 0xb4865f, hair: 0x5a5048 }, 1, 'estalajadeiro');
   ajudante.rota = [[3.65, 1.85], [1.3, 2.25], [-3.3, 2.4]]; ajudante.vel = .95; ajudante.espera = 4;

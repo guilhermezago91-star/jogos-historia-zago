@@ -4,6 +4,7 @@ import { P } from '../estado.js';
 import { tryMove, groundY } from '../mundo/colisao.js';
 import { criarFigura } from '../personagens/figura.js';
 import { carregarCorpoNovo, vestir } from '../personagens/nikos-corpo.js';
+import { pedirTurma, vestirPessoa } from '../personagens/pessoas-novas.js';
 import { eixos } from './entrada.js';
 import { CAM, retomarAcompanhamento } from './camera.js';
 
@@ -44,10 +45,11 @@ function criarSilhueta(raiz) {
 export function criarNikos(scene) {
   fig = criarFigura({ tunic: 0xf2ead9, himation: 0x8c3b2a, skin: 0xc08a62, proprio: true });
   criarSilhueta(fig.g);
-  let novo = null;
-  if (NIKOS_NOVO) fig.preparar = carregarCorpoNovo().then(r => { novo = r; });   // animado.js espera antes de trocar o corpo
+  let novo = null, turma = false;
+  if (NIKOS_NOVO) fig.preparar = pedirTurma().then(ok => { turma = ok; return ok || carregarCorpoNovo().then(r => { novo = r; }); });   // animado.js espera antes de trocar o corpo
   fig.aoAnimar = () => {
-    if (novo) try { vestir(fig, novo); } catch (e) { console.warn('Nikos novo não encaixou:', e); }
+    if (turma) try { vestirPessoa(fig, 'nikos'); } catch (e) { console.warn('Nikos novo não encaixou:', e); }   // D-186
+    else if (novo) try { vestir(fig, novo); } catch (e) { console.warn('Nikos novo não encaixou:', e); }
     criarSilhueta(fig.man);
     setFade(CAM.foco ? 1 : CAM.fade);
   };

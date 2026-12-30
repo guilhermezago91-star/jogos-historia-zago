@@ -47,6 +47,8 @@ O patrulheiro da Ágora carrega `0ad/helmet.glb`, `0ad/shield.glb` e `0ad/spear.
 
 ## Nikos (D-130)
 
+`modelos/jogo/pessoas/turma/` (adultos, maduro, velho e crianca, 2,7 MB, D-186): corpos do MakeHuman/MPFB (exportação CC0), cabelos e barbas do Universal Base Characters do Quaternius (CC0), roupas próprias por script. Licença em `LICENCA.txt` na mesma pasta.
+
 `modelos/jogo/pessoas/nikos/corpo.glb` e `cabeca.glb`: modelagem própria no Blender 4.5, por script (`docs/personagens/cabecas/corpo.py` e `modelar.py`), sem modelo externo. O encaixe nos ossos foi calculado sobre o `UAL1_leve.glb` (Quaternius, CC0), cujas animações continuam em uso.
 
 `modelos/jogo/pessoas/nikos/andar.glb` (D-133) saiu do jogo na D-135.

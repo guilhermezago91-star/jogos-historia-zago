@@ -157,7 +157,7 @@ function creditos(origem) {
   subtela('Menu', 'Créditos',
     '<p><b>Criação e roteiro:</b> professor José Guilherme Zago, professor de História da rede pública de São Paulo, com ajuda de inteligência artificial.</p>' +
     '<p><b>Mapa:</b> a cidade segue a Planta C do projeto, feita a partir de mapas e plantas arqueológicas de Atenas.</p>' +
-    '<p><b>Modelos 3D:</b> 0 A.D. (Wildfire Games, CC BY-SA 3.0), Kenney, Quaternius, Shuriken Studio, reodesuxz, vinish.dev, Davide Specchi, dimitryzub, WoodwindsRock, Albert Gregl e MMC Works (CC BY 4.0), baemar06 e Scan-the-World (CC BY-NC-SA 4.0, uso não comercial), Cleveland Museum of Art e Museum für Kunst und Gewerbe Hamburg (domínio público).</p>' +
+    '<p><b>Modelos 3D:</b> 0 A.D. (Wildfire Games, CC BY-SA 3.0), Kenney, Quaternius, MakeHuman (corpos das pessoas, CC0), Shuriken Studio, reodesuxz, vinish.dev, Davide Specchi, dimitryzub, WoodwindsRock, Albert Gregl e MMC Works (CC BY 4.0), baemar06 e Scan-the-World (CC BY-NC-SA 4.0, uso não comercial), Cleveland Museum of Art e Museum für Kunst und Gewerbe Hamburg (domínio público).</p>' +
     '<p><b>Programas e letras:</b> Three.js (licença MIT); fontes Marcellus e Alegreya Sans (Google Fonts, licença SIL OFL).</p>' +
     '<p class="dim">A lista completa, com links e licenças, está no fim do Livro dos Deuses e na pasta do projeto.</p>', origem);
 }

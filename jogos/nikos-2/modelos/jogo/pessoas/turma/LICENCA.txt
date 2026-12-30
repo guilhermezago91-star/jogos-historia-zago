@@ -1,0 +1,4 @@
+Pessoas do Nikos 2.0 (adultos, maduro, velho e crianca .glb)
+Corpos: MakeHuman / MPFB, exportação CC0 1.0.
+Cabelos, barbas e sobrancelhas: Universal Base Characters [Standard], de Quaternius, CC0 1.0.
+Roupas, sandálias, chapéus e encaixe no esqueleto: modelagem própria no Blender, por script (docs/personagens/teste-makehuman e teste-quaternius).

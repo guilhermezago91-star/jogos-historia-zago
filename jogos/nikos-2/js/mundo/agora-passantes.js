@@ -52,6 +52,7 @@ function equipar(f) {        // hoplita: elmo com crista, couraça, escudo redon
   em(new THREE.SphereGeometry(.105, 12, 10), couro, f.arms[0], -.09, -.34, .32, pecas);
   em(new THREE.CylinderGeometry(.026, .031, 2.8, 8), haste, f.g, .42, 1.72, .18, pecas);
   em(new THREE.ConeGeometry(.077, .35, 8), bronze, f.g, .42, 3.29, .18, pecas);
+  f.semCabelo = true;   // sob o elmo (pessoas-novas.js)
   f.tarefa = () => { f.arms[0].rotation.x = -.55; f.arms[1].rotation.x = -.5; };
   f.tarefa();
   f.aoAnimar = () => {

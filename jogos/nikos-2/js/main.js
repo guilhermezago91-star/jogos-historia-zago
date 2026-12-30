@@ -50,6 +50,7 @@ import { criarNikos, atualizarNikos } from './jogador/nikos.js';
 import { atualizarNpcs } from './personagens/npcs.js';
 import { prepararRaios } from './jogador/raio.js';
 import { animarNikos, animarPessoas, ESTADO as PESSOAS } from './personagens/animado.js';
+import { turmaPronta } from './personagens/pessoas-novas.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
 import { ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
@@ -449,7 +450,7 @@ async function iniciar() {
     progresso(.02, 'Pintando casas e templos…');
   }
   agendar(() => prepararRaios());   // câmera: procura rápida de parede
-  const gente = agendar(() => animarPessoas());   // troca o corpo das pessoas por esqueletos animados, dos mais perto para os mais longe
+  const gente = turmaPronta().then(() => agendar(() => animarPessoas()));   // troca o corpo das pessoas por esqueletos animados, dos mais perto para os mais longe
   await fimDaEstreia(.02, .5, 'Pintando casas e templos…');
   let juntas = null;
   if (emPartes) {   // Nikos só anda com as pessoas prontas, as peças juntadas e a placa de vídeo aquecida

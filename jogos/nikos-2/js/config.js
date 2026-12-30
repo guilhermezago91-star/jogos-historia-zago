@@ -64,6 +64,8 @@ export const PARTENON_NOVO = !/partenon=antigo/.test(location.search);
 export const ESCULTURAS_NOVAS = !/esculturas=antigas/.test(location.search);
 // Nikos com corpo, roupa e rosto modelados no Blender (D-130). ?nikos=antigo volta ao boneco anterior.
 export const NIKOS_NOVO = !/[?&]nikos=antigo/.test(location.search);
+// Pessoas e Nikos com corpos do MakeHuman e roupa grega (D-186). ?pessoas=antigas volta aos de antes.
+export const PESSOAS_NOVAS = new URLSearchParams(location.search).get('pessoas') !== 'antigas';
 // Configurações escolhidas no menu (D-132). Chave própria do Nikos 2.0.
 export const KEY_CONFIG = 'nikos2-config-v1';
 export function lerConfig() { try { return JSON.parse(localStorage.getItem(KEY_CONFIG)) || {}; } catch (e) { return {}; } }

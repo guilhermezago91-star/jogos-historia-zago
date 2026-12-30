@@ -104,12 +104,14 @@ export async function rodar() {
   ok('gente leve vem ligada', G.ligada);
   n.P.x = -35; n.P.z = -22; n.P.face = Math.PI / 2; n.CAM.snap = true; n.simular(60);
   for (let i = 0; i < 150; i++) n.desenhar();
+  const novas = FIGURAS.filter(f => f.novo), pecas = f => { let k = 0; f.man.traverse(o => { if (o.isSkinnedMesh) k++; }); return k; };
+  if (novas.length) ok('cada pessoa nova é uma peça só (D-186)', novas.length > 400 && novas.every(f => f.leve === null && pecas(f) === 1), novas.length);
   const leves = FIGURAS.filter(f => f.leve && f.leve.ligada && f.g.visible && f.man.visible);
-  ok('pessoas longe viram uma peça só', leves.length > 20 && leves.every(f => f.leve.malha.visible && f.leve.peles.every(p => !p.visible)), leves.length);
+  if (!novas.length) ok('pessoas longe viram uma peça só', leves.length > 20 && leves.every(f => f.leve.malha.visible && f.leve.peles.every(p => !p.visible)), leves.length);
   ok('quem está fora da tela não é desenhado', G.foraDaTela > 0 && FIGURAS.some(f => f.man && f.g.visible && !f.man.visible), G.foraDaTela);
-  ok('os pesos de cada ponto somam 1', leves.every(f => { const a = f.leve.malha.geometry.attributes.skinWeight.array; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] + a[i + 3] !== 255) return false; return true; }));
+  if (!novas.length) ok('os pesos de cada ponto somam 1', leves.every(f => { const a = f.leve.malha.geometry.attributes.skinWeight.array; for (let i = 0; i < a.length; i += 4) if (a[i] + a[i + 1] + a[i + 2] + a[i + 3] !== 255) return false; return true; }));
   const longeDe = G.longe; G.longe = 1e4; n.desenhar();
-  ok('chegando perto, a pessoa volta ao corpo inteiro', leves.every(f => !f.leve.ligada && !f.leve.malha.visible && f.leve.peles.every(p => p.visible) && f.leve.pecas.every(p => p.o.layers.mask === 1)));
+  if (!novas.length) ok('chegando perto, a pessoa volta ao corpo inteiro', leves.every(f => !f.leve.ligada && !f.leve.malha.visible && f.leve.peles.every(p => p.visible) && f.leve.pecas.every(p => p.o.layers.mask === 1)));
   G.longe = longeDe; n.desenhar();
 
   return fim(r);
