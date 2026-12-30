@@ -67,25 +67,24 @@ export function virarPara(x, z) { P.face = Math.atan2(x - P.x, z - P.z); }
 
 export function atualizarNikos(dt) {
   let vel = 0;
-  let sentido = 1;
-  if (!P.locked) {
+  if (P.locked) ritmo = 0;   // conversa, oferenda, assento: para na hora
+  else {
     const { f, giro, correr } = eixos();
     P.face -= giro * MOV.GIRO * dt;
     if (f || giro) retomarAcompanhamento();
-    if (f) {
-      const mx = Math.sin(P.face) * f, mz = Math.cos(P.face) * f;
-      sentido = Math.sign(f);
-      const alvo = correr && f > 0 ? MOV.CORRER : MOV.ANDAR;
-      // W responde desde o primeiro quadro. A aceleração atua na troca de marcha.
-      if (!ritmo) ritmo = MOV.ANDAR;
-      ritmo = THREE.MathUtils.clamp(alvo, ritmo - 24 * dt, ritmo + 18 * dt);
-      if (sentido < 0) ritmo = MOV.RECUAR;
-      const spd = ritmo * dt, steps = Math.ceil(spd / 0.3), ox = P.x, oz = P.z;
-      for (let s = 0; s < steps; s++) tryMove(P, mx * spd / steps, mz * spd / steps);
+    // Arranque e parada suaves: ritmo tem sinal (negativo = recuo) e passa por zero ao inverter o sentido.
+    const alvo = f > 0 ? f * (correr ? MOV.CORRER : MOV.ANDAR) : f * MOV.RECUAR;
+    const freando = Math.abs(alvo) < Math.abs(ritmo) || alvo * ritmo < 0;
+    const passo = (freando ? MOV.FREIO : MOV.ARRANQUE) * dt;
+    ritmo += THREE.MathUtils.clamp(alvo - ritmo, -passo, passo);
+    if (ritmo) {
+      const spd = ritmo * dt, steps = Math.ceil(Math.abs(spd) / 0.3), ox = P.x, oz = P.z;
+      for (let s = 0; s < steps; s++) tryMove(P, Math.sin(P.face) * spd / steps, Math.cos(P.face) * spd / steps);
       const d = Math.hypot(P.x - ox, P.z - oz); P.andou += d; vel = d / Math.max(dt, 1e-4);
+      if (!f && !d) ritmo = 0;   // soltou a tecla encostado numa parede
     }
   }
-  if (!vel) ritmo = 0;
+  const sentido = ritmo < 0 ? -1 : 1;
   const gy = groundY(P.x, P.z, P.y);   // com a altura: escadas e sobrados das casas (Interiores 06/12/2026)
   P.y += (gy - P.y) * Math.min(1, dt * 14);
   fig.g.position.set(P.x, P.y, P.z); fig.g.rotation.y = P.face;
