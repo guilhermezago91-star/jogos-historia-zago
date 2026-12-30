@@ -61,7 +61,7 @@ export function anfora(f, naCabeca = false) {
   }
   const m = new THREE.Mesh(geometriaAnfora, naCabeca ? ceramicaPintada() : barro);
   if (naCabeca) {
-    m.position.set(0, 1.87, 0);
+    m.position.set(0, PESSOAS_NOVAS ? 1.81 : 1.87, 0);
     m.scale.setScalar(.52);
     f.headItems.push(m);
     f.arms[1].rotation.z = .25;
@@ -71,7 +71,7 @@ export function anfora(f, naCabeca = false) {
     m.rotation.z = 1.25;
     f.bodyItems.push(m);
   }
-  f.g.add(m); f.mira = naCabeca ? [[.6, .78, .1], [.1, 2, .02]] : [[.78, .4, .15], [.1, 1.76, -.12]];
+  f.g.add(m); f.mira = naCabeca ? [[.6, .78, .1], [.1, 1.95, .02]] : [[.78, .4, .15], [.1, 1.76, -.12]];
   f.tarefa = () => { f.arms[1].rotation.x = naCabeca ? -2.95 : -2.6; };
   f.tarefa();
 }
