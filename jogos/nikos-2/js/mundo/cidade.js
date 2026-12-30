@@ -9,7 +9,7 @@ import { RIO_NOVO } from '../config.js';
 import { aguaEridano } from './rios.js';
 import { addOBB, addCirc, addPoly, BRIDGES, OCLUSORES, RIVER_BLOCK } from './colisao.js';
 import { OLIVE_CROWN, OLIVE_TRUNK, CYPRESS } from './vegetacao.js';
-import { colocarPeca, carregarGLBLocal, criarKit, instanciarKit, matriz } from '../motor/assets.js';
+import { colocarPeca, carregarGLBLocal, corrigirMateriais, criarKit, instanciarKit, matriz } from '../motor/assets.js';
 import { construirFloraCorredor } from './flora-corredor.js';
 import { construirCasasBairro } from './casas-bairro.js';
 import { trocarPorGinasio } from './academia.js';
@@ -353,6 +353,25 @@ function olivalNovo(scene, locais, antigas) {
     antigas.forEach(m => scene.remove(m));
   }).catch(e => console.warn('Olival novo não carregado:', e && e.message));
 }
+// plátanos do bosque da Academia (D-192): a árvore de copa larga e folhas do 0 A.D. no lugar das bolas verdes
+function platanosNovos(scene, locais, antigas) {
+  carregarGLBLocal('modelos/0ad/flora-trees-carob.glb').then(gl => {
+    gl.scene.updateMatrixWorld(true); corrigirMateriais(gl.scene);
+    gl.scene.traverse(m => {
+      if (!m.isMesh) return;
+      const mat = m.material.clone(); mat.alphaTest = .35; mat.transparent = false; mat.side = THREE.DoubleSide;
+      mat.color.setRGB(1.1, 1.15, 1.1); if (mat.emissive) mat.emissive.setHex(0x10160c);
+      const im = new THREE.InstancedMesh(m.geometry, mat, locais.length), o = new THREE.Object3D(), mo = new THREE.Matrix4();
+      locais.forEach(([x, z, s], i) => {
+        const gira = hash2(x, z) * Math.PI * 2;
+        o.position.set(x, Hg(x, z), z); o.rotation.set(0, gira, 0); o.scale.set(s * .4, s * (.44 + hash2(z, x) * .07), s * .4); o.updateMatrix();
+        im.setMatrixAt(i, mo.multiplyMatrices(o.matrix, m.matrixWorld));
+      });
+      im.name = 'plátanos da Academia'; im.castShadow = im.receiveShadow = true; im.frustumCulled = false; scene.add(im);
+    });
+    antigas.forEach(m => scene.remove(m));
+  }).catch(e => console.warn('Plátanos novos não carregados:', e && e.message));
+}
 function buildRural(scene) {
   // bosque da Academia: oliveiras sagradas e plátanos (Aristófanes, Nuvens 1005–1008); o cipreste fica só no Demosion Sema (P)
   const spots = { olive: [], grove: [], plane: [] };
@@ -371,7 +390,7 @@ function buildRural(scene) {
   // ciprestes nos cantos do Demosion Sema, fora das estelas e do acesso
   const ds = LOC.demosion_sema;
   if (ds && !NECROPOLE_NOVA) for (const [dx, dz] of [[-8.5, -7], [8.5, -7], [-8.5, 7], [8.5, 7], [0, -8]]) { const x = ds.x + dx, z = ds.z + dz; if (distToRoads(x, z) > 1.5) spots.grove.push([x, z, 1 + hash2(x, z) * .25]); }
-  const o = new THREE.Object3D(), oliveirasAntigas = [];
+  const o = new THREE.Object3D(), oliveirasAntigas = [], platanosAntigos = [];
   for (const [geo, cor, locais, escala] of [
     [OLIVE_TRUNK, 0x5b4a3a, spots.olive, 1],
     [OLIVE_CROWN, 0x7a8455, spots.olive, 1],
@@ -390,7 +409,9 @@ function buildRural(scene) {
     });
     scene.add(arvores);
     if (locais === spots.olive) oliveirasAntigas.push(arvores);
+    if (locais === spots.plane) platanosAntigos.push(arvores);
   }
+  if (OLIVAL_NOVO && spots.plane.length) platanosNovos(scene, spots.plane, platanosAntigos);
   if (OLIVAL_NOVO) olivalNovo(scene, spots.olive, oliveirasAntigas);
   const modelos = [
     ['gregos/olive-grove-set.glb', 'OliveTree_A', spots.olive[3], .3],

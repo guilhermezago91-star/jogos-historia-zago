@@ -1716,3 +1716,10 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Variedade:** altura, largura, formato da cabeça, idade, cabelo, barba e roupa mudam por pessoa (`pessoas-novas.js`).
 - **Postura:** nove jeitos de andar, esperar e falar (`JEITOS` em `animado.js`): braços soltos, pés mais juntos, tronco calmo, mão aberta, gesto de fala sem punhos erguidos. Quem leva ânfora ou hídria apoia a mão no vaso (`f.mira`).
 - **Não muda:** o andar de Nikos (D-135).
+
+## D-192 — Árvores com aparência natural (30/12/2026)
+
+- **Pedido:** "as árvores verdes claras da necrópole ficaram estranhas" e "não parece natural as árvores", com duas capturas.
+- **Causas:** o cipreste era levantado do chão (a parte do modelo abaixo da origem entrava na conta da altura) e pintado com um brilho verde chapado, que apagava as folhas; os plátanos da Academia eram formas lisas; o capim era amarelo forte.
+- **Feito:** `flora-corredor.js` usa a origem do modelo como chão e clareia ciprestes, arbustos e oliveiras sem apagar a textura; os plátanos usam o modelo de copa larga do 0 A.D. (alfarrobeira) como substituto visual; troncos das oliveiras menos escuros (`assets.js`); capim em tom de palha.
+- **Conferido:** teste da necrópole 8/8; fotos da necrópole, do Buleutério e do Areópago. Sem teste geral. Não publicado.

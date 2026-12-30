@@ -237,11 +237,11 @@ function* soltos(scene, mapa) {
   }
   const gt = new THREE.BufferGeometry();
   gt.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gt.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); gt.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  const T = new THREE.InstancedMesh(gt, new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(cv), alphaTest: .35, side: THREE.DoubleSide, emissive: 0x2a2408 }), tufos.length);
+  const T = new THREE.InstancedMesh(gt, new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(cv), alphaTest: .35, side: THREE.DoubleSide, emissive: 0x16180a }), tufos.length);
   tufos.forEach(([x, h, z, naCidade], i) => {
     const e = (naCidade ? .5 : .7) + R() * .75;
     o.position.set(x, h - .03, z); o.rotation.set(0, R() * 6.28, 0); o.scale.set(e, e * (.75 + R() * .6), e); o.updateMatrix(); T.setMatrixAt(i, o.matrix);
-    const t = R(); T.setColorAt(i, cor.setRGB(.80 + t * .2, .76 + t * .14, .36 + t * .14));
+    const t = R(); T.setColorAt(i, cor.setRGB(.56 + t * .2, .57 + t * .14, .33 + t * .12));   // palha seca misturada com verde (D-192: o amarelo forte parecia enfeite)
   });
   const Pm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ flatShading: true }), pedras.length);
   pedras.forEach(([x, h, z], i) => {

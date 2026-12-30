@@ -158,7 +158,9 @@ export function criarKit(gltf, nome, soChao = false) {
     if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
     b.union(o.geometry.boundingBox.clone().applyMatrix4(m));
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(mt => { mt.side = THREE.DoubleSide; });
-    parts.push({ geo: o.geometry, mat: o.material, m });
+    // oliveiras: o tronco saía quase preto do lado da sombra; um pouco de luz própria, pelo desenho da textura (D-192)
+    let mat = o.material; if (nome === 'olival-0ad' && mat.emissive && mat.map) { mat = mat.clone(); mat.emissiveMap = mat.map; mat.emissive.setHex(0x34342f); mat.side = THREE.DoubleSide; }
+    parts.push({ geo: o.geometry, mat, m });
   });
   const c = b.getCenter(new THREE.Vector3()), size = b.getSize(new THREE.Vector3());
   const norm = new THREE.Matrix4().makeTranslation(-c.x, soChao ? 0 : -b.min.y, -c.z); parts.forEach(p => p.m.premultiply(norm));

@@ -14,6 +14,7 @@ function carregar(url) {
 }
 
 // Instancia todas as malhas do GLB nos pontos dados: [x, z, escala, giro, altura do chão (opcional; sem ela, Hg)]. Altura final de referência: alvo.
+const VERDE_CIPRESTE = 0x4a6a38, VERDE_ARBUSTO = 0x5f7a3f, VERDE_OLIVA = 0x3c4a2a;
 export function plantar(scene, gl, pts, alvo, claro) {
   const raiz = gl.scene; raiz.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(raiz), k = alvo / (b.max.y - b.min.y), o = new THREE.Object3D(), mo = new THREE.Matrix4();
@@ -21,10 +22,15 @@ export function plantar(scene, gl, pts, alvo, claro) {
   raiz.traverse(m => {
     if (!m.isMesh) return;
     const mat = m.material.clone(); mat.alphaTest = .35; mat.transparent = false; mat.side = THREE.DoubleSide;
-    if (claro && mat.emissive) { mat.emissive.setHex(claro); mat.emissiveIntensity = 1; }   // a textura é muito escura: um brilho verde-oliva a clareia
+    // a textura é muito escura. Ciprestes, arbustos e oliveiras: clareia multiplicando a cor, que guarda o desenho das folhas e a sombra (D-192);
+    // o brilho chapado os deixava verde-claros e lisos. As outras plantas continuam com o brilho de antes.
+    if (claro === VERDE_CIPRESTE) { mat.color.setRGB(1.5, 1.6, 2.1); mat.emissive.setHex(0x182613); }
+    else if (claro === VERDE_ARBUSTO) { mat.color.setRGB(1.8, 1.85, 1.9); mat.emissive.setHex(0x2c361c); }
+    else if (claro === VERDE_OLIVA) { mat.color.setRGB(1.05, 1.05, 1.1); mat.emissiveMap = mat.map; mat.emissive.setHex(0x34342f); }
+    else if (claro && mat.emissive) { mat.emissive.setHex(claro); mat.emissiveIntensity = 1; }
     const im = new THREE.InstancedMesh(m.geometry, mat, pts.length); im.castShadow = true; im.frustumCulled = false;
     pts.forEach(([x, z, s, giro, y = Hg(x, z)], i) => {
-      o.position.set(x, y - b.min.y * k * s, z); o.rotation.set(0, giro, 0); o.scale.setScalar(k * s); o.updateMatrix();
+      o.position.set(x, y - Math.max(0, b.min.y) * k * s, z); o.rotation.set(0, giro, 0); o.scale.setScalar(k * s); o.updateMatrix();
       im.setMatrixAt(i, mo.multiplyMatrices(o.matrix, m.matrixWorld));
     });
     scene.add(im); n++;
