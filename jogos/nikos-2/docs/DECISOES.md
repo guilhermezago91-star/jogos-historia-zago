@@ -1689,3 +1689,10 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Fala do avô:** "livro feito de folhas de papiro" virou "rolo de papiro".
 - **Botão de ação no celular:** mostra "Toque" em vez de "Enter" e não cobre mais a bolsa nem os botões da direita.
 - **Conferido:** 1280 × 800, 390 × 844 e 844 × 390 (simulados): sem botões sobrepostos na porta da Casa de Nikos, mapa inteiro na tela, livro fecha, sem erros. **Falta:** teste geral, celular de verdade.
+
+## D-189 — Lugares descobertos e viagem rápida no mapa (30/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Faço o contador e a viagem rápida só neste computador; nada sobe" (30/12/2026).
+- **Contador:** "X de 86 lugares" embaixo do minimapa e no mapa grande, com a lista por bairro (○ falta, ✓ lido). Conta os cartões de lugar; Necrópole e Pireu não têm cartão e mostram só "visitado". Aviso curto a cada lugar novo.
+- **Viagem rápida:** botão "Ir ▸" em cada bairro onde Nikos já pisou; nos outros, "Vá a pé". A visita fica no salvamento (`feitos`, `bairro:…`). Código em `js/ui/lugares.js` e `viajar` em `main.js`.
+- **Conferido:** as nove viagens chegam a chão livre do bairro certo, em 1280 × 800 e 844 × 390 (simulado). **Falta:** celular em pé, celular de verdade, teste geral.

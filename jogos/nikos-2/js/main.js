@@ -54,7 +54,8 @@ import { turmaPronta } from './personagens/pessoas-novas.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
 import { ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
-import { construirMinimapa, desenharMinimapa, alternarMapa, definirPontosMapa } from './ui/minimapa.js';
+import { construirMinimapa, desenharMinimapa, alternarMapa, fecharMapa, definirPontosMapa } from './ui/minimapa.js';
+import { ligarLugares, atualizarVisita } from './ui/lugares.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
 import { ABERTURA_INTEIRA, abrirAbertura, fecharAbertura, mapaDaAbertura, esperarEntrar } from './ui/abertura.js';
 import { atualizarOnde } from './ui/onde.js';
@@ -169,6 +170,7 @@ function atualizar(dt, t) {
   const alvo = atualizarMissao(t);
   atualizarInteracao(P.locked || livro || dialogoAberto() || !$('inicio').hidden);
   atualizarOnde();   // nome do lugar no alto da tela
+  atualizarVisita(performance.now() / 1000);   // bairros já visitados, para a viagem rápida
   return alvo;
 }
 // altura do quadro de texto aberto (0 se fechado) → sobe a imagem
@@ -345,6 +347,7 @@ function* montarLonge(guardar) {
     ['', () => ligarCartoesAgora(scene)],     // cartões dos lugares da ágora (Enter perto do prédio)
     ['conversas', () => ligarConversasAgora(scene)],   // pessoas que conversam e perguntas de moradores
     ['', () => definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]))],
+    ['', () => ligarLugares(() => CARTOES, viajar)],   // lugares por bairro e viagem rápida no mapa (D-189)
     ['', () => { if (RIO_NOVO) guardar.rios = construirRios(scene); }],   // pontes, pedras e plantas dos rios (D-166)
     ['', () => espalharSoltos(scene)]   // tufos de capim e pedras: por último, porque desviam de tudo o que tem colisão
   ];
@@ -374,6 +377,19 @@ async function caminho() {
     }
   }
   levarPerto();
+}
+// viagem rápida do mapa (D-189): põe Nikos num ponto livre perto da chegada do bairro
+async function viajar([ax, az]) {
+  if (P.locked || dialogoAberto() || livroAberto()) return;
+  fecharMapa();
+  const pousar = () => {
+    for (const r of [0, 1.5, 3, 5, 7, 9]) for (let a = 0; a < 6.2; a += r ? .5 : 7) {
+      const x = ax + Math.cos(a) * r, z = az + Math.sin(a) * r; if (!colisao.canStand(x, z)) continue;
+      P.x = x; P.z = z; P.y = colisao.groundY(x, z); reiniciarCamera(); return;
+    }
+  };
+  if (tudoOk) { pousar(); return; }
+  P.locked = true; await comTela(montada.then(() => { pousar(); return estrearAte(RAIO_PERTO); })); P.locked = false;
 }
 async function comTela(promessa, abertura = false) {
   if (abertura) abrirAbertura(2);

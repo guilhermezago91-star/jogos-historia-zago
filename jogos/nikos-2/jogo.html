@@ -54,10 +54,12 @@
 <div id="onde" class="panel" hidden aria-live="polite"><div id="ondeNome"></div><div id="ondeArea"></div></div>
 <canvas id="mini" width="432" height="360" title="Mapa (M amplia)"></canvas>
 <div id="mapaGrande" class="panel" role="dialog" aria-label="Mapa de Atenas" hidden>
-  <div class="mp-topo"><h3>Mapa de Atenas</h3><button id="mpFechar">✕ Fechar</button></div>
+  <div class="mp-topo"><h3>Mapa de Atenas</h3><span id="mpConta"></span><button id="mpFechar">✕ Fechar</button></div>
   <canvas id="mapaTela" width="900" height="750"></canvas>
   <div class="mp-legenda"><span><i class="mp-voce"></i>Você está aqui</span><span><i class="mp-alvo"></i>Destino da missão</span><span><i class="mp-ler"></i>Para ler</span><span><i class="mp-lido"></i>Já lido</span><span><i class="mp-porta"></i>Portão da cidade</span></div>
+  <div id="mpLista" tabindex="0" aria-label="Lugares por bairro"></div>
 </div>
+<div id="miniConta" aria-hidden="true"></div>
 <div id="ajuda" class="panel">
   <b>Teclado</b> · <kbd>W</kbd>/<kbd>S</kbd> ou <kbd>↑</kbd>/<kbd>↓</kbd> andam · <kbd>A</kbd>/<kbd>D</kbd>, <kbd>←</kbd>/<kbd>→</kbd> ou <kbd>Q</kbd>/<kbd>E</kbd> viram · <kbd>Shift</kbd> corre<br>
   <kbd>Enter</kbd> ou <kbd>Espaço</kbd> interage e continua · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> respondem · <kbd>V</kbd> 1ª/3ª pessoa · <kbd>M</kbd> mapa · <kbd>B</kbd> livro · <kbd>O</kbd> vozes · <kbd>C</kbd> caminho · <kbd>L</kbd> nomes · <kbd>H</kbd> esconde esta ajuda<br>

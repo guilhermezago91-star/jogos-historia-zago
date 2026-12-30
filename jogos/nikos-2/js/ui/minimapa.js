@@ -4,6 +4,7 @@ import { D, LOC, RIVER } from '../mundo/planta.js';
 import { RURAL_COLORS } from '../mundo/cidade.js';
 import { P } from '../estado.js';
 import { $ } from '../util.js';
+import { pintarLugares } from './lugares.js';
 
 let base = null, ctxP, ctxG, grande = false, pontosMapa = () => [];
 // cartões de lugar no mapa (como no original): laranja = ainda não lido, verde = lido. fn() → [[x, z, lido]]
@@ -38,9 +39,12 @@ export function construirMinimapa() {
   $('mini').addEventListener('click', alternarMapa);
   $('mapaTela').addEventListener('click', alternarMapa); $('mpFechar').addEventListener('click', alternarMapa);
   // Esc fecha o mapa antes de o menu ouvir a tecla
-  window.addEventListener('keydown', e => { if (grande && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); alternarMapa(); } }, true);
+  window.addEventListener('keydown', e => { if (grande && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); alternarMapa(); }
+    else if (grande && (e.key === 'Enter' || e.key === ' ') && $('mapaGrande').contains(document.activeElement)) e.stopImmediatePropagation();   // a tecla é do botão da lista, não da cidade
+  }, true);
 }
-export function alternarMapa() { grande = !grande; $('mapaGrande').hidden = !grande; if (!grande) $('c').focus(); }
+export function alternarMapa() { grande = !grande; if (grande) pintarLugares(); $('mapaGrande').hidden = !grande; if (!grande) $('c').focus(); }
+export function fecharMapa() { if (grande) alternarMapa(); }
 
 // nomes no mapa grande: [nome, x, z, só com espaço]. O tamanho segue a tela, para dar para ler no celular.
 const NOMES = [['Casa de Nikos', -132, -99], ['Cerâmico', -158, -58], ['Ágora', -35, -26], ['Hefesteion', -98, -24, 1], ['Areópago', -25, 58], ['Acrópole', 58, 72], ['Pnyx', -110, 80],
