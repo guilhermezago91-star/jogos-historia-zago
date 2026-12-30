@@ -11,7 +11,8 @@ import { addOBB, addCirc, addPoly, addPiso, OCLUSORES } from './colisao.js';
 import { Batch, tileMesh } from './geometria.js';
 import { criarFigura, clothGeo } from '../personagens/figura.js';
 import { registrarNpc } from '../personagens/npcs.js';
-import { colocarPeca } from '../motor/assets.js';
+import { colocarPeca, carregarGLBLocal } from '../motor/assets.js';
+import { montarPlateia } from './teatro-plateia.js';
 import { alturaDesenhada } from './cidade.js';
 import { cortar } from '../missao/agora-conversas.js';
 import { P } from '../estado.js';
@@ -108,6 +109,16 @@ export function construirTeatro(scene) {
   for (let k = -2; k <= 2; k++) B.box(cx + k * 2.1, 0, zk - ESK / 2 - .08, .24, 3.3, .22, 0, MADEIRA2);   // postes da frente
   B.box(cx, 3.2, zk, 9.6, .25, ESK + .5, 0, MADEIRA2);                                                      // cobertura plana de tábuas (sem telhas)
   B.box(cx, 3.45, zk + ESK / 2 + .1, 9.6, .5, .12, 0, MADEIRA2);                                            // parapeito
+  // costas da skené (D-196): esteios, travessas, juntas das tábuas e a porta por onde os atores entram
+  { const zt = zk + ESK / 2;
+    for (let k = -2; k <= 2; k++) B.box(cx + k * 2.1, 0, zt + .08, .2, 3.2, .18, 0, MADEIRA2);
+    for (const y of [.35, 1.65, 2.85]) B.box(cx, y, zt + .05, 9, .14, .1, 0, MADEIRA2);
+    for (let k = -14; k <= 14; k++) if (k % 7) B.box(cx + k * .3, 0, zt + .012, .03, 3.2, .024, 0, 0x5d4428);
+    B.box(cx + 1.05, 0, zt + .1, 1.24, 2.2, .1, 0, TABUA); B.box(cx + 1.05, 2.2, zt + .12, 1.5, .16, .16, 0, MADEIRA2);
+    for (const y of [.45, 1.65]) B.box(cx + 1.05, y, zt + .17, 1.2, .1, .05, 0, MADEIRA2);
+    for (const s of [-1, 1]) for (let j = -2; j <= 2; j++) { B.box(cx + s * 6.11, 0, zk - .3 + j * .42, .03, 3, .03, 0, 0x5d4428); B.box(cx + s * 5.3 + j * .32, 0, zk + .81, .03, 3, .03, 0, 0x5d4428); }
+    for (const s of [-1, 1]) for (const y of [.35, 2.6]) { B.box(cx + s * 6.12, y, zk - .3, .08, .14, 2.2, 0, MADEIRA2); B.box(cx + s * 5.3, y, zk + .82, 1.6, .14, .08, 0, MADEIRA2); }
+  }
   addOBB(cx, zk, 4.5, ESK / 2 + .1, 0, 'teatro-skene');
   for (const s of [-1, 1]) {
     const x = cx + s * 5.3, z = zk - .3;
@@ -186,6 +197,10 @@ export function construirTeatro(scene) {
   });
   for (const m of [corpo, cabeca, cabelo]) { m.frustumCulled = false; scene.add(m); }
   TEATRO.publico = [corpo, cabeca, cabelo];
+  // D-197: pessoas com rosto no lugar dos bonecos lisos, que ficam se o modelo não carregar. ?plateia=antiga volta.
+  if (new URLSearchParams(location.search).get('plateia') !== 'antiga') carregarGLBLocal('modelos/pnyx-pessoas/assembleia-v2/assembleia.glb').then(({ scene: kit }) => {
+    const novas = montarPlateia(kit, lugares, cx, oz); scene.add(...novas); TEATRO.publico.forEach(m => scene.remove(m)); TEATRO.publico = novas;
+  }).catch(e => console.warn('Teatro: plateia antiga mantida', e && e.message));
 
   // ---------- vegetação do original: loureiros nas pontas da arquibancada e atrás da skené; oliveiras na entrada ----------
   [[cx - 11.8, oz + .5], [cx + 11.8, oz + .5], [cx - 6.2, zS + 3.2], [cx + 6.2, zS + 3.2]].forEach(([x, z], i) => { colocarPeca('lowpoly/laurel_bush.glb', null, scene, { x, y: Hg(x, z), z, s: 1.1, rot: i }); addCirc(x, z, .6, 'teatro-louro'); });

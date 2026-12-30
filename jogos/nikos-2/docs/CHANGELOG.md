@@ -517,3 +517,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## Campo de treino da Academia (30/12/2026, D-193, publicado no mesmo dia)
 
 - Terra batida irregular com pedras, mato, bancos e ânforas, no lugar da laje de areia com moldura.
+
+## Árvores próprias, plateia com rosto e gente nas estoas (30/12/2026, D-195 a D-198, publicado no mesmo dia)
+
+- Oliveiras, plátanos e loureiros novos; plateia do Teatro com rosto, barba e manto; 11 pessoas da praça à sombra das estoas; fundo do palco, balões e pedras consertados. O arranque suave (D-194) ficou fora.

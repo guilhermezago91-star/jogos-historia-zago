@@ -2,10 +2,12 @@
 // selo sobre quem quer conversar ("…") ou tem uma pergunta ("?"), que vira "✓" depois.
 // Custo: todos os anéis são uma malha instanciada só (1 chamada de desenho); cada selo é um sprite, mostrado só a menos de PERTO_SELO.
 import { P } from '../estado.js';
+import { camera } from '../motor/cena.js';
 import { groundY } from '../mundo/colisao.js';
 import { quandoMudar } from './descobertas.js';
 
-const PERTO_SELO = 45, COR_NOVO = new THREE.Color(0xf0a060), COR_LIDO = new THREE.Color(0x9fae5c);
+const PERTO_SELO = 45, TELA_SELO = 8,   // TELA_SELO: mais perto da câmera que isto, o selo encolhe para não crescer na tela (D-196)
+   COR_NOVO = new THREE.Color(0xf0a060), COR_LIDO = new THREE.Color(0x9fae5c);
 let aneis = null;
 export const selos = [];   // {s (sprite), x, z, tipo, feito}
 
@@ -66,6 +68,6 @@ export function atualizarMarcadores() {
   for (const e of selos) {
     const v = Math.hypot(P.x - e.x, P.z - e.z) < PERTO_SELO;
     if (e.s.visible !== v) e.s.visible = v;
-    if (v) { const m = e.feito() ? M.feito : M[e.tipo]; if (e.s.material !== m) e.s.material = m; }
+    if (v) { const m = e.feito() ? M.feito : M[e.tipo]; if (e.s.material !== m) e.s.material = m; const k = .7 * Math.max(.12, Math.min(1, camera.position.distanceTo(e.s.position) / TELA_SELO)); e.s.scale.set(k, k, 1); }
   }
 }

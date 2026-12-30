@@ -32,10 +32,10 @@ function bastao(f) { const m = new THREE.Mesh(new THREE.BoxGeometry(.045, 1.5, .
 function cesto(f) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.2, .15, .22, 10), new THREE.MeshLambertMaterial({ color: 0xa8825a })); m.position.set(-.3, .82, .12); f.g.add(m); f.bodyItems.push(m); f.tarefa = () => { f.arms[0].rotation.x = -.35; }; }
 
 // roda de conversa: n pessoas em volta de (cx, cz), viradas para o centro; tipos: 'c' cidadão, 'm' mulher, 't' trabalhador, 'j' jurado
-function roda(scene, cx, cz, tipos, r = 1.15) {
-  const R = { figs: [], fala: 0, t: 2 + rnd() * 3 }, a0 = rnd() * 6.28;
+function roda(scene, cx, cz, tipos, r = 1.15, raso = 0) {   // raso: meia largura da roda achatada, para caber num pórtico estreito
+  const R = { figs: [], fala: 0, t: 2 + rnd() * 3, raso: raso > 0 }, a0 = raso ? (rnd(), .3) : rnd() * 6.28;
   [...tipos].forEach((tp, k) => {
-    const a = a0 + k / tipos.length * Math.PI * 2, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, i = MULTIDAO.pessoas.length;
+    const a = a0 + k / tipos.length * Math.PI * 2, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * (raso || r), i = MULTIDAO.pessoas.length;
     const o = tp === 'm' ? mulher(i) : tp === 't' ? trabalhador(i) : cidadao(i);
     R.figs.push(pessoa(scene, o, x, z, [cx, cz], tp === 'j' ? bastao : tp === 'b' ? cesto : null));
   });
@@ -48,12 +48,13 @@ export function construirMultidao(scene) {
   roda(scene, -53.5, -28.5, 'ccc');      // conselheiros saindo do Bouleutério
   roda(scene, -48.6, 4.6, 'jjjj', 1.2);  // jurados com o bastão, esperando o sorteio diante da Heliaia
   roda(scene, -26, -61, 'ccc');          // à sombra do Pórtico Pintado
-  roda(scene, -46, -40, 'cccc', 1.3);    // no meio da praça, a oeste da via Panatenaica
-  roda(scene, -30.5, -18.5, 'cct');      // praça sul
+  // D-198: estas três rodas saíram do meio da praça para a sombra das estoas (as mesmas pessoas, nenhuma a mais)
+  roda(scene, -69, -47, 'cccc', .95, .5);       // roda achatada: não fecha o salão; dentro do Pórtico de Zeus (antes: meio da praça)
+  roda(scene, -17, -63.5, 'cct', .95, .42);     // entre as colunas do Pórtico Pintado (antes: praça sul)
   roda(scene, -14.5, -22, 'mbm');        // compradoras com cestos, perto do mercado
   roda(scene, -3, 4, 'ctt');             // perto da fonte e da Estoa Sul
   // (D-060: as duas rodas do centro da praça foram para os setores novos, abaixo: o centro fica aberto, como a orchestra)
-  roda(scene, -22, -50, 'cccc', 1.25);  // diante dos Tiranicidas e do Pórtico Pintado
+  roda(scene, -10, -63.5, 'cccc', .95, .42);    // entre as colunas do Pórtico Pintado (antes: diante dos Tiranicidas)
   // casal junto do altar dos Doze Deuses (lugar de asilo e marco das distâncias de Atenas)
   pessoa(scene, cidadao(1), -27.3, -52.2, [-32, -53], f => { f.raiseT = 1; });
   pessoa(scene, mulher(2), -27.1, -53.9, [-32, -53]);
@@ -167,6 +168,7 @@ function setores(scene, B) {
 // quem fala na roda muda de tempos em tempos (os outros escutam)
 export function atualizarMultidao(dt) {
   for (const R of MULTIDAO.rodas) {
+    if (R.raso) for (const f of R.figs) f.g.position.y = groundY(f.g.position.x, f.g.position.z);   // o piso do Pórtico Pintado é registrado depois das pessoas
     R.t -= dt; if (R.t > 0) continue;
     R.figs[R.fala].gesture = 0; R.fala = (R.fala + 1 + Math.floor(rnd() * (R.figs.length - 1))) % R.figs.length;
     R.figs[R.fala].gesture = 1 + rnd(); R.t = 3 + rnd() * 4;

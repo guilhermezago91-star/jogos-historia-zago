@@ -11,6 +11,7 @@ import { D, Hg } from './planta.js';
 import { addOBB, addPoly, removerColisores, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { OLIVE_CROWN, OLIVE_TRUNK } from './vegetacao.js';
+import { ARVORES_NOVAS, colocarPeca } from '../motor/assets.js';
 import { carregarGLBLocal, corrigirMateriais } from '../motor/assets.js';
 
 // ?q022falha (só com #teste): pasta inexistente, para o teste de fumaça conferir que o bloco antigo fica inteiro se um GLB falhar
@@ -157,7 +158,7 @@ function murosEObjetos() {
   // P1: poço e oliveira (pátio da B5)
   const poco = (x, z) => { const y = chao(x, z); bt.parte(new THREE.CylinderGeometry(.62, .7, .75, 10), PEDRA, x, y + .375, z); bt.parte(new THREE.CylinderGeometry(.48, .48, .02, 10), 0x3f5560, x, y + .76, z); };
   poco(-77.6, -106.9);
-  { const x = -74.2, z = -107.0, y = chao(x, z); bt.parte(OLIVE_TRUNK, 0x6b5a45, x, y, z, { sx: .7, sy: .7, sz: .7 }); bt.parte(OLIVE_CROWN, 0x7d8a55, x, y, z, { sx: .7, sy: .7, sz: .7 }); }
+  { const x = -74.2, z = -107.0, y = chao(x, z); if (!ARVORES_NOVAS) { bt.parte(OLIVE_TRUNK, 0x6b5a45, x, y, z, { sx: .7, sy: .7, sz: .7 }); bt.parte(OLIVE_CROWN, 0x7d8a55, x, y, z, { sx: .7, sy: .7, sz: .7 }); } }
   // P2: pátio de trabalho da B7: lenha, cestos e ânforas
   const lenha = (x, z, r) => { const y = chao(x, z); for (let k = 0; k < 3; k++) for (let j = 0; j < 4 - k; j++) bt.parte(new THREE.CylinderGeometry(.09, .09, 1.5, 6), MADEIRA, x + Math.cos(r) * 0, y + .1 + k * .17, z + (j - (3 - k) / 2) * .19, { rz: Math.PI / 2, ry: r }); };
   lenha(-56.0, -100.2, 0);
@@ -173,6 +174,6 @@ function murosEObjetos() {
   { const x = -80.1, z = -92.6, y = chao(x, z); bt.parte(new THREE.SphereGeometry(.65, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), 0xb38a5e, x, y, z); }
   // P5: quintal de fundo: pithos
   anfora(-75.4, -96.3, 1.25);
-  const muros = mb.mesh(), obj = bt.mesh(); muros.name = 'quarteirão 022 · muros'; obj.name = 'quarteirão 022 · objetos dos pátios';
+  const muros = mb.mesh(), obj = bt.mesh(); muros.name = 'quarteirão 022 · muros'; obj.name = 'quarteirão 022 · objetos dos pátios'; if (ARVORES_NOVAS) colocarPeca('gregos/olive-grove-set.glb', 'OliveTree_A', obj, { x: -74.2, y: chao(-74.2, -107), z: -107, s: .2 });
   return [muros, obj];
 }
