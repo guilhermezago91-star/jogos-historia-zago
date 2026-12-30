@@ -77,6 +77,7 @@ export function atualizarNikos(dt) {
     const freando = Math.abs(alvo) < Math.abs(ritmo) || alvo * ritmo < 0;
     const passo = (freando ? MOV.FREIO : MOV.ARRANQUE) * dt;
     ritmo += THREE.MathUtils.clamp(alvo - ritmo, -passo, passo);
+    if (giro && !f) ritmo = 0;   // soltou o W e virou: gira no lugar, sem escorregar para fora do caminho
     if (ritmo) {
       const spd = ritmo * dt, steps = Math.ceil(Math.abs(spd) / 0.3), ox = P.x, oz = P.z;
       for (let s = 0; s < steps; s++) tryMove(P, Math.sin(P.face) * spd / steps, Math.cos(P.face) * spd / steps);
