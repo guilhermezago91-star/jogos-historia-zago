@@ -19,11 +19,27 @@ const LISTA = [
   ['v_simao', -1.4, 2.0, [-1.95, 2.0], { short: true, beard: true, tunic: 0x7a5a3c, skin: B, hair: 0x6a5a4a }, dois(-.95, .14, 3.1), { senta: .41 }],
   ['v_rica', -3.72, 3.7, [-4.4, 3.7], { dress: true, tunic: 0x8a7a62, skin: C, hair: PRETO }, mexer],
   ['v_rica', 2.2, -4.76, [2.2, -5.35], { dress: true, tunic: 0x9a4f36, skin: A, hair: CASTANHO }, tecer],
-  ['v_rica', -.95, -5.1, [-.95, -4], { tunic: 0xe9e1cf, himation: 0x58627a, beard: true, skin: A, hair: CASTANHO }, null, { senta: .54 }],
   ['v_loja', .5, 2.3, [-.4, 2.3], { tunic: 0x985c44, beard: true, skin: B, hair: PRETO }, (f, t) => { f.arms[0].rotation.x = -.5 - Math.max(0, Math.sin(t * .7)) * .3; }],
   ['v_sobrado', .84, .95, [1.45, .95], { dress: true, tunic: 0xb9896a, skin: B, hair: PRETO }, mexer],
   ['v_patio', 1.4, -2.5, [1.3, -3.02], { dress: true, tunic: 0xe4dac4, skin: A, hair: PRETO }, tecer, { raio: .1 }],
-  ['v_patio', .2, 2.8, [1.4, 3.1], { short: true, tunic: 0xcfc0a0, skin: B, hair: CASTANHO }, null, { escala: .72 }]
+  ['v_patio', .2, 2.8, [1.4, 3.1], { short: true, tunic: 0xcfc0a0, skin: B, hair: CASTANHO }, null, { escala: .72 }],
+  // D-190: mais gente nas casas que já abriam (crianças, velhos, escravizados) e os moradores das quatro casas novas
+  ['v_popular', -.3, 1.6, [.4, 2.6], { dress: true, tunic: 0xb99a68, skin: B, hair: PRETO }, null, { escala: .62, raio: .15 }],
+  ['v_media', .9, 1.6, [.2, 2.4], { short: true, tunic: 0xcfc0a0, skin: A, hair: CASTANHO }, null, { escala: .66, raio: .15 }],
+  ['v_rica', .6, 1.2, [1.6, 1.8], { tunic: 0x8a7a62, short: true, beard: true, skin: C, hair: PRETO }, null],
+  ['v_rica', 1.7, 1.9, [.6, 1.2], { dress: true, tunic: 0xe4dac4, skin: A, hair: CASTANHO }, null],
+  ['v_familia', -2.6, 2.02, [-2.6, 2.7], { dress: true, tunic: 0x8a7a62, skin: C, hair: PRETO }, mexer],
+  ['v_familia', 2.45, -2.45, [3.05, -1.95], { dress: true, tunic: 0x985c44, skin: A, hair: CASTANHO }, tecer, { raio: .15 }],
+  ['v_familia', 1.6, 1.4, [.6, 2], { tunic: 0xe4dac4, himation: 0x76764f, beard: true, skin: B, hair: PRETO }, null],
+  ['v_familia', .5, 2.1, [1.6, 1.4], { short: true, tunic: 0xb99a68, skin: B, hair: PRETO }, null, { escala: .66, raio: .15 }],
+  ['v_familia', 2.7, 2.6, [1.6, 1.4], { dress: true, tunic: 0xe9e1cf, skin: B, hair: CASTANHO }, null, { escala: .6, raio: .15 }],
+  ['v_avos', 1.35, .5, [0, .9], { tunic: 0xcfc0a0, beard: true, skin: C, hair: 0x9a948a }, null, { senta: .41 }],
+  ['v_avos', -.95, -.45, [1.3, .4], { dress: true, tunic: 0x8c6c4e, skin: B, hair: 0x9a948a }, null, { raio: .15 }],
+  ['v_meteco', .95, .45, [.45, -.55], { short: true, beard: true, tunic: 0x7a5a8a, skin: C, hair: PRETO }, null, { senta: .41 }],
+  ['v_meteco', -2.05, -.45, [-2.68, -.2], { dress: true, tunic: 0xb9896a, skin: C, hair: PRETO }, tecer, { raio: .15 }],
+  ['v_leste', .88, .0, [.2, .0], { dress: true, tunic: 0x76764f, skin: B, hair: CASTANHO }, mexer],
+  ['v_leste', -3.1, 2.1, [-2.5, 2.25], { short: true, tunic: 0xe4dac4, skin: A, hair: CASTANHO }, null, { escala: .7, raio: .15 }],
+  ['v_leste', -2.5, 2.25, [-3.1, 2.1], { dress: true, tunic: 0x985c44, skin: A, hair: CASTANHO }, null, { escala: .6, raio: .15 }]
 ];
 
 export function construirMoradores(scene) {

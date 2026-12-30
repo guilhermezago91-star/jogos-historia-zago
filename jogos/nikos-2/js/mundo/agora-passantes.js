@@ -30,12 +30,17 @@ function alvo(w, a) {        // um ponto da área a que se chega em linha reta s
   w.tx = w.x; w.tz = w.z; w.espera = 1.5;
 }
 function nova(scene, o, extra) {
-  const f = criarFigura(o); scene.add(f.g); if (extra) extra(f);
+  const f = criarFigura(o); f.livre = true; scene.add(f.g); if (extra) extra(f);
   const [x, z] = livre(PRAZA), w = { f, x, z, tx: x, tz: z, sp: 1.1 + rnd() * .7, espera: rnd() * 3, area: PRAZA };
   f.g.position.set(x, groundY(x, z), z); W.push(w); AGORA.pessoas++; return w;
 }
 function hidria(f) { anfora(f, true); }
-function equipar(f) {        // hoplita: elmo com crista, couraça, escudo redondo no braço, lança de bronze (equiparHoplita do original)
+// alguém que percorre uma rota em laço (ruas dos bairros, povo-bairros.js); rota.corrida: sem parar em cada ponto
+export function caminhante(scene, o, rota, i, sp, extra) {
+  const w = nova(scene, o, extra), b = rota[(i + 1) % rota.length]; w.rota = rota; w.i = (i + 1) % rota.length; [w.x, w.z] = rota[i]; [w.tx, w.tz] = b; w.sp = sp; w.espera = 0;
+  w.f.g.position.set(w.x, groundY(w.x, w.z), w.z); return w;
+}
+export function equipar(f) {        // hoplita: elmo com crista, couraça, escudo redondo no braço, lança de bronze (equiparHoplita do original)
   const bronze = new THREE.MeshStandardMaterial({ color: 0xa47a3d, metalness: .48, roughness: .42 }), couro = new THREE.MeshStandardMaterial({ color: 0x5c4630, metalness: .28, roughness: .54 });
   const crista = new THREE.MeshStandardMaterial({ color: 0x9c3c29 }), haste = new THREE.MeshStandardMaterial({ color: 0x3c3026 });
   const em = (geo, mat, pai, x, y, z, lista) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); pai.add(m); if (lista) lista.push(m); return m; };
@@ -56,10 +61,11 @@ function equipar(f) {        // hoplita: elmo com crista, couraça, escudo redon
   f.tarefa = () => { f.arms[0].rotation.x = -.55; f.arms[1].rotation.x = -.5; };
   f.tarefa();
   f.aoAnimar = () => {
-    HOPLITA.equipamento = equiparComGLB(f, pecas).catch(e => {
+    const vestido = equiparComGLB(f, pecas).catch(e => {
       console.warn('Equipamento do hoplita:', e.message);
       return false;
     });
+    if (HOPLITA.f === f) HOPLITA.equipamento = vestido;
   };
 }
 
@@ -159,6 +165,7 @@ export function atualizarPassantes(dt) {
   camera.updateMatrixWorld(); _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv);
   for (const w of W) {
     let d = Math.hypot(w.tx - w.x, w.tz - w.z), sp = 0;
+    if (w.rota && w.rota.corrida && d < .3) { w.i = (w.i + 1) % w.rota.length; [w.tx, w.tz] = w.rota[w.i]; d = Math.hypot(w.tx - w.x, w.tz - w.z); }
     if (w.seguir) {
       const L = w.seguir; w.tx = L.x - Math.sin(L.f.g.rotation.y) * 1.4; w.tz = L.z - Math.cos(L.f.g.rotation.y) * 1.4; d = Math.hypot(w.tx - w.x, w.tz - w.z);
       if (d > .4) sp = L.sp * 1.05;
@@ -172,11 +179,12 @@ export function atualizarPassantes(dt) {
     if (sp && d > .01) {
       const nx = w.x + (w.tx - w.x) / d * sp * dt, nz = w.z + (w.tz - w.z) / d * sp * dt;
       const parede = !w.seguir && solidHit(nx, nz, .05);   // linhaLivre não olha os primeiros 0,35 u: sem isto, quem sai de perto de uma estátua cortava a quina dela
-      if (parede && parede.t !== 'c') { if (w.rota) w.espera = .5; else alvo(w, w.area || PRAZA); }
+      if (parede && parede.t !== 'c' && w.rota && w.rota.corrida) { if (Math.hypot(P.x - w.x, P.z - w.z) > PERTO) { w.x = w.tx; w.z = w.tz; } else { w.i = (w.i + 1) % w.rota.length; [w.tx, w.tz] = w.rota[w.i]; w.espera = 1; } }
+      else if (parede && parede.t !== 'c') { if (w.rota) w.espera = .5; else alvo(w, w.area || PRAZA); }
       else if (w.seguir && !canStand(nx, nz)) { w.x = w.seguir.x; w.z = w.seguir.z; } else { w.x = nx; w.z = nz; }
       let da = Math.atan2(w.tx - w.x, w.tz - w.z) - w.f.g.rotation.y; da = Math.atan2(Math.sin(da), Math.cos(da)); w.f.g.rotation.y += da * Math.min(1, dt * 5);
     }
-    const y = groundY(w.x, w.z), perto = Math.hypot(P.x - w.x, P.z - w.z) < PERTO && _fr.intersectsSphere(_esf.set(_c.set(w.x, y + 1, w.z), 2));
+    const y = groundY(w.x, w.z), perto = Math.hypot(P.x - w.x, P.z - w.z) < (w.perto || PERTO) && _fr.intersectsSphere(_esf.set(_c.set(w.x, y + 1, w.z), 2));
     if (w.f.g.visible !== perto) w.f.g.visible = perto;
     if (w.acomp) { const r = w.f.g.rotation.y, ax = w.x + Math.sin(r) * w.acomp.d, az = w.z + Math.cos(r) * w.acomp.d; w.acomp.g.visible = perto; w.acomp.g.position.set(ax, groundY(ax, az), az); w.acomp.g.rotation.y = r; }
     if (!perto) continue;

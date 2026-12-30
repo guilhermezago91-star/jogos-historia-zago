@@ -289,7 +289,7 @@ function obra(b, casa) {
 
 // caminho do aluno (casa, Ágora, Acrópole): coisas do dia a dia encostadas na parede, ao lado da porta (D-152)
 const CAMINHO = new Set(['010', '020', '021', '023', '032', '033', '034', '035', '043', '044', '045', '054', '055', '077', '078', '090'].map(n => 'block_' + n));
-export const SOLEIRAS = [];
+export const SOLEIRAS = [], PORTAS = [];   // PORTAS: portas para a rua {x, z, n: para fora, u: ao longo da parede} (povo-bairros.js)
 function soleira(H, w, ix, n) {
   if (!H.porta || H.porta[1] > .1 || H.porta[2] > 1.4) return;
   const tipo = Math.floor(hash2(ix * 7 + n, 91) * 5), lado = H.porta[0] > w / 2 ? -1 : 1, u = k => H.porta[0] + lado * k, V = -.3, P = (a, v) => [H.ax + H.ux * a + H.nx * v, H.az + H.uz * a + H.nz * v];
@@ -320,6 +320,7 @@ export function* construirCasasBairro(scene, blocos) {
       }
       if (f.rica) H.cor = [1.06, 1.1, 1.18];
       (f.rica ? casaRica : casaComum)(H, f.w, f.d, arvores); if (!f.rica && CAMINHO.has(b.id)) soleira(H, f.w, ix, feitas.indexOf(f)); CASAS_ESTADO[f.rica ? 'ricas' : 'comuns']++;
+      if (H.porta) PORTAS.push({ x: H.ax + H.ux * H.porta[0], z: H.az + H.uz * H.porta[0], nx: -H.nx, nz: -H.nz, ux: H.ux, uz: H.uz, bloco: b.id });
       CASAS_ESTADO.casas.push({ bloco: b.id, c: f.c, w: +f.w.toFixed(1), d: +f.d.toFixed(1), rica: !!f.rica, desnivel: +(hi - lo).toFixed(2) });
     }
     if (b.obra) obra(b, casa);

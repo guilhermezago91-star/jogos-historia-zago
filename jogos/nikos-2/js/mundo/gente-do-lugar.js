@@ -14,7 +14,7 @@ export function criarConversas(K, prefixo, textos) {
       const s = criarSelo(scene, 0, 0, 2.3, 'conversa', () => ouvida(c.id)); c.selo = TODOS.find(e => e.s === s);
     }
   };
-  const virar = f => { f.antes = f.g.rotation.y; f.g.rotation.y = Math.atan2(P.x - f.x, P.z - f.z); V.falando = f; };
+  const virar = f => { if (f.fixo) return; f.antes = f.g.rotation.y; f.g.rotation.y = Math.atan2(P.x - f.x, P.z - f.z); V.falando = f; };
   registrarFonte(() => K.pronto ? K.conversas.filter(c => c.f.g.visible).map(c => ({ id: 'conversa:' + c.id, x: c.x, z: c.z, r: 2.3, texto: (ouvida(c.id) ? 'Conversar de novo: ' : 'Conversar: ') + c.dados.who, f: () => { virar(c.f); conversar(c); } })) : [], { prio: 1, vista: true });
   V.acompanhar = () => {
     if (V.falando && !P.locked) { V.falando.g.rotation.y = V.falando.antes; V.falando = null; }

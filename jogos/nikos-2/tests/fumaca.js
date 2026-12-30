@@ -990,7 +990,7 @@ async function rodarTudo() {
     const em = (x, z) => { P.x = x; P.z = z; P.y = C.groundY(x, z); N().simular(3); return $('acao').hidden ? '' : $('acao').textContent; };
     const pontos = [...CARTOES.map(c => ['lugar:' + c.id, c.x, c.z, c.r]), ...CONVERSAS.map(c => ['conversa:' + c.id, c.ponto[0], c.ponto[1], 2.4]),
       ['cena:boule', ...AGORA.entradas.bouleuterio.dentro, 2.5], ['cena:tolos', ...AGORA.entradas.tolos.dentro, 2.2]];
-    ok('Ágora: 86 cartões (9 dos santuários da D-152 + 11 das casas de visita, banhos e templos + 44 com o Strategeion + 3 da Pnyx + 11 da Acrópole + 5 do teatro + 2 da Academia: a palestra e o marco + 1 do santuário de Asclépio), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 86 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
+    ok('Ágora: 90 cartões (9 dos santuários da D-152 + 15 das casas de visita, banhos e templos + 44 com o Strategeion + 3 da Pnyx + 11 da Acrópole + 5 do teatro + 2 da Academia: a palestra e o marco + 1 do santuário de Asclépio), 10 conversas (com o ator) e 6 perguntas com ponto de interação', CARTOES.length === 90 && CONVERSAS.filter(c => c.tipo === 'conversa').length === 10 && CONVERSAS.filter(c => c.tipo === 'pergunta').length === 6, [CARTOES.length, CONVERSAS.length]);
     ok('Ágora: todo ponto de interação fica em chão caminhável', pontos.every(p => C.canStand(p[1], p[2])), pontos.filter(p => !C.canStand(p[1], p[2])).map(p => p[0]));
     // alcançáveis a pé a partir do centro da praça (grade de 0,7 u)
     { const S = .5, X0 = -300, Z0 = -230, W = 900, H = 800, st = new Uint8Array(W * H), I = (i, j) => j * W + i;

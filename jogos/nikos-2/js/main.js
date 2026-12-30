@@ -94,6 +94,7 @@ import { atualizarBrauronion } from './mundo/brauronion.js';
 import { construirMusas } from './mundo/musas.js';
 import { construirAreopago } from './mundo/areopago.js';
 import { atualizarTribunal } from './mundo/areopago-tribunal.js';
+import { construirPovo, atualizarPovo, POVO } from './mundo/povo-bairros.js';
 import { construirMoradores, atualizarMoradores } from './mundo/gente-casas.js';
 import { construirSantuarios, atualizarSantuarios } from './mundo/santuarios.js';
 import { construirAsclepio, atualizarAsclepio } from './mundo/asclepio.js';
@@ -137,6 +138,7 @@ function atualizar(dt, t) {
   if (feito.has('conversas')) atualizarConversasAgora();
   if (feito.has('passantes')) atualizarPassantes(dt);
   if (feito.has('multidao')) atualizarMultidao(dt);
+  if (feito.has('povo')) atualizarPovo();
   if (feito.has('vidaAcropole')) { atualizarVidaAcropole(dt, t); atualizarBrauronion(); }
   if (feito.has('arreforas')) atualizarCasaArreforas();
   if (feito.has('asclepio')) atualizarAsclepio(t);
@@ -346,6 +348,7 @@ function* montarLonge(guardar) {
     ['', () => ligarBolsa()],                 // bolsa de óbolos e relógio de água (Fase 7.3)
     ['', () => ligarCartoesAgora(scene)],     // cartões dos lugares da ágora (Enter perto do prédio)
     ['conversas', () => ligarConversasAgora(scene)],   // pessoas que conversam e perguntas de moradores
+    ['povo', () => construirPovo(scene)],   // gente dos bairros, estoas, pintores e atenienses reais (D-190); depois dos cartões, para não ficar em cima deles
     ['', () => definirPontosMapa(() => CARTOES.map(C => [C.x, C.z, lido(C.id)]))],
     ['', () => ligarLugares(() => CARTOES, viajar)],   // lugares por bairro e viagem rápida no mapa (D-189)
     ['', () => { if (RIO_NOVO) guardar.rios = construirRios(scene); }],   // pontes, pedras e plantas dos rios (D-166)
@@ -531,7 +534,7 @@ async function entradaDireta(visita, atalho056, G) {
 // gancho de teste (só com #teste no endereço)
 function expor() {
   window.__nikos2 = {
-    carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente,
+    carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente, POVO,
     porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, necropole: NECROPOLE, cachorros: CACHORROS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, porto: PORTO, aldeia: ALDEIA, campo: CAMPO, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)

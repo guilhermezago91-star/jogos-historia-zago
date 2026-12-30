@@ -147,6 +147,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/casas-bairro.js` | casas dos demais quarteirões (D-151), geradas dentro do contorno da Planta C; `?casas=antigas` desliga | planta, colisao, assets, casas-visita |
 | `js/mundo/casas-visita.js`, `js/mundo/casas-mobilia.js` | lugares abertos à visita (tabela `VISITAS`) e móveis (tabela `LUGARES`); textos em `js/missao/casas-visita-textos.js` | planta, colisao, assets, residencial |
 | `js/mundo/santuarios.js` | nove santuários e fontes (D-152) e o trecho do Ilisso; textos em `js/missao/santuarios-textos.js` | planta, colisao, assets, agora-obra, areopago |
+| `js/mundo/povo-bairros.js` | gente dos bairros (D-190): cenas nas portas, passantes, hoplitas em dupla, grupos nas estoas, pintores de vaso, banquete e atenienses conhecidos; textos em `js/missao/povo-textos.js`; `?povo=nao` desliga | casas-bairro, agora-passantes, agora-conversas, colisao, planta, agora-lugares |
 | `js/mundo/gente-casas.js` | moradores das casas abertas (tabela `LISTA`) | casas-visita, figura, npcs |
 | `js/mundo/quarteirao-024.js`, `js/mundo/gente-024.js` | quarteirão "Vida de bairro" e suas nove pessoas (D-150) | planta, colisao, assets, tarefas |
 | `js/mundo/carpintaria.js` | carpintaria da praça das Oficinas e suas três pessoas (D-158); `?carpintaria=antiga` desliga; `?inicio=carpintaria` começa na porta | planta, colisao, assets, figura, ceu |

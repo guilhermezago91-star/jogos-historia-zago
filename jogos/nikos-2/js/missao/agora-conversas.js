@@ -71,7 +71,7 @@ export function anfora(f, naCabeca = false) {
     m.rotation.z = 1.25;
     f.bodyItems.push(m);
   }
-  f.g.add(m);
+  f.g.add(m); f.mira = naCabeca ? [[.6, .78, .1], [.1, 2, .02]] : [[.78, .4, .15], [.1, 1.76, -.12]];
   f.tarefa = () => { f.arms[1].rotation.x = naCabeca ? -2.95 : -2.6; };
   f.tarefa();
 }
@@ -124,7 +124,7 @@ export const voltar = c => () => { c.f.gesture = c.tipo === 'conversa' ? 2 : 3; 
 export function conversar(c) {
   comecar(c); marcarOuvida(c.id); c.f.gesture = 1;
   const pg = c.dados.pages, fim = voltar(c);
-  sequencia(pg.map((h, k) => () => dlg('Na rua · conversa' + (pg.length > 1 ? ' · ' + (k + 1) + ' de ' + pg.length : ''), c.dados.who, h,
+  sequencia(pg.map((h, k) => () => dlg('Na rua · conversa' + (pg.length > 1 ? ' · ' + (k + 1) + ' de ' + pg.length : ''), h.who || c.dados.who, h.h || h,
     k < pg.length - 1 ? undefined : [{ t: 'Voltar a passear ▸', main: true, f: fim }])));
 }
 

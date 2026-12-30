@@ -19,6 +19,11 @@ export const VISITAS = [
   { id: 'v_loja', bloco: 'block_023', glb: 'H06_A_Comerciante', w: 7, d: 9, fora: [0, 1], t: .05 },
   { id: 'v_sobrado', bloco: 'block_078', glb: 'H02_C_PatioPopular', w: 6, d: 8, fora: [0, -1], t: .3 },
   { id: 'v_patio', bloco: 'block_057', glb: 'H02_A_PatioPopular', w: 6, d: 8, fora: [-1, 0], t: .5 },
+  // D-190: mais quatro casas abertas, no caminho da casa de Nikos à Ágora, ao norte da praça e no bairro do leste
+  { id: 'v_familia', bloco: 'block_021', glb: 'H03_A_Intermediaria', w: 8, d: 9, fora: [-.45, .89], t: .6 },
+  { id: 'v_avos', bloco: 'block_020', glb: 'H01_A_Popular', w: 5, d: 7, fora: [.6, -.8], t: .5 },
+  { id: 'v_meteco', bloco: 'block_035', glb: 'H01_B_Popular', w: 7, d: 5, fora: [-1, 0], t: .5 },
+  { id: 'v_leste', bloco: 'block_068', glb: 'H02_B_PatioPopular', w: 8, d: 6, fora: [0, -1], t: .5 },
   { id: 'v_banhos', bloco: 'block_023', w: 12.9, d: 10.6, fora: [0, 1], t: .95 },
   { id: 'v_artemis', bloco: 'block_054', w: 9, d: 9.4, fora: [-1, 0], t: .35, colunas: 2 },
   { id: 'v_eleusinion', bloco: 'block_077', w: 9.4, d: 9.2, fora: [-.89, -.46], t: .5, colunas: 4 },

@@ -1696,3 +1696,22 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Contador:** "X de 86 lugares" embaixo do minimapa e no mapa grande, com a lista por bairro (○ falta, ✓ lido). Conta os cartões de lugar; Necrópole e Pireu não têm cartão e mostram só "visitado". Aviso curto a cada lugar novo.
 - **Viagem rápida:** botão "Ir ▸" em cada bairro onde Nikos já pisou; nos outros, "Vá a pé". A visita fica no salvamento (`feitos`, `bairro:…`). Código em `js/ui/lugares.js` e `viajar` em `main.js`.
 - **Conferido:** as nove viagens chegam a chão livre do bairro certo, em 1280 × 800 e 844 × 390 (simulado). **Falta:** celular em pé, celular de verdade, teste geral.
+
+## D-190 — Gente nos bairros, casas abertas, estoas, pintura de vasos e banquete (30/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "os bairros também estão vazios, sem alma"; mais casas abertas, gente nas portas e conversando, soldados, escravizados, crianças, velhos, pessoas reais; "gente conversando nas stoas", "gente pintando vaso", "simule um diálogo do banquete em uma das casas dos ricos".
+- **Ruas** (`js/mundo/povo-bairros.js`): 53 cenas em portas, 158 pessoas paradas e 90 andando, com quatro duplas de hoplitas. `?povo=nao` desliga.
+- **Estoas e oficina:** grupos em frente à Estoa Pintada e na de Zeus; Isócrates em frente à Estoa Sul (estreita demais por dentro). Três pintores de vaso na oficina.
+- **Banquete:** na casa rica, com Cálias, Agatão, Nicerato, copeiro e tocadora de aulos; diálogo de sete telas criado para o jogo.
+- **Casas novas:** `v_familia`, `v_avos`, `v_meteco`, `v_leste`. Os cartões passam de 86 para 90.
+- **Atenienses conhecidos:** textos em `js/missao/povo-textos.js`, **aguardando revisão do professor**. Os nomes marcados como incertos na lista dele ficaram de fora, salvo Hipócrates (pedido expresso; o texto avisa que não há prova de que estivesse em Atenas) e Aspásia (o texto avisa a incerteza).
+- **Velocidade:** com e sem a gente nova na mesma página, a diferença some no ruído da medição. Nos primeiros segundos ao chegar à Ágora o jogo pesa mais, até as pessoas distantes ficarem leves.
+- **Testes:** `casas-visita` 23/23, `residencial-interiores` 90/90, `acropole-teatro` 65/65, `santuarios` 15/15, `novos-assets` 20/20, `desempenho` 23/23, `campo-e-porto`, `areopago`, `necropole`, `via-panatenaica`, `partenon`, `erecteion`, `residencial` e `academia-sagrado` inteiros; `pecas-0ad` 25/28 (igual a antes, desatualizado). Contagens atualizadas em `fumaca`, `santuarios` e `acropole-teatro`. As 21 conversas abrem e fecham; ninguém no rio nem preso.
+- **Pendente:** teste geral (`fumaca.js`), celular de verdade, computador da escola. Ao abrir um navegador de teste logo depois de outro, a página caiu algumas vezes ("Target crashed"), também com `?povo=nao`; sozinhos, os testes passam. Causa não descoberta.
+
+## D-191 — Pessoas variadas e postura solta (30/12/2026, mesma branch, NÃO publicado)
+
+- **Pedido:** "não quero todo mundo cópia, melhore também o andar", que parecia de "cara de academia" carrancudo.
+- **Variedade:** altura, largura, formato da cabeça, idade, cabelo, barba e roupa mudam por pessoa (`pessoas-novas.js`).
+- **Postura:** nove jeitos de andar, esperar e falar (`JEITOS` em `animado.js`): braços soltos, pés mais juntos, tronco calmo, mão aberta, gesto de fala sem punhos erguidos. Quem leva ânfora ou hídria apoia a mão no vaso (`f.mira`).
+- **Não muda:** o andar de Nikos (D-135).

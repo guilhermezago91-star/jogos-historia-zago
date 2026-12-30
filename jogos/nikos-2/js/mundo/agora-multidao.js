@@ -20,7 +20,7 @@ let semente = 4150415;
 const rnd = () => { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
 
 function pessoa(scene, o, x, z, olhar, extra) {
-  const f = criarNpc(scene, o, x, z, olhar); cortar(f); if (extra) extra(f);
+  const f = criarNpc(scene, o, x, z, olhar); f.livre = true; cortar(f); if (extra) extra(f);
   f.longe = PERTO;
   MULTIDAO.pessoas.push(f); AGORA.pessoas++; return f;
 }
