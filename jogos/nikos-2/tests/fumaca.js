@@ -500,6 +500,15 @@ async function rodarTudo() {
       const gate = FOSSO.g; P.x = gate.x + FOSSO.out[0] * 6; P.z = gate.z + FOSSO.out[1] * 6; N().CAM.snap = true; N().simular(5);
       const rotaO = O.map(o => andarAte(...ia(o, 7.5), .9, cam, 2500).ok);
       ok('Oficinas: a pé do portão do Dípilo até a frente de cada oficina, pela passagem de terra do fosso (câmera vigiada)', rotaO.every(Boolean), rotaO);
+      { // procissão do Hefesteion (D-204): volta inteira por chão livre, uma parada por volta no altar, e a fila espera quando Nikos está na frente
+        const V = await import('../js/mundo/procissao.js'), R = V.PROCISSAO, pX = P.x, pZ = P.z; for (let i = 0; i < 100 && !R.boi; i++) await sleep(50);
+        const ruins = []; for (let s = 0; s < R.comprimento; s += .25) { const [x, z] = V.noCaminho(s); if (!C.canStand(x, z)) ruins.push([Math.round(x), Math.round(z)]); }
+        P.x = -230; P.z = -60; let paradas = 0, antes = R.parada, andou = 0, sA = R.s; const voltas = 2;
+        while (andou < R.comprimento * voltas) { V.atualizarProcissao(.1, 0); if (R.parada > 0 && !(antes > 0)) paradas++; antes = R.parada; andou += (R.s - sA + R.comprimento) % R.comprimento; sA = R.s; if (paradas > 5) break; }
+        ok('Procissão: 12 pessoas e o boi, caminho livre e uma parada no altar por volta', R.gente.length === 13 && !!R.boi && !ruins.length && Math.abs(paradas - voltas) <= 1 && paradas > 0, [R.gente.length, ruins.slice(0, 5), paradas]);
+        R.parada = 0; R.saiu = false; R.s = (R.sParada + 30) % R.comprimento; V.atualizarProcissao(.1, 0); const [nx, nz] = V.noCaminho(R.s + .8); P.x = nx; P.z = nz; for (let i = 0; i < 40; i++) V.atualizarProcissao(.1, 0); const s1 = R.s; for (let i = 0; i < 40; i++) V.atualizarProcissao(.1, 0); const parou = Math.abs(R.s - s1) < .05;
+        P.x = -230; P.z = -60; for (let i = 0; i < 40; i++) V.atualizarProcissao(.1, 0); ok('Procissão: espera Nikos sair da frente e depois segue', parou && R.s - s1 > 1.5, [s1, R.s]); P.x = pX; P.z = pZ;
+      }
       { // cenas com movimento (D-200 a D-203): o cavaleiro dá a volta inteira só por chão livre; a falange marcha e volta; o rebanho segue o pastor
         const V = await import('../js/mundo/cenas-vivas.js'), K = V.CENAS, pX = P.x, pZ = P.z; for (let i = 0; i < 100 && !(K.cavalo && K.falange.homens.length === 12 && K.rebanho.bichos.length === 8 && K.vigias.length === 10); i++) await sleep(50);
         P.x = -230; P.z = -60; const c = K.cavalo, ruins = [], pontos = new Set(); let zMin = 1e9, zMax = -1e9;

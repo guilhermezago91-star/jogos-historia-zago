@@ -1775,3 +1775,12 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - 10 vigias: dois sobre o arco das portas Norte, Leste e Sagrada, dois na muralha ao lado do Dípilo e dois andando na ronda. As torres do modelo são cobertas; por isso ficam no arco e na ronda. Guarda pequena, porque em 415 a.C. a cidade não estava cercada. Base: Tucídides 2.13 (guarnição dos muros).
 - Medido (D-200 a D-203): até 1,5 ms a mais por quadro com a cena na tela.
 - **Conferido (D-194 e D-199 a D-203 juntos):** teste geral 364/364, com duas conferências novas para as cenas.
+
+## D-204 — Pequena procissão no Hefesteion (30/12/2026, NÃO PUBLICADO)
+- **Pedido:** "uma pequena só", "no Hefesteion"; depois "faça a prancha antes pra se basear nela, salve no lugar das pranchas". Prancha: `docs/referencia/Procissao-no-Hefesteion.png` (desenho editável em `docs/referencia/fontes-das-pranchas/`).
+- **Feito (`js/mundo/procissao.js`):** 12 pessoas e um boi enfeitado vêm da Ágora, dão a volta no altar com ele à direita, param 15 s diante do fogo e voltam à praça. A fila espera se Nikos estiver na frente. O sacrifício não é mostrado.
+- **Altar de Hefesto novo** diante da escada (x -67, z -34,6), com fogo e colisão. A Planta C não muda.
+- **Documentado:** decreto de 421/420 a.C. (IG I³ 82, CGRN 43; https://atticinscriptions.com/inscription/CGRN/43): procissão, bois levados ao altar ao som da trombeta, carne para os metecos, corrida de tochas. O decreto cita um altar de Hefesto. Parte do texto é restaurada, e a festa é geralmente identificada como a Hefestia.
+- **Plausível:** moça com o cesto, aulo, boi enfeitado, hídria. **Hipótese:** lugar e forma do altar, ordem exata, ferreiro, metecos de púrpura com bandejas (costume das Panateneias).
+- **Diferenças da prancha:** chifres curtos (os do modelo do touro), sacerdote com bengala e sem a barra colorida no manto.
+- **Medido:** cerca de 2,5 ms a mais por quadro com a cena inteira na tela. **Conferido:** só as duas conferências novas da procissão; falta o teste geral antes de publicar.

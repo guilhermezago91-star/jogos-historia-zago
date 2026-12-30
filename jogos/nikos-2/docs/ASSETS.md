@@ -243,3 +243,5 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 ## Cavalo e soldados leves (D-201 e D-202, 30/12/2026)
 - `modelos/jogo/animais/cavalo.glb` (344 KB, 9 mil triângulos, animações Walk e Idle): modelo próprio, `docs/modelagem/cavalo-montado.py`.
 - `modelos/jogo/pessoas/hoplita-leve.glb`, `arqueiro-leve.glb` e `estratego-leve.glb`: os `greek-*` já usados no jogo, reunidos numa malha e numa imagem só por `docs/modelagem/juntar_materiais.py`; mesma origem e licença.
+
+Procissão no Hefesteion (D-204): sem arquivo de modelo novo. Usa `modelos/jogo/animais/bull.glb` com outra cor e enfeites, as pessoas do jogo e objetos feitos no código.

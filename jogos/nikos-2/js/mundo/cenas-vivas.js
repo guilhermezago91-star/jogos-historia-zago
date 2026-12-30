@@ -9,8 +9,9 @@ import { criarCachorro } from './cachorro.js';
 import { criarVivoNoMundo } from './vivos-novos.js';
 import { canStand, groundY } from './colisao.js';
 import { D, Hg } from './planta.js';
+import { PROCISSAO, construirProcissao, atualizarProcissao } from './procissao.js';
 
-export const CENAS = { cavalo: null, falange: null, rebanho: null, vigias: [] };
+export const CENAS = { cavalo: null, falange: null, rebanho: null, vigias: [], procissao: PROCISSAO };
 const angulo = a => Math.atan2(Math.sin(a), Math.cos(a));
 const _d = new THREE.Vector3();
 // perto o bastante e à frente da câmera (com folga para o tamanho do grupo)
@@ -163,11 +164,12 @@ function vigias(scene) {
   for (const lado of [1, -1]) { const a = portao('dipylon', lado), p = a.em(13, .7); por('hoplita-leve', p, Hg(...p) + PISO_RONDA, a.n); }
 }
 
-export function construirCenas(scene) { rebanho(scene); cavaleiro(scene); falange(scene); vigias(scene); }
+export function construirCenas(scene) { rebanho(scene); cavaleiro(scene); falange(scene); vigias(scene); construirProcissao(scene); }
 let relogio = 0;
 export function atualizarCenas(dt) {
   relogio += dt;
   if (CENAS.cavalo) atualizarCavalo(CENAS.cavalo, dt);
   if (CENAS.rebanho) atualizarRebanho(CENAS.rebanho, dt, relogio);
   if (CENAS.falange) atualizarFalange(CENAS.falange, dt);
+  atualizarProcissao(dt, relogio);
 }
