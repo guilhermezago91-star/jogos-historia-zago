@@ -510,10 +510,10 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - 29/12/2026 (branch `nikos-2-gestos`): a vendedora de figos e o artesão do 056 pegam algo da mesa de vez em quando. Ver D-173.
 - 30/12/2026 (publicado na main no mesmo dia): gente nos bairros, 21 conversas, quatro casas abertas, banquete e pintura de vasos (D-190); pessoas variadas e postura solta (D-191).
 
-## Árvores e capim com aparência natural (30/12/2026, D-192, não publicado)
+## Árvores e capim com aparência natural (30/12/2026, D-192, publicado no mesmo dia)
 
 - Ciprestes apoiados no chão e verde-escuros; plátanos com folhas no lugar das formas lisas; oliveiras e arbustos com menos brilho chapado; capim cor de palha.
 
-## Campo de treino da Academia (30/12/2026, D-193, não publicado)
+## Campo de treino da Academia (30/12/2026, D-193, publicado no mesmo dia)
 
 - Terra batida irregular com pedras, mato, bancos e ânforas, no lugar da laje de areia com moldura.

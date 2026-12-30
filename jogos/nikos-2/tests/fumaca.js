@@ -510,7 +510,7 @@ async function rodarTudo() {
     {
       const { ACADEMIA: A } = await import('../js/mundo/academia.js');
       for (let i = 0; i < 200 && !A.pronto; i++) await sleep(50);
-      let malhas = 0, tris = 0; A.g.traverse(m => { if (m.isMesh) { malhas++; tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; } });
+      let malhas = 0, tris = 0; const campo = A.g.getObjectByName('campo de treino'); A.g.traverse(m => { let p = m; while (p && p !== campo) p = p.parent; if (m.isMesh && !p) { malhas++; tris += (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3; } });
       ok('Academia: ginásio montado na pegada academy, sem as malhas de escudos e ciprestes (4 do GLB + 1 do chão)', A.pronto && malhas === 5 && tris < 5311 && Math.hypot(A.x - D.locations.find(l => l.id === 'academy').x, A.z - D.locations.find(l => l.id === 'academy').z) < .01, [malhas, tris]);
       const K = A.corpo, bloq = [[0, 0], [.8, .8], [-.8, .8], [.8, -.8], [-.8, -.8]].every(([a, b]) => C.solidHit(K.x + a * K.hx, K.z + b * K.hz, .01));
       const pal = A.palestra, dr = A.dromos, livres = [];

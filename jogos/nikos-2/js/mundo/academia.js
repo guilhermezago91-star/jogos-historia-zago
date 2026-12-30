@@ -94,7 +94,7 @@ export function construirAcademia(scene) {
 // palestra de terra batida (academia-palestra.js) e pista reta, coladas ao relevo (o chão aqui é plano)
 function treino(g) {
   const bt = new Batch(), A = ACADEMIA.palestra, R = ACADEMIA.dromos, AREIA = 0xc4a97c, PEDRA = 0xb9b19c;
-  construirPalestra(g, A);
+  const campo = new THREE.Group(); campo.name = 'campo de treino'; g.add(campo); construirPalestra(campo, A);   // à parte do ginásio
   bt.box(R.x, Hg(R.x, R.z) - .05, R.z, R.w, .1, R.d, 0, AREIA);
   for (const sx of [-1, 1]) bt.box(R.x + sx * (R.w / 2 - .4), Hg(R.x, R.z), R.z, .25, .9, R.d - .6, 0, PEDRA);    // linhas de partida e chegada
   const m = bt.mesh(); m.receiveShadow = true; g.add(m);
