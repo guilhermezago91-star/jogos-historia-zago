@@ -23,7 +23,7 @@ function matPele(base, hex, junta, proprio) {
   return m;
 }
 // vira o osso para que o filho aponte na direção dir (usado para os braços seguirem as poses da figura procedural)
-function apontar(osso, filho, dir, peso = 1) {
+export function apontar(osso, filho, dir, peso = 1) {
   osso.getWorldPosition(_v1); filho.getWorldPosition(_v2); _v2.sub(_v1).normalize();
   _q1.setFromUnitVectors(_v2, dir); if (peso < 1) _q1.slerp(_parado, 1 - peso); osso.getWorldQuaternion(_q2); _q2.premultiply(_q1);
   osso.parent.getWorldQuaternion(_q3).invert(); osso.quaternion.copy(_q3.multiply(_q2)); osso.updateMatrixWorld(true);
@@ -147,8 +147,57 @@ function locomocao(base, modo) {
 const apoio = { Walk_Loop: 1.7 / (40/30), Jog_Fwd_Loop: 3.12 / (28/30), Sprint_Loop: 8.9 };
 const passadas = Object.keys(apoio);
 
+// D-190: postura e andar das pessoas da cidade (Nikos não usa). O pacote anda e para de peito aberto, com braços abertos e pernas afastadas, e todo
+// mundo igual. Cada jeito refaz os braços, junta os pés e acalma o tronco. balanco: braços ao andar; giro: quanto o tronco torce; abre: braço longe do
+// corpo; e/d: braço dobrado [braço, antebraço], direções com x para fora, y para cima, z para a frente (e = esquerdo, que segura o manto).
+const DOBRA = [[.2, -1, .12], [-.75, .12, .8]], JUNTAS = [[.2, -1, .2], [-.62, -.12, .8]];
+const JEITOS = {
+  solto: { balanco: .36, giro: .6, abre: .17 }, manto: { balanco: .3, giro: .5, abre: .17, e: DOBRA }, calmo: { balanco: .2, giro: .35, abre: .15 },
+  mulher: { balanco: .2, giro: .45, abre: .2, pes: .07 }, juntas: { balanco: .2, giro: .4, abre: .2, pes: .07, e: JUNTAS, d: JUNTAS }, veu: { balanco: .18, giro: .4, abre: .2, pes: .07, d: DOBRA },
+  velho: { balanco: .12, giro: .3, abre: .18 }, soldado: { balanco: .22, giro: .25, abre: .2 }, crianca: { balanco: .5, giro: .8, abre: .2 }
+};
+const jeitos = {}, COM_JEITO = new Set(['Idle_Loop', 'Walk_Loop', 'Idle_Talking_Loop']), TRONCO = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'clavicle_r'];
+function clipeDoJeito(jeito, nome) {
+  const k = jeito + '|' + nome; if (jeitos[k]) return jeitos[k];
+  const J = JEITOS[jeito], base = ANIM.clips[nome], clip = base.clone(), m = THREE.SkeletonUtils.clone(ANIM.base), mx = new THREE.AnimationMixer(m), N = 24, anda = nome === 'Walk_Loop', fala = nome === 'Idle_Talking_Loop';
+  const o = n => m.getObjectByName(n), V = () => new THREE.Vector3(), pos = b => b.getWorldPosition(V()), tronco = TRONCO.map(o).filter(Boolean), dados = new Map(), tempos = [];
+  const gravar = (b, t = 'quaternion') => { const c = b.name + '.' + t; if (!dados.has(c)) dados.set(c, []); dados.get(c).push(...b[t].toArray()); };
+  const dedos = []; if (jeito !== 'soldado') m.traverse(b => { if (b.isBone && /^(index|middle|ring|pinky|thumb)_/.test(b.name)) dedos.push([b, b.quaternion.clone()]); });   // mão aberta e mole, em vez de punho fechado
+  mx.clipAction(base).play(); const quadro = i => { mx.setTime((i % N) / N * base.duration); m.updateMatrixWorld(true); };
+  const media = tronco.map(() => new THREE.Quaternion()), pe = { l: [], r: [] };
+  for (let i = 0; i < N; i++) { quadro(i); tronco.forEach((b, j) => { if (i) media[j].slerp(b.quaternion, 1 / (i + 1)); else media[j].copy(b.quaternion); }); for (const s of ['l', 'r']) pe[s].push(pos(o('foot_' + s)).z); }
+  const meio = {}, amp = {}; for (const s of ['l', 'r']) { const a = Math.min(...pe[s]), b = Math.max(...pe[s]); meio[s] = (a + b) / 2; amp[s] = (b - a) / 2 || 1; }
+  for (let i = 0; i <= N; i++) {
+    quadro(i); tempos.push(i / N * base.duration);
+    for (const [b, q] of dedos) { b.quaternion.slerp(q, .68); gravar(b); }
+    tronco.forEach((b, j) => b.quaternion.slerp(media[j], 1 - J.giro)); m.updateMatrixWorld(true);
+    let sobe = 0;
+    for (const s of ['l', 'r']) {   // pés mais juntos: a perna gira no quadril e o pé continua virado como estava
+      const sinal = s === 'l' ? 1 : -1, coxa = o('thigh_' + s), p = o('foot_' + s), q0 = p.getWorldQuaternion(new THREE.Quaternion()), a = pos(coxa), v = pos(p).sub(a), alvo = v.clone(); alvo.x = sinal * (J.pes || (anda ? .085 : .105)) - a.x;
+      alvo.setLength(v.length()); sobe += (v.y - alvo.y) / 2; const r = new THREE.Quaternion().setFromUnitVectors(v.clone().normalize(), alvo.clone().normalize()), w = coxa.getWorldQuaternion(new THREE.Quaternion()).premultiply(r);
+      coxa.quaternion.copy(coxa.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(w)); m.updateMatrixWorld(true);
+      p.quaternion.copy(p.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q0)); gravar(coxa); gravar(p);
+    }
+    const pv = o('pelvis'); pv.position.copy(pv.parent.worldToLocal(pos(pv).add(new THREE.Vector3(0, sobe, 0)))); m.updateMatrixWorld(true); gravar(pv, 'position');
+    for (const s of ['l', 'r']) {
+      const sinal = s === 'l' ? 1 : -1, ua = o('upperarm_' + s), la = o('lowerarm_' + s), ha = o('hand_' + s), g = i / N * 6.283, dobrado = s === 'l' ? J.e : fala ? [[.22, -1, .16 + .05 * Math.sin(g)], [.1 + .28 * Math.sin(g * 2), -.12 + .3 * Math.sin(g + .7), .9]] : J.d, resp = Math.sin(i / N * 6.283) * .012;
+      const A = anda ? -(pe[s][i % N] - meio[s]) / amp[s] * J.balanco : (s === 'l' ? .03 : -.02) + resp, dir = d => new THREE.Vector3(d[0] * sinal, d[1], d[2] + (dobrado && anda ? A * .25 : 0)).normalize();
+      apontar(ua, la, dir(dobrado ? dobrado[0] : [J.abre, -Math.cos(A), Math.sin(A) - .03])); const B = A + .24 + Math.max(0, A) * .5; apontar(la, ha, dir(dobrado ? dobrado[1] : [J.abre * .35, -Math.cos(B), Math.sin(B)])); gravar(ua); gravar(la);
+    }
+    tronco.forEach(b => gravar(b));
+  }
+  for (const t of clip.tracks) if (dados.has(t.name)) { t.times = new Float32Array(tempos); t.values = new Float32Array(dados.get(t.name)); }
+  return jeitos[k] = LEVE.ligada ? podarClipes({ c: clip }, ANIM.base).c : clip;
+}
+// jeito de cada pessoa: pelo tipo e pela roupa, com variação
+function escolherJeito(f, n) {
+  if (f.semCabelo) return 'soldado'; const t = f.novo;
+  if (t === 'criança' || f.g.scale.y < .85) return 'crianca'; if (t === 'velho') return 'velho'; if (t === 'mulher') return ['mulher', 'juntas', 'veu'][n % 3];
+  return t === 'homem' ? ['manto', 'solto', 'manto', 'calmo'][n % 4] : ['solto', 'calmo'][n % 2];
+}
+
 function tocar(f, nome, fade = .3) {
-  if (f.cur === nome) return; const clip = f.clipesProprios?.[nome] || (!f.proprio && ANIM.leves || ANIM.clips)[nome]; if (!clip) return;
+  if (f.cur === nome) return; const clip = f.clipesProprios?.[nome] || (f.jeito && COM_JEITO.has(nome) && clipeDoJeito(f.jeito, nome)) || (!f.proprio && ANIM.leves || ANIM.clips)[nome]; if (!clip) return;
   let a = f.actions[nome]; if (!a) { a = f.actions[nome] = f.mixer.clipAction(clip); a.time = f.proprio ? 0 : Math.random() * clip.duration; }
   if (f.proprio) {
     // Uma troca interrompida continua com os pesos da pose visível.
@@ -294,7 +343,7 @@ function trocarCorpo(f) {
       }
     } else {
       tocar(f, st);
-      const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2)
+      const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2 / f.g.scale.y)
         : st === 'Jog_Fwd_Loop' ? Math.min(1.45, speed / 3.4) : 1;
       if (f.curA) f.curA.setEffectiveTimeScale(cadencia * (f.gestos?.[st] || 1));
     }
@@ -313,12 +362,20 @@ function trocarCorpo(f) {
       f.arms.forEach((a, i) => {
         if (Math.abs(a.rotation.x) <= .3) return;
         a.getWorldQuaternion(_q1); const dir = _down.clone().applyQuaternion(_q1), [ua, la, ha] = f.armBones[i];
+        if (i === 1 && f.mira) {   // mão apoiada no que carrega: direção do braço e ponto da mão, nas medidas da pessoa
+          apontar(ua, la, dir.set(...f.mira[0]).normalize().applyQuaternion(f.g.getWorldQuaternion(_q1)), peso);
+          apontar(la, ha, f.g.localToWorld(dir.set(...f.mira[1])).sub(la.getWorldPosition(new THREE.Vector3())).normalize(), peso); return;
+        }
         apontar(ua, la, dir, peso); apontar(la, ha, dir, peso);
       });
     }
   };
   f.animado = true;
   if (!f.proprio) try { vestirPessoa(f); } catch (e) { console.warn('Pessoa nova não encaixou; fica a anterior:', e); }   // D-186; Nikos se veste em jogador/nikos.js
+  if (f.novo && !f.proprio && !f.seated && !f.kneel) {
+    f.jeito = escolherJeito(f, f.semente ?? Math.floor(Math.random() * 60)); f.mixer.stopAllAction(); f.actions = {}; f.cur = null; f.curA = null;
+    tocar(f, 'Idle_Loop', 0); f.mixer.update(0); f.g.updateWorldMatrix(true, true);
+  }
   if (f.aoAnimar) f.aoAnimar();
 }
 

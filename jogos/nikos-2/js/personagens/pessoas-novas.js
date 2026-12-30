@@ -30,13 +30,13 @@ let ordem = 0;
 // Chamar logo depois de o corpo antigo estar no esqueleto. Devolve false quando a pessoa fica como era.
 export function vestirPessoa(f, quem = f.quem || null) {
   const base = CORPOS.adultos || CORPOS.velho; if (!base) return false;
-  const n = ordem++, d = base.descrever(f, n, quem), G = CORPOS[qualCorpo(d)]; if (!G) return false;
+  const n = f.semente ?? ordem++, d = base.descrever(f, n, quem), G = CORPOS[qualCorpo(d, f.livre && n % 3 === 0)]; if (!G) return false;
   return !!G.trocar(f, d);
 }
-function qualCorpo(d) {
+function qualCorpo(d, maduro) {   // maduro: homem sem barba com o corpo mais velho, para variar o rosto
   if (d.crianca) return 'crianca';
   if (d.tipo === 'velho' || d.grisalho) return 'velho';
-  return d.tipo !== 'mulher' && d.tipo !== 'nikos' && (d.receita.includes('m_barba') || d.tipo === 'trabalhador') ? 'maduro' : 'adultos';
+  return d.tipo !== 'mulher' && d.tipo !== 'nikos' && (d.receita.includes('m_barba') || d.tipo === 'trabalhador' || maduro && d.tipo === 'homem') ? 'maduro' : 'adultos';
 }
 export const pesoDaTurma = () => Object.values(CORPOS).map(c => c.peso()).reduce((a, b) => ({ formas: a.formas + b.formas, cores: a.cores + b.cores, mb: a.mb + b.mb }), { formas: 0, cores: 0, mb: 0 });
 
@@ -70,6 +70,12 @@ function criarGuardaRoupa(gltf) {
       velho: ['m_pele', 'm_rugas', 'm_olhos', 'm_sobr', 'm_ralo', 'm_barba', ...(o.manto ? ['m_quiton_m', 'm_himation'] : ['m_quiton', 'm_cinto']), 'm_sandalia'],
       homem: ['m_pele', 'm_olhos', 'm_sobr', o.barba && n % 2 ? 'm_raspado' : 'm_cabelo', ...opc(o.barba, 'm_barba'), ...(o.manto ? ['m_quiton_m', 'm_himation'] : ['m_quiton', 'm_cinto']), 'm_sandalia', ...opc(o.gorro, 'm_pilos')]
     }[tipo].filter(k => !(f.semCabelo && /cabelo|raspado|ralo/.test(k)));   // f.semCabelo: usa elmo
+    if (f.livre) {   // D-190: gente da rua sem papel na história: cabelo, manto, véu e chapéu variam
+      const troca = (a, b) => { const i = receita.indexOf(a); if (i >= 0) receita.splice(i, 1, ...b); };
+      if (tipo === 'homem') { if (!o.barba && n % 5 === 1) troca('m_cabelo', ['m_raspado']); if (n % 6 === 2 && !grisalho) { troca('m_quiton_m', ['m_quiton', 'm_cinto']); troca('m_himation', []); } if (n % 11 === 5 && !o.gorro) receita.push('m_petaso'); }
+      if (tipo === 'mulher' && n % 5 > 2) troca('f_veu', []);
+      if (tipo === 'trabalhador' && n % 5 === 2 && !receita.includes('m_pilos')) receita.push('m_pilos');
+    }
     const roupa = o.vestido || o.curta || o.tunica, manto = o.veu || o.manto;
     const cor = m => m ? [m.material.color.r, m.material.color.g, m.material.color.b] : [1, 1, 1];
     const cores = { pele: rgb(f.skinHex), cabelo: cor(o.cabelo), tunica: cor(roupa), manto: cor(manto), couro: rgb(0x6b4a2e), gorro: o.gorro ? cor(o.gorro) : rgb(0xa98d63), fixo: [1, 1, 1] };
@@ -178,7 +184,14 @@ function criarGuardaRoupa(gltf) {
     encaixar(f, d, base.skeleton);
     if (d.crianca && d.tipo === 'criança') encurtar(f);
     if (d.tipo === 'velho') { const livre = !ocupado(f, d); dobrar(f, 'spine_02', .17); dobrar(f, 'spine_03', .13); dobrar(f, 'Head', -.20); if (livre) bengala(f); }
+    if (f.livre) variar(f, d);
     return true;
+  }
+  // altura, largura e formato do rosto próprios (D-190). Quem está sentado ou com a mão num objeto só muda o rosto.
+  function variar(f, d) {
+    const r = () => Math.random(), a = d.crianca ? 1 : (d.tipo === 'mulher' ? .91 : d.tipo === 'velho' ? .92 : .94) + r() * .12, l = a * (.95 + r() * .15);
+    if (!f.seated && !f.kneel && !f.tarefa && !d.crianca) { f.man.scale.set(l, a, l); f.man.position.y *= a; }
+    f.ossos.Head.scale.set(.94 + r() * .12, .96 + r() * .09, .96 + r() * .08);
   }
 
   // memória ocupada: cada forma uma vez e as cores de cada combinação
