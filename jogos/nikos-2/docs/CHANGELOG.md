@@ -513,3 +513,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## Árvores e capim com aparência natural (30/12/2026, D-192, não publicado)
 
 - Ciprestes apoiados no chão e verde-escuros; plátanos com folhas no lugar das formas lisas; oliveiras e arbustos com menos brilho chapado; capim cor de palha.
+
+## Campo de treino da Academia (30/12/2026, D-193, não publicado)
+
+- Terra batida irregular com pedras, mato, bancos e ânforas, no lugar da laje de areia com moldura.

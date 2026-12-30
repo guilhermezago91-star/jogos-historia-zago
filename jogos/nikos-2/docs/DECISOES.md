@@ -1723,3 +1723,11 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Causas:** o cipreste era levantado do chão (a parte do modelo abaixo da origem entrava na conta da altura) e pintado com um brilho verde chapado, que apagava as folhas; os plátanos da Academia eram formas lisas; o capim era amarelo forte.
 - **Feito:** `flora-corredor.js` usa a origem do modelo como chão e clareia ciprestes, arbustos e oliveiras sem apagar a textura; os plátanos usam o modelo de copa larga do 0 A.D. (alfarrobeira) como substituto visual; troncos das oliveiras menos escuros (`assets.js`); capim em tom de palha.
 - **Conferido:** teste da necrópole 8/8; fotos da necrópole, do Buleutério e do Areópago. Sem teste geral. Não publicado.
+
+## D-193 — Campo de treino da Academia (30/12/2026)
+
+- **Pedido:** "estranho", com captura do campo de areia; "Refaço o campo de areia da primeira imagem; nada sobe ainda".
+- **Modelo:** a Academia não tem prancha própria; usada como modelo a `01-PRANCHAS/Liceu e Cinosarges na Atenas antiga.png` (quadro do Cinosarges).
+- **Feito:** `academia-palestra.js`: terra batida de borda irregular no lugar da laje com moldura, pedras soltas, mato baixo, dois bancos e ânforas. Atletas, área lógica e bebedouro não mudam. A pista reta (dromos) continua como era.
+- **Não feito da prancha:** anel fechado de árvores, ciprestes, altar e estela de Héracles (são de outro lugar), caminho com homens conversando.
+- **Conferido:** teste da Academia 20/20 e fotos antes e depois. Sem teste geral. Não publicado.

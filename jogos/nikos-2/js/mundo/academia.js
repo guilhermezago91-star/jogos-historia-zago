@@ -7,6 +7,7 @@ import { STRUCT } from './cidade.js';
 import { addOBB, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
 import { carregarGLB } from '../motor/assets.js';
+import { construirPalestra } from './academia-palestra.js';
 
 const TAM = 22;                       // maior lado do prédio, como no Nikos 1.0 (soft0ad('gymnasium', {size: 22}))
 const AFUNDA = .14 / .48;             // fração da altura enterrada (fundação abaixo do lajeado), também do Nikos 1.0
@@ -90,12 +91,10 @@ export function construirAcademia(scene) {
   }).catch(e => console.warn('Ginásio da Academia não carregado:', e && e.message));
 }
 
-// palestra de areia e pista reta, coladas ao relevo (o chão aqui é plano)
+// palestra de terra batida (academia-palestra.js) e pista reta, coladas ao relevo (o chão aqui é plano)
 function treino(g) {
   const bt = new Batch(), A = ACADEMIA.palestra, R = ACADEMIA.dromos, AREIA = 0xc4a97c, PEDRA = 0xb9b19c;
-  bt.box(A.x, Hg(A.x, A.z) - .05, A.z, A.w, .1, A.d, 0, AREIA);
-  for (const sx of [-1, 1]) bt.box(A.x + sx * A.w / 2, Hg(A.x, A.z) - .05, A.z, .3, .18, A.d + .3, 0, PEDRA);   // meio-fio de pedra
-  for (const sz of [-1, 1]) bt.box(A.x, Hg(A.x, A.z) - .05, A.z + sz * A.d / 2, A.w + .3, .18, .3, 0, PEDRA);
+  construirPalestra(g, A);
   bt.box(R.x, Hg(R.x, R.z) - .05, R.z, R.w, .1, R.d, 0, AREIA);
   for (const sx of [-1, 1]) bt.box(R.x + sx * (R.w / 2 - .4), Hg(R.x, R.z), R.z, .25, .9, R.d - .6, 0, PEDRA);    // linhas de partida e chegada
   const m = bt.mesh(); m.receiveShadow = true; g.add(m);
