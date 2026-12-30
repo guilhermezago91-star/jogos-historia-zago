@@ -1732,7 +1732,7 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Não feito da prancha:** anel fechado de árvores, ciprestes, altar e estela de Héracles (são de outro lugar), caminho com homens conversando.
 - **Conferido:** teste da Academia 20/20 e fotos antes e depois. Teste geral 361/361; publicado no mesmo dia.
 
-## D-194 — Arranque e parada suaves de Nikos (30/12/2026, NÃO PUBLICADO: guardado na branch `nikos-2-arranque-suave`)
+## D-194 — Arranque e parada suaves de Nikos (30/12/2026, publicado com o ok do professor)
 - **Pedido:** "Rodo o teste geral e só publico o arranque se tudo passar".
 - **Feito:** `config.js` (`ARRANQUE`, `FREIO`) e `jogador/nikos.js`: Nikos ganha e perde velocidade em cerca de 0,2 s. Conversa e parede param na hora. Quem solta o W e vira gira no lugar, sem escorregar (sem isso, ele deslizava para o canto das crianças no pátio da casa).
 - **Teste geral só com o arranque:** 358 de 361. Por isso não foi publicado.
@@ -1756,22 +1756,22 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Feito:** três rodas (11 pessoas) saíram do meio da praça: uma para o Pórtico de Zeus e duas para o Pórtico Pintado. Nenhuma pessoa nova. A velocidade não mudou de forma perceptível.
 - **Conferido (D-195 a D-198, sem o arranque):** teste geral 361/361.
 
-## D-199 — A câmera sai de dentro de paredes e objetos (30/12/2026, NÃO PUBLICADO)
+## D-199 — A câmera sai de dentro de paredes e objetos (30/12/2026, publicado com o ok do professor)
 - **Causa:** divisórias da Estoa Sul, vaso do lagar e moinho têm colisão, mas não estavam na lista que barra a câmera; e a aproximação deixava até 2 u atrás da parede.
 - **Conserto (`js/jogador/camera.js`):** no fim de cada quadro, se a câmera cairia dentro de um sólido, ela chega para a frente até sair dele (no máximo 2,4 u). Com 1,4 u não bastava na Estoa Sul.
 
-## D-200 — Pastor levando o rebanho (30/12/2026, NÃO PUBLICADO)
+## D-200 — Pastor levando o rebanho (30/12/2026, publicado com o ok do professor)
 - Pastor com cajado, 6 ovelhas, 2 cordeiros e um cachorro pela estrada dos campos, da Porta Norte até perto do curral e de volta (`js/mundo/cenas-vivas.js`). Os animais seguem o caminho que ele fez.
 
-## D-201 — Cavaleiro dando a volta na cidade (30/12/2026, NÃO PUBLICADO)
+## D-201 — Cavaleiro dando a volta na cidade (30/12/2026, publicado com o ok do professor)
 - Cavalo com cavaleiro, modelo próprio (`docs/modelagem/cavalo-montado.py`). Sem sela nem estribo, com pano no dorso, pétaso e clâmide.
 - Volta: lado leste da Ágora, rua do norte, rua do nordeste e rua do leste. Espera se Nikos estiver na frente.
 
-## D-202 — Falange em treino no Liceu (30/12/2026, NÃO PUBLICADO)
+## D-202 — Falange em treino no Liceu (30/12/2026, publicado com o ok do professor)
 - 12 hoplitas (4 de frente, 3 de fundo) e um oficial marcham, abaixam as lanças, avançam e fazem meia-volta, no campo aberto a oeste do Liceu, lugar de reunião e exercício do exército.
 - Os soldados passaram a versões de uma peça só (`docs/modelagem/juntar_materiais.py`), mais leves. O hoplita de origem não tinha a haste da lança nem o miolo do escudo: completados, também nos guardas do Dípilo e do Pireu.
 
-## D-203 — Vigias na muralha (30/12/2026, NÃO PUBLICADO)
+## D-203 — Vigias na muralha (30/12/2026, publicado com o ok do professor)
 - 10 vigias: dois sobre o arco das portas Norte, Leste e Sagrada, dois na muralha ao lado do Dípilo e dois andando na ronda. As torres do modelo são cobertas; por isso ficam no arco e na ronda. Guarda pequena, porque em 415 a.C. a cidade não estava cercada. Base: Tucídides 2.13 (guarnição dos muros).
 - Medido (D-200 a D-203): até 1,5 ms a mais por quadro com a cena na tela.
 - **Conferido (D-194 e D-199 a D-203 juntos):** teste geral 364/364, com duas conferências novas para as cenas.
