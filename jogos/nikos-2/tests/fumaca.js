@@ -290,6 +290,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/ceramico\/taverna\.glb$/, // D-080
     /\/jogos\/nikos-2\/modelos\/agora\/(estoa-pintada|estoa-real|hefesteion-cela)\.glb$/, // D-090, D-091
     /\/jogos\/nikos-2\/modelos\/agora\/estatuas-(agora|hefesteion)\.glb$/, // D-095 (heróis e bicas) e D-097 (Hefesto e Atena)
+    /\/jogos\/nikos-2\/modelos\/flora\/(oliveira|platano|platano-alto|loureiro)\.glb$/, // D-195
     /\/jogos\/nikos-2\/modelos\/agora\/tiranicidas\.glb$/, // D-098
     /\/jogos\/nikos-2\/modelos\/agora\/zeus-eleutherios\.glb$/, // D-111
     /\/jogos\/nikos-2\/modelos\/jogo\/(objetos|pessoas|animais)\/[A-Za-z0-9_\-]+\.glb$/, // D-085: modelos novos (cópias leves)
@@ -661,6 +662,7 @@ async function rodarTudo() {
     // a pé: da Ágora até a frente da bema, pelo acesso oriental, e de lá até o alto da área e à saída para as Muralhas Longas (câmera vigiada)
     const r0 = PL.D.roads.find(q => q.id === 'pnyx').points, rota = [[-55, 28], [-90, 45], PNYX.loc(-12, -8), PNYX.loc(2, -5), PNYX.bema.L(0, 5.5), PNYX.loc(14, -2), [-110, 80], [-121, 77], PNYX.loc(14, -2), PNYX.loc(2, -5), [-90, 45]];
     P.x = r0[0][0]; P.z = r0[0][1]; N().CAM.snap = true; N().simular(5);
+    for (const [x, z] of r0.slice(1)) { if (x < -88) break; andarAte(x, z, 1.1, cam, 1500); }   // pela rua (D-194): em linha reta, o canto do quarteirão 076 segurava Nikos conforme a direção inicial, com o andar antigo e com o novo
     const andou = rota.slice(1).map(([x, z]) => andarAte(x, z, 1.1, cam, 2500).ok);
     ok('Pnyx I: a pé da Ágora até a bema, ao alto da área e à saída das Muralhas Longas, e de volta (câmera vigiada)', andou.every(Boolean), andou);
     Object.assign(P, origP); N().CAM.snap = true; N().simular(5);

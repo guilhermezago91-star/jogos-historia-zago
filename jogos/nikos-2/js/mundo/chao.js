@@ -244,9 +244,10 @@ function* soltos(scene, mapa) {
     const t = R(); T.setColorAt(i, cor.setRGB(.56 + t * .2, .57 + t * .14, .33 + t * .12));   // palha seca misturada com verde (D-192: o amarelo forte parecia enfeite)
   });
   const Pm = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ flatShading: true }), pedras.length);
+  const casa = LOC.house, fc = FP.house, naEntrada = (x, z) => Math.abs(x - casa.x) < fc.width / 2 + 3 && Math.abs(z - casa.z) < fc.depth / 2 + 3;   // nada de pedra solta nos degraus da Casa de Nikos (D-196)
   pedras.forEach(([x, h, z], i) => {
     const e = .09 + Math.pow(R(), 2.4) * .42;
-    o.position.set(x, h + e * .12, z); o.rotation.set(R() * 6.28, R() * 6.28, R() * 6.28); o.scale.set(e * (1 + R()), e * .55, e * (.8 + R() * .7)); o.updateMatrix(); Pm.setMatrixAt(i, o.matrix);
+    o.position.set(x, h + e * .12, z); o.rotation.set(R() * 6.28, R() * 6.28, R() * 6.28); o.scale.set(e * (1 + R()), e * .55, e * (.8 + R() * .7)); if (naEntrada(x, z)) o.scale.setScalar(0); o.updateMatrix(); Pm.setMatrixAt(i, o.matrix);
     const t = R(); Pm.setColorAt(i, cor.setRGB(.60 + t * .17, .57 + t * .16, .48 + t * .14));
   });
   const grupo = new THREE.Group(); grupo.name = 'chao-soltos'; grupo.add(T, Pm);

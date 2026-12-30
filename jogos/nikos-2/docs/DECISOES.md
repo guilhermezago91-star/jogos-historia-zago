@@ -1731,3 +1731,27 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Feito:** `academia-palestra.js`: terra batida de borda irregular no lugar da laje com moldura, pedras soltas, mato baixo, dois bancos e ânforas. Atletas, área lógica e bebedouro não mudam. A pista reta (dromos) continua como era.
 - **Não feito da prancha:** anel fechado de árvores, ciprestes, altar e estela de Héracles (são de outro lugar), caminho com homens conversando.
 - **Conferido:** teste da Academia 20/20 e fotos antes e depois. Teste geral 361/361; publicado no mesmo dia.
+
+## D-194 — Arranque e parada suaves de Nikos (30/12/2026, NÃO PUBLICADO: guardado na branch `nikos-2-arranque-suave`)
+- **Pedido:** "Rodo o teste geral e só publico o arranque se tudo passar".
+- **Feito:** `config.js` (`ARRANQUE`, `FREIO`) e `jogador/nikos.js`: Nikos ganha e perde velocidade em cerca de 0,2 s. Conversa e parede param na hora. Quem solta o W e vira gira no lugar, sem escorregar (sem isso, ele deslizava para o canto das crianças no pátio da casa).
+- **Teste geral só com o arranque:** 358 de 361. Por isso não foi publicado.
+- **Trajeto da Pnyx no teste:** ia em linha reta e prendia no canto do quarteirão 076 em 9 de 16 direções iniciais, com o andar antigo e com o novo. O teste passou a seguir a rua.
+- **Câmera no lagar de azeite:** 2 quadros dentro da parede no teste geral; o teste do lagar sozinho deu zero. Com as novidades D-195 a D-198 juntas, o teste geral deu 361/361 sem o arranque e acusou câmera na parede (lagar e Estoa Sul) com ele: a causa é o arranque. Falta ajustar a câmera antes de publicar.
+
+## D-195 — Árvores próprias: oliveira, plátano e loureiro (30/12/2026, AINDA NÃO PUBLICADO)
+- **Pedido:** "procure assets de árvores, caso não tenha faça, tá bem feio ainda"; "Troco as três plantas em todos os lugares e meço a velocidade, sem publicar".
+- **Feito:** quatro modelos em `modelos/flora/`, gerados por `modelos/flora/fonte/gerar_arvores.py`, sem material de terceiros. Mesmos lugares e tamanhos de antes. `?arvores=antigas` volta.
+- **Velocidade (Intel UHD, antigas → novas, já com a plateia nova):** Ágora 24,8 → 23,9; Academia 32,0 → 31,0; bairros 28,0 → 27,0; Teatro 45,3 → 43,5.
+
+## D-196 — Consertos pequenos (30/12/2026, AINDA NÃO PUBLICADO)
+- Costas do palco do Teatro com tábuas, esteios e porta; balões "..." menores de perto; pedras soltas fora do lote da Casa de Nikos.
+
+## D-197 — Plateia do Teatro com rosto (30/12/2026, AINDA NÃO PUBLICADO)
+- **Feito:** `teatro-plateia.js` reaproveita as pessoas sentadas da assembleia da Pnyx (D-139) nos 95 lugares de antes. `?plateia=antiga` volta.
+- **Escolha:** os pés ficam apoiados na própria tábua, que é larga.
+
+## D-198 — Rodas da Ágora à sombra das estoas (30/12/2026, AINDA NÃO PUBLICADO)
+- **Pedido:** "espalhe uma galera nas stoas, por exemplo".
+- **Feito:** três rodas (11 pessoas) saíram do meio da praça: uma para o Pórtico de Zeus e duas para o Pórtico Pintado. Nenhuma pessoa nova. A velocidade não mudou de forma perceptível.
+- **Conferido (D-195 a D-198, sem o arranque):** teste geral 361/361.

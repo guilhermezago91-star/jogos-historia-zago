@@ -100,7 +100,11 @@ async function dividirImagens(g) {
   for (const t of sobra) { if (t.image && t.image.close) t.image.close(); t.dispose(); }
   return g;
 }
+// Árvores próprias (D-195): oliveira e plátano de modelos/flora/ no lugar das do 0 A.D., com o mesmo tamanho e a mesma origem. ?arvores=antigas volta.
+export const ARVORES_NOVAS = new URLSearchParams(location.search).get('arvores') !== 'antigas';
+const FLORA_NOVA = { olive: 'oliveira', carob: 'platano' };
 export function carregarGLBLocal(url) {
+  if (ARVORES_NOVAS) url = url.replace(/0ad\/flora-trees-(olive|carob)\.glb$/, (_, n) => 'flora/' + FLORA_NOVA[n] + '.glb');
   const chave = 'local:' + url;
   if (!CACHE[chave]) {
     CACHE[chave] = pedir(url, () => new Promise((res, rej) => {
@@ -135,7 +139,10 @@ export function corrigirMateriais(raiz) {
 
 // Coloca UMA peça (nó pelo nome) de um GLB com a base no chão e o centro em (x,z) de parent. Falha: devolve null, sem quebrar.
 export function colocarPeca(path, node, parent, { x = 0, y = 0, z = 0, s = 1, rot = 0, inclinarZ = 0 } = {}) {
-  return carregarGLB(path).then(g => {
+  let modelo = null;
+  if (ARVORES_NOVAS && path === 'lowpoly/laurel_bush.glb') modelo = carregarGLBLocal('modelos/flora/loureiro.glb');
+  if (ARVORES_NOVAS && /^OliveTree_/.test(node || '')) { modelo = carregarGLBLocal('modelos/flora/oliveira.glb'); node = null; s *= 1.115; }   // mesma altura da antiga
+  return (modelo || carregarGLB(path)).then(g => {
     const src = node ? g.scene.getObjectByName(node) : g.scene; if (!src) throw new Error('peça ' + node + ' não encontrada');
     const inner = src.clone(true); inner.position.set(0, 0, 0);
     if (inclinarZ) inner.rotateZ(inclinarZ);

@@ -12,6 +12,8 @@
 import { LOC } from './planta.js';
 import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
+import { ARVORES_NOVAS, carregarGLBLocal } from '../motor/assets.js';
+import { plantar } from './flora-corredor.js';
 import { texEstela } from './acropole-vida.js';
 import { PAREDE_POIKILE } from './agora-ornatos.js';
 import { arteEstoaPintada, pinturaPoikile } from './estoa-pintada.js';
@@ -159,8 +161,18 @@ function dreno(B) {
    dela sem tapar Nikos. As copas também entram nos OCLUSORES, para quando a câmera sobe com o mouse (como nos prédios).
    Nenhum plátano no caminho sul (Heliaia → Pnyx): lá a copa tapava a tela de quem passa (testado). */
 function platanos(scene, B) {
+  const locais = [[13.5, -53, 0], [12.5, -44, 1], [-36, -72, 2]];
+  if (ARVORES_NOVAS) {   // D-195: árvore com galhos e folhas; uma copa simples e invisível continua avisando a câmera
+    // sob a luz do jogo a textura escurece demais: clareia a cor e um pouco da sombra, sem perder o desenho das folhas
+    const clarear = g => g.traverse(m => { if (m.isMesh) { m.material.color.setRGB(1.35, 1.2, 1.35); m.material.emissiveMap = m.material.map; m.material.emissive.setHex(0x2e2e2c); } });
+    const O = new Batch();
+    for (const [x, z] of locais) { O.parte(new THREE.IcosahedronGeometry(1, 1), 0xffffff, x, groundY(x, z) + 8.1, z, { sx: 2.9, sy: 1.7, sz: 2.9 }); addCirc(x, z, .35, 'platano'); }
+    const oc = O.mesh(); oc.material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); oc.castShadow = oc.receiveShadow = false; scene.add(oc); OCLUSORES.push(oc);
+    carregarGLBLocal('modelos/flora/platano-alto.glb').then(gl => { clarear(gl.scene); plantar(scene, gl, locais.map(([x, z, k]) => [x, z, 1 + k * .03, k * 2.1, groundY(x, z)]), 10.4, 0); }).catch(e => console.warn('Plátanos da Ágora não carregados:', e && e.message));
+    return;
+  }
   const copa = new THREE.IcosahedronGeometry(1, 1), C = new Batch();
-  for (const [x, z, k] of [[13.5, -53, 0], [12.5, -44, 1], [-36, -72, 2]]) {
+  for (const [x, z, k] of locais) {
     const y = groundY(x, z);
     B.parte(new THREE.CylinderGeometry(.24, .36, 6.2, 8), 0xa89c82, x, y + 3.1, z);
     const v = [0x6f8a45, 0x7a9450, 0x627d3c];
