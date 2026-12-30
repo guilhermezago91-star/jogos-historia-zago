@@ -1680,3 +1680,12 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **O que mudou:** `jogo.html` usa `js/lib/three-r128/` (Three.js, GLTFLoader e SkeletonUtils da mesma r128, sem alteração; o arquivo principal é idêntico nos dois CDNs). O CDN ficou só de reserva, se a cópia falhar.
 - **Teste:** o jogo abriu inteiro, com as 518 pessoas, em cerca de 14 s com a internet de fora cortada, com ela sem nunca responder e sem a cópia local (pela reserva). Sem internet, só a letra muda.
 - **Limite:** o jogo ainda precisa baixar do site os próprios arquivos; isto não o faz funcionar sem conexão nenhuma. Não testado na escola nem em celular de verdade.
+
+## D-188 — Livro, mapa, papiro e botão do celular (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Faço livro, mapa, papiro e botão do celular; nada sobe" (29/12/2026), a partir de uma avaliação externa do jogo trazida pelo professor.
+- **Livro dos Deuses:** o botão "✕ Fechar" fica no alto e não some ao rolar. Os créditos continuam no livro.
+- **Mapa grande:** título, botão "✕ Fechar", Esc fecha, legenda e nomes dos lugares (14 no computador, 11 em tela estreita). Portões com miolo escuro e aro branco, para não parecerem os pontos laranja de leitura. `#mapaGrande` agora é a janela; o desenho é `#mapaTela`.
+- **Fala do avô:** "livro feito de folhas de papiro" virou "rolo de papiro".
+- **Botão de ação no celular:** mostra "Toque" em vez de "Enter" e não cobre mais a bolsa nem os botões da direita.
+- **Conferido:** 1280 × 800, 390 × 844 e 844 × 390 (simulados): sem botões sobrepostos na porta da Casa de Nikos, mapa inteiro na tela, livro fecha, sem erros. **Falta:** teste geral, celular de verdade.

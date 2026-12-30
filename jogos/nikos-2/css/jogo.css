@@ -33,7 +33,23 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:8;background:rgba(27,19,14,.92);border:2px solid var(--olive);border-radius:6px;padding:8px 14px;font-weight:700;color:var(--bone)}
 
 #mini{position:fixed;right:12px;top:12px;width:216px;height:180px;border:2px solid var(--clay);border-radius:6px;cursor:pointer;z-index:3}
-#mapaGrande{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);max-width:96vw;max-height:90vh;border:2px solid var(--clay-lt);border-radius:6px;z-index:9;cursor:pointer}
+#mapaGrande{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;padding:8px 10px 10px;background:rgba(27,19,14,.96)}
+#mapaGrande[hidden]{display:none}
+#mapaTela{display:block;width:min(900px,calc(96vw - 24px),calc((94vh - 130px)*1.2));height:auto;border-radius:4px;cursor:pointer}
+.mp-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.mp-topo h3{font:26px var(--f-display);color:var(--clay-lt);margin:0}
+.mp-legenda{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:16px;color:var(--bone)}
+.mp-legenda span{display:inline-flex;align-items:center;gap:7px}
+.mp-legenda i{flex:none;width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.6)}
+.mp-voce{background:#e8352e;border-radius:0!important;border:0!important;clip-path:polygon(0 0,100% 50%,0 100%)}
+.mp-alvo{background:#ffd24a}.mp-ler{background:#eaa36a}.mp-lido{background:#9fae5c}
+.mp-porta{background:#5b4a30;border:2px solid #fff!important}
+@media (max-height:500px) and (orientation:landscape){
+  #mapaGrande:not([hidden]){display:grid;width:max-content;grid-template-columns:auto auto;grid-template-rows:auto 1fr;gap:10px 14px}
+  #mapaTela{grid-row:1/3;grid-column:1;width:calc((96vh - 24px)*1.2)}
+  .mp-topo{flex-direction:column-reverse;align-items:flex-start;margin:0}.mp-topo h3{font-size:21px}
+  .mp-legenda{flex-direction:column;flex-wrap:nowrap;margin:0;white-space:nowrap}
+}
 
 #ajuda{position:fixed;left:12px;bottom:12px;max-width:min(640px,calc(100vw - 24px));padding:8px 12px;font-size:15px;line-height:1.5;z-index:2}
 #perf{font-size:13px;margin-top:2px}
@@ -145,7 +161,8 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #livro .carta{border:2px solid var(--olive);border-radius:8px;padding:10px 12px;background:rgba(0,0,0,.25);font-size:18px;margin-bottom:10px}
 #livro .carta h4{font-size:24px;margin:0 0 4px;color:var(--clay-lt)}
 #livro .btns{display:flex;flex-wrap:wrap;gap:8px}
-#lvFechar{width:100%}
+.lv-topo{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -14px 6px;padding:8px 14px;background:#1b130e;border-bottom:2px solid var(--clay)}
+#lvFechar{flex:none}
 .mis-list{display:block;margin:6px 0}.mis-list span{display:block;padding:3px 0}
 .mis-done{color:var(--olive)}
 
@@ -178,7 +195,9 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 @media (pointer:fine){#joy{display:none}}
 @media (pointer:coarse){#ajuda{display:none}}   /* a ajuda de teclado não serve no celular e cobriria o botão */
 /* o botão de ação sai de baixo do botão de movimento: vai para a direita dele, com texto menor que quebra linha */
-@media (pointer:coarse){#acao{left:auto;right:12px;transform:none;max-width:calc(100vw - 190px);font-size:17px;text-align:left}}
+@media (pointer:coarse){#acao{left:auto;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:none;max-width:calc(100vw - 190px);font-size:17px;text-align:left}}
+/* deitado: entre o botão de movimento e a bolsa, longe dos botões da direita */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:600px){#acao{left:calc(148px + env(safe-area-inset-left,0px));right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 370px)}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:600px){#joy{width:112px;height:112px;left:max(18px,calc(env(safe-area-inset-left,0px) + 18px));bottom:calc(18px + env(safe-area-inset-bottom,0px))}#knob{left:31px;top:31px}}
 
 /* "Onde estou": nome do lugar no alto (D-097). Por enquanto só no computador */

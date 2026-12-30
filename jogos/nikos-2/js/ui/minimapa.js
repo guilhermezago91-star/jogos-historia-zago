@@ -26,18 +26,34 @@ export function desenharBase(ctx, W, H, norte = true) {
   if (D.long_walls && mostrarPorto) marcarPorto(ctx,linha);
   linha(D.wall); ctx.strokeStyle = '#5b4a30'; ctx.lineWidth = Math.max(2, 2.4 * sx); ctx.stroke();
   D.footprints.forEach(f => { const l = LOC[f.id]; if (!l) return; ctx.fillStyle = '#f7f2e4'; ctx.fillRect(X(l.x - f.width / 2), Z(l.z + (f.dz || 0) - f.depth / 2), Math.max(2, f.width * sx), Math.max(2, f.depth * sz)); });
-  D.gates.forEach(g => { ctx.beginPath(); ctx.arc(X(g.x), Z(g.z), Math.max(3, 4 * sx), 0, 7); ctx.fillStyle = g.id === 'long_walls' && !D.long_walls ? '#c0392b' : '#ff9d4d'; ctx.fill(); });
+  // portões: miolo escuro e aro branco, para não parecerem os pontos laranja dos cartões
+  D.gates.forEach(g => { ctx.beginPath(); ctx.arc(X(g.x), Z(g.z), Math.max(3, 3.4 * sx), 0, 7); ctx.fillStyle = g.id === 'long_walls' && !D.long_walls ? '#c0392b' : '#5b4a30'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(1, 1.2 * sx); ctx.stroke(); });
   if (norte) { ctx.fillStyle = '#fff'; ctx.font = 'bold ' + Math.round(13 * sx + 4) + 'px system-ui'; ctx.textAlign = 'center'; ctx.fillText('N ↑', W - 26 * sx - 8, 16 * sz + 6); }
 }
 function camada(W, H) { const c = document.createElement('canvas'); c.width = W; c.height = H; desenharBase(c.getContext('2d'), W, H); return c; }
 
 export function construirMinimapa() {
   base = { p: camada(432, 360), g: camada(900, 750) };
-  ctxP = $('mini').getContext('2d'); ctxG = $('mapaGrande').getContext('2d');
+  ctxP = $('mini').getContext('2d'); ctxG = $('mapaTela').getContext('2d');
   $('mini').addEventListener('click', alternarMapa);
-  $('mapaGrande').addEventListener('click', alternarMapa);
+  $('mapaTela').addEventListener('click', alternarMapa); $('mpFechar').addEventListener('click', alternarMapa);
+  // Esc fecha o mapa antes de o menu ouvir a tecla
+  window.addEventListener('keydown', e => { if (grande && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); alternarMapa(); } }, true);
 }
-export function alternarMapa() { grande = !grande; $('mapaGrande').hidden = !grande; }
+export function alternarMapa() { grande = !grande; $('mapaGrande').hidden = !grande; if (!grande) $('c').focus(); }
+
+// nomes no mapa grande: [nome, x, z, só com espaço]. O tamanho segue a tela, para dar para ler no celular.
+const NOMES = [['Casa de Nikos', -132, -99], ['Cerâmico', -158, -58], ['Ágora', -35, -26], ['Hefesteion', -98, -24, 1], ['Areópago', -25, 58], ['Acrópole', 58, 72], ['Pnyx', -110, 80],
+  ['Teatro de Dioniso', 88, 134], ['Colina das Musas', -77, 152, 1], ['Olimpieion', 145, 160, 1], ['Academia', -246, -226], ['Necrópole', -236, -146], ['Liceu', 250, 12], ['Pireu', -250, 190]];
+function nomes(ctx, W, H) {
+  const largura = $('mapaTela').clientWidth || W, e = W / largura, folga = largura >= 560, px = Math.round((folga ? 16 : 11.5) * e);
+  ctx.font = '700 ' + px + 'px "Alegreya Sans",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (const [n, x, z, extra] of NOMES) {
+    if (extra && !folga) continue;
+    const m = ctx.measureText(n).width / 2 + 6, cx = Math.min(W - m, Math.max(m, (x + 300) * W / 600)), cz = (z + 250) * H / 500;
+    ctx.strokeStyle = 'rgba(27,19,14,.92)'; ctx.lineWidth = px * .3; ctx.strokeText(n, cx, cz); ctx.fillStyle = '#fff6e0'; ctx.fillText(n, cx, cz);
+  }
+}
 
 function marcas(ctx, W, H, alvo) {
   const sx = W / 600, sz = H / 500;
@@ -50,5 +66,5 @@ function marcas(ctx, W, H, alvo) {
 }
 export function desenharMinimapa(alvo) {
   ctxP.drawImage(base.p, 0, 0); marcas(ctxP, 432, 360, alvo);
-  if (grande) { ctxG.drawImage(base.g, 0, 0); marcas(ctxG, 900, 750, alvo); }
+  if (grande) { ctxG.drawImage(base.g, 0, 0); marcas(ctxG, 900, 750, alvo); nomes(ctxG, 900, 750); }
 }

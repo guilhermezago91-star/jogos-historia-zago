@@ -19,10 +19,11 @@ export function mostrarDistancia(d) {
 export function esconderMissao(sim) { $('missao').classList.toggle('oculto', !!sim); }
 
 // texto da ação disponível; o botão também funciona com mouse e toque
+const TOQUE = matchMedia('(pointer:coarse)').matches;   // no celular não há tecla Enter
 export function mostrarAcao(texto, fn) {
   const b = $('acao');
   if (!texto) { b.hidden = true; b.onclick = null; return; }
-  b.innerHTML = '<kbd>Enter</kbd> ' + texto; b.onclick = fn; b.hidden = false;
+  b.innerHTML = '<kbd>' + (TOQUE ? 'Toque' : 'Enter') + '</kbd> ' + texto; b.onclick = fn; b.hidden = false;
 }
 
 export function alternarAjuda() { const h = $('ajuda'); h.hidden = !h.hidden; }

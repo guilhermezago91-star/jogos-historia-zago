@@ -24,7 +24,7 @@ export function etapasHestia() {
     {
       m: 'intro', titulo: 'O presente do avô', desc: () => 'Fale com o avô, no pátio de casa.', alvo: () => AVO,
       pontos: () => [falarComAvo('Falar com o avô', () => { conversa(); sequencia([
-        () => dlg('Em casa, no Cerâmico', 'O avô de Nikos', '<p>De manhã cedo, o avô chama Nikos no pátio. Ele segura um livro feito de folhas de <b>papiro</b>, ainda em branco.</p><p>"Nikos, você conhece <b>todos</b> os nossos deuses? Explore Atenas, descubra as histórias deles e complete este livro."</p>'),
+        () => dlg('Em casa, no Cerâmico', 'O avô de Nikos', '<p>De manhã cedo, o avô chama Nikos no pátio. Ele segura um rolo de <b>papiro</b>, ainda em branco.</p><p>"Nikos, você conhece <b>todos</b> os nossos deuses? Explore Atenas, descubra as histórias deles e complete este livro."</p>'),
         () => dlg('O Livro dos Deuses', 'Como funciona', '<p>Em cada missão, siga a <b>luz dourada</b> e a <b>seta</b> sobre a cabeça de Nikos. O painel mostra o que fazer agora.</p><p>Ao terminar uma missão, uma página do <b>Livro dos Deuses</b> fica pronta. Abra o livro no botão 📖 para relembrar.</p><p class="hoje">Os gregos não tinham um livro assim: ele é uma ideia do jogo para guardar o que você aprende.</p>'),
         () => dlg('O avô de Nikos', 'A primeira pista', '<p>"Comece por quem cuida da nossa própria casa. Procure o lugar onde a família <b>prepara a comida</b>... Mas antes, traga o que falta: a <b>lenha</b>, a <b>água</b> e a <b>panela</b>."</p>',
           [{ t: 'Procurar ▸', main: true, f: () => { avo.gesture = 0; soltar(); avancar(); } }])
