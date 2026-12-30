@@ -1,6 +1,7 @@
 // D-153: peças paradas com o mesmo material, na mesma quadra, são desenhadas num bloco só (a placa de vídeo recebe menos pedidos).
 // As peças originais continuam na cena, na camada OCULTA: a câmera, a colisão e o resto do jogo seguem enxergando cada uma.
 // Se uma peça some, o bloco sai e as originais voltam a ser desenhadas; se ela se mexe ou muda de material, o bloco é desfeito.
+import { PESO } from './posicoes.js';
 export const OCULTA = 1;   // camada que a câmera não desenha; os raios precisam de layers.enable(OCULTA)
 export const JUNTAS = { blocos: [], pecas: 0, pronto: false, forcado: false, forcar, longe: 0, soltas: [], escondidas: 0 };
 // D-154: miudezas muito longe não são desenhadas. A peça some a mais de `raio × JUNTAS.longe` da câmera (nunca antes de PERTO). ?longe=nao desliga.
@@ -153,15 +154,17 @@ function mudou(p, trocados) {
     a[8] !== b[8] || a[9] !== b[9] || a[10] !== b[10];
 }
 
+const ultima = new THREE.Vector3(1e9, 0, 0); let quadro = 0;
 // a cada quadro, antes de desenhar: o bloco só vale enquanto todas as peças dele estão como na junção
-export function vigiarJuntas(camera) {
-  if (camera && JUNTAS.pronto) esconderLonge(camera);
+export function vigiarJuntas(camera, tudo) {   // tudo: confere todos os blocos já (testes)
+  if (camera && JUNTAS.pronto && (tudo || PESO.antigo || quadro % 6 === 0 || ultima.distanceToSquared(camera.position) > 1)) { ultima.copy(camera.position); esconderLonge(camera); }
   if (!cena || JUNTAS.forcado) return;
   const trocados = new Set();
   for (const [m, antes] of materiais) if (aparencia(m) !== antes) trocados.add(m);
   let vagas = LIGAR_POR_QUADRO;   // cada bloco sobe para a placa na primeira vez que aparece: poucos por quadro, sem travar
-  for (const b of JUNTAS.blocos) {
-    if (b.desfeito) continue;
+  quadro++; const parte = camera && !tudo && !PESO.antigo ? 3 : 1;   // D-205: no jogo, um terço dos blocos por quadro (uma troca aparece no máximo 2 quadros depois)
+  for (let i = quadro % parte; i < JUNTAS.blocos.length; i += parte) {
+    const b = JUNTAS.blocos[i]; if (b.desfeito) continue;
     let inteiro = true;
     for (const p of b.pecas) {
       if (mudou(p, trocados)) { b.desfeito = true; inteiro = false; break; }

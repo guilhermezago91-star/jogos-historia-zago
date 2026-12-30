@@ -94,21 +94,23 @@ function armacao(B) {
 }
 
 /* ---------- peças das mercadorias ---------- */
-const revolucao = (pts, lados = 14) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), lados);
-const DOMO = () => new THREE.SphereGeometry(1, 14, 6, 0, Math.PI * 2, 0, Math.PI / 2);
+// D-205: menos lados nas peças miúdas (grãos, aros, flores); a forma da prancha é a mesma
+const GRAO = r => new THREE.OctahedronGeometry(r * 1.15);
+const revolucao = (pts, lados = 10) => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), lados);
+const DOMO = () => new THREE.SphereGeometry(1, 10, 4, 0, Math.PI * 2, 0, Math.PI / 2);
 function cesto(B, x, y, z, r, conteudo, graos) {
   B.parte(revolucao([[0, 0], [r * .78, 0], [r * .96, r * .34], [r, r * .66], [r * .9, r * .66]]), 0xa9793f, x, y, z);
-  for (const [h, k] of [[.18, .9], [.42, .99], [.68, 1.02]]) B.parte(new THREE.TorusGeometry(r * k, r * .055, 5, 16), 0x8a5f2e, x, y + r * h, z, { rx: Math.PI / 2 });
+  for (const [h, k] of [[.18, .9], [.42, .99], [.68, 1.02]]) B.parte(new THREE.TorusGeometry(r * k, r * .055, 4, 10), 0x8a5f2e, x, y + r * h, z, { rx: Math.PI / 2 });
   B.parte(DOMO(), conteudo, x, y + r * .56, z, { sx: r * .9, sy: r * .36, sz: r * .9 });
   for (let i = 0; i < 22; i++) {                                   // grãos soltos no monte
     const a = i * 2.399, d = r * .82 * Math.sqrt((i + .5) / 22);
     const h = r * .56 + r * .36 * Math.sqrt(Math.max(0, 1 - (d / (r * .9)) ** 2));
-    B.parte(new THREE.SphereGeometry(r * .085, 5, 4), graos, x + Math.cos(a) * d, y + h, z + Math.sin(a) * d);
+    B.parte(GRAO(r * .085), graos, x + Math.cos(a) * d, y + h, z + Math.sin(a) * d);
   }
 }
 function saco(B, x, y, z, conteudo) {
   B.parte(revolucao([[0, 0], [.24, .02], [.31, .2], [.27, .42], [.2, .5]]), 0xd3bd92, x, y, z);
-  B.parte(new THREE.TorusGeometry(.21, .045, 6, 16), 0xe0cda4, x, y + .5, z, { rx: Math.PI / 2 });
+  B.parte(new THREE.TorusGeometry(.21, .045, 5, 10), 0xe0cda4, x, y + .5, z, { rx: Math.PI / 2 });
   B.parte(DOMO(), conteudo, x, y + .46, z, { sx: .2, sy: .11, sz: .2 });
 }
 function vasoBarro(B, x, y, z, s) { B.parte(anforaGeo(), 0xb0603a, x, y, z, { sx: s, sy: s, sz: s }); }
@@ -205,16 +207,16 @@ function trancado() {
 }
 const PALHA = [0xd6a55c, 0xc08a46, 0xe0b874];
 function balaio(T, B, x, y, z, r, h, cor, alca) {                  // cesto aberto: fundo, parede, borda e, se tiver, alça
-  T.parte(revolucao([[0, 0], [r * .74, 0], [r * .93, h * .45], [r, h]], 18), cor, x, y, z, {}, [Math.round(r * 40), 3]);
-  T.parte(new THREE.TorusGeometry(r, r * .075, 6, 20), 0xa87538, x, y + h, z, { rx: Math.PI / 2 }, [30, 1]);
-  B.parte(new THREE.CircleGeometry(r * .92, 18), 0x7c5a30, x, y + h * .55, z, { rx: -Math.PI / 2 });   // sombra de dentro
-  if (alca) T.parte(new THREE.TorusGeometry(r * .92, r * .07, 6, 18, Math.PI), 0x9c6c34, x, y + h, z, {}, [24, 1]);
+  T.parte(revolucao([[0, 0], [r * .74, 0], [r * .93, h * .45], [r, h]], 16), cor, x, y, z, {}, [Math.round(r * 40), 3]);
+  T.parte(new THREE.TorusGeometry(r, r * .075, 4, 16), 0xa87538, x, y + h, z, { rx: Math.PI / 2 }, [30, 1]);
+  B.parte(new THREE.CircleGeometry(r * .92, 16), 0x7c5a30, x, y + h * .55, z, { rx: -Math.PI / 2 });   // sombra de dentro
+  if (alca) T.parte(new THREE.TorusGeometry(r * .92, r * .07, 4, 12, Math.PI), 0x9c6c34, x, y + h, z, {}, [24, 1]);
 }
 function esteiraEmPe(T, x, z, r, h) {                             // esteira enrolada, em pé
   T.parte(new THREE.CylinderGeometry(r, r, h, 16, 1, true), 0xdcb873, x, h / 2, z, {}, [8, 16]);
   T.parte(new THREE.CircleGeometry(r, 16), 0xc9a060, x, h, z, { rx: -Math.PI / 2 }, [3, 3]);
   for (const k of [.45, .78]) T.parte(new THREE.TorusGeometry(r * k, .012, 4, 16), 0x8a6432, x, h + .005, z, { rx: Math.PI / 2 }, [1, 1]);
-  for (const a of [.22, .8]) T.parte(new THREE.TorusGeometry(r, .022, 5, 18), 0x8a6432, x, h * a, z, { rx: Math.PI / 2 }, [1, 1]);
+  for (const a of [.22, .8]) T.parte(new THREE.TorusGeometry(r, .022, 4, 12), 0x8a6432, x, h * a, z, { rx: Math.PI / 2 }, [1, 1]);
 }
 function cestaria(B, grupo) {
   const T = trancado();
@@ -227,7 +229,7 @@ function cestaria(B, grupo) {
   esteiraEmPe(T, 1.12, 1.34, .16, 1.55); esteiraEmPe(T, 1.45, 1.2, .14, 1.38);
   // bandeja redonda pendurada no poste e cesto de alça pendurado na viga
   T.parte(new THREE.CircleGeometry(.34, 22), PALHA[2], -1.34, 1.42, 1.19, {}, [6, 6]);
-  for (const r of [.34, .22, .1]) T.parte(new THREE.TorusGeometry(r, r > .3 ? .035 : .012, 5, 22), 0x9c6c34, -1.34, 1.42, 1.2, {}, [1, 1]);
+  for (const r of [.34, .22, .1]) T.parte(new THREE.TorusGeometry(r, r > .3 ? .035 : .012, 4, 16), 0x9c6c34, -1.34, 1.42, 1.2, {}, [1, 1]);
   barra(B, [.42, 1.9, 1.14], [.42, 1.76, 1.14], .018, 0xb99a68);
   balaio(T, B, .42, 1.24, 1.14, .24, .26, PALHA[0], true);
   grupo.add(T.mesh());
@@ -274,8 +276,8 @@ function queijo(B, x, y, z, r, h, cor, falta = 0, giro = 0) {   // falta: fatia 
 }
 function fatia(B, x, y, z, r, h, cor, giro) { queijo(B, x, y, z, r, h, cor, Math.PI * 1.7, giro); }
 function pote(B, x, y, z, r, h, cor, tampa = true) {              // pote bojudo de barro, com tampa e botão
-  B.parte(revolucao([[0, 0], [r * .6, 0], [r, h * .32], [r * .96, h * .62], [r * .55, h * .85], [r * .66, h]], 16), cor, x, y, z);
-  if (tampa) { B.parte(new THREE.CylinderGeometry(r * .6, r * .72, h * .09, 16), 0x8a4a2a, x, y + h * 1.04, z); B.parte(new THREE.SphereGeometry(r * .17, 8, 6), 0x8a4a2a, x, y + h * 1.14, z); }
+  B.parte(revolucao([[0, 0], [r * .6, 0], [r, h * .32], [r * .96, h * .62], [r * .55, h * .85], [r * .66, h]], r > .14 ? 14 : 9), cor, x, y, z);
+  if (tampa) { B.parte(new THREE.CylinderGeometry(r * .6, r * .72, h * .09, 10), 0x8a4a2a, x, y + h * 1.04, z); B.parte(new THREE.SphereGeometry(r * .17, 6, 4), 0x8a4a2a, x, y + h * 1.14, z); }
 }
 function queijos(B) {
   for (const [x, z] of [[-.8, .52], [.3, .48]]) B.box(x, .87, z, .7, .035, .5, 0, 0xc19a66);
@@ -372,10 +374,10 @@ function calcados(B) {
 
 /* ---------- perfumes: alabastros, aríbalos, alfazema, espelho de bronze e cofre ---------- */
 function alabastro(B, x, y, z, k, cor) {
-  B.parte(revolucao([[0, 0], [.04, .01], [.072, .07], [.066, .17], [.032, .24], [.026, .29], [.055, .31], [.05, .33], [0, .33]], 12), cor, x, y, z, { sx: k, sy: k, sz: k });
+  B.parte(revolucao([[0, 0], [.04, .01], [.072, .07], [.066, .17], [.032, .24], [.026, .29], [.055, .31], [.05, .33], [0, .33]], 9), cor, x, y, z, { sx: k, sy: k, sz: k });
 }
 function aribalo(B, x, y, z, k, cor) {
-  B.parte(new THREE.SphereGeometry(.09, 12, 8), cor, x, y + .08 * k, z, { sx: k, sy: k * .9, sz: k });
+  B.parte(new THREE.SphereGeometry(.09, 9, 6), cor, x, y + .08 * k, z, { sx: k, sy: k * .9, sz: k });
   B.parte(new THREE.CylinderGeometry(.028, .028, .07, 8), cor, x, y + .175 * k, z, { sx: k, sy: k, sz: k });
   B.parte(new THREE.CylinderGeometry(.055, .045, .022, 10), 0x6a3a24, x, y + .215 * k, z, { sx: k, sy: k, sz: k });
 }
@@ -384,7 +386,7 @@ function alfazema(B, x, y, z) {
     const a = i * 2.399, abre = .06 + (i % 5) * .038, h = .34 + (i % 4) * .05;
     const topo = [x + Math.cos(a) * abre, y + h, z + Math.sin(a) * abre * .6];
     barra(B, [x, y, z], topo, .012, 0x6d8a46);
-    for (let k = 0; k < 3; k++) B.parte(new THREE.SphereGeometry(.028 - k * .004, 6, 5), k % 2 ? 0x8a6cb4 : 0x6f559c, topo[0], topo[1] + k * .042, topo[2]);
+    for (let k = 0; k < 3; k++) B.parte(GRAO(.028 - k * .004), k % 2 ? 0x8a6cb4 : 0x6f559c, topo[0], topo[1] + k * .042, topo[2]);
   }
 }
 function perfumes(B) {

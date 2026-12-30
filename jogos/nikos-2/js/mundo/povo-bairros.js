@@ -7,7 +7,7 @@ import { Batch } from './geometria.js';
 import { PORTAS } from './casas-bairro.js';
 import { AGORA } from './agora.js';
 import { CERAMICO } from './ceramico.js';
-import { caminhante, equipar } from './agora-passantes.js';
+import { caminhante, equipar, PASSANTES } from './agora-passantes.js';
 import { criarConversas } from './gente-do-lugar.js';
 import { VISITAS } from './casas-visita.js';
 import { apontar } from '../personagens/animado.js';
@@ -106,6 +106,12 @@ function ruas(scene) {
   for (const [pts, quantos] of [[[...rua('casa').slice(1), ...pan.slice(3)], 9], [pan, 6], [of, 7], [rua('pnyx'), 4], [rua('teatro'), 6], [rua('leste'), 7], [rua('norte').slice(0, 3), 5], [rua('rua_nordeste'), 5], [rua('bairros_oeste'), 4], [rua('necropole'), 4]]) {
     const R = trilha(pts, .95); if (R.length < 4) { POVO.semLugar.push('rua ' + pts[0]); continue; } for (let k = 0; k < quantos; k++) TIPOS[n++ % TIPOS.length](R, (k + rnd() * .6) / quantos);
   }
+  // D-205: dez pessoas da praça (nenhuma nova) passeiam pelas ruas vizinhas mais vazias; o mercado e o centro continuam cheios
+  const vizinhas = [[rua('leste')[1], [30, -1], [12, -4]], rua('ligacao_pnyx'), rua('oficinas').slice(4), rua('pnyx').slice(1, 3), pan.slice(0, 3)].map(p => trilha(p, .95)).filter(R => R.length > 3);
+  PASSANTES.lista.filter(w => w.espalha).forEach((w, k) => {
+    const R = vizinhas[k % vizinhas.length], i = Math.floor((k < vizinhas.length ? .15 : .65) * R.length), b = (i + 1) % R.length;
+    Object.assign(w, { rota: R, i: b, x: R[i][0], z: R[i][1], tx: R[b][0], tz: R[b][1], espera: 0, perto: PERTO }); w.f.g.position.set(w.x, groundY(w.x, w.z), w.z);
+  });
   // soldados em patrulha, aos pares: da casa à Ágora, pelos bairros do oeste, e a leste até o teatro
   for (const [pts, k] of [[[...pan, ...rua('ligacao_norte').slice(1)], .2], [[...of.slice(1, 4), ...rua('bairros_oeste').slice(1)], .3], [[...rua('leste')], .1], [rua('teatro'), .6]]) { const R = trilha(pts, .5), o = () => ({ tunic: 0xb9a186, short: true, beard: true, skin: 0xb4865f }); segue(anda(R, o(), k, 1.4, equipar), o(), equipar); }
 }

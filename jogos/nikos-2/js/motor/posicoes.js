@@ -2,6 +2,16 @@
 // Aqui ela só é remontada quando posição, giro, tamanho ou grupo mudam de verdade. A imagem é a mesma.
 // E, na conta de cada quadro, o que está escondido (quase tudo é o esqueleto de quem está longe) só é recalculado quando volta a aparecer.
 // Depende do interior do Three.js r128 (versão fixa do projeto, regra 4 do CLAUDE.md).
+export const PESO = { antigo: /pessoas-peso=antigo/.test(location.search) };   // antigo = true volta ao jeito de antes (comparação nos testes)
+// D-205: o esqueleto só vai de novo para a placa de vídeo quando algum osso mudou (quem está parado ao longe se mexe 10 vezes por segundo).
+function esqueletoParado() {
+  const S = THREE.Skeleton.prototype, montar = S.update;
+  S.update = function () {
+    const b = this.bones; let soma = 0; for (let i = 0; i < b.length; i++) if (b[i]) soma += (b[i]._versao | 0) * (i + 1);
+    if (!PESO.antigo && this.boneTexture && this.boneTexture.version > 0 && this._soma === soma) return;
+    this._soma = this.boneTexture ? soma : NaN; montar.call(this);
+  };
+}
 export function ligarPosicoesParadas() {
   if (/posicoes=antigo/.test(location.search)) return;
   const O = THREE.Object3D.prototype, montar = O.updateMatrix;
@@ -13,6 +23,7 @@ export function ligarPosicoesParadas() {
     a[0] = p.x; a[1] = p.y; a[2] = p.z; a[3] = q.x; a[4] = q.y; a[5] = q.z; a[6] = q.w; a[7] = s.x; a[8] = s.y; a[9] = s.z;
     montar.call(this);
   };
+  esqueletoParado();
   let daCena = false;   // só a conta do quadro inteiro pula o escondido; quem pede a conta de uma peça recebe tudo
   O.updateMatrixWorld = function (force) {
     const quadro = this.isScene === true && !force;
@@ -27,8 +38,13 @@ export function ligarPosicoesParadas() {
     }
     const filhos = this.children, l = filhos.length;
     // escondido e já calculado uma vez: os filhos ficam como estão; o contador acima os atualiza quando voltarem
-    if (daCena && !this.visible && !force && this._inteiro === l) return;
+    if (daCena && !this.visible && !force && this._inteiro === l && (this._vazio !== true || this._dorme === true)) return;
     for (let i = 0; i < l; i++) filhos[i].updateMatrixWorld(force);
+    // D-205: osso que não carrega nada à vista fica fora da lista de coisas a desenhar (a conta dele continua). O que for preso nele depois volta a contar no mesmo quadro.
+    if (this.isBone === true && this._dorme !== true) {
+      let tem = PESO.antigo; for (let i = 0; i < l && !tem; i++) tem = filhos[i].visible;
+      this.visible = tem; this._vazio = !tem;
+    }
     this._inteiro = l;
     if (quadro) daCena = false;
   };

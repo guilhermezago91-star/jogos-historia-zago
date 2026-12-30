@@ -45,14 +45,14 @@ function roda(scene, cx, cz, tipos, r = 1.15, raso = 0) {   // raso: meia largur
 export function construirMultidao(scene) {
   // ---------- rodas de conversa nos polos (Planta C: prédios em agora.js; pontos livres de cartões, conversas e estradas) ----------
   roda(scene, -58.4, -40.6, 'cccc');     // diante do Pórtico de Zeus (a leste da estátua de Zeus Eleutério)
-  roda(scene, -53.5, -28.5, 'ccc');      // conselheiros saindo do Bouleutério
+  roda(scene, -16.5, 11, 'ccc', .95, .42);      // D-205: conversa dentro da Estoa Sul (antes: diante do Bouleutério)
   roda(scene, -48.6, 4.6, 'jjjj', 1.2);  // jurados com o bastão, esperando o sorteio diante da Heliaia
   roda(scene, -26, -61, 'ccc');          // à sombra do Pórtico Pintado
   // D-198: estas três rodas saíram do meio da praça para a sombra das estoas (as mesmas pessoas, nenhuma a mais)
   roda(scene, -69, -47, 'cccc', .95, .5);       // roda achatada: não fecha o salão; dentro do Pórtico de Zeus (antes: meio da praça)
   roda(scene, -17, -63.5, 'cct', .95, .42);     // entre as colunas do Pórtico Pintado (antes: praça sul)
   roda(scene, -14.5, -22, 'mbm');        // compradoras com cestos, perto do mercado
-  roda(scene, -3, 4, 'ctt');             // perto da fonte e da Estoa Sul
+  roda(scene, -30.5, 11, 'ctt', .95, .42);      // D-205: também dentro da Estoa Sul, que estava vazia (antes: na praça, perto da fonte)
   // (D-060: as duas rodas do centro da praça foram para os setores novos, abaixo: o centro fica aberto, como a orchestra)
   roda(scene, -10, -63.5, 'cccc', .95, .42);    // entre as colunas do Pórtico Pintado (antes: diante dos Tiranicidas)
   // casal junto do altar dos Doze Deuses (lugar de asilo e marco das distâncias de Atenas)

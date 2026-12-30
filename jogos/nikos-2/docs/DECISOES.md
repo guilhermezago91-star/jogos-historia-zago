@@ -1784,3 +1784,13 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Plausível:** moça com o cesto, aulo, boi enfeitado, hídria. **Hipótese:** lugar e forma do altar, ordem exata, ferreiro, metecos de púrpura com bandejas (costume das Panateneias).
 - **Diferenças da prancha:** chifres curtos (os do modelo do touro), sacerdote com bengala e sem a barra colorida no manto.
 - **Medido:** cerca de 2,5 ms a mais por quadro com a cena inteira na tela. **Conferido:** teste geral 366/366, com duas conferências novas da procissão.
+
+## D-205 — Ágora mais leve e gente espalhada (30/12/2026, sem publicar)
+- **Pedido:** medir a Ágora, levar gente para as estoas e quarteirões vizinhos, simplificar as barracas e "só não deixe a Ágora vazia".
+- **O que pesa:** o processador, por causa das pessoas (cerca de metade do que o jogo percorre por quadro eram ossos de esqueleto). As barracas pesam pouco.
+- **Contas das pessoas:** osso que não carrega nada à vista sai da lista de desenho; esqueleto parado não é reenviado (`motor/posicoes.js`); os blocos de peças paradas são conferidos em três quadros (`motor/juntar.js`). `?pessoas-peso=antigo` volta ao jeito de antes.
+- **Medido, ligando e desligando na mesma sessão (8 trocas):** mercado 40,9 para 37,5 ms; vista norte 55,1 para 49 ms.
+- **Barracas:** grãos, aros, flores e potes com menos lados, mesma forma da prancha: as dez somam 37 mil triângulos (antes 57 mil).
+- **Gente (ninguém novo):** duas rodas (6 pessoas) foram para dentro da Estoa Sul, que tinha uma só; dez passantes andam pelas ruas vizinhas. A Ágora tinha 287 pessoas e ficou com 277.
+- **Conjunto, antes e depois em sessões seguidas:** mercado 28,9 para 26 ms; vista norte 37,8 para 32,1 ms (o notebook oscila entre sessões).
+- **Conferido:** desempenho 23/23; Acrópole, teatro e Ágora 64/65, e a que falhou contava o pastor (D-199) como gente da praça: contagem corrigida e refeita à parte (55 na praça, 10 nas ruas). Falta o teste geral, antes de publicar.

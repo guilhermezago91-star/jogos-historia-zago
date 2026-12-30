@@ -540,7 +540,7 @@ function expor() {
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },
-    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); for (let i = 0; i < 6 && ESTREIA.esperando; i++) estrear(50, Infinity, true); aliviarGente(camera); vigiarJuntas(camera); renderer.render(scene, camera); },
+    desenhar(dt = 1 / 60) { vista(); enquadrarSessao(); atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel()); atualizarCeu(dt, camera, interiorVisivel()); prepararVistaPnyx(camera); for (let i = 0; i < 6 && ESTREIA.esperando; i++) estrear(50, Infinity, true); aliviarGente(camera); vigiarJuntas(camera, true); renderer.render(scene, camera); },
     perf(ms = 3000) {
       perfLog = [];
       return new Promise(res => setTimeout(() => {

@@ -101,6 +101,7 @@ export function construirPassantes(scene) {
   for (let i = 0; i < 22; i++) {          // cidadãos e mulheres; a cada quatro, um escravizado que segue; a cada dez, uma escravizada
     const mulher = i % 5 === 0;
     const w = nova(scene, mulher ? { dress: true, tunic: TUN[i % 7], veil: TUN[(i + 2) % 7] } : { tunic: TUN[i % 7], himation: rnd() > .5 ? TUN[(i + 3) % 7] : null, beard: rnd() > .3 });
+    if ([2, 3, 4, 6, 7, 8, 11, 12, 14, 16].includes(i)) w.espalha = true;   // D-205: passeiam pelas ruas vizinhas (povo-bairros.js)
     if (i % 4 === 1) { const s = nova(scene, { tunic: 0x8a7a62, short: true }, rnd() > .4 ? anfora : null); s.seguir = w; s.sp = w.sp; s.x = w.x + 1; s.z = w.z + 1; }
     if (i % 10 === 0) { const s = nova(scene, { dress: true, tunic: 0x8a7a62, veil: 0x7a6a52 }, anfora); s.seguir = w; s.sp = w.sp; s.x = w.x + 1; s.z = w.z - 1; }
   }
