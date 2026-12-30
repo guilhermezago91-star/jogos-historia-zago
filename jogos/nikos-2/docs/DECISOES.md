@@ -1672,3 +1672,11 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Velocidade:** igual à das pessoas antigas (Ágora 50 a 52 ms por imagem contra 49 a 58; Cerâmico 39 e 40 contra 42 e 44), com cerca de 60 pedidos de desenho a menos na Ágora.
 - **Abertura que trava (D-182, D-183):** nesta bateria a página parou três vezes com "THREE is not defined": o Three.js, que vem da internet (CDN), não chegou. Fica como pendência avaliar uma cópia local.
 - **Não testado:** celular de verdade e computador da escola (só telas de celular simuladas).
+
+## D-187 — Biblioteca 3D guardada junto com o jogo (29/12/2026, branch `nikos-2-campo-e-porto`, NÃO publicado)
+
+- **Pedido:** "Guardo a cópia no jogo e testo a abertura sem internet; nada sobe" (29/12/2026).
+- **Por quê:** o Three.js vinha de um CDN; quando não chegava, a página parava na abertura com "THREE is not defined" (provável causa das travas da D-182 e D-183).
+- **O que mudou:** `jogo.html` usa `js/lib/three-r128/` (Three.js, GLTFLoader e SkeletonUtils da mesma r128, sem alteração; o arquivo principal é idêntico nos dois CDNs). O CDN ficou só de reserva, se a cópia falhar.
+- **Teste:** o jogo abriu inteiro, com as 518 pessoas, em cerca de 14 s com a internet de fora cortada, com ela sem nunca responder e sem a cópia local (pela reserva). Sem internet, só a letra muda.
+- **Limite:** o jogo ainda precisa baixar do site os próprios arquivos; isto não o faz funcionar sem conexão nenhuma. Não testado na escola nem em celular de verdade.

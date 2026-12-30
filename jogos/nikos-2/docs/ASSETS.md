@@ -13,7 +13,8 @@
 | Imagens dos mapas | `<img src="../nikos/imagens/mapa-grecia.svg">` e `mapa-sicilia.jpg`, dentro de strings JS | `../nikos/imagens/` |
 | Texturas dos GLBs | embutidas nos GLB, exceto `Textures/colormap.png` da pasta `comida/` (resolvida pelo GLTFLoader relativa ao GLB) | `../nikos/modelos/comida/Textures/colormap.png` |
 | Ativos embutidos (base64) | `window.ATENAS_ASSETS` + `assetURL(path)` | dentro do `index.html`, sem requisição |
-| Three.js, GLTFLoader, SkeletonUtils, fontes | CDN (cdnjs, jsdelivr, Google Fonts) | externo, igual ao original |
+| Three.js r128, GLTFLoader, SkeletonUtils | `js/lib/three-r128/` (0,7 MB, licença MIT na pasta); CDN jsdelivr só como reserva | cópia local no `jogo.html` (D-187); `index.html` e `map-lab.html` seguem no CDN |
+| Fontes (letras) | Google Fonts | externo; sem internet, usa a letra do computador |
 
 `NIKOS2_ASSETS` é definida no `<head>` como `"../nikos/"`. Para mudar a origem dos assets (por exemplo, na Fase 3, se os GLBs forem reorganizados) basta alterar essa constante e as duas imagens.
 
