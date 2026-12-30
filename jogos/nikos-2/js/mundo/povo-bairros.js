@@ -36,7 +36,10 @@ const CRI = () => .62 + rnd() * .14;
 const RUAS = [];
 function distRua(x, z) { let m = 1e9; for (const [ax, az, bx, bz] of RUAS) { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); m = Math.min(m, Math.hypot(x - ax - dx * t, z - az - dz * t)); } return m; }
 const ocupados = [];
-const cabe = (x, z, r = .42, rua = 1.5) => canStand(x, z) && !solidHit(x, z, r) && riverDist(x, z) > 3.8 && !D.urban_blocks.some(b => pointInPoly(x, z, b.polygon)) && slopeAt(x, z) < .4 && distRua(x, z) > rua && !CARTOES.some(c => Math.hypot(c.x - x, c.z - z) < 1.3 + r) && !ocupados.some(([a, b]) => Math.hypot(a - x, b - z) < .75);
+// passagens que ficam vazias (ninguém novo para ali): rua e interior da oficina, entrada da Estoa Sul e salão da Estoa de Zeus. [ax, az, bx, bz, folga]
+const PASSAGENS = [[-145, -62, -145, -44, 1.4], [-145, -50, -142.5, -48, 1.4], [-139.2, -50.4, -139, -46.4, 1.3], [-140, -48, -142.2, -48.4, 1.3], [-24, 6.4, -22.9, 11.9, 2], [-65, -49, -69.2, -49, 1.6], [-66.7, -52, -66.7, -52, 1.4], [-69.2, -45, -69.2, -45, 1.4]];
+const naPassagem = (x, z) => PASSAGENS.some(([ax, az, bx, bz, f]) => { const dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - ax - dx * t, z - az - dz * t) < f; });
+const cabe = (x, z, r = .42, rua = 1.5) => canStand(x, z) && !naPassagem(x, z) && !solidHit(x, z, r) && riverDist(x, z) > 3.8 && !D.urban_blocks.some(b => pointInPoly(x, z, b.polygon)) && slopeAt(x, z) < .4 && distRua(x, z) > rua && !CARTOES.some(c => Math.hypot(c.x - x, c.z - z) < 1.3 + r) && !ocupados.some(([a, b]) => Math.hypot(a - x, b - z) < .75);
 function vaga(x, z, r, rua) { for (let d = 0; d < 9; d += .5) for (let k = 0, n = d ? Math.ceil(d * 5) : 1; k < n; k++) { const a = k / n * 6.283, q = [x + Math.cos(a) * d, z + Math.sin(a) * d]; if (cabe(...q, r, rua)) return q; } return null; }
 
 function por(scene, o, x, z, olhar, { escala = 1, senta = false, ajoelha = false, unico = false, tarefa, extra, fala = 0, longe = PERTO, y = groundY(x, z) } = {}) {
@@ -147,7 +150,7 @@ const pincelar = () => pose([[.3, -.8, .5], [-.3, .0, .95]], [[-.35, -.85, .35],
 function pintores(scene, B) {
   const G = CERAMICO.g; if (!G) return;
   const c = Math.cos(G.rotation.y), s = Math.sin(G.rotation.y), M = (a, b) => [CERAMICO.x + a * c + b * s, CERAMICO.z - a * s + b * c];
-  const QUEM = [['pintora', [.3, -1.1], { dress: true, tunic: 0xcfc0a0, hair: 0x3a2a1c }], [null, [2.3, -.9], { tunic: 0x985c44, short: true, beard: true }], [null, [-2.4, -.9], { tunic: 0x76764f, short: true }]];
+  const QUEM = [['pintora', [-4.1, -.6], { dress: true, tunic: 0xcfc0a0, hair: 0x3a2a1c }], [null, [-4.1, 2.2], { tunic: 0x985c44, short: true, beard: true }], [null, [-4.1, .9], { tunic: 0x76764f, short: true }]];
   for (const [nome, [a, b], o] of QUEM) {
     const [x, z] = M(a, b), y = G.position.y, frente = M(a, b + 3); if (solidHit(x, z, .3)) { POVO.semLugar.push('pintor ' + a); continue; }
     B.box(x, y, z, .46, .42, .4, G.rotation.y, 0x8a6a45); const f = por(scene, o, x, z, frente, { senta: true, tarefa: pincelar(), y }); if (nome) POVO.gente[nome] = f;
@@ -208,7 +211,7 @@ function conhecidos(scene, B, LUG) {
   const H = D.locations.find(l => l.id === 'herms'); so('andocides', H.x + 6, H.z - 2, { tunic: 0xe9e1cf, himation: 0x9a4f36, hair: 0x4a3424 });
   grupo('fedro', 42, -3.4, [{ tunic: 0xe4dac4, himation: 0xb99a68, hair: 0x4a3424 }, { tunic: 0xe9e1cf, himation: 0x58627a, beard: true, hair: GRIS }, { tunic: 0xcfc0a0, himation: 0x76764f, beard: true, hair: 0x2e2018 }]);
   so('trata', 8, -68, { dress: true, tunic: CRU, hair: 0x9c5a2c, skin: 0xd2a682 }, { extra: f => anfora(f, true) });
-  { const q = so('velho', -100, 6, { tunic: 0xcfc0a0, himation: 0x8c6c4e, beard: true, hair: GRIS }, { senta: true }); if (q) B.box(q[0], groundY(...q), q[1], .5, .42, .42, 0, 0x8a6a45); }
+  { const q = so('velho', -100, 10, { tunic: 0xcfc0a0, himation: 0x8c6c4e, beard: true, hair: GRIS }, { senta: true }); if (q) B.box(q[0], groundY(...q), q[1], .5, .42, .42, 0, 0x8a6a45); }
   so('soldado', -150, -34, { tunic: 0xb9a186, short: true, beard: true, skin: 0xb4865f }, { extra: equipar });
   so('lamaco', -64, 32, { tunic: 0x7a2f3a, short: true, beard: true, hair: GRIS, skin: 0xa87650 }, { extra: equipar });
   so('euctemon', -84, 42, { tunic: 0xcfc0a0, himation: 0x3f5574, beard: true, hair: 0x5e412a });
@@ -222,6 +225,7 @@ function conhecidos(scene, B, LUG) {
 
 export function construirPovo(scene) {
   if (!POVO.ativo) return;
+  const pnyx = rua('pnyx'); for (let i = 1; i < pnyx.length; i++) PASSAGENS.push([...pnyx[i - 1], ...pnyx[i], 3.5]);   // o caminho da Pnyx fica largo e livre
   for (const r of D.roads) if (r.type !== 'pedestrian') for (let i = 1; i < r.points.length; i++) RUAS.push([...r.points[i - 1], ...r.points[i]]);
   const B = new Batch(), LUG = estoas(scene);
   pintores(scene, B); banquete(scene); conhecidos(scene, B, LUG);

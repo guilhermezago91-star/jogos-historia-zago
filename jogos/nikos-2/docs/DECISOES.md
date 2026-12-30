@@ -1708,6 +1708,7 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Velocidade:** com e sem a gente nova na mesma página, a diferença some no ruído da medição. Nos primeiros segundos ao chegar à Ágora o jogo pesa mais, até as pessoas distantes ficarem leves.
 - **Testes:** `casas-visita` 23/23, `residencial-interiores` 90/90, `acropole-teatro` 65/65, `santuarios` 15/15, `novos-assets` 20/20, `desempenho` 23/23, `campo-e-porto`, `areopago`, `necropole`, `via-panatenaica`, `partenon`, `erecteion`, `residencial` e `academia-sagrado` inteiros; `pecas-0ad` 25/28 (igual a antes, desatualizado). Contagens atualizadas em `fumaca`, `santuarios` e `acropole-teatro`. As 21 conversas abrem e fecham; ninguém no rio nem preso.
 - **Pendente:** teste geral (`fumaca.js`), celular de verdade, computador da escola. Ao abrir um navegador de teste logo depois de outro, a página caiu algumas vezes ("Target crashed"), também com `?povo=nao`; sozinhos, os testes passam. Causa não descoberta.
+- **Correção depois do teste geral (30/12/2026):** 351 de 361 na primeira rodada. Havia pessoas novas paradas em passagens (oficina e rua das Oficinas, porta da Estoa Sul, salão da Estoa de Zeus, ao lado de uma porta de casa) e na beira do caminho da Pnyx. Agora essas áreas ficam livres (`PASSAGENS` em `povo-bairros.js`); contas do teste atualizadas. Terceira rodada: **361 de 361**.
 
 ## D-191 — Pessoas variadas e postura solta (30/12/2026, mesma branch, NÃO publicado)
 

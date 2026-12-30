@@ -1036,7 +1036,7 @@ async function rodarTudo() {
       ok('Ágora: linha de visada bloqueada pela parede da Heliaia e livre pela porta', !C.linhaLivre(j.x - 5, H.porta[1] - 1.5, j.x - 5, j.z) && C.linhaLivre(H.fora[0], H.fora[1], j.x, j.z)); }
     // salvamento: as descobertas vão junto com a missão; começar de novo apaga; continuar recupera
     { const s = JSON.parse(localStorage.getItem('atenas-nikos2-modular-missao-v1')), d = s && s.desc;
-      const gravou = d && d.lugares.length === 88 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
+      const gravou = d && d.lugares.length === 92 && d.conversas.length === 10 && Object.keys(d.perguntas).length === 6 && d.perguntas.q_meteco === false;
       Dsc.importarDescobertas(null); const limpo = !Dsc.lido('fonte') && !Dsc.respondida('q_cor');
       Dsc.importarDescobertas(d); const volta = Dsc.lido('fonte') && Dsc.respondida('q_cor') && Dsc.ouvida('t_manes');
       ok('Ágora: descobertas gravadas no salvamento; apagar e recuperar', gravou && limpo && volta, d && [d.lugares.length, d.conversas.length, Object.keys(d.perguntas).length]); }
@@ -1044,7 +1044,7 @@ async function rodarTudo() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 10 das Muralhas Longas e do Pireu + 4 da aldeia + 2 do campo + 2 do porto de comércio, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 10 : 0) + N().aldeia.conversas.length + N().campo.conversas.length + N().porto.conversas.length && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 10 das Muralhas Longas e do Pireu + 4 da aldeia + 2 do campo + 2 do porto de comércio, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 10 : 0) + N().aldeia.conversas.length + N().campo.conversas.length + N().porto.conversas.length + N().POVO.conversas.length && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };
