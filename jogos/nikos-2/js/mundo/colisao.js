@@ -80,6 +80,7 @@ export function solidHit(x, z, r, ignorar = null) {
     const L = GRID[gkey(i, j)]; if (!L) continue;
     for (let n = 0; n < L.length; n++) {
       const c = L[n];
+      if (ignorar instanceof Set && ignorar.has(c)) continue;
       if (x + r < c.x0 || x - r > c.x1 || z + r < c.z0 || z - r > c.z1) continue;
       if (c.y0 !== undefined) { const y = yMov(); if (y < c.y0 || y > c.y1) continue; }
       if (hitCollider(c, x, z, r)) return c;
@@ -140,9 +141,23 @@ export function tryMove(p, mx, mz) {
   Y_MOV = typeof p.y === 'number' ? p.y : null;
   try { return mover(p, mx, mz); } finally { Y_MOV = null; }
 }
+// NIK-021: quem desce pela borda de uma base alta cai encostado na parede dela, que só barra quem está embaixo, e ficava preso.
+// Já encostado, pode se afastar dessa parede (nunca chegar mais perto); quem vem de fora continua barrado.
+function longeDaParede(c, x, z) {
+  const dx = x - c.cx, dz = z - c.cz;
+  return Math.hypot(Math.max(0, Math.abs(dx * c.c + dz * c.s) - c.hx), Math.max(0, Math.abs(-dx * c.s + dz * c.c) - c.hz));
+}
+function desprender(p, nx, nz) {
+  const presas = new Set(); let c;
+  while ((c = solidHit(p.x, p.z, MOV.RAIO, presas))) { if (c.t !== 'o' || c.y0 === undefined) return false; presas.add(c); }
+  if (!presas.size || !canStand(nx, nz, presas)) return false;
+  for (const q of presas) if (longeDaParede(q, nx, nz) < longeDaParede(q, p.x, p.z)) return false;
+  p.x = nx; p.z = nz; return true;
+}
 function mover(p, mx, mz) {
   const nx = p.x + mx, nz = p.z + mz;
   if (canStand(nx, nz)) { p.x = nx; p.z = nz; return true; }
+  if (desprender(p, nx, nz)) return true;
   const ml = Math.hypot(mx, mz);
   // deslizar por um eixo só vale se esse eixo tem componente real (senão "anda" 1e-17 e fica preso de frente)
   if (Math.abs(mx) > 0.2 * ml && canStand(nx, p.z)) { p.x = nx; return true; }
