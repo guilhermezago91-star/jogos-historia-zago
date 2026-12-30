@@ -12,8 +12,9 @@ export const CAT = {
   '1915_718_kylix': 'objetos', 'kylix-cup': 'objetos', 'lyre': 'objetos', 'marble-altar': 'objetos', 'greco-roman_loom': 'objetos',
   // pessoas
   'greek-archer': 'pessoas', 'greek-general': 'pessoas', 'greek-hoplite': 'pessoas',
+  'hoplita-leve': 'pessoas', 'arqueiro-leve': 'pessoas', 'estratego-leve': 'pessoas',   // uma malha e uma imagem só (D-202)
   // animais
-  'bull': 'animais', 'dairy-cow': 'animais', 'sheep': 'animais', 'lamb': 'animais', 'dog': 'animais'
+  'bull': 'animais', 'dairy-cow': 'animais', 'sheep': 'animais', 'lamb': 'animais', 'dog': 'animais', 'cavalo': 'animais'
 };
 
 export const NOVOS = { colocados: 0, falhas: [], vivos: [] };   // contagem para os testes
@@ -35,7 +36,7 @@ function clarearVertices(raiz) {
 
 function ajustar(raiz, nome) {
   corrigirMateriais(raiz);
-  if (nome === 'bull') clarearVertices(raiz);
+  if (nome === 'bull' || nome === 'cavalo') clarearVertices(raiz);
   raiz.traverse(o => {
     if (!o.isMesh) return;
     (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => {

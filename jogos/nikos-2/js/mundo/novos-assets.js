@@ -146,8 +146,8 @@ function tear(g) {
 function pessoas(scene) {
   const reg = (nome, x, z, o) => { const p = o.fixo ? [x, z] : livre(x, z, .7, o.via ?? 2, o.max ?? 6); if (!p) return; return criarVivoNoMundo(scene, nome, p[0], p[1], { ...o, colisor: o.rota ? 0 : (o.colisor ?? .45) }).then(v => { IMPLANTACAO.pessoas.push({ nome, ok: !!v, x: +p[0].toFixed(1), z: +p[1].toFixed(1), onde: o.onde }); return v; }); };
   const dip = LOC.dipylon;
-  reg('greek-hoplite', dip.x + 9, dip.z + 9, { s: .8, olhar: [dip.x, dip.z], onde: 'guarda do Dípilo (lado leste)' });
-  reg('greek-hoplite', dip.x - 9, dip.z + 9, { s: .8, olhar: [dip.x, dip.z], onde: 'guarda do Dípilo (lado oeste)' });
+  reg('hoplita-leve', dip.x + 9, dip.z + 9, { s: .8, olhar: [dip.x, dip.z], onde: 'guarda do Dípilo (lado leste)' });
+  reg('hoplita-leve', dip.x - 9, dip.z + 9, { s: .8, olhar: [dip.x, dip.z], onde: 'guarda do Dípilo (lado oeste)' });
   // patrulha de arqueiros citas (a polícia de Atenas) pela praça da ágora
   const ag = LOC.agora;
   reg('greek-archer', ag.x + 14, ag.z + 10, { s: .9, vagar: 0, rota: [[ag.x + 14, ag.z + 10], [ag.x + 14, ag.z + 30]], vel: 1.1, ritmo: 1, onde: 'patrulha de arqueiro na ágora' });

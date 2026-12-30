@@ -70,9 +70,9 @@ export function povoar(pai,g) {
   habitante(g,'comprador',6.9,26.4,5.9,25,0x803d23,{beard:true});
   habitante(g,'vendedor',-1.7,3.6,1.5,3.6,0xc49758,{short:true},[1.5,3.6]);
   for(const [u,v,a,b] of [[-38,1,-34,4],[-48.2,4,-48,0],[1,8,-3,4]]) {
-    criarVivoNoMundo(pai,'greek-hoplite',...ponto(u,v),{s:.8,olhar:ponto(a,b),colisor:.38,tag:'guarda-pireu'});
+    criarVivoNoMundo(pai,'hoplita-leve',...ponto(u,v),{s:.8,olhar:ponto(a,b),colisor:.38,tag:'guarda-pireu'});
   }
-  criarVivoNoMundo(pai,'greek-hoplite',...ponto(LADO,13),{s:.8,rota:[ponto(LADO,13),ponto(LADO,28)],vel:1.05,tag:'patrulha-pireu'}).then(v=>{if(v)registrarCorpoMovel(v,.33);});
+  criarVivoNoMundo(pai,'hoplita-leve',...ponto(LADO,13),{s:.8,rota:[ponto(LADO,13),ponto(LADO,28)],vel:1.05,tag:'patrulha-pireu'}).then(v=>{if(v)registrarCorpoMovel(v,.33);});
   for(const [u,v] of [[-25,6],ALTAR_ARTEMIS]) {
     objeto(pai,'marble-altar',u,v,1.14,.94);
     objeto(pai,'bell-krater',u+1.36,v,.61,.36);

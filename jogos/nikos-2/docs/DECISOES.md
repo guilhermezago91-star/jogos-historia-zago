@@ -1737,7 +1737,7 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Feito:** `config.js` (`ARRANQUE`, `FREIO`) e `jogador/nikos.js`: Nikos ganha e perde velocidade em cerca de 0,2 s. Conversa e parede param na hora. Quem solta o W e vira gira no lugar, sem escorregar (sem isso, ele deslizava para o canto das crianças no pátio da casa).
 - **Teste geral só com o arranque:** 358 de 361. Por isso não foi publicado.
 - **Trajeto da Pnyx no teste:** ia em linha reta e prendia no canto do quarteirão 076 em 9 de 16 direções iniciais, com o andar antigo e com o novo. O teste passou a seguir a rua.
-- **Câmera no lagar de azeite:** 2 quadros dentro da parede no teste geral; o teste do lagar sozinho deu zero. Com as novidades D-195 a D-198 juntas, o teste geral deu 361/361 sem o arranque e acusou câmera na parede (lagar e Estoa Sul) com ele: a causa é o arranque. Falta ajustar a câmera antes de publicar.
+- **Câmera no lagar de azeite:** 2 quadros dentro da parede no teste geral; o teste do lagar sozinho deu zero, mas não valia: rodou no menu, com a câmera parada. Com as novidades D-195 a D-198 juntas, o teste geral deu 361/361 sem o arranque e acusou câmera na parede (lagar e Estoa Sul) com ele: a causa é o arranque. Ajuste da câmera em D-199.
 
 ## D-195 — Árvores próprias: oliveira, plátano e loureiro (30/12/2026, publicado no mesmo dia)
 - **Pedido:** "procure assets de árvores, caso não tenha faça, tá bem feio ainda"; "Troco as três plantas em todos os lugares e meço a velocidade, sem publicar".
@@ -1755,3 +1755,23 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Pedido:** "espalhe uma galera nas stoas, por exemplo".
 - **Feito:** três rodas (11 pessoas) saíram do meio da praça: uma para o Pórtico de Zeus e duas para o Pórtico Pintado. Nenhuma pessoa nova. A velocidade não mudou de forma perceptível.
 - **Conferido (D-195 a D-198, sem o arranque):** teste geral 361/361.
+
+## D-199 — A câmera sai de dentro de paredes e objetos (30/12/2026, NÃO PUBLICADO)
+- **Causa:** divisórias da Estoa Sul, vaso do lagar e moinho têm colisão, mas não estavam na lista que barra a câmera; e a aproximação deixava até 2 u atrás da parede.
+- **Conserto (`js/jogador/camera.js`):** no fim de cada quadro, se a câmera cairia dentro de um sólido, ela chega para a frente até sair dele (no máximo 2,4 u). Com 1,4 u não bastava na Estoa Sul.
+
+## D-200 — Pastor levando o rebanho (30/12/2026, NÃO PUBLICADO)
+- Pastor com cajado, 6 ovelhas, 2 cordeiros e um cachorro pela estrada dos campos, da Porta Norte até perto do curral e de volta (`js/mundo/cenas-vivas.js`). Os animais seguem o caminho que ele fez.
+
+## D-201 — Cavaleiro dando a volta na cidade (30/12/2026, NÃO PUBLICADO)
+- Cavalo com cavaleiro, modelo próprio (`docs/modelagem/cavalo-montado.py`). Sem sela nem estribo, com pano no dorso, pétaso e clâmide.
+- Volta: lado leste da Ágora, rua do norte, rua do nordeste e rua do leste. Espera se Nikos estiver na frente.
+
+## D-202 — Falange em treino no Liceu (30/12/2026, NÃO PUBLICADO)
+- 12 hoplitas (4 de frente, 3 de fundo) e um oficial marcham, abaixam as lanças, avançam e fazem meia-volta, no campo aberto a oeste do Liceu, lugar de reunião e exercício do exército.
+- Os soldados passaram a versões de uma peça só (`docs/modelagem/juntar_materiais.py`), mais leves. O hoplita de origem não tinha a haste da lança nem o miolo do escudo: completados, também nos guardas do Dípilo e do Pireu.
+
+## D-203 — Vigias na muralha (30/12/2026, NÃO PUBLICADO)
+- 10 vigias: dois sobre o arco das portas Norte, Leste e Sagrada, dois na muralha ao lado do Dípilo e dois andando na ronda. As torres do modelo são cobertas; por isso ficam no arco e na ronda. Guarda pequena, porque em 415 a.C. a cidade não estava cercada. Base: Tucídides 2.13 (guarnição dos muros).
+- Medido (D-200 a D-203): até 1,5 ms a mais por quadro com a cena na tela.
+- **Conferido (D-194 e D-199 a D-203 juntos):** teste geral 364/364, com duas conferências novas para as cenas.

@@ -500,6 +500,15 @@ async function rodarTudo() {
       const gate = FOSSO.g; P.x = gate.x + FOSSO.out[0] * 6; P.z = gate.z + FOSSO.out[1] * 6; N().CAM.snap = true; N().simular(5);
       const rotaO = O.map(o => andarAte(...ia(o, 7.5), .9, cam, 2500).ok);
       ok('Oficinas: a pé do portão do Dípilo até a frente de cada oficina, pela passagem de terra do fosso (câmera vigiada)', rotaO.every(Boolean), rotaO);
+      { // cenas com movimento (D-200 a D-203): o cavaleiro dá a volta inteira só por chão livre; a falange marcha e volta; o rebanho segue o pastor
+        const V = await import('../js/mundo/cenas-vivas.js'), K = V.CENAS, pX = P.x, pZ = P.z; for (let i = 0; i < 100 && !(K.cavalo && K.falange.homens.length === 12 && K.rebanho.bichos.length === 8 && K.vigias.length === 10); i++) await sleep(50);
+        P.x = -230; P.z = -60; const c = K.cavalo, ruins = [], pontos = new Set(); let zMin = 1e9, zMax = -1e9;
+        for (let k = 0; k < 3600; k++) { V.atualizarCenas(.1); pontos.add(c.i); if (!C.canStand(c.x, c.z)) ruins.push([Math.round(c.x), Math.round(c.z)]); }
+        P.x = 210; P.z = 40; for (let k = 0; k < 450; k++) { V.atualizarCenas(.1); zMin = Math.min(zMin, K.falange.z); zMax = Math.max(zMax, K.falange.z); }
+        P.x = pX; P.z = pZ;
+        ok('Cenas vivas: cavaleiro dá a volta inteira sem entrar em nada', pontos.size === 9 && !ruins.length, [pontos.size, ruins.slice(0, 5)]);
+        ok('Cenas vivas: 12 hoplitas marcham e voltam no campo do Liceu, 8 animais com o pastor e 10 vigias na muralha', K.falange.homens.length === 12 && zMax - zMin > 8 && zMax - zMin < 14 && K.rebanho.bichos.length === 8 && K.vigias.length === 10, [K.falange.homens.length, zMin, zMax, K.rebanho.bichos.length, K.vigias.length]);
+      }
       // passantes: andam de verdade e nunca ficam em lugar onde Nikos não pode pisar (muro, rio, fosso, casa)
       const ant = G.GENTE.passantes.map(w => [w.x, w.z]), presos = new Set(), longe = G.GENTE.passantes.map(() => 0); let movidos = 0;   // `longe`: maior distância do ponto de partida (quem vai e volta termina perto de onde saiu)
       for (let k = 0; k < 40; k++) { N().simular(60); G.GENTE.passantes.forEach((w, i) => { if (!C.canStand(w.x, w.z)) presos.add(i); longe[i] = Math.max(longe[i], Math.hypot(w.x - ant[i][0], w.z - ant[i][1])); }); }
@@ -1205,7 +1214,7 @@ async function rodarTudo() {
   // recolher os três objetos andando
   const ordem = [['lenha', 7.0, -2.7], ['hidria', 1.7, 2.7], ['panela', -1.7, -2.4]];
   for (const [id, lx, lz] of ordem) {
-    if (id === 'panela') andarAte(...local(-1.3, 0.6), 0.4, cam); // contorna a bacia do pátio
+    if (id === 'panela') { andarAte(...local(3, 1.2), 0.5, cam); andarAte(...local(-1.3, 0.6), 0.4, cam); } // contorna as crianças (em linha reta o roteiro prendia entre elas) e a bacia do pátio
     r = andarAte(...local(lx, lz), 1.2, cam);
     N().simular(2);
     const txt = $('acao').textContent;
@@ -1551,16 +1560,17 @@ export async function testarRio() {
 // D-168: os cães andam com as pernas e a pata apoiada não escorrega
 export async function testarCachorros() {
   const { P, cachorros: L } = N(), r = [], ok = (nome, cond, info) => r.push({ nome, ok: !!cond, info }), { atualizarCachorros } = await import('../js/mundo/cachorro.js');
-  ok('Cachorros: dois, com esqueleto e os dois movimentos', L.length === 2 && L.every(c => c.vivo && c.vivo.acoes.andar && c.vivo.acoes.parado), L.map(c => !!c.vivo)); if (!L.every(c => c.vivo)) return r;
+  ok('Cachorros: três, com esqueleto e os dois movimentos', L.length === 3 && L.every(c => c.vivo && c.vivo.acoes.andar && c.vivo.acoes.parado), L.map(c => !!c.vivo)); if (!L.every(c => c.vivo)) return r;
   const antes = [P.x, P.z];
   for (const [i, c] of L.entries()) {
-    P.x = c.x + 12; P.z = c.z; const pe = c.vivo.o.getObjectByName('peFE'), v = new THREE.Vector3(), desl = []; let ant = null, andou = 0, ox = c.x, oz = c.z, seguidos = 0;
+    P.x = c.x + 12; P.z = c.z; const pe = c.vivo.o.getObjectByName('peFE'), v = new THREE.Vector3(), desl = []; let ant = null, andou = 0, ox = c.x, oz = c.z, seguidos = 0, vai = 1; const alvoDele = c.novoAlvo;
+    if (c.vel) c.novoAlvo = () => [c.x + (vai = -vai) * 5, c.z];   // o cão do pastor só anda atrás do rebanho, que aqui está parado
     for (let k = 0; k < 3600; k++) {
       atualizarCachorros(1 / 60); c.vivo.g.updateMatrixWorld(true); v.set(0, .323, 0); pe.localToWorld(v); const alt = v.y - c.vivo.g.position.y, da = Math.hypot(c.x - ox, c.z - oz); andou += da; seguidos = c.v > .78 ? seguidos + 1 : 0;
       if (ant && seguidos > 60 && alt < .02 && ant.alt < .02) desl.push(Math.hypot(v.x - ant.x, v.z - ant.z) * 60);
       ant = { x: v.x, z: v.z, alt }; ox = c.x; oz = c.z;
     }
-    desl.sort((a, b) => a - b); const meio = desl[desl.length >> 1];
+    c.novoAlvo = alvoDele; desl.sort((a, b) => a - b); const meio = desl[desl.length >> 1];
     ok('Cachorro ' + (i + 1) + ': anda, e a pata no chão fica parada', andou > 4 && desl.length > 30 && meio < .12, { andou, amostras: desl.length, meio });
   }
   [P.x, P.z] = antes; return r;

@@ -239,3 +239,7 @@ A cantaria, os afloramentos e o apoio ritual são gerados localmente em js/mundo
 
 ## Árvores próprias (D-195, 30/12/2026)
 - `modelos/flora/oliveira.glb`, `platano.glb`, `platano-alto.glb` e `loureiro.glb`: feitos para o projeto por `modelos/flora/fonte/gerar_arvores.py` (forma e textura geradas por código, sem material de terceiros). De 344 a 862 triângulos cada.
+
+## Cavalo e soldados leves (D-201 e D-202, 30/12/2026)
+- `modelos/jogo/animais/cavalo.glb` (344 KB, 9 mil triângulos, animações Walk e Idle): modelo próprio, `docs/modelagem/cavalo-montado.py`.
+- `modelos/jogo/pessoas/hoplita-leve.glb`, `arqueiro-leve.glb` e `estratego-leve.glb`: os `greek-*` já usados no jogo, reunidos numa malha e numa imagem só por `docs/modelagem/juntar_materiais.py`; mesma origem e licença.

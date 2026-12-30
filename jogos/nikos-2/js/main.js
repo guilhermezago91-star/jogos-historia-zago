@@ -76,6 +76,7 @@ import { construirPecas0ad, atualizarPecas0ad, PECAS_0AD } from './mundo/pecas-0
 import { construirPnyx } from './mundo/pnyx.js';
 import { construirNovosAssets } from './mundo/novos-assets.js';
 import { atualizarVivos } from './mundo/vivos-novos.js';
+import { construirCenas, atualizarCenas, CENAS } from './mundo/cenas-vivas.js';
 import { construirPnyxPovo, atualizarPnyxPovo, prepararVistaPnyx } from './mundo/pnyx-povo.js';
 import { ASSEMBLEIA } from './missao/pnyx-assembleia.js';
 import { ligarPnyx } from './missao/pnyx-atividades.js';
@@ -128,7 +129,7 @@ function atualizar(dt, t) {
   atualizarNikos(dt);
   CASA.avo.anim(dt, 0);
   atualizarNpcs(dt);
-  if (feito.has('vivos')) atualizarVivos(dt);
+  if (feito.has('vivos')) { atualizarVivos(dt); atualizarCenas(dt); }
   if (feito.has('atletas')) atualizarAtletas();
   atualizarCeramico();
   atualizarResidencial(feito.has('edificios') && atualizarEdificiosCeramico());
@@ -334,7 +335,7 @@ function* montarLonge(guardar) {
     ['', () => { if (CASAS_BAIRRO) construirMoradores(scene); }],   // gente nas casas abertas (D-152)
     ['santuarios', () => construirSantuarios(scene)],   // nove santuários, fontes e a rua dos Trípodes (D-152)
     ['asclepio', () => construirAsclepio(scene)],   // santuário de Asclépio em obras, a oeste do teatro
-    ['vivos', () => construirNovosAssets(scene)],   // objetos, soldados e animais dos modelos novos (D-085)
+    ['vivos', () => { construirNovosAssets(scene); construirCenas(scene); }],   // objetos, soldados e animais dos modelos novos (D-085)
     ['edificios', () => { guardar.edificiosCeramico = construirEdificiosCeramico(scene); }],
     ['', () => ligarAtividadesAgora(scene)],  // compras, sorteio no klerotério, julgamento, oferenda a Zeus, ânfora, direitos (Fase 7.3)
     ['', () => {

@@ -5,7 +5,7 @@ import { OCULTA } from '../motor/juntar.js';
 import { clamp, angDiff } from '../util.js';
 import { P } from '../estado.js';
 import { Hv } from '../mundo/planta.js';
-import { OCLUSORES } from '../mundo/colisao.js';
+import { OCLUSORES, solidHit } from '../mundo/colisao.js';
 import { aoPerderFoco } from './entrada.js';
 
 const DEFAULT_PITCH = 0.42, FIRST_PITCH = 0.12, FOLLOW_SPEED = 3.6, EYE = 1.55;
@@ -75,6 +75,24 @@ function camFree(tx, ty, tz, yaw, pitch, dist, full) {
     }
   }
   return Math.max(0, allowed);
+}
+// D-199: a câmera cairia dentro de algo sólido? Vale para o que tem colisão mas não está na lista que barra o raio (divisórias, vasos, moinho)
+// e para a parede que ela atravessaria enquanto se aproxima.
+const RECUO_MAX = 2.4;   // u por quadro: acima disso a aproximação vira salto
+function dentroDeSolido(tx, ty, tz, dx, dy, dz, d) {
+  const x = tx + dx * d, z = tz + dz * d, c = solidHit(x, z, 0.1); if (!c) return false;
+  const y = Math.max(ty + dy * d, Hv(x, z) + 0.5);
+  return y < P.y + 3.25 && (c.y1 === undefined || y <= c.y1 + 0.05);
+}
+function foraDeSolido(tx, ty, tz, dx, dy, dz, d) {
+  if (!dentroDeSolido(tx, ty, tz, dx, dy, dz, d)) return d;
+  const min = Math.max(0.3, d - RECUO_MAX);
+  for (let a = d, b = d - 0.1; b >= min; a = b, b -= 0.1) {
+    if (dentroDeSolido(tx, ty, tz, dx, dy, dz, b)) continue;
+    for (let i = 0; i < 5; i++) { const m = (a + b) / 2; if (dentroDeSolido(tx, ty, tz, dx, dy, dz, m)) a = m; else b = m; }   // para junto da parede, sem tremer
+    return b;
+  }
+  return d;
 }
 // procura visão livre: A) só subir; B) se ainda apertado, giro pequeno (até ~20°) com subida (D-015)
 function camSearch(tx, ty, tz, yaw, pitch, dist) {
@@ -168,6 +186,7 @@ export function atualizarCamera(camera, dt) {
   else CAM.dcur += (tgt - CAM.dcur) * (1 - Math.exp(-dt * 3.5));
   if (!first && CAM.dcur > al + PEN_MAX) CAM.dcur = al + PEN_MAX;
   const cp = Math.cos(pitch), dx = Math.sin(yaw) * cp, dy = Math.sin(pitch), dz = Math.cos(yaw) * cp;
+  if (!first) CAM.dcur = foraDeSolido(tx, ty, tz, dx, dy, dz, CAM.dcur);
   const px = tx + dx * CAM.dcur, pz = tz + dz * CAM.dcur;
   let py = ty + dy * CAM.dcur; const gmin = Hv(px, pz) + 0.5; if (py < gmin) py = gmin;
   CAM.fade = clamp((CAM.dcur - 0.6) / 1.0, 0, 1);
