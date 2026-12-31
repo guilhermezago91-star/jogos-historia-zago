@@ -1794,3 +1794,13 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Gente (ninguém novo):** duas rodas (6 pessoas) foram para dentro da Estoa Sul, que tinha uma só; dez passantes andam pelas ruas vizinhas. A Ágora tinha 287 pessoas e ficou com 277.
 - **Conjunto, antes e depois em sessões seguidas:** mercado 28,9 para 26 ms; vista norte 37,8 para 32,1 ms (o notebook oscila entre sessões).
 - **Conferido:** desempenho 23/23; Acrópole, teatro e Ágora 64/65, e a que falhou contava o pastor (D-199) como gente da praça: contagem corrigida e refeita à parte (55 na praça, 10 nas ruas). Teste geral antes de publicar: 366/366.
+
+## D-206 — Atenas Viva: biblioteca de animações (31/12/2026, branch `nikos-2-atenas-viva-anim`, não publicado)
+Pedido do professor: integrar as 14 animações da biblioteca produzida pelo GPT (`Documents/ChatGPT/NIKOS/ATENAS-VIVA`), em rotinas com começo, meio e consequência.
+- **Assets novos:** `modelos/atenas-viva/` — cinco GLBs só com movimento, um com tabuleta e estilete, `contatos.json` (versão enxuta dos dois JSONs de contatos) e a licença CC0 do Quaternius (esqueleto UAL1). Nenhum corpo de personagem foi trocado.
+- **Módulo comum:** `js/personagens/atividades.js` (carrega só quando Nikos chega perto; o instante do movimento é marcado pela cena).
+- **Cenas:** abastecimento (`sitio.js` + `recepcao.js`), água (`agua-cena.js`), padaria (`padaria-cena.js`), carpintaria, escola (`escola-cena.js`, casa abastada) e oferenda na necrópole. A procissão do Hefesteion não foi mexida.
+- **Volta ao jeito anterior:** `?atividades=antigas`.
+- **Acréscimos que pedem o ok do professor:** bica do lado de fora da Fonte Sudeste (a água aprovada cai dentro da bacia, longe de quem está de pé); banco de pedra à porta do sobrado; bancos e mesinha da aula; a mãe na necrópole 0,23 mais perto do túmulo.
+- **Simplificações:** um só mestre ensina letras e lira (em Atenas eram, em geral, mestres diferentes); a lira não tem som.
+- **Reaproveitamento (etapa D, só avaliado):** os estivadores do Pireu (`pireu-comercio.js`, fardo no ombro) e o pátio de cargas são os candidatos a usar erguer, andar e depositar saco; a troca muda o jeito de carregar de cenas já aprovadas, então fica para um pedido do professor. Cantaria, curtume e eira têm gestos próprios, que a biblioteca não cobre.

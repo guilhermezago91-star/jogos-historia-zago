@@ -2,7 +2,7 @@
 // Túmulos, lápides e beira da estrada modelados no Blender (modelos/necropole/). Aqui só há o encaixe, as barreiras, as plantas (acervo do
 // 0 A.D.), uma família que leva oferenda e dois passantes. Ninguém abre diálogo e nada disto é missão. A Planta C não muda: sepulturas na
 // parcela "necropole", lápides públicas no lote "demosion_sema". ?necropole=nao deixa tudo como era.
-import { NECROPOLE_NOVA } from '../config.js';
+import { NECROPOLE_NOVA, ATIVIDADES_AV } from '../config.js';
 import { P } from '../estado.js';
 import { D, LOC, Hg } from './planta.js';
 import { addCirc, addOBB, addPisoOBB, removerColisores, OCLUSORES } from './colisao.js';
@@ -10,6 +10,7 @@ import { carregarGLBLocal, corrigirMateriais, criarKit, instanciarKit, matriz } 
 import { permitirCorte } from '../personagens/npcs.js';
 import { criarOficina, faseDoDia, braco, mao } from './oficina.js';
 import { plantar } from './flora-corredor.js';
+import * as A from '../personagens/atividades.js';
 
 const F = 'Sepultura_Familiar', S = 'Sepultura_Simples', T = 'Tumulo_de_Pedra', E = 'Estela_Avulsa', L = 'Demosion_Fileira', B = 'Borda_da_Estrada';
 const O = criarOficina('necropole', -238, -146, .05, 3, 2.4);   // a sepultura visitada pela família
@@ -77,7 +78,7 @@ export function construirNecropole(scene, antigas) {
   plantas = new THREE.Group(); plantas.name = 'plantas da necrópole'; scene.add(plantas);
   // a família: menina, menino, pai e a mãe com a tigela da oferenda; e dois homens a caminho da Academia
   const gente = [[{ dress: true, tunic: 0x7f9db3, skin: 0xb98a63, hair: 0x2a1c14 }, .72, 'menina', -1.95, -1.15, -.4, .1], [{ short: true, tunic: 0xa8573c, skin: 0xb07d56, hair: 0x241a12 }, .66, 'menino', -1.35, -1.55, .1, 0],
-    [{ tunic: 0xe0d3b4, himation: 0x8a6a4c, skin: 0xa87650, hair: 0x2b2019, beard: true }, 1, 'pai', -.65, -1.95, .2, 0], [{ dress: true, tunic: 0xe6dcc4, veil: 0x6f7f8c, skin: 0xc09068, hair: 0x2e2018 }, .95, 'mãe', .3, -1.35, .3, 0]];
+    [{ tunic: 0xe0d3b4, himation: 0x8a6a4c, skin: 0xa87650, hair: 0x2b2019, beard: true }, 1, 'pai', -.65, -1.95, .2, 0], [{ dress: true, tunic: 0xe6dcc4, veil: 0x6f7f8c, skin: 0xc09068, hair: 0x2e2018 }, .95, 'mãe', .3, ATIVIDADES_AV ? -1.12 : -1.35, .3, 0]];   // mais perto: a tigela da biblioteca pousa no degrau do túmulo (D-206)
   for (const [ap, esc, nome, ...onde] of gente) { const f = O.pessoa(ap, esc, nome); f.onde = onde; f.longa = !!ap.dress; for (const p of f.bodyItems) { p.scale.x *= 1.07; p.scale.z *= 1.12; } NECROPOLE.familia.push(f); grupo.add(f.g); }
   const c = Math.cos(O.giro), s = Math.sin(O.giro), local = ([x, z]) => [(x - O.cx) * c - (z - O.cz) * s, -(x - O.cx) * s - (z - O.cz) * c];
   [[{ tunic: 0x9a5a3e, himation: 0xc9b48c, skin: 0xa87650, hair: 0x241a12 }, -.45, .8], [{ tunic: 0xddd2b6, himation: 0x76764f, skin: 0xb98a63, hair: 0x3a2a1c, beard: true }, .5, 1]].forEach(([ap, lado, esc], i) => {
@@ -112,6 +113,20 @@ function mudarFase(fase) {
   NECROPOLE.passantes.forEach(O.reiniciar);
 }
 
+/* a oferenda (D-206): a mãe chega com a tigela, abaixa-se, deixa-a junto ao túmulo e fica de pé em silêncio. A tigela fica lá;
+   só volta às mãos dela quando Nikos já foi embora. */
+const M10 = 'AV_M10_DepositarOferenda', ESPERA_OFERTA = 5, oferta = { t: 0 };
+function depositar(m, dt) {
+  const perto = Math.hypot(P.x - m.x, P.z - m.z);
+  if (perto < 14 || oferta.t > ESPERA_OFERTA) oferta.t += dt;
+  const k = Math.min(Math.max(0, oferta.t - ESPERA_OFERTA), A.duracao(M10)), fim = oferta.t > ESPERA_OFERTA + A.duracao(M10) + 1;
+  if (m.ossos) for (const l of ['thigh_l', 'thigh_r']) if (m.ossos[l]) m.ossos[l].scale.setScalar(1);   // com as pernas encolhidas, o corpo de hoje aparece cortado ao meio
+  m.g.rotation.x = 0;
+  if (fim) A.soltar(m); else A.posar(m, M10, k);
+  A.segurar(tigela, m, M10, 'tigela', k); tigela.visible = true;
+  if (oferta.t > ESPERA_OFERTA + 40 && A.foraDaVista(m.x, m.z, 20)) oferta.t = 0;
+}
+
 export function atualizarNecropole(dt, t = performance.now() / 1000) {
   if (!NECROPOLE.grupo || NECROPOLE.falhou) return;
   const d = Math.hypot(P.x + 242, P.z + 157); plantas.visible = d < LONGE_PLANTAS;
@@ -120,11 +135,16 @@ export function atualizarNecropole(dt, t = performance.now() / 1000) {
   const fase = faseDoDia(); if (fase !== NECROPOLE.fase) mudarFase(fase);
   const gente = d < LONGE_GENTE && NECROPOLE.fase !== 'noite' && NECROPOLE.fase !== null;
   for (const f of NECROPOLE.familia) f.g.visible = gente; for (const f of NECROPOLE.passantes) f.g.visible = gente; tigela.visible = false;
+  if (!gente && oferta.t && d > 30) oferta.t = 0;   // longe e sem ninguém ver, a visita recomeça
   if (!gente) return;
   for (const f of NECROPOLE.familia) {
     f.anim(dt, 0); permitirCorte(f);
     if (f.longa && f.ossos) for (const l of ['thigh_l', 'thigh_r']) if (f.ossos[l]) f.ossos[l].scale.setScalar(.02);   // vestido até o chão: as pernas não furam o pano
   }
+  const m3 = NECROPOLE.familia[3];
+  if (ATIVIDADES_AV && d < 45) A.carregarAtividade('RITOS');
+  if (ATIVIDADES_AV && m3.animado && A.AV.clipes[M10]) depositar(m3, dt);
+  else
   // a mãe se inclina devagar, com a tigela nas duas mãos, e volta
   { const m = NECROPOLE.familia[3], k = Math.max(0, Math.sin(t * .45)), q = k * k * (3 - 2 * k); m.g.rotation.order = 'YXZ'; m.g.rotation.x = .05 + .16 * q; braco(m, 0, -1.05 + .25 * q); braco(m, 1, -1.05 + .25 * q);
     if (mao(m, 0, a) && mao(m, 1, b)) { const r = m.g.rotation.y; tigela.visible = true; tigela.position.addVectors(a, b).multiplyScalar(.5); tigela.position.x += Math.sin(r) * .1; tigela.position.z += Math.cos(r) * .1; tigela.position.y += .03; } }

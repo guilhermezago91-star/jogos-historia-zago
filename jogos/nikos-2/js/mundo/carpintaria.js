@@ -2,7 +2,8 @@
 // (modelos/carpintaria/). Ocupa o lote de 7 x 7 do block_051, no lugar da casa de fachada; ?carpintaria=antiga volta a ela.
 // Aqui só há o encaixe, as barreiras e a rotina das três pessoas. Ninguém abre diálogo e nada disto é missão.
 // Medidas da oficina: x para a direita de quem olha da rua, y para o fundo, centro do lote em 0 (as mesmas do Blender).
-import { CARPINTARIA_NOVA } from '../config.js';
+import { CARPINTARIA_NOVA, ATIVIDADES_AV } from '../config.js';
+import * as A from '../personagens/atividades.js';
 import { P } from '../estado.js';
 import { Hg } from './planta.js';
 import { addOBB, addCirc, removerColisores, OCLUSORES } from './colisao.js';
@@ -26,7 +27,9 @@ const CAIXAS = [
 const CIRCULOS = [[-.93, -.12, .13], [1.02, -.12, .13], [2.94, -.12, .13], [-2.36, -1.35, .08], [-2.36, 1.05, .08], [-2.9, .82, .25], [.35, -2.85, .26]];
 
 const LONGE_MIUDEZA = 48, LONGE_GENTE = 55;
-let mestre, ajudante, carregador, miudezas, enxo, tabuaA, tabuaC;
+let mestre, ajudante, carregador, miudezas, enxo, tabuaA, tabuaC, tabuaM;
+const M08 = 'AV_M08_AjustarMadeira_Loop';   // o mestre ajusta a tábua com a enxó (D-206)
+let passoM = 0;
 const v = new THREE.Vector3();
 const braco = (f, i, x) => { f.arms[i].rotation.x = x; };
 
@@ -57,9 +60,9 @@ export function construirCarpintaria(scene) {
     const g = gl.scene.clone(true); g.name = 'carpintaria'; corrigirMateriais(g);
     g.position.set(CX, CARPINTARIA.cota, CZ); g.rotation.y = Math.PI;
     const parte = re => g.children.find(o => re.test(o.name));
-    miudezas = parte(/^Vida/); enxo = parte(/^Enxo/); tabuaA = parte(/^Tabua/); g.remove(enxo, tabuaA); tabuaC = tabuaA.clone(true); tabuaC.scale.x = 1.9;
-    const grupo = CARPINTARIA.grupo = new THREE.Group(); grupo.name = 'carpintaria e gente'; grupo.add(g, enxo, tabuaA, tabuaC, mestre.g, ajudante.g, carregador.g);
-    enxo.visible = tabuaA.visible = tabuaC.visible = false;
+    miudezas = parte(/^Vida/); enxo = parte(/^Enxo/); tabuaA = parte(/^Tabua/); g.remove(enxo, tabuaA); tabuaC = tabuaA.clone(true); tabuaC.scale.x = 1.9; tabuaM = tabuaA.clone(true);
+    const grupo = CARPINTARIA.grupo = new THREE.Group(); grupo.name = 'carpintaria e gente'; grupo.add(g, enxo, tabuaA, tabuaC, tabuaM, mestre.g, ajudante.g, carregador.g);
+    enxo.visible = tabuaA.visible = tabuaC.visible = tabuaM.visible = false;
     scene.add(grupo); grupo.updateMatrixWorld(true); barrar();
     // o que tapa a câmera: só os cômodos e os muros altos. O portal e o caniço ficam de fora, para ela não saltar quando Nikos passa por baixo
     for (const [x0, x1, y0, y1, alto] of CAIXAS.slice(0, 3)) {
@@ -105,12 +108,20 @@ export function atualizarCarpintaria(dt, t = performance.now() / 1000) {
   if (fase !== CARPINTARIA.fase) mudarFase(fase);
   const gente = d < LONGE_GENTE && fase !== 'noite';
   mestre.g.visible = ajudante.g.visible = gente; carregador.g.visible = gente && fase !== 'entardecer';
-  enxo.visible = tabuaA.visible = tabuaC.visible = false;
+  enxo.visible = tabuaA.visible = tabuaC.visible = tabuaM.visible = false;
   if (!gente) return;
+  if (ATIVIDADES_AV && d < 40) A.carregarAtividade('OFICIOS');
+  const comEnxo = ATIVIDADES_AV && fase === 'dia' && mestre.animado && !!A.AV.clipes[M08];
 
   // mestre: desbasta com a enxó, alisa a tábua com as duas mãos e para para olhar
+  if (comEnxo) {   // desbasta a tábua em ciclos e para um pouco para conferir; com Nikos encostado, espera
+    const c = t % 17, perto = Math.hypot(P.x - mestre.x, P.z - mestre.z) < .9;
+    if (c < 13 && !perto) passoM += dt; else passoM = 0;
+    A.posar(mestre, M08, passoM); A.segurar(enxo, mestre, M08, 'enxo', passoM); A.segurar(tabuaM, mestre, M08, 'tabua', passoM); enxo.visible = tabuaM.visible = true;
+  } else A.soltar(mestre);
   mestre.anim(dt, 0);
-  if (fase === 'dia') {
+  if (comEnxo) { /* a biblioteca cuida dos braços */ }
+  else if (fase === 'dia') {
     const c = t % 17;
     if (c < 9) {
       const s = Math.pow(Math.max(0, Math.sin(t * 4.2)), 2), sobe = 1 - s; braco(mestre, 0, -.62); braco(mestre, 1, -.72 - sobe * .75);

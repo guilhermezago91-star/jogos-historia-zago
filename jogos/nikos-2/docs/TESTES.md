@@ -1110,3 +1110,16 @@ Continuar de um ponto longe da casa: 8 a 10 s. Não testado: celular real, compu
 
 ## Três testes desatualizados (28/12/2026)
 O jogo não mudou. `partenon.js` agora fecha o menu, e com ele o passeio da câmera (D-132): **30 de 30**. `via-panatenaica.js` acha o terreno pelo nome, porque a calha do rio (D-166) acrescentou vértices: **24 de 24**. `novos-assets.js` conta 27 modelos e aceita os nomes das animações do cachorro: **20 de 20**. Abrir dois jogos no mesmo instante trava a primeira abertura dos testes: começar o segundo uns 30 s depois.
+
+## D-206 — Atenas Viva (31/12/2026, branch `nikos-2-atenas-viva-anim`)
+- A pedido do professor, os testes ficaram para o fim. Rodados no Chrome, jogo em `?abertura=rapida#teste`, com o tempo adiantado pelo próprio jogo.
+- **Ciclos:** padaria, água, carpintaria, escola, oferenda e sítio → portão completaram dez ciclos (ou mais). Figuras com animação ligada.
+- **Interrupção:** com Nikos na frente, padeiro, carregadora e carregador param e depois seguem. **Afastamento e retorno:** as cenas somem de longe e voltam.
+- **Carroça:** três sacos embarcam, a carroça só parte cheia, três sacos descem no portão e o carregador guarda os três.
+- **Peso (chamadas de desenho com / sem as figuras novas):** padaria 304/300 · carpintaria 291/278 · escola 247/232 · oferenda 196/195 · água e sítio quase iguais. Quadros por segundo não foram medidos (computador ocupado).
+- **Regressão:** `casas-visita.js` 23 de 23 e `necropole.js` 8 de 8. O teste geral `fumaca.js` **não** foi rodado (fica para antes de publicar).
+- **Consertado durante os testes:** a freguesa não ia embora e travava a padaria; o pão ficava escondido atrás do cesto; a mãe na necrópole aparecia sem a parte de baixo do corpo.
+- **Volta ao jeito anterior:** com `?atividades=antigas` nada novo aparece; carpinteiro, necrópole e carroça ficam como estavam.
+- **Visto de passagem, já no jogo publicado:** na necrópole a mãe aparece sem a parte de baixo do corpo (pernas encolhidas sob o vestido). Consertado só para a mãe, nesta branch; a menina usa o mesmo truque e não foi mexida.
+- **Bica de fora:** a cabeça de leão reaproveitada parecia um cacho; virou um cano curto de bronze com roseta, conferido por foto.
+- **Falta:** celular e computador da escola.

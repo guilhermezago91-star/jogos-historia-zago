@@ -346,6 +346,7 @@ function trocarCorpo(f) {
       const cadencia = st === 'Walk_Loop' ? Math.max(.4, speed / 1.2 / f.g.scale.y)
         : st === 'Jog_Fwd_Loop' ? Math.min(1.45, speed / 3.4) : 1;
       if (f.curA) f.curA.setEffectiveTimeScale(cadencia * (f.gestos?.[st] || 1));
+      if (f.tempoAV != null && f.curA) { f.curA.time = f.tempoAV; f.curA.timeScale = 0; }   // atividades.js: o instante é marcado pela cena (D-206)
     }
     maos?.restaurar();
     f.mixer.update(dt);
@@ -357,7 +358,7 @@ function trocarCorpo(f) {
     else if (estavaLevantado) f.arms[1].rotation.x = 0;
     // poses de tarefa (tecer, fiar, moer) mexem nos braços procedurais; os ossos seguem
     const peso = f.pesoBracos ?? 1;
-    if (peso > .01 && f.arms.some(a => Math.abs(a.rotation.x) > .3)) {
+    if (f.tempoAV == null && peso > .01 && f.arms.some(a => Math.abs(a.rotation.x) > .3)) {
       f.g.updateMatrixWorld(true);
       f.arms.forEach((a, i) => {
         if (Math.abs(a.rotation.x) <= .3) return;

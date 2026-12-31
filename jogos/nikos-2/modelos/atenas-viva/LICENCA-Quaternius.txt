@@ -1,0 +1,15 @@
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+
+
+
+UAL1_leve.glb: versão simplificada (menos triângulos, um só material) do UAL1_Standard.glb, feita para o jogo rodar melhor. Mesma licença CC0.

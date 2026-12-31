@@ -2,7 +2,9 @@
 // Casa, poço, horta, videiras, cevada e carroça modelados no Blender (modelos/sitio/). Aqui só há o encaixe, as barreiras, a rotina
 // das três pessoas, uma conversa curta com cada uma (sem missão) e a viagem da carroça até perto do portão norte, que Nikos pode seguir.
 // ?sitio=nao volta às duas casas simples.
-import { SITIO_NOVO } from '../config.js';
+import { SITIO_NOVO, ATIVIDADES_AV } from '../config.js';
+import * as A from '../personagens/atividades.js';
+import { receber } from './recepcao.js';
 import { P } from '../estado.js';
 import { Hg } from './planta.js';
 import { addCirc, addOBB, groundY, removerColisores } from './colisao.js';
@@ -52,6 +54,9 @@ const LONGE = 190, LONGE_MIUDEZA = 60, LONGE_HORTA = 85, LONGE_CAMPO = 115, LONG
 const a = new THREE.Vector3(), carro = new THREE.Group(), burros = [new THREE.Group(), new THREE.Group()], passo = { fase: { value: 0 }, forca: { value: 0 } };
 const C = SITIO.carro = { hx: 0, hz: 0, x: 0, z: 0, r: 0, i: 0, espera: 0, viagens: 0, g: carro };
 let dono, sira, licon, miudezas, horta, campo, moenda, hidria, saco, carga, rodas = [], bichos = [], selos = {}, barraCarro = false;
+const aBordo = [], VAGAS = [[0, 1.55, -.6], [0, 1.55, -.22], [0, 1.55, .16]];   // sacos que Lícon põe sobre a carga (D-206)
+const M01 = 'AV_M01_ErguerSaco', M02 = 'AV_M02_AndarComSaco_Loop', M03 = 'AV_M03_DepositarSaco', _mao = new THREE.Vector3(), _vaga = new THREE.Vector3();
+const comClipes = () => ATIVIDADES_AV && licon.animado && !!A.AV.clipes[M01];
 
 export function construirSitio(scene) {
   if (!SITIO_NOVO) return Promise.resolve(false);
@@ -75,6 +80,7 @@ export function construirSitio(scene) {
     carro.add(corpo, carga); carro.rotation.order = 'YXZ'; carro.name = 'sitio · carroça';
     burros.forEach((b, i) => { porBurro(bu, b, passo); b.position.set(i ? .45 : -.45, 0, 1.95); carro.add(b); });
     grupo.add(moenda, hidria, saco, carro, dono.g, sira.g, licon.g); hidria.visible = saco.visible = false;
+    if (ATIVIDADES_AV) for (const p of VAGAS) { const m = saco.clone(true); m.position.set(...p); m.rotation.set(0, 0, 0); m.visible = false; carro.add(m); aBordo.push(m); }
     O.barrar(CAIXAS, CIRCULOS.map(q => [...q, 1.2])); for (const y of [-1.26, 1.48]) addCirc(...O.mundo(-3.23, y), .1, 'sitio', undefined, .3);   // passagem estreita entre os esteios da moagem
     for (let j = 0; j < 4; j++) addOBB(...O.mundo(13.02, -7.2 - j * 1.65), 4.45, .1, 0, 'sitio', [-Infinity, O.cota + 5]);
     O.taparCamera([...PAREDES, ...TETOS], grupo); criacao(grupo); oliveiras(grupo); ligarConversas(scene); estacionar();
@@ -140,6 +146,7 @@ SITIO.estacionar = estacionar;
 function estacionar() {
   [C.hx, C.hz] = O.mundo(...PARADO); C.r = 0; C.x = C.hx; C.z = C.hz - LANCA; C.i = 0; C.viagens = 0; SITIO.viagem = 'carga'; carga.visible = true; if (carga.parent !== carro) { carro.add(carga); } carga.position.set(0, 0, 0); carga.rotation.set(0, 0, 0);
   assentarCarro(); removerColisores('sitio:carro'); barraCarro = false; O.reiniciar(licon);
+  C.sacos = 0; C.passo = 0; licon.deposto = false; for (const m of aBordo) m.visible = false; A.soltar(licon);
 }
 // a canga segue o caminho e o carro vem atrás dela; Lícon anda ao lado dos burros
 function rodar(dt, linha) {
@@ -152,14 +159,47 @@ function rodar(dt, linha) {
 }
 function porGuia() { const s = Math.sin(C.r), c = Math.cos(C.r); licon.x = C.hx + c * 1.25 - s * .35; licon.z = C.hz - s * 1.25 - c * .35; licon.g.position.set(licon.x, groundY(licon.x, licon.z), licon.z); if (falando !== licon) licon.g.rotation.y = C.r; }
 function largarCarga() {   // a carga fica no chão, à beira da estrada, à espera do comprador
-  const s = Math.sin(C.r), c = Math.cos(C.r), x = C.x - c * 2, z = C.z + s * 2; SITIO.grupo.add(carga); carga.position.set(x, groundY(x, z) - .69, z); carga.rotation.y = C.r;
+  const s = Math.sin(C.r), c = Math.cos(C.r), x = C.x - c * 2, z = C.z + s * 2; (ATIVIDADES_AV ? SITIO.grupo.parent : SITIO.grupo).add(carga); carga.position.set(x, groundY(x, z) - .69, z); carga.rotation.y = C.r;
+  if (C.sacos) { receber(saco, [-.7, 0, .7].slice(0, C.sacos).map(o => [x + s * 1.5 + c * o, z + c * 1.5 - s * o])); C.sacos = 0; for (const m of aBordo) m.visible = false; }   // os sacos vão para o chão, ao lado da carga
+}
+/* Lícon com a biblioteca de animações: ergue o saco no depósito, anda com ele e o ajeita sobre a carga. Com três, espera a partida. */
+function abastecer(dt) {
+  const f = licon, ultimo = f.rota.length - 1;
+  if (C.sacos >= 3 && !f.ida && f.i === ultimo) { A.soltar(f); return 0; }
+  const chegava = f.ida, v = falando === f ? 0 : O.andar(f, dt);
+  if (chegava && !f.ida) { C.viagens++; f.deposto = false; }
+  const noDeposito = f.i === 0 && f.para > 0, naCarroca = f.i === ultimo && !f.ida && f.para > 0;
+  if (noDeposito) {
+    const k = f.espera - f.para - .5;
+    if (falando !== f) A.virarPara(f, Math.PI / 2, dt);
+    A.posar(f, M01, Math.max(0, k));
+    if (k > 0) A.segurar(saco, f, M01, 'saco', k);
+    else { A.soltar(f); const [x, z] = O.mundo(-3.66, 2.95); saco.position.set(x, O.cota + .16, z); saco.rotation.set(0, Math.PI / 2, 0); }
+    saco.visible = true;
+  } else if (f.ida) {
+    C.passo += v ? dt * Math.max(.4, v / 1.2) : 0; const nome = v ? M02 : M03, t = v ? C.passo : 0;
+    A.posar(f, nome, t); A.segurar(saco, f, nome, 'saco', t); saco.visible = true;
+  } else if (naCarroca && !f.deposto) {
+    const k = f.espera - f.para;
+    if (falando !== f) A.virarPara(f, 0, dt);
+    A.posar(f, M03, 0); A.segurar(saco, f, M03, 'saco', 0); saco.visible = true;
+    const u = Math.min(1, Math.max(0, (k - .8) / .7));
+    if (u > 0) { carro.updateWorldMatrix(true, false); _mao.copy(saco.position); saco.position.lerpVectors(_mao, carro.localToWorld(_vaga.set(...VAGAS[C.sacos])), u); }
+    if (u >= 1) { f.deposto = true; aBordo[C.sacos++].visible = true; saco.visible = false; A.soltar(f); }
+  } else {
+    A.soltar(f);
+    if (C.sacos < 3 && !f.ida && !(f.i === ultimo && f.para > 0)) { const [x, z] = O.mundo(-3.66, 2.95); saco.position.set(x, O.cota + .16, z); saco.rotation.set(0, Math.PI / 2, 0); saco.visible = true; }
+  }
+  return v;
 }
 function viajar(dt, dSitio, dCarro) {
   let v = 0;
   if (SITIO.viagem === 'carga') {   // leva sacos do depósito à carroça; sai depois de três idas, se Nikos estiver por perto para seguir
-    barrarCarro(true);
-    if (falando !== licon) { const antes = licon.ida; v = O.andar(licon, dt); if (antes && !licon.ida) C.viagens++; }
-    if (C.viagens >= 3 && dCarro < 40 && falando !== licon && licon.i === licon.rota.length - 1 && licon.para > 0 && !sobreCarro(.4)) { barrarCarro(false); SITIO.viagem = 'chamando'; C.i = 0; }
+    barrarCarro(true); const av = comClipes();
+    if (av) v = abastecer(dt);
+    else if (falando !== licon) { const antes = licon.ida; v = O.andar(licon, dt); if (antes && !licon.ida) C.viagens++; }
+    const carregada = av ? C.sacos >= 3 : C.viagens >= 3 && licon.i === licon.rota.length - 1 && licon.para > 0;
+    if (carregada && dCarro < 40 && falando !== licon && !sobreCarro(.4)) { barrarCarro(false); A.soltar(licon); SITIO.viagem = 'chamando'; C.i = 0; }
     return v;
   }
   if (SITIO.viagem === 'chamando') {   // vai da traseira até a cabeça dos burros
@@ -191,7 +231,9 @@ function mudarFase(fase, dSitio, dCarro) {
 export function atualizarSitio(dt, t = performance.now() / 1000) {
   if (!SITIO.pronto) return;
   const d = Math.hypot(P.x - O.cx, P.z - O.cz), dc = Math.hypot(P.x - C.x, P.z - C.z), perto = d < LONGE; SITIO.grupo.visible = perto || dc < LONGE_GENTE;
-  SITIO.grupo.children[0].visible = perto; miudezas.visible = d < LONGE_MIUDEZA; horta.visible = d < LONGE_HORTA; campo.visible = d < LONGE_CAMPO; moenda.visible = d < LONGE_MIUDEZA; carro.visible = dc < 90; carga.visible = SITIO.fase !== 'entardecer' && SITIO.fase !== 'noite' && dc < 90;
+  SITIO.grupo.children[0].visible = perto; miudezas.visible = d < LONGE_MIUDEZA; horta.visible = d < LONGE_HORTA; campo.visible = d < LONGE_CAMPO; moenda.visible = d < LONGE_MIUDEZA; carro.visible = dc < 90;
+  carga.visible = SITIO.fase !== 'entardecer' && SITIO.fase !== 'noite' && (ATIVIDADES_AV && carga.parent !== carro ? Math.hypot(P.x - carga.position.x, P.z - carga.position.z) : dc) < 90;   // a carga largada continua à vista
+  if (ATIVIDADES_AV && d < LONGE_GENTE) A.carregarAtividade('CARGAS');
   const fase = faseDoDia(); if (fase !== SITIO.fase) mudarFase(fase, d, dc);
   const agora = SITIO.fase, tarde = agora === 'entardecer' || agora === 'noite', acordados = agora !== 'noite' && agora !== null, gente = d < LONGE_GENTE && acordados;
   dono.g.visible = sira.g.visible = gente; licon.g.visible = acordados && Math.hypot(P.x - licon.x, P.z - licon.z) < LONGE_GENTE; hidria.visible = saco.visible = false;
@@ -203,10 +245,10 @@ export function atualizarSitio(dt, t = performance.now() / 1000) {
     licon.anim(dt, v);
     if (falando === licon) { /* conversa: braços livres */ }
     else if (tarde) { const s = Math.sin(t * 1.5) * .25; braco(licon, 0, -.7 + s); braco(licon, 1, -.7 - s); }   // confere a roda
-    else if (SITIO.viagem === 'carga') {
+    else if (SITIO.viagem === 'carga') { if (comClipes()) { /* abastecer() cuida dos braços e do saco */ } else {
       const leva = licon.ida ? licon.i > 0 || licon.para < 1 : licon.i === licon.rota.length - 1 && licon.para > 2;
       if (leva) { braco(licon, 0, -1.05); braco(licon, 1, -1.05); const r = licon.g.rotation.y; saco.visible = true; saco.position.set(licon.x + Math.sin(r) * .4, licon.g.position.y + 1, licon.z + Math.cos(r) * .4); saco.rotation.y = r; }
-    } else if (SITIO.viagem !== 'chamando') braco(licon, 0, -.75);   // a mão nas rédeas
+    } } else if (SITIO.viagem !== 'chamando') braco(licon, 0, -.75);   // a mão nas rédeas
     permitirCorte(licon);
   }
   if (gente) {

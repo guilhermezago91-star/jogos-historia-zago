@@ -521,3 +521,8 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## Árvores próprias, plateia com rosto e gente nas estoas (30/12/2026, D-195 a D-198, publicado no mesmo dia)
 
 - Oliveiras, plátanos e loureiros novos; plateia do Teatro com rosto, barba e manto; 11 pessoas da praça à sombra das estoas; fundo do palco, balões e pedras consertados. O arranque suave (D-194) ficou fora.
+
+## D-206 — Atenas Viva (31/12/2026, branch `nikos-2-atenas-viva-anim`, não publicado)
+- Lícon ergue os sacos no depósito, deixa três na carroça e eles vão até o portão norte, onde um carregador os leva para dentro.
+- A carga largada na estrada continua à vista depois que a carroça vai embora.
+- Uma moradora busca água na Fonte Sudeste e volta com a hídria; o padeiro amassa, leva o pão ao balcão e entrega à freguesa; o carpinteiro ajusta a tábua com a enxó; há uma aula na casa abastada; na necrópole, a tigela fica no túmulo.
