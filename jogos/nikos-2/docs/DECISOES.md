@@ -1814,3 +1814,6 @@ Pedido do professor: integrar ao jogo todo o material do projeto Atenas Viva (GP
 - **Som (`som-atenas-viva.js`, do GPT):** módulo e pontos de disparo prontos; **nenhum áudio**, porque os quatro arquivos não chegaram ao computador (só ficaram no ChatGPT). O som do Pireu não mudou.
 - **Correção:** na necrópole, o truque de encolher as coxas cortava mãe e menina ao meio com os corpos atuais (já acontecia no jogo publicado).
 - **Simplificações:** a notícia é texto em balão, sem voz; nos acontecimentos de carpintaria, necrópole e aula o jogo observa a cena que já existia.
+## Pnyx — conversas na primeira fila
+
+Base a2fc851. Durante a exploração, seis cidadãos sentados comentam o comércio de trigo. As falas fictícias retomam a simulação de pnyx-debates.js. A discussão formal mantém a sequência original. O braço direito continua reservado à votação. O modelo da assembleia usa as variantes H5 e H9 aprovadas, compartilhadas pela multidão. Os seis cidadãos movimentam a cabeça e o braço esquerdo no lote existente.

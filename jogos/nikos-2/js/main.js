@@ -62,7 +62,7 @@ import { animarNikos, animarPessoas, ESTADO as PESSOAS } from './personagens/ani
 import { turmaPronta } from './personagens/pessoas-novas.js';
 import { dialogoAberto, tempoAtivo } from './ui/dialogo.js';
 import { alternarAjuda, medirQuadro, mostrarMissao } from './ui/hud.js';
-import { ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
+import { menuAberto, ligarMenu, abrirMenu, fecharMenu, mostrarCidade } from './ui/menu.js';
 import { construirMinimapa, desenharMinimapa, alternarMapa, fecharMapa, definirPontosMapa } from './ui/minimapa.js';
 import { ligarLugares, atualizarVisita } from './ui/lugares.js';
 import { ligarLivro, alternarLivro, livroAberto } from './ui/livro.js';
@@ -217,7 +217,7 @@ function quadro(now) {
   atualizarRotulos(camera, ASSEMBLEIA.ativa || interiorVisivel());
   atualizarJoystick(P.locked || livroAberto() || dialogoAberto() || !$('inicio').hidden);
   atualizarCeu(Math.min(dtRaw, 0.05), camera, interiorVisivel());
-  if (feito.has('pnyx')) prepararVistaPnyx(camera);
+  if (feito.has('pnyx')) prepararVistaPnyx(camera, rodando && !ASSEMBLEIA.ativa && !P.locked && !menuAberto() && !dialogoAberto() && !livroAberto() && !interiorVisivel());
   const folga = Math.max(5, Math.min(12, dtRaw * 250));   // um quarto do quadro, de 5 a 12 ms
   if (ESTREIA.esperando) estrear(folga);   // D-149: o que chegou entra em cena, sem passar do tempo do quadro
   aliviarGente(camera);

@@ -49,14 +49,14 @@ export function montarAssembleia(kit,scene,P,C,original){
    const X=p.x+co*x+sn*z,Z=p.z+co*z-sn*x
    contact.push(X,C.groundY(X,Z)+.018,Z,(x+.42)/.84,(z+.34)/1.11)
   }
-  const height=.925+rand()*.135
+  const height=.925+rand()*.135;hist[i].altura=height;hist[i].partes=[]
   p.assento=height*armY
   const pair=[]
   for(const prefix of ['L','']){
    const start=indices.length
    for(const key of ['B'+b,'H'+h]){
     const head=key[0]==='H',g=parts[prefix+key],a=g.attributes,offset=pos.length/3
-    const angle=p.rot+(head?turn:0),u=Math.sin(angle),v=Math.cos(angle)
+    if(!prefix && [4,5,8,9,11,12].includes(i))hist[i].partes.push({head,offset,total:a.position.count,angle:p.rot+(head?turn:0)});const angle=p.rot+(head?turn:0),u=Math.sin(angle),v=Math.cos(angle)
     for(let j=0;j<a.position.count;j++){
      let x=a.position.getX(j),y=a.position.getY(j),z=a.position.getZ(j)
      if(head){y+=.883*height;z+=.021}
@@ -113,5 +113,41 @@ export function montarAssembleia(kit,scene,P,C,original){
   }
   return list.length
  }
- return {vista,arms,hist,unicos:ids.size,tri:ranges[0].map(([a,b])=>(b-a+parts.Voto.index.count)/3)}
+ const vertical=new T.Vector3(0,1,0)
+ // Preservar apenas os vértices das seis pessoas em detalhe.
+ for(const cidadao of hist)for(const parte of cidadao.partes){
+  const {offset,total}=parte
+  parte.base=geo.attributes.position.array.slice(offset*3,(offset+total)*3)
+ }
+ function gesto(id,virada,aceno,mao,fala){
+  const {p,altura,partes}=hist[id]
+  const attr=geo.attributes.position
+  for(const {head,offset,total,angle,base} of partes){
+   const eixoX=new T.Vector3(Math.cos(angle),0,-Math.sin(angle))
+   const frente=new T.Vector3(Math.sin(angle),0,Math.cos(angle))
+   const centro=new T.Vector3(p.x,p.y,p.z)
+   const ponto=new T.Vector3()
+   for(let j=offset;j<offset+total;j++){
+    ponto.fromArray(base,(j-offset)*3).sub(centro)
+    const x=ponto.dot(eixoX),z=ponto.dot(frente)
+    if(head){
+     const h=ponto.y-.883*altura
+     if(Math.abs(h+.058)<.006 && z>.105 && Math.abs(x)<.025) ponto.y-=fala*.008
+     ponto.y-=.80*altura
+     ponto.applyAxisAngle(eixoX,aceno).applyAxisAngle(vertical,virada)
+     ponto.y+=.80*altura
+    }else if(x<-.045 && z>.13 && ponto.y>.32*altura && geo.attributes.color.getY(j)/geo.attributes.color.getX(j)<.78 && geo.attributes.color.getZ(j)<geo.attributes.color.getX(j)){
+     const peso=T.MathUtils.smoothstep(z,.14,.43)*T.MathUtils.smoothstep(-x,.045,.11)
+     ponto.y+=peso*mao*.145
+     ponto.addScaledVector(frente,.055*peso*mao)
+    }
+    ponto.add(centro)
+    attr.setXYZ(j,ponto.x,ponto.y,ponto.z)
+   }
+   attr.addUpdateRange?.(offset*3,total*3)
+  }
+  attr.needsUpdate=true
+ }
+ return {gesto,vista,arms,hist,unicos:ids.size,tri:ranges[0].map(([a,b])=>(b-a+parts.Voto.index.count)/3)}
 }
+

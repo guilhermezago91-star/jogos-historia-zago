@@ -1,3 +1,4 @@
+import { conversa } from './conversa-pnyx.js';
 import { carregarGLBLocal } from '../motor/assets.js';
 import { montarAssembleia } from './pnyx-assembleia-3d.js';
 // Pnyx I, vida política (D-053, lote 2): a multidão de cidadãos (malhas instanciadas, como no Nikos 1.0, com os braços que se levantam na votação),
@@ -97,6 +98,7 @@ export async function construirPnyxPovo(scene) {
   await Promise.all([
     carregarGLBLocal(pasta + 'assembleia-v2/assembleia.glb').then(({ scene: kit }) => {
       POVO.assembleia = montarAssembleia(kit, scene, POVO, { groundY }, [corpo, cabeca, cabelo, bracos]);
+      POVO.conversa = conversa(POVO.assembleia);
       atualizarBracos(1);
     }).catch(erro => {
       for (const p of lista) delete p.assento;
@@ -130,8 +132,9 @@ function instalarOrador(f, modelos) {
   };
 }
 
-export function prepararVistaPnyx(camera) {
+export function prepararVistaPnyx(camera, livre=false) {
   POVO.assembleia?.vista(camera);
+  POVO.conversa?.(camera, performance.now()/1000, livre && !POVO.cidadaos.some(p=>p.target || p.raise>.002));
 }
 
 // quem fala agora (null = ninguém): só um orador aparece; o do original fica na bema quando não há debate

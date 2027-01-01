@@ -1132,3 +1132,6 @@ Chrome instalado (Playwright), 1366 × 768, computador do professor.
 - Casa de ensino: porta e salas livres, paredes bloqueiam, telhado sai quando Nikos entra, seis pessoas animadas. +22 chamadas de desenho e +42 mil triângulos perto dela.
 - `?atividades=antigas` e `?acontecimentos=nao&ensino=nao` conferidos.
 - **Não medido:** quadros por segundo, notebook da escola e celular. Som não testado (não há áudio).
+## Pnyx — integração local sobre a2fc851
+Chrome, Explorar Atenas, 1111 × 590. Conversa próxima, sessão do trigo, voto pela primeira alternativa (165 e 111), balão oculto durante a votação, volta da conversa e ocultação ao sair da área passaram. Medição de dez segundos: 35,72 FPS, 229 chamadas, 1.381.770 triângulos. Sem medição de controle na mesma revisão.
+A suíte geral fumaca.js não produziu resumo. A primeira execução excedeu o tempo de carregamento. A segunda carregou com Three.js local, mas terminou com código 1 sem relatório de verificações. Os atalhos foram testados na base anterior.
