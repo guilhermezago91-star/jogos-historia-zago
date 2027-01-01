@@ -533,3 +533,6 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 - Casa de ensino perto das oficinas, para entrar e ver a aula.
 - Necrópole: mãe e menina não aparecem mais cortadas ao meio.
 - Som: preparado, ainda mudo (faltam os arquivos).
+
+## D-208 — Vasos dos pintores no colo (01/01/2027)
+- Os três pintores de vasos do Cerâmico seguravam os vasos no ar; agora eles ficam apoiados no colo.

@@ -138,6 +138,8 @@ function pose(l, r, mexe = 0, vel = 1.7, depois) {
   return (f, t) => {
     if (!f.animado) return; const B = f.ossos;
     if (!guardada) {
+      // quem senta: medir a mão só depois que o corpo assentou; antes disso ele ainda está em pé e o vaso ficava no ar
+      if (f.seated && !(f.cur?.startsWith('Sitting') && f.curA.getEffectiveWeight() > .99)) return;
       f.g.updateMatrixWorld(true); const q = f.g.getWorldQuaternion(new THREE.Quaternion()), W = d => V(d).applyQuaternion(q);
       for (const [lado, d] of [['l', l], ['r', r]]) { apontar(B['upperarm_' + lado], B['lowerarm_' + lado], W(d[0])); apontar(B['lowerarm_' + lado], B['hand_' + lado], W(d[1])); }
       guardada = ['upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r'].map(n => [B[n], B[n].quaternion.clone()]); f.g.updateMatrixWorld(true); if (depois) depois(f, n => f.g.worldToLocal(B[n].getWorldPosition(new THREE.Vector3())));
@@ -149,7 +151,7 @@ function pose(l, r, mexe = 0, vel = 1.7, depois) {
 let vasoGeo = null;
 function pintarVaso(f, pos) {   // vaso de figuras vermelhas no colo e pincel na mão direita
   if (!vasoGeo) { vasoGeo = new THREE.LatheGeometry([[0, 0], [.07, 0], [.05, .04], [.13, .14], [.15, .22], [.11, .31], [.06, .36], [.09, .42], [.08, .42]].map(([r, y]) => new THREE.Vector2(r, y)), 16); const c = [], p = vasoGeo.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), figura = y > .12 && y < .33 && Math.sin(Math.atan2(p.getX(i), p.getZ(i)) * 4) > -.2; c.push(...(figura ? [.72, .33, .16] : [.09, .07, .06])); } vasoGeo.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); }
-  const v = new THREE.Mesh(vasoGeo, new THREE.MeshLambertMaterial({ vertexColors: true })), e = pos('hand_l'), d = pos('hand_r'); v.scale.setScalar(.72); v.position.set(e.x - .1, e.y - .17, e.z + .07); f.g.add(v);
+  const v = new THREE.Mesh(vasoGeo, new THREE.MeshLambertMaterial({ vertexColors: true })), e = pos('hand_l'), d = pos('hand_r'); v.scale.setScalar(.72); v.position.set(e.x - .1, pos('calf_l').y + .05, e.z - .04); f.g.add(v);   // base apoiada na coxa
   const m = new THREE.Mesh(new THREE.CylinderGeometry(.007, .004, .2, 5), new THREE.MeshLambertMaterial({ color: 0x5c4630 })); m.position.set(d.x + .03, d.y, d.z + .1); m.rotation.set(1.2, 0, -.5); f.g.add(m); f.g.updateMatrixWorld(true); f.ossos.hand_r.attach(m);
 }
 const pincelar = () => pose([[.3, -.8, .5], [-.3, .0, .95]], [[-.35, -.85, .35], [.55, .12, .8]], .06, 1.7, pintarVaso);
