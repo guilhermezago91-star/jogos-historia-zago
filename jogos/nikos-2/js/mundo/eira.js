@@ -1,6 +1,7 @@
 // Eira de debulha e depósito no campo de trigo, ao norte da cidade (Lote 01, prancha B06; D-162).
 // Anel de pedra, palha, depósito e feixes modelados no Blender (modelos/eira/). Aqui só há o encaixe, as barreiras e a rotina
 // dos três lavradores. Ninguém abre diálogo e nada disto é missão. ?eira=nao deixa o campo como era.
+import { variar, usar } from '../personagens/variantes.js';
 import { EIRA_NOVA } from '../config.js';
 import { P } from '../estado.js';
 import { addCirc, addPisoOBB, removerColisores } from './colisao.js';
@@ -34,7 +35,7 @@ export function construirEira(scene) {
   // criadas já aqui, para animarPessoas() encontrar as figuras
   batedor = EIRA.batedor = O.pessoa({ short: true, tunic: 0xb08a5c, skin: 0x9c6b47, hair: 0x241a12 }, 1, 'batedor');
   peneirador = EIRA.peneirador = O.pessoa({ tunic: 0xd9c39a, skin: 0xc09068, hair: 0x3a2a1c }, .95, 'peneirador');
-  carregador = EIRA.carregador = O.pessoa({ short: true, tunic: 0xdccaa4, skin: 0xa87650, hair: 0x2e2018 }, .98, 'carregador');
+  carregador = EIRA.carregador = variar(O.pessoa({ short: true, tunic: 0xdccaa4, skin: 0xa87650, hair: 0x2e2018 }, .98, 'carregador'), 'agricultor'); usar(carregador, 'cesto', 'pelvis', [.27, -.12, 0]);
   carregador.rota = [[-1.6, -3.85], [1.2, -3.8], [2.82, -3.2]]; carregador.vel = .95; carregador.espera = 5;   // da eira ao pé da escada
   O.medirChao();
   return carregarGLBLocal('modelos/eira/eira.glb').then(gl => {
@@ -63,7 +64,7 @@ export function atualizarEira(dt, t = performance.now() / 1000) {
   const d = Math.hypot(P.x - O.cx, P.z - O.cz); EIRA.grupo.visible = d < LONGE; miudezas.visible = d < LONGE_MIUDEZA;
   const fase = faseDoDia(); if (fase !== EIRA.fase) mudarFase(fase);
   const gente = d < LONGE_GENTE && fase !== 'noite' && EIRA.fase !== 'noite' && EIRA.fase !== null;
-  batedor.g.visible = peneirador.g.visible = carregador.g.visible = gente; vara.visible = peneira.visible = saco.visible = false;
+  batedor.g.visible = peneirador.g.visible = gente; if (!carregador.ocupado) carregador.g.visible = gente; vara.visible = peneira.visible = saco.visible = false;
   if (!gente) return;
 
   // bate a palha com a vara: levanta devagar, desce depressa; de tarde só junta a palha com a ponta
@@ -76,7 +77,8 @@ export function atualizarEira(dt, t = performance.now() / 1000) {
   { const s = Math.sin(t * 5) * (t % 9 < 6.5 ? 1 : 0), r = peneirador.g.rotation.y; braco(peneirador, 0, -.95 + s * .07); braco(peneirador, 1, -.95 - s * .07);
     if (mao(peneirador, 0, a) && mao(peneirador, 1, b)) { peneira.visible = true; peneira.position.addVectors(a, b).multiplyScalar(.5); peneira.position.x += Math.sin(r) * .16 + Math.cos(r) * s * .03; peneira.position.z += Math.cos(r) * .16 - Math.sin(r) * s * .03; peneira.rotation.set(.10, r, s * .07, 'YXZ'); } }
   // leva o grão ensacado até o pé da escada e volta
-  if (EIRA.fase === 'entardecer') { carregador.anim(dt, 0); const s = Math.sin(t * 1.5) * .16; braco(carregador, 0, -.95 + s); braco(carregador, 1, -.95 - s); }
+  if (carregador.ocupado) { /* D-207: num acontecimento, quem o move é acontecimentos-cidade.js */ }
+  else if (EIRA.fase === 'entardecer') { carregador.anim(dt, 0); const s = Math.sin(t * 1.5) * .16; braco(carregador, 0, -.95 + s); braco(carregador, 1, -.95 - s); }
   else {
     const v = O.andar(carregador, dt), leva = carregador.ida ? carregador.i > 0 || carregador.para < 1.5 : carregador.i === carregador.rota.length - 1 && carregador.para > 3.5; carregador.anim(dt, v);
     if (leva) { braco(carregador, 0, -1.05); braco(carregador, 1, -1.05); const r = carregador.g.rotation.y; saco.visible = true; saco.position.set(carregador.x + Math.sin(r) * .4, carregador.g.position.y + 1, carregador.z + Math.cos(r) * .4); saco.rotation.y = r; }

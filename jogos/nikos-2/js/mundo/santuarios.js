@@ -2,6 +2,7 @@
 // Ninfa, Calírroe (com um trecho do Ilisso) e Ártemis Agrótera. As ruas e os quarteirões da Planta C não mudam: cada um ocupa chão livre
 // ou um lote reservado (Teseion, block_079, em casas-visita.js). Forma e medidas são reconstrução; o que se sabe de cada um está no cartão.
 // Peças: novaObra e telhas da Ágora, vasos e bichos que o jogo já tinha. Nenhum modelo novo.
+import { variar } from '../personagens/variantes.js';
 import { RIO_NOVO, CLEPSIDRA_NOVA, CAPELAS_NOVAS } from '../config.js';
 import { aguaIlisso } from './rios.js';
 import { Hg } from './planta.js';
@@ -214,7 +215,7 @@ function teseionNovo(scene, v) {
   pessoa(scene, x - 2.0, z + 3.85, [x - .8, z + 3.6], { tunic: 0xe6dcc4, himation: 0xcbbd9c, beard: true, skin: PELE[0], hair: CABELO[3] }, { y: .05 });
   pessoa(scene, x + 4.7, z - 1.3, [x + 6.3, z - 4], { tunic: 0xd9cdb0, himation: 0x58627a, beard: true, skin: PELE[1], hair: CABELO[1] }, { y: .05, tarefa: braco(1, -1.1) });
   pessoa(scene, x + 7.52, z + 2.7, [x, z + 2.2], { tunic: 0xe4dac4, himation: 0x8e3b28, beard: true, skin: PELE[1], hair: CABELO[3] }, { y: 0, sentada: .53, colide: false });
-  pessoa(scene, x + 1.45, zt + 2.55, [x, zt], { short: true, tunic: 0xb98a4a, skin: PELE[0], hair: CABELO[2] }, { y: S });
+  variar(pessoa(scene, x + 1.45, zt + 2.55, [x, zt], { short: true, tunic: 0xb98a4a, skin: PELE[0], hair: CABELO[2] }, { y: S }), 'oferente');
   SANTUARIOS.arvores.push([x - 6.9, z - .2, .8, 1], [x + 7.0, z - .3, .8, 4], [x - 5.4, z + 4.5, .95, 2], [x + 5.3, z + 4.5, .95, 5], [x - 6.6, z - 5.6, .75, 3]); SANTUARIOS.ciprestes.push([x + 6.4, z - 5.5, .82, 1], [x - 4.3, z - 5.7, .78, 2]);
   cartao('s_teseion', [x + 2.3, z + 3.9], [x, z - 1.75, 2.6], 'Atenas');
 }

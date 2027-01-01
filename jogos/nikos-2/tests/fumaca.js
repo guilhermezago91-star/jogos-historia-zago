@@ -311,6 +311,7 @@ async function rodarTudo() {
     /\/jogos\/nikos-2\/modelos\/(cantaria\/cantaria|eira\/eira|sitio\/sitio|vinhas-e-olival\/(vinho|azeite)|muralhas-longas\/muralhas-longas|rio\/rio|calirroe\/calirroe|necropole\/necropole)\.glb$/, // D-161 a D-171
     /\/jogos\/nikos-2\/modelos\/pireu\/(zea-cais|bairro-pireu)\.glb$/, // Pireu
     /\/jogos\/nikos-2\/modelos\/(aldeia\/aldeia|clepsidra\/clepsidra|campo\/campo|pireu-comercio\/pireu-comercio|santuarios\/(santuarios|tripodes|odeao|teseion|aglauro|agrotera))\.glb$/, // D-174 a D-183
+    /\/jogos\/nikos-2\/modelos\/(atenas-viva\/AV-[A-Z\-]+|escola\/AV-ESCOLA-(ESTRUTURA|TELHADO|MOBILIARIO))\.glb$/, // D-206, D-207
   ];
   ok('GLBs vêm do acervo compartilhado ou dos arquivos locais autorizados',
     glbs.length > 0 && glbs.every(e => /\/jogos\/nikos\/modelos\//.test(e.u) || excecoesGLB.some(padrao => padrao.test(e.u))),
@@ -1064,7 +1065,7 @@ async function rodarTudo() {
     { const sc = N().scene, aneis = sc.children.filter(o => o.isInstancedMesh && o.count === CARTOES.length), selos = (await import('../js/sistemas/marcadores.js')).selos;
       P.x = LOC.parthenon.x - 30; P.z = LOC.parthenon.z; N().simular(2); const longe = selos.filter(e => e.s.visible && Math.hypot(P.x - e.x, P.z - e.z) >= 45).length;   // os três do santuário de Asclépio (D-120) ficam a menos de 45 u daqui
       const vend = (await import('../js/mundo/barracas-prancha.js')).VENDEDORES.length;
-      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 10 das Muralhas Longas e do Pireu + 4 da aldeia + 2 do campo + 2 do porto de comércio, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 10 : 0) + N().aldeia.conversas.length + N().campo.conversas.length + N().porto.conversas.length + N().POVO.conversas.length && longe === 0, [aneis.length, selos.length, vend, longe]); }
+      ok('Ágora: anéis dos cartões numa malha instanciada; 19 selos (3 do santuário de Asclépio) + 10 dos vendedores + 3 do sítio + 6 das vinhas e do azeite + 10 das Muralhas Longas e do Pireu + 4 da aldeia + 2 do campo + 2 do porto de comércio + 1 da casa de ensino, escondidos longe', aneis.length === 1 && vend === 10 && selos.length === 19 + vend + (N().ensino.pronta ? 1 : 0) + (N().sitio.pronto ? 3 : 0) + (N().vinhas.pronto ? 3 : 0) + (N().azeite.pronto ? 3 : 0) + (N().longas.pronto ? 10 : 0) + N().aldeia.conversas.length + N().campo.conversas.length + N().porto.conversas.length + N().POVO.conversas.length && longe === 0, [aneis.length, selos.length, vend, longe]); }
     // atividades da ágora (Fase 7.3): compras e bolsa, sorteio, julgamento, oferenda a Zeus, ânfora, direitos
     { const A = await import('../js/missao/agora-atividades.js'); A.ATIV.ms = 1;
       const botoes = () => [...$('dBtns').querySelectorAll('button')], clica = re => { const b = botoes().find(x => re.test(x.textContent)); if (b) b.click(); return !!b; };

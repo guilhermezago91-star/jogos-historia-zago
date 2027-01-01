@@ -156,7 +156,7 @@ function carregadores(scene) {
   const carrinho = new THREE.Group(), burro = new THREE.Group(); scene.add(carrinho, burro); carrinho.visible = burro.visible = false;
   modelo('0ad/handcart.glb', 2.3).then(h => { if (h) { h.children[0].rotation.y = Math.PI / 2; carrinho.add(h); const b = cesto(); b.position.y = .85; carrinho.add(b); } });
   modelo('0ad/donkey.glb', 1.9).then(h => { if (h) { burro.add(h); for (const s of [-1, 1]) { const b = cesto(); b.scale.setScalar(.8); b.position.set(s * .42, 1.0, 0); burro.add(b); } } });
-  c.acomp = { g: carrinho, d: 1.45 }; m.acomp = { g: burro, d: -1.8 };
+  c.acomp = { g: carrinho, d: 1.45 }; m.acomp = { g: burro, d: -1.8 }; PASSANTES.carregador = c;
 }
 
 const _fr = new THREE.Frustum(), _pv = new THREE.Matrix4(), _esf = new THREE.Sphere(), _c = new THREE.Vector3();
@@ -165,6 +165,7 @@ export function atualizarPassantes(dt) {
   if (!W.length) return;
   camera.updateMatrixWorld(); _pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _fr.setFromProjectionMatrix(_pv);
   for (const w of W) {
+    if (w.ocupado) continue;   // D-207: emprestado a um acontecimento
     let d = Math.hypot(w.tx - w.x, w.tz - w.z), sp = 0;
     if (w.rota && w.rota.corrida && d < .3) { w.i = (w.i + 1) % w.rota.length; [w.tx, w.tz] = w.rota[w.i]; d = Math.hypot(w.tx - w.x, w.tz - w.z); }
     if (w.seguir) {

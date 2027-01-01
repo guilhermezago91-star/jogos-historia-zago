@@ -115,13 +115,13 @@ function mudarFase(fase) {
 
 /* a oferenda (D-206): a mãe chega com a tigela, abaixa-se, deixa-a junto ao túmulo e fica de pé em silêncio. A tigela fica lá;
    só volta às mãos dela quando Nikos já foi embora. */
-const M10 = 'AV_M10_DepositarOferenda', ESPERA_OFERTA = 5, oferta = { t: 0 };
+const M10 = 'AV_M10_DepositarOferenda', ESPERA_OFERTA = 5, oferta = { t: 0, feita: false };
 function depositar(m, dt) {
   const perto = Math.hypot(P.x - m.x, P.z - m.z);
   if (perto < 14 || oferta.t > ESPERA_OFERTA) oferta.t += dt;
   const k = Math.min(Math.max(0, oferta.t - ESPERA_OFERTA), A.duracao(M10)), fim = oferta.t > ESPERA_OFERTA + A.duracao(M10) + 1;
   if (m.ossos) for (const l of ['thigh_l', 'thigh_r']) if (m.ossos[l]) m.ossos[l].scale.setScalar(1);   // com as pernas encolhidas, o corpo de hoje aparece cortado ao meio
-  m.g.rotation.x = 0;
+  m.g.rotation.x = 0; NECROPOLE.oferta = oferta; if (oferta.t >= ESPERA_OFERTA + A.duracao(M10)) oferta.feita = true;
   if (fim) A.soltar(m); else A.posar(m, M10, k);
   A.segurar(tigela, m, M10, 'tigela', k); tigela.visible = true;
   if (oferta.t > ESPERA_OFERTA + 40 && A.foraDaVista(m.x, m.z, 20)) oferta.t = 0;
@@ -139,7 +139,7 @@ export function atualizarNecropole(dt, t = performance.now() / 1000) {
   if (!gente) return;
   for (const f of NECROPOLE.familia) {
     f.anim(dt, 0); permitirCorte(f);
-    if (f.longa && f.ossos) for (const l of ['thigh_l', 'thigh_r']) if (f.ossos[l]) f.ossos[l].scale.setScalar(.02);   // vestido até o chão: as pernas não furam o pano
+    if (f.longa && f.ossos && !ATIVIDADES_AV) for (const l of ['thigh_l', 'thigh_r']) if (f.ossos[l]) f.ossos[l].scale.setScalar(.02);   // no corpo de hoje, encolher as pernas corta a pessoa ao meio
   }
   const m3 = NECROPOLE.familia[3];
   if (ATIVIDADES_AV && d < 45) A.carregarAtividade('RITOS');

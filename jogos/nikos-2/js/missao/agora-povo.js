@@ -3,6 +3,7 @@
 // com a corda vermelha, o hoplita de patrulha (cartão). Mesma regra das outras pessoas: criarNpc, corpo animado cortado fora da tela.
 // As posições do original não valem (a Planta C é outra): cada grupo fica perto do lugar que o original lhe dava, em ponto livre.
 // Vendedores de vasos, pão, peixe e figos já existem (missao/hermes.js); as conversas e perguntas anteriores ficam em agora-conversas.js.
+import { variar, usar } from '../personagens/variantes.js';
 import { AGORA } from '../mundo/agora.js';
 import { addCirc, groundY } from '../mundo/colisao.js';
 import { colocarPeca } from '../motor/assets.js';
@@ -37,7 +38,7 @@ export function construirPovoAgora(scene) {
 /* ---------- vendedores de azeite e de vinho, atrás das barracas novas (os de vasos, pão, peixe e figos são de hermes.js) ---------- */
 function vendedores(scene) {
   const E = AGORA.entradas;
-  gente(scene, { tunic: 0x6f7d55, beard: true, hair: 0x3a2a1e }, [E.azeite.x, E.azeite.z], E.azeite.frente, 2);
+  gente(scene, { tunic: 0x6f7d55, beard: true, hair: 0x3a2a1e }, [E.azeite.x, E.azeite.z], E.azeite.frente, 2, f => { variar(f, 'mercador'); usar(f, 'bolsa', 'pelvis', [.24, -.05, .08]); });
   gente(scene, { tunic: 0x7a3b4a, short: true, beard: true, hair: 0x2e2018 }, [E.vinho.x, E.vinho.z], E.vinho.frente, 3);
   for (const id of ['azeite', 'vinho']) PONTOS_POVO[id] = { p: E[id].frente, foco: [E[id].x, E[id].z, 1.5], r: 2.2 };
 }

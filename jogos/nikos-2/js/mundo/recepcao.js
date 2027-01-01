@@ -1,6 +1,7 @@
 // Recepção da carga na cidade (D-206, etapa A): os sacos que a carroça do sítio descarrega junto do portão norte são buscados
 // por um carregador, um de cada vez, e postos do lado de dentro. Cada saco existe num só lugar: no chão da estrada, nas mãos
 // ou no depósito. Quem se afasta encontra, na volta, os sacos já guardados.
+import { variar, usar } from '../personagens/variantes.js';
 import { ATIVIDADES_AV } from '../config.js';
 import { P } from '../estado.js';
 import { addCirc, removerColisores, groundY } from './colisao.js';
@@ -21,7 +22,7 @@ const diantePonto = (x, z, rumo) => [x - (PEGA[0] * Math.cos(rumo) + PEGA[1] * M
 export function construirRecepcao(scene) {
   if (!ATIVIDADES_AV) return;
   const f = R.f = criarFigura({ short: true, tunic: 0x9a8a68, skin: 0xa87650, hair: 0x241a12 });   // criada já aqui, para animarPessoas() encontrá-la
-  f.g.name = 'recepção · carregador'; f.g.visible = false; A.por(f, ESPERA[0], ESPERA[1], ESPERA[2]);
+  f.g.name = 'recepção · carregador'; variar(f, 'carregador'); usar(f, 'corda', 'pelvis', [.2, -.02, .06], [0, 1.2, 0]); f.g.visible = false; A.por(f, ESPERA[0], ESPERA[1], ESPERA[2]);
   R.grupo = new THREE.Group(); R.grupo.name = 'recepção da carga'; scene.add(R.grupo, f.g); barrarGente(true);
 }
 function barrarGente(sim) { removerColisores('recepcao:gente'); if (sim) addCirc(R.f.x, R.f.z, .26, 'recepcao:gente'); }

@@ -2,8 +2,10 @@
 // (modelos/carpintaria/). Ocupa o lote de 7 x 7 do block_051, no lugar da casa de fachada; ?carpintaria=antiga volta a ela.
 // Aqui só há o encaixe, as barreiras e a rotina das três pessoas. Ninguém abre diálogo e nada disto é missão.
 // Medidas da oficina: x para a direita de quem olha da rua, y para o fundo, centro do lote em 0 (as mesmas do Blender).
+import { variar } from '../personagens/variantes.js';
 import { CARPINTARIA_NOVA, ATIVIDADES_AV } from '../config.js';
 import * as A from '../personagens/atividades.js';
+import { som } from './som-cidade.js';
 import { P } from '../estado.js';
 import { Hg } from './planta.js';
 import { addOBB, addCirc, removerColisores, OCLUSORES } from './colisao.js';
@@ -44,7 +46,7 @@ function por(f, x, y, olhaX, olhaY) {
 export function construirCarpintaria(scene) {
   if (!CARPINTARIA_NOVA) return Promise.resolve(false);
   // criadas já aqui, para animarPessoas() encontrar as figuras
-  mestre = CARPINTARIA.mestre = pessoa({ short: true, tunic: 0xe4dac4, skin: 0xb4865f, hair: 0x241a12 }, 1, 'mestre');
+  mestre = CARPINTARIA.mestre = variar(pessoa({ short: true, tunic: 0xe4dac4, skin: 0xb4865f, hair: 0x241a12 }, 1, 'mestre'), 'carpinteiro');
   ajudante = CARPINTARIA.ajudante = pessoa({ short: true, tunic: 0xd8c6a4, skin: 0xc79a74, hair: 0x2e2018 }, .82, 'ajudante');
   carregador = CARPINTARIA.carregador = pessoa({ short: true, tunic: 0x8c6c4e, skin: 0xa87650, hair: 0x3a2a1c }, 1, 'carregador');
   // ajudante: da pilha de tábuas à estante; carregador: da praça ao pátio, e volta sem a tábua
@@ -62,7 +64,7 @@ export function construirCarpintaria(scene) {
     const parte = re => g.children.find(o => re.test(o.name));
     miudezas = parte(/^Vida/); enxo = parte(/^Enxo/); tabuaA = parte(/^Tabua/); g.remove(enxo, tabuaA); tabuaC = tabuaA.clone(true); tabuaC.scale.x = 1.9; tabuaM = tabuaA.clone(true);
     const grupo = CARPINTARIA.grupo = new THREE.Group(); grupo.name = 'carpintaria e gente'; grupo.add(g, enxo, tabuaA, tabuaC, tabuaM, mestre.g, ajudante.g, carregador.g);
-    enxo.visible = tabuaA.visible = tabuaC.visible = tabuaM.visible = false;
+    enxo.visible = tabuaA.visible = tabuaC.visible = tabuaM.visible = false; CARPINTARIA.enxo = enxo; CARPINTARIA.tabua = tabuaC;
     scene.add(grupo); grupo.updateMatrixWorld(true); barrar();
     // o que tapa a câmera: só os cômodos e os muros altos. O portal e o caniço ficam de fora, para ela não saltar quando Nikos passa por baixo
     for (const [x0, x1, y0, y1, alto] of CAIXAS.slice(0, 3)) {
@@ -117,7 +119,7 @@ export function atualizarCarpintaria(dt, t = performance.now() / 1000) {
   if (comEnxo) {   // desbasta a tábua em ciclos e para um pouco para conferir; com Nikos encostado, espera
     const c = t % 17, perto = Math.hypot(P.x - mestre.x, P.z - mestre.z) < .9;
     if (c < 13 && !perto) passoM += dt; else passoM = 0;
-    A.posar(mestre, M08, passoM); A.segurar(enxo, mestre, M08, 'enxo', passoM); A.segurar(tabuaM, mestre, M08, 'tabua', passoM); enxo.visible = tabuaM.visible = true;
+    A.posar(mestre, M08, passoM); A.segurar(enxo, mestre, M08, 'enxo', passoM); A.segurar(tabuaM, mestre, M08, 'tabua', passoM); enxo.visible = tabuaM.visible = true; som.evento('madeira', mestre.g.position, 'mestre');
   } else A.soltar(mestre);
   mestre.anim(dt, 0);
   if (comEnxo) { /* a biblioteca cuida dos braços */ }

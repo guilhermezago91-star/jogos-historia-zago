@@ -2,6 +2,7 @@
 // "workshops"), com torno, forno, prateleira de vasos, o mestre oleiro e o menino pintor, e o portão do Dípilo.
 // Peças e proporções do original (index.html, "OFICINA DE CERÂMICA DE NIKOS"); posição e orientação adaptadas à Planta C:
 // a praça aberta entre os quarteirões 042 e 043 (x -155 a -134, z -54 a -33), com a rua "oficinas" passando a oeste.
+import { variar } from '../personagens/variantes.js';
 import { D, LOC } from './planta.js';
 import { groundY, addOBB, addCirc, OCLUSORES } from './colisao.js';
 import { Batch } from './geometria.js';
@@ -118,7 +119,7 @@ export function construirCeramico(scene) {
     f.g.position.set(lx, y, lz); f.g.rotation.y = rot; f.g.scale.setScalar(esc); g.add(f.g);
     [f.x, f.z] = mundo(lx, lz); registrarNpc(f); return f;
   };
-  const mestre = sentado(criarFigura({ tunic: 0x8c6c4e, short: true, beard: true, hair: 0x9a948a }), -1.2, .55 - .72, 1.05, Math.PI, 1);
+  const mestre = sentado(variar(criarFigura({ tunic: 0x8c6c4e, short: true, beard: true, hair: 0x9a948a }), 'oleiro'), -1.2, .55 - .72, 1.05, Math.PI, 1);
   const pintor = sentado(criarFigura({ tunic: 0xcfc0a0, short: true }), 1.4, .45 - .58, .6, -Math.PI / 2, .8);
   mestre.tarefa = t => {   // braços modelando a argila, torno girando, fogo tremendo
     mestre.arms[0].rotation.x = -1.1; mestre.arms[1].rotation.x = -1.1;

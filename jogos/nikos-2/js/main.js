@@ -26,6 +26,11 @@ import { construirRecepcao, atualizarRecepcao, RECEPCAO } from './mundo/recepcao
 import { construirPadariaCena, atualizarPadariaCena, PADARIA } from './mundo/padaria-cena.js';
 import { construirAguaCena, atualizarAguaCena, AGUA_CENA } from './mundo/agua-cena.js';
 import { construirEscolaCena, atualizarEscolaCena, ESCOLA } from './mundo/escola-cena.js';
+import { construirCasaDeEnsino, atualizarCasaDeEnsino, CASA_ENSINO } from './mundo/casa-de-ensino.js';
+import { construirAcontecimentos, atualizarAcontecimentos, ACONTECE } from './mundo/acontecimentos-cidade.js';
+import { atualizarAcessorios } from './personagens/variantes.js';
+import { som } from './mundo/som-cidade.js';
+import { faseDoDia } from './mundo/oficina.js';
 import { construirRios, atualizarRios, RIOS } from './mundo/rios.js';
 import { CACHORROS } from './mundo/cachorro.js';
 import { construirLongas, atualizarLongas, LONGAS, INICIO_LONGAS } from './mundo/muralhas-longas.js';
@@ -164,6 +169,10 @@ function atualizar(dt, t) {
   atualizarPadariaCena(dt);
   atualizarAguaCena(dt);
   atualizarEscolaCena(dt);
+  atualizarCasaDeEnsino(dt);
+  atualizarAcontecimentos(dt);
+  atualizarAcessorios(P);
+  som.atualizar(dt, P, { conversa: dialogoAberto(), noite: faseDoDia() === 'noite' });
   atualizarNecropole(dt);
   atualizarVinhas(dt);
   atualizarLongas(dt);
@@ -281,6 +290,8 @@ function* montarPerto(guardar) {
       construirPadariaCena(scene);
       construirAguaCena(scene);
       construirEscolaCena(scene);
+      guardar.ensino = construirCasaDeEnsino(scene);
+      construirAcontecimentos(scene);
       guardar.necropole = construirNecropole(scene, DEMOSION.antigo);
       guardar.vinhas = construirVinhas(scene);
       guardar.longas = construirLongas(scene);
@@ -548,7 +559,7 @@ async function entradaDireta(visita, atalho056, G) {
 function expor() {
   window.__nikos2 = {
     carga: MARCAS, ESTREIA, RITMO, modelosEsperando, juntas: JUNTAS, LEVE, soltarGente, POVO,
-    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, necropole: NECROPOLE, cachorros: CACHORROS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, recepcao: RECEPCAO, padaria: PADARIA, agua: AGUA_CENA, escola: ESCOLA, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, porto: PORTO, aldeia: ALDEIA, campo: CAMPO, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
+    porHora, PESSOAS, P, CAM, MIS, CASA, EXTERIOR, residencial: RESIDENCIAL_ESTADO, rios: RIOS, necropole: NECROPOLE, atenasViva: ACONTECE, ensino: CASA_ENSINO, som, cachorros: CACHORROS, q022: Q022_ESTADO, q056: Q056_ESTADO, q024: Q024_ESTADO, carpintaria: CARPINTARIA, curtume: CURTUME, patio: PATIO, cantaria: CANTARIA, eira: EIRA, sitio: SITIO, recepcao: RECEPCAO, padaria: PADARIA, agua: AGUA_CENA, escola: ESCOLA, vinhas: VINHAS, azeite: AZEITE, longas: LONGAS, porto: PORTO, aldeia: ALDEIA, campo: CAMPO, bairro: CASAS_ESTADO, visitas: VISITAS, visitasEstado: VISITAS_ESTADO, pecas: PECAS_0AD, CARTOES, CONVERSAS, abrirCartao, exportarDescobertas, etapa, teclas, levarPerto, livroAberto, interiorVisivel, colisao, Hg, camFree, interagir, limparEntrada, tempoAtivo,
     get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; },
     // simula n quadros de lógica com passo dt (independe do requestAnimationFrame, que trava com a aba oculta)
     simular(n, dt = 1 / 60) { let t = performance.now() / 1000; for (let i = 0; i < n; i++) { t += dt; atualizar(dt, t); } },

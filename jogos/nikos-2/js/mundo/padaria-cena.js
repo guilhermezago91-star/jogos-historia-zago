@@ -1,5 +1,6 @@
 // Padaria em funcionamento (D-206, etapa C): o padeiro amassa, tira o pão do forno, leva ao balcão e entrega ao freguês,
 // que vai embora com ele. Um pão de cada vez, sempre num só lugar. O prédio é o que já existia (ceramico-edificios.js).
+import { variar } from '../personagens/variantes.js';
 import { ATIVIDADES_AV } from '../config.js';
 import { P } from '../estado.js';
 import { addCirc, removerColisores, groundY } from './colisao.js';
@@ -20,8 +21,8 @@ const Q = PADARIA, _v = new THREE.Vector3();
 
 export function construirPadariaCena(scene) {
   if (!ATIVIDADES_AV) return;
-  Q.padeiro = criarFigura({ short: true, beard: true, tunic: 0xe4dac4, skin: 0xb4865f, hair: 0x241a12 }); Q.padeiro.g.name = 'padaria · padeiro';
-  Q.fregues = criarFigura({ dress: true, tunic: 0x985c44, veil: 0xcfc0a0, skin: 0xc09068, hair: 0x2e2018 }); Q.fregues.g.name = 'padaria · freguesa';
+  Q.padeiro = variar(criarFigura({ dress: true, tunic: 0xd7c49f, skin: 0xd2a682, hair: 0x26211c }), 'pao'); Q.padeiro.g.name = 'padaria · padeira';
+  Q.fregues = criarFigura({ tunic: 0x985c44, himation: 0xcfc0a0, beard: true, skin: 0xc09068, hair: 0x2e2018 }); Q.fregues.g.name = 'padaria · freguês';
   Q.padeiro.g.visible = Q.fregues.g.visible = false;
   Q.grupo = new THREE.Group(); Q.grupo.name = 'padaria · pão e massa';
   const barro = (cor) => new THREE.MeshLambertMaterial({ color: cor });
@@ -65,7 +66,8 @@ export function atualizarPadariaCena(dt) {
   let v = 0, vg = 0; f.arms[0].rotation.x = f.arms[1].rotation.x = g.arms[0].rotation.x = g.arms[1].rotation.x = 0;
   Q.massa.visible = true; const [mx, mz] = Q.casa.M([1.55, .05]); Q.massa.position.set(mx, Q.casa.y + .9, mz);
 
-  if (Q.estado === 'amassar') {
+  if (Q.ocupado) { /* D-207: o padeiro está recebendo o grão (acontecimentos-cidade.js) */ }
+  else if (Q.estado === 'amassar') {
     if (A.virarPara(f, Q.casa.rumo(Math.PI), dt)) { Q.t += dt; A.posar(f, M06, Q.t); }
     if (Q.t > AMASSA && Q.freg === 'longe') { A.soltar(f); ir(f, 'forno'); Q.estado = 'ao forno'; }   // um pão de cada vez: só depois que o freguês foi embora
   } else if (Q.estado === 'ao forno') {
@@ -93,6 +95,6 @@ export function atualizarPadariaCena(dt) {
     vg = seguir(g, dt, 1.05); levar(g, .12);
     if (g.chegou) { g.arms[0].rotation.x = g.arms[1].rotation.x = -.9; if (A.foraDaVista(g.x, g.z, 25) || Math.hypot(P.x - g.x, P.z - g.z) > 11) { Q.freg = 'longe'; Q.pao.visible = false; } }   // já foi longe na rua
   }
-  f.anim(dt, v); permitirCorte(f); if (Q.freg !== 'longe') { g.anim(dt, vg); permitirCorte(g); }
+  if (!Q.ocupado) f.anim(dt, v); permitirCorte(f); if (Q.freg !== 'longe') { g.anim(dt, vg); permitirCorte(g); }
   barrar([f, g].filter((q, i) => !(i ? vg || Q.freg === 'longe' : v)));
 }

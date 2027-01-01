@@ -36,6 +36,9 @@ export const Q024_NOVO = new URLSearchParams(location.search).get('quarteirao024
 export const CARPINTARIA_NOVA = new URLSearchParams(location.search).get('carpintaria') !== 'antiga';
 // Rotinas com a biblioteca de animações "Atenas Viva" (D-206): abastecimento, água, pão, oficina, escola e oferenda. ?atividades=antigas volta ao jeito anterior.
 export const ATIVIDADES_AV = new URLSearchParams(location.search).get('atividades') !== 'antigas';
+// Atenas Viva (D-207): acontecimentos encadeados e a casa de ensino
+export const ACONTECIMENTOS = ATIVIDADES_AV && new URLSearchParams(location.search).get('acontecimentos') !== 'nao';
+export const CASA_DE_ENSINO = ATIVIDADES_AV && new URLSearchParams(location.search).get('ensino') !== 'nao';
 // Rios Erídano e Ilisso com água corrente, margens, plantas e pontes novas (D-166). ?rio=nao volta ao rio antigo.
 export const RIO_NOVO = new URLSearchParams(location.search).get('rio') !== 'nao';
 // Curtume na beira do Ilisso (D-159). ?curtume=nao deixa o campo como era.

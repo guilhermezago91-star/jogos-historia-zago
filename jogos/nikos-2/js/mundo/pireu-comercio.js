@@ -1,6 +1,7 @@
 // Porto de comércio do Pireu (D-177): colunata do trigo, colunata do mercado, praça de lajes com bancas, templo, segundo cais, mais navios
 // e um molhe com muralha e torre. Soma-se ao porto que já existia (pireu.js e pireu-vida.js), sem mover cais, casas, abrigos nem conversas.
 // Medidas do porto: u acompanha a praia, v cresce para o interior. As peças vêm do Blender (modelos/pireu-comercio/). ?comercio=nao volta ao porto anterior.
+import { variar, usar } from '../personagens/variantes.js';
 import { COMERCIO } from '../config.js';
 import { P } from '../estado.js';
 import { addCirc, addOBB, addPisoOBB, groundY, registrarCorpoMovel, removerColisores } from './colisao.js';
@@ -14,7 +15,7 @@ const G0 = -Math.PI / 4, O = criarOficina('pireu', -252, 204, G0, 0, 0), em = (u
 const L = { trigo: em(34, 11), mercado: em(-31.5, 20, Math.PI / 2), templo: em(33.5, 23, -Math.PI / 2), praca: em(-5, 17), peixe: em(-4.4, 22.4), frutas: em(-9.8, 22.4), graos: em(-1.4, 11.6, Math.PI), cambista: em(.7, 17.4, -Math.PI / 2) };
 const CAIS = 21.5, MOLHE = [[-225.5, 242.4], [-253, 246.6]];
 export const INICIO_PORTO = [...O.mundo(-14.5, 19.5), -.35];
-export const PORTO = { ativo: COMERCIO, pronto: false, falhou: false, grupo: null, fase: null, gente: {}, conversas: [], navios: [], lugares: L };
+export const PORTO = { mundo: O.mundo, ativo: COMERCIO, pronto: false, falhou: false, grupo: null, fase: null, gente: {}, conversas: [], navios: [], lugares: L };
 const conversas = criarConversas(PORTO, 'p_', COMERCIO_TXT);
 const LONGE = 190, LONGE_GENTE = 56, a = new THREE.Vector3(); let sacos = [], miudezas = [];
 export const lugarComercio = (u, v) => !COMERCIO ? '' : Math.abs(u - 34) < 9.6 && Math.abs(v - 11) < 4 ? 'Colunata do trigo' : Math.abs(u + 31.5) < 3.4 && Math.abs(v - 20) < 8 ? 'Colunata do mercado'
@@ -39,6 +40,7 @@ export function montarComercio(pai, zea, bairro) {
   g.estivador = O.pessoa({ short: true, tunic: 0xb59a6c, skin: 0x9c6b47, hair: 0x1f1712 }, 1, 'carregador do trigo');
   g.estivador2 = O.pessoa({ short: true, tunic: 0x9a7a5a, skin: 0x7d5236, hair: 0x18120e }, .98, 'carregador do trigo');
   g.estivador.rota = [[21, -15], [21, 2.6], [29.05, 5], [29.05, 8.9]]; g.estivador2.rota = [[22.4, -9], [22.4, 1.6], [38.95, 5], [38.95, 8.9]];
+  variar(g.estivador2, 'marinheiro'); usar(g.estivador2, 'rede', 'pelvis', [-.24, -.05, 0], [0, 1.57, 0]);
   for (const n of ['estivador', 'estivador2']) { g[n].vel = 1.05; g[n].espera = 3.4; g[n].bodyItems[0].scale.set(1.12, 1, 1.32); }
   for (const n in L) L[n].medirChao();
   const G = PORTO.grupo = new THREE.Group(); G.name = 'Porto de comércio'; pai.add(G); G.add(...Object.values(g).map(f => f.g));
@@ -103,7 +105,7 @@ export function atualizarComercio(dt, t = performance.now() / 1000) {
   for (const o of miudezas) o.visible = Math.hypot(P.x - o.position.x, P.z - o.position.z) < 70;
   const fase = faseDoDia(); if (fase !== PORTO.fase) mudarFase(fase, d);
   for (const n in g) {
-    const f = g[n], fala = conversas.falando === f; f.g.visible = PORTO.fase !== 'noite' && Math.hypot(P.x - f.x, P.z - f.z) < LONGE_GENTE; if (!f.g.visible) continue;
+    const f = g[n], fala = conversas.falando === f; if (f.ocupado) continue; f.g.visible = PORTO.fase !== 'noite' && Math.hypot(P.x - f.x, P.z - f.z) < LONGE_GENTE; if (!f.g.visible) continue;
     const v = f.rota && !fala ? O.andar(f, dt) : 0; f.g.position.y = groundY(f.x, f.z) + .01; f.anim(dt, v); permitirCorte(f); if (fala) continue; const s = Math.sin(t * 1.5 + f.x);
     if (f.rota) { const i = n === 'estivador' ? 0 : 1, cheio = f.ida || (f.i === 0 && !v), r = f.g.rotation.y; if (!cheio) continue; braco(f, 1, -2.5); const S = sacos[i]; S.visible = true; S.position.set(f.x - Math.cos(r) * .2, f.g.position.y + 1.42, f.z + Math.sin(r) * .2); S.rotation.set(0, r + Math.PI / 2, 0); }   // saco no ombro, só na ida
     else if (n === 'graneleiro') { braco(f, 0, -.8 + s * .15); braco(f, 1, -.95 - s * .15); }          // enche a medida

@@ -221,3 +221,15 @@ Migrado: **Ágora (Fase 6.1)**, **Cerâmico (Fase 6.2)**, estrutura, cena e luz,
 Migrado também: **cartões e conversas da Ágora (Fase 6.3, D-040; inventário em `INVENTARIO-AGORA.md`)**.
 
 Falta migrar (do `index.html`): demais regiões, cartões e conversas dos outros lugares (Cerâmico, Acrópole...), atividades e minijogos da ágora, roteiro guiado, exploração livre, minijogos (cerâmica, remo, assembleia, julgamento, teatro, Olímpia); dia/noite; qualidade gráfica; demais controles de toque (o botão de movimento já foi migrado).
+
+## Atenas Viva (D-207)
+| arquivo | o que faz |
+|---|---|
+| `js/mundo/acontecimentos.js` | controlador do GPT: ordem, dependências, pausa e limite de cada passo (sem Three) |
+| `js/mundo/acontecimentos-cidade.js` | liga cada um dos 12 acontecimentos às cenas; `FAZ` diz quem faz e o que conta como feito |
+| `js/personagens/carga.js` | alguém que já existe busca um saco, leva e deposita |
+| `js/personagens/variantes.js` | 12 receitas de habitante e acessórios presos ao osso |
+| `js/mundo/casa-de-ensino.js` | casa de ensino; lugar em `LUGAR` |
+| `js/mundo/som-atenas-viva.js`, `som-cidade.js` | módulo de som do GPT e a lista (vazia até haver arquivos) |
+
+Figura emprestada a um acontecimento leva `f.ocupado = true`: a cena de origem não a move nem a anima.

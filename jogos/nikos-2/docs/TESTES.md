@@ -1123,3 +1123,12 @@ O jogo não mudou. `partenon.js` agora fecha o menu, e com ele o passeio da câm
 - **Visto de passagem, já no jogo publicado:** na necrópole a mãe aparece sem a parte de baixo do corpo (pernas encolhidas sob o vestido). Consertado só para a mãe, nesta branch; a menina usa o mesmo truque e não foi mexida.
 - **Bica de fora:** a cabeça de leão reaproveitada parecia um cacho; virou um cano curto de bronze com roseta, conferido por foto.
 - **Falta:** celular e computador da escola.
+
+## D-207 — Atenas Viva completo (31/12/2026)
+Chrome instalado (Playwright), 1366 × 768, computador do professor.
+- `fumaca.js`: antes da integração, 364 de 366 (lista de GLBs sem os da D-206; um salto de câmera que não se repetiu). Depois: **366 de 366**. Numa das três rodadas finais, 3 itens da Estoa Real falharam (passagem bloqueada) e passaram nas outras duas e numa página nova: falha intermitente, causa não identificada.
+- `casas-visita.js` 23 de 23; `necropole.js` 8 de 8.
+- Os 12 acontecimentos concluídos, sem falhas, cada um confirmado pela ação na cena.
+- Casa de ensino: porta e salas livres, paredes bloqueiam, telhado sai quando Nikos entra, seis pessoas animadas. +22 chamadas de desenho e +42 mil triângulos perto dela.
+- `?atividades=antigas` e `?acontecimentos=nao&ensino=nao` conferidos.
+- **Não medido:** quadros por segundo, notebook da escola e celular. Som não testado (não há áudio).

@@ -1795,7 +1795,7 @@ A rocha estourava no sol, quase branca. O professor viu hoje × opção A × op�
 - **Conjunto, antes e depois em sessões seguidas:** mercado 28,9 para 26 ms; vista norte 37,8 para 32,1 ms (o notebook oscila entre sessões).
 - **Conferido:** desempenho 23/23; Acrópole, teatro e Ágora 64/65, e a que falhou contava o pastor (D-199) como gente da praça: contagem corrigida e refeita à parte (55 na praça, 10 nas ruas). Teste geral antes de publicar: 366/366.
 
-## D-206 — Atenas Viva: biblioteca de animações (31/12/2026, branch `nikos-2-atenas-viva-anim`, não publicado)
+## D-206 — Atenas Viva: biblioteca de animações (31/12/2026, publicado em 31/12/2026)
 Pedido do professor: integrar as 14 animações da biblioteca produzida pelo GPT (`Documents/ChatGPT/NIKOS/ATENAS-VIVA`), em rotinas com começo, meio e consequência.
 - **Assets novos:** `modelos/atenas-viva/` — cinco GLBs só com movimento, um com tabuleta e estilete, `contatos.json` (versão enxuta dos dois JSONs de contatos) e a licença CC0 do Quaternius (esqueleto UAL1). Nenhum corpo de personagem foi trocado.
 - **Módulo comum:** `js/personagens/atividades.js` (carrega só quando Nikos chega perto; o instante do movimento é marcado pela cena).
@@ -1804,3 +1804,13 @@ Pedido do professor: integrar as 14 animações da biblioteca produzida pelo GPT
 - **Acréscimos que pedem o ok do professor:** bica do lado de fora da Fonte Sudeste (a água aprovada cai dentro da bacia, longe de quem está de pé); banco de pedra à porta do sobrado; bancos e mesinha da aula; a mãe na necrópole 0,23 mais perto do túmulo.
 - **Simplificações:** um só mestre ensina letras e lira (em Atenas eram, em geral, mestres diferentes); a lira não tem som.
 - **Reaproveitamento (etapa D, só avaliado):** os estivadores do Pireu (`pireu-comercio.js`, fardo no ombro) e o pátio de cargas são os candidatos a usar erguer, andar e depositar saco; a troca muda o jeito de carregar de cenas já aprovadas, então fica para um pedido do professor. Cantaria, curtume e eira têm gestos próprios, que a biblioteca não cobre.
+
+## D-207 — Atenas Viva: habitantes, acontecimentos, casa de ensino e som (31/12/2026)
+Pedido do professor: integrar ao jogo todo o material do projeto Atenas Viva (GPT), sem reconstruir a cidade, e subir quando terminar.
+- **Assets novos:** `modelos/escola/AV-ESCOLA-{ESTRUTURA,TELHADO,MOBILIARIO}.glb`, `modelos/jogo/objetos/AV-{cesto,corda,bolsa,fuso,rede,rolo}.glb`, `modelos/atenas-viva/acontecimentos.json` (catálogo do GPT, limite por passo de 90 para 150 s). Sem corrigirMateriais: sob o sol do jogo as cores ficavam quase brancas.
+- **Habitantes (`variantes.js`):** 12 receitas de roupa e cor sobre os corpos que o jogo já tem, aplicadas a pessoas que já existiam. Nenhuma pessoa a mais; Nikos e personagens com nome não mudam. A padaria passa a ter uma padeira e um freguês (antes, padeiro e freguesa).
+- **Acontecimentos (`acontecimentos.js`, do GPT, e `acontecimentos-cidade.js`):** 12 acontecimentos, cada passo confirmado pela ação vista. Eira → Ágora → padaria; fonte → casa; Pireu; carpintaria (dois); encontro e notícia na Ágora (a notícia só depois da votação da Sicília); oferenda; aula. Sem missão, aviso ou placar. Param durante conversa, livro e assembleia. **Vêm ligados** (o GPT sugeria desligados de início); `?acontecimentos=nao` desliga.
+- **Casa de ensino (`casa-de-ensino.js`):** reconstrução hipotética, em terreno livre entre casas na rua das oficinas (x −110, z −66), sem remover nada da Planta C. O professor delegou a conferência do lugar ("pode conferir vc e subir", 31/12/2026). Um mestre de letras, um de música e quatro meninos, mais uma conversa de uma tela. `?ensino=nao` deixa o terreno vazio.
+- **Som (`som-atenas-viva.js`, do GPT):** módulo e pontos de disparo prontos; **nenhum áudio**, porque os quatro arquivos não chegaram ao computador (só ficaram no ChatGPT). O som do Pireu não mudou.
+- **Correção:** na necrópole, o truque de encolher as coxas cortava mãe e menina ao meio com os corpos atuais (já acontecia no jogo publicado).
+- **Simplificações:** a notícia é texto em balão, sem voz; nos acontecimentos de carpintaria, necrópole e aula o jogo observa a cena que já existia.

@@ -1,4 +1,5 @@
 // Moradores das casas abertas à visita (D-152): gente trabalhando nos cômodos e pátios. Usa as figuras do jogo; ninguém abre diálogo.
+import { variar, usar } from '../personagens/variantes.js';
 import { VISITAS } from './casas-visita.js';
 import { addCirc } from './colisao.js';
 import { criarFigura } from '../personagens/figura.js';
@@ -49,6 +50,7 @@ export function construirMoradores(scene) {
     const f = criarFigura(aparencia); f.g.name = 'morador de ' + casa; f.casa = casa; f.x = px; f.z = pz; f.longe = 26;
     f.g.position.set(px, v.cota + .055 + chao + (senta ? senta - .72 : 0), pz); f.g.rotation.y = Math.atan2(ox - px, oz - pz); f.g.scale.setScalar(escala);
     if (senta) { f.seated = true; f.legs.forEach(l => { l.visible = false; }); }
+    if (casa === 'v_patio' && tarefa === tecer) { variar(f, 'tece'); usar(f, 'fuso', 'hand_r', [0, -.12, .03]); }
     if (aparencia.dress) { const k = new THREE.Mesh(new THREE.SphereGeometry(.078, 10, 8), new THREE.MeshLambertMaterial({ color: aparencia.hair })); k.position.set(0, 1.73, -.135); f.g.add(k); f.headItems.push(k); }   // coque
     if (tarefa) f.tarefa = t => tarefa(f, t);
     scene.add(f.g); registrarNpc(f); MORADORES.push(f); if (!senta) addCirc(px, pz, raio * escala, 'morador');

@@ -34,6 +34,7 @@ export function vestirPessoa(f, quem = f.quem || null) {
   return !!G.trocar(f, d);
 }
 function qualCorpo(d, maduro) {   // maduro: homem sem barba com o corpo mais velho, para variar o rosto
+  if (d.corpo) return d.corpo;
   if (d.crianca) return 'crianca';
   if (d.tipo === 'velho' || d.grisalho) return 'velho';
   return d.tipo !== 'mulher' && d.tipo !== 'nikos' && (d.receita.includes('m_barba') || d.tipo === 'trabalhador' || maduro && d.tipo === 'homem') ? 'maduro' : 'adultos';
@@ -82,6 +83,8 @@ function criarGuardaRoupa(gltf) {
     cores.barra = rgb(0xb99a68);   // a cor da barra na prancha
     if (quem === 'nikos') Object.assign(cores, { pele: rgb(0xc08a62), cabelo: rgb(0x2e2018), tunica: rgb(0xf2ead9), manto: rgb(0x8c3b2a) });   // as cores do Nikos no jogo
     if (quem === 'viajante') Object.assign(cores, { manto: rgb(0x76764f), gorro: rgb(0xb08d5b) });
+    const V = f.variante;   // D-207: habitante com receita e cores próprias (variantes.js)
+    if (V) { for (const k in V.cores) cores[k] = rgb(V.cores[k]); return { tipo: V.perfil, corpo: V.corpo, crianca: V.corpo === 'crianca', mestre, grisalho: V.corpo === 'velho', receita: V.receita.filter(k => !(f.semCabelo && /cabelo|raspado|ralo/.test(k))), cores, antigas: Object.values(o) }; }
     return { tipo, crianca, mestre, grisalho, receita, cores, antigas: Object.values(o) };
   }
 
