@@ -96,7 +96,8 @@ export async function construirPnyxPovo(scene) {
   // As figuras originais permanecem se o download falhar.
   const pasta = 'modelos/pnyx-pessoas/';
   await Promise.all([
-    carregarGLBLocal(pasta + 'assembleia-v2/assembleia.glb').then(({ scene: kit }) => {
+    // D-209: a multidão com as pessoas novas; ?pnyx=antiga volta aos corpos anteriores
+    carregarGLBLocal(pasta + (new URLSearchParams(location.search).get('pnyx') === 'antiga' ? 'assembleia-v2' : 'assembleia-v3') + '/assembleia.glb').then(({ scene: kit }) => {
       POVO.assembleia = montarAssembleia(kit, scene, POVO, { groundY }, [corpo, cabeca, cabelo, bracos]);
       POVO.conversa = conversa(POVO.assembleia);
       atualizarBracos(1);

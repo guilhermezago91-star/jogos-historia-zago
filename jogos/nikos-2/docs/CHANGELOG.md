@@ -536,3 +536,7 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 
 ## D-208 — Vasos dos pintores no colo (01/01/2027)
 - Os três pintores de vasos do Cerâmico seguravam os vasos no ar; agora eles ficam apoiados no colo.
+
+## D-209 — Pnyx: pessoas novas (01/01/2027)
+
+A multidão sentada da Pnyx usa os corpos novos, gravados em `assembleia-v3/assembleia.glb`. Conversas com gestos pelo cotovelo. `?pnyx=antiga` volta.

@@ -141,7 +141,7 @@ Entrada: `jogo.html` → `js/main.js`. Módulos ES nativos (sem build, sem npm),
 | `js/mundo/heliaia.js` | Heliaia (tribunal do povo), segundo docs/referencia/"Helieia_ Tribunal Ateniense Reconstruído.png" (D-095). | agora-obra, assets, colisao, planta |
 | `js/mundo/herois-eponimos.js` | Monumento dos Heróis Epônimos, segundo docs/referencia/"Infográfico do Monumento dos Heróis Epônimos.png" (D-095). | agora-obra, assets, colisao, planta |
 | `js/mundo/partenon-exterior.js` | Lado de fora do Partenon (D-105): colunas dóricas caneladas, friso de tríglifos e métopas. | assets, colisao, config, geometria, planta |
-| `js/mundo/pnyx-assembleia-3d.js` | D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado. | — |
+| `js/mundo/pnyx-assembleia-3d.js` | D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado. D-209: kit em `modelos/pnyx-pessoas/assembleia-v3/`. | — |
 | `js/mundo/pnyx-pedra.js` | Pnyx I, D-140. Cantaria local em unidades do jogo. As fiadas são uma hipótese visual. | assets, colisao, flora-corredor, geometria, mercado, planta, util |
 | `js/mundo/quarteirao-056.js` | O centro é o do envelope real. A frente dos GLBs V2 aponta para +Z local. | assets, casas-textura, colisao, config, fachadas-056, gente-056, planta, usos-056 |
 | `js/mundo/casas-bairro.js` | casas dos demais quarteirões (D-151), geradas dentro do contorno da Planta C; `?casas=antigas` desliga | planta, colisao, assets, casas-visita |

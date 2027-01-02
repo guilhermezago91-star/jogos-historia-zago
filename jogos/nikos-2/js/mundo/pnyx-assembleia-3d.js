@@ -1,4 +1,5 @@
 // D-139. Corpos e cabeças em lote estático, voto instanciado com cotovelo articulado.
+// D-209. O kit novo (assembleia-v3) traz em "_mao" o peso do antebraço que gesticula; o antigo (v2) não tem.
 export function montarAssembleia(kit,scene,P,C,original){
  const T=THREE,cs=P.cidadaos,parts={},pal=[0xf3e7cf,0xc5ac83,0xdab991,0xe5d8bd,0xa89a80,0xaea490,0xc5c0ad,0xe3cfb2],mantos=[0x784435,0x42566c,0x88815b,0x965943,0xb89965,0xd2bf98,0x6b493e,0x555962],skins=[0xbf855e,0xa8754f,0xd1a178,0xb07f57,0xd39c70]
  kit.traverse(o=>{if(o.isMesh)parts[o.name]=o.geometry})
@@ -56,7 +57,7 @@ export function montarAssembleia(kit,scene,P,C,original){
    const start=indices.length
    for(const key of ['B'+b,'H'+h]){
     const head=key[0]==='H',g=parts[prefix+key],a=g.attributes,offset=pos.length/3
-    if(!prefix && [4,5,8,9,11,12].includes(i))hist[i].partes.push({head,offset,total:a.position.count,angle:p.rot+(head?turn:0)});const angle=p.rot+(head?turn:0),u=Math.sin(angle),v=Math.cos(angle)
+    if(!prefix && [4,5,8,9,11,12].includes(i))hist[i].partes.push({head,offset,total:a.position.count,angle:p.rot+(head?turn:0),peso:a._mao?.array});const angle=p.rot+(head?turn:0),u=Math.sin(angle),v=Math.cos(angle)
     for(let j=0;j<a.position.count;j++){
      let x=a.position.getX(j),y=a.position.getY(j),z=a.position.getZ(j)
      if(head){y+=.883*height;z+=.021}
@@ -113,7 +114,7 @@ export function montarAssembleia(kit,scene,P,C,original){
   }
   return list.length
  }
- const vertical=new T.Vector3(0,1,0)
+ const vertical=new T.Vector3(0,1,0),nova=!!parts.B0.attributes._mao
  // Preservar apenas os vértices das seis pessoas em detalhe.
  for(const cidadao of hist)for(const parte of cidadao.partes){
   const {offset,total}=parte
@@ -122,20 +123,29 @@ export function montarAssembleia(kit,scene,P,C,original){
  function gesto(id,virada,aceno,mao,fala){
   const {p,altura,partes}=hist[id]
   const attr=geo.attributes.position
-  for(const {head,offset,total,angle,base} of partes){
+  for(const parte of partes){
+   const {head,offset,total,angle,base,peso}=parte
    const eixoX=new T.Vector3(Math.cos(angle),0,-Math.sin(angle))
    const frente=new T.Vector3(Math.sin(angle),0,Math.cos(angle))
    const centro=new T.Vector3(p.x,p.y,p.z)
    const ponto=new T.Vector3()
+   if(peso&&!parte.cotovelo){ // o cotovelo fica onde o peso do antebraço está pela metade
+    const soma=new T.Vector3();let n=0
+    for(let j=0;j<total;j++)if(peso[j]>.2&&peso[j]<.8){soma.add(ponto.fromArray(base,j*3));n++}
+    parte.cotovelo=soma.divideScalar(n||1).sub(centro)
+   }
    for(let j=offset;j<offset+total;j++){
     ponto.fromArray(base,(j-offset)*3).sub(centro)
     const x=ponto.dot(eixoX),z=ponto.dot(frente)
     if(head){
      const h=ponto.y-.883*altura
-     if(Math.abs(h+.058)<.006 && z>.105 && Math.abs(x)<.025) ponto.y-=fala*.008
+     if(Math.abs(h+.058)<(nova?.009:.006) && z>(nova?.05:.105) && Math.abs(x)<.025) ponto.y-=fala*.008
      ponto.y-=.80*altura
      ponto.applyAxisAngle(eixoX,aceno).applyAxisAngle(vertical,virada)
      ponto.y+=.80*altura
+    }else if(peso){
+     const w=peso[j-offset]
+     if(w>0) ponto.sub(parte.cotovelo).applyAxisAngle(eixoX,-.75*mao*w).add(parte.cotovelo)
     }else if(x<-.045 && z>.13 && ponto.y>.32*altura && geo.attributes.color.getY(j)/geo.attributes.color.getX(j)<.78 && geo.attributes.color.getZ(j)<geo.attributes.color.getX(j)){
      const peso=T.MathUtils.smoothstep(z,.14,.43)*T.MathUtils.smoothstep(-x,.045,.11)
      ponto.y+=peso*mao*.145

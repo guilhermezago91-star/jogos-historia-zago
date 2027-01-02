@@ -165,6 +165,7 @@ Nenhum arquivo novo. `js/mundo/casa-nikos-exterior.js` usa, como grão sobre o r
 Modelos próprios do Níkos 2.0 em `modelos/pnyx-pessoas/`, sem novos modelos externos. Cores por vértice, Three.js r128.
 
 - `assembleia-v2/assembleia.glb` contém seis corpos, dez cabeças, suas variantes distantes e o braço Voto. As peças partilham a origem para a montagem por `js/mundo/pnyx-assembleia-3d.js`. Gerador `assembleia.py`.
+- `assembleia-v3/assembleia.glb` (D-209): mesmas peças, feitas a partir dos corpos MakeHuman do jogo (D-186), com o atributo `_MAO` nos corpos. É o que a Pnyx usa; o teatro segue no v2. Gerador `gerar.js`, roda no navegador.
 - `v2/orador.glb` (3.895 triângulos) e `v2/distancia.glb` (1.181) vêm de `orador.py` com o gerador de cabeça do projeto `modelar.py` ao lado. O braço usa a chave Discurso.
 - Para gerar em processo separado com Blender 4.5, use `blender -b --factory-startup -P assembleia.py` ou `blender -b --factory-startup -P orador.py` na pasta respectiva. Os scripts limpam a cena do processo e regravam os arquivos gerados.
 

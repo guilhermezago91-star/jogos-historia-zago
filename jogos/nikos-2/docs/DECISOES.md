@@ -1817,3 +1817,12 @@ Pedido do professor: integrar ao jogo todo o material do projeto Atenas Viva (GP
 ## Pnyx — conversas na primeira fila
 
 Base a2fc851. Durante a exploração, seis cidadãos sentados comentam o comércio de trigo. As falas fictícias retomam a simulação de pnyx-debates.js. A discussão formal mantém a sequência original. O braço direito continua reservado à votação. O modelo da assembleia usa as variantes H5 e H9 aprovadas, compartilhadas pela multidão. Os seis cidadãos movimentam a cabeça e o braço esquerdo no lote existente.
+
+## D-209 — Pnyx: pessoas novas na multidão (01/01/2027, publicado com o ok do professor)
+Pedido do professor: os personagens da Pnyx estavam ruins; depois da peça de teste com antes e depois, "pode colocar".
+- **O que muda:** os 290 cidadãos sentados passam a usar os corpos novos (MakeHuman, D-186), sentados no chão, com seis jeitos de sentar, dez cabeças e o braço da votação. Arquivo pronto `modelos/pnyx-pessoas/assembleia-v3/assembleia.glb` (1,3 MB), gravado por `gerar.js` na mesma pasta. Nenhum modelo de fora do projeto.
+- **Mesmo montador:** votação, recorte pela câmera e balões continuam como estavam. Nas conversas, a cabeça vira e acena e o antebraço que não vota mexe pelo cotovelo (peso `_MAO` no arquivo).
+- **Não mudou:** teatro (continua no `assembleia-v2`), orador, prítanes, falas e assembleia. `?pnyx=antiga` volta aos corpos anteriores.
+- **Custo:** cerca de 1.450 triângulos por pessoa ao longe e 6.000 de perto (antes 300 e 1.000); de perto, cerca de 6 a 8% mais lento neste notebook. Não testado no celular nem no computador da escola.
+- **Ficou para depois:** falha clara na gola de alguns; alguns rostos pouco definidos a alguns passos.
+- **Testes (01/01/2027):** `fumaca.js` 359 de 361. Falharam "Q022: o outro modo abre num iframe" (carga acima de 60 s; passou ao repetir, e então outra carga em iframe estourou o tempo) e "Sem salto de câmera" (1,96 perto da casa de Nikos; falha intermitente já anotada em TESTES.md). Não foram repetidos sem a mudança. Montar a multidão passou de cerca de 0,25 s para 1 s.
