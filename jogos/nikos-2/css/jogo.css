@@ -329,3 +329,47 @@ button.ghost{background:transparent;color:var(--bone);border:2px solid var(--cla
 #somPireu{position:fixed;top:12px;left:12px;z-index:3;font-size:15px;min-height:36px;padding:5px 11px;background:#30251ded;color:#fff1cb;border:1px solid #ce945c}
 .em-menu #somPireu,body:has(#mapaGrande:not([hidden])) #somPireu{display:none}
 @media(max-width:720px){#somPireu{top:60px;left:6px;font-size:12px;min-height:32px;padding:3px 6px}}
+
+
+/* Capa em ceramica atica, aprovada em 01/01/2027. */
+#inicio { background:#100c09; }
+#menuFundo, #menuFundo.some {
+  opacity:1; visibility:visible; transition:none;
+  background:#100c09 url(../imagens/capa-ceramica.png) center/contain no-repeat;
+}
+#abFade,#abLegenda { display:none; }
+#menuPrincipal {
+  box-sizing:border-box; left:max(4vw,calc((100vw - 177.78vh)/2 + 3.2vh));
+  top:50%; bottom:auto; transform:translateY(-50%);
+  width:min(34vw,60vh,440px); max-height:90vh; padding:12px 8px;
+  background:none; color:#f8e4cc; overflow:auto; justify-content:flex-start;
+}
+#inicio .eyebrow { color:#e99a62; font-size:clamp(11px,1.15vw,15px); letter-spacing:.16em; }
+#inicio #menuPrincipal h1 {font:clamp(32px,4.2vw,59px)/1.04 var(--f-display); margin:8px 0 20px; color:#f8e4cc; }
+#inicio h1 span { color:#ed9457; }
+#inicio .menu-lista {display:flex;flex-direction:column;gap:5px;}
+#inicio .menu-lista button {border:1px solid #9a542e; border-radius:3px; min-height:40px; padding:7px 11px; font-size:clamp(15px,1.55vw,19px); background:#20130e; color:#f8e4cc; white-space:normal;}
+#inicio .menu-lista button[hidden] {display:none!important;}
+#inicio .menu-lista #btComecar {background:#d97c43;color:#170c07;font-weight:800;border-color:#eea570;}
+#inicio .menu-lista button:hover,#inicio .menu-lista button:focus-visible {background:#f2a26d;color:#180c07;outline:2px solid #ffdfb8;outline-offset:2px;}
+#inicio .menu-lista small {font-size:13px;}
+#inicio .menu-dica,#inicio .menu-carga,#inicio .menu-versao {font-size:13px;}
+@media (max-height:650px) and (min-aspect-ratio:1/1) {
+  #inicio #menuPrincipal h1 {font-size:clamp(25px,4vw,42px);margin:4px 0 9px;}
+  #inicio .menu-lista {gap:4px;}
+  #inicio .menu-lista button {min-height:32px;padding:4px 8px;font-size:14px;}
+  #inicio .menu-lista small {display:none;}
+  #inicio .menu-versao,#inicio .menu-dica {display:none;}
+}
+@media (orientation:portrait),(max-width:600px) {
+  #inicio {overflow-y:auto;pointer-events:auto;}
+  #menuFundo,#menuFundo.some {position:relative;width:100%;height:auto;aspect-ratio:16/9;background-size:contain;}
+  #menuPrincipal {position:relative;left:0;top:auto;bottom:auto;transform:none;width:100%;max-height:none;padding:22px 20px 28px;background:#100c09;overflow:visible;}
+  #inicio #menuPrincipal h1 {font-size:42px;}
+  #inicio .menu-lista button {min-height:44px;font-size:18px;}
+}
+
+@media (max-height:500px) and (min-width:601px) and (orientation:landscape) {
+  #inicio #menuPrincipal h1 {font-size:clamp(22px,3vw,30px);white-space:nowrap;}
+  #inicio .menu-carga {margin-top:6px;}
+}

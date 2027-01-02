@@ -65,26 +65,9 @@ const pararCamera = () => { const [pos, alvo] = planoMenu(); fixar(pos, alvo, tr
 // chamado por main.js quando a cidade inteira está pronta e ninguém entrou no jogo ainda
 export function mostrarCidade(parada) {
   if (estado === 'fechado') return;
-  $('menuFundo').classList.add('some');
-  if (parada || menosMovimento() || innerHeight > innerWidth) { pararCamera(); return; }   // em pé, o menu cobre a cidade das cenas
-  // o tempo anda por quadro, no máximo 1/4 s: um engasgo longo não pula a cena, e computador lento ainda termina
-  const total = CENAS.reduce((s, c) => s + c.seg, 0);
-  let decorrido = 0, antes = performance.now();
-  passeando = true;
-  const passo = agora => {
-    decorrido += Math.min(.25, Math.max(0, (agora - antes) / 1000)); antes = agora;
-    let t = decorrido;
-    if (t >= total) { pararPasseio(); pararCamera(); return; }
-    let i = 0; while (t > CENAS[i].seg) { t -= CENAS[i].seg; i++; }
-    const C = CENAS[i], k = t / C.seg, ease = k * k * (3 - 2 * k), p = PLANOS[C.plano];
-    fixar(p.de[0].clone().lerp(p.ate[0], ease), p.de[1].clone().lerp(p.ate[1], ease), true);
-    // escurece um instante na troca de cena
-    const borda = Math.min(t, C.seg - t);
-    $('abFade').style.opacity = i > 0 && t < .6 ? 1 - t / .6 : (i < CENAS.length - 1 && borda < .6 ? 1 - borda / .6 : 0);
-    if ($('abLegenda').textContent !== C.legenda) $('abLegenda').textContent = C.legenda;
-    raf = requestAnimationFrame(passo);
-  };
-  raf = requestAnimationFrame(passo);
+  // A capa aprovada e estatica; nao iniciar o passeio de camera.
+  pararPasseio();
+  pararCamera();
 }
 function pararPasseio() { passeando = false; cancelAnimationFrame(raf); $('abFade').style.opacity = 0; $('abLegenda').textContent = ''; }
 
@@ -135,7 +118,6 @@ function configuracoes(origem) {
   const html =
     opcao('voz', 'Som: vozes lidas em voz alta', [['nao', 'Desligadas'], ['sim', 'Ligadas']], VOZ.ligada ? 'sim' : 'nao', VOZ.disponivel ? 'É o único som do jogo por enquanto. Também muda com a tecla O.' : 'Este navegador não lê textos em voz alta.') +
     opcao('qualidade', 'Qualidade gráfica', [['normal', 'Normal'], ['leve', 'Leve']], c.qualidade === 'leve' ? 'leve' : 'normal', 'Leve é para computador fraco. Vale na próxima vez que o jogo abrir.') +
-    opcao('abertura', 'Abertura', [['movimento', 'Com movimento'], ['parada', 'Parada']], c.abertura === 'parada' ? 'parada' : 'movimento') +
     opcao('camera', 'Câmera', [['3', '3ª pessoa'], ['1', '1ª pessoa']], CAM.first ? '1' : '3', 'Também muda com a tecla V.') +
     '<div class="cfg"><span class="cfg-nome">Controles</span><p class="cfg-teclas">' +
     '<kbd>W</kbd>/<kbd>S</kbd> ou <kbd>↑</kbd>/<kbd>↓</kbd> andam · <kbd>A</kbd>/<kbd>D</kbd> ou <kbd>←</kbd>/<kbd>→</kbd> viram · <kbd>Shift</kbd> corre · ' +
