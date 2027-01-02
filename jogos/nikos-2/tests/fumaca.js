@@ -697,6 +697,8 @@ async function rodarTudo() {
       POVO.assembleia?.arms === POVO.bracos && POVO.bracos.count === cs.length &&
       cs.every(p => p.assento > .5 && p.assento < .8) && POVO.oradores.geral.niveis?.levels.length === 2 &&
       cs.every(p => Math.hypot(p.x - POVO.vaga[0], p.z - POVO.vaga[1]) >= 1), [cs.length]);
+    { const v = POVO.assembleia?.situacao?.();
+      ok('D-210: multidão animada, com pelo menos dez ações e no máximo 16 em pé', !!v && v.pessoas === cs.length && v.emPe <= 16 && Object.keys(v.acoes).length >= 10, v); }
     // mãos: levantar uma lista, braços sobem; baixar, descem
     { const m = POVO.bracos; const { levantarMaos, atualizarBracos } = await import('../js/mundo/pnyx-povo.js'); levantarMaos(cs.map((_, i) => i % 2 === 0)); for (let i = 0; i < 60; i++) atualizarBracos(.05);
       const subiu = cs.filter(p => p.raise > .95).length; levantarMaos(null); for (let i = 0; i < 80; i++) atualizarBracos(.05); const desceu = cs.every(p => p.raise < .02);

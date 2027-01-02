@@ -1826,3 +1826,14 @@ Pedido do professor: os personagens da Pnyx estavam ruins; depois da peça de te
 - **Custo:** cerca de 1.450 triângulos por pessoa ao longe e 6.000 de perto (antes 300 e 1.000); de perto, cerca de 6 a 8% mais lento neste notebook. Não testado no celular nem no computador da escola.
 - **Ficou para depois:** falha clara na gola de alguns; alguns rostos pouco definidos a alguns passos.
 - **Testes (01/01/2027):** `fumaca.js` 359 de 361. Falharam "Q022: o outro modo abre num iframe" (carga acima de 60 s; passou ao repetir, e então outra carga em iframe estourou o tempo) e "Sem salto de câmera" (1,96 perto da casa de Nikos; falha intermitente já anotada em TESTES.md). Não foram repetidos sem a mudança. Montar a multidão passou de cerca de 0,25 s para 1 s.
+
+## D-210 — Pnyx: a multidão animada (01/01/2027; publicado em 02/01/2027 com o ok do professor)
+Pedido do professor: "o pessoal tá tudo parado, com cara que tá segurando um volante"; "gente gritando, levantando e sentando, conversando com o amigo, umas 10 variações ao menos". Depois do vídeo da peça de teste, "pode colocar".
+- **O que muda:** 290 cidadãos com 17 ações (ouvir, mãos no colo, braços cruzados, mão no queixo, apoiado para trás, mão na orelha, concordar, discordar, aplaudir, apontar, gritar, erguer o punho, levantar e gritar, protestar em pé, falar em pé, conversar, cochichar), ondas de aplauso ou vaia e balões de grito. No máximo 16 em pé ao mesmo tempo. As mãos se apoiam no joelho, no colo ou no rosto.
+- **Balões:** frases inventadas ("Muito bem!", "Não concordo!", "Mais alto!"...), representam o barulho da assembleia; não são citações. Só aparecem durante a exploração, no máximo 3, e somem quando há conversa com texto.
+- **Assembleia jogada:** ninguém fica em pé entre Nikos e a tribuna; na hora do voto todos sentam e só então a mão sobe.
+- **Arquivos:** `js/mundo/pnyx-viva.js`; poses prontas em `modelos/pnyx-pessoas/viva/viva.bin.gz` (2,6 MB), gravadas por `gerar-viva.js` (com `base.js` e `poses.js`) na mesma pasta. Nenhum modelo de fora do projeto.
+- **Volta ao anterior:** qualidade "Leve" no menu, `?baixo`, `?pnyx=parada`, computador sem WebGL 2 ou falha no arquivo usam a multidão parada (D-209). `?pnyx=antiga` continua.
+- **Não mudou:** teatro, orador, prítanes, falas, conversas com texto e resultado do voto.
+- **Velocidade (01/01/2027, notebook, 1366×768, média de 240 quadros):** perto 22,1 ms (parada 22,3); da tribuna 21,7 ms (parada 23,5). Diferença dentro da variação do notebook. Não testado no celular nem no computador da escola.
+- **Testes (02/01/2027):** `fumaca.js` 367 de 367, sem erro de página (Chrome via Playwright, 1366×768), com uma checagem nova da multidão animada. Antes disso, na tela: assembleia da Sicília até o resultado, uma conversa com texto e o modo leve.

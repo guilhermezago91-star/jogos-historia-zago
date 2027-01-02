@@ -540,3 +540,8 @@ Validacao do horizonte opcional. A suite verifica o fundo selecionado e admite a
 ## D-209 — Pnyx: pessoas novas (01/01/2027)
 
 A multidão sentada da Pnyx usa os corpos novos, gravados em `assembleia-v3/assembleia.glb`. Conversas com gestos pelo cotovelo. `?pnyx=antiga` volta.
+
+## D-210 — Pnyx animada (02/01/2027)
+- Os 290 cidadãos gritam, levantam, sentam, conversam, cochicham, aplaudem e vaiam (17 ações), com balões de grito (frases inventadas).
+- Mãos apoiadas no corpo, sem a pose de "segurar um volante".
+- Poses prontas em `modelos/pnyx-pessoas/viva/viva.bin.gz`; qualidade "Leve" mantém a multidão parada.

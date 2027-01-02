@@ -1,6 +1,9 @@
 import { conversa } from './conversa-pnyx.js';
 import { carregarGLBLocal } from '../motor/assets.js';
 import { montarAssembleia } from './pnyx-assembleia-3d.js';
+import { montarViva } from './pnyx-viva.js';
+import { renderer } from '../motor/cena.js';
+import { BAIXO } from '../config.js';
 // Pnyx I, vida política (D-053, lote 2): a multidão de cidadãos (malhas instanciadas, como no Nikos 1.0, com os braços que se levantam na votação),
 // a borda rala da multidão mais ao fundo (antes um arco de cones, trocado em 19/12/2026), o orador na bema (e Nícias, Alcibíades, o arauto e dois oradores dos debates, que se revezam no mesmo
 // lugar), os seis prítanes sentados no banco e o escriba com a tábua. Do original: bloco "multidão na Pnyx", "orador na bema e prítanes" e o escriba.
@@ -96,9 +99,8 @@ export async function construirPnyxPovo(scene) {
   // As figuras originais permanecem se o download falhar.
   const pasta = 'modelos/pnyx-pessoas/';
   await Promise.all([
-    // D-209: a multidão com as pessoas novas; ?pnyx=antiga volta aos corpos anteriores
-    carregarGLBLocal(pasta + (new URLSearchParams(location.search).get('pnyx') === 'antiga' ? 'assembleia-v2' : 'assembleia-v3') + '/assembleia.glb').then(({ scene: kit }) => {
-      POVO.assembleia = montarAssembleia(kit, scene, POVO, { groundY }, [corpo, cabeca, cabelo, bracos]);
+    montarMultidao(scene, [corpo, cabeca, cabelo, bracos]).then(assembleia => {
+      POVO.assembleia = assembleia;
       POVO.conversa = conversa(POVO.assembleia);
       atualizarBracos(1);
     }).catch(erro => {
@@ -110,6 +112,18 @@ export async function construirPnyxPovo(scene) {
       .catch(erro => console.warn('Pnyx: usando o orador original', erro))
   ]);
   return POVO;
+}
+
+// D-210: a multidão animada. Fica a parada (D-209) em computador fraco (qualidade Leve), sem WebGL 2, se o arquivo das
+// poses falhar ou com ?pnyx=parada. ?pnyx=antiga volta aos corpos de antes.
+function montarMultidao(scene, originais) {
+  const pedido = new URLSearchParams(location.search).get('pnyx');
+  const parada = () => carregarGLBLocal('modelos/pnyx-pessoas/' + (pedido === 'antiga' ? 'assembleia-v2' : 'assembleia-v3') + '/assembleia.glb')
+    .then(({ scene: kit }) => montarAssembleia(kit, scene, POVO, { groundY }, originais));
+  const aguenta = renderer.capabilities.isWebGL2 && renderer.capabilities.maxVertexTextures >= 2 && typeof DecompressionStream === 'function';
+  if (pedido || BAIXO || !aguenta) return parada();
+  return montarViva('modelos/pnyx-pessoas/viva/viva.bin.gz', scene, POVO, { groundY }, originais)
+    .catch(erro => { console.warn('Pnyx: usando a multidão parada', erro); return parada(); });
 }
 
 function instalarOrador(f, modelos) {
@@ -134,7 +148,7 @@ function instalarOrador(f, modelos) {
 }
 
 export function prepararVistaPnyx(camera, livre=false) {
-  POVO.assembleia?.vista(camera);
+  POVO.assembleia?.vista(camera, livre);
   POVO.conversa?.(camera, performance.now()/1000, livre && !POVO.cidadaos.some(p=>p.target || p.raise>.002));
 }
 
